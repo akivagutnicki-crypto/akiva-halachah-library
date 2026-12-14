@@ -161,7 +161,7 @@ async function renderSide(sec, w, siman) {
       for (const a of list) if (!(ow === w && a === cur)) items.push([ow, a, key]);
     }
     const seen = new Set(); const uniq = items.filter(x => { const k = x[0] + x[1]; if (seen.has(k)) return false; seen.add(k); return true; });
-    if (uniq.length) html += `<div><div class="kick">Continue the discussion</div><p class="conn-desc">This ${anchorLabel(w, cur).toLowerCase()} in the other works.</p><div class="conn">${uniq.slice(0, 18).map(([ow, a]) => ow === 'mt'
+    if (uniq.length) html += `<div><div class="kick">Continue the discussion</div><p class="conn-desc">${w === 'mt' ? esc(mtLabel(cur)) + ' is discussed' : 'This ' + anchorLabel(w, cur).toLowerCase()} in the other works.</p><div class="conn">${uniq.slice(0, 18).map(([ow, a]) => ow === 'mt'
       ? `<button data-ref="${esc(a)}"><span class="cw">Rambam</span>${esc(mtLabel(a))}</button>`
       : `<a href="#/read/${sec}/${ow}/${siman}/${a}"><span class="cw">${esc(WORKS[ow].name)}</span>${anchorLabel(ow, a)} ↗</a>`).join('')}</div></div>`;
   }
@@ -178,6 +178,12 @@ async function renderBH(sec, siman) {
     d.notes.map(n => `<p data-a="b${n.n}"><span class="num"><b>(${n.n}) </b></span>${n.seif ? `<a class="s" data-r="Shulchan Arukh, ${esc(CAT.sections[sec].sefaria)} ${esc(siman)}:${n.seif}" href="#">Se’if ${n.seif}</a> · ` : ''}<span class="he">${n.he}</span>${n.links.length ? `<br><span class="en" style="font-size:.8em">${n.links.map(r => `<a class="s" data-r="${esc(r)}" href="https://www.sefaria.org/${encodeURIComponent(r.replace(/ /g, '_'))}">${esc(r)}</a>`).join(' · ')}</span>` : ''}</p>`).join('');
   $('#anSel').innerHTML = '<option value="">—</option>' + d.notes.map(n => `<option value="b${n.n}">Note ${n.n}</option>`).join('');
 }
+/* the Rambam's nosei keilim on one halachah (Raavad, Maggid Mishneh, Kesef Mishneh, Migdal Oz, Lechem Mishneh, Mishneh LaMelech, Ohr Sameach) */
+function mefHTML(notes, h, open) {
+  const L = notes && notes[h]; if (!L || !L.length) return '';
+  return `<details class="mef"${open ? ' open' : ''}><summary>Meforshim on halachah ${h} · ${L.map(x => esc(x[0])).join(' · ')}</summary>` +
+    L.map(([lab, ref, cs]) => `<div class="mef-c"><a class="s mef-l" data-r="${esc(ref)}" href="#">${esc(lab)}</a>${cs.map(c => `<p class="he">${c}</p>`).join('')}</div>`).join('') + '</details>';
+}
 /* Mishneh Torah tab (for HeAtid) */
 async function renderMT(sec, siman) {
   const C = await connFor(sec, siman); const refs = C && C.mt ? C.mt : [];
@@ -185,7 +191,7 @@ async function renderMT(sec, siman) {
   const blocks = await Promise.all(refs.map(async r => { const t = await sourceText(r).catch(() => null);
     const back = Object.entries(C.groups || {}).filter(([, g]) => (g.mt || []).includes(r)).map(([k]) => k);
     return `<p class="h2" data-a="${esc(r)}"><a class="s" data-r="${esc(r)}" href="#">${esc(mtLabel(r))}</a></p>` +
-      (t ? t.segs.map(s => `<p><span class="he">${s.he || ''}</span>${s.en ? `<span class="sep"> — </span><span class="en">${s.en}</span>` : ''}</p>`).join('') : '') +
+      (t ? t.segs.map((s, i) => `<p${t.hit === i + 1 ? ' class="mt-hit"' : ''}><span class="num"><b>${i + 1} </b></span><span class="he">${s.he || ''}</span>${s.en ? `<span class="sep"> — </span><span class="en">${s.en}</span>` : ''}</p>` + mefHTML(t.notes, i + 1, false)).join('') : '') +
       (back.length ? `<p class="corr"><span class="en">Discussed in Aruch HaShulchan HeAtid: ${back.map(a => `<a href="#/read/${sec}/heatid/${siman}/${a}">${anchorLabel('heatid', a)}</a>`).join(' · ')}</span></p>` : ''); }));
   $('#text').innerHTML = blocks.join('');
   $('#anSel').innerHTML = '<option value="">—</option>' + refs.map(r => `<option value="${esc(r)}">${esc(mtLabel(r))}</option>`).join('');
@@ -212,7 +218,7 @@ async function sourceText(ref) {
     if (pk) {
       const chunk = pk.t === 'hal' ? `${m[2]}-${m[3] || 1}` : m[2];
       const d = await getJSON(`data/texts/${pk.p}/${chunk}.json.gz`).catch(() => null);
-      if (d) return { segs: d.s.map((s, i) => ({ he: s[0], en: s[1] || '', n: i + 1 })), hit: pk.t === 'hal' ? null : (m[3] ? +m[3] : null), lic: d.l, src: 'local' };
+      if (d) return { segs: d.s.map((s, i) => ({ he: s[0], en: s[1] || '', n: i + 1 })), hit: pk.t === 'hal' ? null : (m[3] ? +m[3] : null), lic: d.l, src: 'local', notes: d.n || null };
     }
   }
   const u = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(ref)}?version=hebrew&version=english&return_format=text_only`;
@@ -243,9 +249,9 @@ async function openSource(ref, opts = {}) {
       PAGE_NOTES_PANEL = pg.notes;
     } else {
       const t = await sourceText(ref);
-      body.innerHTML = t.segs.map((s, i) => `<div class="seg ${t.hit === i + 1 ? 'hit' : ''}" ${t.hit === i + 1 ? 'id="hitSeg"' : ''}>${s.he ? `<div class="heb">${s.he}</div>` : ''}${s.en ? `<div class="eng">${s.en}</div>` : ''}</div>`).join('') +
+      body.innerHTML = t.segs.map((s, i) => `<div class="seg ${t.hit === i + 1 ? 'hit' : ''}" ${t.hit === i + 1 ? 'id="hitSeg"' : ''}>${s.he ? `<div class="heb">${s.he}</div>` : ''}${s.en ? `<div class="eng">${s.en}</div>` : ''}${mefHTML(t.notes, i + 1, t.hit === i + 1)}</div>`).join('') +
         `<div class="lic">${t.src === 'local' ? 'From the library’s source files (Sefaria export). ' : ''}${esc(t.lic || '')}</div>`;
-      const hit = $('#hitSeg'); if (hit) hit.scrollIntoView({ block: 'center' });
+      const hit = $('#hitSeg'); if (hit) hit.scrollIntoView({ block: 'start' });
     }
   } catch (e) { body.innerHTML = `<div class="empty">Could not load the text here (${esc(e.message)}). <a href="${esc(url)}" target="_blank" rel="noopener">Open it on Sefaria ↗</a></div>`; }
 }

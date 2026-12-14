@@ -236,3 +236,13 @@ sup.n{font-family:var(--sans);font-size:.55em;background:var(--chip);color:var(-
 }
 @media (max-width: 1320px){ .hero{grid-template-columns:1fr} .works{grid-template-columns:repeat(3,1fr)} }
 @media (max-width: 860px){ .works{grid-template-columns:1fr} }
+
+/* Rambam meforshim under each halachah */
+details.mef{margin:.2em 0 1.1em;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--card,rgba(0,0,0,.02));font-size:.86em}
+details.mef>summary{cursor:pointer;padding:.45em .8em;font-family:var(--sans,system-ui);font-size:.78em;letter-spacing:.04em;color:var(--muted,#666);list-style-position:inside}
+details.mef[open]>summary{border-bottom:1px solid var(--line,#ddd)}
+.mef-c{padding:.5em .9em}
+.mef-c+.mef-c{border-top:1px dashed var(--line,#ddd)}
+.mef-c .mef-l{font-family:var(--sans,system-ui);font-size:.78em;font-weight:600;letter-spacing:.05em;text-decoration:none}
+.mef-c p.he{direction:rtl;text-align:justify;margin:.25em 0;line-height:1.75}
+.mt-hit{background:var(--hl,rgba(255,220,120,.25))}
