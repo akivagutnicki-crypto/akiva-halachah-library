@@ -259,14 +259,15 @@ function follow(ref) {
   openSource(ref);
 }
 async function related(ref) {
-  const body = $('#panelBody'); body.insertAdjacentHTML('beforeend', '<div class="loading" id="relLoad">Loading connections…</div>');
+  const body = $('#panelBody'); $('#relBox')?.remove(); body.insertAdjacentHTML('beforeend', '<div class="loading" id="relLoad">Loading connections…</div>'); $('#relLoad').scrollIntoView({ block: 'start' });
   try {
     const d = await fetch(`https://www.sefaria.org/api/related/${encodeURIComponent(ref)}`).then(r => r.json());
     const groups = {};
     for (const l of d.links || []) { const c = l.category || 'Other'; (groups[c] = groups[c] || []).push(l.sourceRef || l.ref); }
     $('#relLoad')?.remove();
-    body.insertAdjacentHTML('beforeend', '<div class="rel-group" style="font-size:14px;letter-spacing:.1em">Connections on Sefaria</div>' + Object.entries(groups).map(([c, rs]) =>
-      `<div class="rel-group">${esc(c)} (${rs.length})</div><div class="rel">${[...new Set(rs)].slice(0, 60).map(r => `<button data-ref="${esc(r)}">${esc(r)}</button>`).join('')}</div>`).join(''));
+    body.insertAdjacentHTML('beforeend', '<div id="relBox"><div class="rel-group" id="relHead" style="font-size:14px;letter-spacing:.1em">Connections on Sefaria</div>' + Object.entries(groups).map(([c, rs]) =>
+      `<div class="rel-group">${esc(c)} (${rs.length})</div><div class="rel">${[...new Set(rs)].slice(0, 60).map(r => `<button data-ref="${esc(r)}">${esc(r)}</button>`).join('')}</div>`).join('') + '</div>');
+    $('#relHead')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e) { $('#relLoad').textContent = 'Connections could not be loaded (offline?).'; }
 }
 function closePanel() { $('#panel').hidden = true; }
