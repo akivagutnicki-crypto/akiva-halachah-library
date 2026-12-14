@@ -1,0 +1,381 @@
+/* The Halachah Library — Akiva Publishing. Static PWA: data in /data (gzip JSON), sources from the local packs,
+   then Sefaria's public API. */
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const store = { get(k, d) { try { const v = localStorage.getItem('hl:' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('hl:' + k, JSON.stringify(v)); } catch {} } };
+const WORKS = {
+  sa: { name: 'Shulchan Aruch', tab: 'Shulchan Aruch & Digest', he: 'שֻׁלְחָן עָרוּךְ', desc: 'Interlinear text, Rema, and the se’if-by-se’if digest' },
+  mb: { name: 'Mishnah Berurah', tab: 'Mishnah Berurah', he: 'מִשְׁנָה בְּרוּרָה', desc: 'With Biur Halachah and Sha’ar HaTziyun' },
+  ah: { name: 'Aruch HaShulchan', tab: 'Aruch HaShulchan', he: 'עָרוּךְ הַשֻּׁלְחָן', desc: 'Rabbi Yechiel Michel Epstein' },
+  harav: { name: 'Shulchan Aruch HaRav', tab: 'Shulchan Aruch HaRav', he: 'שֻׁלְחָן עָרוּךְ הָרַב', desc: 'The Alter Rebbe, with Kuntres Acharon' },
+  kh: { name: 'Kaf HaChaim', tab: 'Kaf HaChaim', he: 'כַּף הַחַיִּים', desc: 'With Kol Yaakov' },
+  bh: { name: 'Be’er HaGolah', tab: 'Be’er HaGolah', he: 'בְּאֵר הַגּוֹלָה', desc: 'The sources of each ruling' },
+  heatid: { name: 'Aruch HaShulchan HeAtid', tab: 'Aruch HaShulchan HeAtid', he: 'עָרוּךְ הַשֻּׁלְחָן הֶעָתִיד', desc: 'Zeraim, Kodashim, Taharos and Hilchos Shonos' },
+  mt: { name: 'Mishneh Torah', tab: 'Mishneh Torah (Rambam)', he: 'מִשְׁנֵה תּוֹרָה', desc: 'The Rambam’s halachos for each siman' },
+};
+const SECTION_WORKS = { oc: ['sa', 'mb', 'ah', 'harav', 'kh', 'bh'], yd: ['sa', 'ah', 'harav', 'kh', 'bh'], eh: ['sa', 'ah', 'bh'], cm: ['sa', 'ah', 'harav', 'bh'],
+  zeraim: ['heatid', 'mt'], kodashim: ['heatid', 'mt'], taharot: ['heatid', 'mt'], shonot: ['heatid', 'mt'] };
+let CAT = null; const cache = new Map();
+const S = { view: 'home', sec: store.get('sec', 'oc'), work: 'sa', siman: null, anchor: null, lang: store.get('lang', 'both') };
+/* ---------------- data ---------------- */
+async function getJSON(url) {
+  if (cache.has(url)) return cache.get(url);
+  const p = (async () => {
+    const r = await fetch(url); if (!r.ok) throw Error(r.status + ' ' + url);
+    if (!url.endsWith('.gz')) return r.json();
+    const ds = r.body.pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(ds).text());
+  })();
+  cache.set(url, p); p.catch(() => cache.delete(url)); return p;
+}
+const pageUrl = (w, sec, siman) => `data/pages/${w}-${sec}-${siman}.json.gz`;
+/* ---------------- routing ---------------- */
+function go(h) { if (location.hash !== h) location.hash = h; else route(); }
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1) || '/');
+  const p = h.split('/').filter(Boolean);
+  closeSidebar();
+  if (p[0] === 'read') { const [, sec, w, siman, anchor] = p; return reader(sec, w, siman, anchor); }
+  if (p[0] === 'mafteach') return mafteach(p[1], p[2]);
+  if (p[0] === 'history') return historyView();
+  if (p[0] === 'bookmarks') return bookmarksView();
+  if (p[0] === 'about') return aboutView();
+  if (p[0] === 'sec') { S.sec = p[1]; store.set('sec', S.sec); }
+  return home();
+}
+function setNav(k) { $$('.side-nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === k)); }
+function crumbs(items) { $('#crumbs').innerHTML = items.map((x, i) => (i ? '<span class="sl">/</span>' : '') + (x[1] ? `<a href="${x[1]}">${esc(x[0])}</a>` : `<span>${esc(x[0])}</span>`)).join(''); }
+/* ---------------- sidebar ---------------- */
+function sidebar() {
+  const secs = CAT.order.map(k => `<button data-sec="${k}" class="${k === S.sec ? 'on' : ''}">${esc(CAT.sections[k].short)}</button>`).join('');
+  $('#secSwitch').innerHTML = secs;
+  const sm = CAT.sections[S.sec].simanim;
+  $('#simanNav').innerHTML = Object.keys(sm).map(n => { const x = sm[n];
+    return `<a href="#/read/${S.sec}/${firstWork(S.sec, n)}/${n}" class="${String(S.siman) === n ? 'on' : ''}"><span class="hn">${esc(x.he || '')}</span><span><span class="st">${esc(label(S.sec, n))}</span><br><span class="ss">${esc(x.t || '')}</span></span></a>`; }).join('');
+}
+function label(sec, n) { return /^h\d+$/.test(n) ? 'Section ' + n.slice(1) : /^x\d+$/.test(n) ? 'Siman (unnumbered)' : 'Siman ' + n; }
+function firstWork(sec, n) { const w = CAT.sections[sec].simanim[n]?.w || []; return SECTION_WORKS[sec].find(k => w.includes(k)) || w[0] || 'sa'; }
+function openSidebar() { $('#sidebar').classList.add('open'); $('#scrim').classList.add('on'); }
+function closeSidebar() { $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('on'); }
+/* ---------------- home ---------------- */
+function home() {
+  S.view = 'home'; setNav('home'); sidebar();
+  const sec = CAT.sections[S.sec]; crumbs([['Library', '#/'], [sec.name]]);
+  const last = store.get('history', [])[0];
+  const works = Object.keys(WORKS).filter(k => k !== 'bh' && k !== 'mt').map(k => `<button class="work" data-work="${k}"><div class="wn">${esc(WORKS[k].name)}</div><div class="wh">${WORKS[k].he}</div><div class="wd">${esc(WORKS[k].desc)}</div></button>`).join('');
+  const sm = sec.simanim;
+  $('#view').innerHTML = `
+  <section class="hero"><div>
+    <div class="k">● The Interlinear Halachah Series</div>
+    <h1>The Halachah Library</h1>
+    <div class="he">שֻׁלְחָן עָרוּךְ · מִשְׁנָה בְּרוּרָה · עָרוּךְ הַשֻּׁלְחָן · שֻׁלְחָן עָרוּךְ הָרַב · כַּף הַחַיִּים</div>
+    <p>Follow the halachah from the words of the text to the depth of its sources: every source note linked to the Gemara, Rambam and pesukim, with Ein Mishpat and Be’er HaGolah beside every se’if.</p>
+    <a class="btn" href="${last ? last.h : '#/read/' + S.sec + '/' + firstWork(S.sec, Object.keys(sm)[0]) + '/' + Object.keys(sm)[0]}">${last ? 'Continue learning' : 'Begin learning'}</a>
+  </div><div class="works">${works}</div></section>
+  ${last ? `<div class="resume"><div><div class="k">Continue your learning</div><div class="t">${esc(last.t)}</div><div class="d">Last read ${new Date(last.at).toLocaleString()}</div></div><a class="btn ghost" href="${last.h}">Continue reading</a></div>` : ''}
+  <div class="stats"><span><b>01</b>Phrase-by-phrase interlinear</span><span><b>02</b>Se’if-by-se’if connections between the works</span><span><b>03</b>${CAT.stats.links.toLocaleString()} Sefaria links</span><span><b>04</b>${CAT.stats.notes.toLocaleString()} source notes</span></div>
+  <div class="section-head"><div><div class="kick">Explore the collection</div><h2>${esc(sec.name)}<span class="he">${sec.he}</span></h2></div><div class="kick">${Object.keys(sm).length} simanim</div></div>
+  <div class="search"><span>⌕</span><input id="q" placeholder="Search titles, or type a siman number…" autocomplete="off"></div>
+  <div class="results" id="results"></div>
+  <div class="cards">${Object.keys(sm).map(n => { const x = sm[n];
+    return `<a class="card" href="#/read/${S.sec}/${firstWork(S.sec, n)}/${n}"><div class="top"><span>${esc(label(S.sec, n).toUpperCase())}</span><span class="hn">${esc(x.he || '')}</span></div><h3>${esc(x.t || label(S.sec, n))}</h3><div class="ws"><span>${x.w.filter(w => w !== 'bh').map(w => WORKS[w].name).join(' + ')}</span><span>↗</span></div></a>`; }).join('')}</div>`;
+  $('#q').addEventListener('input', e => searchTitles(e.target.value));
+}
+function searchTitles(qs) {
+  const q = qs.trim().toLowerCase(), out = $('#results');
+  if (!q) { out.innerHTML = ''; return; }
+  const hits = [];
+  for (const sk of CAT.order) for (const [n, x] of Object.entries(CAT.sections[sk].simanim)) {
+    if (n === q || (x.t || '').toLowerCase().includes(q) || (x.he || '').includes(qs.trim())) hits.push([sk, n, x]);
+    if (hits.length > 30) break;
+  }
+  out.innerHTML = hits.map(([sk, n, x]) => `<a class="result" href="#/read/${sk}/${firstWork(sk, n)}/${n}"><div class="rt">${esc(CAT.sections[sk].name)} · ${esc(label(sk, n))}</div><div class="rx">${esc(x.t || '')}</div></a>`).join('') || '<div class="empty">No siman title matches. For sources (a daf, a pasuk, a Rambam), use the Mafteach.</div>';
+}
+/* ---------------- reader ---------------- */
+async function reader(sec, w, siman, anchor) {
+  S.view = 'read'; S.sec = sec; S.work = w; S.siman = siman; S.anchor = anchor || null; store.set('sec', sec); setNav('');
+  sidebar();
+  const secD = CAT.sections[sec], meta = secD.simanim[siman];
+  if (!meta) { $('#view').innerHTML = '<div class="empty">This siman is not in the library.</div>'; return; }
+  crumbs([['Library', '#/'], [secD.name, '#/sec/' + sec], [label(sec, siman)]]);
+  const tabs = SECTION_WORKS[sec].map(k => `<button class="tab ${k === w ? 'on' : ''}" data-tab="${k}" ${meta.w.includes(k) ? '' : 'disabled title="Not in this edition for this siman"'}>${esc(WORKS[k].tab)}</button>`).join('');
+  const keys = Object.keys(secD.simanim), ix = keys.indexOf(siman);
+  $('#view').innerHTML = `
+  <a class="back" href="#/">← All simanim</a>
+  <div class="r-head"><div><div class="kick">${esc(secD.name)} · ${esc(WORKS[w].name)}</div><h1>${esc(label(sec, siman))}${meta.t ? ' · ' + esc(meta.t) : ''}</h1>${meta.he ? `<p class="r-sub" lang="he" dir="rtl" style="font-family:var(--he);font-size:20px">${esc(meta.heT || '')}</p>` : ''}</div>
+    <button class="icon-btn" id="bmBtn" aria-label="Bookmark">${isBookmarked() ? '★' : '☆'}</button></div>
+  <div class="toolbar"><div class="tabs" role="tablist">${tabs}</div>
+    <div class="controls">
+      <label for="simSel">Siman</label><select id="simSel">${keys.map(n => `<option value="${n}" ${n === siman ? 'selected' : ''}>${esc(/^\d+$/.test(n) ? n : label(sec, n))}</option>`).join('')}</select>
+      <label for="anSel">Se’if</label><select id="anSel"><option value="">—</option></select>
+      <select id="langSel" aria-label="Language"><option value="both">Hebrew + English</option><option value="he">Hebrew</option><option value="en">English</option></select>
+      <button class="icon-btn" id="smaller" aria-label="Smaller text">A−</button><button class="icon-btn" id="larger" aria-label="Larger text">A+</button>
+    </div></div>
+  <div class="reader" id="reader"><article class="text" id="text"><div class="loading">Loading…</div></article>
+    <aside class="side-col" id="sideCol"></aside></div>
+  <div class="pager">${ix > 0 ? `<a href="#/read/${sec}/${pickWork(sec, keys[ix - 1], w)}/${keys[ix - 1]}">← ${esc(label(sec, keys[ix - 1]))}</a>` : '<span></span>'}${ix < keys.length - 1 ? `<a href="#/read/${sec}/${pickWork(sec, keys[ix + 1], w)}/${keys[ix + 1]}">${esc(label(sec, keys[ix + 1]))} →</a>` : '<span></span>'}</div>`;
+  $('#langSel').value = S.lang; applyLang();
+  $('#text').innerHTML = '<div class="loading">Loading…</div>';
+  try {
+    if (w === 'bh') await renderBH(sec, siman);
+    else if (w === 'mt') await renderMT(sec, siman);
+    else await renderPage(w, sec, siman);
+  } catch (e) { $('#text').innerHTML = `<div class="empty">Could not load this text (${esc(e.message)}). If you are offline, open it once online first.</div>`; }
+  await renderSide(sec, w, siman);
+  if (anchor) jump(anchor); else window.scrollTo(0, 0);
+  remember();
+}
+function pickWork(sec, siman, w) { const m = CAT.sections[sec].simanim[siman]; return m && m.w.includes(w) ? w : firstWork(sec, siman); }
+let PAGE = null;
+async function renderPage(w, sec, siman) {
+  const pg = await getJSON(pageUrl(w, sec, siman)); PAGE = pg;
+  $('#text').innerHTML = pg.blocks.join('');
+  // se'if selector from anchors
+  const an = [...$('#text').querySelectorAll('[data-a]')].map(e => e.dataset.a);
+  const seen = new Set(); const opts = an.filter(a => !seen.has(a) && seen.add(a));
+  $('#anSel').innerHTML = '<option value="">—</option>' + opts.map(a => `<option value="${a}" ${a === S.anchor ? 'selected' : ''}>${anchorLabel(w, a)}</option>`).join('');
+}
+function anchorLabel(w, a) {
+  const n = a.slice(1);
+  if (a[0] === 'k') return 'S.K. ' + n; if (a[0] === 'o') return 'Os ' + n;
+  if (w === 'heatid') return 'Se’if ' + n; return 'Se’if ' + n;
+}
+function jump(a) {
+  const el = $('#text').querySelector(`[data-a="${CSS.escape(a)}"]`);
+  if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2300); $('#anSel').value = a; S.anchor = a; renderSide(S.sec, S.work, S.siman); }
+}
+/* connections for the se'if in view */
+async function connFor(sec, siman) { try { return await getJSON(`data/conn/${sec}-${siman}.json.gz`); } catch { return null; } }
+async function renderSide(sec, w, siman) {
+  const C = await connFor(sec, siman); const side = $('#sideCol'); if (!side) return;
+  const cur = S.anchor || ($('#text').querySelector('[data-a]')?.dataset.a) || null;
+  let html = '';
+  if (C && cur) {
+    // find the group (keyed by the Shulchan Aruch se'if, or by the HeAtid se'if) that holds this work's anchor
+    const groups = Object.entries(C.groups || {}).filter(([, g]) => (g[w] || []).includes(cur));
+    const items = [];
+    for (const [key, g] of groups) for (const [ow, list] of Object.entries(g)) {
+      if (ow === w && list.includes(cur) && list.length === 1) continue;
+      for (const a of list) if (!(ow === w && a === cur)) items.push([ow, a, key]);
+    }
+    const seen = new Set(); const uniq = items.filter(x => { const k = x[0] + x[1]; if (seen.has(k)) return false; seen.add(k); return true; });
+    if (uniq.length) html += `<div><div class="kick">Continue the discussion</div><p class="conn-desc">This ${anchorLabel(w, cur).toLowerCase()} in the other works.</p><div class="conn">${uniq.slice(0, 18).map(([ow, a]) => ow === 'mt'
+      ? `<button data-ref="${esc(a)}"><span class="cw">Rambam</span>${esc(mtLabel(a))}</button>`
+      : `<a href="#/read/${sec}/${ow}/${siman}/${a}"><span class="cw">${esc(WORKS[ow].name)}</span>${anchorLabel(ow, a)} ↗</a>`).join('')}</div></div>`;
+  }
+  if (C && C.em && cur && C.em[cur]) html += `<div><div class="kick">Ein Mishpat</div><div class="conn">${C.em[cur].map(r => `<button data-ref="${esc(r)}">${esc(r)}</button>`).join('')}</div></div>`;
+  html += `<div><div class="kick">This library</div><p class="conn-desc">Vocalized Hebrew, English translation and editorial source notes. Tap any underlined source to read it beside the text; tap a note number for its note.</p>
+    <p class="conn-desc"><a href="#/mafteach">Find a daf, a Rambam or a pasuk in the Mafteach ↗</a></p></div>`;
+  side.innerHTML = html;
+}
+function mtLabel(r) { const m = r.match(/^Mishneh Torah, (.+?) (\d+):(\d+)/); return m ? `Hilchos ${CAT.mt[m[1]] || m[1]} ${m[2]}:${m[3]}` : r; }
+/* Be'er HaGolah tab */
+async function renderBH(sec, siman) {
+  const d = await getJSON(`data/bh/${sec}-${siman}.json.gz`);
+  $('#text').innerHTML = `<p class="em"><span class="en">Be’er HaGolah on ${esc(CAT.sections[sec].name)} ${esc(siman)} — the sources of each ruling, from Sefaria’s edition. Tap a source to read it.</span></p>` +
+    d.notes.map(n => `<p data-a="b${n.n}"><span class="num"><b>(${n.n}) </b></span>${n.seif ? `<a class="s" data-r="Shulchan Arukh, ${esc(CAT.sections[sec].sefaria)} ${esc(siman)}:${n.seif}" href="#">Se’if ${n.seif}</a> · ` : ''}<span class="he">${n.he}</span>${n.links.length ? `<br><span class="en" style="font-size:.8em">${n.links.map(r => `<a class="s" data-r="${esc(r)}" href="https://www.sefaria.org/${encodeURIComponent(r.replace(/ /g, '_'))}">${esc(r)}</a>`).join(' · ')}</span>` : ''}</p>`).join('');
+  $('#anSel').innerHTML = '<option value="">—</option>' + d.notes.map(n => `<option value="b${n.n}">Note ${n.n}</option>`).join('');
+}
+/* Mishneh Torah tab (for HeAtid) */
+async function renderMT(sec, siman) {
+  const C = await connFor(sec, siman); const refs = C && C.mt ? C.mt : [];
+  if (!refs.length) { $('#text').innerHTML = '<div class="empty">No Rambam halachos were matched to this siman.</div>'; return; }
+  const blocks = await Promise.all(refs.map(async r => { const t = await sourceText(r).catch(() => null);
+    const back = Object.entries(C.groups || {}).filter(([, g]) => (g.mt || []).includes(r)).map(([k]) => k);
+    return `<p class="h2" data-a="${esc(r)}"><a class="s" data-r="${esc(r)}" href="#">${esc(mtLabel(r))}</a></p>` +
+      (t ? t.segs.map(s => `<p><span class="he">${s.he || ''}</span>${s.en ? `<span class="sep"> — </span><span class="en">${s.en}</span>` : ''}</p>`).join('') : '') +
+      (back.length ? `<p class="corr"><span class="en">Discussed in Aruch HaShulchan HeAtid: ${back.map(a => `<a href="#/read/${sec}/heatid/${siman}/${a}">${anchorLabel('heatid', a)}</a>`).join(' · ')}</span></p>` : ''); }));
+  $('#text').innerHTML = blocks.join('');
+  $('#anSel').innerHTML = '<option value="">—</option>' + refs.map(r => `<option value="${esc(r)}">${esc(mtLabel(r))}</option>`).join('');
+}
+/* ---------------- sources: in-app, local packs, Sefaria ---------------- */
+function inApp(ref) {
+  const R = [[/^Shulchan Arukh, (Orach Chayim|Yoreh De'ah|Even HaEzer|Choshen Mishpat) (\d+)(?::(\d+))?/, 'sa', m => m[3] ? 's' + m[3] : ''],
+    [/^Mishnah Berurah (\d+):(\d+)/, 'mb', m => 'k' + m[2], 'Orach Chayim'],
+    [/^Arukh HaShulchan, (Orach Chaim|Yoreh De'ah|Even HaEzer|Choshen Mishpat) (\d+)(?::(\d+))?/, 'ah', m => m[3] ? 's' + m[3] : ''],
+    [/^Shulchan Arukh HaRav, (Orach Chayim|Yoreh Deah) (\d+)(?::(\d+))?/, 'harav', m => m[3] ? 's' + m[3] : ''],
+    [/^Kaf HaChayim on Shulchan Arukh, (Orach Chayim|Yoreh De'ah) (\d+)(?::(\d+))?/, 'kh', m => m[3] ? 'o' + m[3] : '']];
+  const SECS = { 'Orach Chayim': 'oc', 'Orach Chaim': 'oc', "Yoreh De'ah": 'yd', 'Yoreh Deah': 'yd', 'Even HaEzer': 'eh', 'Choshen Mishpat': 'cm' };
+  for (const [rx, w, a, fixed] of R) { const m = ref.match(rx); if (!m) continue;
+    const sec = SECS[fixed || m[1]]; const siman = fixed ? m[1] : m[2];
+    if (CAT.sections[sec]?.simanim[siman]?.w.includes(w)) return { w, sec, siman, a: a(m) };
+  }
+  return null;
+}
+async function sourceText(ref) {
+  // local pack: CAT.packs maps a title to its pack folder and chunking
+  const m = ref.match(/^(.*?) (\d+[ab]?)(?::(\d+))?(?::\d+)?(?:[-–].*)?$/);
+  if (m && CAT.packs) {
+    const pk = CAT.packs[m[1]];
+    if (pk) {
+      const chunk = pk.t === 'hal' ? `${m[2]}-${m[3] || 1}` : m[2];
+      const d = await getJSON(`data/texts/${pk.p}/${chunk}.json.gz`).catch(() => null);
+      if (d) return { segs: d.s.map((s, i) => ({ he: s[0], en: s[1] || '', n: i + 1 })), hit: pk.t === 'hal' ? null : (m[3] ? +m[3] : null), lic: d.l, src: 'local' };
+    }
+  }
+  const u = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(ref)}?version=hebrew&version=english&return_format=text_only`;
+  const d = await fetch(u).then(r => r.ok ? r.json() : Promise.reject(Error(r.status)));
+  const he = (d.versions || []).find(v => v.language === 'he'), en = (d.versions || []).find(v => v.language === 'en');
+  const flat = x => Array.isArray(x) ? x.flat(Infinity) : (x ? [x] : []);
+  const H = flat(he && he.text), E = flat(en && en.text);
+  return { segs: H.map((h, i) => ({ he: h, en: E[i] || '' })), hit: null, lic: [he && he.versionTitle, en && en.versionTitle].filter(Boolean).join(' · ') + ' (Sefaria)', src: 'sefaria' };
+}
+async function openSource(ref, opts = {}) {
+  const P = $('#panel'); P.hidden = false; P.className = 'panel mode-' + (S.panelLang || 'both');
+  $('#panelKicker').textContent = 'Source'; $('#panelTitle').textContent = ref;
+  const url = 'https://www.sefaria.org/' + ref.replace(/ /g, '_').replace(/:/g, '.') + '?lang=bi&with=all';
+  const app = inApp(ref);
+  $('#panelTools').innerHTML = `${['both', 'he', 'en'].map(l => `<button class="chip ${l === (S.panelLang || 'both') ? 'on' : ''}" data-plang="${l}">${{ both: 'Hebrew + English', he: 'Hebrew', en: 'English' }[l]}</button>`).join('')}
+    ${app ? `<a class="chip" href="#/read/${app.sec}/${app.w}/${app.siman}/${app.a}">Open in the reader ›</a>` : ''}
+    <a class="chip" href="${esc(url)}" target="_blank" rel="noopener">Open on Sefaria ↗</a><button class="chip" data-related="${esc(ref)}">Connections</button>`;
+  const body = $('#panelBody'); body.innerHTML = '<div class="loading">Loading…</div>';
+  try {
+    if (app) {
+      const pg = await getJSON(pageUrl(app.w, app.sec, app.siman));
+      const div = document.createElement('div'); div.innerHTML = pg.blocks.join('');
+      let sel = [];
+      if (app.a) { const all = [...div.children]; const i = all.findIndex(e => e.dataset.a === app.a);
+        if (i >= 0) { sel.push(all[i]); for (let j = i + 1; j < all.length && !(all[j].dataset.a && all[j].dataset.a[0] === app.a[0]); j++) sel.push(all[j]); } }
+      if (!sel.length) sel = [...div.children].slice(0, 12);
+      body.innerHTML = `<div class="kick" style="font-family:var(--sans)">${esc(WORKS[app.w].name)} · ${esc(label(app.sec, app.siman))}${app.a ? ' · ' + anchorLabel(app.w, app.a) : ''} — Akiva Publishing edition</div><div class="text" style="font-size:17px">${sel.map(e => e.outerHTML).join('')}</div>`;
+      PAGE_NOTES_PANEL = pg.notes;
+    } else {
+      const t = await sourceText(ref);
+      body.innerHTML = t.segs.map((s, i) => `<div class="seg ${t.hit === i + 1 ? 'hit' : ''}" ${t.hit === i + 1 ? 'id="hitSeg"' : ''}>${s.he ? `<div class="heb">${s.he}</div>` : ''}${s.en ? `<div class="eng">${s.en}</div>` : ''}</div>`).join('') +
+        `<div class="lic">${t.src === 'local' ? 'From the library’s source files (Sefaria export). ' : ''}${esc(t.lic || '')}</div>`;
+      const hit = $('#hitSeg'); if (hit) hit.scrollIntoView({ block: 'center' });
+    }
+  } catch (e) { body.innerHTML = `<div class="empty">Could not load the text here (${esc(e.message)}). <a href="${esc(url)}" target="_blank" rel="noopener">Open it on Sefaria ↗</a></div>`; }
+}
+let PAGE_NOTES_PANEL = null;
+/* a tapped source stays on this site: a place in one of the library's own works opens there in the reader;
+   anything else (Gemara, Yerushalmi, Rambam, Mishnah, pasuk, meforshim) opens in the side panel */
+function follow(ref) {
+  $('#noteModal').hidden = true;
+  const app = inApp(ref);
+  if (app) { closePanel(); go(`#/read/${app.sec}/${app.w}/${app.siman}${app.a ? '/' + app.a : ''}`); return; }
+  openSource(ref);
+}
+async function related(ref) {
+  const body = $('#panelBody'); body.insertAdjacentHTML('beforeend', '<div class="loading" id="relLoad">Loading connections…</div>');
+  try {
+    const d = await fetch(`https://www.sefaria.org/api/related/${encodeURIComponent(ref)}`).then(r => r.json());
+    const groups = {};
+    for (const l of d.links || []) { const c = l.category || 'Other'; (groups[c] = groups[c] || []).push(l.sourceRef || l.ref); }
+    $('#relLoad')?.remove();
+    body.insertAdjacentHTML('beforeend', '<div class="rel-group" style="font-size:14px;letter-spacing:.1em">Connections on Sefaria</div>' + Object.entries(groups).map(([c, rs]) =>
+      `<div class="rel-group">${esc(c)} (${rs.length})</div><div class="rel">${[...new Set(rs)].slice(0, 60).map(r => `<button data-ref="${esc(r)}">${esc(r)}</button>`).join('')}</div>`).join(''));
+  } catch (e) { $('#relLoad').textContent = 'Connections could not be loaded (offline?).'; }
+}
+function closePanel() { $('#panel').hidden = true; }
+/* ---------------- notes ---------------- */
+function openNote(id, notes) {
+  const n = (notes || PAGE?.notes || {})[id]; if (!n) return;
+  $('#noteTitle').textContent = `${WORKS[S.work]?.name || ''} · Note ${id}`;
+  $('#noteBody').innerHTML = n; $('#noteModal').hidden = false;
+}
+/* ---------------- Mafteach ---------------- */
+const MF_CATS = [['tanakh', 'Pesukim (Tanach)'], ['mishnah', 'Mishnah'], ['bavli', 'Gemara Bavli'], ['yerushalmi', 'Talmud Yerushalmi'], ['rambam', 'Mishneh Torah (Rambam)'], ['sa', 'Shulchan Aruch (halachah)'], ['meforshim', 'Meforshim']];
+async function mafteach(cat, book) {
+  S.view = 'mafteach'; setNav('mafteach'); sidebar(); crumbs([['Library', '#/'], ['Mafteach', '#/mafteach'], ...(cat ? [[MF_CATS.find(c => c[0] === cat)?.[1] || cat]] : [])]);
+  const idx = await getJSON('data/mafteach/index.json');
+  cat = cat || 'bavli';
+  const books = idx[cat] || {};
+  $('#view').innerHTML = `<div class="section-head"><div><div class="kick">Mafteach · index of sources</div><h2>Where is it discussed?</h2></div></div>
+   <p class="prose">Every source the six works cite — pasuk, Mishnah, daf, Yerushalmi, Rambam, Shulchan Aruch and meforshim — with each place it is discussed. Choose a book, then a place.</p>
+   <div class="mf-cats">${MF_CATS.map(([k, n]) => `<a class="chip ${k === cat ? 'on' : ''}" href="#/mafteach/${k}">${esc(n)}</a>`).join('')}</div>
+   <div class="search"><span>⌕</span><input id="mfq" placeholder="Filter books…" autocomplete="off"></div>
+   <div class="mf-books" id="mfBooks">${Object.entries(books).sort((a, b) => a[1].o - b[1].o || a[0].localeCompare(b[0])).map(([b, x]) => `<button data-book="${esc(b)}" class="${b === book ? 'on' : ''}">${esc(x.d || b)}<span class="c">${x.n.toLocaleString()}</span></button>`).join('')}</div>
+   <div id="mfList">${book ? '<div class="loading">Loading…</div>' : '<div class="empty">Choose a book above.</div>'}</div>`;
+  $('#mfq').addEventListener('input', e => { const v = e.target.value.toLowerCase(); $$('#mfBooks button').forEach(b => b.hidden = !b.textContent.toLowerCase().includes(v)); });
+  $('#mfBooks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(`#/mafteach/${cat}/${encodeURIComponent(b.dataset.book)}`); });
+  if (book) {
+    const x = books[book]; const d = await getJSON(`data/mafteach/${cat}/${x.f}.json.gz`);
+    const rows = Object.entries(d).sort((a, b) => sortAddr(a[0], b[0]));
+    $('#mfList').innerHTML = `<div class="mf-list">${rows.map(([addr, locs]) => { const ref = book + ' ' + addr;
+      return `<div class="mf-row"><div class="ref"><a class="s" data-r="${esc(ref)}" href="#">${esc((x.d || book) + ' ' + addr)}</a></div><div class="mf-locs">${locs.slice(0, 80).map(l => `<a href="#/read/${l[1]}/${l[0]}/${l[2]}/${l[3] || ''}">${esc(WORKS[l[0]].name)} · ${esc(CAT.sections[l[1]]?.short || l[1])} ${esc(/^\d+$/.test(l[2]) ? l[2] : label(l[1], l[2]))}${l[3] ? ':' + esc(l[3].slice(1)) : ''}${l[4] ? ' (note)' : ''}</a>`).join('')}${locs.length > 80 ? `<span class="c">+${locs.length - 80} more</span>` : ''}</div></div>`; }).join('')}</div>`;
+  }
+}
+function sortAddr(a, b) {
+  const k = s => s.split(/[:.]/).map(p => { const m = p.match(/^(\d+)([ab]?)$/); return m ? +m[1] * 2 + (m[2] === 'b' ? 1 : 0) : 0; });
+  const A = k(a), B = k(b); for (let i = 0; i < Math.max(A.length, B.length); i++) { if ((A[i] || 0) !== (B[i] || 0)) return (A[i] || 0) - (B[i] || 0); } return 0;
+}
+/* ---------------- history, bookmarks ---------------- */
+function remember() {
+  const t = `${WORKS[S.work].name} · ${CAT.sections[S.sec].name} · ${label(S.sec, S.siman)}${S.anchor ? ' · ' + anchorLabel(S.work, S.anchor) : ''}`;
+  const h = location.hash; const list = store.get('history', []).filter(x => x.h !== h);
+  list.unshift({ h, t, at: Date.now(), title: CAT.sections[S.sec].simanim[S.siman]?.t || '' }); store.set('history', list.slice(0, 200));
+}
+function isBookmarked() { return store.get('bookmarks', []).some(b => b.h === location.hash); }
+function toggleBookmark() {
+  let b = store.get('bookmarks', []); const h = location.hash;
+  if (b.some(x => x.h === h)) b = b.filter(x => x.h !== h); else b.unshift({ h, t: `${WORKS[S.work].name} · ${CAT.sections[S.sec].name} · ${label(S.sec, S.siman)}${S.anchor ? ' · ' + anchorLabel(S.work, S.anchor) : ''}`, at: Date.now() });
+  store.set('bookmarks', b); $('#bmBtn').textContent = isBookmarked() ? '★' : '☆'; toast(isBookmarked() ? 'Bookmarked' : 'Bookmark removed');
+}
+function listView(kind, title, items, emptyMsg) {
+  setNav(kind); sidebar(); crumbs([['Library', '#/'], [title]]);
+  $('#view').innerHTML = `<div class="section-head"><div><div class="kick">Your study</div><h2>${title}</h2></div></div>
+   <p class="prose">Saved on this device. Open the library on each device you use; your place is kept on each.</p>
+   ${items.length ? `<div class="list">${items.map(x => `<a href="${x.h}"><div><div class="lk">${esc(x.title || '')}</div><div class="lt">${esc(x.t)}</div></div><div class="ld">${new Date(x.at).toLocaleString()}</div></a>`).join('')}</div>` : `<div class="empty">${emptyMsg}</div>`}`;
+}
+function historyView() { listView('history', 'Reading history', store.get('history', []), 'Nothing read yet.'); }
+function bookmarksView() { listView('bookmarks', 'My bookmarks', store.get('bookmarks', []), 'Tap ☆ on any siman to bookmark it.'); }
+function aboutView() {
+  setNav(''); crumbs([['Library', '#/'], ['About']]);
+  $('#view').innerHTML = `<div class="section-head"><div><div class="kick">About</div><h2>The Halachah Library</h2></div></div><div class="prose">
+  <p>Akiva Publishing’s vocalized phrase-by-phrase interlinear editions of the Shulchan Aruch with its digest, Mishnah Berurah, Aruch HaShulchan, Shulchan Aruch HaRav, Kaf HaChaim with Kol Yaakov, and Aruch HaShulchan HeAtid, with their source notes.</p>
+  <p>Sources are linked to Sefaria; the Gemara, Yerushalmi, Rambam, Mishnah and Tanach open beside the text from the library’s own source files, and anything else from Sefaria’s public library. Ein Mishpat lines come from Sefaria’s Ein Mishpat data and the Yerushalmi parallels of those passages; Be’er HaGolah is Sefaria’s edition with its links.</p>
+  <p>Translations and notes © Akiva Publishing. Source texts keep their own licenses, shown under each source.</p></div>`;
+}
+/* ---------------- UI ---------------- */
+function applyLang() { const r = $('#reader'); if (!r) return; r.classList.remove('mode-he', 'mode-en'); if (S.lang !== 'both') r.classList.add('mode-' + S.lang); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); }
+function setFont(d) { const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 20; const v = Math.max(15, Math.min(30, cur + d)); document.documentElement.style.setProperty('--fs', v + 'px'); store.set('fs', v); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.s');
+  if (a && a.dataset.r) { e.preventDefault(); follow(a.dataset.r); return; }
+  const n = e.target.closest('sup.n');
+  if (n) { const inPanel = n.closest('#panel'); openNote(n.dataset.n, inPanel ? PAGE_NOTES_PANEL : null); return; }
+  const rb = e.target.closest('[data-ref]'); if (rb) { follow(rb.dataset.ref); return; }
+  const rel = e.target.closest('[data-related]'); if (rel) { related(rel.dataset.related); return; }
+  const pl = e.target.closest('[data-plang]'); if (pl) { S.panelLang = pl.dataset.plang; $('#panel').className = 'panel mode-' + S.panelLang; $$('[data-plang]').forEach(b => b.classList.toggle('on', b === pl)); return; }
+  const t = e.target.closest('.tab'); if (t && !t.disabled) { go(`#/read/${S.sec}/${t.dataset.tab}/${S.siman}`); return; }
+  const sb = e.target.closest('[data-sec]'); if (sb) { S.sec = sb.dataset.sec; store.set('sec', S.sec); go('#/sec/' + S.sec); return; }
+  const wk = e.target.closest('[data-work]'); if (wk) { const w = wk.dataset.work; const sec = CAT.order.find(k => SECTION_WORKS[k].includes(w) && Object.values(CAT.sections[k].simanim).some(x => x.w.includes(w)));
+    const n = Object.keys(CAT.sections[sec].simanim).find(k => CAT.sections[sec].simanim[k].w.includes(w)); go(`#/read/${sec}/${w}/${n}`); return; }
+  if (e.target.closest('#bmBtn')) toggleBookmark();
+  if (e.target.closest('#smaller')) setFont(-1); if (e.target.closest('#larger')) setFont(1);
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'langSel') { S.lang = e.target.value; store.set('lang', S.lang); applyLang(); }
+  if (e.target.id === 'simSel') go(`#/read/${S.sec}/${pickWork(S.sec, e.target.value, S.work)}/${e.target.value}`);
+  if (e.target.id === 'anSel' && e.target.value) { if (S.work === 'mt' || S.work === 'bh') { const el = $('#text').querySelector(`[data-a="${CSS.escape(e.target.value)}"]`); el?.scrollIntoView(); } else { history.replaceState(null, '', `#/read/${S.sec}/${S.work}/${S.siman}/${e.target.value}`); jump(e.target.value); remember(); } }
+});
+$('#panelClose').onclick = closePanel; $('#noteClose').onclick = () => $('#noteModal').hidden = true;
+$('#noteModal').addEventListener('click', e => { if (e.target.id === 'noteModal') $('#noteModal').hidden = true; });
+$('#menuBtn').onclick = openSidebar; $('#scrim').onclick = closeSidebar;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#noteModal').hidden = true; closePanel(); } });
+$('#themeBtn').onclick = () => { const cur = document.documentElement.dataset.theme; const dark = cur === 'dark' || (cur !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', document.documentElement.dataset.theme); };
+// keep the se'if selector and the connections in step with scrolling
+let scrollT; window.addEventListener('scroll', () => { if (S.view !== 'read') return; clearTimeout(scrollT); scrollT = setTimeout(() => {
+  const els = $$('#text [data-a]'); let cur = null; for (const el of els) { if (el.getBoundingClientRect().top < 140) cur = el.dataset.a; else break; }
+  if (cur && cur !== S.anchor) { S.anchor = cur; const sel = $('#anSel'); if (sel) sel.value = cur; history.replaceState(null, '', `#/read/${S.sec}/${S.work}/${S.siman}/${cur}`); renderSide(S.sec, S.work, S.siman); remember(); } }, 250); }, { passive: true });
+/* ---------------- PWA ---------------- */
+let deferred = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });
+$('#installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBtn').hidden = true; };
+function offlineStatus() { $('#offlineStatus').textContent = navigator.onLine ? 'Online · pages you open are kept for offline reading' : 'Offline · showing saved pages'; }
+window.addEventListener('online', offlineStatus); window.addEventListener('offline', offlineStatus);
+/* ---------------- start ---------------- */
+(async function init() {
+  const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
+  const fs = store.get('fs', null); if (fs) document.documentElement.style.setProperty('--fs', fs + 'px');
+  offlineStatus();
+  try { CAT = await getJSON('data/catalog.json'); } catch (e) { $('#view').innerHTML = '<div class="empty">The library could not be loaded. Check your connection and reload.</div>'; return; }
+  if (!CAT.sections[S.sec]) S.sec = CAT.order[0];
+  window.addEventListener('hashchange', route); route();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();

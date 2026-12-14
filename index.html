@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Halachah Library | Akiva Publishing</title>
+<meta name="description" content="Shulchan Aruch, Mishnah Berurah, Aruch HaShulchan, Shulchan Aruch HaRav, Kaf HaChaim and Aruch HaShulchan HeAtid — vocalized interlinear Hebrew and English with source notes, Ein Mishpat and Sefaria connections.">
+<meta name="theme-color" content="#1d3a32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Halachah Library">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Library navigation">
+    <a class="brand" href="#/" aria-label="Akiva Publishing — home">
+      <span class="mark" aria-hidden="true">א</span>
+      <span class="brand-text"><span class="b1">AKIVA</span><span class="b2">PUBLISHING</span></span>
+    </a>
+    <div class="side-kicker">The Halachah Library</div>
+    <nav class="side-nav">
+      <a href="#/" data-nav="home"><span class="ic">▤</span>Library</a>
+      <a href="#/mafteach" data-nav="mafteach"><span class="ic">☰</span>Mafteach</a>
+      <a href="#/history" data-nav="history"><span class="ic">◷</span>Reading history</a>
+      <a href="#/bookmarks" data-nav="bookmarks"><span class="ic">☆</span>My bookmarks</a>
+    </nav>
+    <div class="side-kicker">Section</div>
+    <div class="sec-switch" id="secSwitch"></div>
+    <div class="side-kicker">Browse by siman</div>
+    <div class="siman-nav" id="simanNav"></div>
+    <div class="side-foot">
+      <div class="motto" lang="he" dir="rtl">לִלְמֹד וּלְלַמֵּד</div>
+      <div class="motto-en">Clarity in the text.<br>Depth in the sources.</div>
+      <div class="offline" id="offlineStatus"></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main class="main" id="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <nav class="crumbs" id="crumbs"></nav>
+      <div class="top-actions">
+        <button class="pill" id="installBtn" hidden>Install app ↓</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Dark or light">◐</button>
+      </div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<aside class="panel" id="panel" hidden aria-label="Source">
+  <div class="panel-head">
+    <div class="panel-title"><div class="kicker" id="panelKicker">Source</div><div class="ttl" id="panelTitle"></div></div>
+    <button class="icon-btn" id="panelClose" aria-label="Close">✕</button>
+  </div>
+  <div class="panel-tools" id="panelTools"></div>
+  <div class="panel-body" id="panelBody"></div>
+</aside>
+
+<div class="modal" id="noteModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <div class="modal-head"><div class="kicker" id="noteTitle"></div><button class="icon-btn" id="noteClose" aria-label="Close">✕</button></div>
+    <div class="modal-body" id="noteBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>
