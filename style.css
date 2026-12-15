@@ -294,3 +294,4 @@ details.full>summary{cursor:pointer;font-size:12.5px;color:var(--link)}
 .full-text{font-size:16px!important;line-height:1.7}
 .full-text [data-quoted]{background:var(--gold-soft);border-radius:6px}
 .full-text .he{font-family:var(--he);font-size:18px}
+.apx{font-size:10.5px;letter-spacing:.02em;text-transform:none;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 6px;margin-left:6px}
