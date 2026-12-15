@@ -39,6 +39,8 @@ function route() {
   closeSidebar();
   if (p[0] === 'read') { const [, sec, w, siman, anchor] = p; return reader(sec, w, siman, anchor); }
   if (p[0] === 'mafteach') return mafteach(p[1], p[2]);
+  if (p[0] === 'talmud') return talmudHome(p[1], p[2]);
+  if (p[0] === 't') return srcReader(p[1], p[2], p[3]);
   if (p[0] === 'history') return historyView();
   if (p[0] === 'bookmarks') return bookmarksView();
   if (p[0] === 'about') return aboutView();
@@ -72,6 +74,7 @@ function home() {
     <h1>The Halachah Library</h1>
     <div class="he">שֻׁלְחָן עָרוּךְ · מִשְׁנָה בְּרוּרָה · עָרוּךְ הַשֻּׁלְחָן · שֻׁלְחָן עָרוּךְ הָרַב · כַּף הַחַיִּים</div>
     <p>Follow the halachah from the words of the text to the depth of its sources: every source note linked to the Gemara, Rambam and pesukim, with Ein Mishpat and Be’er HaGolah beside every se’if.</p>
+    <a class="btn ghost hero-tt" href="#/talmud/bavli">Talmud Bavli, Yerushalmi &amp; Rambam ›</a>
     <a class="btn" href="${last ? last.h : '#/read/' + S.sec + '/' + firstWork(S.sec, Object.keys(sm)[0]) + '/' + Object.keys(sm)[0]}">${last ? 'Continue learning' : 'Begin learning'}</a>
   </div><div class="works">${works}</div></section>
   ${last ? `<div class="resume"><div><div class="k">Continue your learning</div><div class="t">${esc(last.t)}</div><div class="d">Last read ${new Date(last.at).toLocaleString()}</div></div><a class="btn ghost" href="${last.h}">Continue reading</a></div>` : ''}
@@ -165,6 +168,11 @@ async function renderSide(sec, w, siman) {
       ? `<button data-ref="${esc(a)}"><span class="cw">Rambam</span>${esc(mtLabel(a))}</button>`
       : `<a href="#/read/${sec}/${ow}/${siman}/${a}"><span class="cw">${esc(WORKS[ow].name)}</span>${anchorLabel(ow, a)} ↗</a>`).join('')}</div></div>`;
   }
+  // the Gemara, Yerushalmi and Rambam behind this se'if (Sefaria's links), each opening in the Talmud & Rambam readers
+  const SR = await getJSON(`data/srcs/${sec}-${siman}.json.gz`).catch(() => null);
+  if (SR && cur) { const keys = new Set([cur]); if (C) for (const [k, g] of Object.entries(C.groups || {})) if ((g[w] || []).includes(cur)) keys.add(k);
+    const refs = [...new Set([...keys].flatMap(k => SR[k] || []))];
+    if (refs.length) html += `<div><div class="kick">Sources in the Gemara and Rambam</div><div class="conn">${refs.slice(0, 24).map(r => `<button data-ref="${esc(r)}">${esc(typeof niceRef === 'function' ? niceRef(r) : r)}</button>`).join('')}</div></div>`; }
   if (C && C.em && cur && C.em[cur]) html += `<div><div class="kick">Ein Mishpat</div><div class="conn">${C.em[cur].map(r => `<button data-ref="${esc(r)}">${esc(r)}</button>`).join('')}</div></div>`;
   html += `<div><div class="kick">This library</div><p class="conn-desc">Vocalized Hebrew, English translation and editorial source notes. Tap any underlined source to read it beside the text; tap a note number for its note.</p>
     <p class="conn-desc"><a href="#/mafteach">Find a daf, a Rambam or a pasuk in the Mafteach ↗</a></p></div>`;
