@@ -36,7 +36,7 @@ function go(h) { if (location.hash !== h) location.hash = h; else route(); }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1) || '/');
   const p = h.split('/').filter(Boolean);
-  closeSidebar();
+  closeSidebar(); $('#topCtl').innerHTML = '';
   if (p[0] === 'read') { const [, sec, w, siman, anchor] = p; return reader(sec, w, siman, anchor); }
   if (p[0] === 'mafteach') return mafteach(p[1], p[2]);
   if (p[0] === 'talmud') return talmudHome(p[1], p[2]);
@@ -112,14 +112,11 @@ async function reader(sec, w, siman, anchor) {
   <div class="toolbar"><div class="tabs" role="tablist">${tabs}</div>
     <div class="controls">
       <label for="simSel">Siman</label><select id="simSel">${keys.map(n => `<option value="${n}" ${n === siman ? 'selected' : ''}>${esc(/^\d+$/.test(n) ? n : label(sec, n))}</option>`).join('')}</select>
-      <label for="anSel">Se’if</label><select id="anSel"><option value="">—</option></select>
-      <select id="langSel" aria-label="Language"><option value="both">Hebrew + English</option><option value="he">Hebrew</option><option value="en">English</option></select>
-      <button class="icon-btn" id="smaller" aria-label="Smaller text">A−</button><button class="icon-btn" id="larger" aria-label="Larger text">A+</button>
     </div></div>
   <div class="reader" id="reader"><article class="text" id="text"><div class="loading">Loading…</div></article>
     <aside class="side-col" id="sideCol"></aside></div>
   <div class="pager">${ix > 0 ? `<a href="#/read/${sec}/${pickWork(sec, keys[ix - 1], w)}/${keys[ix - 1]}">← ${esc(label(sec, keys[ix - 1]))}</a>` : '<span></span>'}${ix < keys.length - 1 ? `<a href="#/read/${sec}/${pickWork(sec, keys[ix + 1], w)}/${keys[ix + 1]}">${esc(label(sec, keys[ix + 1]))} →</a>` : '<span></span>'}</div>`;
-  $('#langSel').value = S.lang; applyLang();
+  $('#topCtl').innerHTML = `<select id="anSel" aria-label="${ANL[w] || 'Se’if'}"><option value="">${ANL[w] || 'Se’if'}</option></select>`; applyLang();
   $('#text').innerHTML = '<div class="loading">Loading…</div>';
   try {
     if (w === 'bh') await renderBH(sec, siman);
@@ -130,6 +127,7 @@ async function reader(sec, w, siman, anchor) {
   if (anchor) jump(anchor); else window.scrollTo(0, 0);
   remember();
 }
+const ANL = { sa: 'Se’if', ah: 'Se’if', harav: 'Se’if', heatid: 'Se’if', mb: 'Se’if katan', kh: 'Os', bh: 'Note', mt: 'Halachah' };
 function pickWork(sec, siman, w) { const m = CAT.sections[sec].simanim[siman]; return m && m.w.includes(w) ? w : firstWork(sec, siman); }
 let PAGE = null;
 async function renderPage(w, sec, siman) {
@@ -138,7 +136,7 @@ async function renderPage(w, sec, siman) {
   // se'if selector from anchors
   const an = [...$('#text').querySelectorAll('[data-a]')].map(e => e.dataset.a);
   const seen = new Set(); const opts = an.filter(a => !seen.has(a) && seen.add(a));
-  $('#anSel').innerHTML = '<option value="">—</option>' + opts.map(a => `<option value="${a}" ${a === S.anchor ? 'selected' : ''}>${anchorLabel(w, a)}</option>`).join('');
+  $('#anSel').innerHTML = `<option value="">${ANL[S.work] || 'Se’if'}</option>` + opts.map(a => `<option value="${a}" ${a === S.anchor ? 'selected' : ''}>${anchorLabel(w, a)}</option>`).join('');
 }
 function anchorLabel(w, a) {
   const n = a.slice(1);
@@ -184,7 +182,7 @@ async function renderBH(sec, siman) {
   const d = await getJSON(`data/bh/${sec}-${siman}.json.gz`);
   $('#text').innerHTML = `<p class="em"><span class="en">Be’er HaGolah on ${esc(CAT.sections[sec].name)} ${esc(siman)} — the sources of each ruling, from Sefaria’s edition. Tap a source to read it.</span></p>` +
     d.notes.map(n => `<p data-a="b${n.n}"><span class="num"><b>(${n.n}) </b></span>${n.seif ? `<a class="s" data-r="Shulchan Arukh, ${esc(CAT.sections[sec].sefaria)} ${esc(siman)}:${n.seif}" href="#">Se’if ${n.seif}</a> · ` : ''}<span class="he">${n.he}</span>${n.links.length ? `<br><span class="en" style="font-size:.8em">${n.links.map(r => `<a class="s" data-r="${esc(r)}" href="https://www.sefaria.org/${encodeURIComponent(r.replace(/ /g, '_'))}">${esc(r)}</a>`).join(' · ')}</span>` : ''}</p>`).join('');
-  $('#anSel').innerHTML = '<option value="">—</option>' + d.notes.map(n => `<option value="b${n.n}">Note ${n.n}</option>`).join('');
+  $('#anSel').innerHTML = `<option value="">${ANL[S.work] || 'Se’if'}</option>` + d.notes.map(n => `<option value="b${n.n}">Note ${n.n}</option>`).join('');
 }
 /* the Rambam's nosei keilim on one halachah (Raavad, Maggid Mishneh, Kesef Mishneh, Migdal Oz, Lechem Mishneh, Mishneh LaMelech, Ohr Sameach) */
 function mefHTML(notes, h, open) {
@@ -202,7 +200,7 @@ async function renderMT(sec, siman) {
       (t ? t.segs.map((s, i) => `<p${t.hit === i + 1 ? ' class="mt-hit"' : ''}><span class="num"><b>${i + 1} </b></span><span class="he">${s.he || ''}</span>${s.en ? `<span class="sep"> — </span><span class="en">${s.en}</span>` : ''}</p>` + mefHTML(t.notes, i + 1, false)).join('') : '') +
       (back.length ? `<p class="corr"><span class="en">Discussed in Aruch HaShulchan HeAtid: ${back.map(a => `<a href="#/read/${sec}/heatid/${siman}/${a}">${anchorLabel('heatid', a)}</a>`).join(' · ')}</span></p>` : ''); }));
   $('#text').innerHTML = blocks.join('');
-  $('#anSel').innerHTML = '<option value="">—</option>' + refs.map(r => `<option value="${esc(r)}">${esc(mtLabel(r))}</option>`).join('');
+  $('#anSel').innerHTML = `<option value="">${ANL[S.work] || 'Se’if'}</option>` + refs.map(r => `<option value="${esc(r)}">${esc(mtLabel(r))}</option>`).join('');
 }
 /* ---------------- sources: in-app, local packs, Sefaria ---------------- */
 function inApp(ref) {
@@ -345,7 +343,7 @@ function aboutView() {
   <p>Translations and notes © Akiva Publishing. Source texts keep their own licenses, shown under each source.</p></div>`;
 }
 /* ---------------- UI ---------------- */
-function applyLang() { const r = $('#reader'); if (!r) return; r.classList.remove('mode-he', 'mode-en'); if (S.lang !== 'both') r.classList.add('mode-' + S.lang); }
+function applyLang() { $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === S.lang)); const r = $('#reader'); if (!r) return; r.classList.remove('mode-he', 'mode-en'); if (S.lang !== 'both') r.classList.add('mode-' + S.lang); }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); }
 function setFont(d) { const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 20; const v = Math.max(15, Math.min(30, cur + d)); document.documentElement.style.setProperty('--fs', v + 'px'); store.set('fs', v); }
 document.addEventListener('click', e => {
@@ -360,6 +358,7 @@ document.addEventListener('click', e => {
   const sb = e.target.closest('[data-sec]'); if (sb) { S.sec = sb.dataset.sec; store.set('sec', S.sec); go('#/sec/' + S.sec); return; }
   const wk = e.target.closest('[data-work]'); if (wk) { const w = wk.dataset.work; const sec = CAT.order.find(k => SECTION_WORKS[k].includes(w) && Object.values(CAT.sections[k].simanim).some(x => x.w.includes(w)));
     const n = Object.keys(CAT.sections[sec].simanim).find(k => CAT.sections[sec].simanim[k].w.includes(w)); go(`#/read/${sec}/${w}/${n}`); return; }
+  const lb = e.target.closest('#langSeg button'); if (lb) { S.lang = lb.dataset.lang; store.set('lang', S.lang); applyLang(); return; }
   if (e.target.closest('#bmBtn')) toggleBookmark();
   if (e.target.closest('#smaller')) setFont(-1); if (e.target.closest('#larger')) setFont(1);
 });
@@ -372,8 +371,9 @@ $('#panelClose').onclick = closePanel; $('#noteClose').onclick = () => $('#noteM
 $('#noteModal').addEventListener('click', e => { if (e.target.id === 'noteModal') $('#noteModal').hidden = true; });
 $('#menuBtn').onclick = openSidebar; $('#scrim').onclick = closeSidebar;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#noteModal').hidden = true; closePanel(); } });
-$('#themeBtn').onclick = () => { const cur = document.documentElement.dataset.theme; const dark = cur === 'dark' || (cur !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', document.documentElement.dataset.theme); };
+function isDark() { const cur = document.documentElement.dataset.theme; return cur === 'dark' || (cur !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); }
+function themeIcon() { const d = isDark(); $('#themeBtn').textContent = d ? '☀' : '☾'; $('#themeBtn').title = d ? 'Day mode' : 'Night mode'; }
+$('#themeBtn').onclick = () => { document.documentElement.dataset.theme = isDark() ? 'light' : 'dark'; store.set('theme', document.documentElement.dataset.theme); themeIcon(); };
 // keep the se'if selector and the connections in step with scrolling
 let scrollT; window.addEventListener('scroll', () => { if (S.view !== 'read') return; clearTimeout(scrollT); scrollT = setTimeout(() => {
   const els = $$('#text [data-a]'); let cur = null; for (const el of els) { if (el.getBoundingClientRect().top < 140) cur = el.dataset.a; else break; }
@@ -388,7 +388,7 @@ window.addEventListener('online', offlineStatus); window.addEventListener('offli
 (async function init() {
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
   const fs = store.get('fs', null); if (fs) document.documentElement.style.setProperty('--fs', fs + 'px');
-  offlineStatus();
+  offlineStatus(); themeIcon(); applyLang();
   try { CAT = await getJSON('data/catalog.json'); } catch (e) { $('#view').innerHTML = '<div class="empty">The library could not be loaded. Check your connection and reload.</div>'; return; }
   if (!CAT.sections[S.sec]) S.sec = CAT.order[0];
   window.addEventListener('hashchange', route); route();

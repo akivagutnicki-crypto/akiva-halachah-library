@@ -295,3 +295,22 @@ details.full>summary{cursor:pointer;font-size:12.5px;color:var(--link)}
 .full-text [data-quoted]{background:var(--gold-soft);border-radius:6px}
 .full-text .he{font-family:var(--he);font-size:18px}
 .apx{font-size:10.5px;letter-spacing:.02em;text-transform:none;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 6px;margin-left:6px}
+
+/* top-right reading controls, always in view */
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.crumbs{min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.top-ctl select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;height:40px;padding:0 10px;font-size:14px;max-width:170px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);height:40px}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:0 11px;font-size:14px;cursor:pointer;font-family:var(--sans)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--green);color:var(--surface)}
+.seg button[data-lang="he"],.seg button[data-lang="both"]{font-family:var(--he),var(--sans)}
+#themeBtn{font-size:18px}
+@media (max-width:860px){
+  .top-actions{gap:5px}
+  .top-ctl select{height:34px;font-size:13px;max-width:104px;padding:0 6px}
+  .seg{height:34px}.seg button{padding:0 7px;font-size:12.5px}
+  #themeBtn{min-width:34px;height:34px;font-size:16px}
+  .toolbar{top:55px}
+}
+@media (max-width:600px){ .crumbs{display:none} .topbar{gap:6px} .seg.fs button{padding:0 6px} }

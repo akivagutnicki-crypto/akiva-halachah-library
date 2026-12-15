@@ -65,11 +65,10 @@ async function srcReader(pack, chunk, seg) {
   <div class="r-head"><div><div class="kick">${KIND[b.k].name}</div><h1>${esc(b.n)} · ${esc(L.en)}</h1><p class="r-sub" lang="he" dir="rtl" style="font-family:var(--he);font-size:22px">${esc(b.he)} · ${L.he}</p></div>
     <button class="icon-btn" id="srcBm" aria-label="Bookmark">${store.get('bookmarks', []).some(x => x.h === location.hash.split('/').slice(0, 4).join('/')) ? '★' : '☆'}</button></div>
   <div class="toolbar"><div class="pager tt-pager">${nav(ix - 1, '← ' + esc(ix > 0 ? chunkLabel(b, b.ch[ix - 1]).en : ''))}${nav(ix + 1, esc(ix < b.ch.length - 1 ? chunkLabel(b, b.ch[ix + 1]).en : '') + ' →')}</div>
-    <div class="controls"><select id="langSel" aria-label="Language"><option value="both">Hebrew + English</option><option value="he">Hebrew</option><option value="en">English</option></select>
-      <button class="icon-btn" id="smaller" aria-label="Smaller text">A−</button><button class="icon-btn" id="larger" aria-label="Larger text">A+</button></div></div>
+    </div>
   <div class="reader tt-reader" id="reader"><article class="text tt-text" id="text"><div class="loading">Loading…</div></article><aside class="side-col" id="sideCol"></aside></div>
   <div class="pager">${nav(ix - 1, '← ' + esc(ix > 0 ? chunkLabel(b, b.ch[ix - 1]).en : ''))}${nav(ix + 1, esc(ix < b.ch.length - 1 ? chunkLabel(b, b.ch[ix + 1]).en : '') + ' →')}</div>`;
-  $('#langSel').value = S.lang; applyLang();
+  applyLang();
   let T, X;
   try { [T, X] = await Promise.all([getJSON(`data/texts/${b.p}/${chunk}.json.gz`), getJSON(`data/x/${b.p}/${chunk}.json.gz`).catch(() => ({ c: {}, l: {}, h: [] }))]); }
   catch (e) { $('#text').innerHTML = `<div class="empty">Could not load this text (${esc(e.message)}). If you are offline, open it once online first.</div>`; return; }
@@ -87,6 +86,7 @@ async function srcReader(pack, chunk, seg) {
     const he = $(`#s${n} .heb`); if (!he) return; const W = new Map();
     for (const k of ids) for (let w = H[k][1]; w <= H[k][2]; w++) W.set(w, (W.get(w) || []).concat(k));
     markWords(he, W); });
+  $('#topCtl').innerHTML = `<select id="lineSel" aria-label="Line"><option value="">${b.k === 'rambam' ? 'Halachah' : 'Line'}</option>${T.s.map((x, i) => `<option value="${i + 1}">${b.k === 'rambam' ? gem(i + 1) : i + 1}</option>`).join('')}</select>`;
   srcSide();
   if (seg) { const el = $('#s' + seg); if (el) { el.classList.add('sel'); el.scrollIntoView({ block: 'center' }); } } else window.scrollTo(0, 0);
   rememberSrc(b, chunk, L);
@@ -209,3 +209,5 @@ async function loadFull(d) {
   } catch (err) { body.innerHTML = `<div class="empty">Could not load (${esc(err.message)}).</div>`; }
 }
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.full') && d.open) loadFull(d); }, true);
+
+document.addEventListener('change', e => { if (e.target.id === 'lineSel' && e.target.value) { const el = $('#s' + e.target.value); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('sel'); setTimeout(() => el.classList.remove('sel'), 1800); } } });
