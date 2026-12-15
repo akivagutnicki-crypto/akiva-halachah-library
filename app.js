@@ -408,3 +408,20 @@ window.addEventListener('online', offlineStatus); window.addEventListener('offli
   window.addEventListener('hashchange', route); route();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
+
+/* keep the se'fer tabs reachable: they follow the top bar, hide on scrolling down, return on scrolling up */
+(function () {
+  const setH = () => { const t = document.querySelector('.topbar'); if (t) document.documentElement.style.setProperty('--tbh', t.offsetHeight + 'px'); };
+  setH(); addEventListener('resize', setH); new ResizeObserver(setH).observe(document.querySelector('.topbar'));
+  let lastY = scrollY, acc = 0;
+  addEventListener('scroll', () => {
+    const tb = document.querySelector('#view .toolbar'); if (!tb) { lastY = scrollY; return; }
+    const y = scrollY, dy = y - lastY; lastY = y;
+    const top = tb.getBoundingClientRect().top, pinned = top <= (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh')) || 64) + 1;
+    tb.classList.toggle('stuck', pinned && y > 200);
+    if (y < 300) { tb.classList.remove('tuck'); acc = 0; return; }
+    acc = (Math.sign(dy) === Math.sign(acc) ? acc : 0) + dy;
+    if (acc > 40) tb.classList.add('tuck');
+    else if (acc < -12) tb.classList.remove('tuck');
+  }, { passive: true });
+})();
