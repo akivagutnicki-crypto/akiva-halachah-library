@@ -39,7 +39,7 @@ button{font:inherit;color:inherit}
 .sec-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .sec-switch button{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 6px;font-size:13px;cursor:pointer;text-align:center}
 .sec-switch button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-.siman-nav{display:flex;flex-direction:column;overflow:auto;max-height:38vh;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}
+.siman-nav{display:flex;flex-direction:column;overflow:auto;flex:1 1 0;min-height:320px;max-height:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}
 .siman-nav a{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:8px 6px;text-decoration:none;border-radius:8px}
 .siman-nav a:hover,.siman-nav a.on{background:color-mix(in srgb,var(--green) 8%,transparent)}
 .siman-nav .hn{font-family:var(--he);color:var(--ink2);font-size:17px;padding-top:2px}
@@ -314,3 +314,20 @@ details.full>summary{cursor:pointer;font-size:12.5px;color:var(--link)}
   .toolbar{top:55px}
 }
 @media (max-width:600px){ .crumbs{display:none} .topbar{gap:6px} .seg.fs button{padding:0 6px} }
+
+.siman-find{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:14px;margin:2px 0 8px;width:100%}
+.siman-nav a[hidden]{display:none}
+.siman-nav .hn{font-size:18px}.siman-nav .st{font-size:16px}.siman-nav .ss{font-size:13.5px}
+.side-foot{flex-shrink:0;padding-top:12px}
+@media (max-height:760px){.side-foot .motto-en{display:none}.side-foot .motto{font-size:20px}}
+.siman-nav{position:relative}
+/* give "Browse by siman" the room: compact top of the sidebar, the list fills the rest */
+.sidebar{overflow:hidden;padding-top:20px}
+.brand{margin-bottom:10px}
+.side-kicker{margin:10px 4px 5px}
+.side-nav a{padding:7px 12px;font-size:15px}
+.sec-switch button{padding:6px 6px}
+.siman-nav{min-height:240px}
+.side-foot{display:none}
+@media (max-width:860px){.sidebar{overflow:auto}}
+.siman-nav a{grid-template-columns:48px 1fr}

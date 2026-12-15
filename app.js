@@ -55,8 +55,12 @@ function sidebar() {
   $('#secSwitch').innerHTML = secs;
   const sm = CAT.sections[S.sec].simanim;
   $('#simanNav').innerHTML = Object.keys(sm).map(n => { const x = sm[n];
-    return `<a href="#/read/${S.sec}/${firstWork(S.sec, n)}/${n}" class="${String(S.siman) === n ? 'on' : ''}"><span class="hn">${esc(x.he || '')}</span><span><span class="st">${esc(label(S.sec, n))}</span><br><span class="ss">${esc(x.t || '')}</span></span></a>`; }).join('');
+    return `<a href="#/read/${S.sec}/${firstWork(S.sec, n)}/${n}" data-n="${n}" class="${String(S.siman) === n ? 'on' : ''}"><span class="hn">${esc(x.he || '')}</span><span><span class="st">${esc(label(S.sec, n))}</span><br><span class="ss">${esc(x.t || '')}</span></span></a>`; }).join('');
+  filterSimanim(); const on = $('#simanNav a.on'), nav = $('#simanNav'); if (on) nav.scrollTop = on.offsetTop - nav.clientHeight / 2;
 }
+function filterSimanim() { const q = ($('#simanFind')?.value || '').trim().toLowerCase(); $$('#simanNav a').forEach(a => { a.hidden = !!q && !(a.dataset.n === q || a.textContent.toLowerCase().includes(q)); }); }
+document.addEventListener('input', e => { if (e.target.id === 'simanFind') filterSimanim(); });
+document.addEventListener('keydown', e => { if (e.target.id === 'simanFind' && e.key === 'Enter') { const a = $$('#simanNav a').find(x => !x.hidden); if (a) { location.hash = a.getAttribute('href'); e.target.value = ''; filterSimanim(); } } });
 function label(sec, n) { return /^h\d+$/.test(n) ? 'Section ' + n.slice(1) : /^x\d+$/.test(n) ? 'Siman (unnumbered)' : 'Siman ' + n; }
 function firstWork(sec, n) { const w = CAT.sections[sec].simanim[n]?.w || []; return SECTION_WORKS[sec].find(k => w.includes(k)) || w[0] || 'sa'; }
 function openSidebar() { $('#sidebar').classList.add('open'); $('#scrim').classList.add('on'); }
