@@ -165,7 +165,7 @@ const PSTACK = []; let PCUR = null;
 const _openSource = openSource;
 openSource = async function (ref, opts = {}) {
   if (!opts.fromBack && PCUR && !$('#panel').hidden) PSTACK.push(PCUR);
-  PCUR = () => openSource(ref, { fromBack: true });
+  PCUR = () => openSource(ref, { fromBack: true, matched: opts.matched, ctx: opts.ctx });
   await _openSource(ref, opts);
   await toc().catch(() => {});
   const L = srcLoc(ref), tools = $('#panelTools');

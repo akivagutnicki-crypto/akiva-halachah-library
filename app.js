@@ -229,13 +229,16 @@ function inApp(ref) {
 }
 async function sourceText(ref) {
   // local pack: CAT.packs maps a title to its pack folder and chunking
-  const m = ref.match(/^(.*?) (\d+[ab]?)(?::(\d+))?(?::\d+)?(?:[-–].*)?$/);
+  const m = ref.match(/^(.*?) (\d+[ab]?)(?::(\d+))?(?::(\d+))?(?:[-–](?:(\d+[ab]?):)?(\d+))?/);
   if (m && CAT.packs) {
     const pk = CAT.packs[m[1]];
     if (pk) {
       const chunk = pk.t === 'hal' ? `${m[2]}-${m[3] || 1}` : m[2];
       const d = await getJSON(`data/texts/${pk.p}/${chunk}.json.gz`).catch(() => null);
-      if (d) return { segs: d.s.map((s, i) => ({ he: s[0], en: s[1] || '', n: i + 1 })), hit: pk.t === 'hal' ? null : (m[3] ? +m[3] : null), lic: d.l, src: 'local', notes: d.n || null };
+      // the line (Bavli, Rambam) or segment (Yerushalmi) the ref names, and the end of a range in the same unit
+      const h0 = pk.t === 'hal' ? (m[4] ? +m[4] : null) : (m[3] ? +m[3] : null);
+      let h1 = h0; if (h0 && m[6] && !m[5] && +m[6] >= h0) h1 = +m[6];
+      if (d) return { segs: d.s.map((s, i) => ({ he: s[0], en: s[1] || '', n: i + 1 })), hit: h0, hitEnd: h1, lic: d.l, src: 'local', notes: d.n || null };
     }
   }
   const u = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(ref)}?version=hebrew&version=english&return_format=text_only`;
@@ -266,7 +269,10 @@ async function openSource(ref, opts = {}) {
       PAGE_NOTES_PANEL = pg.notes;
     } else {
       const t = await sourceText(ref);
-      body.innerHTML = t.segs.map((s, i) => `<div class="seg ${t.hit === i + 1 ? 'hit' : ''}" ${t.hit === i + 1 ? 'id="hitSeg"' : ''}>${s.he ? `<div class="heb">${s.he}</div>` : ''}${s.en ? `<div class="eng">${s.en}</div>` : ''}${mefHTML(t.notes, i + 1, t.hit === i + 1)}</div>`).join('') +
+      let lo = t.hit, hi = t.hitEnd || t.hit, guess = !!(opts.matched && lo);
+      if (!lo && opts.ctx && t.segs.length > 1) { const g = bestSeg(t.segs, opts.ctx); if (g) { lo = hi = g; guess = true; } }
+      const inHit = i => lo && i + 1 >= lo && i + 1 <= hi;
+      body.innerHTML = t.segs.map((s, i) => `<div class="seg ${inHit(i) ? 'hit' : ''}" ${lo === i + 1 ? 'id="hitSeg"' : ''}>${lo === i + 1 && guess ? '<div class="hit-note">Closest match to the passage you came from</div>' : ''}${s.he ? `<div class="heb">${s.he}</div>` : ''}${s.en ? `<div class="eng">${s.en}</div>` : ''}${mefHTML(t.notes, i + 1, lo === i + 1)}</div>`).join('') +
         `<div class="lic">${t.src === 'local' ? 'From the library’s source files (Sefaria export). ' : ''}${esc(t.lic || '')}</div>`;
       const hit = $('#hitSeg'); if (hit) hit.scrollIntoView({ block: 'start' });
     }
@@ -275,11 +281,55 @@ async function openSource(ref, opts = {}) {
 let PAGE_NOTES_PANEL = null;
 /* a tapped source stays on this site: a place in one of the library's own works opens there in the reader;
    anything else (Gemara, Yerushalmi, Rambam, Mishnah, pasuk, meforshim) opens in the side panel */
-function follow(ref) {
+function follow(ref, ctx, matched) {
   $('#noteModal').hidden = true;
   const app = inApp(ref);
   if (app) { closePanel(); go(`#/read/${app.sec}/${app.w}/${app.siman}${app.a ? '/' + app.a : ''}`); return; }
-  openSource(ref);
+  openSource(ref, { ctx, matched });
+}
+/* "Rif (Chullin 3b)": the page is the Rif's own page, not the daf of the Bavli */
+function textBefore(a) {
+  const blk = a.closest('p, li, div') || a.parentElement; if (!blk) return '';
+  const r = document.createRange(); r.setStart(blk, 0); r.setEndBefore(a); return r.toString();
+}
+function rifRef(a) {
+  const ref = a.dataset.r; if (/^Rif /.test(ref)) return ref;
+  const m = ref.match(/^([A-Z][A-Za-z' ]+?) (\d+[ab])(?::\d+)?(?:[-–].*)?$/); if (!m || !CAT.packs || !CAT.packs[m[1]] || CAT.packs[m[1]].t !== 'daf') return ref;
+  const pre = textBefore(a).replace(/\s+/g, ' ').slice(-70);
+  const tail = m[1].split(' ').map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
+  const rx = new RegExp(`(?:\\bRif|\\bAlfasi|רִ?י[״"]?ף|רי"ף)\\s*(?:,\\s*)?\\(?\\s*(?:(?:Hilchos|Hilchot)\\s+\\S+\\s*,?\\s*)?(?:${tail}|${m[1].split(' ').pop()})?\\s*$`, 'i');
+  return rx.test(pre) ? `Rif ${m[1]} ${m[2]}` : ref;
+}
+/* the words around a link: its paragraph (or note), and the paragraph before when the link stands in a line of its own */
+function linkContext(a) {
+  const blk = a.closest('p, li, .note-body, #noteBody, .seg, div.mef-c') || a.parentElement; if (!blk) return null;
+  let he = [...blk.querySelectorAll('.he')].map(x => x.textContent).join(' '), en = [...blk.querySelectorAll('.en')].map(x => x.textContent).join(' ');
+  if (!he && !en) en = blk.textContent;
+  if (blk.matches('.em, .corr, .mef') || (he + en).length < 80) { let pv = blk.previousElementSibling, k = 0;
+    while (pv && k < 3) { if (!pv.matches('.em, .corr, .mef')) { he = [...pv.querySelectorAll('.he')].map(x => x.textContent).join(' ') + ' ' + he; en = [...pv.querySelectorAll('.en')].map(x => x.textContent).join(' ') + ' ' + en; if (!pv.querySelector('.he, .en')) en = pv.textContent + ' ' + en; break; } pv = pv.previousElementSibling; k++; } }
+  return { he, en };
+}
+/* the line of a daf / perek that a passage is talking about: shared Hebrew words in a run, and shared English content words */
+const HKEY = w => { w = w.replace(/[\u0591-\u05C7]/g, '').replace(/[^\u05D0-\u05EA]/g, '').replace(/[ךםןףץ]/g, c => 'כמנפצ'['ךםןףץ'.indexOf(c)]); if (w.length < 3) return null; return w[0] + w.slice(1).replace(/[וי]/g, ''); };
+const STOP = new Set('that this with from have which there their they them then than were when what where will would should could about into upon also even only some such other these those because since while after before being been does said says your said must shall here more most very well said rather like just each both many much made make takes take given give gives come comes came first second rule case cases'.split(' '));
+function bestSeg(segs, ctx) {
+  const strip = h => (h || '').replace(/<[^>]+>/g, ' ');
+  const ck = (ctx.he || '').split(/\s+/).map(HKEY).filter(Boolean);
+  const ew = t => (strip(t).toLowerCase().match(/[a-z][a-z'’]{3,}/g) || []).map(w => w.replace(/['’]s$/, '')).filter(w => !STOP.has(w));
+  const cw = new Set(ew(ctx.en));
+  const df = {}; const segW = segs.map(s => { const set = new Set(ew(s.en)); set.forEach(w => df[w] = (df[w] || 0) + 1); return set; });
+  const scores = segs.map((s, i) => {
+    let he = 0;
+    if (ck.length >= 3) { const sk = strip(s.he).split(/\s+/).map(HKEY).filter(Boolean); const pos = {};
+      for (let j = 0; j + 1 < sk.length; j++) (pos[sk[j] + ' ' + sk[j + 1]] = pos[sk[j] + ' ' + sk[j + 1]] || []).push(j);
+      for (let a = 0; a + 1 < ck.length; a++) for (const j of pos[ck[a] + ' ' + ck[a + 1]] || []) { let n = 2; while (a + n < ck.length && j + n < sk.length && ck[a + n] === sk[j + n]) n++; if (n > he) he = n; } }
+    let en = 0; segW[i].forEach(w => { if (cw.has(w)) en += Math.log(1 + segs.length / df[w]); });
+    return (he >= 3 ? he * 4 : 0) + en;
+  });
+  const order = scores.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
+  if (!order.length || order[0][0] < 4) return null;
+  if (order[1] && order[0][0] < order[1][0] * 1.15) return null;   // no clear winner: leave the whole unit unmarked
+  return order[0][1] + 1;
 }
 async function related(ref) {
   const body = $('#panelBody'); $('#relBox')?.remove(); body.insertAdjacentHTML('beforeend', '<div class="loading" id="relLoad">Loading connections…</div>'); $('#relLoad').scrollIntoView({ block: 'start' });
@@ -359,7 +409,7 @@ function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = fals
 function setFont(d) { const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 20; const v = Math.max(15, Math.min(30, cur + d)); document.documentElement.style.setProperty('--fs', v + 'px'); store.set('fs', v); }
 document.addEventListener('click', e => {
   const a = e.target.closest('a.s');
-  if (a && a.dataset.r) { e.preventDefault(); follow(a.dataset.r); return; }
+  if (a && a.dataset.r) { e.preventDefault(); follow(rifRef(a), linkContext(a), !!a.dataset.m); return; }
   const n = e.target.closest('sup.n');
   if (n) { const inPanel = n.closest('#panel'); openNote(n.dataset.n, inPanel ? PAGE_NOTES_PANEL : null); return; }
   const rb = e.target.closest('[data-ref]'); if (rb) { follow(rb.dataset.ref); return; }
