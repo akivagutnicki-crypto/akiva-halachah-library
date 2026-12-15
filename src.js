@@ -123,7 +123,7 @@ function srcSide() {
   if (lw.length) html += `<div><div class="kick">Connections of the whole ${b.k === 'bavli' ? 'amud' : 'unit'}</div>${linkGroups(lw)}</div>`;
   $('#sideCol').innerHTML = html;
 }
-function workLabel(e) { const [, , , w, sec, siman, a] = e; return `${WORKS[w]?.name || w} · ${WORK_SEC[sec] || sec} ${/^\d+$/.test(siman) ? siman : label(sec, siman)}${a ? ', ' + anchorLabel(w, a) : ''}`; }
+function workLabel(e) { const [, , , w, sec, siman, a] = e; return `${e[11] === 'd' ? 'Shulchan Aruch Digest' : (WORKS[w]?.name || w)} · ${WORK_SEC[sec] || sec} ${/^\d+$/.test(siman) ? siman : label(sec, siman)}${a ? ', ' + anchorLabel(w, a) : ''}`; }
 function libCard(e, i, short) {
   const [, , , w, sec, siman, a, he, en, note] = e;
   return `<a class="lib-card" data-i="${i}" href="#/read/${sec}/${w}/${siman}${a ? '/' + a : ''}"><span class="w">${esc(workLabel(e))}${note ? ' · note' : ''}</span>${he && !short ? `<span class="he" lang="he" dir="rtl">${esc(he)}</span>` : ''}${en && !short ? `<span class="en">${esc(en)}</span>` : ''}</a>`;
@@ -147,12 +147,14 @@ function srcConnections(n, focus) {
   let html = '';
   if (mine.length) html += `<div class="cx"><div class="cx-h">In the Halachah Library <span>${mine.length}</span></div>${mine.map(([e, i]) => {
     const quote = e[1] >= 0 ? quoteOf(n, e[1], e[2]) : '';
-    return `<div class="cx-lib ${focus && focus.includes(i) ? 'focus' : ''}">${libCard(e, i)}${quote ? `<div class="q">Quotes: <span lang="he" dir="rtl">${esc(quote)}</span></div>` : ''}</div>`; }).join('')}</div>`;
+    const what = e[9] ? 'note' : e[11] === 'd' ? 'digest of this se’if' : (e[6] ? anchorLabel(e[3], e[6]).toLowerCase() : 'siman opening');
+    return `<div class="cx-lib ${focus && focus.includes(i) ? 'focus' : ''}">${libCard(e, i)}${quote ? `<div class="q">Quotes the Gemara’s words: <span lang="he" dir="rtl">${esc(quote)}</span></div>` : ''}<details class="full" data-i="${i}"${focus && focus.includes(i) ? ' data-auto="1"' : ''}><summary>Read the full ${esc(what)}</summary><div class="full-body"><div class="loading">Loading…</div></div></details></div>`; }).join('')}</div>`;
   if (cm.length) html += `<div class="cx"><div class="cx-h">Meforshim <span>${cm.length}</span></div>${cm.map(([lab, ref, cs], j) => `<details class="mef"${j < 2 ? ' open' : ''}><summary>${esc(lab)}</summary><div class="mef-c"><a class="s mef-l" data-r="${esc(ref)}" href="#">${esc(lab)} · ${esc(ref.replace(/^.* on /, ''))}</a>${cs.map(c => `<p class="he">${c}</p>`).join('')}</div></details>`).join('')}</div>`;
   if (ln.length) html += `<div class="cx"><div class="cx-h">Connections <span>${ln.length}</span></div>${linkGroups(ln)}</div>`;
   if (!html) html = '<div class="empty">No connections are recorded for this line yet.</div>';
   html += `<div class="cx"><button class="chip" data-related="${esc(segRef(b, chunk, n))}">More connections from Sefaria</button></div>`;
   $('#panelBody').innerHTML = html; $('#panelBody').scrollTop = 0;
+  $$('#panelBody details.full[data-auto]').forEach(d => { d.open = true; loadFull(d); });
   PCUR = () => srcConnections(n, focus);
 }
 function quoteOf(n, w0, w1) { const he = $(`#s${n} .heb`); if (!he) return ''; return he.textContent.split(/\s+/).filter(Boolean).slice(w0, w1 + 1).join(' '); }
@@ -174,6 +176,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-pback]')) { const f = PSTACK.pop(); PCUR = null; if (f) f(); return; }
   if (S.view !== 'src' || !SRC) return;
   if (e.target.closest('a,button:not([data-conn])')) return;
+  if (e.target.closest('#panel')) return;
   const mk = e.target.closest('mark.hlx'); const seg = e.target.closest('.tseg'); const bc = e.target.closest('[data-conn]');
   if (bc) { srcConnections(+bc.dataset.conn); return; }
   if (seg && !window.getSelection().toString()) srcConnections(+seg.dataset.s, mk && mk.dataset.h ? mk.dataset.h.split(',').map(Number) : null);
@@ -183,3 +186,24 @@ document.addEventListener('click', e => { if (e.target.closest('#srcBm') && SRC)
   if (bm.some(x => x.h === h)) bm = bm.filter(x => x.h !== h); else bm.unshift({ h, t: `${KIND[SRC.b.k].name} · ${SRC.b.n} · ${chunkLabel(SRC.b, SRC.chunk).en}`, at: Date.now() });
   store.set('bookmarks', bm); $('#srcBm').textContent = bm.some(x => x.h === h) ? '★' : '☆'; toast(bm.some(x => x.h === h) ? 'Bookmarked' : 'Bookmark removed'); } });
 document.addEventListener('click', e => { if (e.target.closest('#panel .lib-card')) closePanel(); });
+
+/* the full passage behind a connection: the whole se'if (or digest of it), or the whole note, from the work's own page */
+async function loadFull(d) {
+  if (d.dataset.done) return; d.dataset.done = '1';
+  const e = (SRC.X.h || [])[+d.dataset.i]; const body = d.querySelector('.full-body');
+  try {
+    const pg = await getJSON(pageUrl(e[3], e[4], e[5]));
+    let html = '';
+    if (e[9]) html = pg.notes && pg.notes[e[10]] ? pg.notes[e[10]] : '';
+    else {
+      const B = pg.blocks; let i0 = e[6] ? B.findIndex(b => b.includes(`data-a="${e[6]}"`)) : 0; if (i0 < 0) i0 = 0;
+      let i1 = B.findIndex((b, j) => j > i0 && /data-a="/.test(b) && /^<p class="h2"|^<p data-a="/.test(b)); if (i1 < 0) i1 = B.length;
+      let part = B.slice(i0, i1).filter(b => !b.startsWith('<p class="em"') && !b.startsWith('<p class="corr"'));
+      if (part.length > 80) part = part.slice(0, 80);
+      html = part.map(b => b === B[e[10]] ? b.replace(/^<(p|div)/, '<$1 data-quoted="1"') : b).join('');
+    }
+    body.innerHTML = html ? `<div class="text full-text">${html}</div><a class="chip" href="#/read/${e[4]}/${e[3]}/${e[5]}${e[6] ? '/' + e[6] : ''}">Open in the reader ›</a>` : '<div class="empty">Not found on the page.</div>';
+    PAGE_NOTES_PANEL = pg.notes;
+  } catch (err) { body.innerHTML = `<div class="empty">Could not load (${esc(err.message)}).</div>`; }
+}
+document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.full') && d.open) loadFull(d); }, true);
