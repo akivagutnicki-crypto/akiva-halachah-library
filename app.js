@@ -380,7 +380,9 @@ document.addEventListener('change', e => {
 });
 $('#panelClose').onclick = closePanel; $('#noteClose').onclick = () => $('#noteModal').hidden = true;
 $('#noteModal').addEventListener('click', e => { if (e.target.id === 'noteModal') $('#noteModal').hidden = true; });
-$('#menuBtn').onclick = openSidebar; $('#scrim').onclick = closeSidebar;
+$('#menuBtn').onclick = () => { if (innerWidth > 860) { const off = $('#app').classList.toggle('nav-off'); store.set('navOff', off); $('#menuBtn').title = off ? 'Show the side menu' : 'Hide the side menu'; } else openSidebar(); };
+if (store.get('navOff', false)) $('#app').classList.add('nav-off');
+$('#menuBtn').title = $('#app').classList.contains('nav-off') ? 'Show the side menu' : 'Hide the side menu'; $('#scrim').onclick = closeSidebar;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#noteModal').hidden = true; closePanel(); } });
 function isDark() { const cur = document.documentElement.dataset.theme; return cur === 'dark' || (cur !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); }
 function themeIcon() { const d = isDark(); $('#themeBtn').textContent = d ? '☀' : '☾'; $('#themeBtn').title = d ? 'Day mode' : 'Night mode'; }

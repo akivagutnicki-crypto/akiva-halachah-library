@@ -333,3 +333,15 @@ details.full>summary{cursor:pointer;font-size:12.5px;color:var(--link)}
 .siman-nav a{grid-template-columns:48px 1fr}
 .top-ctl{display:flex;gap:6px}
 @media (max-width:600px){.top-ctl select{max-width:84px}.top-ctl #simSel,.top-ctl #chunkSel{max-width:92px}}
+
+/* desktop: the side menu can be hidden for a wider text; a narrower connections column */
+.reader{grid-template-columns:minmax(0,1fr) 250px;gap:28px}
+.side-col{font-size:14px}
+.side-col .conn a,.side-col .conn button{padding:9px 12px}
+@media (min-width:861px){
+  .menu-btn{display:inline-grid;place-items:center}
+  .app.nav-off{grid-template-columns:1fr}
+  .app.nav-off .sidebar{display:none}
+  .app.nav-off #view{max-width:1700px}
+}
+@media (min-width:1600px){.reader{grid-template-columns:minmax(0,1fr) 270px}}
