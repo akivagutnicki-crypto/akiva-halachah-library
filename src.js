@@ -142,7 +142,7 @@ function srcConnections(n, focus) {
   $('#panelKicker').textContent = 'Connections'; $('#panelTitle').textContent = segLabel(b, chunk, n);
   $('#panelTools').innerHTML = `${['both', 'he', 'en'].map(l => `<button class="chip ${l === (S.panelLang || 'both') ? 'on' : ''}" data-plang="${l}">${{ both: 'Hebrew + English', he: 'Hebrew', en: 'English' }[l]}</button>`).join('')}<a class="chip" href="https://www.sefaria.org/${encodeURIComponent(segRef(b, chunk, n).replace(/ /g, '_')).replace(/%3A/g, '.')}?lang=bi&with=all" target="_blank" rel="noopener">Open on Sefaria ↗</a>`;
   const mine = H.map((e, i) => [e, i]).filter(([e]) => e[0] === n);
-  if (focus) mine.sort((x, y) => (focus.includes(y[1]) ? 1 : 0) - (focus.includes(x[1]) ? 1 : 0));
+  mine.sort((x, y) => ((focus && focus.includes(y[1]) ? 2 : 0) + (y[0][1] >= 0 ? 1 : 0)) - ((focus && focus.includes(x[1]) ? 2 : 0) + (x[0][1] >= 0 ? 1 : 0)));
   const cm = C[n] || [], ln = X.l[n] || [];
   let html = '';
   if (mine.length) html += `<div class="cx"><div class="cx-h">In the Halachah Library <span>${mine.length}</span></div>${mine.map(([e, i]) => {
