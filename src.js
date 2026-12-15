@@ -86,7 +86,7 @@ async function srcReader(pack, chunk, seg) {
     const he = $(`#s${n} .heb`); if (!he) return; const W = new Map();
     for (const k of ids) for (let w = H[k][1]; w <= H[k][2]; w++) W.set(w, (W.get(w) || []).concat(k));
     markWords(he, W); });
-  $('#topCtl').innerHTML = `<select id="lineSel" aria-label="Line"><option value="">${b.k === 'rambam' ? 'Halachah' : 'Line'}</option>${T.s.map((x, i) => `<option value="${i + 1}">${b.k === 'rambam' ? gem(i + 1) : i + 1}</option>`).join('')}</select>`;
+  $('#topCtl').innerHTML = `<select id="chunkSel" aria-label="${b.k === 'bavli' ? 'Daf' : b.k === 'yerushalmi' ? 'Halachah' : 'Perek'}">${b.ch.map(c => `<option value="${c}" ${c === chunk ? 'selected' : ''}>${esc(chunkLabel(b, c).en)}</option>`).join('')}</select><select id="lineSel" aria-label="Line"><option value="">${b.k === 'rambam' ? 'Halachah' : 'Line'}</option>${T.s.map((x, i) => `<option value="${i + 1}">${b.k === 'rambam' ? gem(i + 1) : i + 1}</option>`).join('')}</select>`;
   srcSide();
   if (seg) { const el = $('#s' + seg); if (el) { el.classList.add('sel'); el.scrollIntoView({ block: 'center' }); } } else window.scrollTo(0, 0);
   rememberSrc(b, chunk, L);
@@ -211,3 +211,4 @@ async function loadFull(d) {
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.full') && d.open) loadFull(d); }, true);
 
 document.addEventListener('change', e => { if (e.target.id === 'lineSel' && e.target.value) { const el = $('#s' + e.target.value); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('sel'); setTimeout(() => el.classList.remove('sel'), 1800); } } });
+document.addEventListener('change', e => { if (e.target.id === 'chunkSel' && SRC) go(`#/t/${SRC.b.p}/${e.target.value}`); });
