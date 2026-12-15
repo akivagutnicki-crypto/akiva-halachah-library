@@ -241,12 +241,22 @@ async function sourceText(ref) {
       if (d) return { segs: d.s.map((s, i) => ({ he: s[0], en: s[1] || '', n: i + 1 })), hit: h0, hitEnd: h1, lic: d.l, src: 'local', notes: d.n || null };
     }
   }
-  const u = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(ref)}?version=hebrew&version=english&return_format=text_only`;
-  const d = await fetch(u).then(r => r.ok ? r.json() : Promise.reject(Error(r.status)));
+  // a single line: fetch its whole section and mark the line(s), so the quote is read in its place
+  let sec = ref, h0 = null, h1 = null;
+  const ms = ref.match(/^(.*\d[ab]?):(\d+)(?:-(\d+))?$/);
+  if (ms && /\d/.test(ms[1])) { sec = ms[1]; h0 = +ms[2]; h1 = ms[3] ? +ms[3] : h0; }
+  const u = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(sec)}?version=hebrew&version=english&return_format=text_only`;
+  let d = await fetch(u).then(r => r.ok ? r.json() : Promise.reject(Error(r.status)));
+  const nested = x => Array.isArray(x) && x.some(y => Array.isArray(y));
+  if (h0 && (d.versions || []).some(v => nested(v.text))) {          // the section is deeper than one level: show just the ref
+    d = await fetch(`https://www.sefaria.org/api/v3/texts/${encodeURIComponent(ref)}?version=hebrew&version=english&return_format=text_only`).then(r => r.ok ? r.json() : Promise.reject(Error(r.status))); h0 = h1 = null;
+  }
   const he = (d.versions || []).find(v => v.language === 'he'), en = (d.versions || []).find(v => v.language === 'en');
   const flat = x => Array.isArray(x) ? x.flat(Infinity) : (x ? [x] : []);
   const H = flat(he && he.text), E = flat(en && en.text);
-  return { segs: H.map((h, i) => ({ he: h, en: E[i] || '' })), hit: null, lic: [he && he.versionTitle, en && en.versionTitle].filter(Boolean).join(' · ') + ' (Sefaria)', src: 'sefaria' };
+  const n = Math.max(H.length, E.length);
+  if (h0 && h0 > n) { h0 = h1 = null; }
+  return { segs: Array.from({ length: n }, (_, i) => ({ he: H[i] || '', en: E[i] || '' })), hit: h0, hitEnd: h1, lic: [he && he.versionTitle, en && en.versionTitle].filter(Boolean).join(' · ') + ' (Sefaria)', src: 'sefaria' };
 }
 async function openSource(ref, opts = {}) {
   const P = $('#panel'); P.hidden = false; P.className = 'panel mode-' + (S.panelLang || 'both');
