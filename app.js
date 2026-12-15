@@ -139,7 +139,15 @@ async function renderPage(w, sec, siman) {
   // se'if selector from anchors
   const an = [...$('#text').querySelectorAll('[data-a]')].map(e => e.dataset.a);
   const seen = new Set(); const opts = an.filter(a => !seen.has(a) && seen.add(a));
-  $('#anSel').innerHTML = `<option value="">${ANL[S.work] || 'Se’if'}</option>` + opts.map(a => `<option value="${a}" ${a === S.anchor ? 'selected' : ''}>${anchorLabel(w, a)}</option>`).join('');
+  const opt = a => `<option value="${a}" ${a === S.anchor ? 'selected' : ''}>${anchorLabel(w, a)}${a[0] === 's' && (w === 'mb' || w === 'kh') ? ' — Shulchan Aruch' : ''}</option>`;
+  let html = `<option value="">${ANL[S.work] || 'Se’if'}</option>`;
+  if ((w === 'mb' || w === 'kh') && opts.some(a => a[0] !== 's')) {
+    // each se'if with its se'ifim katanim (Mishnah Berurah) or osios (Kaf HaChaim) under it
+    let grp = null;
+    for (const a of opts) { if (a[0] === 's') { if (grp) html += '</optgroup>'; html += `<optgroup label="${anchorLabel(w, a)}">` + opt(a); grp = a; } else { if (!grp) { html += '<optgroup label="—">'; grp = '-'; } html += opt(a); } }
+    if (grp) html += '</optgroup>';
+  } else html += opts.map(opt).join('');
+  $('#anSel').innerHTML = html;
 }
 function anchorLabel(w, a) {
   const n = a.slice(1);
