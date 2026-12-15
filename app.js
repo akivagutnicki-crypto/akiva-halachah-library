@@ -324,7 +324,7 @@ function bestSeg(segs, ctx) {
       for (let j = 0; j + 1 < sk.length; j++) (pos[sk[j] + ' ' + sk[j + 1]] = pos[sk[j] + ' ' + sk[j + 1]] || []).push(j);
       for (let a = 0; a + 1 < ck.length; a++) for (const j of pos[ck[a] + ' ' + ck[a + 1]] || []) { let n = 2; while (a + n < ck.length && j + n < sk.length && ck[a + n] === sk[j + n]) n++; if (n > he) he = n; } }
     let en = 0; segW[i].forEach(w => { if (cw.has(w)) en += Math.log(1 + segs.length / df[w]); });
-    return (he >= 3 ? he * 4 : 0) + en;
+    return he >= 4 ? he * 4 + en : 0;     // only a quoted Hebrew phrase (4+ words in a row) picks out a line
   });
   const order = scores.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
   if (!order.length || order[0][0] < 4) return null;
