@@ -300,20 +300,20 @@ details.full>summary{cursor:pointer;font-size:12.5px;color:var(--link)}
 .top-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
 .crumbs{min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .top-ctl select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;height:40px;padding:0 10px;font-size:14px;max-width:170px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);height:40px}
-.seg button{border:0;background:transparent;color:var(--ink2);padding:0 11px;font-size:14px;cursor:pointer;font-family:var(--sans)}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button.on{background:var(--green);color:var(--surface)}
-.seg button[data-lang="he"],.seg button[data-lang="both"]{font-family:var(--he),var(--sans)}
+.tgl{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);height:40px}
+.tgl button{border:0;background:transparent;color:var(--ink2);padding:0 11px;font-size:14px;cursor:pointer;font-family:var(--sans)}
+.tgl button+button{border-left:1px solid var(--line)}
+.tgl button.on{background:var(--green);color:var(--surface)}
+.tgl button[data-lang="he"],.tgl button[data-lang="both"]{font-family:var(--he),var(--sans)}
 #themeBtn{font-size:18px}
 @media (max-width:860px){
   .top-actions{gap:5px}
   .top-ctl select{height:34px;font-size:13px;max-width:104px;padding:0 6px}
-  .seg{height:34px}.seg button{padding:0 7px;font-size:12.5px}
+  .tgl{height:34px}.tgl button{padding:0 7px;font-size:12.5px}
   #themeBtn{min-width:34px;height:34px;font-size:16px}
   .toolbar{top:55px}
 }
-@media (max-width:600px){ .crumbs{display:none} .topbar{gap:6px} .seg.fs button{padding:0 6px} }
+@media (max-width:600px){ .crumbs{display:none} .topbar{gap:6px} .tgl.fs button{padding:0 6px} }
 
 .siman-find{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:14px;margin:2px 0 8px;width:100%}
 .siman-nav a[hidden]{display:none}
@@ -335,7 +335,7 @@ details.full>summary{cursor:pointer;font-size:12.5px;color:var(--link)}
 @media (max-width:600px){.top-ctl select{max-width:84px}.top-ctl #simSel,.top-ctl #chunkSel{max-width:92px}}
 
 /* desktop: the side menu can be hidden for a wider text; a narrower connections column */
-.reader{grid-template-columns:minmax(0,1fr) 250px;gap:28px}
+@media (min-width:1101px){.reader{grid-template-columns:minmax(0,1fr) 250px;gap:28px}}
 .side-col{font-size:14px}
 .side-col .conn a,.side-col .conn button{padding:9px 12px}
 @media (min-width:861px){
@@ -344,4 +344,20 @@ details.full>summary{cursor:pointer;font-size:12.5px;color:var(--link)}
   .app.nav-off .sidebar{display:none}
   .app.nav-off #view{max-width:1700px}
 }
-@media (min-width:1600px){.reader{grid-template-columns:minmax(0,1fr) 270px}}
+@media (min-width:1600px){.reader{grid-template-columns:minmax(0,1fr) 270px;gap:28px}}
+/* sources in the side panel: one halachah / line per block, numbered */
+.panel-body{counter-reset:seg}
+.panel-body .seg{counter-increment:seg;position:relative;padding:12px 4px 12px 30px;margin:0;border-bottom:1px solid var(--line)}
+.panel-body .seg::before{content:counter(seg);position:absolute;left:4px;top:14px;font:12px var(--sans);color:var(--muted)}
+.panel-body .seg .heb{line-height:1.85;text-align:justify}
+.panel-body .seg .eng{font-family:var(--serif);line-height:1.6;margin-top:6px}
+.panel-body .seg.hit{padding:12px 10px 12px 30px}
+.panel-body .seg details.mef{margin:10px 0 0}
+/* phones: the top bar on two rows, so nothing forces the page wider than the screen */
+@media (max-width:520px){
+  .topbar{flex-wrap:wrap;row-gap:6px;padding:8px 12px}
+  .top-actions{width:100%;justify-content:space-between;margin-left:0;gap:4px;flex-wrap:nowrap}
+  .top-ctl{flex:1;min-width:0;gap:4px}
+  .top-ctl select{flex:1;min-width:0;max-width:none}
+  .toolbar{position:static}
+}
