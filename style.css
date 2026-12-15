@@ -378,3 +378,5 @@ details.full>summary{cursor:pointer;font-size:12.5px;color:var(--link)}
 .panel-body .seg.hit{background:var(--gold-soft);border-radius:8px}
 .panel-body .seg.hit+.seg.hit{border-top:1px dashed color-mix(in srgb,var(--gold) 50%,transparent);border-radius:0}
 .hit-note{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.panel-body .seg.sefline{background:color-mix(in srgb,var(--green) 8%,transparent);border-left:3px solid var(--green);border-radius:6px}
+.hit-note.sl{color:var(--green)}

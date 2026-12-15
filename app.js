@@ -272,7 +272,8 @@ async function openSource(ref, opts = {}) {
       let lo = t.hit, hi = t.hitEnd || t.hit, guess = !!(opts.matched && lo);
       if (!lo && opts.ctx && t.segs.length > 1) { const g = bestSeg(t.segs, opts.ctx); if (g) { lo = hi = g; guess = true; } }
       const inHit = i => lo && i + 1 >= lo && i + 1 <= hi;
-      body.innerHTML = t.segs.map((s, i) => `<div class="seg ${inHit(i) ? 'hit' : ''}" ${lo === i + 1 ? 'id="hitSeg"' : ''}>${lo === i + 1 && guess ? '<div class="hit-note">Closest match to the passage you came from</div>' : ''}${s.he ? `<div class="heb">${s.he}</div>` : ''}${s.en ? `<div class="eng">${s.en}</div>` : ''}${mefHTML(t.notes, i + 1, lo === i + 1)}</div>`).join('') +
+      const sl = !lo && opts.sl ? new Set(opts.sl.lines) : null, slFirst = sl ? Math.min(...sl) : 0;
+      body.innerHTML = t.segs.map((s, i) => `<div class="seg ${inHit(i) ? 'hit' : ''} ${sl && sl.has(i + 1) ? 'sefline' : ''}" ${lo === i + 1 || slFirst === i + 1 ? 'id="hitSeg"' : ''}>${lo === i + 1 && guess ? '<div class="hit-note">Exact line, found from the quote in the footnote</div>' : ''}${sl && sl.has(i + 1) ? `<div class="hit-note sl">Sefaria links this line to ${esc(opts.sl.label || 'this se’if')}</div>` : ''}${s.he ? `<div class="heb">${s.he}</div>` : ''}${s.en ? `<div class="eng">${s.en}</div>` : ''}${mefHTML(t.notes, i + 1, lo === i + 1)}</div>`).join('') +
         `<div class="lic">${t.src === 'local' ? 'From the library’s source files (Sefaria export). ' : ''}${esc(t.lic || '')}</div>`;
       const hit = $('#hitSeg'); if (hit) hit.scrollIntoView({ block: 'start' });
     }
@@ -281,11 +282,11 @@ async function openSource(ref, opts = {}) {
 let PAGE_NOTES_PANEL = null;
 /* a tapped source stays on this site: a place in one of the library's own works opens there in the reader;
    anything else (Gemara, Yerushalmi, Rambam, Mishnah, pasuk, meforshim) opens in the side panel */
-function follow(ref, ctx, matched) {
+function follow(ref, ctx, matched, sl) {
   $('#noteModal').hidden = true;
   const app = inApp(ref);
   if (app) { closePanel(); go(`#/read/${app.sec}/${app.w}/${app.siman}${app.a ? '/' + app.a : ''}`); return; }
-  openSource(ref, { ctx, matched });
+  openSource(ref, { ctx, matched, sl });
 }
 /* "Rif (Chullin 3b)": the page is the Rif's own page, not the daf of the Bavli */
 function textBefore(a) {
@@ -409,7 +410,7 @@ function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = fals
 function setFont(d) { const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 20; const v = Math.max(15, Math.min(30, cur + d)); document.documentElement.style.setProperty('--fs', v + 'px'); store.set('fs', v); }
 document.addEventListener('click', e => {
   const a = e.target.closest('a.s');
-  if (a && a.dataset.r) { e.preventDefault(); follow(rifRef(a), linkContext(a), !!a.dataset.m); return; }
+  if (a && a.dataset.r) { e.preventDefault(); follow(rifRef(a), linkContext(a), !!a.dataset.m, a.dataset.h ? { lines: a.dataset.h.split(',').map(Number), label: a.dataset.hk || '' } : null); return; }
   const n = e.target.closest('sup.n');
   if (n) { const inPanel = n.closest('#panel'); openNote(n.dataset.n, inPanel ? PAGE_NOTES_PANEL : null); return; }
   const rb = e.target.closest('[data-ref]'); if (rb) { follow(rb.dataset.ref); return; }
