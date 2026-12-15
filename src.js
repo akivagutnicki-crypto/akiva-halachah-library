@@ -120,6 +120,8 @@ function srcSide() {
   const lw = X.l['0'] || [];
   let html = `<div><div class="kick">How to read</div><p class="conn-desc">Tap any line for its meforshim and connections. <mark class="hlx">Marked words</mark> are quoted in the library’s works: tap them to see where.</p></div>`;
   if (whole.length) html += `<div><div class="kick">Cited on this ${b.k === 'bavli' ? 'amud' : b.k === 'yerushalmi' ? 'halachah' : 'perek'}</div><div class="conn">${whole.slice(0, 30).map(([e, i]) => libCard(e, i, true)).join('')}</div>${whole.length > 30 ? `<p class="conn-desc">+${whole.length - 30} more</p>` : ''}</div>`;
+  const c0 = SRC.C['0'] || [];
+  if (c0.length) html += `<div><div class="kick">Meforshim on the ${b.k === 'bavli' ? 'amud' : 'unit'} (not tied to one line)</div>${c0.map(([lab, ref, cs]) => `<details class="mef"><summary>${esc(lab)} · ${cs.length}</summary><div class="mef-c"><a class="s mef-l" data-r="${esc(ref)}" href="#">${esc(lab)}</a>${cs.map(c => `<p class="he">${c}</p>`).join('')}</div></details>`).join('')}</div>`;
   if (lw.length) html += `<div><div class="kick">Connections of the whole ${b.k === 'bavli' ? 'amud' : 'unit'}</div>${linkGroups(lw)}</div>`;
   $('#sideCol').innerHTML = html;
 }
