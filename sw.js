@@ -1,12 +1,12 @@
 /* Offline: the app shell is cached on install; every page, note file and source you open is kept for offline reading. */
-const V = 'hl-v23';
+const V = 'hl-v24';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'src.js', 'data/toc.json', 'manifest.webmanifest', 'icons/icon-192.png', 'data/catalog.json', 'data/mafteach/index.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== V + '-data').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  if (u.origin === location.origin && (u.pathname.includes('/data/conn/') || u.pathname.includes('/data/pages/ah-'))) {
+  if (u.origin === location.origin && (u.pathname.includes('/data/conn/') || u.pathname.includes('/data/pages/ah-') || u.pathname.includes('/data/pages/harav-'))) {
     // the links between the works, and the Aruch HaShulchan "Corresponds to" notes, are still being corrected: fetch them fresh, keep a copy for offline reading
     e.respondWith(caches.open(V + '-data').then(c => fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => c.match(e.request))));
     return;
