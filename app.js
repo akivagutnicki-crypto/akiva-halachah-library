@@ -61,7 +61,7 @@ function sidebar() {
 function filterSimanim() { const q = ($('#simanFind')?.value || '').trim().toLowerCase(); $$('#simanNav a').forEach(a => { a.hidden = !!q && !(a.dataset.n === q || a.textContent.toLowerCase().includes(q)); }); }
 document.addEventListener('input', e => { if (e.target.id === 'simanFind') filterSimanim(); });
 document.addEventListener('keydown', e => { if (e.target.id === 'simanFind' && e.key === 'Enter') { const a = $$('#simanNav a').find(x => !x.hidden); if (a) { location.hash = a.getAttribute('href'); e.target.value = ''; filterSimanim(); } } });
-function label(sec, n) { return /^h\d+$/.test(n) ? 'Section ' + n.slice(1) : /^x\d+$/.test(n) ? 'Siman (unnumbered)' : 'Siman ' + n; }
+function label(sec, n) { const m = CAT && CAT.sections[sec] && CAT.sections[sec].simanim[n]; if (m && m.lab) return m.lab; return /^h\d+$/.test(n) ? 'Section ' + n.slice(1) : /^x\d+$/.test(n) ? 'Siman (unnumbered)' : 'Siman ' + n; }
 function firstWork(sec, n) { const w = CAT.sections[sec].simanim[n]?.w || []; return SECTION_WORKS[sec].find(k => w.includes(k)) || w[0] || 'sa'; }
 function openSidebar() { $('#sidebar').classList.add('open'); $('#scrim').classList.add('on'); }
 function closeSidebar() { $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('on'); }
@@ -111,7 +111,7 @@ async function reader(sec, w, siman, anchor) {
   const keys = Object.keys(secD.simanim), ix = keys.indexOf(siman);
   $('#view').innerHTML = `
   <a class="back" href="#/">← All simanim</a>
-  <div class="r-head"><div><div class="kick">${esc(secD.name)} · ${esc(WORKS[w].name)}</div><h1>${esc(label(sec, siman))}${meta.t ? ' · ' + esc(meta.t) : ''}</h1>${meta.he ? `<p class="r-sub" lang="he" dir="rtl" style="font-family:var(--he);font-size:20px">${esc(meta.heT || '')}</p>` : ''}</div>
+  <div class="r-head"><div><div class="kick">${esc(secD.name)} · ${esc(WORKS[w].name)}</div><h1>${meta.lab ? esc(meta.t || meta.lab) : esc(label(sec, siman)) + (meta.t ? ' · ' + esc(meta.t) : '')}</h1>${meta.he ? `<p class="r-sub" lang="he" dir="rtl" style="font-family:var(--he);font-size:20px">${esc(meta.heT || '')}</p>` : ''}</div>
     <button class="icon-btn" id="bmBtn" aria-label="Bookmark">${isBookmarked() ? '★' : '☆'}</button></div>
   <div class="toolbar"><div class="tabs" role="tablist">${tabs}</div>
     <div class="controls">
@@ -149,8 +149,11 @@ async function renderPage(w, sec, siman) {
   } else html += opts.map(opt).join('');
   $('#anSel').innerHTML = html;
 }
-function anchorLabel(w, a) {
+function anchorLabel(w, a, sec = S.sec, siman = S.siman) {
   const n = a.slice(1);
+  // the Shulchan Aruch HaRav's own sections (Talmud Torah, Birchos HaNehenin, Piskei HaSiddur) count halachos or named sections
+  const m = w === 'harav' && CAT && CAT.sections[sec] && CAT.sections[sec].simanim[siman];
+  if (m && m.al) { if (m.al === 'Section') return (m.an && m.an[a]) || 'Section ' + n; return (m.al === 'Se’if' ? 'Se’if' : m.al) + ' ' + n; }
   if (a[0] === 'k') return 'S.K. ' + n; if (a[0] === 'o') return 'Os ' + n;
   if (w === 'heatid') return 'Se’if ' + n; return 'Se’if ' + n;
 }
@@ -219,8 +222,10 @@ async function renderSide(sec, w, siman) {
   if (C && cur) {
     // find the group (keyed by the Shulchan Aruch se'if, or by the HeAtid se'if) that holds this work's anchor
     const groups = Object.entries(C.groups || {}).filter(([, g]) => (g[w] || []).includes(cur));
-    const items = [];
+    const items = [], xr = [];
     for (const [key, g] of groups) for (const [ow, list] of Object.entries(g)) {
+      if (ow === 'xr') { for (const x of list) xr.push(x); continue; }
+      if (!WORKS[ow]) continue;
       if (ow === w && list.includes(cur) && list.length === 1) continue;
       for (const a of list) if (!(ow === w && a === cur)) items.push([ow, a, key]);
     }
@@ -228,6 +233,9 @@ async function renderSide(sec, w, siman) {
     if (uniq.length) html += `<div><div class="kick">Continue the discussion</div><p class="conn-desc">${w === 'mt' ? esc(mtLabel(cur)) + ' is discussed' : 'This ' + anchorLabel(w, cur).toLowerCase()} in the other works.</p><div class="conn">${uniq.slice(0, 18).map(([ow, a]) => ow === 'mt'
       ? `<button data-ref="${esc(a)}"><span class="cw">Rambam</span>${esc(mtLabel(a))}</button>`
       : `<a href="#/read/${sec}/${ow}/${siman}/${a}"><span class="cw">${esc(WORKS[ow].name)}</span>${anchorLabel(ow, a)} ↗</a>`).join('')}</div></div>`;
+    // the same halachah in another siman or section: the Shulchan Aruch HaRav's Talmud Torah, Birchos HaNehenin and Piskei HaSiddur, and the Shulchan Aruch se'ifim they belong to
+    const xs = [...new Set(xr)].map(x => x.split('|')).filter(([w2, s2, n2]) => WORKS[w2] && CAT.sections[s2] && CAT.sections[s2].simanim[n2]);
+    if (xs.length) html += `<div><div class="kick">Also discussed in</div><p class="conn-desc">The same halachah elsewhere in the library.</p><div class="conn">${xs.slice(0, 18).map(([w2, s2, n2, a2]) => `<a href="#/read/${s2}/${w2}/${n2}/${a2}"><span class="cw">${esc(WORKS[w2].name)}</span>${esc(xrLabel(w2, s2, n2, a2))} ↗</a>`).join('')}</div></div>`;
   }
   // the Gemara, Yerushalmi and Rambam behind this se'if (Sefaria's links), each opening in the Talmud & Rambam readers
   const SR = await getJSON(`data/srcs/${sec}-${siman}.json.gz`).catch(() => null);
@@ -239,6 +247,9 @@ async function renderSide(sec, w, siman) {
     <p class="conn-desc"><a href="#/mafteach">Find a daf, a Rambam or a pasuk in the Mafteach ↗</a></p></div>`;
   side.innerHTML = html;
 }
+const SEC_AB = { oc: 'OC', yd: 'YD', eh: 'EH', cm: 'CM' };
+function xrLabel(w, sec, siman, a) { const m = CAT.sections[sec].simanim[siman];
+  return (m && m.lab ? (m.sl || m.lab) : (SEC_AB[sec] || CAT.sections[sec].short) + ' ' + siman) + ', ' + anchorLabel(w, a, sec, siman); }
 function mtLabel(r) { const m = r.match(/^Mishneh Torah, (.+?) (\d+):(\d+)/); return m ? `Hilchos ${CAT.mt[m[1]] || m[1]} ${m[2]}:${m[3]}` : r; }
 /* Be'er HaGolah tab */
 async function renderBH(sec, siman) {
