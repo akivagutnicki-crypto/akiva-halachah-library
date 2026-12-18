@@ -154,9 +154,61 @@ function anchorLabel(w, a) {
   if (a[0] === 'k') return 'S.K. ' + n; if (a[0] === 'o') return 'Os ' + n;
   if (w === 'heatid') return 'Se’if ' + n; return 'Se’if ' + n;
 }
+let JUMP_Y = null;
 function jump(a) {
   const el = $('#text').querySelector(`[data-a="${CSS.escape(a)}"]`);
-  if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2300); $('#anSel').value = a; S.anchor = a; renderSide(S.sec, S.work, S.siman); }
+  if (el) { el.scrollIntoView({ block: 'start' }); JUMP_Y = scrollY; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2300); $('#anSel').value = a; S.anchor = a; renderSide(S.sec, S.work, S.siman); }
+  else if (S.anchor === a) { S.anchor = null; history.replaceState(null, '', `#/read/${S.sec}/${S.work}/${S.siman}`); window.scrollTo(0, 0); renderSide(S.sec, S.work, S.siman); }
+}
+/* switching tabs keeps the reader on the same se'if: the place in view is matched, through the Shulchan Aruch se'if, to the same place in the other work */
+const SAME_NUM = new Set(['sa', 'harav', 'kh', 'mb']);
+const anNum = a => /^[sb]\d+$/.test(a || '') ? +a.slice(1) : null;
+async function switchTab(to) {
+  const { sec, siman, work: from } = S; let a = null;
+  if (S.anchor && to !== from) a = await mapAnchor(sec, siman, from, S.anchor, to).catch(() => null);
+  go(`#/read/${sec}/${to}/${siman}` + (a ? '/' + encodeURIComponent(a) : ''));
+}
+// the Shulchan Aruch se'if (or, in the HeAtid sections, the HeAtid se'if) that a place in a work belongs to
+function groupKey(groups, from, cur, order) {
+  const keysOf = a => Object.keys(groups).filter(k => (groups[k][from] || []).includes(a));
+  if (from === 'sa' || from === 'heatid') return groups[cur] || !Object.keys(groups).length ? cur : (keysOf(cur)[0] || cur);
+  if (from === 'bh') return null;
+  // Kaf HaChaim osios and Mishnah Berurah se'ifim katanim sit under the Shulchan Aruch se'if they comment on
+  if ((from === 'kh' || from === 'mb') && cur[0] !== 's') { const i = order.indexOf(cur); for (let j = i; j >= 0; j--) if (order[j][0] === 's') return order[j]; }
+  const pick = a => { const ks = keysOf(a); if (!ks.length) return null;
+    if (SAME_NUM.has(from) && ks.includes(a)) return a;
+    return ks.sort((x, y) => (anNum(x) ?? 1e9) - (anNum(y) ?? 1e9))[0]; };
+  let k = pick(cur); if (k) return k;
+  if (SAME_NUM.has(from) && /^s\d+$/.test(cur)) return cur;
+  // a se'if that the connections do not list: the nearest one before it that they do, else after it
+  const i = order.indexOf(cur);
+  for (let j = i - 1; j >= 0; j--) if ((k = pick(order[j]))) return k;
+  return null;
+}
+async function mapAnchor(sec, siman, from, cur, to) {
+  const C = await connFor(sec, siman); const groups = (C && C.groups) || {};
+  const order = [...$$('#text [data-a]')].map(e => e.dataset.a);
+  let key;
+  if (from === 'bh') { const d = await getJSON(`data/bh/${sec}-${siman}.json.gz`); const n = d.notes.find(x => 'b' + x.n === cur); key = n && n.seif ? 's' + n.seif : null; }
+  else if (from === 'mt') key = Object.keys(groups).find(k => (groups[k].mt || []).includes(cur)) || null;
+  else key = groupKey(groups, from, cur, order);
+  if (!key) return null;
+  if (to === 'sa' || to === 'heatid') return key;
+  if (to === 'bh') { const d = await getJSON(`data/bh/${sec}-${siman}.json.gz`).catch(() => null); const n = d && d.notes.find(x => 's' + x.seif === key); return n ? 'b' + n.n : null; }
+  const g = groups[key] || {}, list = g[to] || [];
+  if (SAME_NUM.has(to) && (list.includes(key) || (!list.length && !groups[key]))) return key;
+  if (list.length) return list.filter(a => a[0] === 's').sort((x, y) => anNum(x) - anNum(y))[0] || list[0];
+  // no se'if of this work is linked to it: if exactly one se'if lies between its neighbours' se'ifim, that is the one
+  const kn = anNum(key); if (kn == null) return null;
+  const nums = k => ((groups[k] || {})[to] || []).map(anNum).filter(n => n != null);
+  const ks = Object.keys(groups).filter(k => anNum(k) != null && nums(k).length).sort((x, y) => anNum(x) - anNum(y));
+  const prev = ks.filter(k => anNum(k) < kn).pop(), next = ks.find(k => anNum(k) > kn);
+  const lo = prev ? Math.max(...nums(prev)) : null, hi = next ? Math.min(...nums(next)) : null;
+  // the se'if right after the discussion of the se'if before it, when no Shulchan Aruch se'if claims it and it comes before the next one's
+  const linked = new Set(ks.flatMap(nums));
+  if (lo != null && hi != null && hi - lo >= 2 && !linked.has(lo + 1)) return 's' + (lo + 1);
+  // otherwise the discussion of the se'if before it
+  return lo != null ? 's' + lo : null;
 }
 /* connections for the se'if in view */
 async function connFor(sec, siman) { try { return await getJSON(`data/conn/${sec}-${siman}.json.gz`); } catch { return null; } }
@@ -426,7 +478,7 @@ document.addEventListener('click', e => {
   const rb = e.target.closest('[data-ref]'); if (rb) { follow(rb.dataset.ref); return; }
   const rel = e.target.closest('[data-related]'); if (rel) { related(rel.dataset.related); return; }
   const pl = e.target.closest('[data-plang]'); if (pl) { S.panelLang = pl.dataset.plang; $('#panel').className = 'panel mode-' + S.panelLang; $$('[data-plang]').forEach(b => b.classList.toggle('on', b === pl)); return; }
-  const t = e.target.closest('.tab'); if (t && !t.disabled) { go(`#/read/${S.sec}/${t.dataset.tab}/${S.siman}`); return; }
+  const t = e.target.closest('.tab'); if (t && !t.disabled) { switchTab(t.dataset.tab); return; }
   const sb = e.target.closest('[data-sec]'); if (sb) { S.sec = sb.dataset.sec; store.set('sec', S.sec); go('#/sec/' + S.sec); return; }
   const wk = e.target.closest('[data-work]'); if (wk) { const w = wk.dataset.work; const sec = CAT.order.find(k => SECTION_WORKS[k].includes(w) && Object.values(CAT.sections[k].simanim).some(x => x.w.includes(w)));
     const n = Object.keys(CAT.sections[sec].simanim).find(k => CAT.sections[sec].simanim[k].w.includes(w)); go(`#/read/${sec}/${w}/${n}`); return; }
@@ -451,7 +503,11 @@ function themeIcon() { const d = isDark(); $('#themeBtn').textContent = d ? '☀
 $('#themeBtn').onclick = () => { document.documentElement.dataset.theme = isDark() ? 'light' : 'dark'; store.set('theme', document.documentElement.dataset.theme); themeIcon(); };
 // keep the se'if selector and the connections in step with scrolling
 let scrollT; window.addEventListener('scroll', () => { if (S.view !== 'read') return; clearTimeout(scrollT); scrollT = setTimeout(() => {
-  const els = $$('#text [data-a]'); let cur = null; for (const el of els) { if (el.getBoundingClientRect().top < 140) cur = el.dataset.a; else break; }
+  if (JUMP_Y != null && Math.abs(scrollY - JUMP_Y) < 8) return; JUMP_Y = null;
+  // the place in view: the last heading above a line a quarter of the way down the part of the screen the bars leave free
+  let top = 0; for (const b of $$('.topbar, #view .toolbar')) { const r = b.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight / 2 && getComputedStyle(b).visibility !== 'hidden') top = Math.max(top, r.bottom); }
+  const line = top + Math.max(60, (innerHeight - top) * 0.25);
+  const els = $$('#text [data-a]'); let cur = null; for (const el of els) { if (el.getBoundingClientRect().top < line) cur = el.dataset.a; else break; }
   if (cur && cur !== S.anchor) { S.anchor = cur; const sel = $('#anSel'); if (sel) sel.value = cur; history.replaceState(null, '', `#/read/${S.sec}/${S.work}/${S.siman}/${cur}`); renderSide(S.sec, S.work, S.siman); remember(); } }, 250); }, { passive: true });
 /* ---------------- PWA ---------------- */
 let deferred = null;
