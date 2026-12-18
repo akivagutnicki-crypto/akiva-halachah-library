@@ -6,8 +6,8 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  if (u.origin === location.origin && u.pathname.includes('/data/conn/')) {
-    // the links between the works are still being filled in: fetch them fresh, keep a copy for offline reading
+  if (u.origin === location.origin && (u.pathname.includes('/data/conn/') || u.pathname.includes('/data/pages/ah-'))) {
+    // the links between the works, and the Aruch HaShulchan "Corresponds to" notes, are still being corrected: fetch them fresh, keep a copy for offline reading
     e.respondWith(caches.open(V + '-data').then(c => fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => c.match(e.request))));
     return;
   }
