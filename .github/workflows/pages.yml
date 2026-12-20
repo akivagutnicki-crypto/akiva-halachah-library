@@ -15,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Build the search index the Shas & Halachah connector reads
+        run: python3 tools/build_search.py
       - uses: actions/upload-pages-artifact@v3
         with: {path: .}
       - id: d
