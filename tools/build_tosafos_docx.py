@@ -54,7 +54,7 @@ for k, (plain, h) in enumerate(P):
     if m: cur_a = m.group(1); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
     nxt = P[k + 1][0] if k + 1 < len(P) else ''
-    if HEB.match(plain) and nxt.startswith('Summary of the Tosafos') and ' — ' in plain:
+    if HEB.match(plain) and nxt.startswith(('Summary of the Tosafos', 'Gemara Intro')) and ' — ' in plain:
         he, _, en = h.partition(' — ')
         gl = re.search(r'data-r="[^"]* (\d+[ab]):(\d+)', he)
         cur = {'gl': (gl.group(1), int(gl.group(2))) if gl else None, 'h': re.sub(r'<[^>]+>', '', strip_fn(he)), 'e': html.unescape(re.sub(r'<[^>]+>', '', strip_fn(en))), 'fn': fn_ids(h), 's': []}
@@ -89,6 +89,8 @@ E = next(e for e in idx['editions'] if e['e'] == ED)
 title = 'Tosafot on ' + next(b['t'] for b in json.load(open('data/toc.json')) if b['p'] == E['p'] and b['k'] == 'bavli')
 key3 = lambda s: [w.replace('ו', '').replace('י', '') for w in (letters(NIK.sub('', x).translate(FIN)) for x in html.unescape(re.sub(r'<[^>]+>', '', s)).split()) if w][:3]
 stats = {'dibburim': 0, 'ref_matched': 0, 'placed': 0, 'marked': 0, 'notes': 0, 'linked': 0}
+total = sum(len(v) for v in amudim.values())
+if total < 0.8 * E['dhs']: sys.exit(f'only {total} dibburim found (the earlier edition has {E["dhs"]}); nothing changed')
 for f in Path(f'data/tos/{ED}').glob('*.json.gz'): f.unlink()
 out_amudim = []
 for a in sorted(amudim, key=lambda x: (int(x[:-1]), x[-1])):
