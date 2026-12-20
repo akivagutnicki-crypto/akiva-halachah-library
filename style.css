@@ -415,3 +415,4 @@ mark.hlx mark.tosm,mark.tosm mark.hlx{border-bottom-color:#3f6db3}
 #tosDock [lang=he]{font-family:var(--he);font-size:15px}
 body:has(#tosDock:not([hidden])) .main{padding-bottom:72px}
 @media (max-height:500px){#tosDock{padding:5px 8px;bottom:6px}}
+.text p.corr.tos-sum{border-left-color:#3f6db3}

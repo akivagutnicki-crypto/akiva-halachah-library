@@ -22,11 +22,12 @@ function dibburHTML(ed, F, i, opts = {}) {
   let h = `<div class="tdib" id="d${i + 1}" data-i="${i}">
    <p class="h2 tos-dh" data-a="d${i + 1}"><span class="num"><b>[${i + 1}] </b></span><span class="he">${d.h}</span><span class="sep"> — </span><span class="en"><b>${esc(d.e)}</b></span></p>
    <div class="tos-meta"><span class="tos-ref">${esc(d.r)}</span>${opts.reader === false ? `<a class="chip" href="#/tosafos/${ed}/${F.a}/${i + 1}">Open in the ${e.k === 'ran' ? 'Ran' : 'Tosafos'} reader ›</a>` : ''}${gl}</div>`;
+  const H = F.html ? (x => x) : esc;   // newer editions carry their notes and English as HTML (links, note marks)
   for (const [type, note, ph] of d.s) {
-    if (note || type) h += `<p class="corr"><span class="en"><i><b>${esc(sectName(type))}</b></i></span>${note ? `<span class="sep"> — </span><span class="en">${esc(note)}</span>` : ''}</p>`;
-    if (ph.length) h += `<p>${ph.map(([he, en, fn]) => `<span class="he">${esc(he)}</span><span class="sep"> — </span><span class="en"><b>${esc(en)}</b>${fn.map(k => `<sup class="n tn" data-n="${k}">${k}</sup>`).join('')} </span>`).join('')}</p>`;
+    if (note || type) h += `<p class="corr${/^summary/i.test(type) ? ' tos-sum' : ''}"><span class="en"><i><b>${esc(F.html ? type : sectName(type))}</b></i></span>${note ? `<span class="sep"> — </span><span class="en">${H(note)}</span>` : ''}</p>`;
+    if (ph.length) h += `<p>${ph.map(([he, en, fn]) => `<span class="he">${esc(he)}</span><span class="sep"> — </span><span class="en"><b>${H(en)}</b>${fn.map(k => `<sup class="n tn" data-n="${k}">${k}</sup>`).join('')} </span>`).join('')}</p>`;
   }
-  if (d.m.length) h += `<details class="mef"${opts.openMef ? ' open' : ''}><summary>Meforshim on this ${e.k === 'ran' ? 'Ran' : 'Tosafos'} · ${d.m.length}</summary>${d.m.map(k => `<div class="mef-c"><p class="en">${F.notes[k]}</p></div>`).join('')}</details>`;
+  if (d.m.length) h += `<details class="mef"${opts.openMef ? ' open' : ''}><summary>Meforshim on this ${e.k === 'ran' ? 'Ran' : 'Tosafos'} · ${d.m.length}</summary>${F.html ? '<p class="conn-desc">Also at their footnote marks in the text.</p>' : ''}${d.m.map(k => `<div class="mef-c"><p class="en">${F.notes[k]}</p></div>`).join('')}</details>`;
   return h + '</div>';
 }
 
