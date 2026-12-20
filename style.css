@@ -380,3 +380,36 @@ details.full>summary{cursor:pointer;font-size:12.5px;color:var(--link)}
 .hit-note{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
 .panel-body .seg.sefline{background:color-mix(in srgb,var(--green) 8%,transparent);border-left:3px solid var(--green);border-radius:6px}
 .hit-note.sl{color:var(--green)}
+
+/* Tosafos and the Ran */
+.tdib{padding:4px 10px 6px;margin:0 -10px 10px;border-radius:12px;border:1px solid transparent;scroll-margin-top:90px}
+.tdib.on{border-color:color-mix(in srgb,var(--gold) 35%,transparent);background:color-mix(in srgb,var(--gold-soft) 40%,transparent)}
+.tdib.sel{background:var(--gold-soft)}
+.text .tos-dh{margin-top:.9em}
+.tos-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-.2em 0 .6em;font-family:var(--sans);font-size:12.5px;color:var(--muted)}
+.tos-ref{letter-spacing:.04em}
+.tos-text p{line-height:1.9}
+sup.tn{cursor:pointer}
+mark.tosm{background:transparent;color:inherit;border-bottom:2px solid #3f6db3;cursor:pointer;padding:0 1px}
+mark.hlx mark.tosm,mark.tosm mark.hlx{border-bottom-color:#3f6db3}
+.tb.tos{border-color:#3f6db3;color:#2c528c}
+[data-theme="dark"] .tb.tos{color:#9db8e6}
+#tosFollow .tos-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--surface)}
+.tos-card-h{display:flex;flex-direction:column;gap:3px}
+.tos-card-h .cw,.tos-gem+.conn .cw{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tos-card-h .he{font-family:var(--he);font-size:19px;font-weight:600}
+.tos-card-h .en{font-family:var(--serif);font-size:14px;color:var(--ink2)}
+.tos-card-q{font-family:var(--he);font-size:15px;line-height:1.7;color:var(--ink2);margin:6px 0}
+.tos-card-a{display:flex;flex-wrap:wrap;gap:6px}
+.tos-gem{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);margin-bottom:8px}
+.tos-gem .he{display:block;font-family:var(--he);font-size:18px;line-height:1.8}
+.tos-gem .en{display:block;font-family:var(--serif);font-size:14px;color:var(--ink2);margin-top:4px}
+.panel .tos-in-panel{font-size:17px}
+.panel.mode-he .tos-text .en,.panel.mode-he .tos-text .sep{display:none}
+.panel.mode-en .tos-text .he,.panel.mode-en .tos-text .sep{display:none}
+.panel.mode-he .tos-text .corr .en{display:inline}
+#tosDock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 6px 24px rgba(0,0,0,.14);font-family:var(--sans);font-size:13px}
+#tosDock[hidden]{display:none}
+#tosDock .k{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+#tosDock button,#tosDock a{white-space:nowrap;border:1px solid #3f6db3;border-radius:999px;padding:4px 10px;background:transparent;color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+#tosDock [lang=he]{font-family:var(--he);font-size:15px}

@@ -1,4 +1,4 @@
-# The Halachah Library — Akiva Publishing
+# The Shas and Halachah Library — Akiva Publishing
 
 An installable web app (PWA) for Akiva Publishing's vocalized phrase-by-phrase interlinear editions:
 
