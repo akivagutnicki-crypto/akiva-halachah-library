@@ -50,7 +50,7 @@ strip_fn = lambda h: re.sub(r'\x00\d+\x00', '', h).strip()
 
 amudim, cur_a, cur = {}, None, None
 for k, (plain, h) in enumerate(P):
-    m = re.match(r'^Mesechta \S+ — Daf (\d+[ab])\b', plain)
+    m = re.match(r'^Mesechta .+? — Daf (\d+[ab])\b', plain)
     if m: cur_a = m.group(1); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
     nxt = P[k + 1][0] if k + 1 < len(P) else ''
