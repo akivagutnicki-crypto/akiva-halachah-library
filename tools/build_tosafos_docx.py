@@ -50,7 +50,7 @@ strip_fn = lambda h: re.sub(r'\x00\d+\x00', '', h).strip()
 
 amudim, cur_a, cur = {}, None, None
 for k, (plain, h) in enumerate(P):
-    m = re.match(r'^Mesechta .+? — Daf (\d+[ab])\b', plain)
+    m = re.match(r'^(?:Ran on |Tosafos on )?Mesechta .+? — Daf (\d+[ab])\b', plain)
     if m: cur_a = m.group(1); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
     nxt = P[k + 1][0] if k + 1 < len(P) else ''
@@ -86,7 +86,7 @@ for f in Path(f'data/tos/{ED}').glob('*.json.gz'):
     o = json.loads(gzip.decompress(f.read_bytes())); old[o['a']] = o
 idx = json.loads(Path('data/tos/index.json').read_text())
 E = next(e for e in idx['editions'] if e['e'] == ED)
-title = 'Tosafot on ' + next(b['t'] for b in json.load(open('data/toc.json')) if b['p'] == E['p'] and b['k'] == 'bavli')
+title = ('Ran on ' if E['k'] == 'ran' else 'Tosafot on ') + next(b['t'] for b in json.load(open('data/toc.json')) if b['p'] == E['p'] and b['k'] == 'bavli')
 key3 = lambda s: [w.replace('ו', '').replace('י', '') for w in (letters(NIK.sub('', x).translate(FIN)) for x in html.unescape(re.sub(r'<[^>]+>', '', s)).split()) if w][:3]
 stats = {'dibburim': 0, 'ref_matched': 0, 'placed': 0, 'marked': 0, 'notes': 0, 'linked': 0}
 total = sum(len(v) for v in amudim.values())
@@ -105,8 +105,8 @@ for a in sorted(amudim, key=lambda x: (int(x[:-1]), x[-1])):
     rows = []
     for n, (x, (line, w)) in enumerate(zip(D, places)):
         if x['gl'] and x['gl'][0] == a and gem and x['gl'][1] <= len(gem):   # the edition's own link to the Gemara line
-            line = x['gl'][1]
-            f = find_dh(words(gem[line - 1][0]), dh_words(x['h'])); w = f[0] if f else None
+            f = find_dh(words(gem[x['gl'][1] - 1][0]), dh_words(x['h']))
+            if f or not w: line, w = x['gl'][1], (f[0] if f else None)   # else the dibbur hamaschil is on the line place() found
         ref = None
         k = key3(x['h'])
         for t, o in enumerate(olds):

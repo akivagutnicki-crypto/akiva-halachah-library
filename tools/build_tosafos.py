@@ -103,13 +103,15 @@ def dh_words(dh):
 def find_dh(line_words, D):
     """[first, last] word index of the dibbur hamaschil in a Gemara line and the number of words matched, or None."""
     if not D: return None
-    L = [letters(w) for w in line_words]
+    K = [(i, letters(w)) for i, w in enumerate(line_words)]
+    K = [(i, w) for i, w in K if w]          # skip marks such as "—" that are words to the app but have no letters
+    L = [w for _, w in K]
     loose = lambda w: w.replace('ו', '').replace('י', '').replace('א', '')
     for n in range(len(D), 0, -1):
         if n == 1 and len(D) > 1 and len(D[0]) < 4: break
         for i in range(len(L) - n + 1):
             if all(loose(L[i + j]) == loose(D[j]) for j in range(n)):
-                return [i, i + n - 1], n
+                return [K[i][0], K[i + n - 1][0]], n
     return None
 
 
