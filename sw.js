@@ -1,5 +1,5 @@
 /* Offline: the app shell is cached on install; every page, note file and source you open is kept for offline reading. */
-const V = 'hl-v60';
+const V = 'hl-v61';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'src.js', 'tos.js', 'data/tos/index.json', 'data/toc.json', 'manifest.webmanifest', 'icons/icon-192.png', 'data/catalog.json', 'data/mafteach/index.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== V + '-data').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
