@@ -50,12 +50,13 @@ strip_fn = lambda h: re.sub(r'\x00\d+\x00', '', h).strip()
 
 amudim, cur_a, cur = {}, None, None
 for k, (plain, h) in enumerate(P):
-    m = re.match(r'^(?:Ran on |Tosafos on )?Mesechta .+? — Daf (\d+[ab])\b', plain)
+    m = re.match(r'^(?:(?:Ran on |Tosafos on )?Mesechta .+? — )?Daf (\d+[ab]) — ', plain)
     if m: cur_a = m.group(1); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
     nxt = P[k + 1][0] if k + 1 < len(P) else ''
-    if HEB.match(plain) and nxt.startswith(('Summary of the Tosafos', 'Gemara Intro')) and ' — ' in plain:
+    if HEB.match(plain) and nxt.startswith(('Summary of the', 'Summary:', 'Gemara Intro', 'Gemara Context')) and ' — ' in plain:
         he, _, en = h.partition(' — ')
+        he = re.sub(r'^(<[^>]+>)*ד[״"]ה\s+', lambda m: m.group(0)[:m.group(0).find('ד')], he)   # drop a leading ד״ה
         gl = re.search(r'data-r="[^"]* (\d+[ab]):(\d+)', he)
         cur = {'gl': (gl.group(1), int(gl.group(2))) if gl else None, 'h': re.sub(r'<[^>]+>', '', strip_fn(he)), 'e': html.unescape(re.sub(r'<[^>]+>', '', strip_fn(en))), 'fn': fn_ids(h), 's': []}
         amudim[cur_a].append(cur); continue
