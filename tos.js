@@ -108,7 +108,22 @@ function tosSide(i) {
   } else h += `<div><p class="conn-desc">This dibbur is not tied to a single line. <a href="#/t/${e.p}/${V.F.a}">Open the amud in the Gemara ↗</a></p></div>`;
   dock(d.l ? `<span class="k">Dibbur ${i + 1}</span><a href="#/t/${e.p}/${V.F.a}/${d.l}"><b>Gemara</b> line ${d.l} ›</a><button data-tosgem="${d.l}">Read the line</button>` : '');
   h += `<div><div class="kick">How to read</div><p class="conn-desc">Scroll: this column follows the dibbur in view. Tap a footnote number for its note, an underlined source to read it beside the text.</p></div>`;
-  side.innerHTML = h; side.scrollTop = 0;
+  side.innerHTML = h.replace(/(<div><div class="kick">How to read)/, '<div id="tosHal"></div>$1'); side.scrollTop = 0;
+  tosHalachah(e, V.F.a).then(x => { const el = $('#tosHal'); if (el && V.cur === i) el.innerHTML = x; }).catch(() => {});
+}
+/* the halachah works that cite this commentary on this amud (the Mafteach: "Tosafot on Berakhot", "Rashi on Berakhot", "Ran on Nedarim") */
+let MFIX = null;
+async function tosHalachah(e, a) {
+  if (!MFIX) MFIX = await getJSON('data/mafteach/index.json');
+  const b = bookOf(e.p); const name = `${{ ran: 'Ran', rashi: 'Rashi' }[e.k] || 'Tosafot'} on ${b.t}`;
+  const info = (MFIX.meforshim || {})[name]; if (!info) return '';
+  const L = ((await getJSON(`data/mafteach/meforshim/${info.f}.json.gz`))[a] || []).filter(x => x[3] || !x[4]);
+  if (!L.length) return '';
+  const seen = new Set(), rows = L.filter(x => { const k = x.slice(0, 4).join('|'); if (seen.has(k)) return false; seen.add(k); return true; });
+  const WO = ['sa', 'mb', 'ah', 'harav', 'kh', 'heatid'], SO = ['oc', 'yd', 'eh', 'cm', 'zeraim', 'kodashim', 'taharot', 'shonot'];
+  rows.sort((p, q) => WO.indexOf(p[0]) - WO.indexOf(q[0]) || SO.indexOf(p[1]) - SO.indexOf(q[1]) || String(p[2]).localeCompare(String(q[2]), 'en', { numeric: true }));
+  return `<div><div class="kick">The halachah citing ${KN(e)} on ${esc(e.n)} ${a} · ${rows.length}</div><div class="conn">${rows.slice(0, 16).map(x =>
+    `<a href="#/read/${x[1]}/${x[0]}/${x[2]}${x[3] ? '/' + x[3] : ''}"><span class="cw">${esc(WORKS[x[0]]?.name || x[0])}</span>${esc({ oc: 'OC', yd: 'YD', eh: 'EH', cm: 'CM' }[x[1]] || x[1][0].toUpperCase() + x[1].slice(1))} ${esc(String(x[2]).replace(/^h/, '§'))}${x[3] ? ' · ' + esc(x[3].replace(/^s/, 'se\u2019if ').replace(/^k/, 's.k. ').replace(/^o/, 'os ')) : ''}${x[4] ? ' (note)' : ''}</a>`).join('')}${rows.length > 16 ? `<a href="#/mafteach/meforshim/${encodeURIComponent(name)}"><span class="cw">Mafteach</span>All ${rows.length} ›</a>` : ''}</div></div>`;
 }
 
 /* ---------- the Bavli: Tosafos on each line, marked, and a side column that follows the line in view ---------- */
