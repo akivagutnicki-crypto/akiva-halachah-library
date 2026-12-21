@@ -18,7 +18,8 @@ exec(Path('tools/build_tosafos.py').read_text().replace('\nmain()\n', '\n'))   #
 
 HEB = re.compile(r'[\u05d0-\u05ea]')
 LAT = re.compile(r'[A-Za-z]')
-ED = f'rashi-{PACK}'
+KIND = 'rashbam' if 'rashbam' in Path(DOCX).name.lower() else 'rashi'   # the Rashbam (Pesachim, Bava Basra) takes the same layout
+ED = f'{KIND}-{PACK}'
 d = zipfile.ZipFile(DOCX)
 frels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/footnotes.xml.rels').decode()))
 
@@ -66,10 +67,10 @@ for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), 
     h = runs_html(p, drels).strip()
     plain = untag(h)
     if not plain and '\x00' not in h: continue
-    m = re.match(r'^(?:Rashi on )?Mesechta .+? — Daf (\d+[ab]) — ', plain)
+    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab]) — ', plain)
     if m: cur_a = m.group(1); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
-    rr = re.search(r'data-r="(Rashi on [^"]+ (\d+[ab]):(\d+):(\d+))"', h)
+    rr = re.search(r'data-r="((?:Rashi|Rashbam) on [^"]+ (\d+[ab]):(\d+):(\d+))"', h)
     if rr and HEB.match(plain):
         ph = pairs(h)
         dh = ph[0] if ph else [plain, '', []]
@@ -92,7 +93,7 @@ b = next(x for x in json.load(open('data/toc.json')) if x['p'] == PACK and x['k'
 tos = next((e for e in idx['editions'] if e['p'] == PACK and e['k'] == 'tos'), {})
 E = next((e for e in idx['editions'] if e['e'] == ED), None)
 if not E:
-    E = {'e': ED, 'k': 'rashi', 'p': PACK, 'n': tos.get('n', b['n']), 'he': tos.get('he', b['he']), 'g': tos.get('g', b.get('g', ''))}
+    E = {'e': ED, 'k': KIND, 'p': PACK, 'n': tos.get('n', b['n']), 'he': tos.get('he', b['he']), 'g': tos.get('g', b.get('g', ''))}
     idx['editions'].append(E)
 out = Path(f'data/tos/{ED}'); out.mkdir(parents=True, exist_ok=True)
 for f in out.glob('*.json.gz'): f.unlink()
@@ -118,7 +119,7 @@ for a in sorted(amudim, key=lambda x: (int(x[:-1]), x[-1])):
                 notes[f] = FOOT.get(f, ''); stats['notes'] += 1; stats['linked_notes'] += '<a ' in notes[f]
         x['s'] = [[t, n, [[he, en, fn] for he, en, fn in ph]] for t, n, ph in x['s']]
         rows.append({'r': x['r'], 'h': x['h'], 'e': x['e'], 'l': line, 'w': w, 's': x['s'], 'm': [], 'fn': x['fn']})
-    data = {'e': ED, 'k': 'rashi', 'p': PACK, 'a': a, 'html': 1, 'd': rows, 'notes': notes}
+    data = {'e': ED, 'k': KIND, 'p': PACK, 'a': a, 'html': 1, 'd': rows, 'notes': notes}
     (out / f'{a}.json.gz').write_bytes(gzip.compress(json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0))
     out_amudim.append([a, len(rows)])
 E['amudim'] = out_amudim; E['dhs'] = sum(c for _, c in out_amudim); E['src'] = Path(DOCX).name

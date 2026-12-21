@@ -6,14 +6,15 @@
 let TOSIX = null;
 async function tosIndex() { if (!TOSIX) TOSIX = await getJSON('data/tos/index.json'); return TOSIX; }
 const tosEd = id => TOSIX && TOSIX.editions.find(e => e.e === id);
-const tosName = e => e.k === 'ran' ? 'Ran on ' + e.n : e.k === 'rashi' ? 'Rashi on ' + e.n : 'Tosafos ' + e.n;
-const tosHe = e => (e.k === 'ran' ? 'ר״ן ' : e.k === 'rashi' ? 'רַשִׁ״י ' : 'תּוֹסָפוֹת ') + e.he;
-const KN = e => e.k === 'ran' ? 'Ran' : e.k === 'rashi' ? 'Rashi' : 'Tosafos';         // short name of an edition's commentary
+const tosName = e => e.k === 'ran' ? 'Ran on ' + e.n : e.k === 'rashi' ? 'Rashi on ' + e.n : e.k === 'rashbam' ? 'Rashbam on ' + e.n : 'Tosafos ' + e.n;
+const tosHe = e => (e.k === 'ran' ? 'ר״ן ' : e.k === 'rashi' ? 'רַשִׁ״י ' : e.k === 'rashbam' ? 'רַשְׁבַּ״ם ' : 'תּוֹסָפוֹת ') + e.he;
+const KN = e => e.k === 'ran' ? 'Ran' : e.k === 'rashi' ? 'Rashi' : e.k === 'rashbam' ? 'Rashbam' : 'Tosafos';         // short name of an edition's commentary
 const KIK = e => e.k === 'ran' ? 'The Ran' : KN(e);
-const RT = e => e && e.k === 'rashi' ? 'rashi' : 'tosafos';                           // its section of the app
+const RASHIK = k => k === 'rashi' || k === 'rashbam';                               // Rashi's section also holds the Rashbam
+const RT = e => e && RASHIK(e.k) ? 'rashi' : 'tosafos';                           // its section of the app
 const tosHref = id => `#/${RT(tosEd(id))}/${id}`;
 const SECTN = sect => sect === 'rashi' ? 'Rashi' : 'Tosafos';
-const inSect = (e, sect) => (sect === 'rashi') === (e.k === 'rashi');
+const inSect = (e, sect) => (sect === 'rashi') === RASHIK(e.k);
 const tosFile = (ed, a) => getJSON(`data/tos/${ed}/${a}.json.gz`);
 const SECT = { introduction: 'Opening', question: 'Question', answer: 'Answer', difficulty: 'Difficulty', resolution: 'Resolution', proof: 'Proof',
   conclusion: 'Conclusion', ruling: 'Ruling', explanation: 'Explanation', objection: 'Objection', alternative: 'Alternative answer', comparison: 'Comparison' };
@@ -50,10 +51,11 @@ async function tosHome(ed, amud, n, sect = 'tosafos') {
      <div class="tt-grid bavli">${Object.entries(dafs).map(([k, as]) => `<div class="tt-daf"><span class="d">${k}</span><span class="dh">${gem(+k)}</span>${as.map(([a, c]) => `<a href="${tosHref(ed)}/${a}" title="${c} dibburim">${a.slice(-1) === 'a' ? '.' : ':'}</a>`).join('')}</div>`).join('')}</div>`;
     window.scrollTo(0, 0); return; }
   crumbs([['Library', '#/'], [SECTN(sect)]]);
-  const groups = {}; for (const e of TOSIX.editions.filter(x => inSect(x, sect))) (groups[e.g] = groups[e.g] || []).push(e);
+  const order = {}; (await getJSON('data/toc.json')).forEach((b, i) => { if (b.k === 'bavli') order[b.p] = i; });   // Shas order; the Rashbam beside Rashi
+  const groups = {}; for (const e of TOSIX.editions.filter(x => inSect(x, sect)).sort((x, y) => (order[x.p] ?? 999) - (order[y.p] ?? 999) || (x.k === 'rashbam') - (y.k === 'rashbam'))) (groups[e.g] = groups[e.g] || []).push(e);
   $('#view').innerHTML = `<div class="section-head"><div><div class="kick">Akiva Publishing bilingual edition</div><h2>${sect === 'rashi' ? 'Rashi<span class="he">רַשִׁ״י</span>' : 'Tosafos<span class="he">תּוֹסָפוֹת</span>'}</h2></div></div>
    <p class="prose">${sect === 'rashi' ? 'Rashi on Shas: each Rashi in vocalized Hebrew with every roshei teivos expanded, its Gemara background and an elucidation, Rashi’s words phrase by phrase in English, and footnotes on the sources with their links.' : 'Tosafos on Shas and the Ran on Nedarim: the vocalized Hebrew with English phrase by phrase, an analysis of each dibbur, footnotes on the sources, and the meforshim.'} Every ${sect === 'rashi' ? 'Rashi' : 'dibbur'} is tied to its line in the Gemara, both ways: as you read, the side column follows with the Gemara line and its connections, and in the Gemara its opening words are marked.</p>
-   ${Object.entries(groups).map(([g, es]) => `<div class="tt-group"><div class="kick">${esc(g)}</div><div class="tt-books">${es.map(e => `<a class="tt-book" href="${tosHref(e.e)}"><span class="n">${esc(e.k === 'ran' ? 'Ran · ' + e.n : e.n)}</span><span class="h">${esc(e.k === 'ran' ? 'ר״ן ' + e.he : e.he)}</span><span class="c">${e.dhs.toLocaleString()} ${e.k === 'rashi' ? 'Rashis' : 'dibburim'}</span></a>`).join('')}</div></div>`).join('')}`;
+   ${Object.entries(groups).map(([g, es]) => `<div class="tt-group"><div class="kick">${esc(g)}</div><div class="tt-books">${es.map(e => `<a class="tt-book" href="${tosHref(e.e)}"><span class="n">${esc(e.k === 'ran' ? 'Ran · ' + e.n : e.k === 'rashbam' ? 'Rashbam · ' + e.n : e.n)}</span><span class="h">${esc(e.k === 'ran' ? 'ר״ן ' + e.he : e.k === 'rashbam' ? 'רַשְׁבַּ״ם ' + e.he : e.he)}</span><span class="c">${e.dhs.toLocaleString()} ${e.k === 'rashi' ? 'Rashis' : e.k === 'rashbam' ? 'Rashbams' : 'dibburim'}</span></a>`).join('')}</div></div>`).join('')}`;
   window.scrollTo(0, 0);
 }
 
@@ -115,7 +117,7 @@ function tosSide(i) {
 let MFIX = null;
 async function tosHalachah(e, a) {
   if (!MFIX) MFIX = await getJSON('data/mafteach/index.json');
-  const b = bookOf(e.p); const name = `${{ ran: 'Ran', rashi: 'Rashi' }[e.k] || 'Tosafot'} on ${b.t}`;
+  const b = bookOf(e.p); const name = `${{ ran: 'Ran', rashi: 'Rashi', rashbam: 'Rashbam' }[e.k] || 'Tosafot'} on ${b.t}`;
   const info = (MFIX.meforshim || {})[name]; if (!info) return '';
   const L = ((await getJSON(`data/mafteach/meforshim/${info.f}.json.gz`))[a] || []).filter(x => x[3] || !x[4]);
   if (!L.length) return '';
@@ -130,7 +132,7 @@ async function tosHalachah(e, a) {
 async function tosForAmud(p, a) {
   await tosIndex().catch(() => null); if (!TOSIX) return [];
   const eds = TOSIX.editions.filter(e => e.p === p && e.amudim.some(x => x[0] === a));
-  eds.sort((x, y) => (y.k === 'rashi') - (x.k === 'rashi'));   // Rashi first, as on the page
+  eds.sort((x, y) => RASHIK(y.k) - RASHIK(x.k) || (x.k === 'rashi' ? -1 : 0));   // Rashi first, as on the page
   return Promise.all(eds.map(async e => ({ e, F: await tosFile(e.e, a).catch(() => null) }))).then(L => L.filter(x => x.F));
 }
 async function tosOnBavli() {
@@ -144,7 +146,7 @@ async function tosOnBavli() {
     const seg = $('#s' + l); if (!seg) continue;
     const bd = seg.querySelector('.tbadges');
     const by = {}; for (const x of L) (by[x.e.e] = by[x.e.e] || []).push(x);
-    for (const [ed, xs] of Object.entries(by).reverse()) bd.insertAdjacentHTML('afterbegin', `<button class="tb tos${xs[0].e.k === 'rashi' ? ' rsh' : ''}" data-tosline="${l}" data-ed="${ed}">${KN(xs[0].e)} · ${xs.length}</button>`);
+    for (const [ed, xs] of Object.entries(by).reverse()) bd.insertAdjacentHTML('afterbegin', `<button class="tb tos${RASHIK(xs[0].e.k) ? ' rsh' : ''}" data-tosline="${l}" data-ed="${ed}">${KN(xs[0].e)} · ${xs.length}</button>`);
     const he = seg.querySelector('.heb'); if (!he) continue;
     const W = new Map(); for (const x of L) { const w = x.F.d[x.i].w; if (w) for (let k = w[0]; k <= w[1]; k++) W.set(k, `${x.e.e}|${x.i}`); }
     if (W.size) markTos(he, W);
@@ -166,7 +168,7 @@ function markTos(el, W) {
     }
     if (buf) parts.push([buf, bk]);
     if (parts.some(x => x[1])) { const f = document.createDocumentFragment();
-      for (const [s, k] of parts) { if (k) { const m = document.createElement('mark'); m.className = 'tosm' + (k.startsWith('rashi-') ? ' rsm' : ''); m.dataset.t = k; m.textContent = s; f.append(m); } else f.append(s); }
+      for (const [s, k] of parts) { if (k) { const m = document.createElement('mark'); m.className = 'tosm' + (/^rash(i|bam)-/.test(k) ? ' rsm' : ''); m.dataset.t = k; m.textContent = s; f.append(m); } else f.append(s); }
       node.replaceWith(f); }
   }
 }
@@ -195,10 +197,10 @@ function tosPanel(ed, F, i) {
 }
 /* refs to Tosafos or the Ran open this edition: "Tosafot on Shevuot 2a:2", "Ran on Nedarim 2a:1:1" */
 async function tosByRef(ref) {
-  const m = String(ref).match(/^(Tosafot|Ran|Rashi) on (.+?) (\d+[ab])(?::(\d+))?(?::(\d+))?/); if (!m) return null;
+  const m = String(ref).match(/^(Tosafot|Ran|Rashi|Rashbam) on (.+?) (\d+[ab])(?::(\d+))?(?::(\d+))?/); if (!m) return null;
   await tosIndex().catch(() => null); await toc(); if (!TOSIX) return null;
   const b = TOC.find(x => x.t === m[2] && x.k === 'bavli'); if (!b) return null;
-  const e = TOSIX.editions.find(x => x.p === b.p && x.k === ({ Ran: 'ran', Rashi: 'rashi' }[m[1]] || 'tos')); if (!e || !e.amudim.some(a => a[0] === m[3])) return null;
+  const e = TOSIX.editions.find(x => x.p === b.p && x.k === ({ Ran: 'ran', Rashi: 'rashi', Rashbam: 'rashbam' }[m[1]] || 'tos')); if (!e || !e.amudim.some(a => a[0] === m[3])) return null;
   const F = await tosFile(e.e, m[3]).catch(() => null); if (!F) return null;
   const want = m[4] ? `${m[3]}:${m[4]}` + (m[5] ? `:${m[5]}` : '') : '';
   let i = want ? F.d.findIndex(d => d.r.endsWith(' ' + want) || d.r.includes(' ' + want + ':')) : 0;
