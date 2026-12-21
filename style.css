@@ -416,3 +416,7 @@ mark.hlx mark.tosm,mark.tosm mark.hlx{border-bottom-color:#3f6db3}
 body:has(#tosDock:not([hidden])) .main{padding-bottom:72px}
 @media (max-height:500px){#tosDock{padding:5px 8px;bottom:6px}}
 .text p.corr.tos-sum{border-left-color:#3f6db3}
+/* Rashi: its own colour in the Gemara (marks and badges) */
+mark.tosm.rsm{border-bottom-color:#b5651d}
+.tb.tos.rsh{border-color:#b5651d;color:#8a4a12}
+[data-theme="dark"] .tb.tos.rsh{color:#e0a46c}

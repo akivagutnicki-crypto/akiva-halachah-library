@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Add (or replace) a masechta's Rashi in the app from Akiva Publishing's Rashi Word edition ("Yeshivish KDP" layout).
+
+Usage: python3 tools/build_rashi_docx.py MASECHTA_PACK DOCX     e.g. berakhot Rashi_Berachos_Complete_..._Yeshivish_KDP.docx
+
+The Word file, per amud ("Mesechta Berachos — Daf 2a — ..."): each Rashi is a Hebrew — English line (its dibbur hamaschil)
+linked to Sefaria's "Rashi on Berakhot 2a:1:1" and to its Gemara line; then "Gemara Background: ...", sometimes
+"Elucidation: ...", then Rashi's words phrase by phrase (Hebrew — English — Hebrew — English ...). Footnotes keep their
+Sefaria links, which open in the app. Each Rashi takes its ref and its Gemara line from its own Sefaria link.
+The edition is stored beside the Tosafos (data/tos/rashi-<pack>/<amud>.json.gz, kind "rashi"), so the same reader,
+Bavli marks and side columns serve it; the app shows it in its own Rashi section.
+"""
+import gzip, html, json, re, sys, zipfile
+from pathlib import Path
+
+sys.argv, (PACK, DOCX) = sys.argv[:1] + ['-', '-'], sys.argv[1:3]
+exec(Path('tools/build_tosafos.py').read_text().replace('\nmain()\n', '\n'))   # ref_of, find_dh, words, dh_words, letters
+
+HEB = re.compile(r'[\u05d0-\u05ea]')
+LAT = re.compile(r'[A-Za-z]')
+ED = f'rashi-{PACK}'
+d = zipfile.ZipFile(DOCX)
+frels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/footnotes.xml.rels').decode()))
+
+
+def runs_html(body, rels):
+    out = ''
+    for m in re.finditer(r'<w:hyperlink[^>]*r:id="([^"]+)"[^>]*>(.*?)</w:hyperlink>|<w:footnoteReference [^>]*w:id="(\d+)"[^>]*/>|<w:t[^>]*>([^<]*)</w:t>|<w:tab/>', body, re.S):
+        if m.group(1):
+            t = html.unescape(''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', m.group(2))))
+            url = html.unescape(rels.get(m.group(1), ''))
+            r = ref_of(url)
+            out += f'<a class="s" data-r="{html.escape(r)}" href="{html.escape(url)}">{html.escape(t)}</a>' if r else html.escape(t)
+            out += ''.join(f'\x00{i}\x00' for i in re.findall(r'<w:footnoteReference [^>]*w:id="(\d+)"', m.group(2)))
+        elif m.group(3): out += f'\x00{m.group(3)}\x00'
+        elif m.group(4) is not None: out += html.escape(html.unescape(m.group(4)))
+        else: out += ' '
+    return out
+
+
+FOOT = {i: runs_html(b, frels).replace('\x00', '').strip() for i, b in re.findall(r'<w:footnote [^>]*w:id="(\d+)"[^>]*>(.*?)</w:footnote>', d.read('word/footnotes.xml').decode(), re.S)}
+drels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/document.xml.rels').decode()))
+fn_ids = lambda h: re.findall(r'\x00(\d+)\x00', h)
+strip_fn = lambda h: re.sub(r'\x00\d+\x00', '', h).strip()
+untag = lambda h: html.unescape(re.sub(r'<[^>]+>|\x00\d+\x00', '', h)).strip()
+
+
+def pairs(h):
+    """Hebrew — English — Hebrew — English ... as [[he, en, [footnotes]], ...]"""
+    ph, pend = [], None
+    for c in re.split(r'\s+—\s+', h):
+        t = untag(c)
+        if not t and '\x00' not in c: continue
+        if len(HEB.findall(t)) > len(LAT.findall(t)):
+            if pend is not None: ph.append([pend[0], '', pend[1]])
+            pend = [strip_fn(re.sub(r'<a [^>]*>|</a>', '', c)), fn_ids(c)]
+        else:
+            if pend is None: pend = ['', []]
+            ph.append([pend[0], re.sub(r'\s*—\s*$', '', strip_fn(c)), pend[1] + fn_ids(c)]); pend = None
+    if pend is not None: ph.append([pend[0], '', pend[1]])
+    return ph
+
+
+amudim, cur_a, cur = {}, None, None
+for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), re.S):
+    h = runs_html(p, drels).strip()
+    plain = untag(h)
+    if not plain and '\x00' not in h: continue
+    m = re.match(r'^(?:Rashi on )?Mesechta .+? — Daf (\d+[ab]) — ', plain)
+    if m: cur_a = m.group(1); amudim.setdefault(cur_a, []); cur = None; continue
+    if not cur_a: continue
+    rr = re.search(r'data-r="(Rashi on [^"]+ (\d+[ab]):(\d+):(\d+))"', h)
+    if rr and HEB.match(plain):
+        ph = pairs(h)
+        dh = ph[0] if ph else [plain, '', []]
+        cur = {'r': rr.group(1), 'a': rr.group(2), 'gl': int(rr.group(3)), 'h': untag(dh[0]), 'e': untag(dh[1]), 'fn': fn_ids(h), 's': []}
+        if len(ph) > 1: cur['s'].append(['', '', ph[1:]])
+        amudim[cur_a].append(cur); continue
+    if cur is None or re.match(r'^(פֶּרֶק|Perek )', plain): continue
+    if LAT.match(plain):
+        m = re.match(r'^(.{2,40}?)(?::\s| — )(.*)$', h, re.S)
+        typ, note = (untag(m.group(1)), m.group(2)) if m else ('', h)
+        note = re.sub(r'\x00(\d+)\x00', r'<sup class="n tn" data-n="\1">\1</sup>', note)
+        cur['s'].append([typ, note, []]); continue
+    if not cur['s'] or cur['s'][-1][0] or cur['s'][-1][1]: cur['s'].append(['', '', []])   # Rashi's words: their own block
+    cur['s'][-1][2].extend(pairs(h))
+
+total = sum(len(v) for v in amudim.values())
+if total < 100: sys.exit(f'only {total} Rashis found; nothing changed')
+idx = json.loads(Path('data/tos/index.json').read_text())
+b = next(x for x in json.load(open('data/toc.json')) if x['p'] == PACK and x['k'] == 'bavli')
+tos = next((e for e in idx['editions'] if e['p'] == PACK and e['k'] == 'tos'), {})
+E = next((e for e in idx['editions'] if e['e'] == ED), None)
+if not E:
+    E = {'e': ED, 'k': 'rashi', 'p': PACK, 'n': tos.get('n', b['n']), 'he': tos.get('he', b['he']), 'g': tos.get('g', b.get('g', ''))}
+    idx['editions'].append(E)
+out = Path(f'data/tos/{ED}'); out.mkdir(parents=True, exist_ok=True)
+for f in out.glob('*.json.gz'): f.unlink()
+stats = {'rashis': 0, 'on_their_line': 0, 'marked': 0, 'notes': 0, 'linked_notes': 0, 'other_amud': 0}
+out_amudim = []
+for a in sorted(amudim, key=lambda x: (int(x[:-1]), x[-1])):
+    D = amudim[a]
+    if not D: continue
+    try: gem = json.loads(gzip.decompress(Path(f'data/texts/{PACK}/{a}.json.gz').read_bytes()))['s']
+    except FileNotFoundError: gem = None
+    notes, rows = {}, []
+    for x in D:
+        line, w = None, None
+        if x['a'] != a: stats['other_amud'] += 1
+        elif gem and x['gl'] <= len(gem):
+            line = x['gl']
+            f = find_dh(words(gem[line - 1][0]), dh_words(x['h']))
+            w = f[0] if f else None
+        stats['rashis'] += 1; stats['on_their_line'] += bool(line); stats['marked'] += bool(w)
+        allfn = x['fn'] + [i for s in x['s'] for p in s[2] for i in p[2]] + re.findall(r'data-n="(\d+)"', ''.join(s[1] for s in x['s']))
+        for f in allfn:
+            if f not in notes:
+                notes[f] = FOOT.get(f, ''); stats['notes'] += 1; stats['linked_notes'] += '<a ' in notes[f]
+        x['s'] = [[t, n, [[he, en, fn] for he, en, fn in ph]] for t, n, ph in x['s']]
+        rows.append({'r': x['r'], 'h': x['h'], 'e': x['e'], 'l': line, 'w': w, 's': x['s'], 'm': [], 'fn': x['fn']})
+    data = {'e': ED, 'k': 'rashi', 'p': PACK, 'a': a, 'html': 1, 'd': rows, 'notes': notes}
+    (out / f'{a}.json.gz').write_bytes(gzip.compress(json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0))
+    out_amudim.append([a, len(rows)])
+E['amudim'] = out_amudim; E['dhs'] = sum(c for _, c in out_amudim); E['src'] = Path(DOCX).name
+Path('data/tos/index.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
+print(json.dumps(stats), len(out_amudim), 'amudim')

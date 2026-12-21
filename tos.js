@@ -1,4 +1,4 @@
-/* Tosafos and the Ran: Akiva Publishing's bilingual edition (Tosafos on Shas, Ran on Nedarim), read on its own and beside the
+/* Tosafos, the Ran and Rashi: Akiva Publishing's bilingual editions (Tosafos on Shas, Ran on Nedarim, Rashi), read on its own and beside the
    Gemara. Each dibbur is tied to its Gemara line, both ways: the Bavli marks the words each Tosafos begins on and its side
    column follows the line in view with the Tosafos on it; the Tosafos reader's side column follows the dibbur in view with
    its Gemara line and that line's connections. Footnotes open like the halachah works' notes; sources open in the app. */
@@ -6,8 +6,14 @@
 let TOSIX = null;
 async function tosIndex() { if (!TOSIX) TOSIX = await getJSON('data/tos/index.json'); return TOSIX; }
 const tosEd = id => TOSIX && TOSIX.editions.find(e => e.e === id);
-const tosName = e => e.k === 'ran' ? 'Ran on ' + e.n : 'Tosafos ' + e.n;
-const tosHe = e => (e.k === 'ran' ? 'ר״ן ' : 'תּוֹסָפוֹת ') + e.he;
+const tosName = e => e.k === 'ran' ? 'Ran on ' + e.n : e.k === 'rashi' ? 'Rashi on ' + e.n : 'Tosafos ' + e.n;
+const tosHe = e => (e.k === 'ran' ? 'ר״ן ' : e.k === 'rashi' ? 'רַשִׁ״י ' : 'תּוֹסָפוֹת ') + e.he;
+const KN = e => e.k === 'ran' ? 'Ran' : e.k === 'rashi' ? 'Rashi' : 'Tosafos';         // short name of an edition's commentary
+const KIK = e => e.k === 'ran' ? 'The Ran' : KN(e);
+const RT = e => e && e.k === 'rashi' ? 'rashi' : 'tosafos';                           // its section of the app
+const tosHref = id => `#/${RT(tosEd(id))}/${id}`;
+const SECTN = sect => sect === 'rashi' ? 'Rashi' : 'Tosafos';
+const inSect = (e, sect) => (sect === 'rashi') === (e.k === 'rashi');
 const tosFile = (ed, a) => getJSON(`data/tos/${ed}/${a}.json.gz`);
 const SECT = { introduction: 'Opening', question: 'Question', answer: 'Answer', difficulty: 'Difficulty', resolution: 'Resolution', proof: 'Proof',
   conclusion: 'Conclusion', ruling: 'Ruling', explanation: 'Explanation', objection: 'Objection', alternative: 'Alternative answer', comparison: 'Comparison' };
@@ -20,49 +26,49 @@ function dibburHTML(ed, F, i, opts = {}) {
   const d = F.d[i], e = tosEd(ed);
   const gl = d.l ? `<a class="chip tos-gl" href="#/t/${e.p}/${F.a}/${d.l}">Gemara, line ${d.l} ›</a>` : '';
   let h = `<div class="tdib" id="d${i + 1}" data-i="${i}">
-   <p class="h2 tos-dh" data-a="d${i + 1}"><span class="num"><b>[${i + 1}] </b></span><span class="he">${d.h}</span><span class="sep"> — </span><span class="en"><b>${esc(d.e)}</b></span></p>
-   <div class="tos-meta"><span class="tos-ref">${esc(d.r)}</span>${opts.reader === false ? `<a class="chip" href="#/tosafos/${ed}/${F.a}/${i + 1}">Open in the ${e.k === 'ran' ? 'Ran' : 'Tosafos'} reader ›</a>` : ''}${gl}</div>`;
+   <p class="h2 tos-dh" data-a="d${i + 1}"><span class="num"><b>[${i + 1}] </b></span><span class="he">${d.h}</span><span class="sep"> — </span><span class="en"><b>${esc(d.e)}</b>${(d.fn || []).map(k => `<sup class="n tn" data-n="${k}">${k}</sup>`).join('')}</span></p>
+   <div class="tos-meta"><span class="tos-ref">${esc(d.r)}</span>${opts.reader === false ? `<a class="chip" href="${tosHref(ed)}/${F.a}/${i + 1}">Open in the ${KN(e)} reader ›</a>` : ''}${gl}</div>`;
   const H = F.html ? (x => x) : esc;   // newer editions carry their notes and English as HTML (links, note marks)
   for (const [type, note, ph] of d.s) {
     if (note || type) h += `<p class="corr${/^summary/i.test(type) ? ' tos-sum' : ''}"><span class="en"><i><b>${esc(F.html ? type : sectName(type))}</b></i></span>${note ? `<span class="sep"> — </span><span class="en">${H(note)}</span>` : ''}</p>`;
     if (ph.length) h += `<p>${ph.map(([he, en, fn]) => `<span class="he">${esc(he)}</span><span class="sep"> — </span><span class="en"><b>${H(en)}</b>${fn.map(k => `<sup class="n tn" data-n="${k}">${k}</sup>`).join('')} </span>`).join('')}</p>`;
   }
-  if (d.m.length) h += `<details class="mef"${opts.openMef ? ' open' : ''}><summary>Meforshim on this ${e.k === 'ran' ? 'Ran' : 'Tosafos'} · ${d.m.length}</summary>${F.html ? '<p class="conn-desc">Also at their footnote marks in the text.</p>' : ''}${d.m.map(k => `<div class="mef-c"><p class="en">${F.notes[k]}</p></div>`).join('')}</details>`;
+  if (d.m.length) h += `<details class="mef"${opts.openMef ? ' open' : ''}><summary>Meforshim on this ${KN(e)} · ${d.m.length}</summary>${F.html ? '<p class="conn-desc">Also at their footnote marks in the text.</p>' : ''}${d.m.map(k => `<div class="mef-c"><p class="en">${F.notes[k]}</p></div>`).join('')}</details>`;
   return h + '</div>';
 }
 
 /* ---------- the Tosafos section ---------- */
-async function tosHome(ed, amud, n) {
+async function tosHome(ed, amud, n, sect = 'tosafos') {
   await tosIndex(); await toc();
   if (ed && amud) return tosReader(ed, amud, n);
-  S.view = 'tos'; setNav('tosafos'); sidebar();
+  S.view = 'tos'; setNav(sect); sidebar();
   if (ed) { const e = tosEd(ed); if (!e) { $('#view').innerHTML = '<div class="empty">This edition is not in the library.</div>'; return; }
-    crumbs([['Library', '#/'], ['Tosafos', '#/tosafos'], [tosName(e)]]);
+    crumbs([['Library', '#/'], [SECTN(RT(e)), '#/' + RT(e)], [tosName(e)]]);
     const dafs = {}; for (const [a, c] of e.amudim) { const k = a.slice(0, -1); (dafs[k] = dafs[k] || []).push([a, c]); }
-    $('#view').innerHTML = `<a class="back" href="#/tosafos">← Tosafos</a><div class="section-head"><div><div class="kick">${e.k === 'ran' ? 'The Ran' : 'Tosafos'} · bilingual edition</div><h2>${esc(tosName(e))}<span class="he">${esc(tosHe(e))}</span></h2></div></div>
+    $('#view').innerHTML = `<a class="back" href="#/${RT(e)}">← ${SECTN(RT(e))}</a><div class="section-head"><div><div class="kick">${KIK(e)} · bilingual edition</div><h2>${esc(tosName(e))}<span class="he">${esc(tosHe(e))}</span></h2></div></div>
      <p class="prose">${e.dhs.toLocaleString()} dibburim. Each opens with the Hebrew and English, the analysis phrase by phrase with its footnotes, and the meforshim, beside its line in the Gemara.</p>
-     <div class="tt-grid bavli">${Object.entries(dafs).map(([k, as]) => `<div class="tt-daf"><span class="d">${k}</span><span class="dh">${gem(+k)}</span>${as.map(([a, c]) => `<a href="#/tosafos/${ed}/${a}" title="${c} dibburim">${a.slice(-1) === 'a' ? '.' : ':'}</a>`).join('')}</div>`).join('')}</div>`;
+     <div class="tt-grid bavli">${Object.entries(dafs).map(([k, as]) => `<div class="tt-daf"><span class="d">${k}</span><span class="dh">${gem(+k)}</span>${as.map(([a, c]) => `<a href="${tosHref(ed)}/${a}" title="${c} dibburim">${a.slice(-1) === 'a' ? '.' : ':'}</a>`).join('')}</div>`).join('')}</div>`;
     window.scrollTo(0, 0); return; }
-  crumbs([['Library', '#/'], ['Tosafos']]);
-  const groups = {}; for (const e of TOSIX.editions) (groups[e.g] = groups[e.g] || []).push(e);
-  $('#view').innerHTML = `<div class="section-head"><div><div class="kick">Akiva Publishing bilingual edition</div><h2>Tosafos<span class="he">תּוֹסָפוֹת</span></h2></div></div>
-   <p class="prose">Tosafos on Shas and the Ran on Nedarim: the vocalized Hebrew with English phrase by phrase, an analysis of each dibbur, footnotes on the sources, and the meforshim. Every dibbur is tied to its line in the Gemara, both ways: as you read, the side column follows with the Gemara line and its connections.</p>
-   ${Object.entries(groups).map(([g, es]) => `<div class="tt-group"><div class="kick">${esc(g)}</div><div class="tt-books">${es.map(e => `<a class="tt-book" href="#/tosafos/${e.e}"><span class="n">${esc(e.k === 'ran' ? 'Ran · ' + e.n : e.n)}</span><span class="h">${esc(e.k === 'ran' ? 'ר״ן ' + e.he : e.he)}</span><span class="c">${e.dhs.toLocaleString()} dibburim</span></a>`).join('')}</div></div>`).join('')}`;
+  crumbs([['Library', '#/'], [SECTN(sect)]]);
+  const groups = {}; for (const e of TOSIX.editions.filter(x => inSect(x, sect))) (groups[e.g] = groups[e.g] || []).push(e);
+  $('#view').innerHTML = `<div class="section-head"><div><div class="kick">Akiva Publishing bilingual edition</div><h2>${sect === 'rashi' ? 'Rashi<span class="he">רַשִׁ״י</span>' : 'Tosafos<span class="he">תּוֹסָפוֹת</span>'}</h2></div></div>
+   <p class="prose">${sect === 'rashi' ? 'Rashi on Shas: each Rashi in vocalized Hebrew with every roshei teivos expanded, its Gemara background and an elucidation, Rashi’s words phrase by phrase in English, and footnotes on the sources with their links.' : 'Tosafos on Shas and the Ran on Nedarim: the vocalized Hebrew with English phrase by phrase, an analysis of each dibbur, footnotes on the sources, and the meforshim.'} Every ${sect === 'rashi' ? 'Rashi' : 'dibbur'} is tied to its line in the Gemara, both ways: as you read, the side column follows with the Gemara line and its connections, and in the Gemara its opening words are marked.</p>
+   ${Object.entries(groups).map(([g, es]) => `<div class="tt-group"><div class="kick">${esc(g)}</div><div class="tt-books">${es.map(e => `<a class="tt-book" href="${tosHref(e.e)}"><span class="n">${esc(e.k === 'ran' ? 'Ran · ' + e.n : e.n)}</span><span class="h">${esc(e.k === 'ran' ? 'ר״ן ' + e.he : e.he)}</span><span class="c">${e.dhs.toLocaleString()} ${e.k === 'rashi' ? 'Rashis' : 'dibburim'}</span></a>`).join('')}</div></div>`).join('')}`;
   window.scrollTo(0, 0);
 }
 
 async function tosReader(ed, amud, n) {
-  S.view = 'tos'; setNav('tosafos'); sidebar();
-  const e = tosEd(ed); const ix = e ? e.amudim.findIndex(x => x[0] === amud) : -1;
+  const e = tosEd(ed); S.view = 'tos'; setNav(RT(e)); sidebar();
+  const ix = e ? e.amudim.findIndex(x => x[0] === amud) : -1;
   if (ix < 0) { $('#view').innerHTML = '<div class="empty">No dibbur on this amud.</div>'; return; }
   const b = bookOf(e.p);
-  crumbs([['Library', '#/'], ['Tosafos', '#/tosafos'], [tosName(e), '#/tosafos/' + ed], ['Daf ' + amud]]);
-  const nav = (j, t) => j >= 0 && j < e.amudim.length ? `<a href="#/tosafos/${ed}/${e.amudim[j][0]}">${t}</a>` : '<span></span>';
+  crumbs([['Library', '#/'], [SECTN(RT(e)), '#/' + RT(e)], [tosName(e), tosHref(ed)], ['Daf ' + amud]]);
+  const nav = (j, t) => j >= 0 && j < e.amudim.length ? `<a href="${tosHref(ed)}/${e.amudim[j][0]}">${t}</a>` : '<span></span>';
   const pager = `${nav(ix - 1, '← Daf ' + (e.amudim[ix - 1]?.[0] || ''))}${nav(ix + 1, 'Daf ' + (e.amudim[ix + 1]?.[0] || '') + ' →')}`;
   const L = b ? chunkLabel(b, amud) : { en: 'Daf ' + amud, he: '' };
-  $('#view').innerHTML = `<a class="back" href="#/tosafos/${ed}">← ${esc(tosName(e))}</a>
-  <div class="r-head"><div><div class="kick">${e.k === 'ran' ? 'The Ran' : 'Tosafos'} · bilingual edition</div><h1>${esc(tosName(e))} · ${esc(L.en)}</h1><p class="r-sub" lang="he" dir="rtl" style="font-family:var(--he);font-size:22px">${esc(tosHe(e))} · ${L.he}</p></div>
-    <button class="icon-btn" id="tosBm" aria-label="Bookmark">${store.get('bookmarks', []).some(x => x.h === `#/tosafos/${ed}/${amud}`) ? '★' : '☆'}</button></div>
+  $('#view').innerHTML = `<a class="back" href="${tosHref(ed)}">← ${esc(tosName(e))}</a>
+  <div class="r-head"><div><div class="kick">${KIK(e)} · bilingual edition</div><h1>${esc(tosName(e))} · ${esc(L.en)}</h1><p class="r-sub" lang="he" dir="rtl" style="font-family:var(--he);font-size:22px">${esc(tosHe(e))} · ${L.he}</p></div>
+    <button class="icon-btn" id="tosBm" aria-label="Bookmark">${store.get('bookmarks', []).some(x => x.h === `${tosHref(ed)}/${amud}`) ? '★' : '☆'}</button></div>
   <div class="toolbar"><div class="pager tt-pager">${pager}</div><div class="controls"><a class="chip" href="#/t/${e.p}/${amud}">The Gemara on this amud ›</a></div></div>
   <div class="reader" id="reader"><article class="text tos-text" id="text"><div class="loading">Loading…</div></article><aside class="side-col" id="sideCol"></aside></div>
   <div class="pager">${pager}</div>`;
@@ -75,7 +81,7 @@ async function tosReader(ed, amud, n) {
   $('#topCtl').innerHTML = `<select id="tosAmud" aria-label="Daf">${e.amudim.map(([a]) => `<option ${a === amud ? 'selected' : ''}>${a}</option>`).join('')}</select><select id="tosDib" aria-label="Dibbur"><option value="">Dibbur</option>${F.d.map((d, i) => `<option value="${i + 1}">${i + 1}. ${esc(d.h.replace(/[\u0591-\u05C7]/g, '').split(/\s+/).slice(0, 4).join(' '))}</option>`).join('')}</select>`;
   followScroll('#text .tdib', el => tosSide(+el.dataset.i));
   if (n) { const el = $('#d' + n); if (el) { el.classList.add('sel'); el.scrollIntoView({ block: 'start' }); tosSide(+n - 1); } } else { window.scrollTo(0, 0); tosSide(0); }
-  const h = `#/tosafos/${ed}/${amud}`, list = store.get('history', []).filter(x => x.h !== h);
+  const h = `${tosHref(ed)}/${amud}`, list = store.get('history', []).filter(x => x.h !== h);
   list.unshift({ h, t: `${tosName(e)} · Daf ${amud}`, at: Date.now() }); store.set('history', list.slice(0, 200));
 }
 
@@ -90,9 +96,9 @@ function tosSide(i) {
     h += `<div><div class="kick">The Gemara · ${esc(e.n)} ${V.F.a}, line ${d.l}</div><a class="tos-gem" href="#/t/${e.p}/${V.F.a}/${d.l}"><span class="he" lang="he" dir="rtl">${he}</span>${en ? `<span class="en">${en}</span>` : ''}</a>
       <div class="conn"><a href="#/t/${e.p}/${V.F.a}/${d.l}"><span class="cw">Talmud Bavli</span>Open the Gemara at this line ↗</a></div></div>`;
     const others = V.F.d.map((x, j) => [x, j]).filter(([x, j]) => x.l === d.l && j !== i);
-    if (others.length) h += `<div><div class="kick">More on this line</div><div class="conn">${others.map(([x, j]) => `<a href="#/tosafos/${V.ed}/${V.F.a}/${j + 1}"><span class="cw">Dibbur ${j + 1}</span><span lang="he" dir="rtl" style="font-family:var(--he)">${esc(x.h)}</span></a>`).join('')}</div></div>`;
+    if (others.length) h += `<div><div class="kick">More on this line</div><div class="conn">${others.map(([x, j]) => `<a href="${tosHref(V.ed)}/${V.F.a}/${j + 1}"><span class="cw">Dibbur ${j + 1}</span><span lang="he" dir="rtl" style="font-family:var(--he)">${esc(x.h)}</span></a>`).join('')}</div></div>`;
     const sib = TOSIX.editions.filter(x => x.p === e.p && x.e !== V.ed && x.amudim.some(a => a[0] === V.F.a));
-    for (const s of sib) h += `<div><div class="kick">${esc(tosName(s))}</div><div class="conn"><a href="#/tosafos/${s.e}/${V.F.a}"><span class="cw">${s.k === 'ran' ? 'The Ran' : 'Tosafos'}</span>Daf ${V.F.a} ↗</a></div></div>`;
+    for (const s of sib) h += `<div><div class="kick">${esc(tosName(s))}</div><div class="conn"><a href="${tosHref(s.e)}/${V.F.a}"><span class="cw">${KIK(s)}</span>Daf ${V.F.a} ↗</a></div></div>`;
     if (V.X) {
       const cm = (V.X.c || {})[d.l] || [], ln = (V.X.l || {})[d.l] || [], hl = (V.X.h || []).filter(x => x[0] === d.l);
       if (hl.length) h += `<div><div class="kick">In the halachah · ${hl.length}</div><div class="conn">${hl.slice(0, 12).map(x => `<a href="#/read/${x[4]}/${x[3]}/${x[5]}${x[6] ? '/' + x[6] : ''}"><span class="cw">${esc(WORKS[x[3]]?.name || x[3])}</span>${esc(workLabel(x).replace(/^[^·]*· /, ''))} ↗</a>`).join('')}</div></div>`;
@@ -109,6 +115,7 @@ function tosSide(i) {
 async function tosForAmud(p, a) {
   await tosIndex().catch(() => null); if (!TOSIX) return [];
   const eds = TOSIX.editions.filter(e => e.p === p && e.amudim.some(x => x[0] === a));
+  eds.sort((x, y) => (y.k === 'rashi') - (x.k === 'rashi'));   // Rashi first, as on the page
   return Promise.all(eds.map(async e => ({ e, F: await tosFile(e.e, a).catch(() => null) }))).then(L => L.filter(x => x.F));
 }
 async function tosOnBavli() {
@@ -122,7 +129,7 @@ async function tosOnBavli() {
     const seg = $('#s' + l); if (!seg) continue;
     const bd = seg.querySelector('.tbadges');
     const by = {}; for (const x of L) (by[x.e.e] = by[x.e.e] || []).push(x);
-    for (const [ed, xs] of Object.entries(by)) bd.insertAdjacentHTML('afterbegin', `<button class="tb tos" data-tosline="${l}" data-ed="${ed}">${xs[0].e.k === 'ran' ? 'Ran' : 'Tosafos'} · ${xs.length}</button>`);
+    for (const [ed, xs] of Object.entries(by).reverse()) bd.insertAdjacentHTML('afterbegin', `<button class="tb tos${xs[0].e.k === 'rashi' ? ' rsh' : ''}" data-tosline="${l}" data-ed="${ed}">${KN(xs[0].e)} · ${xs.length}</button>`);
     const he = seg.querySelector('.heb'); if (!he) continue;
     const W = new Map(); for (const x of L) { const w = x.F.d[x.i].w; if (w) for (let k = w[0]; k <= w[1]; k++) W.set(k, `${x.e.e}|${x.i}`); }
     if (W.size) markTos(he, W);
@@ -144,7 +151,7 @@ function markTos(el, W) {
     }
     if (buf) parts.push([buf, bk]);
     if (parts.some(x => x[1])) { const f = document.createDocumentFragment();
-      for (const [s, k] of parts) { if (k) { const m = document.createElement('mark'); m.className = 'tosm'; m.dataset.t = k; m.textContent = s; f.append(m); } else f.append(s); }
+      for (const [s, k] of parts) { if (k) { const m = document.createElement('mark'); m.className = 'tosm' + (k.startsWith('rashi-') ? ' rsm' : ''); m.dataset.t = k; m.textContent = s; f.append(m); } else f.append(s); }
       node.replaceWith(f); }
   }
 }
@@ -152,12 +159,12 @@ function markTos(el, W) {
 function bavliFollow(l) {
   const box = $('#tosFollow'); if (!box || !SRC || box.dataset.l === String(l)) return; box.dataset.l = l;
   const L = (SRC.tosLine || {})[l] || [];
-  if (!L.length) { box.innerHTML = `<div class="kick">Tosafos · line ${l}</div><p class="conn-desc">No Tosafos on this line. Keep scrolling: the next one appears here.</p>`; dock(''); return; }
-  dock(`<span class="k">Line ${l}</span>${L.map(({ e, F, i }) => `<button data-tosopen="${e.e}|${i}"><b>${e.k === 'ran' ? 'Ran' : 'Tosafos'}</b> <span lang="he" dir="rtl">${F.d[i].h}</span></button>`).join('')}`);
-  box.innerHTML = `<div class="kick">On line ${l} · ${L.map(x => x.e.k === 'ran' ? 'Ran' : 'Tosafos').filter((v, i, a) => a.indexOf(v) === i).join(' and ')}</div>` +
+  if (!L.length) { const ks = [...new Set((SRC.tos || []).map(x => KN(x.e)))].join(' or '); box.innerHTML = `<div class="kick">${ks} · line ${l}</div><p class="conn-desc">No ${ks} on this line. Keep scrolling: the next one appears here.</p>`; dock(''); return; }
+  dock(`<span class="k">Line ${l}</span>${L.map(({ e, F, i }) => `<button data-tosopen="${e.e}|${i}"><b>${KN(e)}</b> <span lang="he" dir="rtl">${F.d[i].h}</span></button>`).join('')}`);
+  box.innerHTML = `<div class="kick">On line ${l} · ${L.map(x => KN(x.e)).filter((v, i, a) => a.indexOf(v) === i).join(' and ')}</div>` +
     L.map(({ e, F, i }) => `<div class="tos-card" data-ed="${e.e}" data-i="${i}"><div class="tos-card-h"><span class="cw">${esc(tosName(e))} · ${esc(F.d[i].r.replace(/^.* /, ''))}</span><span class="he" lang="he" dir="rtl">${F.d[i].h}</span><span class="en">${esc(F.d[i].e)}</span></div>
       <p class="tos-card-q" lang="he" dir="rtl">${esc(F.d[i].s.flatMap(s => s[2].map(p => p[0])).join(' ').slice(0, 260))}…</p>
-      <div class="tos-card-a"><button class="chip" data-tosopen="${e.e}|${i}">Read it here</button><a class="chip" href="#/tosafos/${e.e}/${F.a}/${i + 1}">Open in the ${e.k === 'ran' ? 'Ran' : 'Tosafos'} reader ›</a></div></div>`).join('');
+      <div class="tos-card-a"><button class="chip" data-tosopen="${e.e}|${i}">Read it here</button><a class="chip" href="${tosHref(e.e)}/${F.a}/${i + 1}">Open in the ${KN(e)} reader ›</a></div></div>`).join('');
 }
 /* a Tosafos in the panel, with its footnotes */
 let TOSP = null;
@@ -166,17 +173,17 @@ function tosPanel(ed, F, i) {
   if (PCUR && !$('#panel').hidden) PSTACK.push(PCUR);
   PCUR = () => tosPanel(ed, F, i);
   const P = $('#panel'); P.hidden = false; P.className = 'panel mode-' + (S.panelLang || 'both');
-  $('#panelKicker').textContent = e.k === 'ran' ? 'The Ran' : 'Tosafos'; $('#panelTitle').textContent = F.d[i].r;
-  $('#panelTools').innerHTML = `${PSTACK.length ? '<button class="chip" data-pback="1">← Back</button>' : ''}<a class="chip strong" href="#/tosafos/${ed}/${F.a}/${i + 1}">Open in the ${e.k === 'ran' ? 'Ran' : 'Tosafos'} reader ›</a>${F.d[i].l ? `<a class="chip" href="#/t/${e.p}/${F.a}/${F.d[i].l}">Gemara, line ${F.d[i].l}</a>` : ''}${['both', 'he', 'en'].map(l => `<button class="chip ${l === (S.panelLang || 'both') ? 'on' : ''}" data-plang="${l}">${{ both: 'Hebrew + English', he: 'Hebrew', en: 'English' }[l]}</button>`).join('')}`;
+  $('#panelKicker').textContent = KIK(e); $('#panelTitle').textContent = F.d[i].r;
+  $('#panelTools').innerHTML = `${PSTACK.length ? '<button class="chip" data-pback="1">← Back</button>' : ''}<a class="chip strong" href="${tosHref(ed)}/${F.a}/${i + 1}">Open in the ${KN(e)} reader ›</a>${F.d[i].l ? `<a class="chip" href="#/t/${e.p}/${F.a}/${F.d[i].l}">Gemara, line ${F.d[i].l}</a>` : ''}${['both', 'he', 'en'].map(l => `<button class="chip ${l === (S.panelLang || 'both') ? 'on' : ''}" data-plang="${l}">${{ both: 'Hebrew + English', he: 'Hebrew', en: 'English' }[l]}</button>`).join('')}`;
   TOSP = F; dock('');
   $('#panelBody').innerHTML = `<div class="text tos-text tos-in-panel">${dibburHTML(ed, F, i, { reader: false, openMef: true })}</div>`; $('#panelBody').scrollTop = 0;
 }
 /* refs to Tosafos or the Ran open this edition: "Tosafot on Shevuot 2a:2", "Ran on Nedarim 2a:1:1" */
 async function tosByRef(ref) {
-  const m = String(ref).match(/^(Tosafot|Ran) on (.+?) (\d+[ab])(?::(\d+))?(?::(\d+))?/); if (!m) return null;
+  const m = String(ref).match(/^(Tosafot|Ran|Rashi) on (.+?) (\d+[ab])(?::(\d+))?(?::(\d+))?/); if (!m) return null;
   await tosIndex().catch(() => null); await toc(); if (!TOSIX) return null;
   const b = TOC.find(x => x.t === m[2] && x.k === 'bavli'); if (!b) return null;
-  const e = TOSIX.editions.find(x => x.p === b.p && x.k === (m[1] === 'Ran' ? 'ran' : 'tos')); if (!e || !e.amudim.some(a => a[0] === m[3])) return null;
+  const e = TOSIX.editions.find(x => x.p === b.p && x.k === ({ Ran: 'ran', Rashi: 'rashi' }[m[1]] || 'tos')); if (!e || !e.amudim.some(a => a[0] === m[3])) return null;
   const F = await tosFile(e.e, m[3]).catch(() => null); if (!F) return null;
   const want = m[4] ? `${m[3]}:${m[4]}` + (m[5] ? `:${m[5]}` : '') : '';
   let i = want ? F.d.findIndex(d => d.r.endsWith(' ' + want) || d.r.includes(' ' + want + ':')) : 0;
@@ -221,12 +228,12 @@ window.addEventListener('click', e => {
   if (op && SRC && SRC.tos) { const [ed, i] = op.dataset.tosopen.split('|'); const T = SRC.tos.find(x => x.e.e === ed); if (T) tosPanel(ed, T.F, +i); return; }
   const mk = e.target.closest('mark.tosm');
   if (mk && SRC && SRC.tos && !window.getSelection().toString()) { e.stopPropagation(); const [ed, i] = mk.dataset.t.split('|'); const T = SRC.tos.find(x => x.e.e === ed); if (T) tosPanel(ed, T.F, +i); return; }
-  if (e.target.closest('#tosBm') && TOSV) { const h = `#/tosafos/${TOSV.ed}/${TOSV.F.a}`; let bm = store.get('bookmarks', []);
+  if (e.target.closest('#tosBm') && TOSV) { const h = `${tosHref(TOSV.ed)}/${TOSV.F.a}`; let bm = store.get('bookmarks', []);
     if (bm.some(x => x.h === h)) bm = bm.filter(x => x.h !== h); else bm.unshift({ h, t: `${tosName(TOSV.e)} · Daf ${TOSV.F.a}`, at: Date.now() });
     store.set('bookmarks', bm); $('#tosBm').textContent = bm.some(x => x.h === h) ? '★' : '☆'; toast(bm.some(x => x.h === h) ? 'Bookmarked' : 'Bookmark removed'); }
 }, true);
 document.addEventListener('change', e => {
-  if (e.target.id === 'tosAmud' && TOSV) go(`#/tosafos/${TOSV.ed}/${e.target.value}`);
+  if (e.target.id === 'tosAmud' && TOSV) go(`${tosHref(TOSV.ed)}/${e.target.value}`);
   if (e.target.id === 'tosDib' && e.target.value) { const el = $('#d' + e.target.value); if (el) el.scrollIntoView({ block: 'start' }); }
 });
 /* the Bavli reader: add the Tosafos once its page is drawn; leaving a reader stops the following */
