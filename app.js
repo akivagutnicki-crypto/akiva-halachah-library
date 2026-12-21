@@ -536,6 +536,8 @@ window.addEventListener('online', offlineStatus); window.addEventListener('offli
   offlineStatus(); themeIcon(); applyLang();
   try { CAT = await getJSON('data/catalog.json'); } catch (e) { $('#view').innerHTML = '<div class="empty">The library could not be loaded. Check your connection and reload.</div>'; return; }
   if (!CAT.sections[S.sec]) S.sec = CAT.order[0];
+  // src.js and tos.js load after this file: wait for them before the first route (a direct link to #/rashi or #/tosafos)
+  if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
   window.addEventListener('hashchange', route); route();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
