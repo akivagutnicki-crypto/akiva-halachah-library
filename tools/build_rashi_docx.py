@@ -77,7 +77,7 @@ for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), 
         cur = {'r': rr.group(1), 'a': rr.group(2), 'gl': int(rr.group(3)), 'h': untag(dh[0]), 'e': untag(dh[1]), 'fn': fn_ids(h), 's': []}
         if len(ph) > 1: cur['s'].append(['', '', ph[1:]])
         amudim[cur_a].append(cur); continue
-    if cur is None or re.match(r'^(פֶּרֶק|Perek )', plain): continue
+    if cur is None or re.match(r'^(פֶּרֶק|Perek |Hadran )', plain): continue
     if LAT.match(plain):
         m = re.match(r'^(.{2,40}?)(?::\s| — )(.*)$', h, re.S)
         typ, note = (untag(m.group(1)), m.group(2)) if m else ('', h)
