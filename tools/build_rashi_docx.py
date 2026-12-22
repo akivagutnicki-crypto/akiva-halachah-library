@@ -26,7 +26,7 @@ frels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rel
 
 def runs_html(body, rels):
     out = ''
-    for m in re.finditer(r'<w:hyperlink[^>]*r:id="([^"]+)"[^>]*>(.*?)</w:hyperlink>|<w:footnoteReference [^>]*w:id="(\d+)"[^>]*/>|<w:t[^>]*>([^<]*)</w:t>|<w:tab/>', body, re.S):
+    for m in re.finditer(r'<w:hyperlink[^>]*r:id="([^"]+)"[^>]*>(.*?)</w:hyperlink>|<w:footnoteReference [^>]*w:id="(\d+)"[^>]*/>|<w:t[^>]*>([^<]*)</w:t>|<w:tab/>|(<w:br\s*/>)', body, re.S):
         if m.group(1):
             t = html.unescape(''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', m.group(2))))
             url = html.unescape(rels.get(m.group(1), ''))
@@ -36,11 +36,12 @@ def runs_html(body, rels):
             out += ''.join(f'\x00{i}\x00' for i in re.findall(r'<w:footnoteReference [^>]*w:id="(\d+)"', m.group(2)))
         elif m.group(3): out += f'\x00{m.group(3)}\x00'
         elif m.group(4) is not None: out += html.escape(html.unescape(m.group(4)))
+        elif m.group(5): out += '\x01'   # line break: may start a new labelled note (Sukkah: Gemara Background ⏎ Elucidation)
         else: out += ' '
     return out
 
 
-FOOT = {i: runs_html(b, frels).replace('\x00', '').strip() for i, b in re.findall(r'<w:footnote [^>]*w:id="(\d+)"[^>]*>(.*?)</w:footnote>', d.read('word/footnotes.xml').decode(), re.S)}
+FOOT = {i: runs_html(b, frels).replace('\x00', '').replace('\x01', ' ').strip() for i, b in re.findall(r'<w:footnote [^>]*w:id="(\d+)"[^>]*>(.*?)</w:footnote>', d.read('word/footnotes.xml').decode(), re.S)}
 drels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/document.xml.rels').decode()))
 fn_ids = lambda h: re.findall(r'\x00(\d+)\x00', h)
 strip_fn = lambda h: re.sub(r'\x00\d+\x00', '', h).strip()
@@ -64,8 +65,20 @@ def pairs(h):
 
 
 amudim, cur_a, cur = {}, None, None
-for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), re.S):
-    h = runs_html(p, drels).strip()
+LABEL = re.compile(r'^[A-Z][A-Za-z\' ]{1,38}:\s')
+
+
+def chunks(h):
+    """A paragraph's text, split at a line break only where a labelled note ("Elucidation: ...") starts after it."""
+    out = []
+    for seg in h.split('\x01'):
+        if out and LABEL.match(untag(seg) + ' '): out.append(seg)
+        elif out: out[-1] += ' ' + seg
+        else: out.append(seg)
+    return out
+
+
+for h in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), re.S) for c in chunks(runs_html(p, drels))):
     plain = untag(h)
     if not plain and '\x00' not in h: continue
     m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab]) — ', plain)
