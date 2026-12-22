@@ -8,7 +8,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (u.origin === location.origin && (u.pathname.includes('/data/conn/') || u.pathname.includes('/data/tos/') || u.pathname.includes('/data/pages/ah-') || u.pathname.includes('/data/pages/harav-'))) {
     // the links between the works, the Aruch HaShulchan "Corresponds to" notes, and the Rashi and Tosafos masechtos (rebuilt when a Word file replaces a text copy) are still being corrected: fetch them fresh, keep a copy for offline reading
-    e.respondWith(caches.open(V + '-data').then(c => fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => c.match(e.request))));
+    e.respondWith(caches.open(V + '-data').then(c => fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => c.match(e.request))));   // no-cache: ask the server each time, so a rebuild shows at once
     return;
   }
   if (u.origin === location.origin && u.pathname.includes('/data/') && u.pathname.endsWith('.gz')) {
