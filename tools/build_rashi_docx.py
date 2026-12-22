@@ -30,6 +30,7 @@ def runs_html(body, rels):
         if m.group(1):
             t = html.unescape(''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', m.group(2))))
             url = html.unescape(rels.get(m.group(1), ''))
+            url = re.sub(r'(sefaria\.org/[^.?#]*?)_(\d+[ab])(?=\.\d)', r'\1.\2', url)   # Rashi_on_Yoma_40a.1.1 → Rashi_on_Yoma.40a.1.1 (Yoma 39b–46b)
             r = ref_of(url)
             out += f'<a class="s" data-r="{html.escape(r)}" href="{html.escape(url)}">{html.escape(t)}</a>' if r else html.escape(t)
             out += ''.join(f'\x00{i}\x00' for i in re.findall(r'<w:footnoteReference [^>]*w:id="(\d+)"', m.group(2)))
