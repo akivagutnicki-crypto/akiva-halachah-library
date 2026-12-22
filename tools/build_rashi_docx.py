@@ -71,7 +71,7 @@ for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), 
     if m: cur_a = m.group(1); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
     rr = re.search(r'data-r="((?:Rashi|Rashbam) on [^"]+ (\d+[ab]):(\d+):(\d+))"', h)
-    if rr and HEB.match(plain):
+    if rr and HEB.match(plain.lstrip('([ ')):   # opening words may start with a bracketed word, e.g. (שֶׁנִּסֵּךְ) יַיִן (Yoma 71a)
         ph = pairs(h)
         dh = ph[0] if ph else [plain, '', []]
         cur = {'r': rr.group(1), 'a': rr.group(2), 'gl': int(rr.group(3)), 'h': untag(dh[0]), 'e': untag(dh[1]), 'fn': fn_ids(h), 's': []}
