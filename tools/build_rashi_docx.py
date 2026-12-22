@@ -51,7 +51,8 @@ untag = lambda h: html.unescape(re.sub(r'<[^>]+>|\x00\d+\x00', '', h)).strip()
 def pairs(h):
     """Hebrew — English — Hebrew — English ... as [[he, en, [footnotes]], ...]"""
     ph, pend = [], None
-    for c in re.split(r'\s+—\s+', h):
+    h = re.sub(r'<a [^>]*>.*?</a>', lambda m: re.sub(r'\s+—\s+', '\x02', m.group(0)), h)   # a dash inside a link is part of it (Beitzah 13a:4:1)
+    for c in (c.replace('\x02', ' — ') for c in re.split(r'\s+—\s+', h)):
         t = untag(c)
         if not t and '\x00' not in c: continue
         if len(HEB.findall(t)) > len(LAT.findall(t)):
