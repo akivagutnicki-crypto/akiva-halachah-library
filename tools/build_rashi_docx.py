@@ -21,7 +21,7 @@ LAT = re.compile(r'[A-Za-z]')
 KIND = 'rashbam' if 'rashbam' in Path(DOCX).name.lower() else 'rashi'   # the Rashbam (Pesachim, Bava Basra) takes the same layout
 ED = f'{KIND}-{PACK}'
 d = zipfile.ZipFile(DOCX)
-NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam) (?:on [^<\]]+ )?\d+[ab]:\d', d.read('word/document.xml')))   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
+NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam|Mefaresh) (?:on [^<\]]+ )?\d+[ab]:\d', d.read('word/document.xml')))   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
 frels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/footnotes.xml.rels').decode()))
 
 
@@ -92,7 +92,7 @@ def chunks(h):
 
 
 for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), re.S) for c in chunks(runs_html(p, drels).replace('Lomdus Elucidation: ', '\x01Lomdus Elucidation: '))):
-    hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Gemara)\b[^<]*\]</a>', '', hm)   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
+    hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Mefaresh|Gemara)\b[^<]*\]</a>', '', hm)   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
     h = hm.replace('\x04', '')
     plain = untag(h)
     if not plain and '\x00' not in h: continue
@@ -151,6 +151,7 @@ for a in sorted(amudim, key=lambda x: (int(x[:-1]), x[-1])):
     data = {'e': ED, 'k': KIND, 'p': PACK, 'a': a, 'html': 1, 'd': rows, 'notes': notes}
     (out / f'{a}.json.gz').write_bytes(gzip.compress(json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0))
     out_amudim.append([a, len(rows)])
+if 'mefaresh' in Path(DOCX).name.lower(): E['kn'], E['khe'] = 'Mefaresh', 'הַמְּפָרֵשׁ'   # the commentary printed as Rashi on Nedarim: Sefaria's ref stays Rashi, the app shows the edition's own name
 E['amudim'] = out_amudim; E['dhs'] = sum(c for _, c in out_amudim); E['src'] = Path(DOCX).name
 Path('data/tos/index.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
 print(json.dumps(stats), len(out_amudim), 'amudim')

@@ -6,10 +6,11 @@
 let TOSIX = null;
 async function tosIndex() { if (!TOSIX) TOSIX = await getJSON('data/tos/index.json'); return TOSIX; }
 const tosEd = id => TOSIX && TOSIX.editions.find(e => e.e === id);
-const tosName = e => e.k === 'ran' ? 'Ran on ' + e.n : e.k === 'rashi' ? 'Rashi on ' + e.n : e.k === 'rashbam' ? 'Rashbam on ' + e.n : 'Tosafos ' + e.n;
-const tosHe = e => (e.k === 'ran' ? 'ר״ן ' : e.k === 'rashi' ? 'רַשִׁ״י ' : e.k === 'rashbam' ? 'רַשְׁבַּ״ם ' : 'תּוֹסָפוֹת ') + e.he;
-const KN = e => e.k === 'ran' ? 'Ran' : e.k === 'rashi' ? 'Rashi' : e.k === 'rashbam' ? 'Rashbam' : 'Tosafos';         // short name of an edition's commentary
+const tosName = e => e.kn ? e.kn + ' on ' + e.n : e.k === 'ran' ? 'Ran on ' + e.n : e.k === 'rashi' ? 'Rashi on ' + e.n : e.k === 'rashbam' ? 'Rashbam on ' + e.n : 'Tosafos ' + e.n;
+const tosHe = e => (e.khe ? e.khe + ' ' : e.k === 'ran' ? 'ר״ן ' : e.k === 'rashi' ? 'רַשִׁ״י ' : e.k === 'rashbam' ? 'רַשְׁבַּ״ם ' : 'תּוֹסָפוֹת ') + e.he;
+const KN = e => e.kn ? e.kn : e.k === 'ran' ? 'Ran' : e.k === 'rashi' ? 'Rashi' : e.k === 'rashbam' ? 'Rashbam' : 'Tosafos';         // short name of an edition's commentary
 const KIK = e => e.k === 'ran' ? 'The Ran' : KN(e);
+const RREF = (e, r) => e.kn ? String(r).replace(/^(Rashi|Rashbam) on /, e.kn + ' on ') : r;   // an edition with its own name (the Mefaresh on Nedarim) shows it on its refs
 const RASHIK = k => k === 'rashi' || k === 'rashbam';                               // Rashi's section also holds the Rashbam
 const RT = e => e && RASHIK(e.k) ? 'rashi' : 'tosafos';                           // its section of the app
 const tosHref = id => `#/${RT(tosEd(id))}/${id}`;
@@ -28,7 +29,7 @@ function dibburHTML(ed, F, i, opts = {}) {
   const gl = d.l ? `<a class="chip tos-gl" href="#/t/${e.p}/${F.a}/${d.l}">Gemara, line ${d.l} ›</a>` : '';
   let h = `<div class="tdib" id="d${i + 1}" data-i="${i}">
    <p class="h2 tos-dh" data-a="d${i + 1}"><span class="num"><b>[${i + 1}] </b></span><span class="he">${d.h}</span><span class="sep"> — </span><span class="en"><b>${esc(d.e)}</b>${(d.fn || []).map(k => `<sup class="n tn" data-n="${k}">${k}</sup>`).join('')}</span></p>
-   <div class="tos-meta"><span class="tos-ref">${esc(d.r)}</span>${opts.reader === false ? `<a class="chip" href="${tosHref(ed)}/${F.a}/${i + 1}">Open in the ${KN(e)} reader ›</a>` : ''}${gl}</div>`;
+   <div class="tos-meta"><span class="tos-ref">${esc(RREF(e, d.r))}</span>${opts.reader === false ? `<a class="chip" href="${tosHref(ed)}/${F.a}/${i + 1}">Open in the ${KN(e)} reader ›</a>` : ''}${gl}</div>`;
   const H = F.html ? (x => x) : esc;   // newer editions carry their notes and English as HTML (links, note marks)
   for (const [type, note, ph] of d.s) {
     if (note || type) h += `<p class="corr${/^summary/i.test(type) ? ' tos-sum' : ''}"><span class="en"><i><b>${esc(F.html ? type : sectName(type))}</b></i></span>${note ? `<span class="sep"> — </span><span class="en">${H(note)}</span>` : ''}</p>`;
@@ -55,7 +56,7 @@ async function tosHome(ed, amud, n, sect = 'tosafos') {
   const groups = {}; for (const e of TOSIX.editions.filter(x => inSect(x, sect)).sort((x, y) => (order[x.p] ?? 999) - (order[y.p] ?? 999) || (x.k === 'rashbam') - (y.k === 'rashbam'))) (groups[e.g] = groups[e.g] || []).push(e);
   $('#view').innerHTML = `<div class="section-head"><div><div class="kick">Akiva Publishing bilingual edition</div><h2>${sect === 'rashi' ? 'Rashi<span class="he">רַשִׁ״י</span>' : 'Tosafos<span class="he">תּוֹסָפוֹת</span>'}</h2></div></div>
    <p class="prose">${sect === 'rashi' ? 'Rashi on Shas: each Rashi in vocalized Hebrew with every roshei teivos expanded, its Gemara background and an elucidation, Rashi’s words phrase by phrase in English, and footnotes on the sources with their links.' : 'Tosafos on Shas and the Ran on Nedarim: the vocalized Hebrew with English phrase by phrase, an analysis of each dibbur, footnotes on the sources, and the meforshim.'} Every ${sect === 'rashi' ? 'Rashi' : 'dibbur'} is tied to its line in the Gemara, both ways: as you read, the side column follows with the Gemara line and its connections, and in the Gemara its opening words are marked.</p>
-   ${Object.entries(groups).map(([g, es]) => `<div class="tt-group"><div class="kick">${esc(g)}</div><div class="tt-books">${es.map(e => `<a class="tt-book" href="${tosHref(e.e)}"><span class="n">${esc(e.k === 'ran' ? 'Ran · ' + e.n : e.k === 'rashbam' ? 'Rashbam · ' + e.n : e.n)}</span><span class="h">${esc(e.k === 'ran' ? 'ר״ן ' + e.he : e.k === 'rashbam' ? 'רַשְׁבַּ״ם ' + e.he : e.he)}</span><span class="c">${e.dhs.toLocaleString()} ${e.k === 'rashi' ? 'Rashis' : e.k === 'rashbam' ? 'Rashbams' : 'dibburim'}</span></a>`).join('')}</div></div>`).join('')}`;
+   ${Object.entries(groups).map(([g, es]) => `<div class="tt-group"><div class="kick">${esc(g)}</div><div class="tt-books">${es.map(e => `<a class="tt-book" href="${tosHref(e.e)}"><span class="n">${esc(e.kn ? e.kn + ' · ' + e.n : e.k === 'ran' ? 'Ran · ' + e.n : e.k === 'rashbam' ? 'Rashbam · ' + e.n : e.n)}</span><span class="h">${esc(e.khe ? e.khe + ' ' + e.he : e.k === 'ran' ? 'ר״ן ' + e.he : e.k === 'rashbam' ? 'רַשְׁבַּ״ם ' + e.he : e.he)}</span><span class="c">${e.dhs.toLocaleString()} ${e.kn ? 'entries' : e.k === 'rashi' ? 'Rashis' : e.k === 'rashbam' ? 'Rashbams' : 'dibburim'}</span></a>`).join('')}</div></div>`).join('')}`;
   window.scrollTo(0, 0);
 }
 
@@ -92,7 +93,7 @@ function tosSide(i) {
   const V = TOSV; if (!V || i === V.cur || !V.F.d[i]) return; V.cur = i;
   const d = V.F.d[i], e = V.e, side = $('#sideCol'); if (!side) return;
   $$('#text .tdib.on').forEach(x => x.classList.remove('on')); $('#d' + (i + 1))?.classList.add('on');
-  let h = `<div><div class="kick">Following · dibbur ${i + 1}</div><p class="conn-desc">${esc(d.r)}</p></div>`;
+  let h = `<div><div class="kick">Following · dibbur ${i + 1}</div><p class="conn-desc">${esc(RREF(e, d.r))}</p></div>`;
   if (d.l && V.G && V.G.s[d.l - 1]) {
     const [he, en] = V.G.s[d.l - 1];
     h += `<div><div class="kick">The Gemara · ${esc(e.n)} ${V.F.a}, line ${d.l}</div><a class="tos-gem" href="#/t/${e.p}/${V.F.a}/${d.l}"><span class="he" lang="he" dir="rtl">${he}</span>${en ? `<span class="en">${en}</span>` : ''}</a>
