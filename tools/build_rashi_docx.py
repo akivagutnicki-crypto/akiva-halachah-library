@@ -21,6 +21,7 @@ LAT = re.compile(r'[A-Za-z]')
 KIND = 'rashbam' if 'rashbam' in Path(DOCX).name.lower() else 'rashi'   # the Rashbam (Pesachim, Bava Basra) takes the same layout
 ED = f'{KIND}-{PACK}'
 d = zipfile.ZipFile(DOCX)
+NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam) \d+[ab]:\d', d.read('word/document.xml')))   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
 frels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/footnotes.xml.rels').decode()))
 
 
@@ -35,24 +36,34 @@ def runs_html(body, rels):
             out += f'<a class="s" data-r="{html.escape(r)}" href="{html.escape(url)}">{html.escape(t)}</a>' if r else html.escape(t)
             out += ''.join(f'\x00{i}\x00' for i in re.findall(r'<w:footnoteReference [^>]*w:id="(\d+)"', m.group(2)))
         elif m.group(3): out += f'\x00{m.group(3)}\x00'
-        elif m.group(4) is not None: out += html.escape(html.unescape(m.group(4)))
+        elif m.group(4) is not None:
+            t = html.unescape(m.group(4))
+            out += ('\x04' if NEW and (HEB.search(t) or LAT.search(t)) else '') + html.escape(t)   # \x04: a run with letters begins (NEW layout)
         elif m.group(5): out += '\x01'   # line break: may start a new labelled note (Sukkah: Gemara Background ⏎ Elucidation)
         else: out += ' '
     return out
 
 
-FOOT = {i: runs_html(b, frels).replace('\x00', '').replace('\x01', ' ').strip() for i, b in re.findall(r'<w:footnote [^>]*w:id="(\d+)"[^>]*>(.*?)</w:footnote>', d.read('word/footnotes.xml').decode(), re.S)}
+FOOT = {i: runs_html(b, frels).replace('\x00', '').replace('\x04', '').replace('\x01', ' ').strip() for i, b in re.findall(r'<w:footnote [^>]*w:id="(\d+)"[^>]*>(.*?)</w:footnote>', d.read('word/footnotes.xml').decode(), re.S)}
 drels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/document.xml.rels').decode()))
 fn_ids = lambda h: re.findall(r'\x00(\d+)\x00', h)
 strip_fn = lambda h: re.sub(r'\x00\d+\x00', '', h).strip()
-untag = lambda h: html.unescape(re.sub(r'<[^>]+>|\x00\d+\x00', '', h)).strip()
+untag = lambda h: html.unescape(re.sub(r'<[^>]+>|\x00\d+\x00|\x04', '', h)).strip()
 
 
 def pairs(h):
     """Hebrew — English — Hebrew — English ... as [[he, en, [footnotes]], ...]"""
     ph, pend = [], None
     h = re.sub(r'<a [^>]*>.*?</a>', lambda m: re.sub(r'\s+—\s+', '\x02', m.group(0)), h)   # a dash inside a link is part of it (Beitzah 13a:4:1)
-    for c in (c.replace('\x02', ' — ') for c in re.split(r'\s+—\s+', h)):
+    if '\x04' in h:   # NEW layout: a piece runs until a run in the other script begins
+        cs = []
+        for c in h.split('\x04'):
+            m0 = re.search(r'[A-Za-z\u05d0-\u05ea]', untag(c))
+            if cs and (not m0 or bool(HEB.match(m0.group())) == cs[-1][0]): cs[-1][1] += c
+            else: cs.append([bool(m0 and HEB.match(m0.group())), c])
+        cs = [re.sub(r'^\s*—\s*|\s*—\s*$', '', c.replace('\x02', ' — ').strip()) for _, c in cs]
+    else: cs = [c.replace('\x02', ' — ') for c in re.split(r'\s+—\s+', h)]
+    for c in cs:
         t = untag(c)
         if not t and '\x00' not in c: continue
         m0 = re.search(r'[A-Za-z\u05d0-\u05ea]', t)
@@ -80,15 +91,17 @@ def chunks(h):
     return out
 
 
-for h in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), re.S) for c in chunks(runs_html(p, drels))):
+for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), re.S) for c in chunks(runs_html(p, drels).replace('Lomdus Elucidation: ', '\x01Lomdus Elucidation: '))):
+    hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Gemara)\b[^<]*\]</a>', '', hm)   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
+    h = hm.replace('\x04', '')
     plain = untag(h)
     if not plain and '\x00' not in h: continue
-    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab]) — ', plain)
-    if m: cur_a = m.group(1); amudim.setdefault(cur_a, []); cur = None; continue
+    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab]) — |^Daf (\d+[ab])\s+•', plain)
+    if m: cur_a = m.group(1) or m.group(2); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
     rr = re.search(r'data-r="((?:Rashi|Rashbam) on [^"]+ (\d+[ab]):(\d+):(\d+))"', h)
     if rr and HEB.match(plain.lstrip('([ ')):   # opening words may start with a bracketed word, e.g. (שֶׁנִּסֵּךְ) יַיִן (Yoma 71a)
-        ph = pairs(h)
+        ph = pairs(hm)
         dh = ph[0] if ph else [plain, '', []]
         cur = {'r': rr.group(1), 'a': rr.group(2), 'gl': int(rr.group(3)), 'h': untag(dh[0]), 'e': untag(dh[1]), 'fn': fn_ids(h), 's': []}
         if len(ph) > 1: cur['s'].append(['', '', ph[1:]])
@@ -100,7 +113,7 @@ for h in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/docum
         note = re.sub(r'\x00(\d+)\x00', r'<sup class="n tn" data-n="\1">\1</sup>', note)
         cur['s'].append([typ, note, []]); continue
     if not cur['s'] or cur['s'][-1][0] or cur['s'][-1][1]: cur['s'].append(['', '', []])   # Rashi's words: their own block
-    cur['s'][-1][2].extend(pairs(h))
+    cur['s'][-1][2].extend(pairs(hm))
 
 total = sum(len(v) for v in amudim.values())
 if total < 100: sys.exit(f'only {total} Rashis found; nothing changed')
