@@ -23,7 +23,7 @@ ED = f'{KIND}-{PACK}'
 d = zipfile.ZipFile(DOCX)
 _toc = [x for x in json.load(open('data/toc.json')) if x['k'] == 'bavli']
 BAVLI = {x['p']: x['t'] for x in _toc}
-NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh) (?:on [^<\]]+ )?\d+[ab]:\d', d.read('word/document.xml')))   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
+NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh) (?:on [^<\]]+ )?\d+[ab]:\d', d.read('word/document.xml')) or re.search(rb'<w:t[^>]*>(?:Rashi|Rashbam) \d+[ab]:\d+:\d+</w:t>', d.read('word/document.xml')))   # Gittin, Avodah Zarah: the same runs, tagged [Gemara 2a:1 | Rashi 2a:1:1]   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
 frels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/footnotes.xml.rels').decode()))
 
 
@@ -102,7 +102,7 @@ for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/docu
     h = hm.replace('\x04', '')
     plain = untag(h)
     if not plain and '\x00' not in h: continue
-    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab])(?: — | \(Amud)|^Daf (\d+[ab])\s+•', plain)
+    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab])(?: — | \(Amud)|^Daf (\d+[ab])\s+[•|]', plain)
     if m: cur_a = m.group(1) or m.group(2); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
     rr = re.search(r'data-r="((?:Rashi|Rashbam|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h) or re.search(r'data-r="((?:Rashi|Rashbam) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h0)   # the Rosh's refs are amud:comment, with no Gemara line
