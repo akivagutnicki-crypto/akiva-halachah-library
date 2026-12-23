@@ -188,4 +188,5 @@ if 'mefaresh' in Path(DOCX).name.lower(): E['kn'], E['khe'] = 'Mefaresh', 'הַ�
 if KIND == 'rosh': E['kn'], E['khe'] = 'Peirush HaRosh', 'פֵּירוּשׁ הָרֹא״שׁ'   # the commentary printed as Rashi on Nedarim: Sefaria's ref stays Rashi, the app shows the edition's own name
 E['amudim'] = out_amudim; E['dhs'] = sum(c for _, c in out_amudim); E['src'] = Path(DOCX).name
 Path('data/tos/index.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
+import subprocess; subprocess.run([sys.executable, str(Path(__file__).with_name('narrow_links.py')), ED], check=True)   # whole-daf Sefaria links in the notes: to their line where the words show it
 print(json.dumps(stats), len(out_amudim), 'amudim')
