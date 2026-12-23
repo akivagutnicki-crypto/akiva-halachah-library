@@ -78,7 +78,29 @@ def pairs(h):
             if pend is None: pend = ['', []]
             ph.append([pend[0], re.sub(r'^\s*—\s*|\s*—\s*$', '', strip_fn(c)), pend[1] + fn_ids(c)]); pend = None   # a doubled separator dash in the file (Nazir) is not shown twice
     if pend is not None: ph.append([pend[0], '', pend[1]])
+    return ph if NEW else glued(ph)
+
+
+def glued(ph):
+    """The dash layout puts no dash between an English gloss and the next Hebrew phrase, so that Hebrew rides on the end of
+    the English ("sometimes on this date וּפְעָמִים בָּזֶה" then "" — "and sometimes on that date"): give it back to the next phrase."""
+    for i in range(len(ph) - 1):
+        h = tail_at(ph[i][1])
+        if h is None: continue
+        t, ph[i][1] = ph[i][1][h:].strip(), ph[i][1][:h].rstrip()
+        ph[i + 1][0] = (t + ' ' + ph[i + 1][0].strip()).strip()
     return ph
+
+
+def tail_at(en):
+    """Where a Hebrew phrase begins after the last English letter of a gloss, or None (tags and entities are not letters)."""
+    m = re.sub(r'<[^>]*>|&#?\w+;', lambda x: '\x05' * len(x.group()), en)
+    lat = [i for i, c in enumerate(m) if LAT.match(c)]
+    if not lat: return None
+    h = next((i for i in range(lat[-1] + 1, len(m)) if HEB.match(m[i])), None)
+    if h is None: return None
+    while h > 0 and m[h - 1] in '("\'[\u201c\u2018\u05f3': h -= 1   # an opening bracket or quote that starts the Hebrew
+    return h
 
 
 amudim, cur_a, cur = {}, None, None
