@@ -21,6 +21,8 @@ LAT = re.compile(r'[A-Za-z]')
 KIND = 'rashbam' if 'rashbam' in Path(DOCX).name.lower() else 'rosh' if 'harosh' in Path(DOCX).name.lower() else 'rashi'   # Peirush HaRosh (Nedarim): its own kind beside Rashi   # the Rashbam (Pesachim, Bava Basra) takes the same layout
 ED = f'{KIND}-{PACK}'
 d = zipfile.ZipFile(DOCX)
+_toc = [x for x in json.load(open('data/toc.json')) if x['k'] == 'bavli']
+BAVLI = {x['p']: x['t'] for x in _toc}
 NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh) (?:on [^<\]]+ )?\d+[ab]:\d', d.read('word/document.xml')))   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
 frels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/footnotes.xml.rels').decode()))
 
@@ -31,7 +33,9 @@ def runs_html(body, rels):
         if m.group(1):
             t = html.unescape(''.join(re.findall(r'<w:t[^>]*>([^<]*)</w:t>', m.group(2))))
             url = html.unescape(rels.get(m.group(1), ''))
-            url = re.sub(r'(sefaria\.org/[^.?#]*?)_(\d+[ab])(?=\.\d)', r'\1.\2', url)   # Rashi_on_Yoma_40a.1.1 → Rashi_on_Yoma.40a.1.1 (Yoma 39b–46b)
+            url = re.sub(r'(sefaria\.org/[^.?#]*?)_(\d+[ab])(?=\.\d)', r'\1.\2', url)
+            am = re.match(r'https://akivagutnicki-crypto\.github\.io/akiva-halachah-library/#/t/([a-z-]+)/(\d+[ab])(?:/(\d+))?$', url)   # a link to the app's own Gemara page (Nazir notes): as its Sefaria ref
+            if am and am.group(1) in BAVLI: url = f"https://www.sefaria.org/{BAVLI[am.group(1)].replace(' ', '_')}.{am.group(2)}" + (f'.{am.group(3)}' if am.group(3) else '')   # Rashi_on_Yoma_40a.1.1 → Rashi_on_Yoma.40a.1.1 (Yoma 39b–46b)
             r = ref_of(url)
             out += f'<a class="s" data-r="{html.escape(r)}" href="{html.escape(url)}">{html.escape(t)}</a>' if r else html.escape(t)
             out += ''.join(f'\x00{i}\x00' for i in re.findall(r'<w:footnoteReference [^>]*w:id="(\d+)"', m.group(2)))
@@ -92,16 +96,18 @@ def chunks(h):
 
 
 for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), re.S) for c in chunks(runs_html(p, drels).replace('Lomdus Elucidation: ', '\x01Lomdus Elucidation: '))):
-    hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh|Gemara)\b[^<]*\]</a>', '', hm)   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
+    hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh|Gemara)\b[^<]*\]</a>', '', hm)
+    hm = re.sub(r'\s*\[\s*<a [^>]*>Gemara [^<]*</a>\s*\|\s*<a [^>]*>(?:Rashi|Rashbam|Mefaresh)\b[^<]*</a>\s*\]', '', hm)   # Nazir: [Gemara 2a:1 | Mefaresh 2a:1:1]   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
     h = hm.replace('\x04', '')
     plain = untag(h)
     if not plain and '\x00' not in h: continue
-    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab]) — |^Daf (\d+[ab])\s+•', plain)
+    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab])(?: — | \(Amud)|^Daf (\d+[ab])\s+•', plain)
     if m: cur_a = m.group(1) or m.group(2); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
     rr = re.search(r'data-r="((?:Rashi|Rashbam|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h)   # the Rosh's refs are amud:comment, with no Gemara line
     if rr and HEB.match(plain.lstrip('([ ')):   # opening words may start with a bracketed word, e.g. (שֶׁנִּסֵּךְ) יַיִן (Yoma 71a)
         ph = pairs(hm)
+        while len(ph) > 1 and not ph[1][0] and ph[0][1]: ph[0][1] += ' — ' + ph[1][1]; ph[0][2] += ph[1][2]; del ph[1]   # an English heading with a dash of its own (Nazir 3b:13:1)
         dh = ph[0] if ph else [plain, '', []]
         cur = {'r': rr.group(1), 'a': rr.group(2), 'gl': int(rr.group(3)) if rr.group(4) else None, 'h': untag(dh[0]), 'e': untag(dh[1]), 'fn': fn_ids(h), 's': []}
         if len(ph) > 1: cur['s'].append(['', '', ph[1:]])
