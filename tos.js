@@ -10,8 +10,8 @@ const tosName = e => e.kn ? e.kn + ' on ' + e.n : e.k === 'ran' ? 'Ran on ' + e.
 const tosHe = e => (e.khe ? e.khe + ' ' : e.k === 'ran' ? 'ר״ן ' : e.k === 'rashi' ? 'רַשִׁ״י ' : e.k === 'rashbam' ? 'רַשְׁבַּ״ם ' : 'תּוֹסָפוֹת ') + e.he;
 const KN = e => e.kn ? e.kn : e.k === 'ran' ? 'Ran' : e.k === 'rashi' ? 'Rashi' : e.k === 'rashbam' ? 'Rashbam' : 'Tosafos';         // short name of an edition's commentary
 const KIK = e => e.k === 'ran' ? 'The Ran' : KN(e);
-const RREF = (e, r) => e.kn ? String(r).replace(/^(Rashi|Rashbam) on /, e.kn + ' on ') : r;   // an edition with its own name (the Mefaresh on Nedarim) shows it on its refs
-const RASHIK = k => k === 'rashi' || k === 'rashbam';                               // Rashi's section also holds the Rashbam
+const RREF = (e, r) => e.kn ? String(r).replace(/^(Rashi|Rashbam|Commentary of the Rosh) on /, e.kn + ' on ') : r;   // an edition with its own name (the Mefaresh on Nedarim) shows it on its refs
+const RASHIK = k => k === 'rashi' || k === 'rashbam' || k === 'rosh';   // Rashi's section also holds the Rashbam and the Rosh (Nedarim)                               // Rashi's section also holds the Rashbam
 const RT = e => e && RASHIK(e.k) ? 'rashi' : 'tosafos';                           // its section of the app
 const tosHref = id => `#/${RT(tosEd(id))}/${id}`;
 const SECTN = sect => sect === 'rashi' ? 'Rashi' : 'Tosafos';
@@ -118,7 +118,7 @@ function tosSide(i) {
 let MFIX = null;
 async function tosHalachah(e, a) {
   if (!MFIX) MFIX = await getJSON('data/mafteach/index.json');
-  const b = bookOf(e.p); const name = `${{ ran: 'Ran', rashi: 'Rashi', rashbam: 'Rashbam' }[e.k] || 'Tosafot'} on ${b.t}`;
+  const b = bookOf(e.p); const name = `${{ ran: 'Ran', rashi: 'Rashi', rashbam: 'Rashbam', rosh: 'Rosh' }[e.k] || 'Tosafot'} on ${b.t}`;
   const info = (MFIX.meforshim || {})[name]; if (!info) return '';
   const L = ((await getJSON(`data/mafteach/meforshim/${info.f}.json.gz`))[a] || []).filter(x => x[3] || !x[4]);
   if (!L.length) return '';

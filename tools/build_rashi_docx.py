@@ -18,10 +18,10 @@ exec(Path('tools/build_tosafos.py').read_text().replace('\nmain()\n', '\n'))   #
 
 HEB = re.compile(r'[\u05d0-\u05ea]')
 LAT = re.compile(r'[A-Za-z]')
-KIND = 'rashbam' if 'rashbam' in Path(DOCX).name.lower() else 'rashi'   # the Rashbam (Pesachim, Bava Basra) takes the same layout
+KIND = 'rashbam' if 'rashbam' in Path(DOCX).name.lower() else 'rosh' if 'harosh' in Path(DOCX).name.lower() else 'rashi'   # Peirush HaRosh (Nedarim): its own kind beside Rashi   # the Rashbam (Pesachim, Bava Basra) takes the same layout
 ED = f'{KIND}-{PACK}'
 d = zipfile.ZipFile(DOCX)
-NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam|Mefaresh) (?:on [^<\]]+ )?\d+[ab]:\d', d.read('word/document.xml')))   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
+NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh) (?:on [^<\]]+ )?\d+[ab]:\d', d.read('word/document.xml')))   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
 frels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/footnotes.xml.rels').decode()))
 
 
@@ -92,18 +92,18 @@ def chunks(h):
 
 
 for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), re.S) for c in chunks(runs_html(p, drels).replace('Lomdus Elucidation: ', '\x01Lomdus Elucidation: '))):
-    hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Mefaresh|Gemara)\b[^<]*\]</a>', '', hm)   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
+    hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh|Gemara)\b[^<]*\]</a>', '', hm)   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
     h = hm.replace('\x04', '')
     plain = untag(h)
     if not plain and '\x00' not in h: continue
     m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab]) — |^Daf (\d+[ab])\s+•', plain)
     if m: cur_a = m.group(1) or m.group(2); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
-    rr = re.search(r'data-r="((?:Rashi|Rashbam) on [^"]+ (\d+[ab]):(\d+):(\d+))"', h)
+    rr = re.search(r'data-r="((?:Rashi|Rashbam|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h)   # the Rosh's refs are amud:comment, with no Gemara line
     if rr and HEB.match(plain.lstrip('([ ')):   # opening words may start with a bracketed word, e.g. (שֶׁנִּסֵּךְ) יַיִן (Yoma 71a)
         ph = pairs(hm)
         dh = ph[0] if ph else [plain, '', []]
-        cur = {'r': rr.group(1), 'a': rr.group(2), 'gl': int(rr.group(3)), 'h': untag(dh[0]), 'e': untag(dh[1]), 'fn': fn_ids(h), 's': []}
+        cur = {'r': rr.group(1), 'a': rr.group(2), 'gl': int(rr.group(3)) if rr.group(4) else None, 'h': untag(dh[0]), 'e': untag(dh[1]), 'fn': fn_ids(h), 's': []}
         if len(ph) > 1: cur['s'].append(['', '', ph[1:]])
         amudim[cur_a].append(cur); continue
     if cur is None or re.match(r'^(Perek |Hadran )', plain) or (re.match(r'^פֶּרֶק', plain) and '•' in plain): continue   # perek headings, not Rashi's words that begin פרק
@@ -134,9 +134,13 @@ for a in sorted(amudim, key=lambda x: (int(x[:-1]), x[-1])):
     try: gem = json.loads(gzip.decompress(Path(f'data/texts/{PACK}/{a}.json.gz').read_bytes()))['s']
     except FileNotFoundError: gem = None
     notes, rows = {}, []
+    P = iter(place([x for x in D if x['gl'] is None], gem) if gem else [])   # no line in its ref: found by its opening words, in order through the amud
     for x in D:
         line, w = None, None
-        if x['a'] != a: stats['other_amud'] += 1
+        if x['gl'] is None:
+            line, w = next(P, (None, None))
+            if x['a'] != a: stats['other_amud'] += 1
+        elif x['a'] != a: stats['other_amud'] += 1
         elif gem and x['gl'] <= len(gem):
             line = x['gl']
             f = find_dh(words(gem[line - 1][0]), dh_words(x['h']))
@@ -151,7 +155,8 @@ for a in sorted(amudim, key=lambda x: (int(x[:-1]), x[-1])):
     data = {'e': ED, 'k': KIND, 'p': PACK, 'a': a, 'html': 1, 'd': rows, 'notes': notes}
     (out / f'{a}.json.gz').write_bytes(gzip.compress(json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0))
     out_amudim.append([a, len(rows)])
-if 'mefaresh' in Path(DOCX).name.lower(): E['kn'], E['khe'] = 'Mefaresh', 'הַמְּפָרֵשׁ'   # the commentary printed as Rashi on Nedarim: Sefaria's ref stays Rashi, the app shows the edition's own name
+if 'mefaresh' in Path(DOCX).name.lower(): E['kn'], E['khe'] = 'Mefaresh', 'הַמְּפָרֵשׁ'
+if KIND == 'rosh': E['kn'], E['khe'] = 'Peirush HaRosh', 'פֵּירוּשׁ הָרֹא״שׁ'   # the commentary printed as Rashi on Nedarim: Sefaria's ref stays Rashi, the app shows the edition's own name
 E['amudim'] = out_amudim; E['dhs'] = sum(c for _, c in out_amudim); E['src'] = Path(DOCX).name
 Path('data/tos/index.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
 print(json.dumps(stats), len(out_amudim), 'amudim')
