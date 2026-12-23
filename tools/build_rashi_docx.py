@@ -55,7 +55,8 @@ def pairs(h):
     for c in (c.replace('\x02', ' — ') for c in re.split(r'\s+—\s+', h)):
         t = untag(c)
         if not t and '\x00' not in c: continue
-        if len(HEB.findall(t)) > len(LAT.findall(t)):
+        m0 = re.search(r'[A-Za-z\u05d0-\u05ea]', t)
+        if m0 and HEB.match(m0.group()):   # a piece is Hebrew when it starts in Hebrew: an English gloss before a long Hebrew quote stays English
             if pend is not None: ph.append([pend[0], '', pend[1]])
             pend = [strip_fn(re.sub(r'<a [^>]*>|</a>', '', c)), fn_ids(c)]
         else:
