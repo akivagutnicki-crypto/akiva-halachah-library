@@ -124,7 +124,7 @@ for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/docu
     h = hm.replace('\x04', '')
     plain = untag(h)
     if not plain and '\x00' not in h: continue
-    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab])(?: — | \(Amud)|^Daf (\d+[ab])\s+[•|]', plain)
+    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab])(?: — | \(Amud)|^Daf (\d+[ab])\s+(?:[•|]|\(Amud)', plain)   # Kesubos: Daf 2a (Amud Aleph) — דף ב עמוד א
     if m: cur_a = m.group(1) or m.group(2); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
     rr = re.search(r'data-r="((?:Rashi|Rashbam|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h) or re.search(r'data-r="((?:Rashi|Rashbam) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h0)   # the Rosh's refs are amud:comment, with no Gemara line
