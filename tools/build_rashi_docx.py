@@ -21,7 +21,7 @@ LAT = re.compile(r'[A-Za-z]')
 KIND = 'rashbam' if 'rashbam' in Path(DOCX).name.lower() else 'rashi'   # the Rashbam (Pesachim, Bava Basra) takes the same layout
 ED = f'{KIND}-{PACK}'
 d = zipfile.ZipFile(DOCX)
-NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam) \d+[ab]:\d', d.read('word/document.xml')))   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
+NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam) (?:on [^<\]]+ )?\d+[ab]:\d', d.read('word/document.xml')))   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
 frels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/footnotes.xml.rels').decode()))
 
 
