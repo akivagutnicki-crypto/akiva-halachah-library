@@ -73,10 +73,10 @@ def pairs(h):
         m0 = re.search(r'[A-Za-z\u05d0-\u05ea]', t)
         if m0 and HEB.match(m0.group()):   # a piece is Hebrew when it starts in Hebrew: an English gloss before a long Hebrew quote stays English
             if pend is not None: ph.append([pend[0], '', pend[1]])
-            pend = [strip_fn(re.sub(r'<a [^>]*>|</a>', '', c)), fn_ids(c)]
+            pend = [re.sub(r'^\s*—\s*|\s*—\s*$', '', strip_fn(re.sub(r'<a [^>]*>|</a>', '', c))), fn_ids(c)]
         else:
             if pend is None: pend = ['', []]
-            ph.append([pend[0], re.sub(r'\s*—\s*$', '', strip_fn(c)), pend[1] + fn_ids(c)]); pend = None
+            ph.append([pend[0], re.sub(r'^\s*—\s*|\s*—\s*$', '', strip_fn(c)), pend[1] + fn_ids(c)]); pend = None   # a doubled separator dash in the file (Nazir) is not shown twice
     if pend is not None: ph.append([pend[0], '', pend[1]])
     return ph
 
