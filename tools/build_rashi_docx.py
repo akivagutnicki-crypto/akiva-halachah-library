@@ -96,6 +96,7 @@ def chunks(h):
 
 
 for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), re.S) for c in chunks(runs_html(p, drels).replace('Lomdus Elucidation: ', '\x01Lomdus Elucidation: '))):
+    h0 = hm.replace('\x04', '')   # before the tag is taken off: in Gittin only the [Gemara | Rashi] tag carries the Rashi's ref
     hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh|Gemara)\b[^<]*\]</a>', '', hm)
     hm = re.sub(r'\s*\[\s*<a [^>]*>Gemara [^<]*</a>\s*\|\s*<a [^>]*>(?:Rashi|Rashbam|Mefaresh)\b[^<]*</a>\s*\]', '', hm)   # Nazir: [Gemara 2a:1 | Mefaresh 2a:1:1]   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
     h = hm.replace('\x04', '')
@@ -104,7 +105,7 @@ for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/docu
     m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab])(?: — | \(Amud)|^Daf (\d+[ab])\s+•', plain)
     if m: cur_a = m.group(1) or m.group(2); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
-    rr = re.search(r'data-r="((?:Rashi|Rashbam|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h)   # the Rosh's refs are amud:comment, with no Gemara line
+    rr = re.search(r'data-r="((?:Rashi|Rashbam|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h) or re.search(r'data-r="((?:Rashi|Rashbam) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h0)   # the Rosh's refs are amud:comment, with no Gemara line
     if rr and HEB.match(plain.lstrip('([ ')):   # opening words may start with a bracketed word, e.g. (שֶׁנִּסֵּךְ) יַיִן (Yoma 71a)
         ph = pairs(hm)
         while len(ph) > 1 and not ph[1][0] and ph[0][1]: ph[0][1] += ' — ' + ph[1][1]; ph[0][2] += ph[1][2]; del ph[1]   # an English heading with a dash of its own (Nazir 3b:13:1)
