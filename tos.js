@@ -205,6 +205,7 @@ async function tosByRef(ref) {
   const F = await tosFile(e.e, m[3]).catch(() => null); if (!F) return null;
   const want = m[4] ? `${m[3]}:${m[4]}` + (m[5] ? `:${m[5]}` : '') : '';
   let i = want ? F.d.findIndex(d => d.r.endsWith(' ' + want) || d.r.includes(' ' + want + ':')) : 0;
+  if (i < 0 && m[5]) return null;   // a dibbur this edition does not have: Sefaria's text of it is opened
   return { ed: e.e, F, i: i < 0 ? 0 : i };
 }
 const _openSourceT = openSource;
