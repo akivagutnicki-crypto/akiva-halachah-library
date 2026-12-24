@@ -15,6 +15,9 @@ have a fourth kind, "Sources", and the Maskana and each Halachah l'Ma'aseh are o
 Chullin has that layout with variants: a line without its Concept Background, a Maskana of points alone, a Halachah l'Ma'aseh with no place
 beside its title, a mnemonic with no Hebrew, marks given by line and dibbur (1:2, 1.2, 1_2) or as Sefaria's refs, marks with no label under
 them (unlabelled()), "[Rashi]" typed at its word inside a phrase (the page puts the phrase's mark there), words set off with asterisks.
+Niddah, a third layout: the same bands, but each amud has a "SHAKLA V'TARYA ROADMAP" (kept as rm) in place of a Shakla v'Tarya and an elucidation
+at each line, a line may have its own maskana and a row of halachah links ("Halachah l'Ma'aseh: ..."), notes stand after any phrase, and the amud
+closes with a recap line by line and an index of its halachah links: roadmap() reads it. Its marks are the numbers of the app's own dibburim.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -22,7 +25,7 @@ Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
    d: [segment...], mk: [heading, [label, html], [bullet html...]], hl: [heading, [[title, sources, html, [link...]]...]],
    end: [he, en], notes: {n: html}}
   segment: {k: 'MISHNAH'|'GEMARA', t: title, b: [[label, html] | 0 ...] in the file's order (0: the text itself),
-            ph: [[he ("" if the file has none), en ("**" around the bold words, if it has them), [[kind, amud, dibbur (or the Sefaria ref of one that the app lacks), label]...]]...], fn: n, m: [[label, [link...]]...]}
+            ph: [[he ("" if the file has none), en ("**" around the bold words, if it has them), [[kind, amud, dibbur (or the Sefaria ref of one that the app lacks), label]...] (, [n, the notes that stand after this phrase]...)]...], fn: n, m: [[label, [link...]]...]}
   link: [text, target]; target "#/..." a place in the app, "r:<Sefaria ref>|<url>" a source, a web address, or "" (no such text)
 
 Corrections of the text that Akiva approved are in tools/etb_corrections.json; the exact lines of sources given by their daf, in tools/etb_lines.json.
@@ -332,6 +335,9 @@ def phrases(i, rs):
         rs = [r for r in rs if r[2] or r[3] or r[0] != '  ']
         rs = [(r[0] + ' — ', *r[1:]) if k + 1 < len(rs) and rs[k + 1][0] == ' — ' and 'b' not in r[1] and not r[2] else r for k, r in enumerate(rs) if r[0] != ' — ']
     for t, st, url, f in rs:
+        if ROADMAP and (f or not t.strip()):   # there a note can stand after any phrase
+            if f: ph[-1][3:] = [(ph[-1][3:] or [[]])[0] + [f]]
+            continue
         if f: fn = f; continue
         if fn: bad(i, 'text after the footnote')
         if url: ph[-1][2].append([url, t.strip().strip('[]').capitalize()]); continue
@@ -345,6 +351,9 @@ def phrases(i, rs):
         elif BANDED and not ph and t.startswith('Mnemonic: '): ph.append(['', t.strip(), []]); stats['line with no Hebrew in the file'] += 1
         else: bad(i, f'English without Hebrew: {t!r}')
     if any(p[1] is None for p in ph): bad(i, 'Hebrew without English')
+    if ROADMAP and ph[-1][3:]:   # the note at the end of the line is the line's own
+        fn = ph[-1][3].pop()
+        if not ph[-1][3]: ph[-1].pop()
     return ph, fn
 
 
@@ -431,9 +440,76 @@ def banded():
     return front, amudim
 
 
+def roadmap():
+    """The third layout (Niddah) -> (the paragraphs before the first amud, the amudim)."""
+    front, amudim, A, cur, pend = [], {}, None, None, None
+    labs = ['Havah Amina', "Shakla v'Tarya & Kasha", 'Raya', 'Teirutz', 'Maskana']
+    pts = lambda i, t: [x.strip() for x in t.strip().split('\n')] if t.strip() else bad(i, 'nothing in it')
+    for i, rs in enumerate(PARS):
+        t = text(rs).strip()
+        if not t: continue
+        if t.startswith('פֶּרֶק ') and '\nPEREK ' in t:
+            cur = None; he, en = t.split('\n'); m = re.fullmatch(r'PEREK (\d+) — (.*?)\s+\((Daf .*)\)', en) or bad(i, 'a perek banner'); names = [text(r).strip() for r in front]
+            nm = names[names.index('Perek ' + m.group(1)) + 1]
+            if nm.upper() != m.group(2): bad(i, 'the perek’s name in the contents table')
+            pend = [f'Perek {m.group(1)} — {nm}', he]; continue
+        m = re.fullmatch(r"MESECHTA [\w']+ — DAF (\d+[ab])\s+\((דַּף .*?)\)\s+\|\s+Perek \d+ ?[:—] .*", t)
+        if m:
+            a = m.group(1); cur = None
+            if a in amudim or any(r[2] or r[3] for r in rs): bad(i, 'an amud’s heading')
+            A = amudim[a] = {'p': PACK, 'a': a, 'he': m.group(2).strip(), 'x': None, 'd': [], 'notes': {}}
+            if pend: A['pk'], pend = pend, None
+            continue
+        if A is None: front.append(rs); continue
+        a = A['a']
+        if A['x'] is None:
+            if any(not r[2] and r[0].strip(' ·') for r in rs): bad(i, 'the links of the amud')
+            ls = [[r[0].strip().strip('[]'), r[2]] for r in rs if r[2]]
+            if [x for x in ls if APP.match(x[1]) and APP.match(x[1]).group(1) != f'#/t/{PACK}/{a}']: bad(i, 'a link to another amud')
+            A['x'] = [[re.sub(rf' — (?:Daf|{BOOK["t"]}) \d+[ab]?$', '', x), u] for x, u in ls if not APP.match(u)]; continue
+        if 'bg' not in A:
+            A['bg'] = labelled(i, [rs[0], (text(rs[1:]), '', None, None)] if not any(r[1] or r[2] or r[3] for r in rs[1:]) else rs)
+            if A['bg'][0] != f'DAF {a} BACKGROUND & OVERVIEW': bad(i, 'the background')
+            A['bg'][0] = f'Daf {a} Background & Overview'; continue
+        if 'rm' not in A:
+            if t.split('\n')[0] != f"SHAKLA V'TARYA ROADMAP — DAF {a}:" or [r[1] for r in rs] != ['b'] + ['b', ''] * 5 or [r[0].strip(' \n:') for r in rs[1::2]] != labs or any(r[2] or r[3] for r in rs): bad(i, 'the roadmap')
+            A['rm'] = [f"Daf {a} — Shakla v'Tarya Roadmap", [[k, EM(r[0].strip())] for k, r in zip(labs, rs[2::2])]]; continue
+        m = re.match(r'\[(\d+[ab]):(\d+)\](?:\s+(MISHNAH)\s+·)?', t)
+        if m and rs[0][1] == 'b':
+            if cur and not cur['ph'] or m.group(1) != a or int(m.group(2)) != len(A['d']) + 1 or 'mk' in A or any(r[2] or r[3] for r in rs): bad(i, 'segment out of order')
+            cur = {'k': m.group(3) or 'GEMARA', 't': t[m.end():].strip(), 'b': [], 'ph': [], 'fn': None, 'm': []}; A['d'].append(cur); stats['line with no title'] += not cur['t']
+            if pend: cur['pk'], pend = pend, None
+            continue
+        if t.startswith(f'BOTTOM-LINE MASKANA & QUICK SUMMARY — DAF {a}:'):
+            if [r[1] for r in rs] != ['b', 'b', '', 'b', ''] or [r[0].strip(' \n:') for r in rs[1::2]] != ['Bottom-Line Maskana', 'Quick Summary'] or 'mk' in A: bad(i, 'the maskana')
+            A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', ['Bottom-Line Maskana', EM(rs[2][0].strip())], [EM(x.strip()) for x in rs[4][0].split(' · ')]]; cur = None; continue
+        if t.startswith(f'DAF {a} — QUICK SUMMARY RECAP'):
+            b = pts(i, text(rs[1:])); ms = [re.match(rf'•\s+\[{a}:(\d+)\] ', x) for x in b]
+            if rs[0][1] != 'b' or any(r[1] or r[2] or r[3] for r in rs[1:]) or 'mk' in A or not all(ms) or [int(m.group(1)) for m in ms] != list(range(1, len(A['d']) + 1)): bad(i, 'the recap')
+            A['mk'] = [f'Daf {a} — Quick Summary Recap', 0, [f'<a class="s-in" href="#/elucidated/{PACK}/{a}/{m.group(1)}">{a}:{m.group(1)}</a> ' + EM(x[m.end():].strip()) for m, x in zip(ms, b)]]; cur = None; continue
+        if t.startswith(f"DAF {a} — HALACHAH L'MA'ASEH INDEX\n"):
+            if 'mk' not in A or any(r[0].strip(' ·') and not r[2] or r[3] for r in rs[1:]): bad(i, 'the index of halachah')
+            A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh Index", [['', '', '', links_of(rs[1:])]]]; continue
+        if t.startswith('הַדְרָן עֲלָךְ') and '\nHADRAN ALACH' in t and 'mk' in A: A['end'] = t.split('\n'); continue
+        if cur is None or pend: bad(i, 'outside every part')
+        if not rs[0][1] and HEB.search(rs[0][0]):
+            if cur['ph']: bad(i, 'a second text paragraph')
+            cur['ph'], cur['fn'] = phrases(i, rs); cur['b'].append(0); continue
+        k = rs[0][0].strip()
+        if k == 'Concept Background:' and not cur['b'] or k == 'Maskana:' and cur['ph'] and len(cur['b']) < 3 and not cur['m']: cur['b'].append(labelled(i, rs)); continue
+        if k == "Halachah l'Ma'aseh:" and cur['ph'] and not cur['m']:
+            if any(r[0].strip(' ·') and not r[2] or r[3] for r in rs[1:]): bad(i, 'text among the halachah links')
+            cur['m'] = [['Halachah', [[r[0].strip(), r[2]] for r in rs if r[2]]]]; continue
+        bad(i, 'an unknown note')
+    return front, amudim
+
+
+ROADMAP = any(text(rs).startswith("SHAKLA V'TARYA ROADMAP — DAF ") for rs in PARS)
 BANDED = any(re.match(r"MESECHTA [\w']+ — DAF ", text(rs)) for rs in PARS)
+# amudim on which the file's numbers run one ahead of the app's from this number on (it counts a Rashi that the app's edition does not have there)
+AHEAD = {('niddah', 'rashi', '21a'): 5, ('niddah', 'rashi', '31b'): 25, ('niddah', 'rashi', '48a'): 11, ('niddah', 'rashi', '54b'): 9, ('niddah', 'rashi', '64b'): 6}
 front, amudim, A, cur, state, pend = [], {}, None, None, '', None
-if BANDED: front, amudim = banded()
+if BANDED: front, amudim = roadmap() if ROADMAP else banded()
 for i, rs in enumerate([] if BANDED else PARS):
     t = text(rs).strip()
     if not t: continue
@@ -531,6 +607,16 @@ for a, A in amudim.items():
                 if l[1].startswith('http'): l[1] = target(l[1], l[0])
                 m = re.match(r'r:([^|]*\d[ab])\|', l[1]); to = m and LINES.get(f'{a}:{ln}', {}).get(m.group(1))
                 if to: l[1] = f'r:{m.group(1)}:{to}|{l[1].split("|", 1)[1]}.{to}'; stats['whole-daf source under a line: opens its line'] += 1
+        if ROADMAP:   # its marks are the numbers of the app's own dibburim
+            for l in (l for p in s['ph'] for l in p[2]):
+                k, am, n = dib_of(l[0]) or sys.exit(f'{a}:{ln}: a mark that is no dibbur: {l}'); D = dibburim(k, am)
+                if n >= AHEAD.get((PACK, k, am), 10 ** 6): n -= 1; stats[f'{k} mark whose number runs one ahead'] += 1
+                if am != a or not 1 <= n <= len(D): sys.exit(f'{a}:{ln}: no such dibbur: {l}')
+                stats[f'{k} mark ' + ('on its line' if D[n - 1]['l'] == ln else 'to a dibbur of another line')] += 1
+                l[:] = [KINDS.index(k), am, n, l[1]]
+            for f in [x for p in s['ph'] for x in (p[3] if p[3:] else [])] + ([s['fn']] if s['fn'] else []):
+                A['notes'][f] = note_html(FOOT[f], a, ln); stats['notes'] += 1
+            continue
         marks = {l[0] for p in s['ph'] for l in p[2]}
         free = [u for u in q if u not in marks and re.search(r'/(rashi|tosafos)/', u)]; lost = [u for u in marks if not q.get(u)]
         if s['m'] and len(free) == len(lost) == 1:   # one mark and one label whose links differ: they are each other's

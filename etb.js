@@ -60,22 +60,23 @@ function etbLink([t, to]) {
 const ETB_MK = [['rsh', '/rashi/rashi'], ['tsf', '/tosafos/tos'], ['rsk', '/rashi/rosh']]; // Rashi (in Tamid the Mefaresh), Tosafos, the Rosh on Tamid
 const etbMark = (p, [k, a, n, lab]) => typeof n === 'string' ? `<a class="s etb-mk ${ETB_MK[k][0]}" data-r="${esc(n)}" href="https://www.sefaria.org/${esc(n.replace(/ (\d+[ab]):/, '.$1.').replace(/ /g, '_').replace(/:/g, '.'))}">${esc(lab)}</a>`
   : n ? `<a class="etb-mk ${ETB_MK[k][0]}" data-etbt="${ETB_MK[k][1].split('/')[2]}-${p}|${a}|${n}" href="#${ETB_MK[k][1]}-${p}/${a}/${n}">${esc(lab)}</a>` : `<span class="etb-mk">${esc(lab)}</span>`;
+const etbSup = k => `<sup class="n etb-fn" data-n="${k}" role="button" tabindex="0" aria-label="Note ${k}">${k}</sup>`;
 // the phrases of a line. Some amudim have [Rashi] or [Tosafos] typed inside the words, at the very word it is on: the phrase's mark goes there (one typed again opens the line's last such mark)
 function etbPhrases(p, ph) {
   const seen = ph.flatMap(x => x[2]).reduceRight((o, m) => (o[m[0]] = m, o), {});
-  return ph.map(([he, en, mk], j) => {
+  return ph.map(([he, en, mk, fns], j) => {
     const left = [...mk], put = h => h.replace(/\s*\[(Rashi|Tosafos)\]/g, (x, w) => {
       const k = w === 'Rashi' ? 0 : 1, i = left.findIndex(m => m[0] === k), m = i < 0 ? seen[k] : left.splice(i, 1)[0];
       return m ? etbMark(p, seen[k] = m) : x;
     });
     const H = put(esc(he)), E = put(etbEn(en));
     left.forEach(m => { seen[m[0]] = m; });
-    return `${he ? `<span class="he" lang="he" dir="rtl">${H}</span><span class="sep"> — </span>` : ''}<span class="en">${E}</span>${left.map(m => etbMark(p, m)).join('<wbr>')}${j < ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`;
+    return `${he ? `<span class="he" lang="he" dir="rtl">${H}</span><span class="sep"> — </span>` : ''}<span class="en">${E}</span>${left.map(m => etbMark(p, m)).join('<wbr>')}${(fns || []).map(etbSup).join('')}${j < ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`;
   });
 }
 function etbSeg(b, a, s, i) {
   const n = i + 1, body = s.b.map(x => x ? etbBox(x, ETB_CLS(x[0]))
-    : `<p class="etb-tx">${etbPhrases(b.p, s.ph).join('')}${s.fn ? `<sup class="n etb-fn" data-n="${s.fn}" role="button" tabindex="0" aria-label="Note ${s.fn}">${s.fn}</sup>` : ''}</p>`).join('');
+    : `<p class="etb-tx">${etbPhrases(b.p, s.ph).join('')}${s.fn ? etbSup(s.fn) : ''}</p>`).join('');
   return `${s.pk ? `<div class="etb-pk big"><span>${esc(s.pk[0])}</span><span lang="he" dir="rtl">${esc(s.pk[1])}</span></div>` : ''}<section class="tdib eseg" id="e${n}" data-i="${i}"><p class="h2 etb-h" data-a="e${n}"><span class="etb-ref">${a}:${n}</span><span class="etb-k ${s.k === 'MISHNAH' ? 'mi' : 'ge'}">${s.k === 'MISHNAH' ? 'Mishnah' : 'Gemara'}</span><span class="etb-ti">${esc(s.t)}</span></p>
    ${body}${s.m.length ? `<div class="etb-m">${s.m.map(([k, ls]) => `<div><b>${esc(k)}</b> ${ls.map(etbLink).join('<i> · </i>')}</div>`).join('')}</div>` : ''}
    <div class="tos-meta"><a class="chip" href="#/t/${b.p}/${a}/${n}">The Gemara, line ${n} ›</a><a class="chip" href="https://www.sefaria.org/${encodeURIComponent(bookOf(b.p).t.replace(/ /g, '_'))}.${a}.${n}?lang=bi&amp;with=all" target="_blank" rel="noopener">Sefaria ${a}:${n} ↗</a></div></section>`;
@@ -103,12 +104,12 @@ async function etbReader(p, a, n) {
   ETBV = { b, a, A, G, X, T, cur: -1 };
   $('#etbHe').textContent = `${b.he} · ${A.he}`;
   $('#text').innerHTML = `${A.pk ? `<div class="etb-pk big"><span>${esc(A.pk[0])}</span><span lang="he" dir="rtl">${esc(A.pk[1])}</span></div>` : ''}
-   <div class="etb-amud"><p class="corr etb-box etb-bg"><span class="en"><b class="etb-lab">${esc(A.bg[0])}</b> ${A.bg[1]}</span></p>${A.x.length ? `<div class="tos-meta">${A.x.map(([t, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>` : ''}</div>
+   <div class="etb-amud"><p class="corr etb-box etb-bg"><span class="en"><b class="etb-lab">${esc(A.bg[0])}</b> ${A.bg[1]}</span></p>${A.rm ? `<div class="corr etb-box etb-rm"><p class="etb-lab">${esc(A.rm[0])}</p>${A.rm[1].map(([k, h]) => `<p><b>${esc(k)}:</b> ${h}</p>`).join('')}</div>` : ''}${A.x.length ? `<div class="tos-meta">${A.x.map(([t, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>` : ''}</div>
    ${A.d.map((s, i) => etbSeg(b, a, s, i)).join('')}
    <section class="etb-end" id="eMaskana"><p class="etb-eh">${esc(A.mk[0])}</p>${A.mk[1] ? etbBox(A.mk[1], 'etb-bl') : ''}<ul>${A.mk[2].map(x => `<li>${x}</li>`).join('')}</ul></section>
-   ${A.hl ? `<section class="etb-end hal" id="eHalachah"><p class="etb-eh">${esc(A.hl[0])}</p>${A.hl[1].map(([t, q, h, ls]) => `<div class="etb-hal"><p class="etb-ht">${t}</p>${q ? `<p class="etb-hs">${q}</p>` : ''}<p>${h}</p>${ls.length ? `<div class="etb-m"><div><b>Open in Library</b> ${ls.map(etbLink).join('<i> · </i>')}</div></div>` : ''}</div>`).join('')}</section>` : ''}
+   ${A.hl ? `<section class="etb-end hal" id="eHalachah"><p class="etb-eh">${esc(A.hl[0])}</p>${A.hl[1].map(([t, q, h, ls]) => `<div class="etb-hal">${t ? `<p class="etb-ht">${t}</p>` : ''}${q ? `<p class="etb-hs">${q}</p>` : ''}${h ? `<p>${h}</p>` : ''}${ls.length ? `<div class="etb-m"><div><b>Open in Library</b> ${ls.map(etbLink).join('<i> · </i>')}</div></div>` : ''}</div>`).join('')}</section>` : ''}
    ${A.end ? `<div class="etb-hadran"><p lang="he" dir="rtl">${esc(A.end[0])}</p><p>${esc(A.end[1])}</p></div>` : ''}`;
-  $('#topCtl').innerHTML = `<select id="etbAmud" aria-label="Daf">${b.amudim.map(([x]) => `<option value="${x}" ${x === a ? 'selected' : ''}>Daf ${x}</option>`).join('')}</select><select id="etbLine" aria-label="Line"><option value="">Line</option>${A.d.map((s, i) => `<option value="e${i + 1}">${i + 1}. ${esc(s.t.slice(0, 44))}</option>`).join('')}<option value="eMaskana">Maskana and summary</option>${A.hl ? '<option value="eHalachah">Halachah l’ma’aseh</option>' : ''}</select>`;
+  $('#topCtl').innerHTML = `<select id="etbAmud" aria-label="Daf">${b.amudim.map(([x]) => `<option value="${x}" ${x === a ? 'selected' : ''}>Daf ${x}</option>`).join('')}</select><select id="etbLine" aria-label="Line"><option value="">Line</option>${A.d.map((s, i) => `<option value="e${i + 1}">${i + 1}. ${esc((s.t || s.ph[0][0].replace(/[\u0591-\u05c7]/g, '')).slice(0, 44))}</option>`).join('')}<option value="eMaskana">Maskana and summary</option>${A.hl ? '<option value="eHalachah">Halachah l’ma’aseh</option>' : ''}</select>`;
   followScroll('#text .eseg', el => etbSide(+el.dataset.i));
   const at = n && $('#e' + n);
   if (at) { at.classList.add('sel'); at.scrollIntoView({ block: 'start' }); etbSide(+n - 1); } else { window.scrollTo(0, 0); etbSide(0); }
@@ -141,7 +142,7 @@ async function etbOpenTos(key) {
 }
 /* leaving the page closes what was opened over it */
 function etbNote(k) {
-  if (!ETBV || !ETBV.A.notes[k]) return; const s = ETBV.A.d.findIndex(x => x.fn === k);
+  if (!ETBV || !ETBV.A.notes[k]) return; const s = ETBV.A.d.findIndex(x => x.fn === k || x.ph.some(q => q[3] && q[3].includes(k)));
   $('#noteTitle').textContent = `${ETBV.b.n} ${ETBV.a}:${s + 1} · Note ${k}`; $('#noteBody').innerHTML = `<p>${ETBV.A.notes[k]}</p>`; $('#noteModal').hidden = false;
 }
 window.addEventListener('click', e => {

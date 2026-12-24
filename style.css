@@ -443,6 +443,9 @@ mark.tosm.rsm{border-bottom-color:#b5651d}
 .text p.etb-el{border-left-color:var(--green2);font-family:var(--serif);font-size:.9em;color:var(--ink)}
 .etb-el .etb-lab,.etb-bg .etb-lab{font-family:var(--sans);font-size:.76em}
 .text p.etb-bg{border-left-color:var(--green2);background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--serif);font-size:.9em;color:var(--ink)}
+.text div.etb-rm{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold-soft) 60%,transparent);font-size:.9em;margin:0 0 .85em;padding:10px 14px 4px}
+.text .etb-rm p{font-size:.94em;line-height:1.65;margin:0 0 .55em}
+.text .etb-rm .etb-lab{font-family:var(--sans);font-size:.76em}
 .etb-tx .he{font-size:1.2em}
 a.etb-mk,span.etb-mk{font-family:var(--sans);font-size:.58em;font-weight:600;border:1px solid;border-radius:999px;padding:2px 8px;margin:0 0 0 5px;text-decoration:none;white-space:nowrap;vertical-align:.18em}
 .etb-mk.rsh{border-color:#b5651d;color:#8a4a12}
