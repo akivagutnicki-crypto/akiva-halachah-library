@@ -491,7 +491,8 @@ def heatid(t):
     for m in re.finditer(r"(Mishnah Berurah|Shulchan Aruch|Orach Chaim|Yoreh De'?ah|Siman|Aruch HaShulchan)|(" + '|'.join(RAMBAM) + r")|(Rambam)|Hilchos (?!" + '|'.join(RAMBAM) + r")(\w+)|(?<![\d:])(\d+):(\d+)", t):
         if m.group(1) or m.group(4): book = None
         elif m.group(2): book = m.group(2)
-        elif m.group(3): book = 'Korban Pesach'
+        elif m.group(3):
+            if not re.search(r'Hilchos [^()]*\($', t[:m.start()]): book = 'Korban Pesach'   # "Hilchos Shegagos (Rambam 2:10" is of the Hilchos it names
         elif book: refs.append((RAMBAM[book], int(m.group(5)), int(m.group(6))))
     D = discussed()
     for b, p, h in refs:
