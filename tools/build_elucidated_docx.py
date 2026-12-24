@@ -19,6 +19,9 @@ The newer Kiddushin and Chullin have the first and second layouts with a "SHAKLA
 Niddah, a third layout: the same bands, but each amud has a "SHAKLA V'TARYA ROADMAP" (kept as rm) in place of a Shakla v'Tarya and an elucidation
 at each line, a line may have its own maskana and a row of halachah links ("Halachah l'Ma'aseh: ..."), notes stand after any phrase, and the amud
 closes with a recap line by line and an index of its halachah links: roadmap() reads it. Its marks are the numbers of the app's own dibburim.
+Zevachim (the newer file) has Niddah's layout with variants, read by roadmap() too: the links stand in a row under each line, the maskana and
+each Halachah l'Ma'aseh ("HALACHAH L'MA'ASEH (EIN MISHPAT) — title", sources, text) close the amud, and the [Rashi] / [Tosafos] links open only
+the amud, under labels in Latin letters without vowels: numbered() gives each mark its line's own dibbur, in order.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -171,6 +174,7 @@ def anchors(w, sec, n):
 
 
 def target(url, txt=''):
+    url = url.replace('Mishneh_Torah,_Entrance_into_the_Sanctuary', 'Mishneh_Torah,_Admission_into_the_Sanctuary').replace('Mishneh_Torah,_Offerings_Rendered_Unfit', 'Mishneh_Torah,_Sacrifices_Rendered_Unfit')   # as Sefaria names them
     m = APP.match(url)
     if not m:
         r = ref_of(url)
@@ -444,7 +448,7 @@ def banded():
 
 RM_LABS = ['Havah Amina', "Shakla v'Tarya & Kasha", 'Raya', 'Teirutz', 'Maskana']
 def road_box(i, a, rs):   # "SHAKLA V'TARYA ROADMAP — DAF 2a:" and its five steps
-    if text(rs).strip().split('\n')[0].rstrip(':') != f"SHAKLA V'TARYA ROADMAP — DAF {a}" or [r[1] for r in rs] != ['b'] + ['b', ''] * 5 or [r[0].strip(' \n:') for r in rs[1::2]] != RM_LABS or any(r[2] or r[3] for r in rs): bad(i, 'the roadmap')
+    if rs[0][0].strip(' \n:') != f"SHAKLA V'TARYA ROADMAP — DAF {a}" or [r[1] for r in rs] != ['b'] + ['b', ''] * 5 or [r[0].strip(' \n:') for r in rs[1::2]] != RM_LABS or any(r[2] or r[3] for r in rs): bad(i, 'the roadmap')
     return [f"Daf {a} — Shakla v'Tarya Roadmap", [[k, EM(r[0].strip())] for k, r in zip(RM_LABS, rs[2::2])]]
 
 
@@ -455,8 +459,9 @@ def roadmap():
     for i, rs in enumerate(PARS):
         t = text(rs).strip()
         if not t: continue
+        if t.startswith('פֶּרֶק ') and '\n' not in t and len(rs) == 2 and rs[1][0].startswith('PEREK '): t = '\n'.join(r[0] for r in rs)   # Zevachim: its two lines are two runs
         if t.startswith('פֶּרֶק ') and '\nPEREK ' in t:
-            cur = None; he, en = t.split('\n'); m = re.fullmatch(r'PEREK (\d+) — (.*?)\s+\((Daf .*)\)', en) or bad(i, 'a perek banner'); names = [text(r).strip() for r in front]
+            cur = None; he, en = t.split('\n'); m = re.fullmatch(r'PEREK (\d+) — (.*?)\s+\((?:Daf )?(.*)\)', en) or bad(i, 'a perek banner'); names = [text(r).strip() for r in front]
             nm = names[names.index('Perek ' + m.group(1)) + 1]
             if nm.upper() != m.group(2): bad(i, 'the perek’s name in the contents table')
             pend = [f'Perek {m.group(1)} — {nm}', he]; continue
@@ -480,7 +485,7 @@ def roadmap():
             A['bg'][0] = f'Daf {a} Background & Overview'; continue
         if 'rm' not in A:
             A['rm'] = road_box(i, a, rs); continue
-        m = re.match(r'\[(\d+[ab]):(\d+)\](?:\s+(MISHNAH)\s+·)?', t)
+        m = re.match(r'\[(\d+[ab]):(\d+)\](?:\s+(MISHNAH|GEMARA)\s+·)?', t)
         if m and rs[0][1] == 'b':
             if cur and not cur['ph'] or m.group(1) != a or int(m.group(2)) != len(A['d']) + 1 or 'mk' in A or any(r[2] or r[3] for r in rs): bad(i, 'segment out of order')
             cur = {'k': m.group(3) or 'GEMARA', 't': t[m.end():].strip(), 'b': [], 'ph': [], 'fn': None, 'm': []}; A['d'].append(cur); stats['line with no title'] += not cur['t']
@@ -489,6 +494,12 @@ def roadmap():
         if t.startswith(f'BOTTOM-LINE MASKANA & QUICK SUMMARY — DAF {a}:'):
             if [r[1] for r in rs] != ['b', 'b', '', 'b', ''] or [r[0].strip(' \n:') for r in rs[1::2]] != ['Bottom-Line Maskana', 'Quick Summary'] or 'mk' in A: bad(i, 'the maskana')
             A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', ['Bottom-Line Maskana', EM(rs[2][0].strip())], [EM(x.strip()) for x in rs[4][0].split(' · ')]]; cur = None; continue
+        if t.startswith(f'BOTTOM-LINE MASKANA — DAF {a}:'):   # Zevachim: the maskana alone
+            if [r[1] for r in rs] != ['b', ''] or any(r[2] or r[3] for r in rs) or 'mk' in A: bad(i, 'the maskana')
+            A['mk'] = [f'Daf {a} — Bottom-Line Maskana', ['Maskana', EM(rs[1][0].strip())], []]; cur = None; continue
+        if t.startswith("HALACHAH L'MA'ASEH (EIN MISHPAT) — "):
+            if 'mk' not in A or [r[1] for r in rs] != ['b', 'i', ''] or any(r[2] or r[3] for r in rs) or not rs[1][0].startswith('Sources: '): bad(i, 'the halachah')
+            A.setdefault('hl', [f"Daf {a} — Halachah l'Ma'aseh (Ein Mishpat)", []])[1].append([EM(rs[0][0].split(' — ', 1)[1].strip()), EM(rs[1][0][9:].strip()), '<br>'.join(EM(rs[2][0].strip()).split('\n')), []]); continue
         if t.startswith(f'DAF {a} — QUICK SUMMARY RECAP'):
             b = pts(i, text(rs[1:])); ms = [re.match(rf'•\s+\[{a}:(\d+)\] ', x) for x in b]
             if rs[0][1] != 'b' or any(r[1] or r[2] or r[3] for r in rs[1:]) or 'mk' in A or not all(ms) or [int(m.group(1)) for m in ms] != list(range(1, len(A['d']) + 1)): bad(i, 'the recap')
@@ -501,6 +512,7 @@ def roadmap():
         if not rs[0][1] and HEB.search(rs[0][0]):
             if cur['ph']: bad(i, 'a second text paragraph')
             cur['ph'], cur['fn'] = phrases(i, rs); cur['b'].append(0); continue
+        if cur['ph'] and not cur['m'] and ROW.match(t): cur['m'] = row(i, rs); continue   # Zevachim: a row of links under each line
         k = rs[0][0].strip()
         if k == 'Concept Background:' and not cur['b'] or k == 'Maskana:' and cur['ph'] and len(cur['b']) < 3 and not cur['m']: cur['b'].append(labelled(i, rs)); continue
         if k == "Halachah l'Ma'aseh:" and cur['ph'] and not cur['m']:
@@ -604,6 +616,37 @@ for ref, fixes in json.loads((ROOT / 'tools/etb_corrections.json').read_text()).
             k = next(j for j, p in enumerate(ph) if p is hit[0]); hit[0][0], hit[0][1] = hs[0].strip(), es[0].strip()
             ph[k + 1:k + 1] = [[h.strip(), e.strip(), []] for h, e in zip(hs[1:], es[1:])]; stats['phrases added by corrections'] += len(hs) - 1
 
+def numbered(a, ln, s):
+    """Zevachim: its [Rashi] and [Tosafos] links open the amud alone, and its labels are the opening words in Latin letters without vowels. The marks of a line are
+    the line's dibburim in order; the row under it lists each of them, by its number and its opening words in the app's English."""
+    clean = lambda x: re.sub(r"^\w+(?: d\.h\.|:)\s*(?:(?:Matni|mtny|Mtni|Gem|gm|Gm)[.']*\s+)?", 'Rashi: ', x)
+    for kind, K in (('rashi', 'Rashi'), ('tosafos', 'Tosafos')):
+        here = f'#/{kind}/{PACK}/{a}'; mine = lambda u: APP.match(u) and APP.match(u).group(1).startswith(f'#/{kind}/') and (APP.match(u).group(1) == here or sys.exit(f'{a}:{ln}: a mark of another amud'))
+        ms = [l for p in s['ph'] for l in p[2] if mine(l[0])]; rw = next((m for m in s['m'] if m[0] == K), None); ls = [l[0] for l in rw[1] if mine(l[1])] if rw else []
+        if not ms and not ls: continue
+        D = dibburim(kind, a)
+        if not D:   # an amud whose Rashi the app's edition lacks: Sefaria's text of it
+            if len(ms) != len(ls) or any(f'{a}:{ln} (#{j})' not in x for j, x in enumerate(ls, 1)): sys.exit(f'{a}:{ln}: marks with no dibburim')
+            for j, l in enumerate(ms, 1): l[0] = f'{K} on {BOOK["t"]} {a}:{ln}:{j}'
+            rw[1][:] = [[f'{K} {a}:{ln}:{j}', f'r:{l[0]}|https://www.sefaria.org/{l[0].replace(" ", "_").replace(f"_{a}:", f".{a}.").replace(":", ".")}'] for j, l in enumerate(ms, 1)]; stats['a Rashi the app lacks: opens Sefaria'] += len(ms); continue
+        by = [i for i, d in enumerate(D, 1) if d['l'] == ln], [i for i, d in enumerate(D, 1) if f' {a}:{ln}:' in d['r']]
+        on = next((x for x in (by[0], by[1], sorted({*by[0], *by[1]})) if len(x) == len(ms)), None)
+        if on is None: log.append(('marks and comments differ', f'{a}:{ln}', kind, len(ms), ls, by)); stats[f'{kind}: marks and comments differ'] += 1; on = sorted({*by[0], *by[1]}) or [n for x in ls for v, n in [max((fits(clean(x), d), -i) for i, d in enumerate(D, 1))] for n in [-n] if v >= .45] or [min(range(1, len(D) + 1), key=lambda i: (abs(D[i - 1]['l'] - ln), i))]; log[-1] += (on,); on = (on + [on[-1]] * len(ms))[:len(ms)]
+        if on == by[1] != by[0]: stats[f'{kind} mark on Sefaria’s own line of the dibbur'] += len(on)
+        for j, x in enumerate(ls):   # what the file's labels say, against the dibburim they are taken for
+            if '(' in x and re.search(r'\d+[ab]:\d+', x): continue
+            v = max((fits(clean(x), D[n - 1]) for n in on), default=0)
+            if v < .5: log.append(('label', f'{a}:{ln}', kind, x, [D[n - 1]['h'] for n in on], round(v, 2))); stats[f'{kind} label unlike every comment of its line'] += 1
+        for l, n in zip(ms, on): l[0] = dib_url(kind, a, n)
+        if not rw: rw = [K, []]; s['m'].insert(0, rw)
+        name = lambda n: f"{K} {n}: " + (lambda e: e if len(e) < 90 else e[:85].rsplit(' ', 1)[0] + ' …')(re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', '', D[n - 1]['e']))).strip())
+        rw[1][:] = [[name(n), dib_url(kind, a, n)] for n in dict.fromkeys(on)]; stats[f'{kind} marks given their numbers'] += len(ms)
+
+
+if ROADMAP and any(APP.match(l[0]) and APP.match(l[0]).group(1) == f'#/rashi/{PACK}/{a}' for a, A in amudim.items() for s in A['d'] for p in s['ph'] for l in p[2]):
+    for a, A in amudim.items():
+        for ln, s in enumerate(A['d'], 1): numbered(a, ln, s)
+
 # the links of each segment, and its note
 LINES = json.loads((ROOT / 'tools/etb_lines.json').read_text()).get(PACK, {})   # {"2a:4": {"Horayot 8a": 14}}: the line that a link to a whole daf means, read in the Gemara there
 for a, A in amudim.items():
@@ -626,6 +669,7 @@ for a, A in amudim.items():
                 if to: l[1] = f'r:{m.group(1)}:{to}|{l[1].split("|", 1)[1]}.{to}'; stats['whole-daf source under a line: opens its line'] += 1
         if ROADMAP:   # its marks are the numbers of the app's own dibburim
             for l in (l for p in s['ph'] for l in p[2]):
+                if l[0].startswith('Rashi on '): l[:] = [0, a, l[0], l[1]]; continue
                 k, am, n = dib_of(l[0]) or sys.exit(f'{a}:{ln}: a mark that is no dibbur: {l}'); D = dibburim(k, am)
                 if n >= AHEAD.get((PACK, k, am), 10 ** 6): n -= 1; stats[f'{k} mark whose number runs one ahead'] += 1
                 if am != a or not 1 <= n <= len(D): sys.exit(f'{a}:{ln}: no such dibbur: {l}')
@@ -652,6 +696,8 @@ for a, A in amudim.items():
             A['notes'][s['fn']] = note_html(FOOT[s['fn']], a, ln); stats['notes'] += 1; stats['notes with links'] += '<a ' in A['notes'][s['fn']]
 
 # ---------- the title page and the contents tables ----------
+if any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
+    front = [[(x, *r[1:])] for rs in front for r in rs for x in (r[0].split(' — ') if r[0].startswith('TALMUD BAVLI — ') else [re.sub(r' \(v[\d_]+[A-Z_]*\)$|Zero-Steinsaltz | \(Zero Robotic Source Labels\)| & Single Em-Dash Delimiters', '', r[0]).replace('Nikkud, Expanded', 'Nikkud & Expanded')])]
 ft = [text(r).strip() for r in front]
 if not BANDED: edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
 def rows(head):
