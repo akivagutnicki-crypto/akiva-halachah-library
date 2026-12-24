@@ -606,7 +606,7 @@ for i, rs in enumerate([] if BANDED else PARS):
     cur['b'].append(labelled(i, rs))
 
 # corrections of the file's Hebrew that Akiva approved (tools/etb_corrections.json: {pack: {"53a:7": [[as the file has it, corrected (, the same two of its English)]]}}; "|" in both starts a new phrase);
-# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is; "59b:rm", "82b:bg" and "77b:mk" are the roadmap, the background and the maskana of an amud, "8b:hl" its halachah, "74b:1e" the English of a line, "56a:5b" a line's boxes, "13b:8t" its title and "20b:n857" a footnote: [as the file has it, corrected];
+# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is; "59b:rm", "82b:bg" and "77b:mk" are the roadmap, the background and the maskana of an amud, "8b:hl" its halachah, "74b:1e" the English of a line, "56a:5b" a line's boxes, "13b:8t" its title, "138b:4k" its label (Mishnah or Gemara) and "20b:n857" a footnote: [as the file has it, corrected];
 # "19a:all" the whole amud: [as the file has it, corrected, how many times]; "13b:pk" a perek's heading: the line where it belongs
 def fix_box(b, old, new):   # the same box with the words replaced, wherever in it they stand
     return b.replace(old, new) if isinstance(b, str) else type(b)(fix_box(x, old, new) for x in b) if isinstance(b, (list, tuple)) else b
@@ -633,8 +633,8 @@ for ref, fixes in CORR.items():
         b, i = fixes.split(':'); s = amudim[b]['d'][int(i) - 1]
         if 'pk' in s and 'pk' not in amudim[a]: stats['correction already in the file'] += 1; continue
         s['pk'] = amudim[a].pop('pk'); stats['perek heading moved'] += 1; continue
-    if n in ('bg', 'rm', 'mk', 'hl') or n[-1] in 'ebt':
-        for old, new in fixes: corrected(ref, *((amudim[a], n) if n in amudim[a] else (amudim[a]['d'][int(n[:-1]) - 1], {'e': 'ph', 'b': 'b', 't': 't'}[n[-1]])), old, new)
+    if n in ('bg', 'rm', 'mk', 'hl') or n[-1] in 'ebtk':
+        for old, new in fixes: corrected(ref, *((amudim[a], n) if n in amudim[a] else (amudim[a]['d'][int(n[:-1]) - 1], {'e': 'ph', 'b': 'b', 't': 't', 'k': 'k'}[n[-1]])), old, new)
         continue
     ph = amudim[a]['d'][int(n) - 1]['ph']
     if isinstance(fixes, dict):   # a line that was filled in: "was", its Hebrew in the file; "ph", its phrases now: 3 (the file's third as it is), [3, Hebrew or null, English or null] (the third, reworded),
