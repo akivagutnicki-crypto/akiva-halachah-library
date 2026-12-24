@@ -741,9 +741,10 @@ def numbered(a, ln, s):
 def kinds():
     """Berachos: nothing in the headings tells a line of Mishnah from the Gemara. The text does: a Mishnah runs from its opening (the masechta's first line, a new perek's, or the word matnisin) to the word gemara."""
     k = 'MISHNAH'
-    for A in amudim.values():
-        for s in A['d']:
-            h = NIK.sub('', s['ph'][0][0]); k = 'MISHNAH' if h.startswith('מתניתין') else 'GEMARA' if h.startswith(('גמרא', 'הדרן')) else k; s['k'] = k
+    for a, A in amudim.items():
+        T = readgz(ROOT / f'data/texts/{PACK}/{a}.json.gz')['s']   # its own opening tells the Mishnah's "matnisin" from the Gemara's ("matnisin is not like this Tanna")
+        for i, s in enumerate(A['d']):
+            h = NIK.sub('', s['ph'][0][0]); k = 'MISHNAH' if 'pk' in s or i == 0 and 'pk' in A or h.startswith('מתניתין') and not re.sub('<[^>]+>|[^א-ת״׳ <>]', '', T[i][0]).strip().startswith('מתניתין') else 'GEMARA' if h.startswith(('גמרא', 'הדרן')) else k; s['k'] = k
             stats['line of ' + k.capitalize()] += 1
 
 
