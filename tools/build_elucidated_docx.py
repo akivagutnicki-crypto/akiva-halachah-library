@@ -22,6 +22,9 @@ closes with a recap line by line and an index of its halachah links: roadmap() r
 Zevachim (the newer file) has Niddah's layout with variants, read by roadmap() too: the links stand in a row under each line, the maskana and
 each Halachah l'Ma'aseh ("HALACHAH L'MA'ASEH (EIN MISHPAT) — title", sources, text) close the amud, and the [Rashi] / [Tosafos] links open only
 the amud, under labels in Latin letters without vowels: numbered() gives each mark its line's own dibbur, in order.
+Berachos has Zevachim's layout with variants, read by roadmap() too: no word tells a line of Mishnah from the Gemara (kinds()), no links stand under
+a line, each amud closes with its maskana and one digest of halachah whose links open the works alone (digest() gives each its siman), and the
+[Rashi] / [Tosafos] links, right or a line off in their numbers, mostly stand at another phrase than their comment's: at_words() sets each at its words.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -462,6 +465,18 @@ def road_box(i, a, rs):   # "SHAKLA V'TARYA ROADMAP — DAF 2a:" and its five st
     return [f"Daf {a} — Shakla v'Tarya Roadmap", [[k, EM(r[0].strip())] for k, r in zip(RM_LABS, rs[2::2])]]
 
 
+def digest(i, t, ls):
+    """Berachos: the links of an amud's digest of halachah open the library's works and no siman: each is given the first siman of Orach Chaim in the digest that its work has."""
+    sims = [int(x) for m in re.finditer(r'(?:Orach Chaim|OC|Mishnah Berurah|(?<=[;,(] ))\s?(\d{1,3}(?::\d+)?)', re.sub(r"(?:Yoreh De'?ah|Even HaEzer|Choshen Mishpat|YD)(?: \d+(?::[\d–, -]+)?)?", '', t)) for x in [m.group(1).split(':')[0]]]
+    out = []
+    for r in ls:
+        w = {'mishnah-berurah': 'mb', 'shulchan-aruch-harav': 'harav', 'aruch-hashulchan': 'ah'}.get(r[2].split('#/')[-1]) or bad(i, 'a link of the digest')
+        n = next((n for n in sims if w in CAT['sections']['oc']['simanim'].get(str(n), {'w': []})['w']), None)
+        stats['link of a digest of halachah: ' + ('given its siman' if n else 'no siman to open')] += 1
+        out.append([r[0].strip().strip('[]').removesuffix(' OC') + (f' {n}' if n else ''), f'#/read/oc/{w}/{n}' if n else ''])
+    return out
+
+
 def roadmap():
     """The third layout (Niddah) -> (the paragraphs before the first amud, the amudim)."""
     front, amudim, A, cur, pend = [], {}, None, None, None
@@ -510,6 +525,12 @@ def roadmap():
         if t.startswith("HALACHAH L'MA'ASEH (EIN MISHPAT) — "):
             if 'mk' not in A or [r[1] for r in rs] != ['b', 'i', ''] or any(r[2] or r[3] for r in rs) or not rs[1][0].startswith('Sources: '): bad(i, 'the halachah')
             A.setdefault('hl', [f"Daf {a} — Halachah l'Ma'aseh (Ein Mishpat)", []])[1].append([EM(rs[0][0].split(' — ', 1)[1].strip()), EM(rs[1][0][9:].strip()), '<br>'.join(EM(rs[2][0].strip()).split('\n')), []]); continue
+        if t.startswith(f'DAF {a} — BOTTOM-LINE MASKANA & QUICK SUMMARY\n'):   # Berachos
+            if [r[1] for r in rs] != ['b', 'b', ''] or any(r[2] or r[3] for r in rs) or rs[1][0].strip() != 'Maskana:' or 'mk' in A: bad(i, 'the maskana')
+            A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', ['Maskana', EM(rs[2][0].strip())], []]; cur = None; continue
+        if t.startswith(f"DAF {a} — HALACHAH L'MA'ASEH (ORACH CHAIM DIGEST)\n"):
+            if 'mk' not in A or 'hl' in A or [r[1] for r in rs[:2]] != ['b', ''] or any(r[0].strip(' ·') and not r[2] or r[3] for r in rs[2:]): bad(i, 'the halachah')
+            A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh (Orach Chaim Digest)", [['', '', EM(rs[1][0].strip()), digest(i, rs[1][0], [r for r in rs[2:] if r[2]])]]]; continue
         if t.startswith(f'DAF {a} — QUICK SUMMARY RECAP'):
             b = pts(i, text(rs[1:])); ms = [re.match(rf'•\s+\[{a}:(\d+)\] ', x) for x in b]
             if rs[0][1] != 'b' or any(r[1] or r[2] or r[3] for r in rs[1:]) or 'mk' in A or not all(ms) or [int(m.group(1)) for m in ms] != list(range(1, len(A['d']) + 1)): bad(i, 'the recap')
@@ -671,6 +692,70 @@ def numbered(a, ln, s):
         rw[1][:] = [[name(n), dib_url(kind, a, n)] for n in dict.fromkeys(on)]; stats[f'{kind} marks given their numbers'] += len(ms)
 
 
+def kinds():
+    """Berachos: nothing in the headings tells a line of Mishnah from the Gemara. The text does: a Mishnah runs from its opening (the masechta's first line, a new perek's, or the word matnisin) to the word gemara."""
+    k = 'MISHNAH'
+    for A in amudim.values():
+        for s in A['d']:
+            h = NIK.sub('', s['ph'][0][0]); k = 'MISHNAH' if h.startswith('מתניתין') else 'GEMARA' if h.startswith(('גמרא', 'הדרן')) else k; s['k'] = k
+            stats['line of ' + k.capitalize()] += 1
+
+
+OWN_LINE = {('tosafos', '20b', 1): 5, ('tosafos', '50a', 2): 18, ('tosafos', '54a', 5): 1, ('rashi', '62a', 21): 14}   # comments on Berachos that the app's edition has on another line than the words they open with
+
+
+def stands(h, p):
+    """How well a comment's opening words stand in a phrase, 0 to 1 (vavs and yuds aside)"""
+    w = lambda x: [re.sub('[וי]', '', y) or y for y in re.sub('[^א-ת ]', ' ', NIK.sub('', html.unescape(re.sub('<[^>]+>', '', x))).replace('־', ' ')).split() if y not in ('וכו', 'וכולי', 'וכוליה', 'כו', 'מתניתין', 'גמרא')]
+    h, p = w(h)[:7], w(p); H = ''.join(h); best = 0
+    if not h or not p: return 0
+    for k in range(len(p)): best = max(best, sum(x == y for x, y in zip(h, p[k:])) / len(h), .95 * difflib.SequenceMatcher(None, H, ''.join(p[k:k + len(h)]), autojunk=False).ratio())
+    for n in range(min(len(h), 4), 1, -1):   # a long opening that runs on past the phrase
+        if any(p[k:k + n] == h[:n] for k in range(len(p))): best = max(best, .6 + .1 * n if n < len(h) else 1)
+    return best
+
+
+def at_words(a, A):
+    """Berachos: every comment that the file marks on the amud gets its mark once, at the phrase its opening words stand in, on its own line. A mark whose
+    comment is marked already goes to a comment of its line that has no mark yet; where there is none, it is left out."""
+    for kind in ('rashi', 'tosafos'):
+        D = dibburim(kind, a); line = lambda n: OWN_LINE.get((kind, a, n), D[n - 1]['l']); used, spare, lab = {}, [], ''
+        for ln, s in enumerate(A['d'], 1):
+            for j, p in enumerate(s['ph']):
+                for l in p[2]:
+                    k, am, n = dib_of(l[0]) or sys.exit(f'{a}:{ln}: a mark that is no dibbur: {l}')
+                    if k != kind: continue
+                    if am != a or not 1 <= n <= len(D): sys.exit(f'{a}:{ln}: no such dibbur: {l}')
+                    lab = l[1]
+                    if n in used: spare.append((ln, j, n))
+                    else: used[n] = (ln, j)
+        for ln, j, n in spare:
+            x = next((x for x in range(1, len(D) + 1) if x not in used and line(x) == ln), None)
+            if x: used[x] = (ln, j); stats[f'{kind} mark of a comment marked already: opens one of its line that had none'] += 1
+            else: stats[f'{kind} mark of a comment marked already: left out'] += 1; log.append(('left out', f'{a}:{ln}', kind, n, D[n - 1]['h']))
+        stats[f'{kind} comments with no mark in the file'] += len(D) - len(used)
+        for s in A['d']:
+            for p in s['ph']: p[2] = [l for l in p[2] if dib_of(l[0])[0] != kind]
+        for ln, s in enumerate(A['d'], 1):
+            on = [n for n in sorted(used) if line(n) == ln]; best = {0: (0, [])}   # the comments of a line go in the order of its words
+            for n in on:
+                nx = {}
+                for last, (v, at) in best.items():
+                    for j in range(last, len(s['ph'])):
+                        w = v + stands(D[n - 1]['h'], s['ph'][j][0])
+                        if j not in nx or w > nx[j][0] + 1e-9: nx[j] = (w, at + [j])
+                best = nx
+            at = max(best.values(), key=lambda x: x[0])[1]
+            for n, j in zip(on, at):
+                was = used[n]; f = stands(D[n - 1]['h'], s['ph'][j][0]); stats[f'{kind} mark ' + ('where the file has it' if was == (ln, j) else 'moved to its words, on its line' if was[0] == ln else 'moved to its words, from another line')] += 1
+                if f < .55: log.append(('words not found', f'{a}:{ln}', kind, n, D[n - 1]['h'], s['ph'][j][0], round(f, 2)))
+                s['ph'][j][2].append([dib_url(kind, a, n), lab])
+
+
+if PACK == 'berakhot':
+    kinds()
+    for a, A in amudim.items(): at_words(a, A)
+
 if ROADMAP and any(APP.match(l[0]) and APP.match(l[0]).group(1) == f'#/rashi/{PACK}/{a}' for a, A in amudim.items() for s in A['d'] for p in s['ph'] for l in p[2]):
     for a, A in amudim.items():
         for ln, s in enumerate(A['d'], 1): numbered(a, ln, s)
@@ -733,6 +818,8 @@ for ref, fixes in CORR.items():
 # ---------- the title page and the contents tables ----------
 if any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
     front = [[(x, *r[1:])] for rs in front for r in rs for x in (r[0].split(' — ') if r[0].startswith('TALMUD BAVLI — ') else [re.sub(r' \(v[\d_]+[A-Z_]*\)$|Zero-Steinsaltz | \(Zero Robotic Source Labels\)| & Single Em-Dash Delimiters', '', r[0]).replace('Nikkud, Expanded', 'Nikkud & Expanded')])]
+if text(front[0]).count('\n') > 5:   # Berachos: the title page is one paragraph, a line to a run; the tags on how the file was made are left off
+    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 ', '', r[0])]]
 ft = [text(r).strip() for r in front]
 if not BANDED: edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
 def rows(head):
