@@ -39,8 +39,8 @@ function etbMasechta(p) {
    ${per.map(x => `<div class="tt-group"><div class="etb-pk"><span>${esc(x.pk[0])}</span><span lang="he" dir="rtl">${esc(x.pk[1])}</span></div>${grid(x.as)}</div>`).join('')}
    <details class="mef etb-about"><summary>About this edition, and its contents by section</summary><div class="mef-c">
      <p class="etb-t" lang="he" dir="rtl">${esc(b.ed.he)}</p><p><b>${esc(b.ed.title)}</b><br>${esc(b.ed.sub)}</p>${b.ed.about.map(x => `<p>${esc(x)}</p>`).join('')}
-     <div class="tw"><table><tr><td>Perek</td><td>פֶּרֶק</td><td>Daf range</td><td>Amudim / segments</td></tr>${b.ed.perakim.map(r => `<tr>${r.map((x, i) => `<td${i === 1 ? ' lang="he" dir="rtl"' : ''}>${i === 2 ? link(x) : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>
-     <div class="tw"><table><tr><td>Section</td><td>Daf range</td><td>Perakim</td><td>Segments / phrases / links</td></tr>${b.ed.sections.map(r => `<tr>${r.map((x, i) => `<td>${i === 1 ? link(x) : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div></div></details>`;
+     <div class="tw"><table><tr><td>Perek</td><td>פֶּרֶק</td><td>Daf range</td>${b.ed.perakim[0].length > 3 ? '<td>Amudim / segments</td>' : ''}</tr>${b.ed.perakim.map(r => `<tr>${r.map((x, i) => `<td${i === 1 ? ' lang="he" dir="rtl"' : ''}>${i === 2 ? link(x) : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>
+     <div class="tw"><table><tr><td>Section</td><td>Daf range</td><td>Perakim</td>${b.ed.sections[0].length > 3 ? '<td>Segments / phrases / links</td>' : ''}</tr>${b.ed.sections.map(r => `<tr>${r.map((x, i) => `<td>${i === 1 ? link(x) : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div></div></details>`;
   window.scrollTo(0, 0);
 }
 
@@ -59,7 +59,7 @@ const etbMark = (p, [k, a, n, lab]) => typeof n === 'string' ? `<a class="s etb-
 function etbSeg(b, a, s, i) {
   const n = i + 1, body = s.b.map(x => x ? etbBox(x, ETB_CLS(x[0]))
     : `<p class="etb-tx">${s.ph.map(([he, en, mk], j) => `<span class="he" lang="he" dir="rtl">${esc(he)}</span><span class="sep"> — </span><span class="en"><b>${esc(en)}</b></span>${mk.map(m => etbMark(b.p, m)).join('')}${j < s.ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`).join('')}${s.fn ? `<sup class="n etb-fn" data-n="${s.fn}" role="button" tabindex="0" aria-label="Note ${s.fn}">${s.fn}</sup>` : ''}</p>`).join('');
-  return `<section class="tdib eseg" id="e${n}" data-i="${i}"><p class="h2 etb-h" data-a="e${n}"><span class="etb-ref">${a}:${n}</span><span class="etb-k ${s.k === 'MISHNAH' ? 'mi' : 'ge'}">${s.k === 'MISHNAH' ? 'Mishnah' : 'Gemara'}</span><span class="etb-ti">${esc(s.t)}</span></p>
+  return `${s.pk ? `<div class="etb-pk big"><span>${esc(s.pk[0])}</span><span lang="he" dir="rtl">${esc(s.pk[1])}</span></div>` : ''}<section class="tdib eseg" id="e${n}" data-i="${i}"><p class="h2 etb-h" data-a="e${n}"><span class="etb-ref">${a}:${n}</span><span class="etb-k ${s.k === 'MISHNAH' ? 'mi' : 'ge'}">${s.k === 'MISHNAH' ? 'Mishnah' : 'Gemara'}</span><span class="etb-ti">${esc(s.t)}</span></p>
    ${body}${s.m.length ? `<div class="etb-m">${s.m.map(([k, ls]) => `<div><b>${esc(k)}</b> ${ls.map(etbLink).join('<i> · </i>')}</div>`).join('')}</div>` : ''}
    <div class="tos-meta"><a class="chip" href="#/t/${b.p}/${a}/${n}">The Gemara, line ${n} ›</a><a class="chip" href="https://www.sefaria.org/${encodeURIComponent(bookOf(b.p).t.replace(/ /g, '_'))}.${a}.${n}?lang=bi&amp;with=all" target="_blank" rel="noopener">Sefaria ${a}:${n} ↗</a></div></section>`;
 }

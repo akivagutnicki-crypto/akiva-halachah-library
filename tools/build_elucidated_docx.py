@@ -9,7 +9,10 @@ Background & Overview", and for every line of the Gemara (Sefaria's lines, the a
 "Concept Background", "Shakla v'Tarya (...)", the text phrase by phrase (a Hebrew run ending in a dash, then a bold English
 run, its [Rashi] / [Tosafos] links, and one footnote at the end), "Elucidation & Meforshim Flow" and a line of links
 ("Rashi: ... | Tosafos: ... | Halachah: ..."); each amud closes with its Bottom-Line Maskana and (if it has one) its Halachah l'Ma'aseh.
-Anything that does not fit this layout stops the build, so no line of a file can be dropped unnoticed.
+A second layout (Kerisos): the amud's heading is a band "MESECHTA KERISOS — DAF 2a (דַּף ...) | Perek 1 — ..." with its links under it, a
+heading of a line is "[2a:1] title" ("[2a:1] MISHNAH · title" in a Mishnah) with no link, two spaces stand between the phrases, the links
+have a fourth kind, "Sources", and the Maskana and each Halachah l'Ma'aseh are one shaded paragraph each: banded() reads it.
+Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
   {p, a, pk: [en, he] (a perek banner above this amud) , he, x: [[text, url]...] (the heading's outside links), bg: [label, html],
@@ -19,7 +22,7 @@ Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
             ph: [[he, en, [[kind, amud, dibbur (or the Sefaria ref of one that the app lacks), label]...]]...], fn: n, m: [[label, [link...]]...]}
   link: [text, target]; target "#/..." a place in the app, "r:<Sefaria ref>|<url>" a source, a web address, or "" (no such text)
 
-Corrections of the text that Akiva approved are in tools/etb_corrections.json.
+Corrections of the text that Akiva approved are in tools/etb_corrections.json; the exact lines of sources given by their daf, in tools/etb_lines.json.
 Links are kept as the file gives them, except where they would not open:
   - a [Rashi] / [Tosafos] link whose dibbur is not on its Gemara line is moved to the dibbur its own label names on that line
     (some amudim number the links by line instead of by amud);
@@ -36,7 +39,7 @@ DRY = '--dry' in sys.argv
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import narrow_links as NL
-for _a, _p in {'Bechorot': 'bekhorot', 'Bechoros': 'bekhorot', 'Arakin': 'arakhin', 'Kesubot': 'ketubot'}.items(): NL.PACK.setdefault(_a, _p)
+for _a, _p in {'Bechorot': 'bekhorot', 'Bechoros': 'bekhorot', 'Arakin': 'arakhin', 'Kesubot': 'ketubot', 'Kerisos': 'keritot', 'Kerisus': 'keritot'}.items(): NL.PACK.setdefault(_a, _p)
 TOC = json.loads((ROOT / 'data/toc.json').read_text())
 BOOK = next(b for b in TOC if b['p'] == PACK and b['k'] == 'bavli')
 TITLE = {b['p']: b['t'] for b in TOC if b['k'] == 'bavli'}
@@ -58,6 +61,7 @@ z = zipfile.ZipFile(DOCX)
 
 def rels(part):
     out = {}
+    if part not in z.namelist(): return out   # notes without a link
     for m in re.findall(r'<Relationship [^>]*>', z.read(part).decode()):
         out[re.search(r'\bId="([^"]+)"', m).group(1)] = html.unescape(re.search(r'\bTarget="([^"]+)"', m).group(1))
     return out
@@ -111,7 +115,7 @@ def ref_of(url):
     import urllib.parse
     m = re.match(r'https?://(?:www\.)?sefaria\.org/([^?#]+)', url)
     if not m: return None
-    p = urllib.parse.unquote(m.group(1)); mm = re.match(r'^(.*?)\.(\d.*)$', p)
+    p = re.sub(r'_(\d+[ab]?)(?=\.\d|$)', r'.\1', urllib.parse.unquote(m.group(1))); mm = re.match(r'^(.*?)\.(\d.*)$', p)
     if not mm: return p.replace('_', ' ')
     if mm.group(1) == 'Mishneh_Torah,_Sotah': return 'Mishneh Torah, Woman Suspected of Infidelity ' + mm.group(2).replace('.', ':')
     pk = NL.PACK.get(mm.group(1))   # Kesubos, Menachos ... as the app and Sefaria name them
@@ -185,6 +189,7 @@ def place(kind, amud, line, links):
     D = dibburim(kind, amud)
     on = [i + 1 for i, d in enumerate(D) if d['l'] == line] or [i + 1 for i, d in enumerate(D) if f' {amud}:{line}:' in d['r']]   # else by Sefaria's own line of it
     given = [n if a == amud and n in on else 0 for a, n, _ in links]
+    if BANDED and all(given): return given   # that layout numbers the links by the amud: every number that stands on its line is right
     sc = lambda ns: sum(fits(l[2], D[n - 1]) for l, n in zip(links, ns) if n)
     cand = []
     if links and len(links) <= len(on) and all(l[0] == amud for l in links):   # each label to a dibbur of its own, in order
@@ -266,6 +271,9 @@ def links_of(rs): return [[r[0].strip(), target(r[2], r[0].strip())] for r in rs
 def phrases(i, rs):
     """[[he, en, [[url, label]]]], footnote. The runs must go: Hebrew with its dash, English, links; a dash; Hebrew ..."""
     ph, fn = [], None
+    if BANDED:   # the dash after the Hebrew is a run of its own here
+        rs = [r for r in rs if r[2] or r[3] or r[0] != '  ']
+        rs = [(r[0] + ' — ', *r[1:]) if k + 1 < len(rs) and rs[k + 1][0] == ' — ' and 'b' not in r[1] and not r[2] else r for k, r in enumerate(rs) if r[0] != ' — ']
     for t, st, url, f in rs:
         if f: fn = f; continue
         if fn: bad(i, 'text after the footnote')
@@ -280,8 +288,88 @@ def phrases(i, rs):
     return ph, fn
 
 
+ROW = re.compile(r'(Rashi|Tosafos|Halachah|Sources): ')
+
+
+def row(i, rs):
+    """The links under a line: [[label, [[text, url]...]]...]"""
+    out = []
+    for tx, st, url, _ in rs:
+        if url: out[-1][1].append([tx.strip(), url])
+        elif ROW.fullmatch(tx) and st == 'b': out.append([tx[:-2], []])
+        elif tx.strip(' ·|'): bad(i, f'among the links: {tx!r}')
+    return out
+
+
+def banded():
+    """The second layout -> (the paragraphs before the first amud, the amudim)."""
+    front, amudim, A, cur, pend, step = [], {}, None, None, None, 0
+    HEAD = ['Concept Background', "Shakla v'Tarya", None, 'Elucidation & Meforshim']   # what each line has, in this order; None: its text
+    done = lambda i: cur and step < 4 and bad(i, 'the line before it is not whole')
+    for i, rs in enumerate(PARS):
+        t = text(rs).strip()
+        if not t: continue
+        if t.startswith('פֶּרֶק ') and '\nPEREK ' in t:
+            done(i); cur = None; he, en = t.split('\n'); m = re.fullmatch(r'PEREK (\d+) — (.*?)\s+\((Daf .*)\)', en) or bad(i, 'a perek banner')
+            pend = [m.group(1), m.group(2), he, m.group(3)]; names = [text(r).strip() for r in front]   # "Perek 1", its name: the contents table
+            nm = names[names.index('Perek ' + pend[0]) + 1]
+            if nm.upper() != pend[1]: bad(i, 'the perek’s name in the contents table')
+            pend = [f'Perek {pend[0]} — {nm}', he]; continue
+        m = re.fullmatch(r'MESECHTA \w+ — DAF (\d+[ab])\s+\((דַּף .*?)\)\s+\|\s+(?:Perek|Chapter) \d+ — .*', t)
+        if m:
+            done(i); a = m.group(1)
+            if a in amudim or any(r[2] or r[3] for r in rs): bad(i, 'an amud’s heading')
+            A = amudim[a] = {'p': PACK, 'a': a, 'he': m.group(2).strip(), 'x': None, 'd': [], 'notes': {}}; cur = None
+            if pend: A['pk'], pend = pend, None
+            continue
+        if A is None: front.append(rs); continue
+        a = A['a']
+        if A['x'] is None:
+            if any(not r[2] and r[0].strip(' ·') for r in rs): bad(i, 'the links of the amud')
+            ls = [[r[0].strip().strip('[]'), r[2]] for r in rs if r[2]]
+            if [x for x in ls if APP.match(x[1]) and APP.match(x[1]).group(1) != f'#/t/{PACK}/{a}']: bad(i, 'a link to another amud')
+            A['x'] = [[re.sub(rf' — Daf {a}$', '', x), u] for x, u in ls if not APP.match(u)]; continue
+        if 'bg' not in A:
+            A['bg'] = labelled(i, rs)
+            if A['bg'][0] != f'DAF {a} BACKGROUND & OVERVIEW': bad(i, 'the background')
+            A['bg'][0] = f'Daf {a} Background & Overview'; continue
+        m = re.match(r'\[(\d+[ab]):(\d+)\]\s+(?:(MISHNAH)\s+·\s+)?', t)
+        if m and rs[0][1] == 'b':
+            done(i)
+            if m.group(1) != a or int(m.group(2)) != len(A['d']) + 1 or 'mk' in A or any(r[2] or r[3] for r in rs): bad(i, 'segment out of order')
+            cur = {'k': m.group(3) or 'GEMARA', 't': t[m.end():], 'b': [], 'ph': [], 'fn': None, 'm': []}; A['d'].append(cur); step = 0
+            if pend: cur['pk'], pend = pend, None   # a perek that begins in the middle of the amud
+            continue
+        if t.startswith(f'DAF {a} — BOTTOM-LINE MASKANA & QUICK SUMMARY\n'):
+            done(i); cur = None
+            if 'mk' in A or [r[1] for r in rs[:2]] != ['b', 'b'] or rs[1][0].strip() != 'Maskana:' or any(r[1] or r[2] or r[3] for r in rs[2:]): bad(i, 'the maskana')
+            b = [x.strip() for x in text(rs[2:]).split('\n')]; k = next((j for j, x in enumerate(b) if x.startswith('•')), len(b))
+            if not all(x.startswith('•') for x in b[k:]): bad(i, 'the maskana’s summary')
+            A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', ['Maskana', '<br>'.join(E(x) for x in b[:k])], [E(x[1:].strip()) for x in b[k:]]]; continue
+        if t.startswith("HALACHAH L'MA'ASEH — "):
+            if 'mk' not in A: bad(i, 'a halachah before the maskana')
+            k = next((j for j, r in enumerate(rs) if r[0].strip() == 'Sources:'), len(rs)); b = rs[:k]
+            if [r[1] for r in b] != ['b', 'i', ''] or any(r[2] or r[3] for r in b) or any(r[0].strip(' ·') and not r[2] for r in rs[k + 1:]): bad(i, 'the halachah')
+            m = re.fullmatch(r'\((.*)\)', b[1][0].strip()) or bad(i, 'the halachah’s place')
+            A.setdefault('hl', [f"Daf {a} — Halachah l'Ma'aseh", []])[1].append([E(b[0][0].split(' — ', 1)[1].strip()), E(m.group(1)), '<br>'.join(E(b[2][0].strip()).split('\n')), links_of(rs[k:])]); continue
+        if t.startswith('הַדְרָן עֲלָךְ') and '\nHADRAN ALACH' in t and 'mk' in A: A['end'] = t.split('\n'); continue
+        if cur is None or pend: bad(i, 'outside every part')
+        if step == 4:
+            if cur['m'] or not ROW.match(t): bad(i, 'after the line’s notes')
+            cur['m'] = row(i, rs); continue
+        if HEAD[step] is None: cur['ph'], cur['fn'] = phrases(i, rs); cur['b'].append(0)
+        else:
+            cur['b'].append(labelled(i, rs))
+            if cur['b'][-1][0] != HEAD[step]: bad(i, f'expected {HEAD[step]}')
+        step += 1
+    done(len(PARS) - 1)
+    return front, amudim
+
+
+BANDED = any(re.match(r'MESECHTA \w+ — DAF ', text(rs)) for rs in PARS)
 front, amudim, A, cur, state, pend = [], {}, None, None, '', None
-for i, rs in enumerate(PARS):
+if BANDED: front, amudim = banded()
+for i, rs in enumerate([] if BANDED else PARS):
     t = text(rs).strip()
     if not t: continue
     m = re.match(r'Perek (\d+) — .*•', t)
@@ -322,26 +410,25 @@ for i, rs in enumerate(PARS):
         ph, fn = phrases(i, rs)
         if cur['ph']: bad(i, 'a second text paragraph')
         cur['ph'], cur['fn'] = ph, fn; cur['b'].append(0); continue
-    if re.match(r'(Rashi|Tosafos|Halachah): ', t):
-        for tx, st, url, _ in rs:
-            if url: cur['m'][-1][1].append([tx.strip(), url])
-            elif re.fullmatch(r'(Rashi|Tosafos|Halachah): ', tx) and st == 'b': cur['m'].append([tx[:-2], []])
-            elif tx.strip(' ·|'): bad(i, f'among the links: {tx!r}')
-        continue
+    if ROW.match(t): cur['m'] += row(i, rs); continue
     if not re.match(r"(Concept Background|Shakla v'Tarya|Elucidation & Meforshim Flow)", t): bad(i, 'an unknown note')
     cur['b'].append(labelled(i, rs))
 
-# corrections of the file's Hebrew that Akiva approved (tools/etb_corrections.json: {pack: {"53a:7": [[as the file has it, corrected]]}});
+# corrections of the file's Hebrew that Akiva approved (tools/etb_corrections.json: {pack: {"53a:7": [[as the file has it, corrected (, the same two of its English)]]}});
 # a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is
 for ref, fixes in json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {}).items():
     a, n = ref.split(':'); ph = amudim[a]['d'][int(n) - 1]['ph']
-    for old, new in fixes:
+    for old, new, *eng in fixes:   # with words added to the Hebrew: the English as the file has it, and with those words
         hit = [p for p in ph if old in p[0]]
         if not hit and any(new in p[0] for p in ph): stats['correction already in the file'] += 1; continue
         if len(hit) != 1 or hit[0][0].count(old) != 1: sys.exit(f'correction {ref}: the file no longer has "{old}" once; see tools/etb_corrections.json')
+        if eng:
+            if hit[0][1].count(eng[0]) != 1: sys.exit(f'correction {ref}: the file no longer has "{eng[0]}" once; see tools/etb_corrections.json')
+            hit[0][1] = hit[0][1].replace(*eng)
         hit[0][0] = hit[0][0].replace(old, new); stats['corrected'] += 1
 
 # the links of each segment, and its note
+LINES = json.loads((ROOT / 'tools/etb_lines.json').read_text()).get(PACK, {})   # {"2a:4": {"Horayot 8a": 14}}: the line that a link to a whole daf means, read in the Gemara there
 for a, A in amudim.items():
     if [len(A['d'])] != [len(NL.gemara(PACK, a))]: sys.exit(f'{a}: {len(A["d"])} segments, the Gemara has {len(NL.gemara(PACK, a))} lines')
     for ln, s in enumerate(A['d'], 1):
@@ -359,6 +446,12 @@ for a, A in amudim.items():
                     l[1] = f"#/{kind}/{'rashi' if kind == 'rashi' else 'tos'}-{PACK}/{m.group(2)}/{n}" if n else ''
             for l in ls:
                 if l[1].startswith('http'): l[1] = target(l[1], l[0])
+                m = re.match(r'r:([^|]*\d[ab])\|', l[1]); to = m and LINES.get(f'{a}:{ln}', {}).get(m.group(1))
+                if to: l[1] = f'r:{m.group(1)}:{to}|{l[1].split("|", 1)[1]}.{to}'; stats['whole-daf source under a line: opens its line'] += 1
+        marks = {l[0] for p in s['ph'] for l in p[2]}
+        free = [u for u in q if u not in marks and re.search(r'/(rashi|tosafos)/', u)]; lost = [u for u in marks if not q.get(u)]
+        if s['m'] and len(free) == len(lost) == 1:   # one mark and one label whose links differ: they are each other's
+            q[lost[0]] = q[free[0]]; stats['mark joined to the label left over on its line'] += 1; log.append(('joined', f'{a}:{ln}', lost[0], free[0], q[lost[0]]))
         for p in s['ph']:
             for l in p[2]:
                 m = re.search(r'#/(rashi|tosafos)/[\w-]+/(\d+[ab])/(\d+)$', l[0])
@@ -373,7 +466,7 @@ for a, A in amudim.items():
 
 # ---------- the title page and the contents tables ----------
 ft = [text(r).strip() for r in front]
-edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
+if not BANDED: edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
 def rows(head):
     c0 = ft.index(head[0]); w = len(head); out = []
     if ft[c0:c0 + w] != head: sys.exit('contents table: ' + str(ft[c0:c0 + w]))
@@ -381,11 +474,19 @@ def rows(head):
         if not re.match(r'(Perek|Section) ', ft[k]): break
         out.append(ft[k:k + w - 1])
     return out
-edition['perakim'] = rows(['Perek', 'פֶּרֶק', 'Daf Range', 'Amudim / Segs', 'Library'])
-edition['sections'] = rows(['Section', 'Daf Range', 'Perakim Covered', 'Segs / Phrases / Links', 'Start Link'])
+if BANDED:
+    ft = [x for x in ft if x]; h, e = ft.index('Perek'), next(k for k, x in enumerate(ft) if x.startswith('MESECHTA '))
+    edition = {'title': f'{ft[e - 1].title()}: {ft[e].title()}', 'he': ' — '.join(x for x in ft[:e] if HEB.match(x) and x[0] in 'תמ'), 'sub': next(x for x in ft if x.startswith('Daf ')),
+               'about': [ft[e + 1]] + [x[1:].strip() if x[0] == '•' else x for x in ft[:h] if x[0] == '•' or x.startswith('Note: ')]}
+    if ft[h:h + 4] != ['Perek', 'English Title', 'Hebrew Title', 'Daf Range']: sys.exit('contents table: ' + str(ft[h:h + 4]))
+    edition['perakim'] = [[f'{ft[k]} — {ft[k + 1]}', ft[k + 2], 'Daf ' + ft[k + 3]] for k in range(h + 4, len(ft) - 3, 4) if ft[k].startswith('Perek ')]
+    edition['sections'] = [list(m.groups()) for m in (re.fullmatch(r'(Section \w+) — (Daf .*?\)): (.*)', x) for x in ft) if m]
+else:
+    edition['perakim'] = rows(['Perek', 'פֶּרֶק', 'Daf Range', 'Amudim / Segs', 'Library'])
+    edition['sections'] = rows(['Section', 'Daf Range', 'Perakim Covered', 'Segs / Phrases / Links', 'Start Link'])
 
 seg = sum(len(A['d']) for A in amudim.values()); phr = sum(len(s['ph']) for A in amudim.values() for s in A['d'])
-print(f'{PACK}: {len(amudim)} amudim, {seg} segments, {phr} phrases'); print(json.dumps(stats, ensure_ascii=False, indent=1))
+print(f'{PACK}: {len(amudim)} amudim, {seg} segments, {phr} phrases'); print(json.dumps(stats, ensure_ascii=False, indent=1)); print(sum(len(A['hl'][1]) for A in amudim.values() if A.get('hl')), 'halachah boxes;', json.dumps(edition, ensure_ascii=False)) if DRY else 0
 Path('/tmp/etb_log.json').write_text(json.dumps(log, ensure_ascii=False, indent=0))
 if set(amudim) - set(BOOK['ch']): sys.exit('amudim the Gemara does not have')
 if DRY: sys.exit()
@@ -395,7 +496,7 @@ for a, A in amudim.items():
     (out / f'{a}.json.gz').write_bytes(gzip.compress(json.dumps(A, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0))
 ixf = ROOT / 'data/etb/index.json'
 ix = json.loads(ixf.read_text()) if ixf.exists() else {'books': []}
-ix['books'] = [b for b in ix['books'] if b['p'] != PACK] + [{'p': PACK, 'n': BOOK['n'], 'he': BOOK['he'], 'g': BOOK['g'], 'segs': seg, 'phr': phr,
-    'amudim': [[a, len(A['d'])] + ([A['pk']] if A.get('pk') else []) for a, A in amudim.items()], 'ed': edition, 'src': Path(DOCX).name}]
+ix['books'] = [b for b in ix['books'] if b['p'] != PACK] + [{'p': PACK, 'n': edition['title'].split('Mesechta ')[-1], 'he': BOOK['he'], 'g': BOOK['g'], 'segs': seg, 'phr': phr,
+    'amudim': [[a, len(A['d'])] + ([pk[0]] if pk else []) for a, A in amudim.items() for pk in [[x['pk'] for x in (A, *A['d']) if x.get('pk')]]], 'ed': edition, 'src': Path(DOCX).name}]
 order = {b['p']: i for i, b in enumerate(TOC)}; ix['books'].sort(key=lambda b: order[b['p']])
 ixf.write_text(json.dumps(ix, ensure_ascii=False, separators=(',', ':')))
