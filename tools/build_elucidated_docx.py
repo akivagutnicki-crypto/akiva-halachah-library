@@ -15,7 +15,7 @@ have a fourth kind, "Sources", and the Maskana and each Halachah l'Ma'aseh are o
 Chullin has that layout with variants: a line without its Concept Background, a Maskana of points alone, a Halachah l'Ma'aseh with no place
 beside its title, a mnemonic with no Hebrew, marks given by line and dibbur (1:2, 1.2, 1_2) or as Sefaria's refs, marks with no label under
 them (unlabelled()), "[Rashi]" typed at its word inside a phrase (the page puts the phrase's mark there), words set off with asterisks.
-The newer Kiddushin has the first layout with a "SHAKLA V'TARYA ROADMAP" under each amud's background.
+The newer Kiddushin and Chullin have the first and second layouts with a "SHAKLA V'TARYA ROADMAP" under each amud's background.
 Niddah, a third layout: the same bands, but each amud has a "SHAKLA V'TARYA ROADMAP" (kept as rm) in place of a Shakla v'Tarya and an elucidation
 at each line, a line may have its own maskana and a row of halachah links ("Halachah l'Ma'aseh: ..."), notes stand after any phrase, and the amud
 closes with a recap line by line and an index of its halachah links: roadmap() reads it. Its marks are the numbers of the app's own dibburim.
@@ -403,6 +403,7 @@ def banded():
             A['bg'] = labelled(i, rs)
             if A['bg'][0] != f'DAF {a} BACKGROUND & OVERVIEW': bad(i, 'the background')
             A['bg'][0] = f'Daf {a} Background & Overview'; continue
+        if t.startswith("SHAKLA V'TARYA ROADMAP — DAF ") and 'rm' not in A and not A['d']: A['rm'] = road_box(i, a, rs); continue
         m = re.match(r'\[(\d+[ab]):(\d+)\]\s+(?:(MISHNAH)\s+·\s+)?', t)
         if m and rs[0][1] == 'b':
             done(i)
@@ -443,7 +444,7 @@ def banded():
 
 RM_LABS = ['Havah Amina', "Shakla v'Tarya & Kasha", 'Raya', 'Teirutz', 'Maskana']
 def road_box(i, a, rs):   # "SHAKLA V'TARYA ROADMAP — DAF 2a:" and its five steps
-    if text(rs).strip().split('\n')[0] != f"SHAKLA V'TARYA ROADMAP — DAF {a}:" or [r[1] for r in rs] != ['b'] + ['b', ''] * 5 or [r[0].strip(' \n:') for r in rs[1::2]] != RM_LABS or any(r[2] or r[3] for r in rs): bad(i, 'the roadmap')
+    if text(rs).strip().split('\n')[0].rstrip(':') != f"SHAKLA V'TARYA ROADMAP — DAF {a}" or [r[1] for r in rs] != ['b'] + ['b', ''] * 5 or [r[0].strip(' \n:') for r in rs[1::2]] != RM_LABS or any(r[2] or r[3] for r in rs): bad(i, 'the roadmap')
     return [f"Daf {a} — Shakla v'Tarya Roadmap", [[k, EM(r[0].strip())] for k, r in zip(RM_LABS, rs[2::2])]]
 
 
@@ -510,7 +511,7 @@ def roadmap():
 
 
 BANDED = any(re.match(r"MESECHTA [\w']+ — DAF ", text(rs)) for rs in PARS)
-ROADMAP = BANDED and any(text(rs).startswith("SHAKLA V'TARYA ROADMAP — DAF ") for rs in PARS)   # the third layout; the first one can have a roadmap at each amud too
+ROADMAP = BANDED and any(text(rs).startswith("SHAKLA V'TARYA ROADMAP — DAF ") for rs in PARS) and not any(text(rs).startswith(('Elucidation', "Shakla v'Tarya:")) for rs in PARS)   # the third layout; the others can have a roadmap at each amud too
 # amudim on which the file's numbers run one ahead of the app's from this number on (it counts a Rashi that the app's edition does not have there)
 AHEAD = {('niddah', 'rashi', '21a'): 5, ('niddah', 'rashi', '31b'): 25, ('niddah', 'rashi', '48a'): 11, ('niddah', 'rashi', '54b'): 9, ('niddah', 'rashi', '64b'): 6}
 front, amudim, A, cur, state, pend = [], {}, None, None, '', None
