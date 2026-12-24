@@ -102,7 +102,7 @@ def ref_of(url):
 
 SEC_AH = {'oc': 'Orach Chaim', 'yd': "Yoreh De'ah", 'eh': 'Even HaEzer', 'cm': 'Choshen Mishpat'}
 SEC_HR = {'oc': 'Orach Chayim', 'yd': 'Yoreh Deah'}
-NOWHERE = {('ah', 'yd'): set(range(123, 183)), ('harav', 'oc'): {152, 154, 225, 229}}   # simanim that these works do not have (not on Sefaria either)
+NOWHERE = {('ah', 'yd'): set(range(123, 183)), ('harav', 'oc'): {*range(132, 155), 157, 225, 229}}   # simanim that these works do not have (not on Sefaria either)
 
 
 @functools.lru_cache(None)
