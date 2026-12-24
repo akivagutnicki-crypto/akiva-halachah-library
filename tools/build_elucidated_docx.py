@@ -576,9 +576,18 @@ for i, rs in enumerate([] if BANDED else PARS):
     cur['b'].append(labelled(i, rs))
 
 # corrections of the file's Hebrew that Akiva approved (tools/etb_corrections.json: {pack: {"53a:7": [[as the file has it, corrected (, the same two of its English)]]}}; "|" in both starts a new phrase);
-# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is; "59b:rm", "82b:bg" and "77b:mk" are the roadmap, the background and the maskana of an amud, "74b:1e" the English of a line, "56a:5b" a line's boxes and "20b:n857" a footnote: [as the file has it, corrected]
+# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is; "59b:rm", "82b:bg" and "77b:mk" are the roadmap, the background and the maskana of an amud, "74b:1e" the English of a line, "56a:5b" a line's boxes, "13b:8t" its title and "20b:n857" a footnote: [as the file has it, corrected];
+# "19a:all" the whole amud: [as the file has it, corrected, how many times]; "13b:pk" a perek's heading: the line where it belongs
 def fix_box(b, old, new):   # the same box with the words replaced, wherever in it they stand
     return b.replace(old, new) if isinstance(b, str) else type(b)(fix_box(x, old, new) for x in b) if isinstance(b, (list, tuple)) else b
+def everywhere(ref, a, old, new, count):   # "19a:all": the words wherever they stand on the amud (its links aside), as many times as they were counted
+    A = amudim[a]; plain = lambda x: [y for v in (x.values() if isinstance(x, dict) else x) for y in plain(v)] if isinstance(x, (dict, list, tuple)) else [x]
+    k = sum(y.count(old) for y in plain(A) if isinstance(y, str))
+    if not k and any(new in y for y in plain(A) if isinstance(y, str)): stats['correction already in the file'] += 1; return
+    if k != count: sys.exit(f'correction {ref}: "{old}" stands {k} times, not {count}; see tools/etb_corrections.json')
+    fix = lambda x: {i: fix(v) for i, v in x.items()} if isinstance(x, dict) else [fix(v) for v in x] if isinstance(x, list) else tuple(fix(v) for v in x) if isinstance(x, tuple) else x.replace(old, new) if isinstance(x, str) else x
+    for i in A: A[i] = fix(A[i])
+    stats['words corrected throughout an amud'] += k
 def corrected(ref, at, n, old, new):   # the words stand once in at[n], as they are or with their ' and " written as the page writes them
     t = json.dumps(at[n], ensure_ascii=False); q = lambda x: json.dumps(x, ensure_ascii=False)[1:-1]
     if '&#x27;' in t or '&quot;' in t: old, new = next(((f(old), f(new)) for f in (str, html.escape) if q(f(old)) in t or (new and q(f(new)) in t)), (old, new))
@@ -589,9 +598,13 @@ def corrected(ref, at, n, old, new):   # the words stand once in at[n], as they 
 CORR = json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {})
 for ref, fixes in CORR.items():
     a, n = ref.split(':')
-    if n[0] == 'n': continue   # a footnote: below, once the notes are in
-    if n in ('bg', 'rm', 'mk') or n[-1] in 'eb':
-        for old, new in fixes: corrected(ref, *((amudim[a], n) if n in amudim[a] else (amudim[a]['d'][int(n[:-1]) - 1], {'e': 'ph', 'b': 'b'}[n[-1]])), old, new)
+    if n[0] == 'n' or n == 'all': continue   # a footnote or the whole amud: below, once the notes are in
+    if n == 'pk':   # a perek that begins in the middle of the amud before: its heading goes to the line where it begins
+        b, i = fixes.split(':'); s = amudim[b]['d'][int(i) - 1]
+        if 'pk' in s and 'pk' not in amudim[a]: stats['correction already in the file'] += 1; continue
+        s['pk'] = amudim[a].pop('pk'); stats['perek heading moved'] += 1; continue
+    if n in ('bg', 'rm', 'mk') or n[-1] in 'ebt':
+        for old, new in fixes: corrected(ref, *((amudim[a], n) if n in amudim[a] else (amudim[a]['d'][int(n[:-1]) - 1], {'e': 'ph', 'b': 'b', 't': 't'}[n[-1]])), old, new)
         continue
     ph = amudim[a]['d'][int(n) - 1]['ph']
     if isinstance(fixes, dict):   # a line that was filled in: "was", its Hebrew in the file; "ph", its phrases now: 3 (the file's third as it is), [3, Hebrew or null, English or null] (the third, reworded),
@@ -705,6 +718,8 @@ for ref, fixes in CORR.items():
     a, n = ref.split(':')
     if n[0] == 'n':
         for old, new in fixes: corrected(ref, amudim[a]['notes'], n[1:], old, new)
+    elif n == 'all':
+        for x in fixes: everywhere(ref, a, *x)
 
 # ---------- the title page and the contents tables ----------
 if any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
