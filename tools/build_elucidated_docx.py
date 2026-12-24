@@ -68,12 +68,13 @@ def readgz(f): return json.loads(gzip.decompress(Path(f).read_bytes()))
 
 # ---------- the Word file: paragraphs as lists of runs ----------
 z = zipfile.ZipFile(DOCX)
+xml = lambda part: re.sub(r'(<[^<>]*?) +/>', r'\1/>', z.read(part).decode())   # some files are saved with a space before the "/>"
 
 
 def rels(part):
     out = {}
     if part not in z.namelist(): return out   # notes without a link
-    for m in re.findall(r'<Relationship [^>]*>', z.read(part).decode()):
+    for m in re.findall(r'<Relationship [^>]*>', xml(part)):
         out[re.search(r'\bId="([^"]+)"', m).group(1)] = html.unescape(re.search(r'\bTarget="([^"]+)"', m).group(1))
     return out
 
@@ -144,10 +145,10 @@ def own(url):
 
 text = lambda rs: ''.join(r[0] for r in rs)
 DRELS, FRELS = rels('word/_rels/document.xml.rels'), rels('word/_rels/footnotes.xml.rels')
-_doc = z.read('word/document.xml').decode()
+_doc = xml('word/document.xml')
 PARS = [runs(p, DRELS) for p in re.findall(r'<w:p[ >].*?</w:p>', _doc, re.S)]
 FOOT = {i: [runs(p, FRELS) for p in re.findall(r'<w:p[ >].*?</w:p>', b, re.S)]
-        for i, b in re.findall(r'<w:footnote [^>]*w:id="(\d+)"[^>]*>(.*?)</w:footnote>', z.read('word/footnotes.xml').decode(), re.S)}
+        for i, b in re.findall(r'<w:footnote [^>]*w:id="(\d+)"[^>]*>(.*?)</w:footnote>', xml('word/footnotes.xml'), re.S)}
 
 
 # ---------- links ----------
