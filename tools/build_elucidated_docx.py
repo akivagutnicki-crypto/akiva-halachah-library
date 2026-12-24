@@ -12,6 +12,9 @@ run, its [Rashi] / [Tosafos] links, and one footnote at the end), "Elucidation &
 A second layout (Kerisos): the amud's heading is a band "MESECHTA KERISOS — DAF 2a (דַּף ...) | Perek 1 — ..." with its links under it, a
 heading of a line is "[2a:1] title" ("[2a:1] MISHNAH · title" in a Mishnah) with no link, two spaces stand between the phrases, the links
 have a fourth kind, "Sources", and the Maskana and each Halachah l'Ma'aseh are one shaded paragraph each: banded() reads it.
+Chullin has that layout with variants: a line without its Concept Background, a Maskana of points alone, a Halachah l'Ma'aseh with no place
+beside its title, a mnemonic with no Hebrew, marks given by line and dibbur (1:2, 1.2, 1_2) or as Sefaria's refs, marks with no label under
+them (unlabelled()), "[Rashi]" typed at its word inside a phrase (the page puts the phrase's mark there), words set off with asterisks.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -19,7 +22,7 @@ Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
    d: [segment...], mk: [heading, [label, html], [bullet html...]], hl: [heading, [[title, sources, html, [link...]]...]],
    end: [he, en], notes: {n: html}}
   segment: {k: 'MISHNAH'|'GEMARA', t: title, b: [[label, html] | 0 ...] in the file's order (0: the text itself),
-            ph: [[he, en, [[kind, amud, dibbur (or the Sefaria ref of one that the app lacks), label]...]]...], fn: n, m: [[label, [link...]]...]}
+            ph: [[he ("" if the file has none), en ("**" around the bold words, if it has them), [[kind, amud, dibbur (or the Sefaria ref of one that the app lacks), label]...]]...], fn: n, m: [[label, [link...]]...]}
   link: [text, target]; target "#/..." a place in the app, "r:<Sefaria ref>|<url>" a source, a web address, or "" (no such text)
 
 Corrections of the text that Akiva approved are in tools/etb_corrections.json; the exact lines of sources given by their daf, in tools/etb_lines.json.
@@ -50,6 +53,7 @@ NIK = re.compile('[\u0591-\u05c7]')
 HEB, LAT = re.compile('[א-ת]'), re.compile('[A-Za-z]')
 E = lambda s: html.escape(s, quote=False)
 stats, log = collections.Counter(), []
+EM = lambda s: re.sub(r'\*([^\s*][^*]*?)\*', r'<em>\1</em>', re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', E(s)))   # words that the file sets off with asterisks
 
 
 def readgz(f): return json.loads(gzip.decompress(Path(f).read_bytes()))
@@ -103,7 +107,7 @@ def dibburim(kind, amud):
     return readgz(f)['d'] if f.exists() else []
 
 
-SAME = {('tosafos', 'meilah', '16b:6:1'): 5}   # a dibbur that the app's edition has under the ref of another line: its number
+SAME = {('tosafos', 'meilah', '16b:6:1'): 5, ('tosafos', 'chullin', '113a:13:1'): 5, ('tosafos', 'chullin', '121b:2:2'): 2}   # a dibbur that the app's edition has under the ref of another line: its number
 
 
 def own(url):
@@ -116,11 +120,17 @@ def own(url):
         else: n = int(q[0]) if len(q) == 1 else 0
         if not 1 <= n <= len(D): sys.exit(f'no such dibbur: {url}')
         stats[f'{kind} link of Tamid, read as its dibbur'] += 1; return dib_url(kind, a, n)
-    m = url and re.search(r'#/(t|rashi|tosafos)/(rashi-|tos-)?([\w-]+?)/(\d+[ab])(?:/(.+))?$', url)
+    m = url and BOOK['t'] == 'Chullin' and re.search(r'sefaria\.org/(Rashi|Tosafot)_on_Chullin[._](\d+[ab])[.:](\d+)[.:](\d+)$', url)
+    if m:   # Chullin: some amudim give the Rashi and Tosafos as Sefaria's refs
+        kind, a, q = 'rashi' if m.group(1) == 'Rashi' else 'tosafos', m.group(2), f'{m.group(2)}:{m.group(3)}:{m.group(4)}'
+        n = next((i for i, d in enumerate(dibburim(kind, a), 1) if d['r'].endswith(' ' + q)), 0) or SAME.get((kind, PACK, q), 0)
+        if n: stats['Sefaria ref of a dibbur, read as the app’s'] += 1; return dib_url(kind, a, n)
+        stats['Sefaria ref of a dibbur that the app lacks'] += 1; log.append(('not in the app', url)); return url
+    m = url and re.search(r'#/(t|rashi|tosafos)/(rashi-|tos-|tosaf[ots]+-)?([\w-]+?)/(\d+[ab])(?:/(.+))?$', url)
     if not m: return url
-    k, pre, p, a, n = m.groups(); p = NL.PACK.get(p.title(), p); q = n or ''
-    if k != 't' and re.search('[:-]', q):
-        q = q.replace('-', ':'); q = q if q.startswith(a) else f'{a}:{q}'
+    k, pre, p, a, n = m.groups(); pre = 'tos-' if (pre or '').startswith('tosaf') else pre; p = NL.PACK.get(p.title(), p); q = n or ''
+    if k != 't' and re.search('[:._-]', q):
+        q = re.sub('[._-]', ':', q); q = q if q.startswith(a) else f'{a}:{q}'
         q = str(next((i for i, d in enumerate(dibburim(k, a), 1) if d['r'].endswith(' ' + q)), 0) or SAME.get((k, p, q)) or sys.exit(f'no such dibbur: {url}')); stats['link by line and dibbur, read as its number'] += 1
     return url[:m.start()] + f"#/{k}/{pre or ''}{p}/{a}" + (f'/{q}' if q else '')
 
@@ -214,6 +224,9 @@ def place(kind, amud, line, links):
     on += [n for (k, p, q), n in SAME.items() if (k, p) == (kind, PACK) and q.startswith(f'{amud}:{line}:')]
     given = [n if a == amud and n in on else 0 for a, n, _ in links]
     if PACK == 'tamid' and all(a == amud for a, _, _ in links): return [n for _, n, _ in links]   # its links are the dibburim's own refs
+    if BANDED:   # a label of the form "Tosafos 88a:7 #2" is that line's second dibbur
+        own_ref = [m and next((i for i, d in enumerate(D, 1) if d['r'].endswith(f' {m.group(1)}:{m.group(2)}')), 0) for m in (re.search(r' (\d+[ab]:\d+) #(\d+)$', l[2]) for l in links)]
+        if links and all(own_ref): stats[f'{kind} link read by the line and number in its label'] += len(links); return own_ref
     if BANDED and all(given): return given   # that layout numbers the links by the amud: every number that stands on its line is right
     sc = lambda ns: sum(fits(l[2], D[n - 1]) for l, n in zip(links, ns) if n)
     cand = []
@@ -242,6 +255,25 @@ def place(kind, amud, line, links):
             log.append(('dibbur', f'{amud}:{line}', kind, lab, n, k, D[k - 1]['h'] if k else '', D[k - 1]['l'] if k else None, round(fits(lab, D[k - 1]), 2) if k else 0))
         elif n not in on: log.append(('off its line', f'{amud}:{line}', kind, lab, n))
         out.append(k)
+    return out
+
+
+def unlabelled(amud, line, ph, q):
+    """The marks of a line that no label under it names: [(url, the dibbur meant)...]. A number that stands on the line is right; where the
+    amud's numbers run off their lines, the marks are the line's own dibburim in order, and a mark too many opens the nearest."""
+    out = []
+    if not BANDED: return out
+    for kind in KINDS:
+        D = dibburim(kind, amud); on = [i for i, d in enumerate(D, 1) if d['l'] == line] or [i for i, d in enumerate(D, 1) if f' {amud}:{line}:' in d['r']]
+        ms = [(p[0], l[0], dib_of(l[0])) for p in ph for l in p[2] if (dib_of(l[0]) or ('',))[0] == kind]; free = [m for m in ms if not q.get(m[1])]
+        if not free: continue
+        if any(m[2][1] != amud for m in free): sys.exit(f'{amud}:{line}: a mark of another amud')
+        taken = {n for m in ms for n in q.get(m[1], [])}; rest = [n for n in on if n not in taken]
+        if all(m[2][2] in on for m in free): out += [(m[1], m[2][2]) for m in free]; stats[f'{kind} mark with no label, on its line'] += len(free); continue
+        rest = rest or on or [max((i for i, d in enumerate(D, 1) if d['l'] <= line), default=1)]; how = 'the line’s own, in order' if len(rest) == len(free) else 'more marks than comments: the nearest'
+        got = [rest[min(j, len(rest) - 1)] for j in range(len(free))]; out += [(m[1], n) for m, n in zip(free, got)]
+        stats[f'{kind} mark with no label, moved: {how}'] += len(free)
+        for m, n in zip(free, got): log.append(('unlabelled', f'{amud}:{line}', kind, m[2][2], n, D[n - 1]['h'], D[n - 1]['l'], m[0][:90], how))
     return out
 
 
@@ -276,7 +308,7 @@ def note_html(pars, amud, line):
         if not ln: stats['  left at the daf'] += 1; return t
         stats['  narrowed: ' + how] += 1
         return f'r:{m.group(1)} {a}:{ln}|{m.group(3)}.{ln}{m.group(4) or ""}'
-    return '<br>'.join(''.join(a_html(r[0], fix(r[2], r[0])) if r[2] else E(r[0]) for r in p).strip() for p in pars if text(p).strip())
+    return '<br>'.join(''.join(a_html(r[0], fix(r[2], r[0])) if r[2] else EM(r[0]) for r in p).strip() for p in pars if text(p).strip())
 
 
 # ---------- reading the file ----------
@@ -286,7 +318,7 @@ def bad(i, why): sys.exit(f'paragraph {i}: {why}\n  {text(PARS[i])[:300]!r}')
 def labelled(i, rs):
     """(label, html) of a box: its first bold run is the label; anything else must be plain or italic text."""
     if not rs[0][1].startswith('b') or any(r[2] or r[3] for r in rs): bad(i, 'not a labelled note')
-    body = ''.join(E(r[0]) if r[1] in ('', 'i') else bad(i, 'bold inside a note') for r in rs[1:])
+    body = ''.join(EM(r[0]) if r[1] in ('', 'i') else bad(i, 'bold inside a note') for r in rs[1:])
     return [rs[0][0].strip().rstrip(':'), '<br>'.join(body.strip().split('\n'))]
 
 
@@ -295,19 +327,22 @@ def links_of(rs): return [[r[0].strip(), target(r[2], r[0].strip())] for r in rs
 
 def phrases(i, rs):
     """[[he, en, [[url, label]]]], footnote. The runs must go: Hebrew with its dash, English, links; a dash; Hebrew ..."""
-    ph, fn = [], None
+    ph, fn, part = [], None, ''
     if BANDED:   # the dash after the Hebrew is a run of its own here
         rs = [r for r in rs if r[2] or r[3] or r[0] != '  ']
         rs = [(r[0] + ' — ', *r[1:]) if k + 1 < len(rs) and rs[k + 1][0] == ' — ' and 'b' not in r[1] and not r[2] else r for k, r in enumerate(rs) if r[0] != ' — ']
     for t, st, url, f in rs:
         if f: fn = f; continue
         if fn: bad(i, 'text after the footnote')
-        if url: ph[-1][2].append([url, t.strip().strip('[]')]); continue
+        if url: ph[-1][2].append([url, t.strip().strip('[]').capitalize()]); continue
         if 'b' not in st:
+            if BANDED and t == '. — ': ph.append(['', None, []]); stats['line with no Hebrew in the file'] += 1; continue
+            if BANDED and t.startswith('...') and LAT.search(t) and t.endswith(' — '): ph.append(['', None, []]); part = t; stats['line with no Hebrew in the file'] += 1; log.append(('English in place of Hebrew', i, t)); continue
             if not HEB.search(t) or not t.endswith(' — '): bad(i, f'not a Hebrew phrase: {t!r}')
             ph.append([t[:-3].strip(), None, []])
         elif t == ' — ': continue
-        elif ph and ph[-1][1] is None: ph[-1][1] = t.strip()
+        elif ph and ph[-1][1] is None: ph[-1][1], part = (part + t).strip(), ''
+        elif BANDED and not ph and t.startswith('Mnemonic: '): ph.append(['', t.strip(), []]); stats['line with no Hebrew in the file'] += 1
         else: bad(i, f'English without Hebrew: {t!r}')
     if any(p[1] is None for p in ph): bad(i, 'Hebrew without English')
     return ph, fn
@@ -340,7 +375,7 @@ def banded():
             nm = names[names.index('Perek ' + pend[0]) + 1]
             if nm.upper() != pend[1]: bad(i, 'the perek’s name in the contents table')
             pend = [f'Perek {pend[0]} — {nm}', he]; continue
-        m = re.fullmatch(r"MESECHTA [\w']+ — DAF (\d+[ab])\s+\((דַּף .*?)\)\s+\|\s+(?:Perek|Chapter) \d+ — .*", t)
+        m = re.fullmatch(r"MESECHTA [\w']+ — DAF (\d+[ab])\s+\((דַּף .*?)\)\s+\|\s+(?:Perek|Chapter) \d+(?:–\d+)? ?[:—-] .*", t)
         if m:
             done(i); a = m.group(1)
             if a in amudim or any(r[2] or r[3] for r in rs): bad(i, 'an amud’s heading')
@@ -366,17 +401,21 @@ def banded():
             if pend: cur['pk'], pend = pend, None   # a perek that begins in the middle of the amud
             continue
         if t.startswith(f'DAF {a} — BOTTOM-LINE MASKANA & QUICK SUMMARY\n'):
-            done(i); cur = None
-            if 'mk' in A or [r[1] for r in rs[:2]] != ['b', 'b'] or rs[1][0].strip() != 'Maskana:' or any(r[1] or r[2] or r[3] for r in rs[2:]): bad(i, 'the maskana')
-            b = [x.strip() for x in text(rs[2:]).split('\n')]; k = next((j for j, x in enumerate(b) if x.startswith('•')), len(b))
-            if not all(x.startswith('•') for x in b[k:]): bad(i, 'the maskana’s summary')
-            A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', ['Maskana', '<br>'.join(E(x) for x in b[:k])], [E(x[1:].strip()) for x in b[k:]]]; continue
+            done(i); cur = None; k = 2 if len(rs) > 1 and rs[1][0].strip() == 'Maskana:' else 1   # some amudim have the summary's points alone
+            if 'mk' in A or [r[1] for r in rs[:k]] != ['b'] * k or any(r[1] or r[2] or r[3] for r in rs[k:]): bad(i, 'the maskana')
+            b = [x.strip() for x in text(rs[k:]).strip().split('\n')]; j = next((j for j, x in enumerate(b) if x.startswith('•')), len(b))
+            if not all(x.startswith('•') for x in b[j:]) or j > 0 and k == 1: bad(i, 'the maskana’s summary')
+            A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', ['Maskana', '<br>'.join(EM(x) for x in b[:j])] if k == 2 else 0, [EM(x[1:].strip()) for x in b[j:]]]; stats['maskana with no line of its own'] += k == 1; continue
         if t.startswith("HALACHAH L'MA'ASEH — "):
             if 'mk' not in A: bad(i, 'a halachah before the maskana')
             k = next((j for j, r in enumerate(rs) if r[0].strip() == 'Sources:'), len(rs)); b = rs[:k]
-            if [r[1] for r in b] != ['b', 'i', ''] or any(r[2] or r[3] for r in b) or any(r[0].strip(' ·') and not r[2] for r in rs[k + 1:]): bad(i, 'the halachah')
-            m = re.fullmatch(r'\((.*)\)', b[1][0].strip()) or bad(i, 'the halachah’s place')
-            A.setdefault('hl', [f"Daf {a} — Halachah l'Ma'aseh", []])[1].append([E(b[0][0].split(' — ', 1)[1].strip()), E(m.group(1)), '<br>'.join(E(b[2][0].strip()).split('\n')), links_of(rs[k:])]); continue
+            if [r[1] for r in b] not in (['b', 'i', ''], ['b', '']) or any(r[2] or r[3] for r in b) or any(r[0].strip(' ·') and not r[2] for r in rs[k + 1:]): bad(i, 'the halachah')
+            head, body, q = b[0][0].split(' — ', 1)[1].strip(), b[-1][0].strip(), ''
+            if len(b) == 3: q = (re.fullmatch(r'\((.*)\)', b[1][0].strip()) or bad(i, 'the halachah’s place')).group(1)
+            else:
+                stats['halachah with no place beside its title'] += 1; m = re.match(r'[\w:.,;–& -]*\): ', body)
+                if head.count('(') > head.count(')') and m: log.append(('halachah title joined', a, head, body[:60])); head, body = head + ':' + m.group(0)[:-2], body[m.end():]; stats['halachah title parted at a colon: joined'] += 1
+            A.setdefault('hl', [f"Daf {a} — Halachah l'Ma'aseh", []])[1].append([EM(head), EM(q), '<br>'.join(EM(body).split('\n')), links_of(rs[k:])]); continue
         if t.startswith('הַדְרָן עֲלָךְ') and '\nHADRAN ALACH' in t and 'mk' in A: A['end'] = t.split('\n'); continue
         if cur is None or pend: bad(i, 'outside every part')
         if step == 4:
@@ -385,6 +424,7 @@ def banded():
         if HEAD[step] is None: cur['ph'], cur['fn'] = phrases(i, rs); cur['b'].append(0)
         else:
             cur['b'].append(labelled(i, rs))
+            if step == 0 and cur['b'][-1][0] == HEAD[1]: step = 1; stats['line with no Concept Background'] += 1; log.append(('no background', f"{a}:{len(A['d'])}"))
             if cur['b'][-1][0] != HEAD[step]: bad(i, f'expected {HEAD[step]}')
         step += 1
     done(len(PARS) - 1)
@@ -465,7 +505,7 @@ for a, A in amudim.items():
         q = collections.defaultdict(list)   # url -> the places its labels name, in order: the same for the text's own marks
         for lab, ls in s['m']:
             for kind in KINDS:
-                mine = [(l, m) for l in ls for m in [dib_of(l[1])] if m and m[0] == kind]
+                mine = [(l, m) for l in ls for m in [dib_of(l[1])] if m and m[0] == kind and not (BANDED and m[1] != a and m[2] <= len(dibburim(kind, m[1])))]
                 for l, m in mine:
                     far = beyond(kind, m[1], m[2])
                     if far: q[l[1]].append(far); l[1] = f"r:{far}|https://www.sefaria.org/" + far.replace(' ', '_').replace(':', '.').replace(f"_{m[1]}.", f".{m[1]}."); stats['a Rashi the app lacks: opens Sefaria'] += 1
@@ -481,10 +521,11 @@ for a, A in amudim.items():
         free = [u for u in q if u not in marks and re.search(r'/(rashi|tosafos)/', u)]; lost = [u for u in marks if not q.get(u)]
         if s['m'] and len(free) == len(lost) == 1:   # one mark and one label whose links differ: they are each other's
             q[lost[0]] = q[free[0]]; stats['mark joined to the label left over on its line'] += 1; log.append(('joined', f'{a}:{ln}', lost[0], free[0], q[lost[0]]))
+        for u, n in unlabelled(a, ln, s['ph'], q): q[u].append(n)
         for p in s['ph']:
             for l in p[2]:
                 m = dib_of(l[0])
-                if m and not s['m'] and 1 <= m[2] <= len(dibburim(m[0], m[1])):   # a line with no row of links: the mark's own number
+                if m and not q[l[0]] and not s['m'] and 1 <= m[2] <= len(dibburim(m[0], m[1])):   # a line with no row of links: the mark's own number
                     q[l[0]].append(m[2]); stats['mark with no row of links under it: kept'] += 1; log.append(('mark alone', f'{a}:{ln}', l[0]))
                 if not m or not q[l[0]]: sys.exit(f'{a}:{ln}: a mark with no label below: {l}')
                 n = q[l[0]].pop(0) if len(q[l[0]]) > 1 else q[l[0]][0]
