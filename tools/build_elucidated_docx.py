@@ -19,6 +19,7 @@ Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
             ph: [[he, en, [[kind, amud, dibbur, label]...]]...], fn: n, m: [[label, [link...]]...]}
   link: [text, target]; target "#/..." a place in the app, "r:<Sefaria ref>|<url>" a source, a web address, or "" (no such text)
 
+Corrections of the text that Akiva approved are in tools/etb_corrections.json.
 Links are kept as the file gives them, except where they would not open:
   - a [Rashi] / [Tosafos] link whose dibbur is not on its Gemara line is moved to the dibbur its own label names on that line
     (some amudim number the links by line instead of by amud);
@@ -308,6 +309,16 @@ for i, rs in enumerate(PARS):
         continue
     if not re.match(r"(Concept Background|Shakla v'Tarya|Elucidation & Meforshim Flow)", t): bad(i, 'an unknown note')
     cur['b'].append(labelled(i, rs))
+
+# corrections of the file's Hebrew that Akiva approved (tools/etb_corrections.json: {pack: {"53a:7": [[as the file has it, corrected]]}});
+# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is
+for ref, fixes in json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {}).items():
+    a, n = ref.split(':'); ph = amudim[a]['d'][int(n) - 1]['ph']
+    for old, new in fixes:
+        hit = [p for p in ph if old in p[0]]
+        if not hit and any(new in p[0] for p in ph): stats['correction already in the file'] += 1; continue
+        if len(hit) != 1 or hit[0][0].count(old) != 1: sys.exit(f'correction {ref}: the file no longer has "{old}" once; see tools/etb_corrections.json')
+        hit[0][0] = hit[0][0].replace(old, new); stats['corrected'] += 1
 
 # the links of each segment, and its note
 for a, A in amudim.items():
