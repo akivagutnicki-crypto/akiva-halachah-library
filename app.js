@@ -43,6 +43,7 @@ function route() {
   if (p[0] === 't') return srcReader(p[1], p[2], p[3]);
   if (p[0] === 'tosafos') return tosHome(p[1], p[2], p[3]);
   if (p[0] === 'rashi') return tosHome(p[1], p[2], p[3], 'rashi');
+  if (p[0] === 'elucidated') return etbRoute(p[1], p[2], p[3]);
   if (p[0] === 'history') return historyView();
   if (p[0] === 'bookmarks') return bookmarksView();
   if (p[0] === 'about') return aboutView();
@@ -81,6 +82,7 @@ function home() {
     <div class="he">שַׁ״ס · תּוֹסָפוֹת · שֻׁלְחָן עָרוּךְ · מִשְׁנָה בְּרוּרָה · עָרוּךְ הַשֻּׁלְחָן · שֻׁלְחָן עָרוּךְ הָרַב · כַּף הַחַיִּים</div>
     <p>Follow the halachah from the words of the Gemara and Tosafos to the poskim: every source note linked to the Gemara, Rambam and pesukim, with Ein Mishpat and Be’er HaGolah beside every se’if.</p>
     <a class="btn ghost hero-tt" href="#/talmud/bavli">Talmud Bavli, Yerushalmi &amp; Rambam ›</a>
+    <a class="btn ghost hero-tt" href="#/elucidated">Elucidated Talmud Bavli ›</a>
     <a class="btn ghost hero-tt" href="#/tosafos">Tosafos &amp; the Ran ›</a><a class="btn ghost hero-tt" href="#/rashi">Rashi ›</a>
     <a class="btn" href="${last ? last.h : '#/read/' + S.sec + '/' + firstWork(S.sec, Object.keys(sm)[0]) + '/' + Object.keys(sm)[0]}">${last ? 'Continue learning' : 'Begin learning'}</a>
   </div><div class="works">${works}</div></section>

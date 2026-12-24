@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""Add (or replace) a masechta in the Elucidated Talmud Bavli section from Akiva Publishing's Word edition.
+
+Usage (from the repository's root):  python3 tools/build_elucidated_docx.py MASECHTA_PACK DOCX [--dry]
+    e.g. python3 tools/build_elucidated_docx.py kiddushin Talmud_Bavli_Kiddushin_COMPLETE_2a_82b_Elucidated_Interlinear_KDP.docx
+
+The Word file: a title page and contents tables, a banner per perek, then per amud: a heading ("Daf 2a — דַּף ..."), "Daf 2a
+Background & Overview", and for every line of the Gemara (Sefaria's lines, the app's own) a heading "[2a:1] MISHNAH: title",
+"Concept Background", "Shakla v'Tarya (...)", the text phrase by phrase (a Hebrew run ending in a dash, then a bold English
+run, its [Rashi] / [Tosafos] links, and one footnote at the end), "Elucidation & Meforshim Flow" and a line of links
+("Rashi: ... | Tosafos: ... | Halachah: ..."); each amud closes with its Bottom-Line Maskana and its Halachah l'Ma'aseh.
+Anything that does not fit this layout stops the build, so no line of a file can be dropped unnoticed.
+
+Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
+  {p, a, pk: [en, he] (a perek banner above this amud) , he, x: [[text, url]...] (the heading's outside links), bg: [label, html],
+   d: [segment...], mk: [heading, [label, html], [bullet html...]], hl: [heading, [[title, sources, html, [link...]]...]],
+   end: [he, en], notes: {n: html}}
+  segment: {k: 'MISHNAH'|'GEMARA', t: title, b: [[label, html] | 0 ...] in the file's order (0: the text itself),
+            ph: [[he, en, [[kind, amud, dibbur, label]...]]...], fn: n, m: [[label, [link...]]...]}
+  link: [text, target]; target "#/..." a place in the app, "r:<Sefaria ref>|<url>" a source, a web address, or "" (no such text)
+
+Links are kept as the file gives them, except where they would not open:
+  - a [Rashi] / [Tosafos] link whose dibbur is not on its Gemara line is moved to the dibbur its own label names on that line
+    (some amudim number the links by line instead of by amud);
+  - a link to a siman the library does not hold opens Sefaria's text of it; one that neither holds keeps its words, unlinked;
+  - in the notes, a link to a whole daf goes to its line where the note shows it (the segment's own amud, or a line or a pasuk
+    it names), as tools/narrow_links.py does for Rashi.
+"""
+import collections, difflib, functools, gzip, html, json, re, sys, zipfile
+from pathlib import Path
+
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+PACK, DOCX = ARGS[0], ARGS[1]
+DRY = '--dry' in sys.argv
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import narrow_links as NL
+for _a, _p in {'Bechorot': 'bekhorot', 'Arakin': 'arakhin'}.items(): NL.PACK.setdefault(_a, _p)
+TOC = json.loads((ROOT / 'data/toc.json').read_text())
+BOOK = next(b for b in TOC if b['p'] == PACK and b['k'] == 'bavli')
+TITLE = {b['p']: b['t'] for b in TOC if b['k'] == 'bavli'}
+CAT = json.loads((ROOT / 'data/catalog.json').read_text())
+TOSED = {e['e']: e for e in json.loads((ROOT / 'data/tos/index.json').read_text())['editions']}
+APP = re.compile(r'https://akivagutnicki-crypto\.github\.io/akiva-halachah-library/(#/.*)$')
+NIK = re.compile('[\u0591-\u05c7]')
+HEB, LAT = re.compile('[א-ת]'), re.compile('[A-Za-z]')
+E = lambda s: html.escape(s, quote=False)
+stats, log = collections.Counter(), []
+
+
+def readgz(f): return json.loads(gzip.decompress(Path(f).read_bytes()))
+
+
+# ---------- the Word file: paragraphs as lists of runs ----------
+z = zipfile.ZipFile(DOCX)
+
+
+def rels(part):
+    out = {}
+    for m in re.findall(r'<Relationship [^>]*>', z.read(part).decode()):
+        out[re.search(r'\bId="([^"]+)"', m).group(1)] = html.unescape(re.search(r'\bTarget="([^"]+)"', m).group(1))
+    return out
+
+
+def runs(par, rl):
+    """[(text, style, url, footnote)]: style 'b', 'i', 'bi' or ''; a line break is '\\n'"""
+    out, url = [], None
+    for m in re.finditer(r'<w:hyperlink([^>]*)>|(</w:hyperlink>)|<w:r[ >](.*?)</w:r>', par, re.S):
+        if m.group(2): url = None; continue
+        if m.group(3) is None:
+            i = re.search(r'r:id="([^"]+)"', m.group(1)); url = rl.get(i.group(1), '') if i else ''; continue
+        g = m.group(3); pr = re.search(r'<w:rPr>(.*?)</w:rPr>', g, re.S); pr = pr.group(1) if pr else ''
+        st = ('b' if re.search(r'<w:b(?: w:val="(?:1|true)")?/>', pr) else '') + ('i' if re.search(r'<w:i(?: w:val="(?:1|true)")?/>', pr) else '')
+        t = ''
+        for q in re.finditer(r'<w:t(?: [^>]*)?>([^<]*)</w:t>|<w:footnoteReference [^>]*w:id="(\d+)"|<w:br/>|<w:tab/>', g):
+            if q.group(1) is not None: t += html.unescape(q.group(1))
+            elif q.group(2): out.append(('', st, None, q.group(2)))
+            else: t += '\n' if 'br' in q.group(0) else ' '
+        if t: out.append((t, st, url, None))
+    return out
+
+
+text = lambda rs: ''.join(r[0] for r in rs)
+DRELS, FRELS = rels('word/_rels/document.xml.rels'), rels('word/_rels/footnotes.xml.rels')
+_doc = z.read('word/document.xml').decode()
+PARS = [runs(p, DRELS) for p in re.findall(r'<w:p[ >].*?</w:p>', _doc, re.S)]
+FOOT = {i: [runs(p, FRELS) for p in re.findall(r'<w:p[ >].*?</w:p>', b, re.S)]
+        for i, b in re.findall(r'<w:footnote [^>]*w:id="(\d+)"[^>]*>(.*?)</w:footnote>', z.read('word/footnotes.xml').decode(), re.S)}
+
+
+# ---------- links ----------
+def ref_of(url):
+    import urllib.parse
+    m = re.match(r'https?://(?:www\.)?sefaria\.org/([^?#]+)', url)
+    if not m: return None
+    p = urllib.parse.unquote(m.group(1)); mm = re.match(r'^(.*?)\.(\d.*)$', p)
+    if not mm: return p.replace('_', ' ')
+    if mm.group(1) == 'Mishneh_Torah,_Sotah': return 'Mishneh Torah, Woman Suspected of Infidelity ' + mm.group(2).replace('.', ':')
+    pk = NL.PACK.get(mm.group(1))   # Kesubos, Menachos ... as the app and Sefaria name them
+    return (TITLE[pk] if pk else mm.group(1).replace('_', ' ')) + ' ' + mm.group(2).replace('_', ' ').replace('.', ':')
+
+
+SEC_AH = {'oc': 'Orach Chaim', 'yd': "Yoreh De'ah", 'eh': 'Even HaEzer', 'cm': 'Choshen Mishpat'}
+SEC_HR = {'oc': 'Orach Chayim', 'yd': 'Yoreh Deah'}
+NOWHERE = {('ah', 'yd'): set(range(123, 183)), ('harav', 'oc'): {152, 154, 225, 229}}   # simanim that these works do not have (not on Sefaria either)
+
+
+@functools.lru_cache(None)
+def anchors(w, sec, n):
+    f = ROOT / f'data/pages/{w}-{sec}-{n}.json.gz'
+    return set(re.findall(r'data-a="([^"]+)"', ''.join(readgz(f)['blocks']))) if f.exists() else set()
+
+
+def target(url, txt=''):
+    m = APP.match(url)
+    if not m:
+        r = ref_of(url)
+        return f'r:{r}|{url}' if r else url
+    h = m.group(1); p = h.split('/')[1:]
+    if p[0] != 'read': return h
+    sec, w, n, a = p[1], p[2], p[3], p[4] if len(p) > 4 else ''
+    x = CAT['sections'].get(sec, {}).get('simanim', {}).get(n)
+    if x and w in x['w']:
+        if a and w != 'bh' and a not in anchors(w, sec, n): stats['se’if not in its siman: opens the siman'] += 1; log.append(('seif', h, txt)); return f'#/read/{sec}/{w}/{n}'
+        return h
+    base = {'ah': 'Arukh HaShulchan, ' + SEC_AH.get(sec, ''), 'harav': 'Shulchan Arukh HaRav, ' + SEC_HR.get(sec, ''), 'tur': 'Tur, ' + SEC_AH.get(sec, '')}.get(w)
+    if not base or not n.isdigit() or int(n) in NOWHERE.get((w, sec), ()): stats['link to a siman that does not exist: words kept'] += 1; log.append(('nowhere', h, txt)); return ''
+    r = f'{base} {n}' + (':' + a[1:] if a[:1] == 's' else '')
+    stats['siman not in the library: opens Sefaria'] += 1; log.append(('sefaria', h, txt))
+    return f"r:{r}|https://www.sefaria.org/{base.replace(' ', '_')}.{n}" + ('.' + a[1:] if a[:1] == 's' else '')
+
+
+def a_html(txt, t):
+    if not t: return E(txt)
+    if t.startswith('r:'):
+        r, u = t[2:].split('|', 1)
+        return f'<a class="s" data-r="{html.escape(r)}" href="{html.escape(u)}">{E(txt)}</a>'
+    if t.startswith('#'): return f'<a class="s-in" href="{html.escape(t)}">{E(txt)}</a>'
+    return f'<a class="s-out" href="{html.escape(t)}" target="_blank" rel="noopener">{E(txt)}</a>'
+
+
+# ---------- the [Rashi] / [Tosafos] links: each to the dibbur its label names on its Gemara line ----------
+@functools.lru_cache(None)
+def dibburim(kind, amud):
+    f = ROOT / f"data/tos/{'rashi' if kind == 'rashi' else 'tos'}-{PACK}/{amud}.json.gz"
+    return readgz(f)['d'] if f.exists() else []
+
+
+_H = dict(zip('בגדזחטכךלמםנןספףצץקרשת', 'bgdzhtkklmmnnsppzzkrst'))
+hskel = lambda h: ''.join(_H.get(c, '') for c in NIK.sub('', h)).replace('b', '')
+
+
+def tskel(t):
+    t = t.lower()
+    for a, b in (('tz', 'z'), ('ts', 'z'), ('kh', 'k'), ('ch', 'h'), ('sh', 's'), ('th', 't'), ('ph', 'p')): t = t.replace(a, b)
+    return ''.join({'f': 'p', 'v': '', 'b': '', 'c': 'k', 'q': 'k', 'j': 'g'}.get(c, c) for c in re.sub('[^a-z]', '', t) if c not in 'aeiouwy')
+
+
+def fits(label, d):
+    m = re.search(r' (\d+[ab]:\d+:\d+)\b', label)
+    if m and d['r'].endswith(' ' + m.group(1)): return 1   # the label gives the dibbur's own ref
+    m = re.search(r'\(([^()]*(?:\([^()]*\))?[^()]*)\)?\s*$', label)
+    t = m.group(1) if m and not re.match(r'^\d+[ab]', m.group(1)) else re.sub(r'^\w+(?: on [A-Z]\w+)?(?: \d+[ab][:\d]*)?\s*[:—–-]?\s*', '', re.sub(r'\s*\(\d+[ab][:\d]*\)\s*$', '', label))
+    t = t.rstrip(' .').strip(); r = lambda a, b: difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() if a and b else 0
+    e, te = (re.sub('[^a-z]', '', s.lower()) for s in (d['e'], t))
+    x, y = tskel(t), hskel(d['h'])
+    return max(r(te, e[:len(te)]), r(x, y[:len(x) + 1]) if len(x) > 1 else 0)
+
+
+def place(kind, amud, line, links):
+    """The dibbur (its number on the amud) that each of a line's links means; links: [(amud, number, label)] in the file's order."""
+    D = dibburim(kind, amud)
+    on = [i + 1 for i, d in enumerate(D) if d['l'] == line]
+    given = [n if a == amud and n in on else 0 for a, n, _ in links]
+    sc = lambda ns: sum(fits(l[2], D[n - 1]) for l, n in zip(links, ns) if n)
+    cand = []
+    if links and len(links) <= len(on) and all(l[0] == amud for l in links):   # each label to a dibbur of its own, in order
+        best = {0: (0.0, [])}   # last dibbur used -> (score, numbers)
+        for l in links:
+            nx = {}
+            for last, (v, ns) in best.items():
+                for n in on:
+                    if n > last and (n not in nx or v + fits(l[2], D[n - 1]) > nx[n][0]): nx[n] = (v + fits(l[2], D[n - 1]), ns + [n])
+            best = nx
+        if best: cand.append(max(best.values(), key=lambda x: x[0])[1])
+    alone = []   # each label by itself: on the line, else (a line that the Tosafos of the app stands beside) anywhere on the amud
+    for a, n, lab in links:
+        o = max(on, key=lambda k: (fits(lab, D[k - 1]), -k), default=0)
+        if o and fits(lab, D[o - 1]) >= .55: alone.append(o); continue
+        every = max(range(1, len(D) + 1), key=lambda k: (fits(lab, D[k - 1]), -k), default=0)
+        alone.append(every if every and fits(lab, D[every - 1]) >= .6 else n if 1 <= n <= len(D) else o)
+    cand.append(alone)
+    pick = cand[0] if len(cand) > 1 and sc(cand[0]) >= sc(alone) - .5 else alone
+    if all(given) and sc(pick) < sc(given) + .25: return given
+    out = []
+    for (a, n, lab), k in zip(links, pick):
+        if k != n:
+            stats[f'{kind} link moved: ' + ('to its line' if n not in on else 'to the dibbur its label names')] += 1
+            log.append(('dibbur', f'{amud}:{line}', kind, lab, n, k, D[k - 1]['h'] if k else '', D[k - 1]['l'] if k else None, round(fits(lab, D[k - 1]), 2) if k else 0))
+        elif n not in on: log.append(('off its line', f'{amud}:{line}', kind, lab, n))
+        out.append(k)
+    return out
+
+
+# ---------- notes ----------
+def note_html(pars, amud, line):
+    plain = ' '.join(text(p) for p in pars)
+
+    def fix(url, txt):
+        t = target(url, txt)
+        m = re.match(r'#/t/([\w-]+)/(\d+[ab])(?:/(\d+))?$', t)
+        if m: t = f"r:{TITLE[m.group(1)]} {m.group(2)}" + (f':{m.group(3)}' if m.group(3) else '') + f"|https://www.sefaria.org/{TITLE[m.group(1)].replace(' ', '_')}.{m.group(2)}" + (f'.{m.group(3)}' if m.group(3) else '')
+        m = re.match(r'r:([^|]+?) (\d+[ab])\|([^?]+)(\?.*)?$', t)
+        pk = m and next((p for p, x in TITLE.items() if x == m.group(1)), None)
+        if not pk: return t
+        stats['whole-daf links in the notes'] += 1
+        a, segs, how, ln = m.group(2), NL.gemara(pk, m.group(2)), '', None
+        names = '|'.join(re.escape(k.replace('_', ' ')) for k, p in NL.PACK.items() if p == pk)
+        given = {int(x) for x in re.findall(rf'(?<!Rashi on )(?<!Tosafos on )(?<!Tosafot on )(?:{names}) {a}:(\d+)', plain)}
+        if len(given) == 1 and segs and min(given) <= len(segs): ln, how = min(given), 'the note names the line'
+        elif pk == PACK and a == amud: ln, how = line, 'the segment’s own line'
+        elif segs and len(segs) == 1: ln, how = 1, 'the amud has one line'
+        elif segs: ln, how = NL.by_verse(NL.context(html.escape(plain), a), segs), 'by its pasuk'
+        if not ln: stats['  left at the daf'] += 1; return t
+        stats['  narrowed: ' + how] += 1
+        return f'r:{m.group(1)} {a}:{ln}|{m.group(3)}.{ln}{m.group(4) or ""}'
+    return '<br>'.join(''.join(a_html(r[0], fix(r[2], r[0])) if r[2] else E(r[0]) for r in p).strip() for p in pars if text(p).strip())
+
+
+# ---------- reading the file ----------
+def bad(i, why): sys.exit(f'paragraph {i}: {why}\n  {text(PARS[i])[:300]!r}')
+
+
+def labelled(i, rs):
+    """(label, html) of a box: its first bold run is the label; anything else must be plain or italic text."""
+    if not rs[0][1].startswith('b') or any(r[2] or r[3] for r in rs): bad(i, 'not a labelled note')
+    body = ''.join(E(r[0]) if r[1] in ('', 'i') else bad(i, 'bold inside a note') for r in rs[1:])
+    return [rs[0][0].strip().rstrip(':'), '<br>'.join(body.strip().split('\n'))]
+
+
+def links_of(rs): return [[r[0].strip(), target(r[2], r[0].strip())] for r in rs if r[2]]
+
+
+def phrases(i, rs):
+    """[[he, en, [[url, label]]]], footnote. The runs must go: Hebrew with its dash, English, links; a dash; Hebrew ..."""
+    ph, fn = [], None
+    for t, st, url, f in rs:
+        if f: fn = f; continue
+        if fn: bad(i, 'text after the footnote')
+        if url: ph[-1][2].append([url, t.strip().strip('[]')]); continue
+        if 'b' not in st:
+            if not HEB.search(t) or not t.endswith(' — '): bad(i, f'not a Hebrew phrase: {t!r}')
+            ph.append([t[:-3].strip(), None, []])
+        elif t == ' — ': continue
+        elif ph and ph[-1][1] is None: ph[-1][1] = t.strip()
+        else: bad(i, f'English without Hebrew: {t!r}')
+    if any(p[1] is None for p in ph): bad(i, 'Hebrew without English')
+    return ph, fn
+
+
+front, amudim, A, cur, state, pend = [], {}, None, None, '', None
+for i, rs in enumerate(PARS):
+    t = text(rs).strip()
+    if not t: continue
+    m = re.match(r'Perek (\d+) — .*•', t)
+    if m and not (rs[0][2] or A is None and not rs[0][1]): pend = [x.strip() for x in t.split('•')]; cur = None; continue
+    m = re.match(r'Daf (\d+[ab])\s+—\s+(דַּף .*?)\s*\[', t)
+    if m:
+        a = m.group(1)
+        if a in amudim: bad(i, 'amud twice')
+        A = amudim[a] = {'p': PACK, 'a': a, 'he': m.group(2).strip(), 'x': [[r[0].strip().strip('[]'), r[2]] for r in rs if r[2] and not APP.match(r[2])], 'd': [], 'notes': {}}
+        if pend: A['pk'] = pend; pend = None
+        cur = None; state = ''; continue
+    if A is None: front.append(rs); continue
+    a = A['a']
+    m = re.match(r'\[(\d+[ab]):(\d+)\] (MISHNAH|GEMARA):', t)
+    if m:
+        if m.group(1) != a or int(m.group(2)) != len(A['d']) + 1: bad(i, 'segment out of order')
+        ls = [r for r in rs if r[2]]
+        if len(ls) != 1 or not ls[0][2].endswith(f'.{a}.{m.group(2)}'): bad(i, 'the segment’s Sefaria link')
+        cur = {'k': m.group(3), 't': ''.join(r[0] for r in rs if not r[2])[m.end():].strip(), 'b': [], 'ph': [], 'fn': None, 'm': []}
+        A['d'].append(cur); state = 'seg'; continue
+    if re.match(rf'Daf {a} Background & Overview:', t): A['bg'] = labelled(i, rs); continue
+    if re.match(rf'Daf {a} — Bottom-Line Maskana', t): A['mk'] = [t, None, []]; state = 'mk'; continue
+    if re.match(rf"Daf {a} — Halachah l'Ma'aseh", t): A['hl'] = [t, []]; state = 'hl'; continue
+    if t.startswith('הַדְרָן עֲלָךְ') and '\n' in t and state == 'hl': A['end'] = t.split('\n'); state = 'end'; continue
+    if state == 'mk':
+        if t.startswith('•'): A['mk'][2].append(E(t[1:].strip()))
+        elif not A['mk'][1]: A['mk'][1] = labelled(i, rs)
+        else: bad(i, 'in the maskana')
+        continue
+    if state == 'hl':
+        k = next((j for j, r in enumerate(rs) if 'Open in Library' in r[0]), len(rs))
+        body = rs[:k]
+        if not (body[0][1] == 'b' and body[1][1] == 'i' and all(r[1] == '' and not r[2] for r in body[2:])): bad(i, 'in the halachah')
+        if any(r[0].strip(' ·\n|') and not r[2] for r in rs[k + 1:]): bad(i, 'text among the library links')
+        A['hl'][1].append([E(body[0][0].strip()), E(body[1][0].strip().rstrip(':').strip()), '<br>'.join(E(text(body[2:]).strip()).split('\n')), links_of(rs[k:])]); continue
+    if state != 'seg': bad(i, 'outside every part')
+    if HEB.match(re.sub('[^A-Za-zא-ת]', '', t)[:1]):
+        ph, fn = phrases(i, rs)
+        if cur['ph']: bad(i, 'a second text paragraph')
+        cur['ph'], cur['fn'] = ph, fn; cur['b'].append(0); continue
+    if re.match(r'(Rashi|Tosafos|Halachah): ', t):
+        for tx, st, url, _ in rs:
+            if url: cur['m'][-1][1].append([tx.strip(), url])
+            elif re.fullmatch(r'(Rashi|Tosafos|Halachah): ', tx) and st == 'b': cur['m'].append([tx[:-2], []])
+            elif tx.strip(' ·|'): bad(i, f'among the links: {tx!r}')
+        continue
+    if not re.match(r"(Concept Background|Shakla v'Tarya|Elucidation & Meforshim Flow)", t): bad(i, 'an unknown note')
+    cur['b'].append(labelled(i, rs))
+
+# the links of each segment, and its note
+for a, A in amudim.items():
+    if [len(A['d'])] != [len(NL.gemara(PACK, a))]: sys.exit(f'{a}: {len(A["d"])} segments, the Gemara has {len(NL.gemara(PACK, a))} lines')
+    for ln, s in enumerate(A['d'], 1):
+        q = collections.defaultdict(list)   # url -> the places its labels name, in order: the same for the text's own marks
+        TL = re.compile(r'#/(rashi|tosafos)/[\w-]+/(\d+[ab])/(\d+)$')
+        for lab, ls in s['m']:
+            for kind in ('rashi', 'tosafos'):
+                mine = [(l, m) for l in ls for m in [TL.search(l[1])] if m and m.group(1) == kind]
+                for (l, m), n in zip(mine, place(kind, a, ln, [(m.group(2), int(m.group(3)), l[0]) for l, m in mine]) if mine else []):
+                    q[l[1]].append(n)
+                    l[1] = f"#/{kind}/{'rashi' if kind == 'rashi' else 'tos'}-{PACK}/{m.group(2)}/{n}" if n else ''
+            for l in ls:
+                if l[1].startswith('http'): l[1] = target(l[1], l[0])
+        for p in s['ph']:
+            for l in p[2]:
+                m = re.search(r'#/(rashi|tosafos)/[\w-]+/(\d+[ab])/(\d+)$', l[0])
+                if not m or not q[l[0]]: sys.exit(f'{a}:{ln}: a mark with no label below: {l}')
+                n = q[l[0]].pop(0) if len(q[l[0]]) > 1 else q[l[0]][0]
+                l[:] = [0 if m.group(1) == 'rashi' else 1, m.group(2), n, l[1]]
+        if s['fn']:
+            if s['fn'] not in FOOT: sys.exit(f'note {s["fn"]} missing')
+            A['notes'][s['fn']] = note_html(FOOT[s['fn']], a, ln); stats['notes'] += 1; stats['notes with links'] += '<a ' in A['notes'][s['fn']]
+
+# ---------- the title page and the contents tables ----------
+ft = [text(r).strip() for r in front]
+edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
+def rows(head):
+    c0 = ft.index(head[0]); w = len(head); out = []
+    if ft[c0:c0 + w] != head: sys.exit('contents table: ' + str(ft[c0:c0 + w]))
+    for k in range(c0 + w, len(ft) - w + 1, w):
+        if not re.match(r'(Perek|Section) ', ft[k]): break
+        out.append(ft[k:k + w - 1])
+    return out
+edition['perakim'] = rows(['Perek', 'פֶּרֶק', 'Daf Range', 'Amudim / Segs', 'Library'])
+edition['sections'] = rows(['Section', 'Daf Range', 'Perakim Covered', 'Segs / Phrases / Links', 'Start Link'])
+
+seg = sum(len(A['d']) for A in amudim.values()); phr = sum(len(s['ph']) for A in amudim.values() for s in A['d'])
+print(f'{PACK}: {len(amudim)} amudim, {seg} segments, {phr} phrases'); print(json.dumps(stats, ensure_ascii=False, indent=1))
+Path('/tmp/etb_log.json').write_text(json.dumps(log, ensure_ascii=False, indent=0))
+if set(amudim) - set(BOOK['ch']): sys.exit('amudim the Gemara does not have')
+if DRY: sys.exit()
+out = ROOT / f'data/etb/{PACK}'; out.mkdir(parents=True, exist_ok=True)
+for f in out.glob('*.json.gz'): f.unlink()
+for a, A in amudim.items():
+    (out / f'{a}.json.gz').write_bytes(gzip.compress(json.dumps(A, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0))
+ixf = ROOT / 'data/etb/index.json'
+ix = json.loads(ixf.read_text()) if ixf.exists() else {'books': []}
+ix['books'] = [b for b in ix['books'] if b['p'] != PACK] + [{'p': PACK, 'n': BOOK['n'], 'he': BOOK['he'], 'g': BOOK['g'], 'segs': seg, 'phr': phr,
+    'amudim': [[a, len(A['d'])] + ([A['pk']] if A.get('pk') else []) for a, A in amudim.items()], 'ed': edition, 'src': Path(DOCX).name}]
+order = {b['p']: i for i, b in enumerate(TOC)}; ix['books'].sort(key=lambda b: order[b['p']])
+ixf.write_text(json.dumps(ix, ensure_ascii=False, separators=(',', ':')))

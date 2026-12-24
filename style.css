@@ -420,3 +420,56 @@ body:has(#tosDock:not([hidden])) .main{padding-bottom:72px}
 mark.tosm.rsm{border-bottom-color:#b5651d}
 .tb.tos.rsh{border-color:#b5651d;color:#8a4a12}
 [data-theme="dark"] .tb.tos.rsh{color:#e0a46c}
+
+/* The Elucidated Talmud Bavli */
+.etb-go{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.etb-pk{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font-family:var(--display);font-size:23px;line-height:1.3;margin:6px 0 12px}
+.etb-pk [lang=he]{font-family:var(--he);font-size:21px;color:var(--ink2)}
+.etb-pk.big{justify-content:center;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 18px;margin:0 0 18px;font-size:27px}
+.etb-pk.big [lang=he]{font-size:25px}
+.etb-about{margin-top:26px;font-size:16px}
+.etb-about .tw table{font-size:14px}
+.etb-about .tw [lang=he],.etb-about .etb-t{font-family:var(--he);font-size:18px}
+.etb-about .etb-t{text-align:left}
+.text .etb-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:.7em}
+.etb-ref{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted)}
+.etb-k{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink2);background:var(--surface)}
+.etb-k.mi{border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
+.etb-ti{flex:1 1 260px}
+.text p.etb-box{font-size:.78em;line-height:1.65;margin:0 0 .85em;padding:9px 14px 10px}
+.etb-lab{display:block;font-size:.84em;letter-spacing:.05em;color:var(--ink);margin-bottom:1px}
+.text p.etb-cb{border-left-color:#3b8a84;background:color-mix(in srgb,#3b8a84 9%,var(--surface))}
+.text p.etb-sv{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold-soft) 60%,transparent)}
+.text p.etb-el{border-left-color:var(--green2);font-family:var(--serif);font-size:.9em;color:var(--ink)}
+.etb-el .etb-lab,.etb-bg .etb-lab{font-family:var(--sans);font-size:.76em}
+.text p.etb-bg{border-left-color:var(--green2);background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--serif);font-size:.9em;color:var(--ink)}
+.etb-tx .he{font-size:1.2em}
+a.etb-mk,span.etb-mk{font-family:var(--sans);font-size:.58em;font-weight:600;border:1px solid;border-radius:999px;padding:2px 8px;margin:0 0 0 5px;text-decoration:none;white-space:nowrap;vertical-align:.18em}
+.etb-mk.rsh{border-color:#b5651d;color:#8a4a12}
+.etb-mk.tsf{border-color:#3f6db3;color:#2c528c}
+[data-theme="dark"] .etb-mk.rsh{color:#e0a46c}[data-theme="dark"] .etb-mk.tsf{color:#9db8e6}
+.etb-m{font-family:var(--sans);font-size:13.5px;line-height:1.85;color:var(--ink2);margin:0 0 .8em}
+.etb-m b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.etb-m i{color:var(--muted)}
+.etb-src,.s-in,.s-out{color:var(--link);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--link) 35%,transparent);text-underline-offset:3px}
+.eseg .tos-meta{margin:0 0 .4em}
+.etb-amud{margin-bottom:1.2em}
+.etb-end{border:1px solid var(--line);border-top:3px solid var(--green2);border-radius:12px;background:var(--surface);padding:14px 18px 10px;margin:1.4em 0;scroll-margin-top:90px}
+.etb-end.hal{border-top-color:var(--gold)}
+.text .etb-eh{font-family:var(--display);font-size:1.25em;font-weight:600;line-height:1.3;margin:0 0 .6em}
+.text .etb-end ul{margin:.2em 0 .6em;padding-left:1.15em}
+.text .etb-end li{font-size:.86em;line-height:1.65;margin-bottom:.45em}
+.text .etb-hal{border-top:1px solid var(--line);padding:.7em 0 .1em}
+.text .etb-hal p{font-size:.88em;line-height:1.65;margin:0 0 .5em}
+.text .etb-hal .etb-ht{font-size:.98em;font-weight:700;margin:0}
+.text .etb-hal .etb-hs{font-family:var(--sans);font-size:13.5px;color:var(--ink2)}
+.etb-hadran{text-align:center;border:1px solid var(--gold);border-radius:12px;background:var(--gold-soft);padding:16px 18px 4px;margin:1.4em 0}
+.etb-hadran [lang=he]{font-family:var(--he);font-size:1.35em}
+.tb.etb{border-color:var(--green2);color:var(--link);text-decoration:none}
+.eseg.sel{background:color-mix(in srgb,var(--gold-soft) 55%,transparent)}
+/* one language: the notes stay (they are English), the text shows only the language chosen */
+.mode-he .etb-text .etb-box,.mode-he .etb-text .etb-h,.mode-he .etb-text .etb-end p,.mode-he .etb-text .etb-amud p{direction:ltr;text-align:left}
+.mode-he .etb-text .etb-h{text-align:left}
+.mode-he .etb-text .etb-pk,.mode-he .etb-text .etb-hadran p{direction:ltr}
+.mode-he .etb-text .etb-hadran p{text-align:center}
+@media (max-width:600px){.etb-end{padding:12px 13px 6px}.text p.etb-box{padding:8px 11px 9px}.etb-pk{font-size:20px}.etb-pk [lang=he]{font-size:19px}.etb-pk.big{font-size:22px}.etb-pk.big [lang=he]{font-size:22px}.etb-ti{flex-basis:100%}.eseg{padding-left:6px;padding-right:6px;margin-left:-6px;margin-right:-6px}}

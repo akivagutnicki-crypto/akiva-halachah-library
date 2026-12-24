@@ -8,6 +8,7 @@ An installable web app (PWA) for Akiva Publishing's vocalized phrase-by-phrase i
 - **Shulchan Aruch HaRav**
 - **Kaf HaChaim** with Kol Yaakov
 - **Aruch HaShulchan HeAtid**, side by side with the **Mishneh Torah**
+- **Elucidated Talmud Bavli** (Kiddushin): every line of the Gemara with its background, shakla v'tarya, interlinear text, elucidation, notes, maskana and halachah
 
 Every source note is linked; a tapped source opens beside the text (the library's own editions first, then the Gemara,
 Yerushalmi, Rambam, Mishnah and Tanach from the bundled Sefaria-export packs, then Sefaria's public API). Each se'if shows
@@ -21,6 +22,7 @@ lists every pasuk, Mishnah, daf, Yerushalmi, Rambam, Shulchan Aruch and meforash
 - `data/conn/<section>-<siman>.json.gz` — connections between the works
 - `data/mafteach/` — the source index
 - `data/bh/` — Be'er HaGolah per siman (Sefaria edition and links)
+- `etb.js`, `data/etb/` — the Elucidated Talmud Bavli; add a masechta with `python3 tools/build_elucidated_docx.py <pack> <docx>`
 - `data/texts/` — source packs (Sefaria export; each file names its versions and licenses)
 
 Published with GitHub Pages (`.github/workflows/pages.yml`).
