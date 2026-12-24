@@ -24,7 +24,7 @@ each Halachah l'Ma'aseh ("HALACHAH L'MA'ASEH (EIN MISHPAT) — title", sources, 
 the amud, under labels in Latin letters without vowels: numbered() gives each mark its line's own dibbur, in order.
 Berachos has Zevachim's layout with variants, read by roadmap() too: no word tells a line of Mishnah from the Gemara (kinds()), no links stand under
 a line, each amud closes with its maskana and one digest of halachah whose links open the works alone (digest() gives each its siman), and the
-[Rashi] / [Tosafos] links, right or a line off in their numbers, mostly stand at another phrase than their comment's: at_words() sets each at its words. Shabbos has the same layout.
+[Rashi] / [Tosafos] links, right or a line off in their numbers, mostly stand at another phrase than their comment's: at_words() sets each at its words. Shabbos and Eruvin have the same layout.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -528,7 +528,7 @@ def roadmap():
         if t.startswith(f'DAF {a} — BOTTOM-LINE MASKANA & QUICK SUMMARY\n'):   # Berachos
             if [r[1] for r in rs] != ['b', 'b', ''] or any(r[2] or r[3] for r in rs) or rs[1][0].strip() != 'Maskana:' or 'mk' in A: bad(i, 'the maskana')
             A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', ['Maskana', EM(rs[2][0].strip())], []]; cur = None; continue
-        m = re.match(rf"DAF {a} — HALACHAH L'MA'ASEH \(((?:HILCHOS SHABBOS · )?ORACH CHAIM DIGEST)\)\n", t)
+        m = re.match(rf"DAF {a} — HALACHAH L'MA'ASEH \(((?:HILCHOS (?:SHABBOS|ERUVIN) · )?ORACH CHAIM DIGEST)\)\n", t)
         if m:
             if 'mk' not in A or 'hl' in A or [r[1] for r in rs[:2]] != ['b', ''] or any(r[0].strip(' ·') and not r[2] or r[3] for r in rs[2:]): bad(i, 'the halachah')
             A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh ({m.group(1).title()})", [['', '', EM(rs[1][0].strip()), (i, [r for r in rs[2:] if r[2]])]]]; continue   # its links: below, once the text is corrected
@@ -707,7 +707,8 @@ def kinds():
 
 
 OWN_LINE = {'berakhot': {('tosafos', '20b', 1): 5, ('tosafos', '50a', 2): 18, ('tosafos', '54a', 5): 1, ('rashi', '62a', 21): 14},
-            'shabbat': {('rashi', '62b', 2): 3, ('rashi', '70a', 19): 6, ('rashi', '141a', 9): 5, ('tosafos', '147b', 1): 5}}.get(PACK, {})   # comments that the app's edition has on another line than the words they open with
+            'shabbat': {('rashi', '62b', 2): 3, ('rashi', '70a', 19): 6, ('rashi', '141a', 9): 5, ('tosafos', '147b', 1): 5},
+            'eruvin': {('rashi', '9a', 26): 13, ('rashi', '17a', 7): 5, ('rashi', '17a', 8): 5, ('rashi', '41b', 29): 25, ('rashi', '42b', 12): 4, ('rashi', '45a', 23): 20, ('rashi', '49b', 12): 8, ('rashi', '49b', 17): 12, ('rashi', '52b', 11): 11, ('rashi', '62a', 5): 5, ('rashi', '66b', 18): 13, ('rashi', '67b', 13): 9, ('rashi', '71b', 5): 6, ('rashi', '71b', 8): 8, ('rashi', '76a', 4): 3, ('rashi', '76b', 4): 1, ('rashi', '83a', 29): 16, ('rashi', '85b', 21): 16, ('rashi', '91a', 4): 1, ('rashi', '92a', 9): 4, ('rashi', '93a', 39): 16, ('rashi', '94b', 10): 9, ('rashi', '100b', 29): 23, ('rashi', '103b', 24): 12, ('tosafos', '15b', 3): 5, ('tosafos', '32b', 5): 9, ('tosafos', '47a', 1): 18}}.get(PACK, {})   # comments that the app's edition has on another line than the words they open with
 
 
 def stands(h, p):
@@ -758,7 +759,7 @@ def at_words(a, A):
                 s['ph'][j][2].append([dib_url(kind, a, n), lab])
 
 
-if PACK in ('berakhot', 'shabbat'):
+if PACK in ('berakhot', 'shabbat', 'eruvin'):
     kinds()
     for a, A in amudim.items(): at_words(a, A)
 
@@ -825,7 +826,7 @@ for ref, fixes in CORR.items():
 if any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
     front = [[(x, *r[1:])] for rs in front for r in rs for x in (r[0].split(' — ') if r[0].startswith('TALMUD BAVLI — ') else [re.sub(r' \(v[\d_]+[A-Z_]*\)$|Zero-Steinsaltz | \(Zero Robotic Source Labels\)| & Single Em-Dash Delimiters', '', r[0]).replace('Nikkud, Expanded', 'Nikkud & Expanded')])]
 if text(front[0]).count('\n') > 5:   # Berachos: the title page is one paragraph, a line to a run; the tags on how the file was made are left off
-    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean[^)]*\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 |312/312 ', '', r[0])]]
+    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean[^)]*\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 |312/312 |207/207 ', '', r[0])]]
 ft = [text(r).strip() for r in front]
 if not BANDED: edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
 def rows(head):
