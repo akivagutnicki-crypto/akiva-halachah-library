@@ -39,7 +39,7 @@ DRY = '--dry' in sys.argv
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import narrow_links as NL
-for _a, _p in {'Bechorot': 'bekhorot', 'Bechoros': 'bekhorot', 'Arakin': 'arakhin', 'Kesubot': 'ketubot', 'Kerisos': 'keritot', 'Kerisus': 'keritot'}.items(): NL.PACK.setdefault(_a, _p)
+for _a, _p in {'Bechorot': 'bekhorot', 'Bechoros': 'bekhorot', 'Arakin': 'arakhin', 'Kesubot': 'ketubot', 'Kerisos': 'keritot', 'Kerisus': 'keritot', "Me'ilah": 'meilah', 'Meilah': 'meilah'}.items(): NL.PACK.setdefault(_a, _p)
 TOC = json.loads((ROOT / 'data/toc.json').read_text())
 BOOK = next(b for b in TOC if b['p'] == PACK and b['k'] == 'bavli')
 TITLE = {b['p']: b['t'] for b in TOC if b['k'] == 'bavli'}
@@ -91,6 +91,9 @@ def dibburim(kind, amud):
     return readgz(f)['d'] if f.exists() else []
 
 
+SAME = {('tosafos', 'meilah', '16b:6:1'): 5}   # a dibbur that the app's edition has under the ref of another line: its number
+
+
 def own(url):
     """An app link as this app writes it: the masechta's name (bechoros), and a dibbur given by its line (1:2 or 47a-1-2) as its number on the amud."""
     m = url and re.search(r'#/(t|rashi|tosafos)/(rashi-|tos-)?([\w-]+?)/(\d+[ab])(?:/(.+))?$', url)
@@ -98,7 +101,7 @@ def own(url):
     k, pre, p, a, n = m.groups(); p = NL.PACK.get(p.title(), p); q = n or ''
     if k != 't' and re.search('[:-]', q):
         q = q.replace('-', ':'); q = q if q.startswith(a) else f'{a}:{q}'
-        q = str(next((i for i, d in enumerate(dibburim(k, a), 1) if d['r'].endswith(' ' + q)), 0) or sys.exit(f'no such dibbur: {url}')); stats['link by line and dibbur, read as its number'] += 1
+        q = str(next((i for i, d in enumerate(dibburim(k, a), 1) if d['r'].endswith(' ' + q)), 0) or SAME.get((k, p, q)) or sys.exit(f'no such dibbur: {url}')); stats['link by line and dibbur, read as its number'] += 1
     return url[:m.start()] + f"#/{k}/{pre or ''}{p}/{a}" + (f'/{q}' if q else '')
 
 
@@ -188,6 +191,7 @@ def place(kind, amud, line, links):
     """The dibbur (its number on the amud) that each of a line's links means; links: [(amud, number, label)] in the file's order."""
     D = dibburim(kind, amud)
     on = [i + 1 for i, d in enumerate(D) if d['l'] == line] or [i + 1 for i, d in enumerate(D) if f' {amud}:{line}:' in d['r']]   # else by Sefaria's own line of it
+    on += [n for (k, p, q), n in SAME.items() if (k, p) == (kind, PACK) and q.startswith(f'{amud}:{line}:')]
     given = [n if a == amud and n in on else 0 for a, n, _ in links]
     if BANDED and all(given): return given   # that layout numbers the links by the amud: every number that stands on its line is right
     sc = lambda ns: sum(fits(l[2], D[n - 1]) for l, n in zip(links, ns) if n)
@@ -315,7 +319,7 @@ def banded():
             nm = names[names.index('Perek ' + pend[0]) + 1]
             if nm.upper() != pend[1]: bad(i, 'the perek’s name in the contents table')
             pend = [f'Perek {pend[0]} — {nm}', he]; continue
-        m = re.fullmatch(r'MESECHTA \w+ — DAF (\d+[ab])\s+\((דַּף .*?)\)\s+\|\s+(?:Perek|Chapter) \d+ — .*', t)
+        m = re.fullmatch(r"MESECHTA [\w']+ — DAF (\d+[ab])\s+\((דַּף .*?)\)\s+\|\s+(?:Perek|Chapter) \d+ — .*", t)
         if m:
             done(i); a = m.group(1)
             if a in amudim or any(r[2] or r[3] for r in rs): bad(i, 'an amud’s heading')
@@ -366,7 +370,7 @@ def banded():
     return front, amudim
 
 
-BANDED = any(re.match(r'MESECHTA \w+ — DAF ', text(rs)) for rs in PARS)
+BANDED = any(re.match(r"MESECHTA [\w']+ — DAF ", text(rs)) for rs in PARS)
 front, amudim, A, cur, state, pend = [], {}, None, None, '', None
 if BANDED: front, amudim = banded()
 for i, rs in enumerate([] if BANDED else PARS):
@@ -476,8 +480,8 @@ def rows(head):
     return out
 if BANDED:
     ft = [x for x in ft if x]; h, e = ft.index('Perek'), next(k for k, x in enumerate(ft) if x.startswith('MESECHTA '))
-    edition = {'title': f'{ft[e - 1].title()}: {ft[e].title()}', 'he': ' — '.join(x for x in ft[:e] if HEB.match(x) and x[0] in 'תמ'), 'sub': next(x for x in ft if x.startswith('Daf ')),
-               'about': [ft[e + 1]] + [x[1:].strip() if x[0] == '•' else x for x in ft[:h] if x[0] == '•' or x.startswith('Note: ')]}
+    edition = {'title': ' '.join(w.capitalize() for w in f'{ft[e - 1]}: {ft[e]}'.split()), 'he': ' — '.join(x for x in ft[:e] if HEB.match(x) and x[0] in 'תמ'), 'sub': next(x for x in ft if x.startswith('Daf ')),
+               'about': [ft[e + 1]] + [x[1:].strip() if x[0] == '•' else x for x in ft[:h] if x[0] == '•' or x.startswith(('Note: ', 'Complete Rashi'))]}
     if ft[h:h + 4] != ['Perek', 'English Title', 'Hebrew Title', 'Daf Range']: sys.exit('contents table: ' + str(ft[h:h + 4]))
     edition['perakim'] = [[f'{ft[k]} — {ft[k + 1]}', ft[k + 2], 'Daf ' + ft[k + 3]] for k in range(h + 4, len(ft) - 3, 4) if ft[k].startswith('Perek ')]
     edition['sections'] = [list(m.groups()) for m in (re.fullmatch(r'(Section \w+) — (Daf .*?\)): (.*)', x) for x in ft) if m]
