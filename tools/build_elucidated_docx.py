@@ -563,9 +563,19 @@ for i, rs in enumerate([] if BANDED else PARS):
     cur['b'].append(labelled(i, rs))
 
 # corrections of the file's Hebrew that Akiva approved (tools/etb_corrections.json: {pack: {"53a:7": [[as the file has it, corrected (, the same two of its English)]]}}; "|" in both starts a new phrase);
-# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is
+# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is; "59b:rm" and "82b:bg" are the roadmap and the background of an amud: [as the file has it, corrected]
+def fix_box(b, old, new):   # the same box with the words replaced, wherever in it they stand
+    return b.replace(old, new) if isinstance(b, str) else type(b)(fix_box(x, old, new) for x in b) if isinstance(b, (list, tuple)) else b
 for ref, fixes in json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {}).items():
-    a, n = ref.split(':'); ph = amudim[a]['d'][int(n) - 1]['ph']
+    a, n = ref.split(':')
+    if n in ('bg', 'rm'):
+        for old, new in fixes:
+            t = json.dumps(amudim[a][n], ensure_ascii=False); k = [t.count(json.dumps(x, ensure_ascii=False)[1:-1]) for x in (old, new)]
+            if k == [0, 1]: stats['correction already in the file'] += 1; continue
+            if k != [1, 0]: sys.exit(f'correction {ref}: the file no longer has "{old}" once; see tools/etb_corrections.json')
+            amudim[a][n] = fix_box(amudim[a][n], old, new); stats['roadmap or background corrected'] += 1
+        continue
+    ph = amudim[a]['d'][int(n) - 1]['ph']
     if isinstance(fixes, dict):   # a line that was filled in: "was", its Hebrew in the file; "ph", its phrases now: 3 (the file's third as it is), [3, Hebrew or null, English or null] (the third, reworded),
         now = ' | '.join(html.unescape(re.sub('<[^>]+>', '', p[0])) for p in ph)   # or [0, Hebrew, English(, [[3, 1]])] (words the file left out; the second mark of its third phrase stands there)
         if now != fixes['was']:
