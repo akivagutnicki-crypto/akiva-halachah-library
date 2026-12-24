@@ -26,7 +26,7 @@ Berachos has Zevachim's layout with variants, read by roadmap() too: no word tel
 a line, each amud closes with its maskana and one digest of halachah whose links open the works alone (digest() gives each its siman), and the
 [Rashi] / [Tosafos] links, right or a line off in their numbers, mostly stand at another phrase than their comment's: at_words() sets each at its words. Shabbos, Eruvin and Pesachim have the same layout; in the last
 perek of Pesachim the marks are the Rashbam's, and the digests of Korban Pesach name the Rambam, by which heatid() finds the siman of the Aruch HaShulchan HeAtid. Sukkah too; its lines are
-headed "Segment 1" alone, so they have no title.
+headed "Segment 1" alone, so they have no title. Beitzah too, with titles.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -569,7 +569,7 @@ def roadmap():
         if t.startswith(f'DAF {a} — BOTTOM-LINE MASKANA & QUICK SUMMARY\n'):   # Berachos
             if [r[1] for r in rs] != ['b', 'b', ''] or any(r[2] or r[3] for r in rs) or rs[1][0].strip() != 'Maskana:' or 'mk' in A: bad(i, 'the maskana')
             A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', ['Maskana', EM(rs[2][0].strip())], []]; cur = None; continue
-        m = re.match(rf"DAF {a} — HALACHAH L'MA'ASEH \(((?:HILCHOS (?:SHABBOS|ERUVIN|PESACH|SUKKAH & LULAV) · )?ORACH CHAIM DIGEST|(?:HILCHOS KORBAN PESACH|BEIS HAMIKDASH & SIMCHAS YOM TOV) · RAMBAM & POSKIM DIGEST)\)\n", t)
+        m = re.match(rf"DAF {a} — HALACHAH L'MA'ASEH \(((?:HILCHOS (?:SHABBOS|ERUVIN|PESACH|SUKKAH & LULAV|YOM TOV) · )?ORACH CHAIM DIGEST|(?:HILCHOS KORBAN PESACH|BEIS HAMIKDASH & SIMCHAS YOM TOV) · RAMBAM & POSKIM DIGEST)\)\n", t)
         if m:
             if 'mk' not in A or 'hl' in A or [r[1] for r in rs[:2]] != ['b', ''] or any(r[0].strip(' ·') and not r[2] or r[3] for r in rs[2:]): bad(i, 'the halachah')
             A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh ({m.group(1).title().replace('Hamikdash', 'HaMikdash')})", [['', '', EM(rs[1][0].strip()), (i, [r for r in rs[2:] if r[2]])]]]; continue   # its links: below, once the text is corrected
@@ -802,7 +802,7 @@ def at_words(a, A):
                 s['ph'][j][2].append([dib_url(kind, a, n), lab])
 
 
-if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah'):
+if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah'):
     kinds()
     for a, A in amudim.items(): at_words(a, A)
 
@@ -869,7 +869,7 @@ for ref, fixes in CORR.items():
 if any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
     front = [[(x, *r[1:])] for rs in front for r in rs for x in (r[0].split(' — ') if r[0].startswith('TALMUD BAVLI — ') else [re.sub(r' \(v[\d_]+[A-Z_]*\)$|Zero-Steinsaltz | \(Zero Robotic Source Labels\)| & Single Em-Dash Delimiters', '', r[0]).replace('Nikkud, Expanded', 'Nikkud & Expanded')])]
 if text(front[0]).count('\n') > 5:   # Berachos: the title page is one paragraph, a line to a run; the tags on how the file was made are left off
-    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean[^)]*\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 |312/312 |207/207 |240/240 |110/110 ', '', r[0])]]
+    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean[^)]*\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 |312/312 |207/207 |240/240 |110/110 |78/78 ', '', r[0])]]
 ft = [text(r).strip() for r in front]
 if not BANDED: edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
 def rows(head):

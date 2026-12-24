@@ -8,7 +8,7 @@ An installable web app (PWA) for Akiva Publishing's vocalized phrase-by-phrase i
 - **Shulchan Aruch HaRav**
 - **Kaf HaChaim** with Kol Yaakov
 - **Aruch HaShulchan HeAtid**, side by side with the **Mishneh Torah**
-- **Elucidated Talmud Bavli** (Berachos, Shabbos, Eruvin, Pesachim, Sukkah, Kiddushin, Zevachim, Chullin, Bechoros, Arachin, Temurah, Kerisos, Me'ilah, Tamid, Niddah): every line of the Gemara with its background, shakla v'tarya, interlinear text, elucidation, notes, maskana and halachah
+- **Elucidated Talmud Bavli** (Berachos, Shabbos, Eruvin, Pesachim, Sukkah, Beitzah, Kiddushin, Zevachim, Chullin, Bechoros, Arachin, Temurah, Kerisos, Me'ilah, Tamid, Niddah): every line of the Gemara with its background, shakla v'tarya, interlinear text, elucidation, notes, maskana and halachah
 
 Every source note is linked; a tapped source opens beside the text (the library's own editions first, then the Gemara,
 Yerushalmi, Rambam, Mishnah and Tanach from the bundled Sefaria-export packs, then Sefaria's public API). Each se'if shows
