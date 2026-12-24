@@ -122,7 +122,7 @@ for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/docu
     h0 = hm.replace('\x04', '')   # before the tag is taken off: in Gittin only the [Gemara | Rashi] tag carries the Rashi's ref
     if re.search(r'>\[Rosh \d', hm): hm = re.sub(r'^\s*\[\d+\]\s*(\x04?)\s*דִּיבּוּר הַמַּתְחִיל:\s*', r'\1', hm)   # Tamid's Rosh: "[1] דִּיבּוּר הַמַּתְחִיל: ..." — the number and the label are not the Rosh's words
     hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh|Rosh|Gemara)\b[^<]*\]</a>', '', hm)
-    hm = re.sub(r'\s*\[\s*<a [^>]*>Gemara [^<]*</a>\s*\|\s*<a [^>]*>(?:Rashi|Rashbam|Mefaresh)\b[^<]*</a>\s*\]', '', hm)   # Nazir: [Gemara 2a:1 | Mefaresh 2a:1:1]   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
+    hm = re.sub(r'\s*\[\s*<a [^>]*>Gemara [^<]*</a>\s*\|\s*<a [^>]*>(?:Rashi|Rashbam|Mefaresh|Rosh|Peirush HaRosh)\b[^<]*</a>\s*\]', '', hm)   # Nazir: [Gemara 2a:1 | Mefaresh 2a:1:1]   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
     h = hm.replace('\x04', '')
     plain = untag(h)
     if not plain and '\x00' not in h: continue
@@ -130,7 +130,7 @@ for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/docu
     if m: cur_a = m.group(1) or m.group(2); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
     rr = re.search(r'data-r="((?:Rashi|Rashbam|Mefaresh|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h) or re.search(r'data-r="((?:Rashi|Rashbam|Mefaresh|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h0)   # the Rosh's refs are amud:comment, with no Gemara line
-    if rr and HEB.match(plain.lstrip('([ \'"')):   # or a quoted word ('אַיְידֵי דְּתָנָא רֵישָׁא', Bava Basra 168a); opening words may start with a bracketed word, e.g. (שֶׁנִּסֵּךְ) יַיִן (Yoma 71a)
+    if rr and HEB.match(plain.lstrip('([ \'"\u05f3\u05f4\u2018\u201c')):   # also a geresh or quote mark: ׳מִן׳ פְּרָט (Rosh on Nazir 35a)   # or a quoted word ('אַיְידֵי דְּתָנָא רֵישָׁא', Bava Basra 168a); opening words may start with a bracketed word, e.g. (שֶׁנִּסֵּךְ) יַיִן (Yoma 71a)
         ph = pairs(hm)
         while len(ph) > 1 and not ph[1][0] and ph[0][1]: ph[0][1] += ' — ' + ph[1][1]; ph[0][2] += ph[1][2]; del ph[1]   # an English heading with a dash of its own (Nazir 3b:13:1)
         dh = ph[0] if ph else [plain, '', []]
@@ -169,6 +169,8 @@ def write(KIND, amudim):
         try: gem = json.loads(gzip.decompress(Path(f'data/texts/{PACK}/{a}.json.gz').read_bytes()))['s']
         except FileNotFoundError: gem = None
         notes, rows = {}, []
+        for x in D:   # a number past the amud's last line counts the comment, not the Gemara line (Rosh on Nazir 14b:11:1): find it by its opening words
+            if gem and x['gl'] and x['gl'] > len(gem): x['gl'] = None
         P = iter(place([x for x in D if x['gl'] is None], gem) if gem else [])   # no line in its ref: found by its opening words, in order through the amud
         for x in D:
             line, w = None, None

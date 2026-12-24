@@ -1,3 +1,5 @@
+/* set before the first await: true once every deferred script (src.js, tos.js, …) has run */
+let DCL = false; document.addEventListener('DOMContentLoaded', () => { DCL = true; }, { once: true });
 /* The Halachah Library — Akiva Publishing. Static PWA: data in /data (gzip JSON), sources from the local packs,
    then Sefaria's public API. */
 'use strict';
@@ -539,7 +541,7 @@ window.addEventListener('online', offlineStatus); window.addEventListener('offli
   try { CAT = await getJSON('data/catalog.json'); } catch (e) { $('#view').innerHTML = '<div class="empty">The library could not be loaded. Check your connection and reload.</div>'; return; }
   if (!CAT.sections[S.sec]) S.sec = CAT.order[0];
   // src.js and tos.js load after this file: wait for them before the first route (a direct link to #/rashi or #/tosafos)
-  if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  if (!DCL) await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));   // deferred scripts run while readyState is already 'interactive'
   window.addEventListener('hashchange', route); route();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
