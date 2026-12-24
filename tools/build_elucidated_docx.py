@@ -8,7 +8,7 @@ The Word file: a title page and contents tables, a banner per perek, then per am
 Background & Overview", and for every line of the Gemara (Sefaria's lines, the app's own) a heading "[2a:1] MISHNAH: title",
 "Concept Background", "Shakla v'Tarya (...)", the text phrase by phrase (a Hebrew run ending in a dash, then a bold English
 run, its [Rashi] / [Tosafos] links, and one footnote at the end), "Elucidation & Meforshim Flow" and a line of links
-("Rashi: ... | Tosafos: ... | Halachah: ..."); each amud closes with its Bottom-Line Maskana and its Halachah l'Ma'aseh.
+("Rashi: ... | Tosafos: ... | Halachah: ..."); each amud closes with its Bottom-Line Maskana and (if it has one) its Halachah l'Ma'aseh.
 Anything that does not fit this layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
