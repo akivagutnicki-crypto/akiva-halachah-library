@@ -26,7 +26,7 @@ Berachos has Zevachim's layout with variants, read by roadmap() too: no word tel
 a line, each amud closes with its maskana and one digest of halachah whose links open the works alone (digest() gives each its siman), and the
 [Rashi] / [Tosafos] links, right or a line off in their numbers, mostly stand at another phrase than their comment's: at_words() sets each at its words. Shabbos, Eruvin and Pesachim have the same layout; in the last
 perek of Pesachim the marks are the Rashbam's, and the digests of Korban Pesach name the Rambam, by which heatid() finds the siman of the Aruch HaShulchan HeAtid. Sukkah too; its lines are
-headed "Segment 1" alone, so they have no title. Beitzah and Rosh Hashanah too, with titles.
+headed "Segment 1" alone, so they have no title. Beitzah, Rosh Hashanah and Taanis too, with titles.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -514,6 +514,7 @@ def elsewhere(t):
 
 def digest(i, t, ls):
     """Berachos: the links of an amud's digest of halachah open the library's works and no siman: each is given the first siman of Orach Chaim in the digest that its work has."""
+    t = re.sub(r'(\d:\d+(?:[-–]\d+)?)((?:, (?:and )?\d+(?:[-–]\d+)?(?![\d:–-]))+)', r'\1', t)   # "562:1-7, 10-12": what follows are se'ifim, not simanim
     t0 = t; t = re.sub(r"(?<!Orach Chaim )(?<!Orach Chaim, )(?<!OC )(?<!OC, )Hilchos [A-Z][\w']*(?: (?:v'|ha|u')?[A-Z][\w']*| u'Musafin| v'Lulav)* \d+:\d+(?:[-–]\d+)?(?:(?:,| and|, and|;) \d+:\d+(?:[-–]\d+)?)*", '', t)   # "Hilchos Sukkah 4:1, 4:15" is the Rambam's, not a siman
     sims = [int(x) for m in re.finditer(r'(?:(?:Orach Chaim|OC)(?:,? Hilchos (?:Yom Tov|\w+))?(?: \((?:e\.g\., )?| )?(?:Siman )?|Mishnah Berurah |(?<!\w)Siman |(?<=[;,(] ))\s?(\d{1,3}(?::\d+)?)', re.sub(r"(?:Yoreh De'?ah|Even HaEzer|Choshen Mishpat|YD)(?:(?: \(?Siman)? \d+(?::[\d–, -]+)?)?", '', t)) for x in [m.group(1).split(':')[0]]]
     no = elsewhere(t0); sims = [n for n in sims if n not in no]
@@ -764,7 +765,8 @@ OWN_LINE = {'berakhot': {('tosafos', '20b', 1): 5, ('tosafos', '50a', 2): 18, ('
             'eruvin': {('rashi', '9a', 26): 13, ('rashi', '17a', 7): 5, ('rashi', '17a', 8): 5, ('rashi', '41b', 29): 25, ('rashi', '42b', 12): 4, ('rashi', '45a', 23): 20, ('rashi', '49b', 12): 8, ('rashi', '49b', 17): 12, ('rashi', '52b', 11): 11, ('rashi', '62a', 5): 5, ('rashi', '66b', 18): 13, ('rashi', '67b', 13): 9, ('rashi', '71b', 5): 6, ('rashi', '71b', 8): 8, ('rashi', '76a', 4): 3, ('rashi', '76b', 4): 1, ('rashi', '83a', 29): 16, ('rashi', '85b', 21): 16, ('rashi', '91a', 4): 1, ('rashi', '92a', 9): 4, ('rashi', '93a', 39): 16, ('rashi', '94b', 10): 9, ('rashi', '100b', 29): 23, ('rashi', '103b', 24): 12, ('tosafos', '15b', 3): 5, ('tosafos', '32b', 5): 9, ('tosafos', '47a', 1): 18},
             'pesachim': {('rashi', '14a', 11): 7, ('rashi', '24a', 5): 4, ('rashi', '27a', 16): 9, ('rashi', '32b', 2): 3, ('rashi', '36b', 9): 11, ('rashi', '43a', 14): 14, ('rashi', '51a', 4): 2, ('rashi', '59a', 10): 9, ('rashi', '63b', 14): 10, ('rashi', '66b', 18): 11, ('rashi', '72a', 8): 5, ('rashi', '73a', 10): 6, ('rashi', '76a', 9): 6, ('rashi', '76b', 9): 6, ('rashi', '77b', 10): 8, ('rashi', '82a', 18): 12, ('rashi', '89b', 3): 3, ('rashi', '90b', 13): 15, ('rashi', '92b', 12): 7, ('rashi', '96b', 17): 11, ('tosafos', '41b', 3): 5, ('tosafos', '42a', 1): 2, ('tosafos', '44b', 5): 16, ('tosafos', '78a', 2): 3, ('tosafos', '87a', 1): 3, ('rashbam', '101a', 2): 3, ('rashbam', '110a', 14): 8, ('rashbam', '111b', 12): 3, ('rashbam', '112a', 10): 9, ('rashbam', '117b', 4): 4, ('rashi', '97a', 4): 3, ('rashi', '97a', 10): 6, ('tosafos', '45a', 2): 3, ('tosafos', '45a', 4): 7, ('rashbam', '110b', 7): 3, ('rashbam', '110b', 22): 12},
             'sukkah': {('rashi', '16b', 11): 6, ('rashi', '27a', 9): 9, ('tosafos', '44a', 4): 11},
-            'rosh-hashanah': {('rashi', '6a', 1): 2, ('rashi', '12b', 2): 2, ('rashi', '13a', 4): 3, ('rashi', '16a', 24): 10, ('rashi', '20a', 34): 17}}.get(PACK, {})   # comments that the app's edition has on another line than the words they open with
+            'rosh-hashanah': {('rashi', '6a', 1): 2, ('rashi', '12b', 2): 2, ('rashi', '13a', 4): 3, ('rashi', '16a', 24): 10, ('rashi', '20a', 34): 17},
+            'taanit': {('rashi', '20b', 13): 14}}.get(PACK, {})   # comments that the app's edition has on another line than the words they open with
 
 
 def stands(h, p):
@@ -815,7 +817,7 @@ def at_words(a, A):
                 s['ph'][j][2].append([dib_url(kind, a, n), lab])
 
 
-if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah'):
+if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit'):
     kinds()
     for a, A in amudim.items(): at_words(a, A)
 
@@ -882,7 +884,7 @@ for ref, fixes in CORR.items():
 if any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
     front = [[(x, *r[1:])] for rs in front for r in rs for x in (r[0].split(' — ') if r[0].startswith('TALMUD BAVLI — ') else [re.sub(r' \(v[\d_]+[A-Z_]*\)$|Zero-Steinsaltz | \(Zero Robotic Source Labels\)| & Single Em-Dash Delimiters', '', r[0]).replace('Nikkud, Expanded', 'Nikkud & Expanded')])]
 if text(front[0]).count('\n') > 5:   # Berachos: the title page is one paragraph, a line to a run; the tags on how the file was made are left off
-    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean[^)]*\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 |312/312 |207/207 |240/240 |110/110 |78/78 |67/67 ', '', r[0])]]
+    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean[^)]*\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 |312/312 |207/207 |240/240 |110/110 |78/78 |67/67 |59/59 ', '', r[0])]]
 ft = [text(r).strip() for r in front]
 if not BANDED: edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
 def rows(head):
