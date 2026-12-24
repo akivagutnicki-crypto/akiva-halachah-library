@@ -6,6 +6,7 @@
 let ETBIX = null, ETBV = null;   // the masechtos; the open amud: {b, a, A, G, T, X, cur}
 async function etbIndex() { if (!ETBIX) ETBIX = await getJSON('data/etb/index.json'); return ETBIX; }
 const etbBook = p => ETBIX && ETBIX.books.find(b => b.p === p);
+const etbLn = (ed, a, i, d) => etbBook(TOSIX.editions.find(e => e.e === ed)?.p)?.ln?.[ed]?.[a]?.[i + 1] || d.l;   // the line on which the elucidated edition takes up a dibbur
 const etbHas = (p, a) => { const b = etbBook(p); return !!b && b.amudim.some(x => x[0] === a); };
 const etbHref = (p, a, n) => `#/elucidated/${p}${a ? '/' + a : ''}${n ? '/' + n : ''}`;
 const ETB_NAME = 'Elucidated Talmud Bavli', ETB_HE = 'תַּלְמוּד בַּבְלִי הַמְבֹאָר';
@@ -37,10 +38,10 @@ function etbMasechta(p) {
    <p class="prose">${b.amudim.length} amudim, ${b.segs.toLocaleString()} segments and ${b.phr.toLocaleString()} phrases. A dot opens amud alef, two dots amud beis.</p>
    <div class="etb-go"><a class="btn" href="${last ? last.h : etbHref(p, b.amudim[0][0])}">${last ? 'Continue at ' + esc(last.t.replace(/^.* · /, '')) : 'Begin at Daf ' + b.amudim[0][0]}</a><a class="btn ghost" href="#/talmud/bavli/${p}">The Gemara alone</a></div>
    ${per.map(x => `<div class="tt-group"><div class="etb-pk"><span>${esc(x.pk[0])}</span><span lang="he" dir="rtl">${esc(x.pk[1])}</span></div>${grid(x.as)}</div>`).join('')}
-   <details class="mef etb-about"><summary>About this edition, and its contents by section</summary><div class="mef-c">
+   <details class="mef etb-about"><summary>About this edition, and its contents${b.ed.sections.length ? ' by section' : ''}</summary><div class="mef-c">
      <p class="etb-t" lang="he" dir="rtl">${esc(b.ed.he)}</p><p><b>${esc(b.ed.title)}</b><br>${esc(b.ed.sub)}</p>${b.ed.about.map(x => `<p>${esc(x)}</p>`).join('')}
      <div class="tw"><table><tr><td>Perek</td><td>פֶּרֶק</td><td>Daf range</td>${b.ed.perakim[0].length > 3 ? '<td>Amudim / segments</td>' : ''}</tr>${b.ed.perakim.map(r => `<tr>${r.map((x, i) => `<td${i === 1 ? ' lang="he" dir="rtl"' : ''}>${i === 2 ? link(x) : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>
-     <div class="tw"><table><tr><td>Section</td><td>Daf range</td><td>Perakim</td>${b.ed.sections[0].length > 3 ? '<td>Segments / phrases / links</td>' : ''}</tr>${b.ed.sections.map(r => `<tr>${r.map((x, i) => `<td>${i === 1 ? link(x) : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div></div></details>`;
+     ${b.ed.sections.length ? `<div class="tw"><table><tr><td>Section</td><td>Daf range</td><td>Perakim</td>${b.ed.sections[0].length > 3 ? '<td>Segments / phrases / links</td>' : ''}</tr>${b.ed.sections.map(r => `<tr>${r.map((x, i) => `<td>${i === 1 ? link(x) : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}</div></details>`;
   window.scrollTo(0, 0);
 }
 
@@ -54,8 +55,9 @@ function etbLink([t, to]) {
   if (m) return `<a class="etb-src" data-etbt="${m[1]}|${m[2]}|${m[3]}" href="${to}">${esc(t)}</a>`;
   return to[0] === '#' ? `<a class="etb-src" href="${esc(to)}">${esc(t)}</a>` : `<a class="etb-src" href="${esc(to)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 }
-const etbMark = (p, [k, a, n, lab]) => typeof n === 'string' ? `<a class="s etb-mk ${k ? 'tsf' : 'rsh'}" data-r="${esc(n)}" href="https://www.sefaria.org/${esc(n.replace(/ (\d+[ab]):/, '.$1.').replace(/ /g, '_').replace(/:/g, '.'))}">${esc(lab)}</a>`
-  : n ? `<a class="etb-mk ${k ? 'tsf' : 'rsh'}" data-etbt="${k ? 'tos' : 'rashi'}-${p}|${a}|${n}" href="#/${k ? 'tosafos/tos' : 'rashi/rashi'}-${p}/${a}/${n}">${esc(lab)}</a>` : `<span class="etb-mk">${esc(lab)}</span>`;
+const ETB_MK = [['rsh', '/rashi/rashi'], ['tsf', '/tosafos/tos'], ['rsk', '/rashi/rosh']]; // Rashi (in Tamid the Mefaresh), Tosafos, the Rosh on Tamid
+const etbMark = (p, [k, a, n, lab]) => typeof n === 'string' ? `<a class="s etb-mk ${ETB_MK[k][0]}" data-r="${esc(n)}" href="https://www.sefaria.org/${esc(n.replace(/ (\d+[ab]):/, '.$1.').replace(/ /g, '_').replace(/:/g, '.'))}">${esc(lab)}</a>`
+  : n ? `<a class="etb-mk ${ETB_MK[k][0]}" data-etbt="${ETB_MK[k][1].split('/')[2]}-${p}|${a}|${n}" href="#${ETB_MK[k][1]}-${p}/${a}/${n}">${esc(lab)}</a>` : `<span class="etb-mk">${esc(lab)}</span>`;
 function etbSeg(b, a, s, i) {
   const n = i + 1, body = s.b.map(x => x ? etbBox(x, ETB_CLS(x[0]))
     : `<p class="etb-tx">${s.ph.map(([he, en, mk], j) => `<span class="he" lang="he" dir="rtl">${esc(he)}</span><span class="sep"> — </span><span class="en"><b>${esc(en)}</b></span>${mk.map(m => etbMark(b.p, m)).join('')}${j < s.ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`).join('')}${s.fn ? `<sup class="n etb-fn" data-n="${s.fn}" role="button" tabindex="0" aria-label="Note ${s.fn}">${s.fn}</sup>` : ''}</p>`).join('');
@@ -106,7 +108,7 @@ function etbSide(i) {
   let h = `<div><div class="kick">The Gemara · ${esc(V.b.n)} ${V.a}, line ${n}</div>${G ? `<a class="tos-gem" href="#/t/${p}/${V.a}/${n}"><span class="he" lang="he" dir="rtl">${G[0]}</span></a>` : ''}
     <div class="conn"><a href="#/t/${p}/${V.a}/${n}"><span class="cw">Talmud Bavli</span>Open the Gemara at this line ↗</a></div></div>`;
   const bar = [];
-  for (const { e, F } of V.T) { const on = F.d.map((d, j) => [d, j]).filter(([d]) => d.l === n); if (!on.length) continue;
+  for (const { e, F } of V.T) { const on = F.d.map((d, j) => [d, j]).filter(([d, j]) => etbLn(e.e, V.a, j, d) === n); if (!on.length) continue;
     bar.push(...on.map(([d, j]) => `<button data-etbt="${e.e}|${V.a}|${j + 1}"><b>${esc(KN(e))}</b> <span lang="he" dir="rtl">${d.h}</span></button>`));
     h += `<div><div class="kick">${esc(KN(e))} on this line · ${on.length}</div><div class="conn">${on.map(([d, j]) => `<button data-etbt="${e.e}|${V.a}|${j + 1}"><span class="cw">${esc(d.r.replace(/^.* /, ''))}</span><span lang="he" dir="rtl" style="font-family:var(--he)">${d.h}</span></button>`).join('')}</div></div>`; }
   if (V.X) {
@@ -115,7 +117,7 @@ function etbSide(i) {
     if (cm.length) h += `<div><div class="kick">Meforshim on this line</div><div class="conn">${cm.map(([lab, ref]) => `<button data-ref="${esc(ref)}">${esc(lab)}</button>`).join('')}</div></div>`;
     if (ln.length) h += `<div><div class="kick">Connections of this line</div>${linkGroups(ln)}</div>`;
   }
-  side.innerHTML = h + '<div><div class="kick">How to read</div><p class="conn-desc">Scroll: this column follows the line in view. Tap [Rashi] or [Tosafos] to read it here, a number for its note, and an underlined source to open it beside the text.</p></div>'; side.scrollTop = 0;
+  side.innerHTML = h + `<div><div class="kick">How to read</div><p class="conn-desc">Scroll: this column follows the line in view. Tap ${p === 'tamid' ? '[Mefaresh] or [Rosh]' : '[Rashi] or [Tosafos]'} to read it here, a number for its note, and an underlined source to open it beside the text.</p></div>`; side.scrollTop = 0;
   dock(`<span class="k">Line ${n}</span><a href="#/t/${p}/${V.a}/${n}"><b>Gemara</b> ›</a>${bar.join('')}`);
 }
 async function etbOpenTos(key) {
@@ -157,7 +159,7 @@ tosReader = async function (ed, amud, n) {
 const _tosSideE = tosSide;
 tosSide = function (i) {
   const was = TOSV && TOSV.cur; _tosSideE(i); if (!TOSV || TOSV.cur === was || !ETBIX) return;
-  const d = TOSV.F.d[i], gem1 = $('#sideCol .tos-gem + .conn'); if (d && d.l && gem1 && etbHas(TOSV.e.p, TOSV.F.a)) gem1.insertAdjacentHTML('beforeend', `<a href="${etbHref(TOSV.e.p, TOSV.F.a, d.l)}"><span class="cw">${ETB_NAME}</span>This line, elucidated ↗</a>`);
+  const d = TOSV.F.d[i], gem1 = $('#sideCol .tos-gem + .conn'); if (d && d.l && gem1 && etbHas(TOSV.e.p, TOSV.F.a)) gem1.insertAdjacentHTML('beforeend', `<a href="${etbHref(TOSV.e.p, TOSV.F.a, etbLn(TOSV.ed, TOSV.F.a, i, d))}"><span class="cw">${ETB_NAME}</span>This line, elucidated ↗</a>`);
 };
 const _talmudHomeE = talmudHome;
 talmudHome = async function (kind, pack) {

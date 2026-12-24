@@ -447,7 +447,8 @@ mark.tosm.rsm{border-bottom-color:#b5651d}
 a.etb-mk,span.etb-mk{font-family:var(--sans);font-size:.58em;font-weight:600;border:1px solid;border-radius:999px;padding:2px 8px;margin:0 0 0 5px;text-decoration:none;white-space:nowrap;vertical-align:.18em}
 .etb-mk.rsh{border-color:#b5651d;color:#8a4a12}
 .etb-mk.tsf{border-color:#3f6db3;color:#2c528c}
-[data-theme="dark"] .etb-mk.rsh{color:#e0a46c}[data-theme="dark"] .etb-mk.tsf{color:#9db8e6}
+.etb-mk.rsk{border-color:#2f7d5b;color:#1f5f43}
+[data-theme="dark"] .etb-mk.rsh{color:#e0a46c}[data-theme="dark"] .etb-mk.tsf{color:#9db8e6}[data-theme="dark"] .etb-mk.rsk{color:#8fcfae}
 .etb-m{font-family:var(--sans);font-size:13.5px;line-height:1.85;color:var(--ink2);margin:0 0 .8em}
 .etb-m b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .etb-m i{color:var(--muted)}

@@ -85,9 +85,21 @@ def runs(par, rl):
     return out
 
 
+KINDS = ['rashi', 'tosafos', 'rosh']   # a mark's kind is its place here; "rosh": Peirush HaRosh, printed beside the Mefaresh on Tamid
+EDS = {'rashi': 'rashi', 'tosafos': 'tos', 'rosh': 'rosh'}   # the app's edition of each: rashi-tamid is the Mefaresh there
+SECT = {'rashi': 'rashi', 'tosafos': 'tosafos', 'rosh': 'rashi'}   # and the part of the app that it stands in
+dib_url = lambda kind, a, n: f'#/{SECT[kind]}/{EDS[kind]}-{PACK}/{a}/{n}'
+
+
+def dib_of(url):
+    """(kind, amud, number) of an app link to a dibbur, or None"""
+    m = re.search(r'#/(?:rashi|tosafos)/(rashi|tos|rosh)-[\w-]+/(\d+[ab])/(\d+)$', url)
+    return m and (next(k for k, e in EDS.items() if e == m.group(1)), m.group(2), int(m.group(3)))
+
+
 @functools.lru_cache(None)
 def dibburim(kind, amud):
-    f = ROOT / f"data/tos/{'rashi' if kind == 'rashi' else 'tos'}-{PACK}/{amud}.json.gz"
+    f = ROOT / f"data/tos/{EDS[kind]}-{PACK}/{amud}.json.gz"
     return readgz(f)['d'] if f.exists() else []
 
 
@@ -96,6 +108,14 @@ SAME = {('tosafos', 'meilah', '16b:6:1'): 5}   # a dibbur that the app's edition
 
 def own(url):
     """An app link as this app writes it: the masechta's name (bechoros), and a dibbur given by its line (1:2 or 47a-1-2) as its number on the amud."""
+    m = url and re.search(r'(?:sefaria\.org/(Mefaresh|Commentary_of_the_Rosh)_on_Tamid\.|#/(?:rashi|rosh|tosafos|mefaresh)/(mefaresh|rosh)-tamid/)(\d+[ab])[./]([\d.]+)$', url)
+    if m:   # Tamid: the Mefaresh and the Rosh, given as Sefaria's refs or as the app's
+        kind, a, q = 'rosh' if 'osh' in (m.group(1) or m.group(2)) else 'rashi', m.group(3), m.group(4).split('.'); D = dibburim(kind, a)
+        if kind == 'rosh': n = int(q[0]) if q[1:] in ([], ['1']) else 0   # Sefaria counts the Rosh through the amud
+        elif m.group(1) and len(q) == 2: n = next((i for i, d in enumerate(D, 1) if d['r'].endswith(f' {a}:{q[0]}:{q[1]}')), 0)
+        else: n = int(q[0]) if len(q) == 1 else 0
+        if not 1 <= n <= len(D): sys.exit(f'no such dibbur: {url}')
+        stats[f'{kind} link of Tamid, read as its dibbur'] += 1; return dib_url(kind, a, n)
     m = url and re.search(r'#/(t|rashi|tosafos)/(rashi-|tos-)?([\w-]+?)/(\d+[ab])(?:/(.+))?$', url)
     if not m: return url
     k, pre, p, a, n = m.groups(); p = NL.PACK.get(p.title(), p); q = n or ''
@@ -193,6 +213,7 @@ def place(kind, amud, line, links):
     on = [i + 1 for i, d in enumerate(D) if d['l'] == line] or [i + 1 for i, d in enumerate(D) if f' {amud}:{line}:' in d['r']]   # else by Sefaria's own line of it
     on += [n for (k, p, q), n in SAME.items() if (k, p) == (kind, PACK) and q.startswith(f'{amud}:{line}:')]
     given = [n if a == amud and n in on else 0 for a, n, _ in links]
+    if PACK == 'tamid' and all(a == amud for a, _, _ in links): return [n for _, n, _ in links]   # its links are the dibburim's own refs
     if BANDED and all(given): return given   # that layout numbers the links by the amud: every number that stands on its line is right
     sc = lambda ns: sum(fits(l[2], D[n - 1]) for l, n in zip(links, ns) if n)
     cand = []
@@ -292,7 +313,7 @@ def phrases(i, rs):
     return ph, fn
 
 
-ROW = re.compile(r'(Rashi|Tosafos|Halachah|Sources): ')
+ROW = re.compile(r'(Rashi|Mefaresh|Peirush HaRosh|Tosafos|Halachah|Sources): ')
 
 
 def row(i, rs):
@@ -442,17 +463,16 @@ for a, A in amudim.items():
     if [len(A['d'])] != [len(NL.gemara(PACK, a))]: sys.exit(f'{a}: {len(A["d"])} segments, the Gemara has {len(NL.gemara(PACK, a))} lines')
     for ln, s in enumerate(A['d'], 1):
         q = collections.defaultdict(list)   # url -> the places its labels name, in order: the same for the text's own marks
-        TL = re.compile(r'#/(rashi|tosafos)/[\w-]+/(\d+[ab])/(\d+)$')
         for lab, ls in s['m']:
-            for kind in ('rashi', 'tosafos'):
-                mine = [(l, m) for l in ls for m in [TL.search(l[1])] if m and m.group(1) == kind]
+            for kind in KINDS:
+                mine = [(l, m) for l in ls for m in [dib_of(l[1])] if m and m[0] == kind]
                 for l, m in mine:
-                    far = beyond(kind, m.group(2), int(m.group(3)))
-                    if far: q[l[1]].append(far); l[1] = f"r:{far}|https://www.sefaria.org/" + far.replace(' ', '_').replace(':', '.').replace(f"_{m.group(2)}.", f".{m.group(2)}."); stats['a Rashi the app lacks: opens Sefaria'] += 1
+                    far = beyond(kind, m[1], m[2])
+                    if far: q[l[1]].append(far); l[1] = f"r:{far}|https://www.sefaria.org/" + far.replace(' ', '_').replace(':', '.').replace(f"_{m[1]}.", f".{m[1]}."); stats['a Rashi the app lacks: opens Sefaria'] += 1
                 mine = [(l, m) for l, m in mine if l[1][0] != 'r']
-                for (l, m), n in zip(mine, place(kind, a, ln, [(m.group(2), int(m.group(3)), l[0]) for l, m in mine]) if mine else []):
+                for (l, m), n in zip(mine, place(kind, a, ln, [(m[1], m[2], l[0]) for l, m in mine]) if mine else []):
                     q[l[1]].append(n)
-                    l[1] = f"#/{kind}/{'rashi' if kind == 'rashi' else 'tos'}-{PACK}/{m.group(2)}/{n}" if n else ''
+                    l[1] = dib_url(kind, m[1], n) if n else ''
             for l in ls:
                 if l[1].startswith('http'): l[1] = target(l[1], l[0])
                 m = re.match(r'r:([^|]*\d[ab])\|', l[1]); to = m and LINES.get(f'{a}:{ln}', {}).get(m.group(1))
@@ -463,12 +483,12 @@ for a, A in amudim.items():
             q[lost[0]] = q[free[0]]; stats['mark joined to the label left over on its line'] += 1; log.append(('joined', f'{a}:{ln}', lost[0], free[0], q[lost[0]]))
         for p in s['ph']:
             for l in p[2]:
-                m = re.search(r'#/(rashi|tosafos)/[\w-]+/(\d+[ab])/(\d+)$', l[0])
-                if m and not s['m'] and 1 <= int(m.group(3)) <= len(dibburim(m.group(1), m.group(2))):   # a line with no row of links: the mark's own number
-                    q[l[0]].append(int(m.group(3))); stats['mark with no row of links under it: kept'] += 1; log.append(('mark alone', f'{a}:{ln}', l[0]))
+                m = dib_of(l[0])
+                if m and not s['m'] and 1 <= m[2] <= len(dibburim(m[0], m[1])):   # a line with no row of links: the mark's own number
+                    q[l[0]].append(m[2]); stats['mark with no row of links under it: kept'] += 1; log.append(('mark alone', f'{a}:{ln}', l[0]))
                 if not m or not q[l[0]]: sys.exit(f'{a}:{ln}: a mark with no label below: {l}')
                 n = q[l[0]].pop(0) if len(q[l[0]]) > 1 else q[l[0]][0]
-                l[:] = [0 if m.group(1) == 'rashi' else 1, m.group(2), n, l[1]]
+                l[:] = [KINDS.index(m[0]), m[1], n, l[1]]
         if s['fn']:
             if s['fn'] not in FOOT: sys.exit(f'note {s["fn"]} missing')
             A['notes'][s['fn']] = note_html(FOOT[s['fn']], a, ln); stats['notes'] += 1; stats['notes with links'] += '<a ' in A['notes'][s['fn']]
@@ -486,10 +506,11 @@ def rows(head):
 if BANDED:
     ft = [x for x in ft if x]; h, e = ft.index('Perek'), next(k for k, x in enumerate(ft) if x.startswith('MESECHTA '))
     edition = {'title': ' '.join(w.capitalize() for w in f'{ft[e - 1]}: {ft[e]}'.split()), 'he': ' — '.join(x for x in ft[:e] if HEB.match(x) and x[0] in 'תמ'), 'sub': next(x for x in ft if x.startswith('Daf ')),
-               'about': [ft[e + 1]] + [x[1:].strip() if x[0] == '•' else x for x in ft[:h] if x[0] == '•' or x.startswith(('Note: ', 'Complete Rashi'))]}
+               'about': [ft[e + 1]] + [x[1:].strip() if x[0] == '•' else x for x in ft[:h] if x[0] == '•' or x.startswith(('Note: ', 'Complete Rashi', 'Complete Mefaresh'))]}
     if ft[h:h + 4] != ['Perek', 'English Title', 'Hebrew Title', 'Daf Range']: sys.exit('contents table: ' + str(ft[h:h + 4]))
     edition['perakim'] = [[f'{ft[k]} — {ft[k + 1]}', ft[k + 2], 'Daf ' + ft[k + 3]] for k in range(h + 4, len(ft) - 3, 4) if ft[k].startswith('Perek ')]
-    edition['sections'] = [list(m.groups()) for m in (re.fullmatch(r'(Section \w+) — (Daf .*?\)): (.*)', x) for x in ft) if m]
+    edition['sections'] = [list(m.groups()) for m in (re.fullmatch(r'(Section \w+) — (Daf .*?\)): (.*)', x) for x in ft) if m] \
+        or [[f'{m[1]} — {m[2]}', m[3], m[4]] for m in (re.fullmatch(r'(Part \w+) — (.*?) \((Daf [^()]*)\): (.*)', x) for x in ft) if m]   # Tamid is set out in two parts
 else:
     edition['perakim'] = rows(['Perek', 'פֶּרֶק', 'Daf Range', 'Amudim / Segs', 'Library'])
     edition['sections'] = rows(['Section', 'Daf Range', 'Perakim Covered', 'Segs / Phrases / Links', 'Start Link'])
@@ -507,5 +528,12 @@ ixf = ROOT / 'data/etb/index.json'
 ix = json.loads(ixf.read_text()) if ixf.exists() else {'books': []}
 ix['books'] = [b for b in ix['books'] if b['p'] != PACK] + [{'p': PACK, 'n': edition['title'].split('Mesechta ')[-1], 'he': BOOK['he'], 'g': BOOK['g'], 'segs': seg, 'phr': phr,
     'amudim': [[a, len(A['d'])] + ([pk[0]] if pk else []) for a, A in amudim.items() for pk in [[x['pk'] for x in (A, *A['d']) if x.get('pk')]]], 'ed': edition, 'src': Path(DOCX).name}]
+LN = {}   # the Rosh on Tamid: a dibbur which the edition takes up on another line than the app's edition of the Rosh has it on (much of it is printed an amud late): its line here
+for a, A in amudim.items():
+    for i, s in enumerate(A['d'], 1):
+        for m in (m for ph in s['ph'] for m in ph[2] if m[0] == 2):
+            if m[1] != a: sys.exit(f'{a}:{i}: a Rosh of another amud')
+            if dibburim('rosh', a)[m[2] - 1]['l'] != i: LN.setdefault(f'{EDS["rosh"]}-{PACK}', {}).setdefault(a, {}).setdefault(str(m[2]), i)
+if LN: next(b for b in ix['books'] if b['p'] == PACK)['ln'] = LN
 order = {b['p']: i for i, b in enumerate(TOC)}; ix['books'].sort(key=lambda b: order[b['p']])
 ixf.write_text(json.dumps(ix, ensure_ascii=False, separators=(',', ':')))
