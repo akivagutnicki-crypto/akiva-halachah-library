@@ -60,7 +60,7 @@ const etbMark = (p, [k, a, n, lab]) => typeof n === 'string' ? `<a class="s etb-
   : n ? `<a class="etb-mk ${ETB_MK[k][0]}" data-etbt="${ETB_MK[k][1].split('/')[2]}-${p}|${a}|${n}" href="#${ETB_MK[k][1]}-${p}/${a}/${n}">${esc(lab)}</a>` : `<span class="etb-mk">${esc(lab)}</span>`;
 function etbSeg(b, a, s, i) {
   const n = i + 1, body = s.b.map(x => x ? etbBox(x, ETB_CLS(x[0]))
-    : `<p class="etb-tx">${s.ph.map(([he, en, mk], j) => `<span class="he" lang="he" dir="rtl">${esc(he)}</span><span class="sep"> — </span><span class="en"><b>${esc(en)}</b></span>${mk.map(m => etbMark(b.p, m)).join('')}${j < s.ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`).join('')}${s.fn ? `<sup class="n etb-fn" data-n="${s.fn}" role="button" tabindex="0" aria-label="Note ${s.fn}">${s.fn}</sup>` : ''}</p>`).join('');
+    : `<p class="etb-tx">${s.ph.map(([he, en, mk], j) => `<span class="he" lang="he" dir="rtl">${esc(he)}</span><span class="sep"> — </span><span class="en"><b>${esc(en)}</b></span>${mk.map(m => etbMark(b.p, m)).join('<wbr>')}${j < s.ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`).join('')}${s.fn ? `<sup class="n etb-fn" data-n="${s.fn}" role="button" tabindex="0" aria-label="Note ${s.fn}">${s.fn}</sup>` : ''}</p>`).join('');
   return `${s.pk ? `<div class="etb-pk big"><span>${esc(s.pk[0])}</span><span lang="he" dir="rtl">${esc(s.pk[1])}</span></div>` : ''}<section class="tdib eseg" id="e${n}" data-i="${i}"><p class="h2 etb-h" data-a="e${n}"><span class="etb-ref">${a}:${n}</span><span class="etb-k ${s.k === 'MISHNAH' ? 'mi' : 'ge'}">${s.k === 'MISHNAH' ? 'Mishnah' : 'Gemara'}</span><span class="etb-ti">${esc(s.t)}</span></p>
    ${body}${s.m.length ? `<div class="etb-m">${s.m.map(([k, ls]) => `<div><b>${esc(k)}</b> ${ls.map(etbLink).join('<i> · </i>')}</div>`).join('')}</div>` : ''}
    <div class="tos-meta"><a class="chip" href="#/t/${b.p}/${a}/${n}">The Gemara, line ${n} ›</a><a class="chip" href="https://www.sefaria.org/${encodeURIComponent(bookOf(b.p).t.replace(/ /g, '_'))}.${a}.${n}?lang=bi&amp;with=all" target="_blank" rel="noopener">Sefaria ${a}:${n} ↗</a></div></section>`;
@@ -153,7 +153,7 @@ srcReader = async function (pack, chunk, seg) {
 };
 const _tosReaderE = tosReader;
 tosReader = async function (ed, amud, n) {
-  await _tosReaderE(ed, amud, n); await etbIndex().catch(() => null); const e = tosEd(ed);
+  await etbIndex().catch(() => null); await _tosReaderE(ed, amud, n); const e = tosEd(ed);
   if (e && S.view === 'tos' && TOSV && TOSV.ed === ed && TOSV.F.a === amud && etbHas(e.p, amud) && !$('#etbChip')) $('#view .toolbar .controls')?.insertAdjacentHTML('beforeend', `<a class="chip" id="etbChip" href="${etbHref(e.p, amud)}">Elucidated: this amud ›</a>`);
 };
 const _tosSideE = tosSide;
