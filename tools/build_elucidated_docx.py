@@ -504,11 +504,12 @@ def heatid(t):
 
 def digest(i, t, ls):
     """Berachos: the links of an amud's digest of halachah open the library's works and no siman: each is given the first siman of Orach Chaim in the digest that its work has."""
+    t0 = t; t = re.sub(r"(?<!Orach Chaim )(?<!Orach Chaim, )(?<!OC )(?<!OC, )Hilchos [A-Z][\w']*(?: (?:v'|ha|u')?[A-Z][\w']*| u'Musafin| v'Lulav)* \d+:\d+(?:[-–]\d+)?(?:(?:,| and|, and|;) \d+:\d+(?:[-–]\d+)?)*", '', t)   # "Hilchos Sukkah 4:1, 4:15" is the Rambam's, not a siman
     sims = [int(x) for m in re.finditer(r'(?:(?:Orach Chaim|OC)(?:,? Hilchos (?:Yom Tov|\w+))?(?: \((?:e\.g\., )?| )?(?:Siman )?|Mishnah Berurah |(?<!\w)Siman |(?<=[;,(] ))\s?(\d{1,3}(?::\d+)?)', re.sub(r"(?:Yoreh De'?ah|Even HaEzer|Choshen Mishpat|YD)(?:(?: \(?Siman)? \d+(?::[\d–, -]+)?)?", '', t)) for x in [m.group(1).split(':')[0]]]
     out = []
     for r in ls:
         if r[2].endswith('#/aruch-hashulchan-heatid'):
-            u = heatid(t); stats['link of a digest to the Aruch HaShulchan HeAtid: ' + ('given its siman' if u else 'no siman to open')] += 1
+            u = heatid(t0); stats['link of a digest to the Aruch HaShulchan HeAtid: ' + ('given its siman' if u else 'no siman to open')] += 1
             out.append([r[0].strip().strip('[]') + (f' {u[1]}' if u else ''), f'#/read/{u[0]}/heatid/{u[1]}' if u else '']); continue
         w = {'mishnah-berurah': 'mb', 'shulchan-aruch-harav': 'harav', 'aruch-hashulchan': 'ah'}.get(r[2].split('#/')[-1]) or bad(i, 'a link of the digest')
         n = next((n for n in sims if w in CAT['sections']['oc']['simanim'].get(str(n), {'w': []})['w']), None)
