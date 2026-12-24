@@ -469,6 +469,8 @@ a.etb-mk,span.etb-mk{font-family:var(--sans);font-size:.58em;font-weight:600;bor
 #reader:has(.etb-text) .rel button{font-family:var(--sans);font-size:13px;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;cursor:pointer}
 #reader:has(.etb-text) .rel-group{font-size:12.5px;color:var(--muted);margin:8px 0 5px}
 .tb.etb{border-color:var(--green2);color:var(--link);text-decoration:none}
+.etb-text .eseg,.etb-text .etb-end{scroll-margin-top:130px}
+@media (max-width:860px){.etb-text .eseg,.etb-text .etb-end{scroll-margin-top:172px}}   /* clear of the two bars at the top */
 .eseg.sel{background:color-mix(in srgb,var(--gold-soft) 55%,transparent)}
 /* one language: the notes stay (they are English), the text shows only the language chosen */
 .mode-he .etb-text .etb-box,.mode-he .etb-text .etb-h,.mode-he .etb-text .etb-end p,.mode-he .etb-text .etb-amud p{direction:ltr;text-align:left}
