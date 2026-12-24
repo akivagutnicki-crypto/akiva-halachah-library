@@ -418,7 +418,7 @@ for i, rs in enumerate([] if BANDED else PARS):
     if not re.match(r"(Concept Background|Shakla v'Tarya|Elucidation & Meforshim Flow)", t): bad(i, 'an unknown note')
     cur['b'].append(labelled(i, rs))
 
-# corrections of the file's Hebrew that Akiva approved (tools/etb_corrections.json: {pack: {"53a:7": [[as the file has it, corrected (, the same two of its English)]]}});
+# corrections of the file's Hebrew that Akiva approved (tools/etb_corrections.json: {pack: {"53a:7": [[as the file has it, corrected (, the same two of its English)]]}}; "|" in both starts a new phrase);
 # a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is
 for ref, fixes in json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {}).items():
     a, n = ref.split(':'); ph = amudim[a]['d'][int(n) - 1]['ph']
@@ -430,6 +430,11 @@ for ref, fixes in json.loads((ROOT / 'tools/etb_corrections.json').read_text()).
             if hit[0][1].count(eng[0]) != 1: sys.exit(f'correction {ref}: the file no longer has "{eng[0]}" once; see tools/etb_corrections.json')
             hit[0][1] = hit[0][1].replace(*eng)
         hit[0][0] = hit[0][0].replace(old, new); stats['corrected'] += 1
+        if '|' in hit[0][0]:   # words added as phrases of their own: "|" parts them in the Hebrew and in the English; the marks stay with the first
+            hs, es = hit[0][0].split('|'), hit[0][1].split('|')
+            if len(hs) != len(es) or not all(x.strip() for x in hs + es): sys.exit(f'correction {ref}: the Hebrew and the English part into different phrases')
+            k = next(j for j, p in enumerate(ph) if p is hit[0]); hit[0][0], hit[0][1] = hs[0].strip(), es[0].strip()
+            ph[k + 1:k + 1] = [[h.strip(), e.strip(), []] for h, e in zip(hs[1:], es[1:])]; stats['phrases added by corrections'] += len(hs) - 1
 
 # the links of each segment, and its note
 LINES = json.loads((ROOT / 'tools/etb_lines.json').read_text()).get(PACK, {})   # {"2a:4": {"Horayot 8a": 14}}: the line that a link to a whole daf means, read in the Gemara there
