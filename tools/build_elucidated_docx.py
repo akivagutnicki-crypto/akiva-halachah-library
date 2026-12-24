@@ -575,17 +575,22 @@ for i, rs in enumerate([] if BANDED else PARS):
     cur['b'].append(labelled(i, rs))
 
 # corrections of the file's Hebrew that Akiva approved (tools/etb_corrections.json: {pack: {"53a:7": [[as the file has it, corrected (, the same two of its English)]]}}; "|" in both starts a new phrase);
-# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is; "59b:rm" and "82b:bg" are the roadmap and the background of an amud: [as the file has it, corrected]
+# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is; "59b:rm", "82b:bg" and "77b:mk" are the roadmap, the background and the maskana of an amud, "74b:1e" the English of a line, "56a:5b" a line's boxes and "20b:n857" a footnote: [as the file has it, corrected]
 def fix_box(b, old, new):   # the same box with the words replaced, wherever in it they stand
     return b.replace(old, new) if isinstance(b, str) else type(b)(fix_box(x, old, new) for x in b) if isinstance(b, (list, tuple)) else b
-for ref, fixes in json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {}).items():
+def corrected(ref, at, n, old, new):   # the words stand once in at[n], as they are or with their ' and " written as the page writes them
+    t = json.dumps(at[n], ensure_ascii=False); q = lambda x: json.dumps(x, ensure_ascii=False)[1:-1]
+    if '&#x27;' in t or '&quot;' in t: old, new = next(((f(old), f(new)) for f in (str, html.escape) if q(f(old)) in t or (new and q(f(new)) in t)), (old, new))
+    k = t.count(q(old))
+    if not k and new and t.count(q(new)): stats['correction already in the file'] += 1; return
+    if k != 1: sys.exit(f'correction {ref}: the file no longer has "{old}" once; see tools/etb_corrections.json')
+    at[n] = fix_box(at[n], old, new); stats['roadmap, background, note or English corrected'] += 1
+CORR = json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {})
+for ref, fixes in CORR.items():
     a, n = ref.split(':')
-    if n in ('bg', 'rm'):
-        for old, new in fixes:
-            t = json.dumps(amudim[a][n], ensure_ascii=False); k = [t.count(json.dumps(x, ensure_ascii=False)[1:-1]) for x in (old, new)]
-            if k == [0, 1]: stats['correction already in the file'] += 1; continue
-            if k != [1, 0]: sys.exit(f'correction {ref}: the file no longer has "{old}" once; see tools/etb_corrections.json')
-            amudim[a][n] = fix_box(amudim[a][n], old, new); stats['roadmap or background corrected'] += 1
+    if n[0] == 'n': continue   # a footnote: below, once the notes are in
+    if n in ('bg', 'rm', 'mk') or n[-1] in 'eb':
+        for old, new in fixes: corrected(ref, *((amudim[a], n) if n in amudim[a] else (amudim[a]['d'][int(n[:-1]) - 1], {'e': 'ph', 'b': 'b'}[n[-1]])), old, new)
         continue
     ph = amudim[a]['d'][int(n) - 1]['ph']
     if isinstance(fixes, dict):   # a line that was filled in: "was", its Hebrew in the file; "ph", its phrases now: 3 (the file's third as it is), [3, Hebrew or null, English or null] (the third, reworded),
@@ -694,6 +699,11 @@ for a, A in amudim.items():
         if s['fn']:
             if s['fn'] not in FOOT: sys.exit(f'note {s["fn"]} missing')
             A['notes'][s['fn']] = note_html(FOOT[s['fn']], a, ln); stats['notes'] += 1; stats['notes with links'] += '<a ' in A['notes'][s['fn']]
+
+for ref, fixes in CORR.items():
+    a, n = ref.split(':')
+    if n[0] == 'n':
+        for old, new in fixes: corrected(ref, amudim[a]['notes'], n[1:], old, new)
 
 # ---------- the title page and the contents tables ----------
 if any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
