@@ -632,7 +632,7 @@ for ref, fixes in CORR.items():
         stats['lines filled in'] += 1; continue
     for old, new, *eng in fixes:   # with words added to the Hebrew: the English as the file has it, and with those words
         hit = [p for p in ph if old in p[0]]
-        if not hit and any(new in p[0] for p in ph): stats['correction already in the file'] += 1; continue
+        if (not hit or old in new) and any(new in p[0] for p in ph): stats['correction already in the file'] += 1; continue
         if len(hit) != 1 or hit[0][0].count(old) != 1: sys.exit(f'correction {ref}: the file no longer has "{old}" once; see tools/etb_corrections.json')
         if eng:
             if hit[0][1].count(eng[0]) != 1: sys.exit(f'correction {ref}: the file no longer has "{eng[0]}" once; see tools/etb_corrections.json')
