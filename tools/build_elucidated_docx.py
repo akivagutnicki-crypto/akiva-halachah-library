@@ -16,7 +16,7 @@ Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
    d: [segment...], mk: [heading, [label, html], [bullet html...]], hl: [heading, [[title, sources, html, [link...]]...]],
    end: [he, en], notes: {n: html}}
   segment: {k: 'MISHNAH'|'GEMARA', t: title, b: [[label, html] | 0 ...] in the file's order (0: the text itself),
-            ph: [[he, en, [[kind, amud, dibbur, label]...]]...], fn: n, m: [[label, [link...]]...]}
+            ph: [[he, en, [[kind, amud, dibbur (or the Sefaria ref of one that the app lacks), label]...]]...], fn: n, m: [[label, [link...]]...]}
   link: [text, target]; target "#/..." a place in the app, "r:<Sefaria ref>|<url>" a source, a web address, or "" (no such text)
 
 Corrections of the text that Akiva approved are in tools/etb_corrections.json.
@@ -103,7 +103,7 @@ def ref_of(url):
 
 SEC_AH = {'oc': 'Orach Chaim', 'yd': "Yoreh De'ah", 'eh': 'Even HaEzer', 'cm': 'Choshen Mishpat'}
 SEC_HR = {'oc': 'Orach Chayim', 'yd': 'Yoreh Deah'}
-NOWHERE = {('ah', 'yd'): set(range(123, 183)), ('harav', 'oc'): {*range(132, 155), 157, 225, 229}}   # simanim that these works do not have (not on Sefaria either)
+NOWHERE = {('ah', 'yd'): set(range(123, 183)), ('harav', 'oc'): {*range(132, 155), 157, 170, 225, 229, 417, 422}}   # simanim that these works do not have (not on Sefaria either)
 
 
 @functools.lru_cache(None)
@@ -171,7 +171,7 @@ def fits(label, d):
 def place(kind, amud, line, links):
     """The dibbur (its number on the amud) that each of a line's links means; links: [(amud, number, label)] in the file's order."""
     D = dibburim(kind, amud)
-    on = [i + 1 for i, d in enumerate(D) if d['l'] == line]
+    on = [i + 1 for i, d in enumerate(D) if d['l'] == line] or [i + 1 for i, d in enumerate(D) if f' {amud}:{line}:' in d['r']]   # else by Sefaria's own line of it
     given = [n if a == amud and n in on else 0 for a, n, _ in links]
     sc = lambda ns: sum(fits(l[2], D[n - 1]) for l, n in zip(links, ns) if n)
     cand = []
@@ -201,6 +201,15 @@ def place(kind, amud, line, links):
         elif n not in on: log.append(('off its line', f'{amud}:{line}', kind, lab, n))
         out.append(k)
     return out
+
+
+# Rashis that the app's edition of the masechta ends without, by their number in the file: Sefaria's text of them is opened
+BEYOND = {('rashi', 'arakhin', '34a'): dict(zip(range(4, 15), ('2:1', '2:2', '2:3', '3:1', '4:1', '5:1', '6:1', '7:1', '7:2', '8:1', '8:2')))}
+
+
+def beyond(kind, amud, n):
+    x = BEYOND.get((kind, PACK, amud), {}).get(n)
+    return x and len(dibburim(kind, amud)) < n and f"{'Rashi' if kind == 'rashi' else 'Tosafot'} on {BOOK['t']} {amud}:{x}"
 
 
 # ---------- notes ----------
@@ -329,6 +338,10 @@ for a, A in amudim.items():
         for lab, ls in s['m']:
             for kind in ('rashi', 'tosafos'):
                 mine = [(l, m) for l in ls for m in [TL.search(l[1])] if m and m.group(1) == kind]
+                for l, m in mine:
+                    far = beyond(kind, m.group(2), int(m.group(3)))
+                    if far: q[l[1]].append(far); l[1] = f"r:{far}|https://www.sefaria.org/" + far.replace(' ', '_').replace(':', '.').replace(f"_{m.group(2)}.", f".{m.group(2)}."); stats['a Rashi the app lacks: opens Sefaria'] += 1
+                mine = [(l, m) for l, m in mine if l[1][0] != 'r']
                 for (l, m), n in zip(mine, place(kind, a, ln, [(m.group(2), int(m.group(3)), l[0]) for l, m in mine]) if mine else []):
                     q[l[1]].append(n)
                     l[1] = f"#/{kind}/{'rashi' if kind == 'rashi' else 'tos'}-{PACK}/{m.group(2)}/{n}" if n else ''

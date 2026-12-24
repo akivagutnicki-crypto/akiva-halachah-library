@@ -54,7 +54,8 @@ function etbLink([t, to]) {
   if (m) return `<a class="etb-src" data-etbt="${m[1]}|${m[2]}|${m[3]}" href="${to}">${esc(t)}</a>`;
   return to[0] === '#' ? `<a class="etb-src" href="${esc(to)}">${esc(t)}</a>` : `<a class="etb-src" href="${esc(to)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 }
-const etbMark = (p, [k, a, n, lab]) => n ? `<a class="etb-mk ${k ? 'tsf' : 'rsh'}" data-etbt="${k ? 'tos' : 'rashi'}-${p}|${a}|${n}" href="#/${k ? 'tosafos/tos' : 'rashi/rashi'}-${p}/${a}/${n}">${esc(lab)}</a>` : `<span class="etb-mk">${esc(lab)}</span>`;
+const etbMark = (p, [k, a, n, lab]) => typeof n === 'string' ? `<a class="s etb-mk ${k ? 'tsf' : 'rsh'}" data-r="${esc(n)}" href="https://www.sefaria.org/${esc(n.replace(/ (\d+[ab]):/, '.$1.').replace(/ /g, '_').replace(/:/g, '.'))}">${esc(lab)}</a>`
+  : n ? `<a class="etb-mk ${k ? 'tsf' : 'rsh'}" data-etbt="${k ? 'tos' : 'rashi'}-${p}|${a}|${n}" href="#/${k ? 'tosafos/tos' : 'rashi/rashi'}-${p}/${a}/${n}">${esc(lab)}</a>` : `<span class="etb-mk">${esc(lab)}</span>`;
 function etbSeg(b, a, s, i) {
   const n = i + 1, body = s.b.map(x => x ? etbBox(x, ETB_CLS(x[0]))
     : `<p class="etb-tx">${s.ph.map(([he, en, mk], j) => `<span class="he" lang="he" dir="rtl">${esc(he)}</span><span class="sep"> — </span><span class="en"><b>${esc(en)}</b></span>${mk.map(m => etbMark(b.p, m)).join('')}${j < s.ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`).join('')}${s.fn ? `<sup class="n etb-fn" data-n="${s.fn}" role="button" tabindex="0" aria-label="Note ${s.fn}">${s.fn}</sup>` : ''}</p>`).join('');
