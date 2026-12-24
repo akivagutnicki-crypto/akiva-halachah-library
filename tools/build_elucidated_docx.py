@@ -24,7 +24,7 @@ each Halachah l'Ma'aseh ("HALACHAH L'MA'ASEH (EIN MISHPAT) — title", sources, 
 the amud, under labels in Latin letters without vowels: numbered() gives each mark its line's own dibbur, in order.
 Berachos has Zevachim's layout with variants, read by roadmap() too: no word tells a line of Mishnah from the Gemara (kinds()), no links stand under
 a line, each amud closes with its maskana and one digest of halachah whose links open the works alone (digest() gives each its siman), and the
-[Rashi] / [Tosafos] links, right or a line off in their numbers, mostly stand at another phrase than their comment's: at_words() sets each at its words.
+[Rashi] / [Tosafos] links, right or a line off in their numbers, mostly stand at another phrase than their comment's: at_words() sets each at its words. Shabbos has the same layout.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -467,7 +467,7 @@ def road_box(i, a, rs):   # "SHAKLA V'TARYA ROADMAP — DAF 2a:" and its five st
 
 def digest(i, t, ls):
     """Berachos: the links of an amud's digest of halachah open the library's works and no siman: each is given the first siman of Orach Chaim in the digest that its work has."""
-    sims = [int(x) for m in re.finditer(r'(?:Orach Chaim|OC|Mishnah Berurah|(?<=[;,(] ))\s?(\d{1,3}(?::\d+)?)', re.sub(r"(?:Yoreh De'?ah|Even HaEzer|Choshen Mishpat|YD)(?: \d+(?::[\d–, -]+)?)?", '', t)) for x in [m.group(1).split(':')[0]]]
+    sims = [int(x) for m in re.finditer(r'(?:(?:Orach Chaim|OC)(?:,? Hilchos (?:Yom Tov|\w+))?(?: \((?:e\.g\., )?| )?(?:Siman )?|Mishnah Berurah |(?<!\w)Siman |(?<=[;,(] ))\s?(\d{1,3}(?::\d+)?)', re.sub(r"(?:Yoreh De'?ah|Even HaEzer|Choshen Mishpat|YD)(?:(?: \(?Siman)? \d+(?::[\d–, -]+)?)?", '', t)) for x in [m.group(1).split(':')[0]]]
     out = []
     for r in ls:
         w = {'mishnah-berurah': 'mb', 'shulchan-aruch-harav': 'harav', 'aruch-hashulchan': 'ah'}.get(r[2].split('#/')[-1]) or bad(i, 'a link of the digest')
@@ -528,9 +528,10 @@ def roadmap():
         if t.startswith(f'DAF {a} — BOTTOM-LINE MASKANA & QUICK SUMMARY\n'):   # Berachos
             if [r[1] for r in rs] != ['b', 'b', ''] or any(r[2] or r[3] for r in rs) or rs[1][0].strip() != 'Maskana:' or 'mk' in A: bad(i, 'the maskana')
             A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', ['Maskana', EM(rs[2][0].strip())], []]; cur = None; continue
-        if t.startswith(f"DAF {a} — HALACHAH L'MA'ASEH (ORACH CHAIM DIGEST)\n"):
+        m = re.match(rf"DAF {a} — HALACHAH L'MA'ASEH \(((?:HILCHOS SHABBOS · )?ORACH CHAIM DIGEST)\)\n", t)
+        if m:
             if 'mk' not in A or 'hl' in A or [r[1] for r in rs[:2]] != ['b', ''] or any(r[0].strip(' ·') and not r[2] or r[3] for r in rs[2:]): bad(i, 'the halachah')
-            A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh (Orach Chaim Digest)", [['', '', EM(rs[1][0].strip()), digest(i, rs[1][0], [r for r in rs[2:] if r[2]])]]]; continue
+            A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh ({m.group(1).title()})", [['', '', EM(rs[1][0].strip()), (i, [r for r in rs[2:] if r[2]])]]]; continue   # its links: below, once the text is corrected
         if t.startswith(f'DAF {a} — QUICK SUMMARY RECAP'):
             b = pts(i, text(rs[1:])); ms = [re.match(rf'•\s+\[{a}:(\d+)\] ', x) for x in b]
             if rs[0][1] != 'b' or any(r[1] or r[2] or r[3] for r in rs[1:]) or 'mk' in A or not all(ms) or [int(m.group(1)) for m in ms] != list(range(1, len(A['d']) + 1)): bad(i, 'the recap')
@@ -665,6 +666,10 @@ for ref, fixes in CORR.items():
             k = next(j for j, p in enumerate(ph) if p is hit[0]); hit[0][0], hit[0][1] = hs[0].strip(), es[0].strip()
             ph[k + 1:k + 1] = [[h.strip(), e.strip(), []] for h, e in zip(hs[1:], es[1:])]; stats['phrases added by corrections'] += len(hs) - 1
 
+for A in amudim.values():
+    for h in A['hl'][1] if A.get('hl') else []:
+        if isinstance(h[3], tuple): h[3] = digest(h[3][0], html.unescape(re.sub('<[^>]+>', '', h[2])), h[3][1])
+
 def numbered(a, ln, s):
     """Zevachim: its [Rashi] and [Tosafos] links open the amud alone, and its labels are the opening words in Latin letters without vowels. The marks of a line are
     the line's dibburim in order; the row under it lists each of them, by its number and its opening words in the app's English."""
@@ -701,7 +706,8 @@ def kinds():
             stats['line of ' + k.capitalize()] += 1
 
 
-OWN_LINE = {('tosafos', '20b', 1): 5, ('tosafos', '50a', 2): 18, ('tosafos', '54a', 5): 1, ('rashi', '62a', 21): 14}   # comments on Berachos that the app's edition has on another line than the words they open with
+OWN_LINE = {'berakhot': {('tosafos', '20b', 1): 5, ('tosafos', '50a', 2): 18, ('tosafos', '54a', 5): 1, ('rashi', '62a', 21): 14},
+            'shabbat': {('rashi', '62b', 2): 3, ('rashi', '70a', 19): 6, ('rashi', '141a', 9): 5, ('tosafos', '147b', 1): 5}}.get(PACK, {})   # comments that the app's edition has on another line than the words they open with
 
 
 def stands(h, p):
@@ -752,7 +758,7 @@ def at_words(a, A):
                 s['ph'][j][2].append([dib_url(kind, a, n), lab])
 
 
-if PACK == 'berakhot':
+if PACK in ('berakhot', 'shabbat'):
     kinds()
     for a, A in amudim.items(): at_words(a, A)
 
@@ -819,7 +825,7 @@ for ref, fixes in CORR.items():
 if any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
     front = [[(x, *r[1:])] for rs in front for r in rs for x in (r[0].split(' — ') if r[0].startswith('TALMUD BAVLI — ') else [re.sub(r' \(v[\d_]+[A-Z_]*\)$|Zero-Steinsaltz | \(Zero Robotic Source Labels\)| & Single Em-Dash Delimiters', '', r[0]).replace('Nikkud, Expanded', 'Nikkud & Expanded')])]
 if text(front[0]).count('\n') > 5:   # Berachos: the title page is one paragraph, a line to a run; the tags on how the file was made are left off
-    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 ', '', r[0])]]
+    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean[^)]*\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 |312/312 ', '', r[0])]]
 ft = [text(r).strip() for r in front]
 if not BANDED: edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
 def rows(head):
