@@ -483,6 +483,20 @@ for i, rs in enumerate([] if BANDED else PARS):
 # a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is
 for ref, fixes in json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {}).items():
     a, n = ref.split(':'); ph = amudim[a]['d'][int(n) - 1]['ph']
+    if isinstance(fixes, dict):   # a line that was filled in: "was", its Hebrew in the file; "ph", its phrases now: 3 (the file's third as it is), [3, Hebrew or null, English or null] (the third, reworded),
+        now = ' | '.join(html.unescape(re.sub('<[^>]+>', '', p[0])) for p in ph)   # or [0, Hebrew, English(, [[3, 1]])] (words the file left out; the second mark of its third phrase stands there)
+        if now != fixes['was']:
+            want = [x if isinstance(x, list) else [x, None, None] for x in fixes['ph']]
+            if len(want) == len(ph) and all(not x[1] or x[1] == p[0] for x, p in zip(want, ph)): stats['correction already in the file'] += 1; continue
+            sys.exit(f'correction {ref}: the file no longer reads as it did; see tools/etb_corrections.json')
+        was = [[p[0], p[1], list(p[2])] for p in ph]; ph[:] = []; gone = collections.defaultdict(set)
+        for x in fixes['ph']:
+            for q, i in (x[3] if isinstance(x, list) and len(x) > 3 else []): gone[q].add(i)
+        for x in fixes['ph']:
+            q, h, e, *t = x if isinstance(x, list) else (x, None, None)
+            if q: p = was[q - 1]; ph.append([h or p[0], e or p[1], [m for i, m in enumerate(p[2]) if i not in gone[q]]])
+            else: ph.append([h, e, [was[k - 1][2][i] for k, i in (t[0] if t else [])]]); stats['phrases added by corrections'] += 1
+        stats['lines filled in'] += 1; continue
     for old, new, *eng in fixes:   # with words added to the Hebrew: the English as the file has it, and with those words
         hit = [p for p in ph if old in p[0]]
         if not hit and any(new in p[0] for p in ph): stats['correction already in the file'] += 1; continue
