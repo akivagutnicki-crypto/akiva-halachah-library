@@ -129,7 +129,7 @@ def narrow(ed, stats):
                 segs = gemara(pack, amud)
                 ex = {int(n) for n in re.findall(rf'(?<![\d.]){re.escape(amud)}:(\d+)', re.sub(r'<[^>]+>', ' ', body))}
                 if segs and len(ex) == 1 and 1 <= min(ex) <= len(segs): line, how = ex.pop(), 'given'   # the note itself names the line (Kesubos 35a:4)
-                elif pack == own_pack and amud == a and r and r.get('l'): line, how = r['l'], 'dh'
+                elif pack == own_pack and amud == a and r and r.get('l') and (re.search(r':\d+:\d+$', r['r']) or r.get('w') is not None): line, how = r['l'], 'dh'   # the row's line from its ref, or found by its opening words; not a line only guessed for a Rosh whose ref has none
                 elif segs and len(segs) > 1:
                     ctx = context(body, amud)
                     line, how = by_verse(ctx, segs), 'verse'   # matching the note's English to the Gemara's English lands on the wrong line too often (about 3 in 10): not used

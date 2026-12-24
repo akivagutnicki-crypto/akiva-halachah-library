@@ -24,7 +24,7 @@ ED = f'{KIND}-{PACK}'
 d = zipfile.ZipFile(DOCX)
 _toc = [x for x in json.load(open('data/toc.json')) if x['k'] == 'bavli']
 BAVLI = {x['p']: x['t'] for x in _toc}
-NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh) (?:on [^<\]]+ )?\d+[ab]:\d', d.read('word/document.xml')) or re.search(rb'<w:t[^>]*>(?:Rashi|Rashbam) \d+[ab]:\d+:\d+</w:t>', d.read('word/document.xml')))   # Gittin, Avodah Zarah: the same runs, tagged [Gemara 2a:1 | Rashi 2a:1:1]   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
+NEW = bool(re.search(rb'<w:t[^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh|Rosh) (?:on [^<\]]+ )?\d+[ab]:\d', d.read('word/document.xml')) or re.search(rb'<w:t[^>]*>(?:Rashi|Rashbam) \d+[ab]:\d+:\d+</w:t>', d.read('word/document.xml')))   # Gittin, Avodah Zarah: the same runs, tagged [Gemara 2a:1 | Rashi 2a:1:1]   # the Chagigah layout: Hebrew and English runs side by side with no dash between them
 frels = dict(re.findall(r'Id="([^"]+)"[^>]*?Target="([^"]+)"', d.read('word/_rels/footnotes.xml.rels').decode()))
 
 
@@ -120,15 +120,16 @@ def chunks(h):
 
 for hm in (c.strip() for p in re.findall(r'<w:p[ >].*?</w:p>', d.read('word/document.xml').decode(), re.S) for c in chunks(runs_html(p, drels).replace('Lomdus Elucidation: ', '\x01Lomdus Elucidation: '))):
     h0 = hm.replace('\x04', '')   # before the tag is taken off: in Gittin only the [Gemara | Rashi] tag carries the Rashi's ref
-    hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh|Gemara)\b[^<]*\]</a>', '', hm)
+    if re.search(r'>\[Rosh \d', hm): hm = re.sub(r'^\s*\[\d+\]\s*(\x04?)\s*דִּיבּוּר הַמַּתְחִיל:\s*', r'\1', hm)   # Tamid's Rosh: "[1] דִּיבּוּר הַמַּתְחִיל: ..." — the number and the label are not the Rosh's words
+    hm = re.sub(r'\s*<a [^>]*>\[(?:Rashi|Rashbam|Mefaresh|Peirush HaRosh|Rosh|Gemara)\b[^<]*\]</a>', '', hm)
     hm = re.sub(r'\s*\[\s*<a [^>]*>Gemara [^<]*</a>\s*\|\s*<a [^>]*>(?:Rashi|Rashbam|Mefaresh)\b[^<]*</a>\s*\]', '', hm)   # Nazir: [Gemara 2a:1 | Mefaresh 2a:1:1]   # NEW layout: the heading's [Rashi 2a:1:1] [Gemara] links
     h = hm.replace('\x04', '')
     plain = untag(h)
     if not plain and '\x00' not in h: continue
-    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab])(?: — | \(Amud)|^Daf (\d+[ab])\s+(?:[•|]|\(Amud)', plain)   # Kesubos: Daf 2a (Amud Aleph) — דף ב עמוד א
+    m = re.match(r'^(?:(?:Rashi|Rashbam) on )?Mesechta .+? — Daf (\d+[ab])(?: — | \(Amud)|^Daf (\d+[ab])\s+(?:[•|—]|\(Amud)', plain)   # Kesubos: Daf 2a (Amud Aleph) — דף ב עמוד א; Tamid's Rosh: Daf 25b  —  דַּף כ״ה עַמּוּד ב׳
     if m: cur_a = m.group(1) or m.group(2); amudim.setdefault(cur_a, []); cur = None; continue
     if not cur_a: continue
-    rr = re.search(r'data-r="((?:Rashi|Rashbam|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h) or re.search(r'data-r="((?:Rashi|Rashbam) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h0)   # the Rosh's refs are amud:comment, with no Gemara line
+    rr = re.search(r'data-r="((?:Rashi|Rashbam|Mefaresh|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h) or re.search(r'data-r="((?:Rashi|Rashbam|Mefaresh|Commentary of the Rosh) on [^"]+ (\d+[ab]):(\d+)(?::(\d+))?)"', h0)   # the Rosh's refs are amud:comment, with no Gemara line
     if rr and HEB.match(plain.lstrip('([ \'"')):   # or a quoted word ('אַיְידֵי דְּתָנָא רֵישָׁא', Bava Basra 168a); opening words may start with a bracketed word, e.g. (שֶׁנִּסֵּךְ) יַיִן (Yoma 71a)
         ph = pairs(hm)
         while len(ph) > 1 and not ph[1][0] and ph[0][1]: ph[0][1] += ' — ' + ph[1][1]; ph[0][2] += ph[1][2]; del ph[1]   # an English heading with a dash of its own (Nazir 3b:13:1)
@@ -189,7 +190,7 @@ def write(KIND, amudim):
         data = {'e': ED, 'k': KIND, 'p': PACK, 'a': a, 'html': 1, 'd': rows, 'notes': notes}
         (out / f'{a}.json.gz').write_bytes(gzip.compress(json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0))
         out_amudim.append([a, len(rows)])
-    if 'mefaresh' in Path(DOCX).name.lower(): E['kn'], E['khe'] = 'Mefaresh', 'הַמְּפָרֵשׁ'
+    if re.search('mefaresh|meforesh', Path(DOCX).name.lower()): E['kn'], E['khe'] = 'Mefaresh', 'הַמְּפָרֵשׁ'
     if KIND == 'rosh': E['kn'], E['khe'] = 'Peirush HaRosh', 'פֵּירוּשׁ הָרֹא״שׁ'   # the commentary printed as Rashi on Nedarim: Sefaria's ref stays Rashi, the app shows the edition's own name
     E['amudim'] = out_amudim; E['dhs'] = sum(c for _, c in out_amudim); E['src'] = Path(DOCX).name
     return ED, stats, out_amudim
