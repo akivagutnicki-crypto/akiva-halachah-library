@@ -24,7 +24,8 @@ each Halachah l'Ma'aseh ("HALACHAH L'MA'ASEH (EIN MISHPAT) — title", sources, 
 the amud, under labels in Latin letters without vowels: numbered() gives each mark its line's own dibbur, in order.
 Berachos has Zevachim's layout with variants, read by roadmap() too: no word tells a line of Mishnah from the Gemara (kinds()), no links stand under
 a line, each amud closes with its maskana and one digest of halachah whose links open the works alone (digest() gives each its siman), and the
-[Rashi] / [Tosafos] links, right or a line off in their numbers, mostly stand at another phrase than their comment's: at_words() sets each at its words. Shabbos and Eruvin have the same layout.
+[Rashi] / [Tosafos] links, right or a line off in their numbers, mostly stand at another phrase than their comment's: at_words() sets each at its words. Shabbos, Eruvin and Pesachim have the same layout; in the last
+perek of Pesachim the marks are the Rashbam's, and the digests of Korban Pesach name the Rambam, by which heatid() finds the siman of the Aruch HaShulchan HeAtid.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -100,15 +101,15 @@ def runs(par, rl):
     return out
 
 
-KINDS = ['rashi', 'tosafos', 'rosh']   # a mark's kind is its place here; "rosh": Peirush HaRosh, printed beside the Mefaresh on Tamid
-EDS = {'rashi': 'rashi', 'tosafos': 'tos', 'rosh': 'rosh'}   # the app's edition of each: rashi-tamid is the Mefaresh there
-SECT = {'rashi': 'rashi', 'tosafos': 'tosafos', 'rosh': 'rashi'}   # and the part of the app that it stands in
+KINDS = ['rashi', 'tosafos', 'rosh', 'rashbam']   # a mark's kind is its place here; "rosh": Peirush HaRosh, printed beside the Mefaresh on Tamid; "rashbam": on the last perek of Pesachim
+EDS = {'rashi': 'rashi', 'tosafos': 'tos', 'rosh': 'rosh', 'rashbam': 'rashbam'}   # the app's edition of each: rashi-tamid is the Mefaresh there
+SECT = {'rashi': 'rashi', 'tosafos': 'tosafos', 'rosh': 'rashi', 'rashbam': 'rashi'}   # and the part of the app that it stands in
 dib_url = lambda kind, a, n: f'#/{SECT[kind]}/{EDS[kind]}-{PACK}/{a}/{n}'
 
 
 def dib_of(url):
     """(kind, amud, number) of an app link to a dibbur, or None"""
-    m = re.search(r'#/(?:rashi|tosafos)/(rashi|tos|rosh)-[\w-]+/(\d+[ab])/(\d+)$', url)
+    m = re.search(r'#/(?:rashi|tosafos)/(rashi|tos|rosh|rashbam)-[\w-]+/(\d+[ab])/(\d+)$', url)
     return m and (next(k for k, e in EDS.items() if e == m.group(1)), m.group(2), int(m.group(3)))
 
 
@@ -146,7 +147,7 @@ def own(url):
         n = next((i for i, d in enumerate(dibburim(kind, a), 1) if d['r'].endswith(' ' + q)), 0) or SAME.get((kind, PACK, q), 0)
         if n: stats['Sefaria ref of a dibbur, read as the app’s'] += 1; return dib_url(kind, a, n)
         stats['Sefaria ref of a dibbur that the app lacks'] += 1; log.append(('not in the app', url)); return url
-    m = url and re.search(r'#/(t|rashi|tosafos)/(rashi-|tos-|tosaf[ots]+-)?([\w-]+?)/(\d+[ab])(?:/(.+))?$', url)
+    m = url and re.search(r'#/(t|rashi|tosafos)/(rashi-|rashbam-|tos-|tosaf[ots]+-)?([\w-]+?)/(\d+[ab])(?:/(.+))?$', url)
     if not m: return url
     k, pre, p, a, n = m.groups(); pre = 'tos-' if (pre or '').startswith('tosaf') else pre; p = NL.PACK.get(p.title(), p); q = n or ''
     if k != 't' and re.search('[:._-]', q):
@@ -159,6 +160,7 @@ text = lambda rs: ''.join(r[0] for r in rs)
 DRELS, FRELS = rels('word/_rels/document.xml.rels'), rels('word/_rels/footnotes.xml.rels')
 _doc = xml('word/document.xml')
 PARS = [runs(p, DRELS) for p in re.findall(r'<w:p[ >].*?</w:p>', _doc, re.S)]
+if PACK == 'pesachim': PARS = [[(r[0], r[1], r[2].replace('#/rashi/rashi-', '#/rashi/rashbam-'), r[3]) if r[0].strip() == '[Rashbam]' else r for r in rs] for rs in PARS]   # the last perek: its marks say Rashbam and count his comments, but their links name the Rashi
 FOOT = {i: [runs(p, FRELS) for p in re.findall(r'<w:p[ >].*?</w:p>', b, re.S)]
         for i, b in re.findall(r'<w:footnote [^>]*w:id="(\d+)"[^>]*>(.*?)</w:footnote>', xml('word/footnotes.xml'), re.S)}
 
@@ -465,11 +467,47 @@ def road_box(i, a, rs):   # "SHAKLA V'TARYA ROADMAP — DAF 2a:" and its five st
     return [f"Daf {a} — Shakla v'Tarya Roadmap", [[k, EM(r[0].strip())] for k, r in zip(RM_LABS, rs[2::2])]]
 
 
+RAMBAM = {'Korban Pesach': 'Paschal Offering', 'Pesulei HaMukdashin': 'Sacrifices Rendered Unfit', 'Bias HaMikdash': 'Admission into the Sanctuary', "Temidin u'Musafin": 'Daily Offerings and Additional Offerings',
+          'Beis HaMikdash': 'The Chosen Temple', 'Beis HaBechirah': 'The Chosen Temple', 'Chagigah': 'Festival Offering', 'Shegagos': 'Offerings for Unintentional Transgressions', 'Meilah': 'Trespass',
+          'Metamei Mishkav': 'Those Who Defile Bed or Seat', "Ma'aseh HaKorbanos": 'Sacrificial Procedure', 'Klei HaMikdash': 'Vessels of the Sanctuary and Those Who Serve Therein', 'Tumas Meis': 'Defilement by a Corpse',
+          'Parah Adumah': 'Red Heifer', 'Mechusrei Kaparah': 'Offerings for Those with Incomplete Atonement', "Shemittah V'Yovel": 'Sabbatical Year and the Jubilee', 'Matnos Aniyim': 'Gifts to the Poor'}
+
+
+@functools.lru_cache(None)
+def discussed():
+    """(hilchos of the Rambam, perek) -> {halachah: (section, siman of the Aruch HaShulchan HeAtid that discusses it)}"""
+    out = {}
+    for sec in ('kodashim', 'taharot', 'zeraim', 'shonot'):
+        for f in sorted((ROOT / 'data/conn').glob(f'{sec}-*.json.gz'), key=lambda f: int(re.search(r'-(\d+)', f.name).group(1))):
+            for x in readgz(f).get('mt') or []:
+                m = re.fullmatch(r'Mishneh Torah, (.*) (\d+):(\d+)', x)
+                if m: out.setdefault((m.group(1), int(m.group(2))), {}).setdefault(int(m.group(3)), (sec, int(re.search(r'-(\d+)', f.name).group(1))))
+    return out
+
+
+def heatid(t):
+    """The siman of the Aruch HaShulchan HeAtid on the first halachah of the Rambam that a digest names: the one that discusses that very halachah, or else the nearest one of its perek"""
+    refs, book = [], 'Korban Pesach'
+    for m in re.finditer(r"(Mishnah Berurah|Shulchan Aruch|Orach Chaim|Yoreh De'?ah|Siman|Aruch HaShulchan)|(" + '|'.join(RAMBAM) + r")|(Rambam)|Hilchos (?!" + '|'.join(RAMBAM) + r")(\w+)|(?<![\d:])(\d+):(\d+)", t):
+        if m.group(1) or m.group(4): book = None
+        elif m.group(2): book = m.group(2)
+        elif m.group(3): book = 'Korban Pesach'
+        elif book: refs.append((RAMBAM[book], int(m.group(5)), int(m.group(6))))
+    D = discussed()
+    for b, p, h in refs:
+        if h in D.get((b, p), {}): return D[b, p][h]
+    for b, p, h in refs:
+        if (b, p) in D: return D[b, p][min(D[b, p], key=lambda x: abs(x - h))]
+
+
 def digest(i, t, ls):
     """Berachos: the links of an amud's digest of halachah open the library's works and no siman: each is given the first siman of Orach Chaim in the digest that its work has."""
     sims = [int(x) for m in re.finditer(r'(?:(?:Orach Chaim|OC)(?:,? Hilchos (?:Yom Tov|\w+))?(?: \((?:e\.g\., )?| )?(?:Siman )?|Mishnah Berurah |(?<!\w)Siman |(?<=[;,(] ))\s?(\d{1,3}(?::\d+)?)', re.sub(r"(?:Yoreh De'?ah|Even HaEzer|Choshen Mishpat|YD)(?:(?: \(?Siman)? \d+(?::[\d–, -]+)?)?", '', t)) for x in [m.group(1).split(':')[0]]]
     out = []
     for r in ls:
+        if r[2].endswith('#/aruch-hashulchan-heatid'):
+            u = heatid(t); stats['link of a digest to the Aruch HaShulchan HeAtid: ' + ('given its siman' if u else 'no siman to open')] += 1
+            out.append([r[0].strip().strip('[]') + (f' {u[1]}' if u else ''), f'#/read/{u[0]}/heatid/{u[1]}' if u else '']); continue
         w = {'mishnah-berurah': 'mb', 'shulchan-aruch-harav': 'harav', 'aruch-hashulchan': 'ah'}.get(r[2].split('#/')[-1]) or bad(i, 'a link of the digest')
         n = next((n for n in sims if w in CAT['sections']['oc']['simanim'].get(str(n), {'w': []})['w']), None)
         stats['link of a digest of halachah: ' + ('given its siman' if n else 'no siman to open')] += 1
@@ -528,7 +566,7 @@ def roadmap():
         if t.startswith(f'DAF {a} — BOTTOM-LINE MASKANA & QUICK SUMMARY\n'):   # Berachos
             if [r[1] for r in rs] != ['b', 'b', ''] or any(r[2] or r[3] for r in rs) or rs[1][0].strip() != 'Maskana:' or 'mk' in A: bad(i, 'the maskana')
             A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', ['Maskana', EM(rs[2][0].strip())], []]; cur = None; continue
-        m = re.match(rf"DAF {a} — HALACHAH L'MA'ASEH \(((?:HILCHOS (?:SHABBOS|ERUVIN) · )?ORACH CHAIM DIGEST)\)\n", t)
+        m = re.match(rf"DAF {a} — HALACHAH L'MA'ASEH \(((?:HILCHOS (?:SHABBOS|ERUVIN|PESACH) · )?ORACH CHAIM DIGEST|HILCHOS KORBAN PESACH · RAMBAM & POSKIM DIGEST)\)\n", t)
         if m:
             if 'mk' not in A or 'hl' in A or [r[1] for r in rs[:2]] != ['b', ''] or any(r[0].strip(' ·') and not r[2] or r[3] for r in rs[2:]): bad(i, 'the halachah')
             A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh ({m.group(1).title()})", [['', '', EM(rs[1][0].strip()), (i, [r for r in rs[2:] if r[2]])]]]; continue   # its links: below, once the text is corrected
@@ -708,7 +746,8 @@ def kinds():
 
 OWN_LINE = {'berakhot': {('tosafos', '20b', 1): 5, ('tosafos', '50a', 2): 18, ('tosafos', '54a', 5): 1, ('rashi', '62a', 21): 14},
             'shabbat': {('rashi', '62b', 2): 3, ('rashi', '70a', 19): 6, ('rashi', '141a', 9): 5, ('tosafos', '147b', 1): 5},
-            'eruvin': {('rashi', '9a', 26): 13, ('rashi', '17a', 7): 5, ('rashi', '17a', 8): 5, ('rashi', '41b', 29): 25, ('rashi', '42b', 12): 4, ('rashi', '45a', 23): 20, ('rashi', '49b', 12): 8, ('rashi', '49b', 17): 12, ('rashi', '52b', 11): 11, ('rashi', '62a', 5): 5, ('rashi', '66b', 18): 13, ('rashi', '67b', 13): 9, ('rashi', '71b', 5): 6, ('rashi', '71b', 8): 8, ('rashi', '76a', 4): 3, ('rashi', '76b', 4): 1, ('rashi', '83a', 29): 16, ('rashi', '85b', 21): 16, ('rashi', '91a', 4): 1, ('rashi', '92a', 9): 4, ('rashi', '93a', 39): 16, ('rashi', '94b', 10): 9, ('rashi', '100b', 29): 23, ('rashi', '103b', 24): 12, ('tosafos', '15b', 3): 5, ('tosafos', '32b', 5): 9, ('tosafos', '47a', 1): 18}}.get(PACK, {})   # comments that the app's edition has on another line than the words they open with
+            'eruvin': {('rashi', '9a', 26): 13, ('rashi', '17a', 7): 5, ('rashi', '17a', 8): 5, ('rashi', '41b', 29): 25, ('rashi', '42b', 12): 4, ('rashi', '45a', 23): 20, ('rashi', '49b', 12): 8, ('rashi', '49b', 17): 12, ('rashi', '52b', 11): 11, ('rashi', '62a', 5): 5, ('rashi', '66b', 18): 13, ('rashi', '67b', 13): 9, ('rashi', '71b', 5): 6, ('rashi', '71b', 8): 8, ('rashi', '76a', 4): 3, ('rashi', '76b', 4): 1, ('rashi', '83a', 29): 16, ('rashi', '85b', 21): 16, ('rashi', '91a', 4): 1, ('rashi', '92a', 9): 4, ('rashi', '93a', 39): 16, ('rashi', '94b', 10): 9, ('rashi', '100b', 29): 23, ('rashi', '103b', 24): 12, ('tosafos', '15b', 3): 5, ('tosafos', '32b', 5): 9, ('tosafos', '47a', 1): 18},
+            'pesachim': {('rashi', '14a', 11): 7, ('rashi', '24a', 5): 4, ('rashi', '27a', 16): 9, ('rashi', '32b', 2): 3, ('rashi', '36b', 9): 11, ('rashi', '43a', 14): 14, ('rashi', '51a', 4): 2, ('rashi', '59a', 10): 9, ('rashi', '63b', 14): 10, ('rashi', '66b', 18): 11, ('rashi', '72a', 8): 5, ('rashi', '73a', 10): 6, ('rashi', '76a', 9): 6, ('rashi', '76b', 9): 6, ('rashi', '77b', 10): 8, ('rashi', '82a', 18): 12, ('rashi', '89b', 3): 3, ('rashi', '90b', 13): 15, ('rashi', '92b', 12): 7, ('rashi', '96b', 17): 11, ('tosafos', '41b', 3): 5, ('tosafos', '42a', 1): 2, ('tosafos', '44b', 5): 16, ('tosafos', '78a', 2): 3, ('tosafos', '87a', 1): 3, ('rashbam', '101a', 2): 3, ('rashbam', '110a', 14): 8, ('rashbam', '111b', 12): 3, ('rashbam', '112a', 10): 9, ('rashbam', '117b', 4): 4, ('rashi', '97a', 4): 3, ('rashi', '97a', 10): 6, ('tosafos', '45a', 2): 3, ('tosafos', '45a', 4): 7, ('rashbam', '110b', 7): 3, ('rashbam', '110b', 22): 12}}.get(PACK, {})   # comments that the app's edition has on another line than the words they open with
 
 
 def stands(h, p):
@@ -725,7 +764,7 @@ def stands(h, p):
 def at_words(a, A):
     """Berachos: every comment that the file marks on the amud gets its mark once, at the phrase its opening words stand in, on its own line. A mark whose
     comment is marked already goes to a comment of its line that has no mark yet; where there is none, it is left out."""
-    for kind in ('rashi', 'tosafos'):
+    for kind in ('rashi', 'tosafos', 'rashbam'):
         D = dibburim(kind, a); line = lambda n: OWN_LINE.get((kind, a, n), D[n - 1]['l']); used, spare, lab = {}, [], ''
         for ln, s in enumerate(A['d'], 1):
             for j, p in enumerate(s['ph']):
@@ -759,7 +798,7 @@ def at_words(a, A):
                 s['ph'][j][2].append([dib_url(kind, a, n), lab])
 
 
-if PACK in ('berakhot', 'shabbat', 'eruvin'):
+if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim'):
     kinds()
     for a, A in amudim.items(): at_words(a, A)
 
@@ -826,7 +865,7 @@ for ref, fixes in CORR.items():
 if any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
     front = [[(x, *r[1:])] for rs in front for r in rs for x in (r[0].split(' — ') if r[0].startswith('TALMUD BAVLI — ') else [re.sub(r' \(v[\d_]+[A-Z_]*\)$|Zero-Steinsaltz | \(Zero Robotic Source Labels\)| & Single Em-Dash Delimiters', '', r[0]).replace('Nikkud, Expanded', 'Nikkud & Expanded')])]
 if text(front[0]).count('\n') > 5:   # Berachos: the title page is one paragraph, a line to a run; the tags on how the file was made are left off
-    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean[^)]*\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 |312/312 |207/207 ', '', r[0])]]
+    front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean[^)]*\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 |312/312 |207/207 |240/240 ', '', r[0])]]
 ft = [text(r).strip() for r in front]
 if not BANDED: edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
 def rows(head):
