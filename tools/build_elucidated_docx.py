@@ -118,11 +118,20 @@ def dibburim(kind, amud):
 SAME = {('tosafos', 'meilah', '16b:6:1'): 5, ('tosafos', 'chullin', '113a:13:1'): 5, ('tosafos', 'chullin', '121b:2:2'): 2}   # a dibbur that the app's edition has under the ref of another line: its number
 
 
+_mk = ROOT / 'tools/etb_tamid_marks.json'
+MARKS = json.loads(_mk.read_text()) if PACK == 'tamid' and not any('sefaria.org/Mefaresh_on' in u for u in rels('word/_rels/document.xml.rels').values()) else None
+seen = collections.Counter()
+
+
 def own(url):
     """An app link as this app writes it: the masechta's name (bechoros), and a dibbur given by its line (1:2 or 47a-1-2) as its number on the amud."""
     m = url and re.search(r'(?:sefaria\.org/(Mefaresh|Commentary_of_the_Rosh)_on_Tamid\.|#/(?:rashi|rosh|tosafos|mefaresh)/(mefaresh|rosh)-tamid/)(\d+[ab])[./]([\d.]+)$', url)
     if m:   # Tamid: the Mefaresh and the Rosh, given as Sefaria's refs or as the app's
         kind, a, q = 'rosh' if 'osh' in (m.group(1) or m.group(2)) else 'rashi', m.group(3), m.group(4).split('.'); D = dibburim(kind, a)
+        if MARKS and '#/mefaresh/' in url:   # the newer file (v2.2) wrote Sefaria's "26a.1.2" as "26a/1", the line alone: which comment of the line each link means, in the file's order, from the file before it
+            g, n = MARKS[a][seen[a]]; seen[a] += 1
+            if [str(g)] != q: sys.exit(f'{url}: not the link that tools/etb_tamid_marks.json has here')
+            q = [str(n)]
         if kind == 'rosh': n = int(q[0]) if q[1:] in ([], ['1']) else 0   # Sefaria counts the Rosh through the amud
         elif m.group(1) and len(q) == 2: n = next((i for i, d in enumerate(D, 1) if d['r'].endswith(f' {a}:{q[0]}:{q[1]}')), 0)
         else: n = int(q[0]) if len(q) == 1 else 0
