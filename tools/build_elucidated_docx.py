@@ -36,7 +36,7 @@ DRY = '--dry' in sys.argv
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import narrow_links as NL
-for _a, _p in {'Bechorot': 'bekhorot', 'Arakin': 'arakhin'}.items(): NL.PACK.setdefault(_a, _p)
+for _a, _p in {'Bechorot': 'bekhorot', 'Bechoros': 'bekhorot', 'Arakin': 'arakhin', 'Kesubot': 'ketubot'}.items(): NL.PACK.setdefault(_a, _p)
 TOC = json.loads((ROOT / 'data/toc.json').read_text())
 BOOK = next(b for b in TOC if b['p'] == PACK and b['k'] == 'bavli')
 TITLE = {b['p']: b['t'] for b in TOC if b['k'] == 'bavli'}
@@ -69,7 +69,7 @@ def runs(par, rl):
     for m in re.finditer(r'<w:hyperlink([^>]*)>|(</w:hyperlink>)|<w:r[ >](.*?)</w:r>', par, re.S):
         if m.group(2): url = None; continue
         if m.group(3) is None:
-            i = re.search(r'r:id="([^"]+)"', m.group(1)); url = rl.get(i.group(1), '') if i else ''; continue
+            i = re.search(r'r:id="([^"]+)"', m.group(1)); url = own(rl.get(i.group(1), '')) if i else ''; continue
         g = m.group(3); pr = re.search(r'<w:rPr>(.*?)</w:rPr>', g, re.S); pr = pr.group(1) if pr else ''
         st = ('b' if re.search(r'<w:b(?: w:val="(?:1|true)")?/>', pr) else '') + ('i' if re.search(r'<w:i(?: w:val="(?:1|true)")?/>', pr) else '')
         t = ''
@@ -79,6 +79,23 @@ def runs(par, rl):
             else: t += '\n' if 'br' in q.group(0) else ' '
         if t: out.append((t, st, url, None))
     return out
+
+
+@functools.lru_cache(None)
+def dibburim(kind, amud):
+    f = ROOT / f"data/tos/{'rashi' if kind == 'rashi' else 'tos'}-{PACK}/{amud}.json.gz"
+    return readgz(f)['d'] if f.exists() else []
+
+
+def own(url):
+    """An app link as this app writes it: the masechta's name (bechoros), and a dibbur given by its line (1:2 or 47a-1-2) as its number on the amud."""
+    m = url and re.search(r'#/(t|rashi|tosafos)/(rashi-|tos-)?([\w-]+?)/(\d+[ab])(?:/(.+))?$', url)
+    if not m: return url
+    k, pre, p, a, n = m.groups(); p = NL.PACK.get(p.title(), p); q = n or ''
+    if k != 't' and re.search('[:-]', q):
+        q = q.replace('-', ':'); q = q if q.startswith(a) else f'{a}:{q}'
+        q = str(next((i for i, d in enumerate(dibburim(k, a), 1) if d['r'].endswith(' ' + q)), 0) or sys.exit(f'no such dibbur: {url}')); stats['link by line and dibbur, read as its number'] += 1
+    return url[:m.start()] + f"#/{k}/{pre or ''}{p}/{a}" + (f'/{q}' if q else '')
 
 
 text = lambda rs: ''.join(r[0] for r in rs)
@@ -124,11 +141,12 @@ def target(url, txt=''):
     if x and w in x['w']:
         if a and w != 'bh' and a not in anchors(w, sec, n): stats['se’if not in its siman: opens the siman'] += 1; log.append(('seif', h, txt)); return f'#/read/{sec}/{w}/{n}'
         return h
-    base = {'ah': 'Arukh HaShulchan, ' + SEC_AH.get(sec, ''), 'harav': 'Shulchan Arukh HaRav, ' + SEC_HR.get(sec, ''), 'tur': 'Tur, ' + SEC_AH.get(sec, '')}.get(w)
+    base = {'ah': 'Arukh HaShulchan, ' + SEC_AH.get(sec, ''), 'harav': 'Shulchan Arukh HaRav, ' + SEC_HR.get(sec, ''), 'tur': 'Tur, ' + SEC_AH.get(sec, ''),
+            'kh': 'Kaf HaChayim on Shulchan Arukh, ' + {'oc': 'Orach Chayim', 'yd': "Yoreh De'ah"}.get(sec, '')}.get(w)
     if not base or not n.isdigit() or int(n) in NOWHERE.get((w, sec), ()): stats['link to a siman that does not exist: words kept'] += 1; log.append(('nowhere', h, txt)); return ''
-    r = f'{base} {n}' + (':' + a[1:] if a[:1] == 's' else '')
+    r = f'{base} {n}' + (':' + a[1:] if a[:1] == ('o' if w == 'kh' else 's') else '')
     stats['siman not in the library: opens Sefaria'] += 1; log.append(('sefaria', h, txt))
-    return f"r:{r}|https://www.sefaria.org/{base.replace(' ', '_')}.{n}" + ('.' + a[1:] if a[:1] == 's' else '')
+    return f"r:{r}|https://www.sefaria.org/{base.replace(' ', '_')}.{n}" + ('.' + a[1:] if a[:1] == ('o' if w == 'kh' else 's') else '')
 
 
 def a_html(txt, t):
@@ -141,12 +159,6 @@ def a_html(txt, t):
 
 
 # ---------- the [Rashi] / [Tosafos] links: each to the dibbur its label names on its Gemara line ----------
-@functools.lru_cache(None)
-def dibburim(kind, amud):
-    f = ROOT / f"data/tos/{'rashi' if kind == 'rashi' else 'tos'}-{PACK}/{amud}.json.gz"
-    return readgz(f)['d'] if f.exists() else []
-
-
 _H = dict(zip('בגדזחטכךלמםנןספףצץקרשת', 'bgdzhtkklmmnnsppzzkrst'))
 hskel = lambda h: ''.join(_H.get(c, '') for c in NIK.sub('', h)).replace('b', '')
 
@@ -350,6 +362,8 @@ for a, A in amudim.items():
         for p in s['ph']:
             for l in p[2]:
                 m = re.search(r'#/(rashi|tosafos)/[\w-]+/(\d+[ab])/(\d+)$', l[0])
+                if m and not s['m'] and 1 <= int(m.group(3)) <= len(dibburim(m.group(1), m.group(2))):   # a line with no row of links: the mark's own number
+                    q[l[0]].append(int(m.group(3))); stats['mark with no row of links under it: kept'] += 1; log.append(('mark alone', f'{a}:{ln}', l[0]))
                 if not m or not q[l[0]]: sys.exit(f'{a}:{ln}: a mark with no label below: {l}')
                 n = q[l[0]].pop(0) if len(q[l[0]]) > 1 else q[l[0]][0]
                 l[:] = [0 if m.group(1) == 'rashi' else 1, m.group(2), n, l[1]]
