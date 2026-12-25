@@ -614,7 +614,7 @@ def roadmap():
 HILCHOS = {'Shemittah': 'Sabbatical Year and the Jubilee', "Tum'as Meis": 'Defilement by a Corpse', 'Tumas Tzaraas': 'Defilement by Leprosy', 'Kilayim': 'Diverse Species', 'Yom Tov': 'Rest on a Holiday', 'Shabbos': 'Sabbath',
            'Aveilus': 'Mourning', 'Aveil': 'Mourning', "Bi'as Mikdash": 'Admission into the Sanctuary', "Bi'as HaMikdash": 'Admission into the Sanctuary', 'Mamrim': 'Rebels', 'Shekalim': 'Sheqel Dues', 'Beis HaBechirah': 'The Chosen Temple', 'Tumas Ochlin': 'Defilement of Foods',
            'Sanhedrin': 'The Sanhedrin and the Penalties within Their Jurisdiction', 'Lulav': 'Shofar, Sukkah and Lulav', "Temidin U'Musafin": 'Daily Offerings and Additional Offerings', 'Megillah': 'Scroll of Esther and Hanukkah', "Isurei HaMizbe'ach": 'Things Forbidden on the Altar',
-           'Keilim': 'Vessels', "Ma'aseh HaKorbanos": 'Sacrificial Procedure', 'Nezirus': 'Nazariteship'}
+           'Keilim': 'Vessels', 'Korban Pesach': 'Paschal Offering', 'Klei HaMikdash': 'Vessels of the Sanctuary and Those Who Serve Therein', "Ma'aseh HaKorbanos": 'Sacrificial Procedure', 'Nezirus': 'Nazariteship'}
 def places(t):
     """Moed Katan: the places in the poskim under a line are words with no links: each opens its place in the library, the Rambam's in the library's Mishneh Torah -> [[words, url]...]"""
     out, book, depth, cut = [], None, 0, 0; parts = []
@@ -623,17 +623,20 @@ def places(t):
         if c == ';' or c == ',' and re.match(r', \d+(?::\d|[ ,;.(]|$)', t[k:]) and re.search(r'\d[^A-Za-z]*(?:\([^)]*\))?$', t[cut:k]) and ':' in t[cut:k]:
             if not depth: parts.append(t[cut:k + 1]); cut = k + 1
     parts.append(t[cut:])
-    SEC = {'Orach Chaim': 'oc', 'OC': 'oc', "Yoreh De'ah": 'yd', 'YD': 'yd', 'Even HaEzer': 'eh', 'EH': 'eh', 'Choshen Mishpat': 'cm', 'CM': 'cm'}; siman = None
+    SEC = {'Orach Chaim': 'oc', 'OC': 'oc', "Yoreh De'ah": 'yd', 'YD': 'yd', 'Even HaEzer': 'eh', 'EH': 'eh', 'Choshen Mishpat': 'cm', 'CM': 'cm'}; siman = sec = None   # the last place given with its se'if: (book, section, siman, se'if)
     for x in parts:
         x = x.strip(); m = None
-        for m in re.finditer(r"(Shulchan Aruch|Mishnah Berurah|Aruch HaShulchan)|(" + '|'.join(SEC) + r")\b|Hilchos (" + '|'.join(re.escape(h) for h in sorted([*HILCHOS, "Tumas Tzara'as", "Tum'as Tzara'as"], key=len, reverse=True)) + r")|((?:Berachos|Shabbos|Chagigah|Sotah|Gittin|Menachos|Kiddushin|Yoma|Sanhedrin|Megillah|Bava Basra|Eiruvin|Ta'anis|Kesubos|Yevamos|Avodah Zarah) \d+[ab])|(?<![\d:])(\d+)(?::(\d+))?(?![ab])|(Siman )", x):
+        for m in re.finditer(r"(Shulchan Aruch|Mishnah Berurah|Aruch HaShulchan)|(" + '|'.join(SEC) + r")\b|Hilchos (" + '|'.join(re.escape(h) for h in sorted([*HILCHOS, "Tumas Tzara'as", "Tum'as Tzara'as"], key=len, reverse=True)) + r")|((?:Berachos|Shabbos|Chagigah|Sotah|Gittin|Menachos|Kiddushin|Yoma|Sanhedrin|Megillah|Bava Basra|Eiruvin|Ta'anis|Kesubos|Yevamos|Avodah Zarah) \d+[ab])|(?<![\d:])(\d+)(?::(\d+))?(?![ab])|(Siman )|(Turei Zahav (?=\d))", x):
             if m[1]: book = {'S': 'sa', 'M': 'mb', 'A': 'ah'}[m[1][0]]; sec = 'oc' if book == 'mb' else None
             elif m[2]: sec = SEC[m[2]]; book = book if book in ('sa', 'mb', 'ah') else 'sa'
             elif m[3]: book = 'Mishneh Torah, ' + HILCHOS[re.sub("^Tum'?as Tzara'?as$", 'Tumas Tzaraas', m[3])]
+            elif m[8]: book = 'Turei Zahav on Shulchan Arukh, ' + {'oc': 'Orach Chayim', 'yd': "Yoreh De'ah"}[sec]   # the library does not have it: Sefaria's
             elif m[4]:
                 mas, d = m[4].rsplit(' ', 1); u = f'#/t/{next(b["p"] for b in TOC if b["n"] == {"Eiruvin": "Eruvin"}.get(mas, mas) and b["k"] == "bavli")}/{d}'; break
             elif m[5] and book:
                 n, f = m[5], m[6]
+                if not f and m.start() == 0 and siman and siman[:2] == (book, sec) and (f'{"k" if book == "mb" else "s"}{n}' in anchors(book, sec, siman[2]) if len(book) == 2 else int(n) > int(siman[3])): n, f = siman[2], n   # "334:1; 14", "9:11, 14-15": another se'if of the same siman
+                siman = (book, sec, n, f) if f else None
                 if len(book) > 2: u = f'r:{book} {n}' + (f':{f}' if f else '') + '|https://www.sefaria.org/' + book.replace(' ', '_') + f'.{n}' + (f'.{f}' if f else '')
                 else: u = target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/{sec}/{book}/{n}' + (f'/{"k" if book == "mb" else "s"}{f}' if f else ''), x)
                 break
@@ -643,6 +646,9 @@ def places(t):
         if not u and out and not out[-1][1]: out[-1][0] += ' ' + x   # words with no place to open stay one piece
         else: out.append([x, u or 0])
     return [[x.rstrip(';,'), u] for x, u in out]
+
+
+CORR = json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {})   # see "corrections" below
 
 
 def inline():
@@ -684,6 +690,9 @@ def inline():
             for r in rs:
                 if r[0].strip(' |'):
                     k, x = re.fullmatch(r'(Rashi|Tosafos|Halachah): (.*)', r[0].strip()).groups()
+                    for old, new in CORR.get(f'{a}:{len(A["d"])}r', []) if k == 'Halachah' else []:   # places that Akiva approved: corrected before each is opened
+                        if x.count(old) != 1 and new not in x: sys.exit(f'correction {a}:{len(A["d"])}r: the file no longer has "{old}" once; see tools/etb_corrections.json')
+                        x = x.replace(old, new) if x.count(old) == 1 else x; stats['places under a line corrected'] += 1
                     if k == 'Halachah': cur['m'] = [[k, places(x)]]
                     else: cur['b'].append([k, EM(x)])
             continue
@@ -753,7 +762,7 @@ for i, rs in enumerate([] if BANDED else PARS):
     cur['b'].append(labelled(i, rs))
 
 # corrections of the file's Hebrew that Akiva approved (tools/etb_corrections.json: {pack: {"53a:7": [[as the file has it, corrected (, the same two of its English)]]}}; "|" in both starts a new phrase);
-# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is; "59b:rm", "82b:bg" and "77b:mk" are the roadmap, the background and the maskana of an amud, "8b:hl" its halachah, "74b:1e" the English of a line, "56a:5b" a line's boxes, "13b:8t" its title, "138b:4k" its label (Mishnah or Gemara) and "20b:n857" a footnote: [as the file has it, corrected];
+# a line that has neither the one nor the other stops the build; a file that is already corrected passes as it is; "59b:rm", "82b:bg" and "77b:mk" are the roadmap, the background and the maskana of an amud, "8b:hl" its halachah, "74b:1e" the English of a line, "56a:5b" a line's boxes, "13b:8t" its title, "13b:8r" its places in the poskim (Moed Katan), "24a:lk" the buttons under a digest, "138b:4k" its label (Mishnah or Gemara) and "20b:n857" a footnote: [as the file has it, corrected];
 # "19a:all" the whole amud: [as the file has it, corrected, how many times]; "13b:pk" a perek's heading: the line where it belongs
 def fix_box(b, old, new):   # the same box with the words replaced, wherever in it they stand
     return b.replace(old, new) if isinstance(b, str) else type(b)(fix_box(x, old, new) for x in b) if isinstance(b, (list, tuple)) else b
@@ -772,9 +781,15 @@ def corrected(ref, at, n, old, new):   # the words stand once in at[n], as they 
     if not k and new and t.count(q(new)): stats['correction already in the file'] += 1; return
     if k != 1: sys.exit(f'correction {ref}: the file no longer has "{old}" once; see tools/etb_corrections.json')
     at[n] = fix_box(at[n], old, new); stats['roadmap, background, note or English corrected'] += 1
-CORR = json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {})
 for ref, fixes in CORR.items():
     a, n = ref.split(':')
+    if n[-1] == 'r': continue   # the places under a line: done where they are read, in inline()
+    if n == 'lk':   # the buttons under the digest: "MB OC 547" now "MB OC 548", or "" for one whose siman the digest no longer names
+        for old, new in fixes:
+            ls = amudim[a]['hl'][1][0][3]; k = next((k for k, l in enumerate(ls) if l[0] == old), None)
+            if k is None: sys.exit(f'correction {ref}: no button "{old}"; see tools/etb_corrections.json')
+            w, sec, si = new.split() if new else ('', '', ''); ls[k:k + 1] = [[new, target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/{sec.lower()}/{dict(MB="mb", AHS="ah")[w]}/{si}')]] if new else []; stats['buttons under a digest corrected'] += 1
+        continue
     if n[0] == 'n' or n == 'all': continue   # a footnote or the whole amud: below, once the notes are in
     if n == 'pk':   # a perek that begins in the middle of the amud before: its heading goes to the line where it begins
         b, i = fixes.split(':'); s = amudim[b]['d'][int(i) - 1]
