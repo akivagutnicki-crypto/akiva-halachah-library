@@ -27,6 +27,8 @@ a line, each amud closes with its maskana and one digest of halachah whose links
 [Rashi] / [Tosafos] links, right or a line off in their numbers, mostly stand at another phrase than their comment's: at_words() sets each at its words. Shabbos, Eruvin and Pesachim have the same layout; in the last
 perek of Pesachim the marks are the Rashbam's, and the digests of Korban Pesach name the Rambam, by which heatid() finds the siman of the Aruch HaShulchan HeAtid. Sukkah too; its lines are
 headed "Segment 1" alone, so they have no title. Beitzah, Rosh Hashanah and Taanis too, with titles.
+Megillah, a fourth layout: the first one's parts at every line, with a Sefaria link in each line's heading, bare headings in capitals over the amud's background,
+roadmap, maskana and halachah, and rows of links by number alone; most marks stand at the end of their line: inline() reads it, at_words() sets each mark at its words.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -607,12 +609,59 @@ def roadmap():
     return front, amudim
 
 
-BANDED = any(re.match(r"MESECHTA [\w' ]+ — DAF ", text(rs)) for rs in PARS)
+def inline():
+    """The fourth layout (Megillah): every line has its concept background, its shakla v'tarya, the text, its elucidation and a row of its Rashi and Tosafos, with the headings of the amud in capitals -> (the paragraphs before the first amud, the amudim)."""
+    front, amudim, A, cur, pend, step = [], {}, None, None, None, 4
+    HEAD = ['Concept Background', "Shakla v'Tarya", None, 'Elucidation & Meforshim Flow']; NUM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+    box = lambda i, rs, lab: [lab, '<br>'.join(EM(''.join(r[0] if not r[1] and not r[2] and not r[3] else bad(i, 'inside a note') for r in rs)).strip().split('\n'))]
+    for i, rs in enumerate(PARS):
+        t = text(rs).strip()
+        if not t: continue
+        m = re.fullmatch(r'Perek ([IVX]+) — (.*?)\s+\|\s+(פֶּרֶק .*?)\s+\((Daf .*)\)', t)
+        if m: pend = [f'Perek {NUM.index(m.group(1))} — {m.group(2)}', m.group(3)]; front.append([pend[0], pend[1], m.group(4)]); continue
+        m = re.match(r'Mesechta [\w\' ]+ — Daf (\d+[ab]) \(Amud \w+\)\s+\|\s+(דַּף [^\[]*?)\s*\[', t)
+        if m:
+            a = m.group(1); ls = [r for r in rs if r[2]]
+            if a in amudim or cur and step < 4 or [APP.match(r[2]).group(1) for r in ls if APP.match(r[2])] != [f'#/t/{PACK}/{a}']: bad(i, 'an amud’s heading')
+            A = amudim[a] = {'p': PACK, 'a': a, 'he': m.group(2), 'x': [[r[0].strip().strip('[]'), r[2]] for r in ls if not APP.match(r[2])], 'd': [], 'notes': {}}; cur, step = None, 4
+            if pend: A['pk'], pend = pend, None
+            continue
+        if A is None: front.append(rs); continue
+        a = A['a']; k = rs[0][0].strip().rstrip(':')
+        if k == 'DAF BACKGROUND & OVERVIEW' and 'bg' not in A: A['bg'] = box(i, rs[1:], f'Daf {a} Background & Overview'); continue
+        if k == "SHAKLA V'TARYA ROADMAP" and 'bg' in A and 'rm' not in A and not A['d']: A['rm'] = road_box(i, a, [(f"SHAKLA V'TARYA ROADMAP — DAF {a}", *rs[0][1:])] + rs[1:]); continue
+        m = re.match(r'\[(\d+[ab]):(\d+)\] (MISHNAH|GEMARA): (.*?)\s*\[Sefaria \d+[ab]:\d+\]$', t)
+        if m and rs[0][1] == 'b':
+            ls = [r[2] for r in rs if r[2]]
+            if m.group(1) != a or int(m.group(2)) != len(A['d']) + 1 or 'mk' in A or 'rm' not in A or step < 4 or len(ls) != 1 or not ls[0].endswith(f'.{a}.{m.group(2)}'): bad(i, 'segment out of order')
+            cur = {'k': m.group(3), 't': m.group(4), 'b': [], 'ph': [], 'fn': None, 'm': []}; A['d'].append(cur); step = 0
+            if pend: cur['pk'], pend = pend, None   # a perek that begins in the middle of the amud
+            continue
+        if k == 'BOTTOM-LINE MASKANA & QUICK SUMMARY' and step == 4 and 'mk' not in A: A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', box(i, rs[1:], 'Maskana'), []]; cur = None; continue
+        if k == "HALACHAH L'MA'ASEH" and 'mk' in A and 'hl' not in A:
+            j = next((j for j, r in enumerate(rs) if '[Akiva Library:' in r[0]), len(rs))
+            if any(r[0].strip(' ]|·') and not r[2] or r[3] for r in rs[j + 1:]): bad(i, 'text among the library links')
+            A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh", [['', '', box(i, rs[1:j], '')[1], [[re.sub(r'^MB (?=\d)', 'Mishnah Berurah ', r[0].strip()), target(r[2].replace('/#/mb/', '/#/read/oc/mb/'), r[0].strip())] for r in rs[j:] if r[2]]]]]; continue
+        if cur is None or pend: bad(i, 'outside every part')
+        if step == 4:
+            if cur['m'] or not ROW.match(t): bad(i, 'after the line’s notes')
+            cur['m'] = row(i, rs); continue
+        if HEAD[step] is None: cur['ph'], cur['fn'] = phrases(i, [r for r in rs if r[0].strip() or r[3]]); cur['b'].append(0)
+        else:
+            if not k.startswith(HEAD[step]): bad(i, f'expected {HEAD[step]}')
+            cur['b'].append(box(i, rs[1:], k))
+        step += 1
+    if step < 4 or pend: bad(len(PARS) - 1, 'the file ends in the middle of a line')
+    return front, amudim
+
+
+INLINE = any(re.match(r'Mesechta .* — Daf \d+[ab] \(Amud ', text(rs)) for rs in PARS)
+BANDED = INLINE or any(re.match(r"MESECHTA [\w' ]+ — DAF ", text(rs)) for rs in PARS)
 ROADMAP = BANDED and any(text(rs).startswith("SHAKLA V'TARYA ROADMAP — DAF ") for rs in PARS) and not any(text(rs).startswith(('Elucidation', "Shakla v'Tarya:")) for rs in PARS)   # the third layout; the others can have a roadmap at each amud too
 # amudim on which the file's numbers run one ahead of the app's from this number on (it counts a Rashi that the app's edition does not have there)
 AHEAD = {('niddah', 'rashi', '21a'): 5, ('niddah', 'rashi', '31b'): 25, ('niddah', 'rashi', '48a'): 11, ('niddah', 'rashi', '54b'): 9, ('niddah', 'rashi', '64b'): 6}
 front, amudim, A, cur, state, pend = [], {}, None, None, '', None
-if BANDED: front, amudim = roadmap() if ROADMAP else banded()
+if BANDED: front, amudim = inline() if INLINE else roadmap() if ROADMAP else banded()
 for i, rs in enumerate([] if BANDED else PARS):
     t = text(rs).strip()
     if not t: continue
@@ -766,7 +815,8 @@ OWN_LINE = {'berakhot': {('tosafos', '20b', 1): 5, ('tosafos', '50a', 2): 18, ('
             'pesachim': {('rashi', '14a', 11): 7, ('rashi', '24a', 5): 4, ('rashi', '27a', 16): 9, ('rashi', '32b', 2): 3, ('rashi', '36b', 9): 11, ('rashi', '43a', 14): 14, ('rashi', '51a', 4): 2, ('rashi', '59a', 10): 9, ('rashi', '63b', 14): 10, ('rashi', '66b', 18): 11, ('rashi', '72a', 8): 5, ('rashi', '73a', 10): 6, ('rashi', '76a', 9): 6, ('rashi', '76b', 9): 6, ('rashi', '77b', 10): 8, ('rashi', '82a', 18): 12, ('rashi', '89b', 3): 3, ('rashi', '90b', 13): 15, ('rashi', '92b', 12): 7, ('rashi', '96b', 17): 11, ('tosafos', '41b', 3): 5, ('tosafos', '42a', 1): 2, ('tosafos', '44b', 5): 16, ('tosafos', '78a', 2): 3, ('tosafos', '87a', 1): 3, ('rashbam', '101a', 2): 3, ('rashbam', '110a', 14): 8, ('rashbam', '111b', 12): 3, ('rashbam', '112a', 10): 9, ('rashbam', '117b', 4): 4, ('rashi', '97a', 4): 3, ('rashi', '97a', 10): 6, ('tosafos', '45a', 2): 3, ('tosafos', '45a', 4): 7, ('rashbam', '110b', 7): 3, ('rashbam', '110b', 22): 12},
             'sukkah': {('rashi', '16b', 11): 6, ('rashi', '27a', 9): 9, ('tosafos', '44a', 4): 11},
             'rosh-hashanah': {('rashi', '6a', 1): 2, ('rashi', '12b', 2): 2, ('rashi', '13a', 4): 3, ('rashi', '16a', 24): 10, ('rashi', '20a', 34): 17},
-            'taanit': {('rashi', '20b', 13): 14}}.get(PACK, {})   # comments that the app's edition has on another line than the words they open with
+            'taanit': {('rashi', '20b', 13): 14},
+            'megillah': {('rashi', '7b', 2): 3}}.get(PACK, {})   # comments that the app's edition has on another line than the words they open with
 
 
 def stands(h, p):
@@ -817,9 +867,15 @@ def at_words(a, A):
                 s['ph'][j][2].append([dib_url(kind, a, n), lab])
 
 
-if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit'):
-    kinds()
+if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit', 'megillah'):
+    if not INLINE: kinds()   # Megillah's headings name each line Mishnah or Gemara
     for a, A in amudim.items(): at_words(a, A)
+    if INLINE:   # the row under a line lists the marks as they now stand in it
+        for a, A in amudim.items():
+            for s in A['d']:
+                was = {dib_of(l[1]) for _, ls in s['m'] for l in ls}; marks = [l[0] for p in s['ph'] for l in p[2]]
+                s['m'] = [[K, [[f'{K} {a}:{dib_of(u)[2]}', u] for u in sorted({u for u in marks if dib_of(u)[0] == kind}, key=lambda u: dib_of(u)[2])]] for kind, K in (('rashi', 'Rashi'), ('tosafos', 'Tosafos')) if any(dib_of(u)[0] == kind for u in marks)]
+                stats['rows of links that changed with the marks'] += was != {dib_of(u) for u in marks}
 
 if ROADMAP and any(APP.match(l[0]) and APP.match(l[0]).group(1) == f'#/rashi/{PACK}/{a}' for a, A in amudim.items() for s in A['d'] for p in s['ph'] for l in p[2]):
     for a, A in amudim.items():
@@ -881,11 +937,11 @@ for ref, fixes in CORR.items():
         for x in fixes: everywhere(ref, a, *x)
 
 # ---------- the title page and the contents tables ----------
-if any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
+if not INLINE and any(len(rs) > 1 and 'TALMUD BAVLI — MESECHTA' in text(rs) for rs in front):   # Zevachim: each run of the title page is a line of it; the file's version tag and notes on how it was made are left off
     front = [[(x, *r[1:])] for rs in front for r in rs for x in (r[0].split(' — ') if r[0].startswith('TALMUD BAVLI — ') else [re.sub(r' \(v[\d_]+[A-Z_]*\)$|Zero-Steinsaltz | \(Zero Robotic Source Labels\)| & Single Em-Dash Delimiters', '', r[0]).replace('Nikkud, Expanded', 'Nikkud & Expanded')])]
-if text(front[0]).count('\n') > 5:   # Berachos: the title page is one paragraph, a line to a run; the tags on how the file was made are left off
+if not INLINE and text(front[0]).count('\n') > 5:   # Berachos: the title page is one paragraph, a line to a run; the tags on how the file was made are left off
     front[:1] = [[(x.strip(), *r[1:])] for r in front[0] for x in [re.sub(r'COMPLETE UNIFIED MASTER EDITION · | \(v2\.2 Gold Clean[^)]*\)| \(hebrew-interlinear-v2\)|Zero-Steinsaltz |125/125 |312/312 |207/207 |240/240 |110/110 |78/78 |67/67 |59/59 ', '', r[0])]]
-ft = [text(r).strip() for r in front]
+ft = [text(r).strip() for r in front] if not INLINE else []
 if not BANDED: edition = {'title': next(t for t in ft if LAT.match(t) and 'Talmud Bavli' in t), 'he': ft[0], 'sub': ft[2], 'about': [x for x in ft[3].split('\n')]}
 def rows(head):
     c0 = ft.index(head[0]); w = len(head); out = []
@@ -894,7 +950,11 @@ def rows(head):
         if not re.match(r'(Perek|Section) ', ft[k]): break
         out.append(ft[k:k + w - 1])
     return out
-if BANDED:
+if INLINE:
+    ft = [text(rs).strip() for rs in front if isinstance(rs[0], tuple)]; pk = [x for x in front if isinstance(x[0], str)]
+    if len(ft) != 4 or not pk: sys.exit(f'the title page: {ft}')
+    edition = {'title': 'Talmud Bavli: ' + ' '.join(w.capitalize() for w in re.sub(r' \(.*', '', ft[1].split(' — ')[1]).split()), 'he': ft[0], 'sub': ft[2].split(' • ', 1)[1], 'about': [ft[2].split(' • ', 1)[0]] + ft[3].split(' • '), 'perakim': pk, 'sections': []}
+elif BANDED:
     ft = [x for x in ft if x]; h, e = ft.index('Perek'), next(k for k, x in enumerate(ft) if x.startswith('MESECHTA '))
     edition = {'title': ' '.join(w.capitalize() for w in f'{ft[e - 1]}: {ft[e]}'.split()), 'he': ' — '.join(x for x in ft[:e] if HEB.match(x) and x[0] in 'תמ'), 'sub': next(x for x in ft if x.startswith('Daf ')),
                'about': [ft[e + 1]] + [x[1:].strip() if x[0] == '•' else x for x in ft[:h] if x[0] == '•' or x.startswith(('Note: ', 'Complete Rashi', 'Complete Mefaresh'))]}
