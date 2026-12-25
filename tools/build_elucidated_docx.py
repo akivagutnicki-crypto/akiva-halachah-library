@@ -864,7 +864,7 @@ def at_words(a, A):
             for n, j in zip(on, at):
                 was = used[n]; f = stands(D[n - 1]['h'], s['ph'][j][0]); stats[f'{kind} mark ' + ('where the file has it' if was == (ln, j) else 'moved to its words, on its line' if was[0] == ln else 'moved to its words, from another line')] += 1
                 if f < .55: log.append(('words not found', f'{a}:{ln}', kind, n, D[n - 1]['h'], s['ph'][j][0], round(f, 2)))
-                s['ph'][j][2].append([dib_url(kind, a, n), lab])
+                s['ph'][j][2].append([dib_url(kind, a, n), re.sub(r'\d+$', str(n), lab)])   # "Rashi 13": by its own number
 
 
 if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit', 'megillah'):
