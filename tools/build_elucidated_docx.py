@@ -992,6 +992,7 @@ if YER:   # its marks are the comments of the Korban HaEdah and the Penei Moshe 
     MK = ROOT / 'tools/etb_shekalim_marks.json'; MK = json.loads(MK.read_text()) if MK.exists() else {}   # {"1:1:1": {"KE": [the phrase (from 1) of each comment], "PM": [...]}}: the words that each comment is on
     all_y = [f'{h.replace("-", ":")}:{k}' for h in BOOK['ch'] for k in range(1, len(readgz(ROOT / f'data/texts/{PACK}/{h}.json.gz')['s']) + 1)]
     if [s['y'] for A in amudim.values() for s in A['d']] != all_y: sys.exit('the lines are not those of the Yerushalmi, in order')
+    at_y = {s['y']: s for A in amudim.values() for s in A['d']}; put = []
     for a, A in amudim.items():
         for ln, s in enumerate(A['d'], 1):
             marks = [l for p in s['ph'] for l in p[2]]; seen_ = collections.Counter()
@@ -1002,11 +1003,12 @@ if YER:   # its marks are the comments of the Korban HaEdah and the Penei Moshe 
                 l[:] = [4 if w == 'KE' else 5, s['y'], f'{r}:{k}', f'{w} {k}']; stats[w + ' marks'] += 1
             to = MK.get(s['y'])
             if to and s['ph']:
-                if {w: len(v) for w, v in to.items() if v} != dict(seen_) or any(not 1 <= x <= len(s['ph']) for v in to.values() for x in v): sys.exit(f'{a}:{ln}: tools/etb_shekalim_marks.json has other marks: {to} {dict(seen_)}')
+                if {w: len(v) for w, v in to.items() if v} != dict(seen_) or any(not 1 <= p <= len(at_y[y]['ph']) for v in to.values() for x in v for y, p in [x if isinstance(x, list) else (s['y'], x)]): sys.exit(f'{a}:{ln}: tools/etb_shekalim_marks.json has other marks: {to} {dict(seen_)}')
                 for p in s['ph']: p[2] = []
-                for l in marks: s['ph'][to[l[3][:2]][int(l[3][3:]) - 1] - 1][2].append(l)
+                for l in marks: x = to[l[3][:2]][int(l[3][3:]) - 1]; put.append((*(x if isinstance(x, list) else (s['y'], x)), l))   # [another line, its phrase]: a comment that Sefaria has under the line beside its own
                 stats['marks set at their words'] += len(marks)
             if s['fn']: A['notes'][s['fn']] = note_html(FOOT[s['fn']], a, ln); stats['notes'] += 1
+    for y, p, l in put: at_y[y]['ph'][p - 1][2].append(l)
 LINES = json.loads((ROOT / 'tools/etb_lines.json').read_text()).get(PACK, {})   # {"2a:4": {"Horayot 8a": 14}}: the line that a link to a whole daf means, read in the Gemara there
 for a, A in amudim.items() if not YER else ():
     if [len(A['d'])] != [len(NL.gemara(PACK, a))]: sys.exit(f'{a}: {len(A["d"])} segments, the Gemara has {len(NL.gemara(PACK, a))} lines')
