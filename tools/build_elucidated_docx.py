@@ -29,7 +29,7 @@ perek of Pesachim the marks are the Rashbam's, and the digests of Korban Pesach 
 headed "Segment 1" alone, so they have no title. Beitzah, Rosh Hashanah and Taanis too, with titles.
 Megillah, a fourth layout: the first one's parts at every line, with a Sefaria link in each line's heading, bare headings in capitals over the amud's background,
 roadmap, maskana and halachah, and rows of links by number alone; most marks stand at the end of their line: inline() reads it, at_words() sets each mark at its words.
-Moed Katan, Chagigah and Yevamos are set out like it, with "[MISHNAH]  2a:1 — Title" over a line and, under it, a row of words with no links: what Rashi and Tosafos say on the line (boxes of their own after
+Moed Katan, Chagigah, Yevamos and (once as_yevamos() has turned its parts into theirs) Kesubos are set out like it, with "[MISHNAH]  2a:1 — Title" over a line and, under it, a row of words with no links: what Rashi and Tosafos say on the line (boxes of their own after
 the elucidation) and its places in the poskim, which places() opens in the library.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
@@ -125,6 +125,7 @@ def dibburim(kind, amud):
     return readgz(f)['d'] if f.exists() else []
 
 
+NONE = {f'112b/{x}' for x in ('2:1', '2:2', '2:3', '2:4', '3:1', '4:1')} if PACK == 'ketubot' else set()   # the last six Rashis of Kesubos: the app's edition (and Sefaria's) lacks them
 SAME = {('tosafos', 'meilah', '16b:6:1'): 5, ('tosafos', 'chullin', '113a:13:1'): 5, ('tosafos', 'chullin', '121b:2:2'): 2}   # a dibbur that the app's edition has under the ref of another line: its number
 
 
@@ -156,6 +157,7 @@ def own(url):
     m = url and re.search(r'#/(t|rashi|tosafos)/(rashi-|rashbam-|tos-|tosaf[ots]+-)?([\w-]+?)/(\d+[ab])(?:/(.+))?$', url)
     if not m: return url
     k, pre, p, a, n = m.groups(); pre = 'tos-' if (pre or '').startswith('tosaf') else pre; p = NL.PACK.get(p.title(), p); q = n or ''
+    if k == 'rashi' and f'{a}/{q}' in NONE: stats['a Rashi that no edition here has: its mark left out'] += 1; log.append(('no such Rashi', url)); return None
     if k != 't' and re.search('[:._-]', q):
         q = re.sub('[._-]', ':', q); q = q if q.startswith(a) else f'{a}:{q}'
         q = str(next((i for i, d in enumerate(dibburim(k, a), 1) if d['r'].endswith(' ' + q)), 0) or SAME.get((k, p, q)) or sys.exit(f'no such dibbur: {url}')); stats['link by line and dibbur, read as its number'] += 1
@@ -627,9 +629,12 @@ HILCHOS.update({'Yibum': 'Levirate Marriage and Release', 'Yibbum': 'Levirate Ma
     "Na'arah Besulah": 'Virgin Maiden', 'Malveh': 'Creditor and Debtor', 'Issurei Mizbeach': 'Things Forbidden on the Altar', 'Gezeilah': 'Robbery and Lost Property', 'Gezelah': 'Robbery and Lost Property', 'Nezirius': 'Nazariteship', "She'ar Avos HaTumah": 'Other Sources of Defilement', 'Temurah': 'Substitution',
     'Chametz': 'Leavened and Unleavened Bread', 'Edus': 'Testimony', 'Metamei Mishkav': 'Those Who Defile Bed or Seat', 'Shofar': 'Shofar, Sukkah and Lulav', 'Avodas Yom HaKippurim': 'Service on the Day of Atonement', 'Zechiyah': 'Ownerless Property and Gifts', 'Shecheinim': 'Neighbors', 'Shevisas Asor': 'Rest on the Tenth of Tishrei',
     'Taanios': 'Fasts', 'Chovel': 'One Who Injures a Person or Property', "To'en": 'Plaintiff and Defendant', 'Nizkei Mamon': 'Damages to Property', 'Shechitah': 'Ritual Slaughter', 'Arachin': 'Appraisals and Devoted Property', 'Bikurim': HILCHOS['Bikkurim'], 'Pesulei HaMukdashim': 'Sacrifices Rendered Unfit', 'Tefillah': 'Prayer and the Priestly Blessing'})
+KES = PACK == 'ketubot'   # forms of a place that Kesubos brought; the masechtos before it keep theirs as they are on the site
+if KES: HILCHOS.update({'Geneivah': 'Theft', "Choveil U'Mazik": 'One Who Injures a Person or Property', 'Rotzeiach': 'Murderer and the Preservation of Life', "She'eilah U'Pikadon": 'Borrowing and Deposit', "To'ein V'Nitan": 'Plaintiff and Defendant',
+    'Shemitah VeYovel': 'Sabbatical Year and the Jubilee', 'Sefer Torah': 'Tefillin, Mezuzah and the Torah Scroll', 'Avos HaTumos': 'Other Sources of Defilement'})
 if YER: HILCHOS.update({'Shevisas Yom Tov': 'Rest on a Holiday', "Chametz U'Matzah": 'Leavened and Unleavened Bread', 'Eruvin': 'Eruvin', "She'ar Avos HaTumah": 'Other Sources of Defilement', 'Avodas Yom HaKippurim': 'Service on the Day of Atonement', 'Nachalos': 'Inheritances',
     'Arachin': 'Appraisals and Devoted Property', "Arakhin V'Charamim": 'Appraisals and Devoted Property', "Issurei Mizbe'ach": 'Things Forbidden on the Altar', 'Temurah': 'Substitution', 'Mechusrei Kapparah': 'Offerings for Those with Incomplete Atonement', 'Tefillah': 'Prayer and the Priestly Blessing', "Tum'as Ochalin": 'Defilement of Foods'})
-MISH = {'Eduyos': 'Eduyot', 'Terumos': 'Terumot', 'Challah': 'Challah', 'Yevamos': 'Yevamot', 'Shabbos': 'Shabbat', 'Menachos': 'Menachot', 'Sotah': 'Sotah', 'Kelim': 'Kelim', 'Middos': 'Middot', 'Taharos': 'Tahorot', 'Taanis': "Ta'anit", 'Tamid': 'Tamid', 'Machshirin': 'Makhshirin'}   # Shekalim: a perek and a mishnah of another masechta
+MISH = {'Eduyos': 'Eduyot', 'Terumos': 'Terumot', 'Challah': 'Challah', 'Yevamos': 'Yevamot', 'Shabbos': 'Shabbat', 'Menachos': 'Menachot', 'Sotah': 'Sotah', 'Kelim': 'Kelim', 'Middos': 'Middot', 'Taharos': 'Tahorot', 'Taanis': "Ta'anit", 'Tamid': 'Tamid', 'Machshirin': 'Makhshirin', 'Demai': 'Demai', 'Tohoros': 'Tahorot'}   # Shekalim: a perek and a mishnah of another masechta
 def yplace(x, was):   # Shekalim's own forms of a place: "Aruch HaShulchan He'Atid, Hilchos Shonos 82", "1 Samuel 4:7", "Middos 1:4", "Yerushalmi Demai 1:3" -> (url, the book for a "14:18" that follows)
     m = re.match(r"Aruch HaShulchan He'Atid, Hilchos Shonos (\d+)(?::(\d+))?", x)
     if m: return target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/shonot/heatid/{m[1]}' + (f'/s{m[2]}' if m[2] else ''), x), None
@@ -639,9 +644,9 @@ def yplace(x, was):   # Shekalim's own forms of a place: "Aruch HaShulchan He'At
     if m: return f"r:{m[1]} {m[2]}:{m[3]}|https://www.sefaria.org/{m[1].replace(' ', '_')}.{m[2]}.{m[3]}", None
     m = re.match('(' + '|'.join(re.escape(b) for b in sorted(set(NL.BOOKS.values()), key=len, reverse=True)) + r') (\d+):(\d+)', x)
     if m: return f"r:{m[1]} {m[2]}:{m[3]}|https://www.sefaria.org/{m[1].replace(' ', '_')}.{m[2]}.{m[3]}", m[1]
-    m = re.match(r'(?:Mishnah )?(' + '|'.join(MISH) + r') (\d+):(\d+)', x) or re.match(r'([12] (?:Samuel|Kings|Chronicles)) (\d+):(\d+)', x); c = re.match(r'(\d+):(\d+)', x) if was else None
+    m = re.match(r'(?:Mishnah )?(' + '|'.join(MISH) + r') (\d+):(\d+)', x) or re.match(r'([12] (?:Samuel|Kings|Chronicles)) (\d+):(\d+)', x) or re.match(r'(Melachim Beis|Divrei HaYamim Beis) (\d+):(\d+)', x); c = re.match(r'(\d+):(\d+)', x) if was else None
     if m or c:
-        b = was if not m else 'Mishnah ' + MISH[m[1]] if m[1] in MISH else {'1': 'I', '2': 'II'}[m[1][0]] + m[1][1:]; p, q = (m[2], m[3]) if m else c.groups()
+        b = was if not m else 'Mishnah ' + MISH[m[1]] if m[1] in MISH else {'M': 'II Kings', 'D': 'II Chronicles'}[m[1][0]] if m[1][0] in 'MD' else {'1': 'I', '2': 'II'}[m[1][0]] + m[1][1:]; p, q = (m[2], m[3]) if m else c.groups()
         return f"r:{b} {p}:{q}|https://www.sefaria.org/{b.replace(' ', '_')}.{p}.{q}", b
     return None, None
 _nm = lambda x: re.sub("['\u2019]", '', x).lower(); HIL = {_nm(k): v for k, v in HILCHOS.items()}
@@ -655,18 +660,20 @@ def places(t):
     for k, c in enumerate(t):
         depth += (c == '(') - (c == ')')
         if depth: continue
-        if c == ';' or c == ',' and re.match(r', \d+(?::\d|[ ,;.(]|$)', t[k:]) and re.search(r'\d[^A-Za-z]*(?:\([^)]*\))?$', t[cut:k]) and ':' in t[cut:k]: parts.append(t[cut:k + 1]); cut = k + 1
+        if c == ';' or KES and c == ',' and re.match(r', \d+[ab]\b', t[k:]) and re.search(r'\d[ab]$', t[cut:k]) or c == ',' and re.match(r', \d+(?::\d|[ ,;.(]|$)', t[k:]) and re.search(r'\d[^A-Za-z]*(?:\([^)]*\))?$', t[cut:k]) and ':' in t[cut:k]: parts.append(t[cut:k + 1]); cut = k + 1
         elif t.startswith(' and ', k) and re.search(r'\d[abc]?$', t[cut:k]) and re.match(r"(?:Rambam|Hilchos|Shulchan Aruch|Yoreh De'?ah|Choshen Mishpat|Pirkei Avos|[A-Z]\w+(?: [A-Z]\w+)? \d+(?:[ab]\b|:\d))", t[k + 5:]): parts.append(t[cut:k]); cut = k + 1
     parts.append(t[cut:])
     SEC = {'Orach Chaim': 'oc', 'OC': 'oc', "Yoreh De'ah": 'yd', 'Yoreh Deah': 'yd', 'YD': 'yd', 'Even HaEzer': 'eh', 'EH': 'eh', 'Choshen Mishpat': 'cm', 'CM': 'cm'}
     MAS = {'Berachos': 'berakhot', 'Shabbos': 'shabbat', 'Eiruvin': 'eruvin', "Ta'anis": 'taanit', 'Kesubos': 'ketubot', 'Yevamos': 'yevamot', 'Menachos': 'menachot', 'Bava Basra': 'bava-batra', 'Rosh Hashanah': 'rosh-hashanah', 'Shevuos': 'shevuot', 'Kerisos': 'keritot', **({'Taanis': 'taanit'} if YER else {})}
-    MAS = {**{b['n']: b['p'] for b in TOC if b['k'] == 'bavli'}, **MAS}
+    MAS = {**{b['n']: b['p'] for b in TOC if b['k'] == 'bavli'}, **MAS, **({'Moed Katan': 'moed-katan'} if KES else {})}
     RX = re.compile(r"(Shulchan Aruch|Mishnah Berurah|Aruch HaShulchan)(?! He'Atid)|(" + '|'.join(SEC) + r")\b|Hilchos ((?:[A-Z][\w'\u2019]*)(?: (?:[Uu]')?[A-Z][\w'\u2019]*)*)|((?:" + '|'.join(re.escape(m) for m in sorted(MAS, key=len, reverse=True)) + r") \d+[ab])\b|(?<![\d:])(\d+)(?::(\d+))?(?![ab]\b)|(Siman )|(Turei Zahav (?=\d))"
                     r"|(Aruch HaShulchan He'Atid)|\b(Kodashim|Zeraim|Taharos)\b|\b(?:(?:Pirkei )?(Avos)|(I|II) (Samuel|Kings|Chronicles)|(" + '|'.join(re.escape(b) for b in sorted({v for v in NL.BOOKS.values()} | {k.title() for k in NL.BOOKS} | {'Shir HaShirim'}, key=len, reverse=True)) + r")) (\d+):(\d+)")
-    was = vb = None   # vb: the sefer of the last pasuk, for "Leviticus 15:19, 18:16"
+    was = vb = mas = None   # vb: the sefer of the last pasuk, for "Leviticus 15:19, 18:16"
     for x in parts:
         x = x.strip(); m = None; new = False   # new: this piece names its book
-        if YER:
+        if KES and mas and re.match(r'\d+[ab]\b', x) and f'{x.split()[0].rstrip(";,")}' in {c for b in TOC if b['p'] == MAS[mas] for c in b['ch']}: out.append([x, f'#/t/{MAS[mas]}/{x.split()[0].rstrip(";,")}']); stats['place under a line opened'] += 1; continue   # "Yevamos 68b, 74b"
+        mas = None
+        if YER or KES:
             u, was = yplace(x, was)
             if u: out.append([x, u]); book = siman = None; stats['place under a line opened'] += 1; continue
         v = vb and re.match(r'(\d+):(\d+)', x)
@@ -706,8 +713,48 @@ def places(t):
 CORR = json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {})   # see "corrections" below
 
 
+def as_yevamos():
+    """Kesubos: the parts of Yevamos's layout in other clothes, turned here into that layout, each part checked: the amud's links stand in a paragraph of their own under its heading, the labels
+    are not in capitals, a perek's banner stands under the roadmap or in the middle of the amud, and the row of Rashi, Tosafos and Halachah has empty parts and a button in brackets for a siman that its words name already."""
+    out, table = [], []; at = re.compile(r'(Even HaEzer|Yoreh De\'ah|Choshen Mishpat|Orach Chaim) (\d+)')
+    for i, rs in enumerate(PARS):
+        t = text(rs).strip(); k = rs[0][0].strip() if rs else ''
+        if not t or t.startswith('Chapters (Perakim) of Mesechta '): continue
+        rs = [r for r in rs if not (re.fullmatch(r'\[Rashi [\d:]+\]', r[0].strip()) and r[2] is None)]   # a mark of one of the Rashis in NONE
+        if t.startswith('Perek ') and ' • ' not in t: table.append(t); continue   # the contents: the same words as the banners
+        if t.startswith('Perek '):
+            if table.pop(0).replace(' | ', ' • ', 1) != t: bad(i, 'not the perek of the contents')
+            out.append([(t.replace(' • ', ' | ', 1), *rs[0][1:])])
+        elif t.startswith('Mesechta ') and ' — Daf ' in t: out.append([(re.sub(r'\|\s+מַסֶּכֶת .*? — ', '|  ', t) + '  ', *rs[0][1:])])
+        elif k == 'Quick Links:': out[-1] += [r for r in rs[1:] if r[2] or r[0].strip(' •') and bad(i, r[0])]
+        elif k in ('Daf Background & Overview:', "Shakla v'Tarya Roadmap:"): out.append([(k.upper(), *rs[0][1:])] + [r for r in rs[1:] if k[0] == 'D' or r[0].strip(' |')])
+        elif t.startswith(('[MISHNAH] ', '[GEMARA] ')): out.append([rs[0], (re.sub(r'^Kesubos ', '', rs[1][0]), *rs[1][1:])] + rs[2:])
+        elif k == 'Rashi:':
+            row_, lab, links = [], None, []
+            for r in rs:
+                if r[1] == 'b': lab = r[0]; continue
+                if r[2]: links.append(r[0].strip()[1:-1]); continue
+                if r[0].strip(' |'): row_.append((f"{lab}{r[0].strip().rstrip('|').strip()}", 'i', None, None))
+            h = row_[-1][0] if row_ and row_[-1][0].startswith('Halachah: ') else ''; named, sec = set(), ''
+            for m in re.finditer(r"(Even HaEzer|Yoreh De'?ah|Choshen Mishpat|Orach Chaim)|(\d+)(?::[\d-]+)?", h):
+                if m[1]: sec = m[1].replace('Deah', "De'ah")
+                else: named.add(f'{sec} {m[2]}')
+            if set(links) - named: bad(i, f'a button for a siman that the row does not name: {links}')
+            if len({r[0].split(':')[0] for r in row_}) != len(row_): bad(i, 'two of a kind in a row')
+            if row_: out.append(row_)
+        elif re.fullmatch(r"(Bottom-Line Maskana & Quick Summary|Halachah l'Ma'aseh) \(Daf \d+[ab]\):", k):
+            lib = [r for r in rs if r[2]]; w = [r for r in rs[1:] if not r[2]]
+            if any(not at.fullmatch(r[0].strip()[1:-1]) for r in lib): bad(i, 'a button')
+            to = lambda r: r[2].replace('/#/ahs/', '/#/read/').replace('/#/mb/', '/#/read/oc/mb/') if '/mb/' in r[2] else re.sub(r'/#/ahs/(\w+)/', r'/#/read/\1/sa/', r[2])   # "[Even HaEzer 64]": the Shulchan Aruch that the digest names
+            out.append([(re.sub(r' \(Daf .*', ':', k).upper(), *rs[0][1:])] + w + ([('[Akiva Library: ', '', None, None)] + [(r[0].strip()[1:-1], '', to(r), None) for r in lib] if lib else []))
+        else: out.append([(re.sub(r'^\[(Rashi|Tosafos) \d+:', r'[\1 ', r[0]), *r[1:]) if r[2] else r for r in rs])   # "[Rashi 9:1]", by the line: at_words() gives each its number on the amud
+    out[:4] = [out[0], out[1], [('Complete 13-Perek Elucidated Interlinear Edition • Daf 2a–112b · All 13 Perakim (222 Amudim)', *out[2][0][1:])], [(text(out[3]).strip().replace('\n', ' • '), *out[3][0][1:])]] if text(out[2]).strip() == 'Daf 2a–112b • Complete 13-Perek Elucidated Interlinear KDP Edition' else bad(2, 'the title page')
+    if table: sys.exit(f'perakim of the contents with no banner: {table}')
+    return out
+
+
 def inline():
-    """The fourth layout (Megillah, Moed Katan, Chagigah, Yevamos): every line has its concept background, its shakla v'tarya, the text, its elucidation and a row of its Rashi and Tosafos, with the headings of the amud in capitals -> (the paragraphs before the first amud, the amudim)."""
+    """The fourth layout (Megillah, Moed Katan, Chagigah, Yevamos, Kesubos): every line has its concept background, its shakla v'tarya, the text, its elucidation and a row of its Rashi and Tosafos, with the headings of the amud in capitals -> (the paragraphs before the first amud, the amudim)."""
     front, amudim, A, cur, pend, step = [], {}, None, None, None, 4
     HEAD = ['Concept Background', "Shakla v'Tarya", None, 'Elucidation & Meforshim Flow']; NUM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI']
     box = lambda i, rs, lab: [lab, '<br>'.join(EM(''.join(r[0] if r[1] in ('', rs[0][1]) and 'b' not in r[1] and not r[2] and not r[3] else bad(i, 'inside a note') for r in rs)).strip().split('\n'))]
@@ -766,6 +813,7 @@ def inline():
     return front, amudim
 
 
+if PACK == 'ketubot': PARS = as_yevamos()
 INLINE = any(re.match(r'Mesechta .* — Daf \d+[ab] \(Amud ', text(rs)) for rs in PARS)
 BANDED = INLINE or any(re.match(r"MESECHTA [\w' ]+ — DAF ", text(rs)) for rs in PARS)
 ROADMAP = BANDED and any(text(rs).startswith("SHAKLA V'TARYA ROADMAP — DAF ") for rs in PARS) and not any(text(rs).startswith(('Elucidation', "Shakla v'Tarya:")) for rs in PARS)   # the third layout; the others can have a roadmap at each amud too
@@ -986,7 +1034,7 @@ def at_words(a, A):
                 s['ph'][j][2].append([dib_url(kind, a, n), re.sub(r'\d+$', str(n), lab)])   # "Rashi 13": by its own number
 
 
-if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit', 'megillah', 'moed-katan', 'chagigah', 'yevamot'):
+if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit', 'megillah', 'moed-katan', 'chagigah', 'yevamot', 'ketubot'):
     if not INLINE: kinds()   # Megillah's headings name each line Mishnah or Gemara
     for a, A in amudim.items(): at_words(a, A)
     if INLINE:   # the row under a line lists the marks as they now stand in it
