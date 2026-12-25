@@ -63,7 +63,7 @@ function etbLink([t, to]) {
   if (m) return `<a class="etb-src" data-etbt="${m[1]}|${m[2]}|${m[3]}" href="${to}">${esc(t)}</a>`;
   return to[0] === '#' ? `<a class="etb-src" href="${esc(to)}">${esc(t)}</a>` : `<a class="etb-src" href="${esc(to)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 }
-const ETB_MK = [['rsh', '/rashi/rashi'], ['tsf', '/tosafos/tos'], ['rsk', '/rashi/rosh'], ['rsh', '/rashi/rashbam'], ['rsh', 'Korban HaEdah'], ['tsf', 'Penei Moshe'], ['rsk', '/tosafos/ran']]; // (the Korban HaEdah and Penei Moshe on Shekalim, opened from Sefaria; the Ran on Nedarim) Rashi (in Tamid and Nedarim the Mefaresh), Tosafos, the Rosh on Tamid, the Rashbam on Pesachim
+const ETB_MK = [['rsh', '/rashi/rashi'], ['tsf', '/tosafos/tos'], ['rsk', '/rashi/rosh'], ['rsh', '/rashi/rashbam'], ['rsh', 'Korban HaEdah'], ['tsf', 'Penei Moshe'], ['rsk', '/tosafos/ran']]; // (the Korban HaEdah and Penei Moshe on Shekalim, opened from Sefaria; the Ran on Nedarim) Rashi (in Tamid, Nedarim and Nazir the Mefaresh), Tosafos, the Rosh on Tamid, the Rashbam on Pesachim
 const etbMark = (p, [k, a, n, lab]) => k === 4 || k === 5 ? `<a class="s etb-mk ${ETB_MK[k][0]}" title="${ETB_MK[k][1]}" data-r="${esc(n)}" href="https://www.sefaria.org/${esc(n.replace(/ (?=\d)/, '.').replace(/ /g, '_').replace(/:/g, '.'))}">${esc(lab)}</a>` : typeof n === 'string' ? `<a class="s etb-mk ${ETB_MK[k][0]}" data-r="${esc(n)}" href="https://www.sefaria.org/${esc(n.replace(/ (\d+[ab]):/, '.$1.').replace(/ /g, '_').replace(/:/g, '.'))}">${esc(lab)}</a>`
   : n ? `<a class="etb-mk ${ETB_MK[k][0]}" data-etbt="${ETB_MK[k][1].split('/')[2]}-${p}|${a}|${n}" href="#${ETB_MK[k][1]}-${p}/${a}/${n}">${esc(lab)}</a>` : `<span class="etb-mk">${esc(lab)}</span>`;
 const etbSup = k => `<sup class="n etb-fn" data-n="${k}" role="button" tabindex="0" aria-label="Note ${k}">${k}</sup>`;
@@ -147,7 +147,7 @@ function etbSide(i) {
     if (cm.length) h += `<div><div class="kick">Meforshim on this line</div><div class="conn">${cm.map(([lab, ref]) => `<button data-ref="${esc(ref)}">${esc(lab)}</button>`).join('')}</div></div>`;
     if (ln.length) h += `<div><div class="kick">Connections of this line</div>${linkGroups(ln)}</div>`;
   }
-  side.innerHTML = h + `<div><div class="kick">How to read</div><p class="conn-desc">Scroll: this column follows the line in view. Tap ${etbYer(p) ? 'KE (Korban HaEdah) or PM (Penei Moshe)' : p === 'tamid' ? '[Mefaresh] or [Rosh]' : p === 'nedarim' ? '[Mefaresh], [Ran] or [Tosafos]' : V.T.some(x => x.e.k === 'rashbam') ? '[Rashbam] or [Tosafos]' : '[Rashi] or [Tosafos]'} to read it here, a number for its note, and an underlined source to open it beside the text.</p></div>`; side.scrollTop = 0;
+  side.innerHTML = h + `<div><div class="kick">How to read</div><p class="conn-desc">Scroll: this column follows the line in view. Tap ${etbYer(p) ? 'KE (Korban HaEdah) or PM (Penei Moshe)' : p === 'tamid' ? '[Mefaresh] or [Rosh]' : p === 'nedarim' ? '[Mefaresh], [Ran] or [Tosafos]' : p === 'nazir' ? '[Mefaresh] or [Tosafos]' : V.T.some(x => x.e.k === 'rashbam') ? '[Rashbam] or [Tosafos]' : '[Rashi] or [Tosafos]'} to read it here, a number for its note, and an underlined source to open it beside the text.</p></div>`; side.scrollTop = 0;
   dock(`<span class="k">Line ${n}</span><a href="${here}"><b>Gemara</b> ›</a>${bar.join('')}`);
 }
 async function etbOpenTos(key) {
