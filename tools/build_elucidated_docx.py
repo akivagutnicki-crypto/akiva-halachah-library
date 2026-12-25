@@ -624,6 +624,8 @@ HILCHOS.update({'Chagigah': 'Festival Offering', "She'ar Avos HaTum'os": 'Other 
 _nm = lambda x: re.sub("['\u2019]", '', x).lower(); HIL = {_nm(k): v for k, v in HILCHOS.items()}
 def hilchos(x):   # the Rambam's Hilchos by any spelling of its name, whatever words come after it
     w = _nm(x).split(); return next((' '.join(w[:k]) for k in range(len(w), 0, -1) if ' '.join(w[:k]) in HIL), None)
+def twice(sec, n, f):
+    p = ROOT / f'data/pages/heatid-{sec}-{n}.json.gz'; return p.exists() and len(re.findall(rf'data-a=\\?"s{f}\\?"', gzip.open(p).read().decode())) > 1
 def places(t):
     """Moed Katan, Chagigah: the places in the poskim under a line are words with no links: each opens its place in the library, the Rambam's and a pasuk Sefaria's text in the library -> [[words, url]...]"""
     out, book, sec, depth, cut = [], None, None, 0, 0; parts = []; siman = None   # the last place given with its se'if: (book, section, siman, se'if)
@@ -644,7 +646,9 @@ def places(t):
             if m[1]: book = {'S': 'sa', 'M': 'mb', 'A': 'ah'}[m[1][0]]; sec = 'oc' if book == 'mb' else None; new = True
             elif m[2]: sec = SEC[m[2]]; book = book if book in ('sa', 'mb', 'ah') else 'sa'
             elif m[3]:
-                if book == 'heatid' and new: book = None; continue   # "Aruch HaShulchan He'Atid, Hilchos Chagigah 15:1": no siman of it
+                if book == 'heatid' and new:   # "Aruch HaShulchan He'Atid, Hilchos Chagigah 15:1": no siman of it; "He'Atid, Kodashim, Hilchos Chagigah 198:5" is siman 198 of Kodashim
+                    if not sec: book = None
+                    continue
                 h = hilchos(m[3]); sec, new = None, True; book = h and 'Mishneh Torah, ' + HIL[h]
                 if not h: log.append(('hilchos not of the Rambam', m[3], x))
             elif m[8]: book = 'Turei Zahav on Shulchan Arukh, ' + {'oc': 'Orach Chayim', 'yd': "Yoreh De'ah"}[sec]   # the library does not have it: Sefaria's
@@ -657,6 +661,7 @@ def places(t):
                 n, f = m[5], m[6]
                 if not f and m.start() == 0 and siman and siman[:2] == (book, sec) and (f'{"k" if book == "mb" else "s"}{n}' in anchors(book, sec, siman[2]) if len(book) <= 6 else int(n) > int(siman[3])): n, f = siman[2], n   # "334:1; 14", "9:11, 14-15": another se'if of the same siman
                 siman = (book, sec, n, f) if f else None
+                if book == 'heatid' and f and twice(sec, n, f): f = ''   # a number that several hilchos of Taharos share: the siman, since its page has that se'if more than once
                 if len(book) > 6: u = f'r:{book} {n}' + (f':{f}' if f else '') + '|https://www.sefaria.org/' + book.replace(' ', '_') + f'.{n}' + (f'.{f}' if f else '')
                 else: u = target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/{sec}/{book}/{n}' + (f'/{"k" if book == "mb" else "s"}{f}' if f else ''), x)
                 break
@@ -804,11 +809,12 @@ def corrected(ref, at, n, old, new):   # the words stand once in at[n], as they 
 for ref, fixes in CORR.items():
     a, n = ref.split(':')
     if n[-1] == 'r': continue   # the places under a line: done where they are read, in inline()
-    if n == 'lk':   # the buttons under the digest: "MB OC 547" now "MB OC 548", or "" for one whose siman the digest no longer names
+    if n == 'lk':   # the buttons under the digest: "MB OC 547" now "MB OC 548" (or "MB OC 131; MB OC 494", two for one), or "" for one whose siman the digest no longer names
         for old, new in fixes:
             ls = amudim[a]['hl'][1][0][3]; k = next((k for k, l in enumerate(ls) if l[0] == old), None)
             if k is None: sys.exit(f'correction {ref}: no button "{old}"; see tools/etb_corrections.json')
-            w, sec, si = new.split() if new else ('', '', ''); ls[k:k + 1] = [[new, target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/{sec.lower()}/{dict(MB="mb", AHS="ah")[w]}/{si}')]] if new else []; stats['buttons under a digest corrected'] += 1
+            to = lambda w, sec, si: target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/{sec.lower()}/{dict(MB="mb", AHS="ah")[w]}/{si}')
+            ls[k:k + 1] = [[x, to(*x.split())] for x in new.split('; ') if x]; stats['buttons under a digest corrected'] += 1
         continue
     if n[0] == 'n' or n == 'all': continue   # a footnote or the whole amud: below, once the notes are in
     if n == 'pk':   # a perek that begins in the middle of the amud before: its heading goes to the line where it begins
