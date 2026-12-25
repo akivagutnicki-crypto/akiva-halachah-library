@@ -60,7 +60,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import narrow_links as NL
 for _a, _p in {'Bechorot': 'bekhorot', 'Bechoros': 'bekhorot', 'Arakin': 'arakhin', 'Kesubot': 'ketubot', 'Kerisos': 'keritot', 'Kerisus': 'keritot', "Me'ilah": 'meilah', 'Meilah': 'meilah'}.items(): NL.PACK.setdefault(_a, _p)
 TOC = json.loads((ROOT / 'data/toc.json').read_text())
-BOOK = next(b for b in TOC if b['p'] == PACK and b['k'] == 'bavli')
+YER = PACK.startswith('jerusalem-talmud-')   # Shekalim: the Yerushalmi, set out by the dafim on which it is printed with the Bavli; its lines are Sefaria's perek:halachah:segment
+BOOK = next(b for b in TOC if b['p'] == PACK and b['k'] in ('bavli', 'yerushalmi'))
 TITLE = {b['p']: b['t'] for b in TOC if b['k'] == 'bavli'}
 CAT = json.loads((ROOT / 'data/catalog.json').read_text())
 TOSED = {e['e']: e for e in json.loads((ROOT / 'data/tos/index.json').read_text())['editions']}
@@ -365,7 +366,7 @@ def phrases(i, rs):
             continue
         if f: fn = f; continue
         if fn: bad(i, 'text after the footnote')
-        if url: ph[-1][2].append([url, t.strip().strip('[]').capitalize()]); continue
+        if url: ph[-1][2].append([url, t.strip().strip('[]') if YER else t.strip().strip('[]').capitalize()]); continue
         if 'b' not in st:
             if BANDED and t == '. — ': ph.append(['', None, []]); stats['line with no Hebrew in the file'] += 1; continue
             if BANDED and t.startswith('...') and LAT.search(t) and t.endswith(' — '): ph.append(['', None, []]); part = t; stats['line with no Hebrew in the file'] += 1; log.append(('English in place of Hebrew', i, t)); continue
@@ -621,6 +622,19 @@ HILCHOS.update({'Chagigah': 'Festival Offering', "She'ar Avos HaTum'os": 'Other 
     'Nedarim': 'Vows', 'Bikkurim': 'First Fruits and other Gifts to Priests Outside the Sanctuary', "Tum'as Mes": 'Defilement by a Corpse', "Temidin U'Mussafin": 'Daily Offerings and Additional Offerings', 'Rotzeach': 'Murderer and the Preservation of Life', 'Avodas Kochavim': 'Foreign Worship and Customs of the Nations',
     'Tzitzis': 'Fringes', 'Sechirus': 'Hiring', 'Bechoros': 'Firstlings', "Chovel U'Mazik": 'One Who Injures a Person or Property', 'Kiddush HaChodesh': 'Sanctification of the New Month', 'Shvitas Yom Tov': 'Rest on a Holiday', 'Keilei HaMikdash': HILCHOS['Klei HaMikdash'],
     "Ma'aser Sheni": "Second Tithes and Fourth Year's Fruit", "Ma'aser": 'Tithes', 'Berachos': 'Blessings', 'Tzaraas': 'Defilement by Leprosy', "Tumas Tzara'as": 'Defilement by Leprosy', "Tum'as Tzara'as": 'Defilement by Leprosy'})
+if YER: HILCHOS.update({'Shevisas Yom Tov': 'Rest on a Holiday', "Chametz U'Matzah": 'Leavened and Unleavened Bread', 'Eruvin': 'Eruvin', "She'ar Avos HaTumah": 'Other Sources of Defilement', 'Avodas Yom HaKippurim': 'Service on the Day of Atonement', 'Nachalos': 'Inheritances',
+    'Arachin': 'Appraisals and Devoted Property', "Arakhin V'Charamim": 'Appraisals and Devoted Property', "Issurei Mizbe'ach": 'Things Forbidden on the Altar', 'Temurah': 'Substitution', 'Mechusrei Kapparah': 'Offerings for Those with Incomplete Atonement', 'Tefillah': 'Prayer and the Priestly Blessing', "Tum'as Ochalin": 'Defilement of Foods'})
+MISH = {'Eduyos': 'Eduyot', 'Terumos': 'Terumot', 'Challah': 'Challah', 'Yevamos': 'Yevamot', 'Shabbos': 'Shabbat', 'Menachos': 'Menachot', 'Sotah': 'Sotah', 'Kelim': 'Kelim', 'Middos': 'Middot', 'Taharos': 'Tahorot', 'Taanis': "Ta'anit", 'Tamid': 'Tamid', 'Machshirin': 'Makhshirin'}   # Shekalim: a perek and a mishnah of another masechta
+def yplace(x, was):   # Shekalim's own forms of a place: "Aruch HaShulchan He'Atid, Hilchos Shonos 82", "1 Samuel 4:7", "Middos 1:4", "Yerushalmi Demai 1:3" -> (url, the book for a "14:18" that follows)
+    m = re.match(r"Aruch HaShulchan He'Atid, Hilchos Shonos (\d+)(?::(\d+))?", x)
+    if m: return target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/shonot/heatid/{m[1]}' + (f'/s{m[2]}' if m[2] else ''), x), None
+    m = re.match(r'(?:Compare )?Yerushalmi ([A-Z][\w\' ]*?) (\d+):(\d+)', x); b = m and next((b for b in TOC if b['k'] == 'yerushalmi' and b['n'] == m[1]), None)
+    if b and f'{m[2]}-{m[3]}' in b['ch']: return f"#/t/{b['p']}/{m[2]}-{m[3]}", None
+    m = re.match(r'(?:Mishnah )?(' + '|'.join(MISH) + r') (\d+):(\d+)', x) or re.match(r'([12] (?:Samuel|Kings|Chronicles)) (\d+):(\d+)', x); c = re.match(r'(\d+):(\d+)', x) if was else None
+    if m or c:
+        b = was if not m else 'Mishnah ' + MISH[m[1]] if m[1] in MISH else {'1': 'I', '2': 'II'}[m[1][0]] + m[1][1:]; p, q = (m[2], m[3]) if m else c.groups()
+        return f"r:{b} {p}:{q}|https://www.sefaria.org/{b.replace(' ', '_')}.{p}.{q}", b
+    return None, None
 _nm = lambda x: re.sub("['\u2019]", '', x).lower(); HIL = {_nm(k): v for k, v in HILCHOS.items()}
 def hilchos(x):   # the Rambam's Hilchos by any spelling of its name, whatever words come after it
     w = _nm(x).split(); return next((' '.join(w[:k]) for k in range(len(w), 0, -1) if ' '.join(w[:k]) in HIL), None)
@@ -636,12 +650,16 @@ def places(t):
         elif t.startswith(' and ', k) and re.search(r'\d[abc]?$', t[cut:k]) and re.match(r"(?:Rambam|Hilchos|Shulchan Aruch|Yoreh De'?ah|Choshen Mishpat|Pirkei Avos|[A-Z]\w+(?: [A-Z]\w+)? \d+(?:[ab]\b|:\d))", t[k + 5:]): parts.append(t[cut:k]); cut = k + 1
     parts.append(t[cut:])
     SEC = {'Orach Chaim': 'oc', 'OC': 'oc', "Yoreh De'ah": 'yd', 'Yoreh Deah': 'yd', 'YD': 'yd', 'Even HaEzer': 'eh', 'EH': 'eh', 'Choshen Mishpat': 'cm', 'CM': 'cm'}
-    MAS = {'Berachos': 'berakhot', 'Shabbos': 'shabbat', 'Eiruvin': 'eruvin', "Ta'anis": 'taanit', 'Kesubos': 'ketubot', 'Yevamos': 'yevamot', 'Menachos': 'menachot', 'Bava Basra': 'bava-batra', 'Rosh Hashanah': 'rosh-hashanah'}
+    MAS = {'Berachos': 'berakhot', 'Shabbos': 'shabbat', 'Eiruvin': 'eruvin', "Ta'anis": 'taanit', 'Kesubos': 'ketubot', 'Yevamos': 'yevamot', 'Menachos': 'menachot', 'Bava Basra': 'bava-batra', 'Rosh Hashanah': 'rosh-hashanah', **({'Taanis': 'taanit'} if YER else {})}
     MAS = {**{b['n']: b['p'] for b in TOC if b['k'] == 'bavli'}, **MAS}
     RX = re.compile(r"(Shulchan Aruch|Mishnah Berurah|Aruch HaShulchan)(?! He'Atid)|(" + '|'.join(SEC) + r")\b|Hilchos ((?:[A-Z][\w'\u2019]*)(?: (?:[Uu]')?[A-Z][\w'\u2019]*)*)|((?:" + '|'.join(re.escape(m) for m in sorted(MAS, key=len, reverse=True)) + r") \d+[ab])\b|(?<![\d:])(\d+)(?::(\d+))?(?![ab]\b)|(Siman )|(Turei Zahav (?=\d))"
                     r"|(Aruch HaShulchan He'Atid)|\b(Kodashim|Zeraim|Taharos)\b|\b(?:(?:Pirkei )?(Avos)|(I|II) (Samuel|Kings|Chronicles)|(" + '|'.join(re.escape(b) for b in sorted({v for v in NL.BOOKS.values()} | {k.title() for k in NL.BOOKS} | {'Shir HaShirim'}, key=len, reverse=True)) + r")) (\d+):(\d+)")
+    was = None
     for x in parts:
         x = x.strip(); m = None; new = False   # new: this piece names its book
+        if YER:
+            u, was = yplace(x, was)
+            if u: out.append([x, u]); book = siman = None; stats['place under a line opened'] += 1; continue
         for m in RX.finditer(x):
             if m[1]: book = {'S': 'sa', 'M': 'mb', 'A': 'ah'}[m[1][0]]; sec = 'oc' if book == 'mb' else None; new = True
             elif m[2]: sec = SEC[m[2]]; book = book if book in ('sa', 'mb', 'ah') else 'sa'
@@ -684,12 +702,12 @@ def inline():
     for i, rs in enumerate(PARS):
         t = text(rs).strip()
         if not t: continue
-        m = re.fullmatch(r'Perek ([IVX]+) — (.*?)\s+\|\s+(פֶּרֶק .*?)\s+\((Daf .*)\)', t)
+        m = re.fullmatch(r'Perek ([IVX]+) — (.*?)\s+\|\s+(פֶּרֶק .*?)\s+\((Daf .*)\)', re.sub(r'^(פֶּרֶק .*?)\s+•\s+(Perek .*?)\s+(\(Daf .*\))$', r'\2 | \1 \3', t) if YER else t)
         if m: pend = [f'Perek {NUM.index(m.group(1))} — {m.group(2)}', m.group(3)]; front.append([pend[0], pend[1], m.group(4)]); continue
         m = re.match(r'Mesechta [\w\' ]+ — Daf (\d+[ab]) \(Amud \w+\)\s+\|\s+(דַּף [^\[]*?)\s*\[', t)
         if m:
             a = m.group(1); ls = [r for r in rs if r[2]]
-            if a in amudim or cur and step < 4 or [APP.match(r[2]).group(1) for r in ls if APP.match(r[2])] != [f'#/t/{PACK}/{a}']: bad(i, 'an amud’s heading')
+            if a in amudim or cur and step < 4 or [APP.match(r[2]).group(1) for r in ls if APP.match(r[2])] != ([] if YER else [f'#/t/{PACK}/{a}']): bad(i, 'an amud’s heading')
             A = amudim[a] = {'p': PACK, 'a': a, 'he': m.group(2), 'x': [[r[0].strip().strip('[]'), r[2]] for r in ls if not APP.match(r[2])], 'd': [], 'notes': {}}; cur, step = None, 4
             if pend: A['pk'], pend = pend, None
             continue
@@ -697,11 +715,14 @@ def inline():
         a = A['a']; k = rs[0][0].strip().rstrip(':')
         if k == 'DAF BACKGROUND & OVERVIEW' and 'bg' not in A: A['bg'] = box(i, rs[1:], f'Daf {a} Background & Overview'); continue
         if k == "SHAKLA V'TARYA ROADMAP" and 'bg' in A and 'rm' not in A and not A['d']: A['rm'] = road_box(i, a, [(f"SHAKLA V'TARYA ROADMAP — DAF {a}", *rs[0][1:])] + rs[1:]); continue
+        y = YER and re.fullmatch(r'\[(?:MISHNAH|GEMARA)\] (\d+[ab]:\d+) \(Yerushalmi (\d+:\d+:\d+)\) — .*?\s*\[Sefaria (\d+:\d+:\d+)\]', t)   # "[GEMARA] 2a:2 (Yerushalmi 1:1:2) — Gemara: Title  [Sefaria 1:1:2]"
+        if y and y.group(2) == y.group(3): t = re.sub(r' \(Yerushalmi \S+\) — (?:(?:Mishnah|Gemara): )?', ' — ', re.sub(r'\[Sefaria [^\]]*\]$', f'[Sefaria {y.group(1)}]', t)).replace('] ', ']  ', 1)
         m = re.match(r'\[(\d+[ab]):(\d+)\] (MISHNAH|GEMARA): (.*?)\s*\[Sefaria \d+[ab]:\d+\]$', re.sub(r'^\[(MISHNAH|GEMARA)\]\s+(\d+[ab]:\d+) — ', r'[\2] \1: ', t))   # Moed Katan: "[MISHNAH]  2a:1 — Title"
         if m and rs[0][1] == 'b':
             ls = [r[2] for r in rs if r[2]]
-            if m.group(1) != a or int(m.group(2)) != len(A['d']) + 1 or 'mk' in A or 'rm' not in A or step < 4 or len(ls) != 1 or not ls[0].endswith(f'.{a}.{m.group(2)}'): bad(i, 'segment out of order')
+            if m.group(1) != a or int(m.group(2)) != len(A['d']) + 1 or 'mk' in A or 'rm' not in A or step < 4 or len(ls) != 1 or not ls[0].endswith('_Shekalim.' + y.group(2).replace(':', '.') if y else f'.{a}.{m.group(2)}'): bad(i, 'segment out of order')
             cur = {'k': m.group(3), 't': m.group(4), 'b': [], 'ph': [], 'fn': None, 'm': []}; A['d'].append(cur); step = 0
+            if y: cur['y'] = y.group(2)
             if pend: cur['pk'], pend = pend, None   # a perek that begins in the middle of the amud
             continue
         if k == 'BOTTOM-LINE MASKANA & QUICK SUMMARY' and step == 4 and 'mk' not in A: A['mk'] = [f'Daf {a} — Bottom-Line Maskana & Quick Summary', box(i, rs[1:], 'Maskana'), []]; cur = None; continue
@@ -714,7 +735,7 @@ def inline():
             if cur['m'] or any(r[2] or r[3] or r[1] != 'i' and r[0].strip(' |') for r in rs): bad(i, 'after the line’s notes')
             for r in rs:
                 if r[0].strip(' |'):
-                    k, x = re.fullmatch(r'(Rashi|Tosafos|Halachah): (.*)', r[0].strip()).groups()
+                    k, x = (re.fullmatch(r'(Rashi|Tosafos|Korban HaEdah|Penei Moshe|Halachah): (.*)', r[0].strip()) or bad(i, r[0])).groups()
                     for old, new in CORR.get(f'{a}:{len(A["d"])}r', []) if k == 'Halachah' else []:   # places that Akiva approved: corrected before each is opened
                         if x.count(old) != 1 and new not in x: sys.exit(f'correction {a}:{len(A["d"])}r: the file no longer has "{old}" once; see tools/etb_corrections.json')
                         x = x.replace(old, new) if x.count(old) == 1 else x; stats['places under a line corrected'] += 1
@@ -967,8 +988,27 @@ if ROADMAP and any(APP.match(l[0]) and APP.match(l[0]).group(1) == f'#/rashi/{PA
         for ln, s in enumerate(A['d'], 1): numbered(a, ln, s)
 
 # the links of each segment, and its note
+if YER:   # its marks are the comments of the Korban HaEdah and the Penei Moshe (KE 3: the third on the line), which open in the library from Sefaria
+    MK = ROOT / 'tools/etb_shekalim_marks.json'; MK = json.loads(MK.read_text()) if MK.exists() else {}   # {"1:1:1": {"KE": [the phrase (from 1) of each comment], "PM": [...]}}: the words that each comment is on
+    all_y = [f'{h.replace("-", ":")}:{k}' for h in BOOK['ch'] for k in range(1, len(readgz(ROOT / f'data/texts/{PACK}/{h}.json.gz')['s']) + 1)]
+    if [s['y'] for A in amudim.values() for s in A['d']] != all_y: sys.exit('the lines are not those of the Yerushalmi, in order')
+    for a, A in amudim.items():
+        for ln, s in enumerate(A['d'], 1):
+            marks = [l for p in s['ph'] for l in p[2]]; seen_ = collections.Counter()
+            for l in marks:
+                w, n = re.fullmatch(r'(KE|PM) (\d+)', l[1]).groups(); r = f'{dict(KE="Korban HaEdah", PM="Penei Moshe")[w]} on {BOOK["t"]} {s["y"]}'; seen_[w] += 1
+                k = int(l[0].rsplit('.', 1)[1])   # its number on the line: the labels count through the amud
+                if ref_of(l[0]) != f'{r}:{k}' or k != seen_[w]: sys.exit(f'{a}:{ln}: a mark that is not its line’s: {l}')
+                l[:] = [4 if w == 'KE' else 5, s['y'], f'{r}:{k}', f'{w} {k}']; stats[w + ' marks'] += 1
+            to = MK.get(s['y'])
+            if to and s['ph']:
+                if {w: len(v) for w, v in to.items() if v} != dict(seen_) or any(not 1 <= x <= len(s['ph']) for v in to.values() for x in v): sys.exit(f'{a}:{ln}: tools/etb_shekalim_marks.json has other marks: {to} {dict(seen_)}')
+                for p in s['ph']: p[2] = []
+                for l in marks: s['ph'][to[l[3][:2]][int(l[3][3:]) - 1] - 1][2].append(l)
+                stats['marks set at their words'] += len(marks)
+            if s['fn']: A['notes'][s['fn']] = note_html(FOOT[s['fn']], a, ln); stats['notes'] += 1
 LINES = json.loads((ROOT / 'tools/etb_lines.json').read_text()).get(PACK, {})   # {"2a:4": {"Horayot 8a": 14}}: the line that a link to a whole daf means, read in the Gemara there
-for a, A in amudim.items():
+for a, A in amudim.items() if not YER else ():
     if [len(A['d'])] != [len(NL.gemara(PACK, a))]: sys.exit(f'{a}: {len(A["d"])} segments, the Gemara has {len(NL.gemara(PACK, a))} lines')
     for ln, s in enumerate(A['d'], 1):
         q = collections.defaultdict(list)   # url -> the places its labels name, in order: the same for the text's own marks
@@ -1055,7 +1095,8 @@ else:
 seg = sum(len(A['d']) for A in amudim.values()); phr = sum(len(s['ph']) for A in amudim.values() for s in A['d'])
 print(f'{PACK}: {len(amudim)} amudim, {seg} segments, {phr} phrases'); print(json.dumps(stats, ensure_ascii=False, indent=1)); print(sum(len(A['hl'][1]) for A in amudim.values() if A.get('hl')), 'halachah boxes;', json.dumps(edition, ensure_ascii=False)) if DRY else 0
 Path('/tmp/etb_log.json').write_text(json.dumps(log, ensure_ascii=False, indent=0))
-if set(amudim) - set(BOOK['ch']): sys.exit('amudim the Gemara does not have')
+if YER: edition['title'] = edition['title'].replace('Talmud Bavli', 'Talmud Yerushalmi')
+if set(amudim) - set(BOOK['ch']) and not YER: sys.exit('amudim the Gemara does not have')
 if DRY: sys.exit()
 out = ROOT / f'data/etb/{PACK}'; out.mkdir(parents=True, exist_ok=True)
 for f in out.glob('*.json.gz'): f.unlink()
@@ -1063,7 +1104,7 @@ for a, A in amudim.items():
     (out / f'{a}.json.gz').write_bytes(gzip.compress(json.dumps(A, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0))
 ixf = ROOT / 'data/etb/index.json'
 ix = json.loads(ixf.read_text()) if ixf.exists() else {'books': []}
-ix['books'] = [b for b in ix['books'] if b['p'] != PACK] + [{'p': PACK, 'n': edition['title'].split('Mesechta ')[-1], 'he': BOOK['he'], 'g': BOOK['g'], 'segs': seg, 'phr': phr,
+ix['books'] = [b for b in ix['books'] if b['p'] != PACK] + [{'p': PACK, 'n': edition['title'].split('Mesechta ')[-1] + (' (Yerushalmi)' if YER else ''), **({'y': {h: [f'{a}/{i}' for a, A in amudim.items() for i, s in enumerate(A['d'], 1) if s['y'].rsplit(':', 1)[0] == h.replace('-', ':')] for h in BOOK['ch']}} if YER else {}), 'he': BOOK['he'], 'g': BOOK['g'], 'segs': seg, 'phr': phr,
     'amudim': [[a, len(A['d'])] + ([pk[0]] if pk else []) for a, A in amudim.items() for pk in [[x['pk'] for x in (A, *A['d']) if x.get('pk')]]], 'ed': edition, 'src': Path(DOCX).name}]
 LN = {}   # the Rosh on Tamid: a dibbur which the edition takes up on another line than the app's edition of the Rosh has it on (much of it is printed an amud late): its line here
 for a, A in amudim.items():
@@ -1072,5 +1113,6 @@ for a, A in amudim.items():
             if m[1] != a: sys.exit(f'{a}:{i}: a Rosh of another amud')
             if dibburim('rosh', a)[m[2] - 1]['l'] != i: LN.setdefault(f'{EDS["rosh"]}-{PACK}', {}).setdefault(a, {}).setdefault(str(m[2]), i)
 if LN: next(b for b in ix['books'] if b['p'] == PACK)['ln'] = LN
-order = {b['p']: i for i, b in enumerate(TOC)}; ix['books'].sort(key=lambda b: order[b['p']])
+order = {b['p']: i for i, b in enumerate(TOC)}; order['jerusalem-talmud-shekalim'] = order['pesachim'] + .5   # where the Shas has it
+ix['books'].sort(key=lambda b: order[b['p']])
 ixf.write_text(json.dumps(ix, ensure_ascii=False, separators=(',', ':')))
