@@ -469,7 +469,7 @@ def banded():
 RM_LABS = ['Havah Amina', "Shakla v'Tarya & Kasha", 'Raya', 'Teirutz', 'Maskana']
 def road_box(i, a, rs):   # "SHAKLA V'TARYA ROADMAP — DAF 2a:" and its five steps
     if rs[0][0].strip(' \n:') != f"SHAKLA V'TARYA ROADMAP — DAF {a}" or [r[1] for r in rs] != ['b'] + ['b', ''] * 5 or [r[0].strip(' \n:') for r in rs[1::2]] != RM_LABS or any(r[2] or r[3] for r in rs): bad(i, 'the roadmap')
-    return [f"Daf {a} — Shakla v'Tarya Roadmap", [[k, EM(r[0].strip())] for k, r in zip(RM_LABS, rs[2::2])]]
+    return [f"Daf {a} — Shakla v'Tarya Roadmap", [[k, EM(re.sub(r'\s+\|$', '', r[0].strip()))] for k, r in zip(RM_LABS, rs[2::2])]]
 
 
 RAMBAM = {'Korban Pesach': 'Paschal Offering', 'Pesulei HaMukdashin': 'Sacrifices Rendered Unfit', 'Bias HaMikdash': 'Admission into the Sanctuary', "Temidin u'Musafin": 'Daily Offerings and Additional Offerings',
