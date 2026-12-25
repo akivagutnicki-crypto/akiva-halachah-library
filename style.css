@@ -482,3 +482,7 @@ a.etb-mk,span.etb-mk{font-family:var(--sans);font-size:.58em;font-weight:600;bor
 .mode-he .etb-text .etb-pk,.mode-he .etb-text .etb-hadran p{direction:ltr}
 .mode-he .etb-text .etb-hadran p{text-align:center}
 @media (max-width:600px){.etb-end{padding:12px 13px 6px}.text p.etb-box{padding:8px 11px 9px}.etb-pk{font-size:20px}.etb-pk [lang=he]{font-size:19px}.etb-pk.big{font-size:22px}.etb-pk.big [lang=he]{font-size:22px}.etb-ti{flex-basis:100%}.eseg{padding-left:6px;padding-right:6px;margin-left:-6px;margin-right:-6px}}
+/* the Yerushalmi translator's footnotes */
+sup.yn,sup.yn-s{position:relative}sup.yn::after{content:"";position:absolute;inset:-9px -4px}
+.eng sup:not(.n){font-size:.65em;line-height:0}
+.yn-b{direction:ltr;overflow-wrap:break-word}.yn-b img{max-width:100%;height:auto;background:#fff}.yn-by{margin:14px 0 0;font-family:var(--sans);font-size:12px;color:var(--muted)}#noteBody [data-yb]{margin-bottom:12px}

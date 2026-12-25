@@ -81,6 +81,7 @@ async function srcReader(pack, chunk, seg) {
     return `<div class="tseg" data-s="${n}" id="s${n}"><span class="tnum">${b.k === 'rambam' ? gem(n) : n}</span>${s[0] ? `<div class="heb" lang="he" dir="rtl">${s[0]}</div>` : ''}${s[1] ? `<div class="eng">${s[1]}</div>` : ''}
       <div class="tbadges">${hc ? `<button class="tb hl" data-conn="${n}" title="Quoted in the Halachah Library">◆ ${hc} in the halachah</button>` : ''}${cc ? `<button class="tb" data-conn="${n}">${(C[n] || []).map(x => esc(x[0])).slice(0, 4).join(' · ')}${cc > 4 ? ' +' + (cc - 4) : ''}</button>` : ''}${lc ? `<button class="tb" data-conn="${n}">${lc} connection${lc > 1 ? 's' : ''}</button>` : ''}</div></div>`; }).join('') +
     `<div class="lic">${esc(T.l || '')}</div>`;
+  if (b.k === 'yerushalmi') yNotesIn(b.p, chunk, n => $(`#text #s${n} .eng`), () => SRC && SRC.T === T && S.view === 'src', T.s.map(s => s[1]));
   // mark the quoted words
   T.s.forEach((s, i) => { const n = i + 1, ids = (bySeg[n] || []).filter(k => H[k][1] >= 0); if (!ids.length) return;
     const he = $(`#s${n} .heb`); if (!he) return; const W = new Map();
@@ -118,7 +119,7 @@ function markWords(el, W) {
 function srcSide() {
   const { b, X } = SRC; const whole = (X.h || []).map((e, i) => [e, i]).filter(([e]) => !e[0]);
   const lw = X.l['0'] || [];
-  let html = `<div><div class="kick">How to read</div><p class="conn-desc">Tap any line for its meforshim and connections. <mark class="hlx">Marked words</mark> are quoted in the library’s works: tap them to see where.</p></div>`;
+  let html = `<div><div class="kick">How to read</div><p class="conn-desc">Tap any line for its meforshim and connections. <mark class="hlx">Marked words</mark> are quoted in the library’s works: tap them to see where.${b.k === 'yerushalmi' ? ' A number in the English opens the translator’s footnote.' : ''}</p></div>`;
   if (whole.length) html += `<div><div class="kick">Cited on this ${b.k === 'bavli' ? 'amud' : b.k === 'yerushalmi' ? 'halachah' : 'perek'}</div><div class="conn">${whole.slice(0, 30).map(([e, i]) => libCard(e, i, true)).join('')}</div>${whole.length > 30 ? `<p class="conn-desc">+${whole.length - 30} more</p>` : ''}</div>`;
   const c0 = SRC.C['0'] || [];
   if (c0.length) html += `<div><div class="kick">Meforshim on the ${b.k === 'bavli' ? 'amud' : 'unit'} (not tied to one line)</div>${c0.map(([lab, ref, cs]) => `<details class="mef"><summary>${esc(lab)} · ${cs.length}</summary><div class="mef-c"><a class="s mef-l" data-r="${esc(ref)}" href="#">${esc(lab)}</a>${cs.map(c => `<p class="he">${c}</p>`).join('')}</div></details>`).join('')}</div>`;
@@ -212,3 +213,30 @@ document.addEventListener('toggle', e => { const d = e.target; if (d.matches && 
 
 document.addEventListener('change', e => { if (e.target.id === 'lineSel' && e.target.value) { const el = $('#s' + e.target.value); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('sel'); setTimeout(() => el.classList.remove('sel'), 1800); } } });
 document.addEventListener('change', e => { if (e.target.id === 'chunkSel' && SRC) go(`#/t/${SRC.b.p}/${e.target.value}`); });
+
+/* the footnotes of the Yerushalmi's translator (Heinrich W. Guggenheimer): kept apart from the English, so the page opens
+   without waiting for them, and set in as numbers that open the note. data/yn: line -> [place in the English, number, note, notes inside it] */
+const ySup = (pack, chunk, n, i, k) => `<sup class="n yn" data-yn="${pack}/${chunk}/${n}/${i}" role="button" tabindex="0" aria-label="Footnote ${esc(k)}">${esc(k)}</sup>`;
+async function yNotesIn(pack, chunk, el, still, en) {
+  const N = await getJSON(`data/yn/${pack}/${chunk}.json.gz`).catch(() => null); if (!N || !still()) return;
+  const y = scrollY, at = [...document.querySelectorAll('.tseg')].find(e => e.getBoundingClientRect().bottom > 0), t0 = at && at.getBoundingClientRect().top;
+  for (const n in N) { const e = el(n), t = en[n - 1]; if (!e || !t) continue; let h = '', p = 0;
+    N[n].forEach(([o, k], i) => { h += t.slice(p, o) + ySup(pack, chunk, n, i, k); p = o; }); e.innerHTML = h + t.slice(p); }
+  // the numbers can push the lines down a little: keep the line that was being read in its place
+  if (at && y > 0 && scrollY === y) { const d = at.getBoundingClientRect().top - t0; if (Math.abs(d) > 1) window.scrollBy(0, d); }
+}
+async function yNote(at, inner) {
+  const [pack, chunk, n, i] = at.split('/'); const N = await getJSON(`data/yn/${pack}/${chunk}.json.gz`).catch(() => null);
+  const x = N && N[n] && N[n][i]; if (!x) { toast('Could not load the footnote. Check your connection.'); return; }
+  await toc().catch(() => {}); const b = TOC && bookOf(pack), q = inner != null && x[3] ? x[3][inner] : null;
+  $('#noteTitle').textContent = `${b ? segLabel(b, chunk, n) : ''} · Footnote ${q ? q[0] : x[1]}`;
+  $('#noteBody').innerHTML = `${q ? `<button class="chip" data-yb="${esc(at)}">← Footnote ${esc(x[1])}</button>` : ''}<div class="yn-b" data-yn="${esc(at)}">${q ? q[1] : x[2]}</div><p class="yn-by">Heinrich W. Guggenheimer, The Jerusalem Talmud (CC-BY)</p>`;
+  $('#noteModal').hidden = false; const c = $('#noteModal .modal-card'); if (c) c.scrollTop = 0;
+}
+function yTap(e) {
+  const t = e.target.closest && e.target.closest('sup.yn,sup.yn-s,[data-yb]'); if (!t) return false;
+  if (t.dataset.yb) yNote(t.dataset.yb); else if (t.classList.contains('yn-s')) yNote(t.closest('.yn-b').dataset.yn, +t.dataset.k); else yNote(t.dataset.yn);
+  return true;
+}
+window.addEventListener('click', e => { if (yTap(e)) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('sup.yn,sup.yn-s')) { e.preventDefault(); yTap(e); } });

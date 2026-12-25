@@ -308,7 +308,7 @@ async function sourceText(ref) {
       // the line (Bavli, Rambam) or segment (Yerushalmi) the ref names, and the end of a range in the same unit
       const h0 = pk.t === 'hal' ? (m[4] ? +m[4] : null) : (m[3] ? +m[3] : null);
       let h1 = h0; if (h0 && m[6] && !m[5] && +m[6] >= h0) h1 = +m[6];
-      if (d) return { segs: d.s.map((s, i) => ({ he: s[0], en: s[1] || '', n: i + 1 })), hit: h0, hitEnd: h1, lic: d.l, src: 'local', notes: d.n || null };
+      if (d) return { segs: d.s.map((s, i) => ({ he: s[0], en: s[1] || '', n: i + 1 })), hit: h0, hitEnd: h1, lic: d.l, src: 'local', notes: d.n || null, yn: pk.t === 'hal' ? [pk.p, chunk] : null };
     }
   }
   // a single line: fetch its whole section and mark the line(s), so the quote is read in its place
@@ -355,6 +355,7 @@ async function openSource(ref, opts = {}) {
       const sl = !lo && opts.sl ? new Set(opts.sl.lines) : null, slFirst = sl ? Math.min(...sl) : 0;
       body.innerHTML = t.segs.map((s, i) => `<div class="seg ${inHit(i) ? 'hit' : ''} ${sl && sl.has(i + 1) ? 'sefline' : ''}" ${lo === i + 1 || slFirst === i + 1 ? 'id="hitSeg"' : ''}>${lo === i + 1 && guess ? '<div class="hit-note">Exact line, found from the quote in the footnote</div>' : ''}${sl && sl.has(i + 1) ? `<div class="hit-note sl">Sefaria links this line to ${esc(opts.sl.label || 'this se’if')}</div>` : ''}${s.he ? `<div class="heb">${s.he}</div>` : ''}${s.en ? `<div class="eng">${s.en}</div>` : ''}${mefHTML(t.notes, i + 1, lo === i + 1)}</div>`).join('') +
         `<div class="lic">${t.src === 'local' ? 'From the library’s source files (Sefaria export). ' : ''}${esc(t.lic || '')}</div>`;
+      if (t.yn && typeof yNotesIn === 'function') { const E = [...body.querySelectorAll('.seg')]; await yNotesIn(t.yn[0], t.yn[1], n => E[n - 1] && E[n - 1].querySelector('.eng'), () => E[0] && E[0].isConnected, t.segs.map(x => x.en)); }
       const hit = $('#hitSeg'); if (hit) hit.scrollIntoView({ block: 'start' });
     }
   } catch (e) { body.innerHTML = `<div class="empty">Could not load the text here (${esc(e.message)}). <a href="${esc(url)}" target="_blank" rel="noopener">Open it on Sefaria ↗</a></div>`; }
