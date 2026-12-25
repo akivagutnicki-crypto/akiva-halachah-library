@@ -29,7 +29,7 @@ perek of Pesachim the marks are the Rashbam's, and the digests of Korban Pesach 
 headed "Segment 1" alone, so they have no title. Beitzah, Rosh Hashanah and Taanis too, with titles.
 Megillah, a fourth layout: the first one's parts at every line, with a Sefaria link in each line's heading, bare headings in capitals over the amud's background,
 roadmap, maskana and halachah, and rows of links by number alone; most marks stand at the end of their line: inline() reads it, at_words() sets each mark at its words.
-Moed Katan and Chagigah are set out like it, with "[MISHNAH]  2a:1 — Title" over a line and, under it, a row of words with no links: what Rashi and Tosafos say on the line (boxes of their own after
+Moed Katan, Chagigah and Yevamos are set out like it, with "[MISHNAH]  2a:1 — Title" over a line and, under it, a row of words with no links: what Rashi and Tosafos say on the line (boxes of their own after
 the elucidation) and its places in the poskim, which places() opens in the library.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
@@ -622,6 +622,11 @@ HILCHOS.update({'Chagigah': 'Festival Offering', "She'ar Avos HaTum'os": 'Other 
     'Nedarim': 'Vows', 'Bikkurim': 'First Fruits and other Gifts to Priests Outside the Sanctuary', "Tum'as Mes": 'Defilement by a Corpse', "Temidin U'Mussafin": 'Daily Offerings and Additional Offerings', 'Rotzeach': 'Murderer and the Preservation of Life', 'Avodas Kochavim': 'Foreign Worship and Customs of the Nations',
     'Tzitzis': 'Fringes', 'Sechirus': 'Hiring', 'Bechoros': 'Firstlings', "Chovel U'Mazik": 'One Who Injures a Person or Property', 'Kiddush HaChodesh': 'Sanctification of the New Month', 'Shvitas Yom Tov': 'Rest on a Holiday', 'Keilei HaMikdash': HILCHOS['Klei HaMikdash'],
     "Ma'aser Sheni": "Second Tithes and Fourth Year's Fruit", "Ma'aser": 'Tithes', 'Berachos': 'Blessings', 'Tzaraas': 'Defilement by Leprosy', "Tumas Tzara'as": 'Defilement by Leprosy', "Tum'as Tzara'as": 'Defilement by Leprosy'})
+HILCHOS.update({'Yibum': 'Levirate Marriage and Release', 'Yibbum': 'Levirate Marriage and Release', 'Gerushin': 'Divorce', 'Geirushin': 'Divorce', 'Shegagos': 'Offerings for Unintentional Transgressions', 'Nachalos': 'Inheritances', 'Milah': 'Circumcision', 'Sotah': 'Woman Suspected of Infidelity',   # Yevamos
+    "Ma'achalos Asuros": 'Forbidden Foods', "Ma'achalos Assuros": 'Forbidden Foods', 'Avodah Zarah': 'Foreign Worship and Customs of the Nations', 'Avel': 'Mourning', 'Evel': 'Mourning', 'Eivel': 'Mourning', 'Mechirah': 'Sales', 'Mechusrei Kaparah': 'Offerings for Those with Incomplete Atonement', 'Mechusrei Kapparah': 'Offerings for Those with Incomplete Atonement',
+    "Na'arah Besulah": 'Virgin Maiden', 'Malveh': 'Creditor and Debtor', 'Issurei Mizbeach': 'Things Forbidden on the Altar', 'Gezeilah': 'Robbery and Lost Property', 'Gezelah': 'Robbery and Lost Property', 'Nezirius': 'Nazariteship', "She'ar Avos HaTumah": 'Other Sources of Defilement', 'Temurah': 'Substitution',
+    'Chametz': 'Leavened and Unleavened Bread', 'Edus': 'Testimony', 'Metamei Mishkav': 'Those Who Defile Bed or Seat', 'Shofar': 'Shofar, Sukkah and Lulav', 'Avodas Yom HaKippurim': 'Service on the Day of Atonement', 'Zechiyah': 'Ownerless Property and Gifts', 'Shecheinim': 'Neighbors', 'Shevisas Asor': 'Rest on the Tenth of Tishrei',
+    'Taanios': 'Fasts', 'Chovel': 'One Who Injures a Person or Property', "To'en": 'Plaintiff and Defendant', 'Nizkei Mamon': 'Damages to Property', 'Shechitah': 'Ritual Slaughter', 'Arachin': 'Appraisals and Devoted Property', 'Bikurim': HILCHOS['Bikkurim'], 'Pesulei HaMukdashim': 'Sacrifices Rendered Unfit', 'Tefillah': 'Prayer and the Priestly Blessing'})
 if YER: HILCHOS.update({'Shevisas Yom Tov': 'Rest on a Holiday', "Chametz U'Matzah": 'Leavened and Unleavened Bread', 'Eruvin': 'Eruvin', "She'ar Avos HaTumah": 'Other Sources of Defilement', 'Avodas Yom HaKippurim': 'Service on the Day of Atonement', 'Nachalos': 'Inheritances',
     'Arachin': 'Appraisals and Devoted Property', "Arakhin V'Charamim": 'Appraisals and Devoted Property', "Issurei Mizbe'ach": 'Things Forbidden on the Altar', 'Temurah': 'Substitution', 'Mechusrei Kapparah': 'Offerings for Those with Incomplete Atonement', 'Tefillah': 'Prayer and the Priestly Blessing', "Tum'as Ochalin": 'Defilement of Foods'})
 MISH = {'Eduyos': 'Eduyot', 'Terumos': 'Terumot', 'Challah': 'Challah', 'Yevamos': 'Yevamot', 'Shabbos': 'Shabbat', 'Menachos': 'Menachot', 'Sotah': 'Sotah', 'Kelim': 'Kelim', 'Middos': 'Middot', 'Taharos': 'Tahorot', 'Taanis': "Ta'anit", 'Tamid': 'Tamid', 'Machshirin': 'Makhshirin'}   # Shekalim: a perek and a mishnah of another masechta
@@ -654,16 +659,19 @@ def places(t):
         elif t.startswith(' and ', k) and re.search(r'\d[abc]?$', t[cut:k]) and re.match(r"(?:Rambam|Hilchos|Shulchan Aruch|Yoreh De'?ah|Choshen Mishpat|Pirkei Avos|[A-Z]\w+(?: [A-Z]\w+)? \d+(?:[ab]\b|:\d))", t[k + 5:]): parts.append(t[cut:k]); cut = k + 1
     parts.append(t[cut:])
     SEC = {'Orach Chaim': 'oc', 'OC': 'oc', "Yoreh De'ah": 'yd', 'Yoreh Deah': 'yd', 'YD': 'yd', 'Even HaEzer': 'eh', 'EH': 'eh', 'Choshen Mishpat': 'cm', 'CM': 'cm'}
-    MAS = {'Berachos': 'berakhot', 'Shabbos': 'shabbat', 'Eiruvin': 'eruvin', "Ta'anis": 'taanit', 'Kesubos': 'ketubot', 'Yevamos': 'yevamot', 'Menachos': 'menachot', 'Bava Basra': 'bava-batra', 'Rosh Hashanah': 'rosh-hashanah', **({'Taanis': 'taanit'} if YER else {})}
+    MAS = {'Berachos': 'berakhot', 'Shabbos': 'shabbat', 'Eiruvin': 'eruvin', "Ta'anis": 'taanit', 'Kesubos': 'ketubot', 'Yevamos': 'yevamot', 'Menachos': 'menachot', 'Bava Basra': 'bava-batra', 'Rosh Hashanah': 'rosh-hashanah', 'Shevuos': 'shevuot', 'Kerisos': 'keritot', **({'Taanis': 'taanit'} if YER else {})}
     MAS = {**{b['n']: b['p'] for b in TOC if b['k'] == 'bavli'}, **MAS}
     RX = re.compile(r"(Shulchan Aruch|Mishnah Berurah|Aruch HaShulchan)(?! He'Atid)|(" + '|'.join(SEC) + r")\b|Hilchos ((?:[A-Z][\w'\u2019]*)(?: (?:[Uu]')?[A-Z][\w'\u2019]*)*)|((?:" + '|'.join(re.escape(m) for m in sorted(MAS, key=len, reverse=True)) + r") \d+[ab])\b|(?<![\d:])(\d+)(?::(\d+))?(?![ab]\b)|(Siman )|(Turei Zahav (?=\d))"
                     r"|(Aruch HaShulchan He'Atid)|\b(Kodashim|Zeraim|Taharos)\b|\b(?:(?:Pirkei )?(Avos)|(I|II) (Samuel|Kings|Chronicles)|(" + '|'.join(re.escape(b) for b in sorted({v for v in NL.BOOKS.values()} | {k.title() for k in NL.BOOKS} | {'Shir HaShirim'}, key=len, reverse=True)) + r")) (\d+):(\d+)")
-    was = None
+    was = vb = None   # vb: the sefer of the last pasuk, for "Leviticus 15:19, 18:16"
     for x in parts:
         x = x.strip(); m = None; new = False   # new: this piece names its book
         if YER:
             u, was = yplace(x, was)
             if u: out.append([x, u]); book = siman = None; stats['place under a line opened'] += 1; continue
+        v = vb and re.match(r'(\d+):(\d+)', x)
+        if v: out.append([x, f"r:{vb} {v[1]}:{v[2]}|https://www.sefaria.org/{vb.replace(' ', '_')}.{v[1]}.{v[2]}"]); stats['place under a line opened'] += 1; continue
+        vb = None
         for m in RX.finditer(x):
             if m[1]: book = {'S': 'sa', 'M': 'mb', 'A': 'ah'}[m[1][0]]; sec = 'oc' if book == 'mb' else None; new = True
             elif m[2]: sec = SEC[m[2]]; book = book if book in ('sa', 'mb', 'ah') else 'sa'
@@ -677,7 +685,7 @@ def places(t):
             elif m[9]: book, sec, new = 'heatid', None, True
             elif m[10]: sec = {'K': 'kodashim', 'Z': 'zeraim', 'T': 'taharot'}[m[10][0]] if book == 'heatid' else sec
             elif m[15]:
-                b = 'Pirkei Avot' if m[11] else f'{m[12]} {m[13]}' if m[13] else NL.BOOKS.get(m[14].lower(), m[14]); u = f"r:{b} {m[15]}:{m[16]}|https://www.sefaria.org/{b.replace(' ', '_')}.{m[15]}.{m[16]}"; book, siman = None, None; break
+                b = 'Pirkei Avot' if m[11] else f'{m[12]} {m[13]}' if m[13] else NL.BOOKS.get(m[14].lower(), m[14]); u = f"r:{b} {m[15]}:{m[16]}|https://www.sefaria.org/{b.replace(' ', '_')}.{m[15]}.{m[16]}"; book, siman, vb = None, None, b; break
             elif m[4]: mas, d = m[4].rsplit(' ', 1); u = f'#/t/{MAS[mas]}/{d}'; break
             elif m[5] and book and (sec or len(book) > 6):
                 n, f = m[5], m[6]
@@ -699,9 +707,9 @@ CORR = json.loads((ROOT / 'tools/etb_corrections.json').read_text()).get(PACK, {
 
 
 def inline():
-    """The fourth layout (Megillah, Moed Katan, Chagigah): every line has its concept background, its shakla v'tarya, the text, its elucidation and a row of its Rashi and Tosafos, with the headings of the amud in capitals -> (the paragraphs before the first amud, the amudim)."""
+    """The fourth layout (Megillah, Moed Katan, Chagigah, Yevamos): every line has its concept background, its shakla v'tarya, the text, its elucidation and a row of its Rashi and Tosafos, with the headings of the amud in capitals -> (the paragraphs before the first amud, the amudim)."""
     front, amudim, A, cur, pend, step = [], {}, None, None, None, 4
-    HEAD = ['Concept Background', "Shakla v'Tarya", None, 'Elucidation & Meforshim Flow']; NUM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+    HEAD = ['Concept Background', "Shakla v'Tarya", None, 'Elucidation & Meforshim Flow']; NUM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI']
     box = lambda i, rs, lab: [lab, '<br>'.join(EM(''.join(r[0] if r[1] in ('', rs[0][1]) and 'b' not in r[1] and not r[2] and not r[3] else bad(i, 'inside a note') for r in rs)).strip().split('\n'))]
     for i, rs in enumerate(PARS):
         t = text(rs).strip()
@@ -977,7 +985,7 @@ def at_words(a, A):
                 s['ph'][j][2].append([dib_url(kind, a, n), re.sub(r'\d+$', str(n), lab)])   # "Rashi 13": by its own number
 
 
-if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit', 'megillah', 'moed-katan', 'chagigah'):
+if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit', 'megillah', 'moed-katan', 'chagigah', 'yevamot'):
     if not INLINE: kinds()   # Megillah's headings name each line Mishnah or Gemara
     for a, A in amudim.items(): at_words(a, A)
     if INLINE:   # the row under a line lists the marks as they now stand in it

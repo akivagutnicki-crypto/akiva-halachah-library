@@ -485,4 +485,4 @@ a.etb-mk,span.etb-mk{font-family:var(--sans);font-size:.58em;font-weight:600;bor
 /* the Yerushalmi translator's footnotes */
 sup.yn,sup.yn-s{position:relative}sup.yn::after{content:"";position:absolute;inset:-9px -4px}
 .eng sup:not(.n){font-size:.65em;line-height:0}
-.yn-b{direction:ltr;overflow-wrap:break-word}.yn-b img{max-width:100%;height:auto;background:#fff}.yn-by{margin:14px 0 0;font-family:var(--sans);font-size:12px;color:var(--muted)}#noteBody [data-yb]{margin-bottom:12px}
+.yn-b{direction:ltr;overflow-wrap:break-word}.yn-b img{max-width:100%;height:auto;background:#fff}.modal-body .yn-by{margin:14px 0 0;font-family:var(--sans);font-size:12px;color:var(--muted)}#noteBody [data-yb]{margin-bottom:12px}
