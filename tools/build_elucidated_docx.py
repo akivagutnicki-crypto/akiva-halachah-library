@@ -630,7 +630,7 @@ HILCHOS.update({'Yibum': 'Levirate Marriage and Release', 'Yibbum': 'Levirate Ma
     'Chametz': 'Leavened and Unleavened Bread', 'Edus': 'Testimony', 'Metamei Mishkav': 'Those Who Defile Bed or Seat', 'Shofar': 'Shofar, Sukkah and Lulav', 'Avodas Yom HaKippurim': 'Service on the Day of Atonement', 'Zechiyah': 'Ownerless Property and Gifts', 'Shecheinim': 'Neighbors', 'Shevisas Asor': 'Rest on the Tenth of Tishrei',
     'Taanios': 'Fasts', 'Chovel': 'One Who Injures a Person or Property', "To'en": 'Plaintiff and Defendant', 'Nizkei Mamon': 'Damages to Property', 'Shechitah': 'Ritual Slaughter', 'Arachin': 'Appraisals and Devoted Property', 'Bikurim': HILCHOS['Bikkurim'], 'Pesulei HaMukdashim': 'Sacrifices Rendered Unfit', 'Tefillah': 'Prayer and the Priestly Blessing'})
 KES = PACK == 'ketubot'   # forms of a place that Kesubos brought; the masechtos before it keep theirs as they are on the site
-if KES: HILCHOS.update({'Geneivah': 'Theft', "Choveil U'Mazik": 'One Who Injures a Person or Property', 'Rotzeiach': 'Murderer and the Preservation of Life', "She'eilah U'Pikadon": 'Borrowing and Deposit', "To'ein V'Nitan": 'Plaintiff and Defendant',
+if KES: HILCHOS.update({'Geneivah': 'Theft', 'Sheluchin': 'Agents and Partners', "Choveil U'Mazik": 'One Who Injures a Person or Property', 'Rotzeiach': 'Murderer and the Preservation of Life', "She'eilah U'Pikadon": 'Borrowing and Deposit', "To'ein V'Nitan": 'Plaintiff and Defendant',
     'Shemitah VeYovel': 'Sabbatical Year and the Jubilee', 'Sefer Torah': 'Tefillin, Mezuzah and the Torah Scroll', 'Avos HaTumos': 'Other Sources of Defilement'})
 if YER: HILCHOS.update({'Shevisas Yom Tov': 'Rest on a Holiday', "Chametz U'Matzah": 'Leavened and Unleavened Bread', 'Eruvin': 'Eruvin', "She'ar Avos HaTumah": 'Other Sources of Defilement', 'Avodas Yom HaKippurim': 'Service on the Day of Atonement', 'Nachalos': 'Inheritances',
     'Arachin': 'Appraisals and Devoted Property', "Arakhin V'Charamim": 'Appraisals and Devoted Property', "Issurei Mizbe'ach": 'Things Forbidden on the Altar', 'Temurah': 'Substitution', 'Mechusrei Kapparah': 'Offerings for Those with Incomplete Atonement', 'Tefillah': 'Prayer and the Priestly Blessing', "Tum'as Ochalin": 'Defilement of Foods'})
@@ -893,6 +893,10 @@ for ref, fixes in CORR.items():
     if n[-1] == 'r': continue   # the places under a line: done where they are read, in inline()
     if n == 'lk':   # the buttons under the digest: "MB OC 547" now "MB OC 548" (or "MB OC 131; MB OC 494", two for one), or "" for one whose siman the digest no longer names
         for old, new in fixes:
+            if KES:   # its buttons name the section in full ("Even HaEzer 64") and open the Shulchan Aruch; "" is a new button after the others
+                ls = amudim[a]['hl'][1][0][3]; k = len(ls) if not old else next((k for k, l in enumerate(ls) if l[0] == old), None); R = {v: k_ for k_, v in SEC_AH.items()}
+                if k is None: sys.exit(f'correction {ref}: no button "{old}"; see tools/etb_corrections.json')
+                ls[k:k + 1] = [[x, target('https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/' + ('oc/mb/' if x.startswith('Orach') else R[x.rsplit(' ', 1)[0]] + '/sa/') + x.rsplit(' ', 1)[1])] for x in new.split('; ') if x]; stats['buttons under a digest corrected'] += 1; continue
             ls = amudim[a]['hl'][1][0][3]; k = next((k for k, l in enumerate(ls) if l[0] == old), None)
             if k is None: sys.exit(f'correction {ref}: no button "{old}"; see tools/etb_corrections.json')
             to = lambda w, sec, si: target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/{sec.lower()}/{dict(MB="mb", AHS="ah")[w]}/{si}')
@@ -1161,6 +1165,10 @@ Path('/tmp/etb_log.json').write_text(json.dumps(log, ensure_ascii=False, indent=
 for old, new in CORR.get('ed:he', []):
     if edition['he'].count(old) != 1 and new not in edition['he']: sys.exit(f'correction ed:he: the title page no longer has "{old}" once; see tools/etb_corrections.json')
     edition['he'] = edition['he'].replace(old, new); stats['title page corrected'] += 1
+for old, new in CORR.get('ed:pk', []):   # a perek's name, in the contents and at its place
+    at_ = [x for x in edition['perakim'] + [x['pk'] for A in amudim.values() for x in (A, *A['d']) if x.get('pk')] if x[0].endswith('— ' + old)]
+    if len(at_) != 2 and not any(x[0].endswith('— ' + new) for x in edition['perakim']): sys.exit(f'correction ed:pk: the perek "{old}" stands {len(at_)} times; see tools/etb_corrections.json')
+    for x in at_: x[0] = x[0].replace(old, new); stats['name of a perek corrected'] += 1
 if YER: edition['title'] = edition['title'].replace('Talmud Bavli', 'Talmud Yerushalmi')
 if set(amudim) - set(BOOK['ch']) and not YER: sys.exit('amudim the Gemara does not have')
 if DRY: sys.exit()
