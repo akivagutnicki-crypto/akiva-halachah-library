@@ -834,13 +834,14 @@ def everywhere(ref, a, old, new, count):   # "19a:all": the words wherever they 
     stats['words corrected throughout an amud'] += k
 def corrected(ref, at, n, old, new):   # the words stand once in at[n], as they are or with their ' and " written as the page writes them
     t = json.dumps(at[n], ensure_ascii=False); q = lambda x: json.dumps(x, ensure_ascii=False)[1:-1]
-    if '&#x27;' in t or '&quot;' in t: old, new = next(((f(old), f(new)) for f in (str, html.escape) if q(f(old)) in t or (new and q(f(new)) in t)), (old, new))
+    if '&#x27;' in t or '&quot;' in t or '&amp;' in t: old, new = next(((f(old), f(new)) for f in (str, html.escape, lambda x: html.escape(x, False)) if q(f(old)) in t or (new and q(f(new)) in t)), (old, new))
     k = t.count(q(old))
     if not k and new and t.count(q(new)): stats['correction already in the file'] += 1; return
     if k != 1: sys.exit(f'correction {ref}: the file no longer has "{old}" once; see tools/etb_corrections.json')
     at[n] = fix_box(at[n], old, new); stats['roadmap, background, note or English corrected'] += 1
 for ref, fixes in CORR.items():
     a, n = ref.split(':')
+    if a == 'ed': continue   # the title page: below, where the edition is described
     if n[-1] == 'r': continue   # the places under a line: done where they are read, in inline()
     if n == 'lk':   # the buttons under the digest: "MB OC 547" now "MB OC 548" (or "MB OC 131; MB OC 494", two for one), or "" for one whose siman the digest no longer names
         for old, new in fixes:
@@ -1109,6 +1110,9 @@ else:
 seg = sum(len(A['d']) for A in amudim.values()); phr = sum(len(s['ph']) for A in amudim.values() for s in A['d'])
 print(f'{PACK}: {len(amudim)} amudim, {seg} segments, {phr} phrases'); print(json.dumps(stats, ensure_ascii=False, indent=1)); print(sum(len(A['hl'][1]) for A in amudim.values() if A.get('hl')), 'halachah boxes;', json.dumps(edition, ensure_ascii=False)) if DRY else 0
 Path('/tmp/etb_log.json').write_text(json.dumps(log, ensure_ascii=False, indent=0))
+for old, new in CORR.get('ed:he', []):
+    if edition['he'].count(old) != 1 and new not in edition['he']: sys.exit(f'correction ed:he: the title page no longer has "{old}" once; see tools/etb_corrections.json')
+    edition['he'] = edition['he'].replace(old, new); stats['title page corrected'] += 1
 if YER: edition['title'] = edition['title'].replace('Talmud Bavli', 'Talmud Yerushalmi')
 if set(amudim) - set(BOOK['ch']) and not YER: sys.exit('amudim the Gemara does not have')
 if DRY: sys.exit()
