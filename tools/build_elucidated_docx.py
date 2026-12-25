@@ -630,6 +630,10 @@ def yplace(x, was):   # Shekalim's own forms of a place: "Aruch HaShulchan He'At
     if m: return target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/shonot/heatid/{m[1]}' + (f'/s{m[2]}' if m[2] else ''), x), None
     m = re.match(r'(?:Compare )?Yerushalmi ([A-Z][\w\' ]*?) (\d+):(\d+)', x); b = m and next((b for b in TOC if b['k'] == 'yerushalmi' and b['n'] == m[1]), None)
     if b and f'{m[2]}-{m[3]}' in b['ch']: return f"#/t/{b['p']}/{m[2]}-{m[3]}", None
+    m = re.match(r'(Tosefta [A-Z]\w+) (\d+):(\d+)', x)
+    if m: return f"r:{m[1]} {m[2]}:{m[3]}|https://www.sefaria.org/{m[1].replace(' ', '_')}.{m[2]}.{m[3]}", None
+    m = re.match('(' + '|'.join(re.escape(b) for b in sorted(set(NL.BOOKS.values()), key=len, reverse=True)) + r') (\d+):(\d+)', x)
+    if m: return f"r:{m[1]} {m[2]}:{m[3]}|https://www.sefaria.org/{m[1].replace(' ', '_')}.{m[2]}.{m[3]}", m[1]
     m = re.match(r'(?:Mishnah )?(' + '|'.join(MISH) + r') (\d+):(\d+)', x) or re.match(r'([12] (?:Samuel|Kings|Chronicles)) (\d+):(\d+)', x); c = re.match(r'(\d+):(\d+)', x) if was else None
     if m or c:
         b = was if not m else 'Mishnah ' + MISH[m[1]] if m[1] in MISH else {'1': 'I', '2': 'II'}[m[1][0]] + m[1][1:]; p, q = (m[2], m[3]) if m else c.groups()
