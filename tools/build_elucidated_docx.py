@@ -662,7 +662,10 @@ def yplace(x, was):   # Shekalim's own forms of a place: "Aruch HaShulchan He'At
             b = was if not m else f"{m[2]} {dict(Shmuel='Samuel', Melachim='Kings')[m[3]]}" if m[2] else {'N': 'Nehemiah', 'Y': 'Isaiah'}[m[1][0]]; a_, b_ = (m[4], m[5]) if m else c.groups()
             return f"r:{b} {a_}:{b_}|https://www.sefaria.org/{b.replace(' ', '_')}.{a_}.{b_}", b
     m = PACK == 'nazir' and re.match(r"Aruch HaShulchan He'Atid,? \(?Hilchos (?:Shonos|Nezir\w+)(?: \(Nezir\w+\)|, Hilchos Shonos)?\)?,? (?:[Ss]iman )?(\d+)(?::(\d+))?", x)   # Nazir: "He'Atid (Hilchos Shonos) Siman 2:1", "He'Atid, Hilchos Nezirut, Siman 24:3"; Nezirus is there simanim 1 to 33
-    if m and int(m[1]) <= 33: return target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/shonot/heatid/{m[1]}' + (f'/s{m[2]}' if m[2] else ''), x), None
+    c = was and was.startswith('heatid ') and re.match(r'(?:and )?(?:[Ss]iman )?(\d+)(?::(\d+))?(?=[.;, -]|$)', x)   # its next place: "2:12", "and Siman 9:3", "8." (a se'if of the same siman)
+    if c: m = c if c[2] else re.match(r'(\S+) (\S+)', f'{was[7:]} {c[1]}')
+    if m and int(m[1]) <= 33: return target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/shonot/heatid/{m[1]}' + (f'/s{m[2]}' if m[2] else ''), x), 'heatid ' + m[1]
+    if was and was.startswith('heatid '): was = None
     m = re.match(r"Aruch HaShulchan He'Atid, Hilchos Shonos (\d+)(?::(\d+))?", x)
     if m: return target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/shonot/heatid/{m[1]}' + (f'/s{m[2]}' if m[2] else ''), x), None
     m = re.match(r'(?:Compare )?Yerushalmi ([A-Z][\w\' ]*?) (\d+):(\d+)', x); b = m and next((b for b in TOC if b['k'] == 'yerushalmi' and b['n'] == m[1]), None)
@@ -690,7 +693,7 @@ def places(t):
         if c == ';' or KES and c == ',' and re.match(r', \d+[ab]\b', t[k:]) and re.search(r'\d[ab]$', t[cut:k]) or c == ',' and re.match(r', \d+(?::\d|[ ,;.(]|$)', t[k:]) and re.search(r'\d[^A-Za-z]*(?:\([^)]*\))?$', t[cut:k]) and ':' in t[cut:k]: parts.append(t[cut:k + 1]); cut = k + 1
         elif t.startswith(' and ', k) and re.search(r'\d[abc]?$', t[cut:k]) and re.match(r"(?:Rambam|Hilchos|Shulchan Aruch|Yoreh De'?ah|Choshen Mishpat|Pirkei Avos|[A-Z]\w+(?: [A-Z]\w+)? \d+(?:[ab]\b|:\d))", t[k + 5:]): parts.append(t[cut:k]); cut = k + 1
     parts.append(t[cut:])
-    SEC = {'Orach Chaim': 'oc', 'OC': 'oc', "Yoreh De'ah": 'yd', 'Yoreh Deah': 'yd', 'YD': 'yd', 'Even HaEzer': 'eh', 'EH': 'eh', 'Choshen Mishpat': 'cm', 'CM': 'cm'}
+    SEC = {'Orach Chaim': 'oc', 'OC': 'oc', "Yoreh De'ah": 'yd', 'Yoreh Deah': 'yd', 'YD': 'yd', 'Even HaEzer': 'eh', 'EH': 'eh', 'Choshen Mishpat': 'cm', 'CM': 'cm', **({'Orach Chayim': 'oc'} if PACK in ('nazir', 'sotah', 'gittin') else {})}
     MAS = {'Berachos': 'berakhot', 'Shabbos': 'shabbat', 'Eiruvin': 'eruvin', "Ta'anis": 'taanit', 'Kesubos': 'ketubot', 'Yevamos': 'yevamot', 'Menachos': 'menachot', 'Bava Basra': 'bava-batra', 'Rosh Hashanah': 'rosh-hashanah', 'Shevuos': 'shevuot', 'Kerisos': 'keritot', **({'Taanis': 'taanit'} if YER or PACK == 'nedarim' else {})}
     MAS = {**{b['n']: b['p'] for b in TOC if b['k'] == 'bavli'}, **MAS, **({'Moed Katan': 'moed-katan'} if KES else {})}
     RX = re.compile(r"(Shulchan Aruch|Mishnah Berurah|Aruch HaShulchan)(?! He'Atid)|(" + '|'.join(SEC) + r")\b|Hilchos ((?:[A-Z][\w'\u2019]*)(?: (?:[Uu]')?[A-Z][\w'\u2019]*)*)|((?:" + '|'.join(re.escape(m) for m in sorted(MAS, key=len, reverse=True)) + r") \d+[ab])\b|(?<![\d:])(\d+)(?::(\d+))?(?![ab]\b)|(Siman )|(Turei Zahav (?=\d))"
