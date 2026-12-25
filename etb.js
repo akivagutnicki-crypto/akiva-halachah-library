@@ -51,6 +51,7 @@ function etbMasechta(p) {
 const etbBox = ([lab, h], cls = '') => `<p class="corr etb-box ${cls}"><span class="en"><b class="etb-lab">${esc(lab)}</b> ${h}</span></p>`;
 const ETB_CLS = l => /^Concept/.test(l) ? 'etb-cb' : /^Shakla/.test(l) ? 'etb-sv' : /^Elucidation/.test(l) ? 'etb-el' : '';
 function etbLink([t, to]) {
+  if (to === 0) return `<span>${esc(t)}</span>`; // words that name no place, as "Aggadic narrative"
   if (!to) return `<span class="etb-no" title="Not in the library">${esc(t)}</span>`;
   if (to.startsWith('r:')) { const [r, u] = to.slice(2).split('|'); return `<a class="s" data-r="${esc(r)}" href="${esc(u)}">${esc(t)}</a>`; }
   const m = to.match(/^#\/(?:rashi|tosafos)\/([\w-]+)\/(\d+[ab])\/(\d+)$/);

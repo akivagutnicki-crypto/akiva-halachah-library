@@ -29,6 +29,8 @@ perek of Pesachim the marks are the Rashbam's, and the digests of Korban Pesach 
 headed "Segment 1" alone, so they have no title. Beitzah, Rosh Hashanah and Taanis too, with titles.
 Megillah, a fourth layout: the first one's parts at every line, with a Sefaria link in each line's heading, bare headings in capitals over the amud's background,
 roadmap, maskana and halachah, and rows of links by number alone; most marks stand at the end of their line: inline() reads it, at_words() sets each mark at its words.
+Moed Katan is set out like it, with "[MISHNAH]  2a:1 — Title" over a line and, under it, a row of words with no links: what Rashi and Tosafos say on the line (boxes of their own after
+the elucidation) and its places in the poskim, which places() opens in the library.
 Anything that does not fit its layout stops the build, so no line of a file can be dropped unnoticed.
 
 Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
@@ -37,7 +39,7 @@ Writes data/etb/index.json and data/etb/<pack>/<amud>.json.gz:
    end: [he, en], notes: {n: html}}
   segment: {k: 'MISHNAH'|'GEMARA', t: title, b: [[label, html] | 0 ...] in the file's order (0: the text itself),
             ph: [[he ("" if the file has none), en ("**" around the bold words, if it has them), [[kind, amud, dibbur (or the Sefaria ref of one that the app lacks), label]...] (, [n, the notes that stand after this phrase]...)]...], fn: n, m: [[label, [link...]]...]}
-  link: [text, target]; target "#/..." a place in the app, "r:<Sefaria ref>|<url>" a source, a web address, or "" (no such text)
+  link: [text, target]; target "#/..." a place in the app, "r:<Sefaria ref>|<url>" a source, a web address, "" (no such text) or 0 (words that name no place)
 
 Corrections of the text that Akiva approved are in tools/etb_corrections.json; the exact lines of sources given by their daf, in tools/etb_lines.json.
 Links are kept as the file gives them, except where they would not open:
@@ -609,11 +611,45 @@ def roadmap():
     return front, amudim
 
 
+HILCHOS = {'Shemittah': 'Sabbatical Year and the Jubilee', "Tum'as Meis": 'Defilement by a Corpse', 'Tumas Tzaraas': 'Defilement by Leprosy', 'Kilayim': 'Diverse Species', 'Yom Tov': 'Rest on a Holiday', 'Shabbos': 'Sabbath',
+           'Aveilus': 'Mourning', 'Aveil': 'Mourning', "Bi'as Mikdash": 'Admission into the Sanctuary', "Bi'as HaMikdash": 'Admission into the Sanctuary', 'Mamrim': 'Rebels', 'Shekalim': 'Sheqel Dues', 'Beis HaBechirah': 'The Chosen Temple', 'Tumas Ochlin': 'Defilement of Foods',
+           'Sanhedrin': 'The Sanhedrin and the Penalties within Their Jurisdiction', 'Lulav': 'Shofar, Sukkah and Lulav', "Temidin U'Musafin": 'Daily Offerings and Additional Offerings', 'Megillah': 'Scroll of Esther and Hanukkah', "Isurei HaMizbe'ach": 'Things Forbidden on the Altar',
+           'Keilim': 'Vessels', "Ma'aseh HaKorbanos": 'Sacrificial Procedure', 'Nezirus': 'Nazariteship'}
+def places(t):
+    """Moed Katan: the places in the poskim under a line are words with no links: each opens its place in the library, the Rambam's in the library's Mishneh Torah -> [[words, url]...]"""
+    out, book, depth, cut = [], None, 0, 0; parts = []
+    for k, c in enumerate(t):
+        depth += (c == '(') - (c == ')')
+        if c == ';' or c == ',' and re.match(r', \d+(?::\d|[ ,;.(]|$)', t[k:]) and re.search(r'\d[^A-Za-z]*(?:\([^)]*\))?$', t[cut:k]) and ':' in t[cut:k]:
+            if not depth: parts.append(t[cut:k + 1]); cut = k + 1
+    parts.append(t[cut:])
+    SEC = {'Orach Chaim': 'oc', 'OC': 'oc', "Yoreh De'ah": 'yd', 'YD': 'yd', 'Even HaEzer': 'eh', 'EH': 'eh', 'Choshen Mishpat': 'cm', 'CM': 'cm'}; siman = None
+    for x in parts:
+        x = x.strip(); m = None
+        for m in re.finditer(r"(Shulchan Aruch|Mishnah Berurah|Aruch HaShulchan)|(" + '|'.join(SEC) + r")\b|Hilchos (" + '|'.join(re.escape(h) for h in sorted([*HILCHOS, "Tumas Tzara'as", "Tum'as Tzara'as"], key=len, reverse=True)) + r")|((?:Berachos|Shabbos|Chagigah|Sotah|Gittin|Menachos|Kiddushin|Yoma|Sanhedrin|Megillah|Bava Basra|Eiruvin|Ta'anis|Kesubos|Yevamos|Avodah Zarah) \d+[ab])|(?<![\d:])(\d+)(?::(\d+))?(?![ab])|(Siman )", x):
+            if m[1]: book = {'S': 'sa', 'M': 'mb', 'A': 'ah'}[m[1][0]]; sec = 'oc' if book == 'mb' else None
+            elif m[2]: sec = SEC[m[2]]; book = book if book in ('sa', 'mb', 'ah') else 'sa'
+            elif m[3]: book = 'Mishneh Torah, ' + HILCHOS[re.sub("^Tum'?as Tzara'?as$", 'Tumas Tzaraas', m[3])]
+            elif m[4]:
+                mas, d = m[4].rsplit(' ', 1); u = f'#/t/{next(b["p"] for b in TOC if b["n"] == {"Eiruvin": "Eruvin"}.get(mas, mas) and b["k"] == "bavli")}/{d}'; break
+            elif m[5] and book:
+                n, f = m[5], m[6]
+                if len(book) > 2: u = f'r:{book} {n}' + (f':{f}' if f else '') + '|https://www.sefaria.org/' + book.replace(' ', '_') + f'.{n}' + (f'.{f}' if f else '')
+                else: u = target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/{sec}/{book}/{n}' + (f'/{"k" if book == "mb" else "s"}{f}' if f else ''), x)
+                break
+        else: u = ''
+        stats['place under a line ' + ('opened' if u else 'that is words alone')] += 1
+        if not u: log.append(('no link', x))
+        if not u and out and not out[-1][1]: out[-1][0] += ' ' + x   # words with no place to open stay one piece
+        else: out.append([x, u or 0])
+    return [[x.rstrip(';,'), u] for x, u in out]
+
+
 def inline():
-    """The fourth layout (Megillah): every line has its concept background, its shakla v'tarya, the text, its elucidation and a row of its Rashi and Tosafos, with the headings of the amud in capitals -> (the paragraphs before the first amud, the amudim)."""
+    """The fourth layout (Megillah, Moed Katan): every line has its concept background, its shakla v'tarya, the text, its elucidation and a row of its Rashi and Tosafos, with the headings of the amud in capitals -> (the paragraphs before the first amud, the amudim)."""
     front, amudim, A, cur, pend, step = [], {}, None, None, None, 4
     HEAD = ['Concept Background', "Shakla v'Tarya", None, 'Elucidation & Meforshim Flow']; NUM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
-    box = lambda i, rs, lab: [lab, '<br>'.join(EM(''.join(r[0] if not r[1] and not r[2] and not r[3] else bad(i, 'inside a note') for r in rs)).strip().split('\n'))]
+    box = lambda i, rs, lab: [lab, '<br>'.join(EM(''.join(r[0] if r[1] in ('', rs[0][1]) and 'b' not in r[1] and not r[2] and not r[3] else bad(i, 'inside a note') for r in rs)).strip().split('\n'))]
     for i, rs in enumerate(PARS):
         t = text(rs).strip()
         if not t: continue
@@ -630,7 +666,7 @@ def inline():
         a = A['a']; k = rs[0][0].strip().rstrip(':')
         if k == 'DAF BACKGROUND & OVERVIEW' and 'bg' not in A: A['bg'] = box(i, rs[1:], f'Daf {a} Background & Overview'); continue
         if k == "SHAKLA V'TARYA ROADMAP" and 'bg' in A and 'rm' not in A and not A['d']: A['rm'] = road_box(i, a, [(f"SHAKLA V'TARYA ROADMAP — DAF {a}", *rs[0][1:])] + rs[1:]); continue
-        m = re.match(r'\[(\d+[ab]):(\d+)\] (MISHNAH|GEMARA): (.*?)\s*\[Sefaria \d+[ab]:\d+\]$', t)
+        m = re.match(r'\[(\d+[ab]):(\d+)\] (MISHNAH|GEMARA): (.*?)\s*\[Sefaria \d+[ab]:\d+\]$', re.sub(r'^\[(MISHNAH|GEMARA)\]\s+(\d+[ab]:\d+) — ', r'[\2] \1: ', t))   # Moed Katan: "[MISHNAH]  2a:1 — Title"
         if m and rs[0][1] == 'b':
             ls = [r[2] for r in rs if r[2]]
             if m.group(1) != a or int(m.group(2)) != len(A['d']) + 1 or 'mk' in A or 'rm' not in A or step < 4 or len(ls) != 1 or not ls[0].endswith(f'.{a}.{m.group(2)}'): bad(i, 'segment out of order')
@@ -641,8 +677,16 @@ def inline():
         if k == "HALACHAH L'MA'ASEH" and 'mk' in A and 'hl' not in A:
             j = next((j for j, r in enumerate(rs) if '[Akiva Library:' in r[0]), len(rs))
             if any(r[0].strip(' ]|·') and not r[2] or r[3] for r in rs[j + 1:]): bad(i, 'text among the library links')
-            A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh", [['', '', box(i, rs[1:j], '')[1], [[re.sub(r'^MB (?=\d)', 'Mishnah Berurah ', r[0].strip()), target(r[2].replace('/#/mb/', '/#/read/oc/mb/'), r[0].strip())] for r in rs[j:] if r[2]]]]]; continue
+            A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh", [['', '', box(i, rs[1:j], '')[1], [[re.sub(r'^MB (?=\d)', 'Mishnah Berurah ', r[0].strip()), target(re.sub(r'/#/ahs/(\w+)/', r'/#/read/\1/ah/', r[2].replace('/#/mb/', '/#/read/oc/mb/')), r[0].strip())] for r in rs[j:] if r[2]]]]]; continue
         if cur is None or pend: bad(i, 'outside every part')
+        if step == 4 and rs[0][1] == 'i':   # Moed Katan: what Rashi and Tosafos say on the line, in the file's own words, and the places in the poskim
+            if cur['m'] or any(r[2] or r[3] or r[1] != 'i' and r[0].strip(' |') for r in rs): bad(i, 'after the line’s notes')
+            for r in rs:
+                if r[0].strip(' |'):
+                    k, x = re.fullmatch(r'(Rashi|Tosafos|Halachah): (.*)', r[0].strip()).groups()
+                    if k == 'Halachah': cur['m'] = [[k, places(x)]]
+                    else: cur['b'].append([k, EM(x)])
+            continue
         if step == 4:
             if cur['m'] or not ROW.match(t): bad(i, 'after the line’s notes')
             cur['m'] = row(i, rs); continue
@@ -867,14 +911,14 @@ def at_words(a, A):
                 s['ph'][j][2].append([dib_url(kind, a, n), re.sub(r'\d+$', str(n), lab)])   # "Rashi 13": by its own number
 
 
-if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit', 'megillah'):
+if PACK in ('berakhot', 'shabbat', 'eruvin', 'pesachim', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit', 'megillah', 'moed-katan'):
     if not INLINE: kinds()   # Megillah's headings name each line Mishnah or Gemara
     for a, A in amudim.items(): at_words(a, A)
     if INLINE:   # the row under a line lists the marks as they now stand in it
         for a, A in amudim.items():
             for s in A['d']:
-                was = {dib_of(l[1]) for _, ls in s['m'] for l in ls}; marks = [l[0] for p in s['ph'] for l in p[2]]
-                s['m'] = [[K, [[f'{K} {a}:{dib_of(u)[2]}', u] for u in sorted({u for u in marks if dib_of(u)[0] == kind}, key=lambda u: dib_of(u)[2])]] for kind, K in (('rashi', 'Rashi'), ('tosafos', 'Tosafos')) if any(dib_of(u)[0] == kind for u in marks)]
+                own = [m for m in s['m'] if m[0] == 'Halachah']; was = {dib_of(l[1]) for _, ls in s['m'] for l in ls if l[1]} - {None}; marks = [l[0] for p in s['ph'] for l in p[2]]
+                s['m'] = [[K, [[f'{K} {a}:{dib_of(u)[2]}', u] for u in sorted({u for u in marks if dib_of(u)[0] == kind}, key=lambda u: dib_of(u)[2])]] for kind, K in (('rashi', 'Rashi'), ('tosafos', 'Tosafos')) if any(dib_of(u)[0] == kind for u in marks)] + own
                 stats['rows of links that changed with the marks'] += was != {dib_of(u) for u in marks}
 
 if ROADMAP and any(APP.match(l[0]) and APP.match(l[0]).group(1) == f'#/rashi/{PACK}/{a}' for a, A in amudim.items() for s in A['d'] for p in s['ph'] for l in p[2]):
@@ -889,7 +933,7 @@ for a, A in amudim.items():
         q = collections.defaultdict(list)   # url -> the places its labels name, in order: the same for the text's own marks
         for lab, ls in s['m']:
             for kind in KINDS:
-                mine = [(l, m) for l in ls for m in [dib_of(l[1])] if m and m[0] == kind and not (BANDED and m[1] != a and m[2] <= len(dibburim(kind, m[1])))]
+                mine = [(l, m) for l in ls if l[1] for m in [dib_of(l[1])] if m and m[0] == kind and not (BANDED and m[1] != a and m[2] <= len(dibburim(kind, m[1])))]
                 for l, m in mine:
                     far = beyond(kind, m[1], m[2])
                     if far: q[l[1]].append(far); l[1] = f"r:{far}|https://www.sefaria.org/" + far.replace(' ', '_').replace(':', '.').replace(f"_{m[1]}.", f".{m[1]}."); stats['a Rashi the app lacks: opens Sefaria'] += 1
@@ -898,6 +942,7 @@ for a, A in amudim.items():
                     q[l[1]].append(n)
                     l[1] = dib_url(kind, m[1], n) if n else ''
             for l in ls:
+                if not l[1]: continue
                 if l[1].startswith('http'): l[1] = target(l[1], l[0])
                 m = re.match(r'r:([^|]*\d[ab])\|', l[1]); to = m and LINES.get(f'{a}:{ln}', {}).get(m.group(1))
                 if to: l[1] = f'r:{m.group(1)}:{to}|{l[1].split("|", 1)[1]}.{to}'; stats['whole-daf source under a line: opens its line'] += 1
@@ -951,7 +996,7 @@ def rows(head):
         out.append(ft[k:k + w - 1])
     return out
 if INLINE:
-    ft = [text(rs).strip() for rs in front if isinstance(rs[0], tuple)]; pk = [x for x in front if isinstance(x[0], str)]
+    ft = [x for rs in front if isinstance(rs[0], tuple) for x in [text(rs).strip()] if not x.startswith('PERAKIM OF MESECHTA ')]; pk = [x for x in front if isinstance(x[0], str)]
     if len(ft) != 4 or not pk: sys.exit(f'the title page: {ft}')
     edition = {'title': 'Talmud Bavli: ' + ' '.join(w.capitalize() for w in re.sub(r' \(.*', '', ft[1].split(' — ')[1]).split()), 'he': ft[0], 'sub': ft[2].split(' • ', 1)[1], 'about': [ft[2].split(' • ', 1)[0]] + ft[3].split(' • '), 'perakim': pk, 'sections': []}
 elif BANDED:
