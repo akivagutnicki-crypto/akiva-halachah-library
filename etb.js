@@ -83,7 +83,7 @@ function etbPhrases(p, ph) {
 function etbSeg(b, a, s, i) {
   const n = i + 1, body = s.b.map(x => x ? etbBox(x, ETB_CLS(x[0]))
     : `<p class="etb-tx">${etbPhrases(b.p, s.ph).join('')}${s.fn ? etbSup(s.fn) : ''}</p>`).join('');
-  return `${s.pk ? `<div class="etb-pk big"><span>${esc(s.pk[0])}</span><span lang="he" dir="rtl">${esc(s.pk[1])}</span></div>` : ''}<section class="tdib eseg" id="e${n}" data-i="${i}"><p class="h2 etb-h" data-a="e${n}"><span class="etb-ref">${a}:${n}</span><span class="etb-k ${s.k === 'MISHNAH' ? 'mi' : 'ge'}">${s.k === 'MISHNAH' ? 'Mishnah' : 'Gemara'}</span><span class="etb-ti">${esc(s.t)}</span></p>
+  return `${s.pk ? `<div class="etb-pk big"><span>${esc(s.pk[0])}</span><span lang="he" dir="rtl">${esc(s.pk[1])}</span></div>` : ''}<section class="tdib eseg" id="e${n}" data-i="${i}"><p class="h2 etb-h" data-a="e${n}"><span class="etb-ref">${a}:${n}</span><span class="etb-k ${s.k === 'MISHNAH' ? 'mi' : 'ge'}">${{ MISHNAH: 'Mishnah', HADRAN: 'Hadran' }[s.k] || 'Gemara'}</span><span class="etb-ti">${esc(s.t)}</span></p>
    ${body}${s.m.length ? `<div class="etb-m">${s.m.map(([k, ls]) => `<div><b>${esc(k)}</b> ${ls.map(etbLink).join('<i> · </i>')}</div>`).join('')}</div>` : ''}
    <div class="tos-meta"><a class="chip" href="${etbPlain(b.p, a, n, s)}">The Gemara, ${s.y ? 'Yerushalmi ' + s.y : 'line ' + n} ›</a><a class="chip" href="https://www.sefaria.org/${encodeURIComponent(bookOf(b.p).t.replace(/ /g, '_'))}.${s.y ? s.y.replace(/:/g, '.') : a + '.' + n}?lang=bi&amp;with=all" target="_blank" rel="noopener">Sefaria ${s.y || a + ':' + n} ↗</a></div></section>`;
 }
