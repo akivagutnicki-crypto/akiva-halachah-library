@@ -875,8 +875,8 @@ def inline():
             for r in rs:
                 if r[0].strip(' |'):
                     k, x = (re.fullmatch(r'(Rashi|Rashbam|Rashi / Rashbam|Rivan|Rashi / Rivan|Rabbeinu Gershom|Mefaresh/Rashi|Ran|Tosafos|Korban HaEdah|Penei Moshe|Halachah|Sources): (.*)', r[0].strip()) or bad(i, r[0])).groups()
-                    for old, new in CORR.get(f'{a}:{len(A["d"])}r', []) if k == 'Halachah' else []:   # places that Akiva approved: corrected before each is opened
-                        if x.count(old) != 1 and new not in x: sys.exit(f'correction {a}:{len(A["d"])}r: the file no longer has "{old}" once; see tools/etb_corrections.json')
+                    for old, new in CORR.get(f'{a}:{len(A["d"])}r', []) if k in ('Halachah', 'Sources') else []:   # places that Akiva approved: corrected before each is opened
+                        if x.count(old) != 1 and new not in x: sys.exit(f'correction {a}:{len(A["d"])}r: the file no longer has "{old}" once ({x!r}); see tools/etb_corrections.json')
                         x = x.replace(old, new) if x.count(old) == 1 else x; stats['places under a line corrected'] += 1
                     if k in ('Halachah', 'Sources'): cur['m'] += [[k, places(x)]] if x.strip() else []   # a place Akiva had taken away (corrected to ""): no row; Makkos: the verses of a line with no halachah, under "Sources"
                     else: cur['b'].append([k, EM(x)])
