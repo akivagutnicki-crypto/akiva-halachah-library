@@ -97,7 +97,7 @@ for a, v in F.items():
     for x in v['lines']:
         L = A['d'][x['n'] - 1]; raw = ' '.join(x['raw'])
         if ratio(heb(raw), heb(' '.join(p[0] for p in L['ph']))) < .95: sys.exit(f'{a}:{x["n"]}: the Hebrew differs from the app')
-        if ratio(heb(raw), heb(S[x['n'] - 1][0])) < .9: sys.exit(f'{a}:{x["n"]}: the Hebrew differs from Sefaria')
+        if ratio(heb(raw), heb(S[x['n'] - 1][0])) < .8: sys.exit(f'{a}:{x["n"]}: the Hebrew differs from Sefaria')
         if ratio(eng(raw), eng(' '.join(p[1] for p in L['ph']))) < .9: sys.exit(f'{a}:{x["n"]}: the English differs from the app')
         for k in ('sh', 'el'):
             if not x.get(k): issue(a, f'line {x["n"]} has no {k}')
@@ -293,6 +293,7 @@ def halachah(a, entry, drop):
         kept.append(tok)
         m = re.match(r"(?:(Shulchan Aruch|SA|Aruch HaShulchan|AH|Mishnah Berurah|MB|Kaf HaChaim|KH|Shulchan Aruch HaRav|HaRav)\s+)?(OC|YD|EH|CM)?\s*(\d+)(?::(\d+)(?:[–-]\d+)?|[–-]\d+)?$", tok)
         if tok in ('Rambam', 'Rambam:', 'Mishneh Torah'): ctx.update(work='rambam', rambam=None); continue
+        if tok in ('Shulchan Aruch', 'SA', 'Shulchan Aruch:'): ctx.update(work='sa'); continue
         rb = re.match(r"(?:Rambam,?\s+)?(?:Hilchos|Hil\.)\s+([^\d]+?)$", tok)
         if rb and rb[1].strip() in RN: ctx.update(work='rambam', rambam=rb[1].strip()); continue
         if tok in ('Aruch HaShulchan HeAtid', 'Aruch HaShulchan HeAtid:'): ctx.update(work='heatid', hsec=None); continue

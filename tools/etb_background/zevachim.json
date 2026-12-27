@@ -1,0 +1,2185 @@
+{
+ "zevachim": {
+  "2a:10:2": [
+   [
+    "Devarim 23:24",
+    "מוֹצָא שְׂפָתֶיךָ תִּשְׁמֹר וְעָשִׂיתָ כַּאֲשֶׁר נָדַרְתָּ לַיהוָה אֱלֹהֶיךָ נְדָבָה אֲשֶׁר דִּבַּרְתָּ בְּפִיךָ׃ — That which is gone out of thy lips thou shalt keep and perform; according as thou hast vowed of thy freewill to the Lord thy God, which thou hast promised with thy mouth. (\"מוֹצָא שְׂפָתֶיךָ תִּשְׁמֹר וְעָשִׂיתָ כַּאֲשֶׁר נָדַרְתָּ לַה' אֱלֹהֶיךָ נְדָבָה...\" — Cited by the Gemara because its shift from 'neder' (vow) to 'nedavah' (freewill-offering) grounds the rule that a deviated offering remains valid as a nedavah while leaving the original vow unfulfilled.)",
+    "https://www.sefaria.org/Deuteronomy.23.24",
+    "pasuk"
+   ]
+  ],
+  "2a:1:1": [
+   [
+    "Shelo Lishmah (Not For Its Own Sake)",
+    "In sacrificial law, every animal offering must ideally be offered with intent for its own specific designation (lishmah). Deviating to a different offering type is called shinui kodesh; while most sacrifices remain valid bedieved without discharging the owner's obligation, the pesach in its time and chatas always are completely disqualified.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-002.htm"
+   ],
+   [
+    "Zevachim",
+    "Plural of zevach (Hebrew, from the root ז-ב-ח, to slaughter/sacrifice); refers to animal offerings brought on the Mizbeiach, as opposed to meal-offerings (menachos) or bird-offerings.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-002.htm"
+   ]
+  ],
+  "2a:1:3": [
+   [
+    "Pesach & Chatas",
+    "The korban pesach is disqualified shelo lishmah only during its appointed slaughter window (afternoon of 14 Nisan), since outside that window it converts to a shelamim. The chatas (sin-offering) is disqualified shelo lishmah throughout the entire year.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-002.htm"
+   ]
+  ],
+  "2a:2:1": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer ben Hyrkanos, a leading second-generation Tanna (late 1st–early 2nd century CE), famed disciple of Rabban Yochanan ben Zakkai and known as 'a cemented cistern that never loses a drop.'",
+    "",
+    "sage"
+   ]
+  ],
+  "2a:3:1": [
+   [
+    "Yosei ben Choni",
+    "Early Tanna cited in our opening Mishnah who rules strictly that even other valid sacrifices slaughtered with intent for a pesach or a chatas are completely disqualified.",
+    "",
+    "sage"
+   ]
+  ],
+  "2a:4:1": [
+   [
+    "Shimon achi Azaryah",
+    "Tanna named after his brother Azaryah, who supported him financially so Shimon could devote himself wholly to Torah study under a partnership sharing spiritual reward (Sotah 21a).",
+    "",
+    "sage"
+   ]
+  ],
+  "2a:5:2": [
+   [
+    "Kodshei Kodashim vs. Kodashim Kalim",
+    "Torah offerings divide into two sanctity tiers: kodshei kodashim (most-holy: olah, chatas, asham, communal shelamim), slaughtered in the north and eaten within the Azarah for one day and night; and kodashim kalim (lesser-holy: private shelamim, todah, bechor, ma'aser, pesach), slaughtered anywhere in the Azarah and eaten throughout Jerusalem.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-002.htm"
+   ]
+  ],
+  "2a:8:1": [
+   [
+    "Rava",
+    "Rava (Rava bar Yosef bar Chama), foremost fourth-generation Babylonian Amora and head of the academy of Mechoza; his disputes with Abaye form a cornerstone of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:13:2": [
+   [
+    "L'Shem Shishah Devarim",
+    "The Mishnah in Zevachim 46b lists six intents for which an offering is slaughtered: zevach (the offering type), zoveiach (the owner), Shem (God's Name), ishim (altar fires), rei'ach (aroma), and nicho'ach (pleasing satisfaction).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-002.htm#amudb"
+   ]
+  ],
+  "2b:14:1": [
+   [
+    "Rabbi Yosei",
+    "Rabbi Yosei ben Chalafta, a leading fourth-generation Tanna (disciple of Rabbi Akiva) whose halachic opinions are regularly followed in disputes with his colleagues.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:17:2": [
+   [
+    "Makrin",
+    "Hebrew (Hif'il participle, root ק-ר-א, to read/call out); in the context of Gittin 24a, Rashi explains it as teachers dictating sample divorce texts aloud to apprentice scribes practicing their craft.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-002.htm#amudb"
+   ]
+  ],
+  "2b:1:1": [
+   [
+    "Neder vs. Nedavah",
+    "A neder (vow-offering) creates a personal obligation ('harei alai' — 'it is incumbent upon me'), so the owner must replace the animal if it is lost or disqualified. A nedavah (freewill-offering) consecrates a specific animal ('harei zo' — 'this one').",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-002.htm#amudb"
+   ]
+  ],
+  "2b:3:1": [
+   [
+    "Ravina & Rav Pappa",
+    "Rav Pappa was a fifth-generation Babylonian Amora who founded the academy of Naresh after Rava's passing; Ravina was his junior colleague and later one of the final editors of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:3:2": [
+   [
+    "Bei Charmach",
+    "A locality in Babylonia mentioned as being within the Shabbos techum boundary where Rava delivered his evening lecture; Rashi notes simply that it is a place name.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-002.htm#amudb"
+   ]
+  ],
+  "2b:4:4": [
+   [
+    "Setama (Unspecified Intent)",
+    "Performing a sacrificial service (or writing a get) silently without expressing or thinking any designation. The Gemara contrasts sacrifices — which inherently stand lishmah when left setama — with a get, which requires positive lishmah intent.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-002.htm#amudb"
+   ]
+  ],
+  "3a:12:1": [
+   [
+    "Vayikra 11:33 (Tocho)",
+    "וְכָל־כְּלִי־חֶרֶשׂ אֲשֶׁר־יִפֹּל מֵהֶם אֶל־תּוֹכוֹ כֹּל אֲשֶׁר בְּתוֹכוֹ יִטְמָא וְאֹתוֹ תִשְׁבֹּרוּ׃ — And every earthen vessel, into which any of them fall, whatever is in it shall be unclean; and you shall break it. (\"וְכָל כְּלִי חֶרֶשׂ אֲשֶׁר יִפֹּל מֵהֶם אֶל תּוֹכוֹ כֹּל אֲשֶׁר בְּתוֹכוֹ יִטְמָא...\" — Establishes that an earthenware vessel conveys and contracts tumah through its interior airspace (avir), and yields the exclusion 'not toch tocho.')",
+    "https://www.sefaria.org/Leviticus.11.33",
+    "pasuk"
+   ]
+  ],
+  "3a:15:1": [
+   [
+    "Rabbi Eliezer (Keilim 8:3)",
+    "The same second-generation Tanna (Rabbi Eliezer ben Hyrkanos), here disputing the Sages on whether a broken wicker beehive plugged with straw shields food inside an earthenware oven from airspace tumah.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:2:1": [
+   [
+    "Intik (Detached / Diverted)",
+    "Aramaic (from the root נ-ת-ק, to pull apart/sever); signifies that a get written specifically for one couple is legally severed from all other couples and cannot be repurposed for namesakes.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-003.htm"
+   ]
+  ],
+  "3a:5:2": [
+   [
+    "Lavlar",
+    "Talmudic loanword (from Latin libellarius, notary/clerk) referring to a professional scribe hired to draft legal documents such as bills of divorce (gittin).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-003.htm"
+   ]
+  ],
+  "3a:6:1": [
+   [
+    "Bereirah (Retroactive Clarification)",
+    "The principle asking whether a later choice can retroactively determine an earlier ambiguous designation. In biblical (d'Oraisa) law, the halachah generally follows 'ein bereirah' — no retroactive clarification.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-003.htm"
+   ]
+  ],
+  "3a:7:2": [
+   [
+    "Tofsei Gittin",
+    "Standard blank templates of bills of divorce prepared in advance by scribes; Rashi notes 'tofes' means a cast or mold (Old French: mole). Key personal fields must be left blank until a specific couple commissions the get.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-003.htm"
+   ]
+  ],
+  "3a:7:4": [
+   [
+    "Rav Yehudah & Shmuel",
+    "Shmuel (of Nehardea) was a preeminent first-generation Babylonian Amora; Rav Yehudah bar Yechezkel was his foremost disciple and founder of the academy of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:12:2": [
+   [
+    "Vayikra 4:33",
+    "וְסָמַךְ אֶת־יָדוֹ עַל רֹאשׁ הַחַטָּאת וְשָׁחַט אֹתָהּ לְחַטָּאת בִּמְקוֹם אֲשֶׁר יִשְׁחַט אֶת־הָעֹלָה׃ — And he shall lay his hand upon the head of the sin offering, and slay it for a sin offering in the place where they kill the burnt offering. (\"וְשָׁחַט אֹתָהּ לְחַטָּאת...\" — Source showing that slaughtering a chatas for the sake of a different chatas obligation still literally satisfies 'he shall slaughter it as a chatas.')",
+    "https://www.sefaria.org/Leviticus.4.33",
+    "pasuk"
+   ]
+  ],
+  "3b:13:1": [
+   [
+    "Vayikra 4:26",
+    "וְאֶת־כָּל־חֶלְבּוֹ יַקְטִיר הַמִּזְבֵּחָה כְּחֵלֶב זֶבַח הַשְּׁלָמִים וְכִפֶּר עָלָיו הַכֹּהֵן מֵחַטָּאתוֹ וְנִסְלַח לוֹ׃ — And he shall burn all its fat upon the altar, as the fat of the sacrifice of the peace offering: and the priest shall make atonement for him as concerning his sin, and it shall be forgiven him. (\"וְכִפֶּר עָלָיו הַכֹּהֵן...\" — Expounded as 'for him, and not for his fellow,' limiting shinui be'alim invalidation in a chatas to another person who owes that very same type of atonement.)",
+    "https://www.sefaria.org/Leviticus.4.26",
+    "pasuk"
+   ]
+  ],
+  "3b:14:1": [
+   [
+    "Rav Chaviva",
+    "Babylonian Amora of the late Talmudic era who raises and resolves the contrast between shinui be'alim and 'toch tocho' via the four occurrences of 'toch'/'tocho' in Vayikra 11:33.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:18:3": [
+   [
+    "Gezeirah Shavah",
+    "Hebrew/Aramaic hermeneutic term meaning 'equal decree' — a divinely transmitted verbal analogy between two Torah verses sharing an identical word or phrase.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-003.htm#amudb"
+   ]
+  ],
+  "3b:1:2": [
+   [
+    "Tumas Ohel vs. Keli Cheres",
+    "Under Bamidbar 19:14, corpse-tumah spreads under a roof/tent (ohel) and is cleanly divided by internal partitions. By contrast, an earthenware vessel's single interior airspace cannot be subdivided by a simple non-vessel partition.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-003.htm#amudb"
+   ]
+  ],
+  "3b:5:2": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar ben Pedas, third-generation Amora in Eretz Yisrael (originally from Babylonia), famed disciple of Rav and Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:5:5": [
+   [
+    "Vayikra 22:15",
+    "וְלֹא יְחַלְּלוּ אֶת־קָדְשֵׁי בְּנֵי יִשְׂרָאֵל אֵת אֲשֶׁר־יָרִימוּ לַיהוָה׃ — And they shall not profane the holy things of the children of Yisra᾽el, which they offer to the Lord; (\"וְלֹא יְחַלְּלוּ אֶת קָדְשֵׁי בְּנֵי יִשְׂרָאֵל אֵת אֲשֶׁר יָרִימוּ לַה'\" — Cited by Rabbi Elazar as the scriptural decree teaching that only kodashim (sacred offerings) can profane kodashim, while chullin cannot.)",
+    "https://www.sefaria.org/Leviticus.22.15",
+    "pasuk"
+   ]
+  ],
+  "3b:9:1": [
+   [
+    "Rav Yosef bar Ami",
+    "Babylonian Amora who reconciles Rav's rulings on shinui kodesh and shinui be'alim through the distinct scriptural verses governing each disqualification.",
+    "",
+    "sage"
+   ]
+  ],
+  "4a:11:1": [
+   [
+    "Vayikra 7:14 — Hazorek",
+    "וְהִקְרִיב מִמֶּנּוּ אֶחָד מִכָּל־קָרְבָּן תְּרוּמָה לַיהוָה לַכֹּהֵן הַזֹּרֵק אֶת־דַּם הַשְּׁלָמִים לוֹ יִהְיֶה׃ — And of it he shall offer one out of each offering for a heave offering to the Lord, and it shall be the priest’s that sprinkles the blood of the peace offering. (הַזּוֹרֵק אֶת דַּם הַשְּׁלָמִים — Cited to establish that zerikah (throwing the blood upon the Mizbeiach), the culminating service that achieves atonement, must be performed l'shem shelamim.)",
+    "https://www.sefaria.org/Leviticus.7.14",
+    "pasuk"
+   ]
+  ],
+  "4a:18:1": [
+   [
+    "Rav Pinchas breih d'Rav Ami",
+    "A Babylonian Amora who cites Vayikra 7:15 ('u'vesar zevach todas shelamav') using 'im eino inyan' to derive the law of shinui be'alim for shechitah.",
+    "",
+    "sage"
+   ]
+  ],
+  "4a:19:4": [
+   [
+    "Abba Chanin (in the name of R' Eliezer)",
+    "A Tanna who regularly transmits rulings in the name of Rabbi Eliezer; here he derives from 'todas shelamav' that a todah slaughtered as a shelamim is valid, whereas a shelamim slaughtered as a todah fails to discharge the vow.",
+    "",
+    "sage"
+   ]
+  ],
+  "4a:1:3": [
+   [
+    "Zevach Shelamim (Lishmah Derivation)",
+    "Although Devarim 23:24 introduces the general rule of fulfilling sacrificial vows lishmah, the Gemara on 4a systematically anchors each of the four blood avodos (shechitah, kabbalah, holachah, zerikah) in the shelamim verses of Vayikra 3 and 7—first for shinui kodesh and then for shinui be'alim.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-004.htm"
+   ]
+  ],
+  "4a:5:3": [
+   [
+    "Shelo l'Shum Ochlin (Korban Pesach)",
+    "A korban Pesach is uniquely invalidated if slaughtered with intent for people unable to eat a kezayis of its meat (such as the elderly or sick), even if they are its registered owners; no other blood avodah is affected by eater-intent.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-004.htm"
+   ]
+  ],
+  "4a:3:1": [
+   [
+    "Vayikra 7:33 — Hamakriv",
+    "הַמַּקְרִיב אֶת־דַּם הַשְּׁלָמִים וְאֶת־הַחֵלֶב מִבְּנֵי אַהֲרֹן לוֹ תִהְיֶה שׁוֹק הַיָּמִין לְמָנָה׃ — He among the sons of Aharon, that offers the blood of the peace offering, and the fat, shall have the right shoulder for his part. (וְהַמַּקְרִיב אֶת דַּם הַשְּׁלָמִים — The Gemara reads 'hamakriv' as referring to kabbalah (receiving the blood in a sacred vessel), anchoring lishmah for the second essential blood avodah.)",
+    "https://www.sefaria.org/Leviticus.7.33",
+    "pasuk"
+   ]
+  ],
+  "4b:10:2": [
+   [
+    "Eil Nazir & Klal u'Frat u'Chlal",
+    "On 4b, the Gemara derives shinui be'alim for kabbalah and holachah from the nazir's ram (Bamidbar 6:17, 'ya'aseh zevach shelamim laHashem'). When challenged by Rav Acha bar Abba that 'ya'aseh ... zevach' is a klal u'frat, Rava calls it an incomplete generalization and Ravina invokes Rabbi Yishmael's klal u'frat u'chlal.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-004.htm#amudb"
+   ]
+  ],
+  "4b:12:4": [
+   [
+    "Klal she'Eino Malei (Incomplete Generalization)",
+    "A technical exegetical term meaning a generalization whose syntactic object is cut short before the specification enters, preventing it from being restricted by the standard rule of klal u'frat.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-004.htm#amudb"
+   ]
+  ],
+  "4b:14:1": [
+   [
+    "Rav Acha miDifti",
+    "A later Babylonian Amora (colleague and frequent disputant of Ravina) who objects that the opening generalization ('ya'aseh') is narrower in scope than the closing generalization ('laHashem').",
+    "",
+    "sage"
+   ]
+  ],
+  "4b:25:1": [
+   [
+    "Vayikra 7:37 — Zot HaTorah",
+    "זֹאת הַתּוֹרָה לָעֹלָה לַמִּנְחָה וְלַחַטָּאת וְלָאָשָׁם וְלַמִּלּוּאִים וּלְזֶבַח הַשְּׁלָמִים׃ — This is the Tora of the burnt offering, of the meal offering, and of the sin offering, and of the guilt offering, and of the consecration offering, and of the sacrifice of the peace offering; (זֹאת הַתּוֹרָה לָעֹלָה וְלַמִּנְחָה וְלַחַטָּאת וְלָאָשָׁם... וּלְזֶבַח הַשְּׁלָמִים — A sweeping hekeish equating all major sacrificial types to shelamim for both shinui kodesh and shinui be'alim.)",
+    "https://www.sefaria.org/Leviticus.7.37",
+    "pasuk"
+   ]
+  ],
+  "4b:4:1": [
+   [
+    "Vayikra 1:4 — V'nirtzah Lo l'Chaper Alav",
+    "וְסָמַךְ יָדוֹ עַל רֹאשׁ הָעֹלָה וְנִרְצָה לוֹ לְכַפֵּר עָלָיו׃ — And he shall put his hand upon the head of the burnt offering; and it shall be accepted for him to make atonement for him. (וְנִרְצָה לוֹ לְכַפֵּר עָלָיו — Rav Ashi derives shinui be'alim for zerikah from 'lo l'chaper' ('for him to atone, and not for his fellow'), leaving 'alav' free for Rabbi Shimon's distinction between neder and nedavah.)",
+    "https://www.sefaria.org/Leviticus.1.4",
+    "pasuk"
+   ]
+  ],
+  "5a:2:1": [
+   [
+    "Reish Lakish",
+    "Rabbi Shimon ben Lakish, leading Amora of Eretz Yisrael and study partner of Rabbi Yochanan. Here he throws himself on his stomach in the Beis Medrash to challenge the fundamental logic of 'valid yet uncredited' offerings.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:3:2": [
+   [
+    "Post-Mortem Offerings (Kinnim 2:5)",
+    "Amud 5a shifts from deriving lishmah to resolving Reish Lakish's paradox: how can a valid offering not fulfill its owner's obligation? Rabbi Elazar cites post-mortem olos of a yoledes, leading Abaye to reframe Reish Lakish's proof around 'osah' (Vayikra 4:33) and build a kal vachomer and tzad hashaveh to include the asham.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-005.htm"
+   ]
+  ],
+  "5a:8:1": [
+   [
+    "Abaye",
+    "Head of the academy of Pumbedita; here, as a junior scholar sitting beside Rabbi Zeira and Rabbi Yitzchak bar Abba, he accurately reconstructs Reish Lakish's derivation from 'osah' and defends the asham rule via kal vachomer and tzad hashaveh.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:8:3": [
+   [
+    "Talmuda (Idiomatic Usage)",
+    "Rashi notes that here the Aramaic word 'talmuda' does not refer to the entire body of Talmud, but specifically to the Scriptural proof-text or exposition Reish Lakish invoked.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-005.htm"
+   ]
+  ],
+  "5a:9:2": [
+   [
+    "Vayikra 4:33 — V'shachat Osah l'Chatas",
+    "וְסָמַךְ אֶת־יָדוֹ עַל רֹאשׁ הַחַטָּאת וְשָׁחַט אֹתָהּ לְחַטָּאת בִּמְקוֹם אֲשֶׁר יִשְׁחַט אֶת־הָעֹלָה׃ — And he shall lay his hand upon the head of the sin offering, and slay it for a sin offering in the place where they kill the burnt offering. (וְשָׁחַט אֹתָהּ לְחַטָּאת — Abaye explains that Reish Lakish opened from the limiting word 'osah' ('it'): only a chatas is invalidated when slaughtered shelo lishmah, leaving all other sacrifices (including the asham) valid.)",
+    "https://www.sefaria.org/Leviticus.4.33",
+    "pasuk"
+   ]
+  ],
+  "5b:13:4": [
+   [
+    "Nitak l'Re'iyah (Transferred to Pasture)",
+    "A formal designation by beis din instructing that a surplus asham (whose owner died or atoned with another animal) graze until it develops a blemish, be redeemed, and have its proceeds fund voluntary communal olos (kayitz ha'mizbeiach).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-005.htm#amudb"
+   ]
+  ],
+  "5b:18:2": [
+   [
+    "Rabbi Yochanan",
+    "Leading Amora of Eretz Yisrael whose two rulings on inherited offerings—minchah (no partnership disqualification) and animal (no temurah)—create the property-law tension closing amud 5b.",
+    "",
+    "sage"
+   ]
+  ],
+  "5b:18:5": [
+   [
+    "Vayikra 2:1 — Nefesh Ki Sakriv",
+    "וְנֶפֶשׁ כִּי־תַקְרִיב קָרְבַּן מִנְחָה לַיהוָה סֹלֶת יִהְיֶה קָרְבָּנוֹ וְיָצַק עָלֶיהָ שֶׁמֶן וְנָתַן עָלֶיהָ לְבֹנָה׃ — And when any will offer a meal offering to the Lord, his offering shall be of fine flour; and he shall pour oil upon it, and put frankincense upon it: (וְנֶפֶשׁ כִּי תַקְרִיב קָרְבַּן מִנְחָה — The singular word 'nefesh' excludes bringing a voluntary meal-offering in partnership, framing the Gemara's closing paradox about whether heirs own an inherited sacrifice.)",
+    "https://www.sefaria.org/Leviticus.2.1",
+    "pasuk"
+   ]
+  ],
+  "5b:1:1": [
+   [
+    "Hekeish of Zot HaTorah (Asham)",
+    "On 5b, Rava abandons the failed tzad hashaveh (all three comparator offerings are voluntary) and derives the asham directly from the hekeish in Vayikra 7:37. The amud then explores surplus guilt-offerings ('nitak l're'iyah'), 'asham hu,' and whether heirs acquire ownership of inherited offerings.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-005.htm#amudb"
+   ]
+  ],
+  "5b:8:1": [
+   [
+    "Rav Sheshes",
+    "A prominent blind Babylonian Amora renowned for his encyclopedic command of Baraisos; here he refutes Rav Huna and Rav Nachman by showing that a post-mortem asham reaches the Altar only as its monetary surplus (mosaro).",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:15:2": [
+   [
+    "Leviticus 1:4 — Vesamach Venirtzah",
+    "״וְסָמַךְ יָדוֹ עַל רֹאשׁ הָעֹלָה וְנִרְצָה לוֹ לְכַפֵּר עָלָיו״ — Quoted to prove that although leaning hands (semichah) is not the vehicle of atonement, omitting it makes Scripture regard the owner as though he did not achieve full atonement.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm"
+   ]
+  ],
+  "6a:15:3": [
+   [
+    "Leviticus 17:11 — Ki HaDam Hu Banefesh Yechaper",
+    "״כִּי הַדָּם הוּא בַּנֶּפֶשׁ יְכַפֵּר״ — Establishes the fundamental Kodashim principle that essential sacrificial atonement is effected through the blood service (zerikah), not semichah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm"
+   ]
+  ],
+  "6a:1:1": [
+   [
+    "Temurah by Partners",
+    "Temurah is the prohibition against substituting a non-sacred animal for a consecrated offering (Leviticus 27:10); if attempted, both animals become sacred. Partners who jointly own an animal cannot legally effect temurah on it.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm"
+   ]
+  ],
+  "6a:2:2": [
+   [
+    "Leviticus 27:10 — Im Hameir Yamir",
+    "״וְאִם הָמֵר יָמִיר בְּהֵמָה בִּבְהֵמָה״ — The doubled verb Construction ('if he shall surely substitute') is expounded as a ribbui to include an heir in temurah law, while the singular phrasing limits it to one heir rather than two acting jointly.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm"
+   ]
+  ],
+  "6a:3:1": [
+   [
+    "Rav Yaakov of Nehar Pekod",
+    "A fourth- and fifth-generation Babylonian Amora (student of Rava and colleague of Rav Papa and Rav Ashi) from Nehar Pekod, a Babylonian town near Sura, frequently cited in sharp objections (matkif lah) across Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:3:3": [
+   [
+    "Leviticus 27:31 — Ve'im Gaol Yigal",
+    "״וְאִם גָּאֹל יִגְאַל אִישׁ מִמַּעַשְׂרוֹ״ — Parallel doubled verb regarding redeeming ma'aser sheni (second tithe), which Rav Yaakov cites to challenge the singular limitation derived from 'im hameir yamir.'",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm"
+   ]
+  ],
+  "6a:6:1": [
+   [
+    "R' Yochanan",
+    "R' Yochanan bar Nafcha, the preeminent second-generation Amora of Eretz Yisrael and head of the academy in Teveria (Tiberias), whose triad here separates consecration rights (chomesh), atonement rights (temurah), and terumah goodwill.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:6:3": [
+   [
+    "Tovas Hana'ah (טוֹבַת הֲנָאָה)",
+    "From Hebrew tov (good) and hana'ah (benefit): the modest goodwill discretion to choose which Kohen receives a gift like terumah, without selling the terumah itself.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm"
+   ]
+  ],
+  "6a:7:1": [
+   [
+    "Mikiva vs. Mikufo (מִקִּיבְעָא / מִקּוּפְיָא)",
+    "From Aramaic keva (fixed/permanent) and kufya (floating/incidental, related to a floating film or spillover, Rashi DH kufya). Distinguishes primary mandated atonement from incidental atonement piggybacking on another offering.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm"
+   ]
+  ],
+  "6b:12:1": [
+   [
+    "Rav Papa",
+    "A fifth-generation Babylonian Amora, disciple of Abaye and Rava and head of the academy in Naresh; known for reconciling conflicting Tannaitic sources—here invoking 'lev Beis Din masneh' for communal offerings.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:12:7": [
+   [
+    "Sakin Moschasan (סַכִּין מוֹשַׁכְתָּן)",
+    "Literally 'the knife draws them'—from Hebrew sakin (knife) and mashach (pull/draw). Expresses Shmuel's doctrine that communal animals remain fluid until slaughter defines which offering each becomes.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm#amudb"
+   ]
+  ],
+  "6b:2:3": [
+   [
+    "Negaim 14:10 — Metzora's Oil",
+    "In the purification of a metzora, the Kohen places oil from a log onto the metzora's right thumb, right big toe, and the remaining oil onto his head. R' Akiva and R' Yochanan ben Nuri dispute whether omitting the head applications prevents atonement.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm#amudb"
+   ]
+  ],
+  "6b:2:7": [
+   [
+    "Leviticus 14:18 — V'hanosar BaShemen",
+    "״וְהַנּוֹתָר בַּשֶּׁמֶן אֲשֶׁר עַל כַּף הַכֹּהֵן יִתֵּן עַל רֹאשׁ הַמִּטַּהֵר לְכַפֵּר עָלָיו לִפְנֵי ה׳״ — Source for the dispute over whether the final oil applications on the metzora's head are indispensable (me'akev) or sheyarei mitzvah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm#amudb"
+   ]
+  ],
+  "6b:2:6": [
+   [
+    "R' Yochanan ben Nuri",
+    "A prominent Tanna of the Yavneh generation (contemporary of R' Akiva and R' Tarfon), who holds here in Negaim 14:10 that the metzora's head oil applications are sheyarei mitzvah rather than indispensable.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:4:2": [
+   [
+    "Beihonos (בְּהוֹנוֹת)",
+    "Plural of bohen (thumb/big toe): the extremities where the Kohen applies the blood of the metzora's asham and the oil of the log during the Temple purification rite.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-006.htm#amudb"
+   ]
+  ],
+  "7a:13:2": [
+   [
+    "Leviticus 4:33 — V'shachat Osah L'chatas",
+    "״וְשָׁחַט אֹתָהּ לְחַטָּאת״ — Primary source requiring that a chatas be slaughtered specifically for the sake of a chatas.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm"
+   ]
+  ],
+  "7a:15:4": [
+   [
+    "Leviticus 4:26 — V'chiper Alav",
+    "״וְכִפֶּר עָלָיו הַכֹּהֵן מֵחַטָּאתוֹ״ — Source for the rule that a chatas must be offered for its own owner ('alav') and not for a fellow obligated in a similar chatas.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm"
+   ]
+  ],
+  "7a:4:1": [
+   [
+    "Im Timtzei Lomar (אִם תִּימְצֵי לוֹמַר)",
+    "Aramaic phrase meaning 'if you find it to say' (i.e., 'if you conclude'). A classic Talmudic framing that provisionally grants one assumption in order to probe the next, stricter case.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm"
+   ]
+  ],
+  "7a:5:3": [
+   [
+    "Rabbah",
+    "Rabbah bar Nachmani, a leading third-generation Babylonian Amora and head of the academy in Pumbedisa, famed for his razor-sharp analytical disputes (especially with Rav Yosef and Rav Chisda).",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:5:4": [
+   [
+    "Rav Chisda",
+    "A prominent third-generation Babylonian Amora and head of the academy in Sura (father-in-law of Rava), who frequently debates Rabbah and Rav Sheshes across Kodashim.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:7:4": [
+   [
+    "Leviticus 7:15 — Todas Shelamav",
+    "״וּבְשַׂר זֶבַח תּוֹדַת שְׁלָמָיו בְּיוֹם קָרְבָּנוֹ יֵאָכֵל״ — Scripture explicitly calls a todah 'shelamim,' establishing the one-way taxonomic link cited by Abba Chanin in the name of R' Eliezer.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm"
+   ],
+   [
+    "Abba Chanin",
+    "A Tanna frequently transmitting traditions in the name of R' Eliezer (often in halachic midrashim and Baraisos on Kodashim).",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:11:3": [
+   [
+    "Deuteronomy 16:1 — Shamor Es Chodesh Ha'aviv",
+    "״שָׁמוֹר אֶת חֹדֶשׁ הָאָבִיב וְעָשִׂיתָ פֶּסַח״ — Source requiring that all preparations of the pesach offering be performed for the sake of a pesach (shinui kodesh).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm#amudb"
+   ]
+  ],
+  "7b:17:7": [
+   [
+    "Exodus 12:27 — V'amartem Zevach Pesach Hu",
+    "״וַאֲמַרְתֶּם זֶבַח פֶּסַח הוּא לַה׳״ — Expounded for shinui be'alim and, via the limiting word 'hu,' for strict indispensability (me'akev) in the pesach.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm#amudb"
+   ]
+  ],
+  "7b:16:1": [
+   [
+    "Rav Safra",
+    "A fourth-generation Babylonian Amora who emigrated to Eretz Yisrael and frequently returned; renowned for meticulous intellectual honesty and sharp textual critiques (matkif lah) like his mosar pesach objection here.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:16:8": [
+   [
+    "Deuteronomy 16:2 — Tzon Uvakar",
+    "״וְזָבַחְתָּ פֶּסַח לַה׳ אֱלֹקֶיךָ צֹאן וּבָקָר״ — Rav Nachman's source that a surplus pesach (mosar pesach) is offered as a shelamim, which comes from both flock and cattle.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm#amudb"
+   ]
+  ],
+  "7b:3:3": [
+   [
+    "Deuteronomy 23:24 — Motza Sefasecha Tishmor",
+    "״מוֹצָא שְׂפָתֶיךָ תִּשְׁמֹר וְעָשִׂיתָ״ — Cited by Rava as the Scriptural basis requiring fidelity in sacrificial intent during sprinkling even after wrongful slaughter.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm#amudb"
+   ]
+  ],
+  "7b:7:2": [
+   [
+    "Olah as a Doron (Gift)",
+    "Rava famously characterizes the burnt offering (olah) not as the primary purchase of forgiveness—which requires teshuvah—but as a gift presented to Hashem after repentance has already secured pardon.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm#amudb"
+   ]
+  ],
+  "7b:7:1": [
+   [
+    "Proverbs 21:27 — Zevach Resha'im To'evah",
+    "״זֶבַח רְשָׁעִים תּוֹעֵבָה״ — Quoted by Rava to prove that an olah without sincere repentance cannot atone for a positive commandment.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm#amudb"
+   ]
+  ],
+  "7b:9:5": [
+   [
+    "Praklit (פְּרַקְלִיט)",
+    "From Greek parakletos (advocate/defender): R' Shimon's parable comparing the chatas offering to a legal advocate who enters first to appease the King before the gift (olah) is presented.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-007.htm#amudb"
+   ]
+  ],
+  "8a:13:1": [
+   [
+    "Rava",
+    "Leading fourth-generation Babylonian Amora, head of the Mechoza academy; here he pivots from the nazir's chatas to the metzora's chatas (Vayikra 14:19) to secure le'akeiv.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:18:2": [
+   [
+    "She'eilah (שְׁאֵלָה)",
+    "From the root שׁ-א-ל (to ask/petition). In halachah, petitioning a qualified sage or panel of three to annul a vow (such as nezirus) by finding a pesach (opening) of regret.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-008.htm"
+   ]
+  ],
+  "8a:19:2": [
+   [
+    "Dalus (דַּלּוּת)",
+    "Hebrew abstract noun from the root ד-ל-ל (poor/impoverished), referring to a sliding-scale offering (korban oleh v'yoreid) where a poor person substitutes birds for an animal.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-008.htm"
+   ]
+  ],
+  "8a:6:2": [
+   [
+    "Dafyomi Background — Zevachim 8a",
+    "Zevachim 8a completes the Scriptural derivations for lishmah intent in a chatas offering, moving from shechitah (7b) to kabbalah and zerikah, weighing shinui kodesh against shinui be'alim, and distinguishing initial mitzvah (lemitzvah) from essential invalidation (le'akeiv) via the nazir's and metzora's sin offerings and the hekeish of Zos HaTorah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-008.htm"
+   ]
+  ],
+  "8a:1:1": [
+   [
+    "Vayikra 4:25",
+    "וְלָקַח הַכֹּהֵן מִדַּם הַחַטָּאת בְּאֶצְבָּעוֹ וְנָתַן עַל־קַרְנֹת מִזְבַּח הָעֹלָה וְאֶת־דָּמוֹ יִשְׁפֹּךְ אֶל־יְסוֹד מִזְבַּח הָעֹלָה׃ — And the priest shall take of the blood of the sin offering with his finger, and put it upon the horns of the altar of burnt offering, and shall pour out its blood at the bottom of the altar of burnt offering. (וְלָקַח הַכֹּהֵן מִדַּם הַחַטָּאת בְּאֶצְבָּעוֹ — 'And the Kohen shall take from the blood of the chatas with his finger.' Cited here because 'taking' (lekichah) regarding blood always denotes kabbalah in a kli shareis.)",
+    "https://www.sefaria.org/Leviticus.4.25",
+    "pasuk"
+   ]
+  ],
+  "8a:2:2": [
+   [
+    "Vayikra 4:26",
+    "וְאֶת־כָּל־חֶלְבּוֹ יַקְטִיר הַמִּזְבֵּחָה כְּחֵלֶב זֶבַח הַשְּׁלָמִים וְכִפֶּר עָלָיו הַכֹּהֵן מֵחַטָּאתוֹ וְנִסְלַח לוֹ׃ — And he shall burn all its fat upon the altar, as the fat of the sacrifice of the peace offering: and the priest shall make atonement for him as concerning his sin, and it shall be forgiven him. (וְכִפֶּר עָלָיו הַכֹּהֵן מֵחַטָּאתוֹ — 'And the Kohen shall provide atonement for him from his chatas.' Cited to prove that zerikah (the act of kapparah) must be performed for the sake of a chatas and its true owner.)",
+    "https://www.sefaria.org/Leviticus.4.26",
+    "pasuk"
+   ]
+  ],
+  "8a:4:2": [
+   [
+    "Rav Huna brei d'Rav Yehoshua",
+    "A prominent fifth-generation Babylonian Amora, close colleague of Rav Pappa and disciple of Rava; here he expounds the possessive shift 'chatas–chataso' to establish le'akeiv.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:6:1": [
+   [
+    "R' Yonah",
+    "A fourth-generation Eretz Yisrael Amora, co-leader of the Tiberias academy alongside R' Yose; he derives all-avodos lishmah from the nazir's chatas (Bamidbar 6:16).",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:9:1": [
+   [
+    "Ravina",
+    "A major later Babylonian Amora (typically Ravina I in debates with Rav Ashi's generation) who challenges Rav Huna's 'chatas–chataso' derivation from the parallel 'olas–olaso.'",
+    "",
+    "sage"
+   ]
+  ],
+  "8b:11:1": [
+   [
+    "Rav Yaakov of Nehar Pekod",
+    "A Babylonian Amora from Nehar Pekod (a town east of Sura) who frequently challenges hermeneutic readings; here he objects that 'laHashem' is broader than 'lizevach.'",
+    "",
+    "sage"
+   ],
+   [
+    "Nehar Pekod (נְהַר פְּקוֹד)",
+    "A major Jewish town and agricultural settlement in Babylonia located near Sura, known as the home of several prominent Amoraim including Rav Yaakov and Ravina.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-008.htm#amudb"
+   ]
+  ],
+  "8b:15:2": [
+   [
+    "Ribui (רִבּוּי)",
+    "Aramaic/Hebrew hermeneutic term (root ר-ב-ה, to increase/multiply) meaning an inclusionary word or phrase that broadens a Scriptural rule beyond its narrowest literal scope.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-008.htm#amudb"
+   ]
+  ],
+  "8b:17:1": [
+   [
+    "R' Avin",
+    "Fourth-generation Eretz Yisrael Amora (note: distinct from R' Yose b'Rebbi Avin on 9a), who resolves the leftover-pesach transformation conceptually across 8b–9a.",
+    "",
+    "sage"
+   ]
+  ],
+  "8b:1:1": [
+   [
+    "Avodah Zarah Chatas",
+    "The sin offering brought by an individual who inadvertently worshiped an idol (Bamidbar 15:27) is a female goat in its first year — a fixed kares-level chatas, unlike the sliding-scale oleh v'yoreid sin offerings.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-008.htm#amudb"
+   ]
+  ],
+  "8b:2:4": [
+   [
+    "Dafyomi Background — Zevachim 8b",
+    "Zevachim 8b finishes the chatas derivations (extending le'akeiv to idolatry and variable-rate sin offerings via mah hatzad) and opens the extended sugya on a leftover pesach (mosar pesach), examining Avuh d'Shmuel's proof from Vayikra 3:6 through klal u'prat u'klal and ribui.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-008.htm#amudb"
+   ]
+  ],
+  "8b:5:2": [
+   [
+    "Vayikra 3:6",
+    "וְאִם־מִן־הַצֹּאן קָרְבָּנוֹ לְזֶבַח שְׁלָמִים לַיהוָה זָכָר אוֹ נְקֵבָה תָּמִים יַקְרִיבֶנּוּ׃ — And if his offering for a sacrifice of peace offering to the Lord be of the flock; male or female, he shall offer it without blemish. (וְאִם מִן הַצֹּאן קָרְבָּנוֹ לְזֶבַח שְׁלָמִים לַה׳ — 'And if from the flock is his offering for a zevach shelamim to Hashem.' Used by Avuh d'Shmuel and the Gemara to derive that a leftover pesach becomes a shelamim.)",
+    "https://www.sefaria.org/Leviticus.3.6",
+    "pasuk"
+   ]
+  ],
+  "8b:6:2": [
+   [
+    "R' Yochanan",
+    "Preeminent second-generation Eretz Yisrael Amora and head of the Tiberias academy (here quoted by R' Ila). He expounds 'lizevach' as including every sacrificial intent for a leftover pesach.",
+    "",
+    "sage"
+   ]
+  ],
+  "9a:10:1": [
+   [
+    "Vayikra 27:33",
+    "לֹא יְבַקֵּר בֵּין־טוֹב לָרַע וְלֹא יְמִירֶנּוּ וְאִם־הָמֵר יְמִירֶנּוּ וְהָיָה־הוּא וּתְמוּרָתוֹ יִהְיֶה־קֹדֶשׁ לֹא יִגָּאֵל׃ — He shall not search whether it be good or bad, neither shall he change it: and if he change it at all, then both it and its substitute shall be holy; it shall not be redeemed. (וְהָיָה הוּא וּתְמוּרָתוֹ יִהְיֶה קֹדֶשׁ — 'And it and its substitute shall be holy.' Cited by Mar Zutra bar Rav Nachman to exclude already consecrated offerings from becoming temurah.)",
+    "https://www.sefaria.org/Leviticus.27.33",
+    "pasuk"
+   ]
+  ],
+  "9a:14:2": [
+   [
+    "Mosar Todah (מוֹתַר תּוֹדָה)",
+    "Literally 'leftover thanksgiving offering' — a replacement animal set aside when an original todah was lost and later recovered; it is offered without the forty loaves of bread.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-009.htm"
+   ]
+  ],
+  "9a:19:1": [
+   [
+    "Rav Chana Bagdasa'ah",
+    "A Babylonian Amora from Baghdad (or Be-Gdasa) who challenges reading Vayikra 3:6 as addressing a leftover pesach in light of Vayikra 3:7 and 3:12.",
+    "",
+    "sage"
+   ]
+  ],
+  "9a:15:2": [
+   [
+    "Dafyomi Background — Zevachim 9a",
+    "Zevachim 9a explains why a leftover pesach transitions specifically into a shelamim rather than an olah, chatas, asham, ma'aser, bechor, temurah, or todah, and then reconciles three Torah verses (Vayikra 3:6, Vayikra 3:7, and Devarim 16:2) governing leftover pesach offerings.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-009.htm"
+   ]
+  ],
+  "9a:23:3": [
+   [
+    "Devarim 16:2",
+    "וְזָבַחְתָּ פֶּסַח לַיהוָה אֱלֹהֶיךָ צֹאן וּבָקָר בַּמָּקוֹם אֲשֶׁר־יִבְחַר יְהוָה לְשַׁכֵּן שְׁמוֹ שָׁם׃ — Thou shalt therefore sacrifice the passover to the Lord thy God, of the flock and the herd, in the place which\n\t\t\t\tthe Lord shall choose to place his name there. (וְזָבַחְתָּ פֶּסַח לַה׳ אֱלֹהֶיךָ צֹאן וּבָקָר — 'And you shall slaughter the pesach to Hashem your God, flock and cattle.' Cited by Rav Nachman in the name of Rabbah bar Avuha as the third leftover-pesach verse.)",
+    "https://www.sefaria.org/Deuteronomy.16.2",
+    "pasuk"
+   ]
+  ],
+  "9a:4:1": [
+   [
+    "R' Yose b'Rebbi Avin",
+    "A prominent fourth- to fifth-generation Eretz Yisrael Amora who frequently pairs with R' Yose b'Rebbi Bun in the Yerushalmi and Bavli; here he frames the leftover-pesach rule by sanctity tiers.",
+    "",
+    "sage"
+   ]
+  ],
+  "9a:6:1": [
+   [
+    "Vayikra 27:32",
+    "וְכָל־מַעְשַׂר בָּקָר וָצֹאן כֹּל אֲשֶׁר־יַעֲבֹר תַּחַת הַשָּׁבֶט הָעֲשִׂירִי יִהְיֶה־קֹּדֶשׁ לַיהוָה׃ — And concerning the tithe of the herd, or of the flock, of whatever passes under the rod, the tenth shall be holy to the Lord. (הָעֲשִׂירִי יִהְיֶה קֹדֶשׁ לַה׳ — 'The tenth shall be holy to Hashem.' Cited to prove that only an actual tithed tenth animal — and never a leftover pesach — can become ma'aser beheimah.)",
+    "https://www.sefaria.org/Leviticus.27.32",
+    "pasuk"
+   ]
+  ],
+  "9b:23:3": [
+   [
+    "Dafyomi Background — Zevachim 9b",
+    "Zevachim 9b explains why all three leftover-pesach verses are needed (time vs. year), examines Rav's three-times-revised ruling on Nachshon's chatas against R' Shimon's Mishnah in Menachos, poses Rava's teiku on tum'as mikdash, and opens R' Yochanan and Reish Lakish's dispute on cross-avodah intent.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-009.htm#amudb"
+   ]
+  ],
+  "9b:20:2": [
+   [
+    "Vayikra 4:33",
+    "וְסָמַךְ אֶת־יָדוֹ עַל רֹאשׁ הַחַטָּאת וְשָׁחַט אֹתָהּ לְחַטָּאת בִּמְקוֹם אֲשֶׁר יִשְׁחַט אֶת־הָעֹלָה׃ — And he shall lay his hand upon the head of the sin offering, and slay it for a sin offering in the place where they kill the burnt offering. (וְשָׁחַט אֹתָהּ לְחַטָּאת — 'And he shall slaughter it for a chatas.' Expounded by Rav Acha brei d'Rava to require intent specifically for that exact chatas.)",
+    "https://www.sefaria.org/Leviticus.4.33",
+    "pasuk"
+   ]
+  ],
+  "9b:24:1": [
+   [
+    "Teiku (תֵּיקוּ)",
+    "Aramaic term (root ק-ו-ם, to stand) meaning 'let it stand [unresolved],' traditionally read as an acronym for תשבי יתרץ קושיות ואיבעיות.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-009.htm#amudb"
+   ]
+  ],
+  "9b:25:4": [
+   [
+    "Reish Lakish",
+    "R' Shimon ben Lakish, second-generation Eretz Yisrael Amora and legendary study partner/disputant of R' Yochanan in Tiberias; here he holds intent does not carry from one avodah to another.",
+    "",
+    "sage"
+   ]
+  ],
+  "9b:4:2": [
+   [
+    "Nachshon ben Aminadav",
+    "Prince (Nasi) of the Tribe of Yehudah at the dedication of the Mishkan (Bamidbar 7:12–17), who brought the very first inaugural he-goat chatas — uniquely without any sin to atone for.",
+    "",
+    "sage"
+   ]
+  ],
+  "9b:4:3": [
+   [
+    "Vayikra 6:18",
+    "דַּבֵּר אֶל־אַהֲרֹן וְאֶל־בָּנָיו לֵאמֹר זֹאת תּוֹרַת הַחַטָּאת בִּמְקוֹם אֲשֶׁר תִּשָּׁחֵט הָעֹלָה תִּשָּׁחֵט הַחַטָּאת לִפְנֵי יְהוָה קֹדֶשׁ קָדָשִׁים הִוא׃ — Speak to Aharon and to his sons, saying, This is the Tora of the sin offering: In the place where the burnt offering is killed shall the sin offering be killed before the Lord: it is most holy. (זֹאת תּוֹרַת הַחַטָּאת — 'This is the law of the chatas.' Cited by Rav (in the name of Mavog) to suggest 'one uniform law for all sin offerings.')",
+    "https://www.sefaria.org/Leviticus.6.18",
+    "pasuk"
+   ]
+  ],
+  "9b:5:2": [
+   [
+    "Rav Mesharshiya",
+    "A fifth-generation Babylonian Amora and prominent disciple of Rava; here he challenges Rava from R' Shimon's Mishnah in Menachos 2a.",
+    "",
+    "sage"
+   ]
+  ],
+  "9b:6:2": [
+   [
+    "Machavas / Marcheshes (מַחֲבַת / מַרְחֶשֶׁת)",
+    "Two distinct Temple cooking pans for voluntary grain offerings: a shallow flat griddle (machavas) producing crisp loaves, and a deep pot (marcheshes) yielding soft, oil-rich loaves.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-009.htm#amudb"
+   ]
+  ],
+  "10a:10:2": [
+   [
+    "Shinui Be'alim",
+    "Intending a sacrifice for the sake of a person other than its actual owner; it disqualifies pesach and chatas at zerikah, not at shechitah directly.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm"
+   ]
+  ],
+  "10a:14:3": [
+   [
+    "Tzafon (North Side)",
+    "The northern portion of the Temple Courtyard (Azarah), required for the slaughter and blood-receiving of all kodshei kodashim offerings.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm"
+   ]
+  ],
+  "10a:17:1": [
+   [
+    "R' Eliezer (ben Hyrkanus)",
+    "Second-generation Tanna, senior student of Rabban Yochanan ben Zakkai and major disputant of R' Yehoshua in Kodashim.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:18:1": [
+   [
+    "R' Yehoshua (ben Chananyah)",
+    "Second-generation Tanna and senior colleague of R' Eliezer; his rulings generally prevail against R' Eliezer in Tannaitic disputes.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:18:3": [
+   [
+    "Chut HaSikra (Red Line)",
+    "A horizontal red line encircling the midpoint of the Outer Altar five amos above its base, separating upper blood applications (animal chatas, bird olah) from lower ones.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm"
+   ]
+  ],
+  "10a:1:3": [
+   [
+    "R' Yochanan",
+    "Leading second-generation Amora of Eretz Yisrael, head of the yeshiva in Tiberias and the primary disputant of Reish Lakish across the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:1:4": [
+   [
+    "Mechashvin Me'avodah La'avodah",
+    "The principle that improper intent formed during one sacrificial service (such as shechitah) targeting a subsequent essential service (such as zerikah or haktarah) legally affects the offering. R' Yochanan applies this principle both inside the Temple and in idolatrous slaughter outside.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm"
+   ],
+   [
+    "Chutz / Bifnim",
+    "Talmudic shorthand contrasting idolatrous worship performed outside the Temple (chutz) with sacrificial piggul law operating inside the Beis HaMikdash (bifnim).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm"
+   ]
+  ],
+  "10a:2:1": [
+   [
+    "Reish Lakish (R' Shimon ben Lakish)",
+    "Second-generation Amora of Eretz Yisrael, colleague and brother-in-law of R' Yochanan, known for incisive textual analysis.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:5:1": [
+   [
+    "Rav Dimi",
+    "Fourth-generation Amora and one of the nechutei who transmitted teachings between the academies of Eretz Yisrael and Babylonia.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:6:2": [
+   [
+    "Piggul (Chutz Lizmano)",
+    "A sacrifice rendered disqualified—and whose consumption carries kares—by an intent during one of the four blood avodos to eat or burn part of it beyond its permitted time.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm"
+   ]
+  ],
+  "10a:7:1": [
+   [
+    "Rava bar Ahilai",
+    "Babylonian Amora who critiques Rav Yirmiyah's kal vachomer from chutz lizmano because of kares and reformulates it using chutz limkomo.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:8:2": [
+   [
+    "Chutz Limkomo",
+    "Intent during a blood service to eat or burn part of a sacrifice outside its permitted geographic boundary; unlike chutz lizmano, it disqualifies the offering without incurring kares.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm"
+   ]
+  ],
+  "10b:13:1": [
+   [
+    "Shemi'as Hakol",
+    "A variable-value sin offering (korban oleh v'yored) brought for swearing falsely after hearing an adjuration to testify (Vayikra 5:1). Because it carries no kares penalty, it bypasses the kares objection against chatas.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm#amudb"
+   ]
+  ],
+  "10b:15:1": [
+   [
+    "R' Yishmael",
+    "Third-generation Tanna, senior colleague and disputant of R' Akiva, known for his thirteen hermeneutical principles and his view that all animal blood offerings require four applications.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:1:1": [
+   [
+    "Chozrani Chalilah",
+    "A classic Tannaitic expression halting a circular argument in which each of two source cases is used to parry the unique stringency of the other without reaching a conclusion.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm#amudb"
+   ]
+  ],
+  "10b:24:1": [
+   [
+    "Rava of Parzikya",
+    "Babylonian Amora, disciple/colleague of Rav Ashi, noted for his sharp objections regarding the fixed monetary value (kitzvah) of the asham.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:24:3": [
+   [
+    "Kitzvah",
+    "A legally mandated minimum monetary value. An asham generally requires a minimum valuation of two silver shekels, unlike olah, chatas, or bird chatas.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm#amudb"
+   ]
+  ],
+  "10b:25:1": [
+   [
+    "Vayikra 6:19 — HaKohen Hamchatei Osah",
+    "הַכֹּהֵן הַמְחַטֵּא אֹתָהּ יֹאכֲלֶנָּה בְּמָקוֹם קָדֹשׁ תֵּאָכֵל בַּחֲצַר אֹהֶל מוֹעֵד׃ — The priest that offers it for sin shall eat it: in the holy place shall it be eaten, in the court of the Tent of Meeting. (הַכֹּהֵן הַמְחַטֵּא אֹתָהּ יֹאכְלֶנָּה — 'The Kohen who performs the sin-offering service with it shall eat it.' The exclusionary word 'osah' limits upper-horn blood placement strictly to the chatas.)",
+    "https://www.sefaria.org/Leviticus.6.19",
+    "pasuk"
+   ]
+  ],
+  "10b:30:3": [
+   [
+    "R' Elazar b'Rabbi Shimon",
+    "Fifth-generation Tanna, son of R' Shimon bar Yochai, who teaches that the Altar horn and upper wall are legally distinct locations.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:8:6": [
+   [
+    "Heichal (Sanctuary)",
+    "The main interior chamber of the Beis HaMikdash housing the Menorah, Shulchan, and Golden Altar. Bringing the blood of an outer chatas inside disqualifies it.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-010.htm#amudb"
+   ]
+  ],
+  "10b:5:1": [
+   [
+    "Vayikra 7:7 — Kachatas Ka'asham",
+    "כַּחַטָּאת כָּאָשָׁם תּוֹרָה אַחַת לָהֶם הַכֹּהֵן אֲשֶׁר יְכַפֶּר־בּוֹ לוֹ יִהְיֶה׃ — As the sin offering is, so is the guilt offering: there is one Tora for them: the priest that makes atonement therewith shall have it. (כַּחַטָּאת כָּאָשָׁם תּוֹרָה אַחַת לָהֶם — 'Like the sin offering, so is the guilt offering; one law applies to them.' R' Eliezer uses this hekesh to extend chatas disqualifications (shelo lishmah and Heichal entry) to the asham.)",
+    "https://www.sefaria.org/Leviticus.7.7",
+    "pasuk"
+   ]
+  ],
+  "11a:12:3": [
+   [
+    "Vayikra 6:10 — Kodesh Kodashim Hi",
+    "לֹא תֵאָפֶה חָמֵץ חֶלְקָם נָתַתִּי אֹתָהּ מֵאִשָּׁי קֹדֶשׁ קָדָשִׁים הִוא כַּחַטָּאת וְכָאָשָׁם׃ — It shall not be baked with leaven. I have given it to them for their portion of my offerings made by fire; it is most holy, as is the sin offering, and the guilt offering. (קֹדֶשׁ קָדָשִׁים הִוא כַּחַטָּאת וְכָאָשָׁם — 'It is most holy, like the sin offering and like the guilt offering.' Used by R' Shimon to distinguish minchas chotei from minchas nedavah and also hand vs. vessel service.)",
+    "https://www.sefaria.org/Leviticus.6.10",
+    "pasuk"
+   ]
+  ],
+  "11a:15:2": [
+   [
+    "Kli Shareis",
+    "A sacred service vessel consecrated for Temple use, normally required to receive and sanctify sacrificial blood or the kometz of a minchah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-011.htm"
+   ]
+  ],
+  "11a:20:1": [
+   [
+    "Yosef ben Choni",
+    "Early Tanna cited in Mishnah Zevachim 2a who holds that other sacrifices slaughtered for the sake of a pesach or chatas are disqualified.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:27:2": [
+   [
+    "Mosar Pesach",
+    "Surplus funds or an animal originally set aside for a korban pesach that are no longer needed for Pesach; halachah dictates they are offered as a shelamim.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-011.htm"
+   ]
+  ],
+  "11a:3:1": [
+   [
+    "Minchas Chotei",
+    "The sinner's flour offering (korban oleh v'yored) brought by an impoverished person for certain transgressions such as shevuas ha'eidus. Unlike ordinary voluntary menachos, it atones for sin yet contains no oil or frankincense.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-011.htm"
+   ]
+  ],
+  "11a:4:4": [
+   [
+    "R' Avin",
+    "Fourth-generation Amora whose unresolved inquiry (in Tractate Me'ilah) asks whether bringing a bird chatas into the Heichal disqualifies it.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:7:1": [
+   [
+    "Rava of Barnish",
+    "Babylonian Amora who objects to Rav Ashi regarding the tzad hashaveh of olah and minchas chotei, citing the asham's fixed minimum value (kitzvah).",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:8:1": [
+   [
+    "Vayikra 6:23 — Damah",
+    "וְכָל־חַטָּאת אֲשֶׁר יוּבָא מִדָּמָהּ אֶל־אֹהֶל מוֹעֵד לְכַפֵּר בַּקֹּדֶשׁ לֹא תֵאָכֵל בָּאֵשׁ תִּשָּׂרֵף׃ — And no sin offering, of which any of the blood is brought into the Tent of Meeting to be sprinkled in the holy place, shall be eaten: it shall be burnt in the fire. (וְכָל חַטָּאת אֲשֶׁר יוּבָא מִדָּמָהּ אֶל אֹהֶל מוֹעֵד — 'Any sin offering from whose blood is brought into the Tent of Meeting shall be burned.' The Rabbis derive from 'damah' that only chatas blood—not other offerings or meat—is disqualified.)",
+    "https://www.sefaria.org/Leviticus.6.23",
+    "pasuk"
+   ]
+  ],
+  "11b:15:1": [
+   [
+    "Agrara Nasvah",
+    "Aramaic expression meaning 'it carried it along incidentally'—used when a secondary Mishnah repeats a rule whose primary home is elsewhere.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-011.htm#amudb"
+   ]
+  ],
+  "11b:17:1": [
+   [
+    "Shimon ben Azzai",
+    "Fourth-generation Tanna (disciple-colleague of R' Akiva) who testifies from seventy-two elders regarding the Day of R' Elazar ben Azariah's appointment.",
+    "",
+    "sage"
+   ]
+  ],
+  "11b:1:2": [
+   [
+    "Mosar Chatas",
+    "Surplus funds set aside for a sin offering that are no longer needed for that purpose; by halachah they are placed in the Temple chests to purchase communal burnt offerings (nedavah).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-011.htm#amudb"
+   ]
+  ],
+  "11b:24:2": [
+   [
+    "Ulla b'R' Illai",
+    "Amora who explains 'bein ha'arbayim' as 'between two evenings,' spanning the entire daytime from dawn to sunset under Ben Beseira.",
+    "",
+    "sage"
+   ]
+  ],
+  "11b:25:2": [
+   [
+    "Bamidbar 28:4 — Bein Ha'arbayim (Tamid)",
+    "אֶת־הַכֶּבֶשׂ אֶחָד תַּעֲשֶׂה בַבֹּקֶר וְאֵת הַכֶּבֶשׂ הַשֵּׁנִי תַּעֲשֶׂה בֵּין הָעַרְבָּיִם׃ — The one lamb shalt thou offer in the morning, and the other lamb shalt thou offer at evening; (אֶת הַכֶּבֶשׂ אֶחָד תַּעֲשֶׂה בַבֹּקֶר וְאֵת הַכֶּבֶשׂ הַשֵּׁנִי תַּעֲשֶׂה בֵּין הָעַרְבָּיִם — Restricts morning tamid slaughter to one lamb, forcing the second to the afternoon.)",
+    "https://www.sefaria.org/Numbers.28.4",
+    "pasuk"
+   ]
+  ],
+  "11b:5:5": [
+   [
+    "Vayikra 22:15 — V'lo Yechalelu",
+    "וְלֹא יְחַלְּלוּ אֶת־קָדְשֵׁי בְּנֵי יִשְׂרָאֵל אֵת אֲשֶׁר־יָרִימוּ לַיהוָה׃ — And they shall not profane the holy things of the children of Yisra᾽el, which they offer to the Lord; (וְלֹא יְחַלְּלוּ אֶת קָדְשֵׁי בְּנֵי יִשְׂרָאֵל אֵת אֲשֶׁר יָרִימוּ לַה' — 'They shall not desecrate the sacred offerings of Israel that they raise up to Hashem.' Derived for both Shimon's sanctity hierarchy and Shmuel's tevel warning.)",
+    "https://www.sefaria.org/Leviticus.22.15",
+    "pasuk"
+   ]
+  ],
+  "11b:6:2": [
+   [
+    "Shmuel",
+    "Leading first-generation Babylonian Amora, head of the yeshiva in Nehardea, who derives the death penalty for eating tevel from Vayikra 22:15.",
+    "",
+    "sage"
+   ]
+  ],
+  "11b:8:1": [
+   [
+    "R' Zeira",
+    "Third-generation Amora who immigrated from Babylonia to Eretz Yisrael; here he inquires whether Shimon's higher-sanctity validity includes ritzuy.",
+    "",
+    "sage"
+   ]
+  ],
+  "12a:10:5": [
+   [
+    "Dichuy Me'ikara & Nir'eh v'Nidcheh",
+    "Two forms of permanent disqualification in Kodashim: dichuy me'ikara applies when an item is unfit from the moment of consecration, whereas nir'eh v'nidcheh applies when it was initially fit and later became disqualified.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm"
+   ]
+  ],
+  "12a:12:1": [
+   [
+    "Abaye",
+    "Fourth-generation Babylonian Amora and head of the Pumbedisa academy, who softens R' Avahu's requirement by teaching that 'ein mechusar zeman l'vo ba'yom' (no prematurity within the same day).",
+    "",
+    "sage"
+   ]
+  ],
+  "12a:13:1": [
+   [
+    "Rav Papa",
+    "Fifth-generation Babylonian Amora, disciple of Abaye and Rava, who extends Abaye's leniency to the preceding night, citing ma'aser beheimah entering the pen on the night of its eighth day.",
+    "",
+    "sage"
+   ]
+  ],
+  "12a:14:2": [
+   [
+    "Leviticus 22:27 — 'Seven Days Under Its Mother'",
+    "R' Aftoriki contrasts the first clause ('seven days it shall be under its mother,' implying the eighth night is fit) with the second ('from the eighth day onward it shall be accepted'), concluding: night is for consecration, day is for acceptance.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm"
+   ]
+  ],
+  "12a:17:5": [
+   [
+    "Kedoshah v'Einah Kereivah",
+    "Term describing a consecrated animal that possesses full sanctity (even generating a temurah) yet can never be offered on the Altar because it suffered dichuy; it must graze until blemished, be redeemed, and replaced.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm"
+   ]
+  ],
+  "12a:1:1": [
+   [
+    "Exodus 30:8 — Hekesh of Ketores and Menorah",
+    "The verse linking the burning of the afternoon incense with the kindling of the Menorah lamps, cited by Rashi to transfer the Menorah's late-afternoon schedule onto the afternoon ketores.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm"
+   ]
+  ],
+  "12a:2:2": [
+   [
+    "Deuteronomy 16:6 — 'Ba'erev'",
+    "Quoted to challenge R' Oshaya: 'There you shall slaughter the pesach in the evening,' which appears to confine pesach slaughter to the afternoon rather than the entire fourteenth day.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm"
+   ]
+  ],
+  "12a:3:1": [
+   [
+    "Ye'uchar Davar (Delaying the Offering)",
+    "The principle that when the Torah states both 'ba'erev' (in the evening) and 'bein ha'arbayim' (between the evenings) for a sacrifice such as the pesach, it is delayed behind an offering described solely as 'bein ha'arbayim' (the afternoon tamid).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm"
+   ]
+  ],
+  "12a:5:2": [
+   [
+    "R' Yochanan",
+    "Second-generation Amora of Eretz Yisrael and head of the academy in Teveriah (Tiberias), whose rulings dominate this sugya—both on praying Minchah before delayed Musaf and on dichuy in Ben Beseira.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:11:1": [
+   [
+    "Leviticus 1:17 — 'Olah Hu'",
+    "Cited by Rav Huna as a possible source for Ben Azzai: the restrictive word 'hu' ('it is an olah') might imply validity only when offered lishmah, though the Gemara rejects it because asham also contains two 'hu's.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm#amudb"
+   ]
+  ],
+  "12b:1:1": [
+   [
+    "Dichuy b'Damim (Rejection in Monetary Sanctity)",
+    "The doctrine that permanent disqualification applies not only to physical sacrificial sanctity (kedushas haguf) but even to items consecrated solely for their monetary value (kedushas damim) to purchase an offering.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm#amudb"
+   ]
+  ],
+  "12b:20:4": [
+   [
+    "Tzad Hashaveh (Common Denominator)",
+    "A hermeneutical derivation uniting two sources with differing unique stringencies (here, chatas and pesach) to isolate their shared legal trait (kodashim disqualified shelo lishmah) and extend the law to a third case (olah).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm#amudb"
+   ]
+  ],
+  "12b:2:1": [
+   [
+    "Ulla",
+    "A traveling Amora (nechutei) who shuttled teachings between Eretz Yisrael and Babylonia; here he transmits R' Yochanan's ruling on an apostate's separated chatas.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:3:2": [
+   [
+    "Nishtapah (Recovered Sanity)",
+    "Rare rabbinic Hebrew verb meaning to settle down into calm lucidity after mental derangement (nishtatah), glossed by Rashi via a prophetic parallel and its Targum rendering.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm#amudb"
+   ]
+  ],
+  "12b:6:2": [
+   [
+    "Beis Din (Sanhedrin)",
+    "The High Court in Jerusalem whose erroneous ruling permitting a kares-level sin (such as chelev) exempts individuals who act on it from an individual chatas, triggering R' Yirmiyah's inquiry on dichuy.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-012.htm#amudb"
+   ]
+  ],
+  "12b:8:1": [
+   [
+    "Shimon ben Azzai",
+    "Fourth-generation Tanna renowned for his brilliance and piety, who cites a unanimous tradition from seventy-two elders adding the olah to the offerings disqualified when slaughtered shelo lishmah.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:11:2": [
+   [
+    "Leviticus 1:5 — 'Vehikrivu'",
+    "Expounded by the Baraisa to denote kabbalah (receiving the blood), since the continuation 'vezarku' already specifies throwing; 'the sons of Aaron, the Kohanim' requires a qualified Kohen wearing bigdei kehunah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-013.htm"
+   ]
+  ],
+  "13a:12:1": [
+   [
+    "R' Akiva",
+    "Leading fourth-generation Tanna whose gezeirah shavah from 'bnei Aharon' derives the Kohen and kli shareis requirements for kabbalah, and who articulates the three distinctions between kabbalah and zerikah.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:13:1": [
+   [
+    "R' Tarfon",
+    "Senior colleague of R' Akiva from Lod, who recalls a tradition separating kabbalah from zerikah and praises R' Akiva for arriving at it independently through Torah exposition.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:14:4": [
+   [
+    "Azarah (Temple Courtyard)",
+    "The sacred Courtyard surrounding the Altar and Sanctuary; performing shechitah or zerikah of a consecrated offering outside its boundaries incurs the kares penalty.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-013.htm"
+   ]
+  ],
+  "13a:19:5": [
+   [
+    "Leviticus 7:18 — Piggul Verse",
+    "The foundational verse for piggul: 'And if any of the flesh of his shelamim shall be eaten on the third day, it shall not be accepted,' teaching that services essential to atonement generate piggul.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-013.htm"
+   ]
+  ],
+  "13a:21:7": [
+   [
+    "Me'akev Kapparah (Essential to Atonement)",
+    "The defining criterion for piggul-generating services derived from zerikah: only an avodah indispensable to achieving atonement triggers piggul when performed with chutz l'zmano intent.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-013.htm"
+   ]
+  ],
+  "13a:5:1": [
+   [
+    "The Four Essential Blood Avodos",
+    "Shechitah (slaughter), kabbalah (receiving blood in a kli shareis), holachah (conveying blood to the Mizbeiach), and zerikah (throwing/applying blood onto the Mizbeiach)—the four services in which improper intent can disqualify an offering.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-013.htm"
+   ]
+  ],
+  "13a:8:1": [
+   [
+    "R' Shimon (bar Yochai)",
+    "Fourth-generation Tanna who dissents regarding holachah in the Mishnah, ruling that improper intent during conveying does not disqualify because an offering can be slaughtered right beside the Altar without walking.",
+    "",
+    "sage"
+   ]
+  ],
+  "13b:12:1": [
+   [
+    "R' Yirmiyah",
+    "Fourth-generation Amora of Eretz Yisrael known for sharp, boundary-testing questions; here he refutes R' Yose bar R' Chanina and formulates the abstract unifying principle for piggul.",
+    "",
+    "sage"
+   ]
+  ],
+  "13b:12:2": [
+   [
+    "Mitzidah Tevra",
+    "Aramaic idiom meaning 'it breaks from its own side'—used by R' Yirmiyah to dismiss R' Yose bar R' Chanina's comparison because the proposed proof undermines itself from within.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-013.htm#amudb"
+   ]
+  ],
+  "13b:15:4": [
+   [
+    "Kemitzah (Scooping the Kometz)",
+    "The minchah counterpart to shechitah: the Kohen scoops a three-finger handful of flour and oil from the meal-offering to place in a sacred vessel and burn on the Altar.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-013.htm#amudb"
+   ]
+  ],
+  "13b:2:2": [
+   [
+    "Shefichas Shirayim (Pouring Remnant Blood)",
+    "After the prescribed blood applications (zerikah) are complete, leftover blood is poured onto the base (yesod) of the Altar. Because this act is not indispensable to atonement, improper intent *during* it cannot generate piggul.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-013.htm#amudb"
+   ]
+  ],
+  "13b:3:5": [
+   [
+    "Leviticus 7:18 — Doubled Verb 'He'achol Ye'achel'",
+    "The doubled expression 'shall be eaten, eaten' teaches that piggul intent can be directed toward two forms of consumption: human eating (meat) and Altar consumption (blood remnants and emurim).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-013.htm#amudb"
+   ]
+  ],
+  "13b:5:2": [
+   [
+    "Tevilas Etzba (Dipping the Finger)",
+    "In an inner chatas, the Kohen dips his right forefinger into the blood seven times before sprinkling it toward the paroches. This amud debates whether this unique service can generate piggul.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-013.htm#amudb"
+   ]
+  ],
+  "13b:6:1": [
+   [
+    "Ilfa & Rav Peda",
+    "Ilfa was a famed Amora of Eretz Yisrael (colleague of R' Yochanan) who relays R' Yehudah's tradition to Rav Peda; Rav Peda challenges it because piggul is derived from shelamim, which has no finger-dipping.",
+    "",
+    "sage"
+   ]
+  ],
+  "14a:11:2": [
+   [
+    "Bamah",
+    "A private or communal altar outside the central Sanctuary (Mishkan or Beis HaMikdash), permitted during periods when no central Sanctuary stood. Only voluntary offerings could be brought on a bamah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-014.htm"
+   ]
+  ],
+  "14a:14:3": [
+   [
+    "Bein HaUlam LaMizbeiach",
+    "The sacred Courtyard area between the entrance hall (Ulam) of the Sanctuary and the Outer Altar (Mizbeiach HaChitzon), subject to debate regarding whether its northern strip qualifies as valid 'north' for kodshei kodashim.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-014.htm"
+   ]
+  ],
+  "14a:15:3": [
+   [
+    "Siluk Bazichin",
+    "The weekly Shabbos removal of the two spoons of frankincense (bazichin) from the golden Shulchan containing the lechem hapanim, carried out to be burned on the Outer Altar.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-014.htm"
+   ]
+  ],
+  "14a:1:2": [
+   [
+    "Piggul",
+    "An offering invalidated by improper intent during one of the four blood services to consume or burn it beyond its permitted time (chutz lizmano). In Torah law, piggul liability to kares is modeled on the shelamim offering brought on the Outer Altar.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-014.htm"
+   ]
+  ],
+  "14a:20:3": [
+   [
+    "II Chronicles 35:11",
+    "Verse describing King Yoshiyahu's Pesach offering: 'And they slaughtered the pesach, and the Kohanim dashed the blood from their hands, while the Leviim were skinning.' Cited by Rav Chisda regarding whether Leviim performed holachah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-014.htm"
+   ]
+  ],
+  "14a:2:2": [
+   [
+    "Inner & Outer Chataos",
+    "Sin-offerings divide into outer chataos (blood applied to the horns of the Outer Altar in the Azarah, using the verb 'velakach') and inner chataos (blood sprinkled inside the Heichal or Kodesh HaKodashim, using the verb 'vetaval').",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-014.htm"
+   ]
+  ],
+  "14a:6:2": [
+   [
+    "Reish Lakish (R' Shimon ben Lakish)",
+    "Leading second-generation Amora of Eretz Yisrael and study partner of Rabbi Yochanan in Tiberias.",
+    "",
+    "sage"
+   ]
+  ],
+  "14a:8:1": [
+   [
+    "Rabbi Yosei bar Rabbi Chanina",
+    "Prominent second-generation Amora of Eretz Yisrael, known for his deep analytical rulings in Kodashim and Nezikin.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:10:4": [
+   [
+    "Vayikra 1:13",
+    "וְהַקֶּרֶב וְהַכְּרָעַיִם יִרְחַץ בַּמָּיִם וְהִקְרִיב הַכֹּהֵן אֶת־הַכֹּל וְהִקְטִיר הַמִּזְבֵּחָה עֹלָה הוּא אִשֵּׁה רֵיחַ נִיחֹחַ לַיהוָה׃ — but he shall wash the inwards and the legs with water: and the priest shall bring it all, and burn it upon the altar: it is a burnt sacrifice, an offering made by fire, of a sweet savour to the Lord. (Verse regarding the olah offering: 'And the Kohen shall bring near everything and burn it upon the Altar.' Interpreted as referring to carrying the limbs to the ramp (holachas eivarim l'kevesh).)",
+    "https://www.sefaria.org/Leviticus.1.13",
+    "pasuk"
+   ]
+  ],
+  "14b:13:1": [
+   [
+    "Ulla",
+    "Frequent traveler between Eretz Yisrael and Babylonia in the second and third Amoraic generations, noted for transmitting the rulings of Rabbi Yochanan and Rabbi Elazar.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:18:3": [
+   [
+    "B'rov Am Hadras Melech",
+    "Proverb from Mishlei 14:28 ('In a multitude of people is the glory of the King'), explaining why many Kohanim stood in rows to pass the Pesach blood bowls.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-014.htm#amudb"
+   ]
+  ],
+  "14b:1:1": [
+   [
+    "Shikor (Intoxicated Kohen)",
+    "A Kohen who drank wine or intoxicating beverages is biblically barred from performing Temple avodah (Vayikra 10:9) and invalidates any offering he serves.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-014.htm#amudb"
+   ]
+  ],
+  "14b:3:1": [
+   [
+    "Itzteva",
+    "Aramaic word meaning 'bench' or 'stationary platform.' Used here to describe Leviim standing completely motionless so the blood vessel rested on their hands without them performing holachah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-014.htm#amudb"
+   ]
+  ],
+  "14b:4:1": [
+   [
+    "Rabbah & Rav Yosef",
+    "Two leading third-generation Babylonian Amoraim who sequentially headed the academy of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:6:3": [
+   [
+    "Parah Adumah (Red Heifer)",
+    "A completely red heifer slaughtered and burned outside the Temple camp (Bamidbar 19) whose ashes purify from corpse-tumah; categorized as kodshei bedek habayis rather than an Altar offering.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-014.htm#amudb"
+   ]
+  ],
+  "15a:11:1": [
+   [
+    "Ma'arava (The West)",
+    "Talmudic geographical term referring to Eretz Yisrael, located west of Babylonia.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-015.htm"
+   ]
+  ],
+  "15a:11:2": [
+   [
+    "Chatas Ha'of (Bird Sin-Offering)",
+    "A turtledove or young pigeon prepared via melikah (nipping the neck with the Kohen's thumbnail) with its blood flicked directly onto the lower wall of the Outer Altar.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-015.htm"
+   ]
+  ],
+  "15a:13:1": [
+   [
+    "Rabbi Yirmeyah & Rabbi Zeira",
+    "Prominent Amoraim of Eretz Yisrael in the third and fourth generations; Rabbi Yirmeyah frequently posed analytical inquiries to his teacher Rabbi Zeira.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:4:3": [
+   [
+    "Gavai & Barai",
+    "Aramaic spatial terms meaning 'inner' (closer to the Mizbeiach) and 'outer' (further from the Mizbeiach). Moving blood outward (barai) is not an act of holachah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-015.htm"
+   ]
+  ],
+  "15a:6:1": [
+   [
+    "Rav Nachman",
+    "Leading third-generation Babylonian Amora, noted jurist and head of the academy in Nehardea / Shachnaziv.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:8:4": [
+   [
+    "Guma & Smicha",
+    "Physical scenarios proposed by Ulla to keep spilled blood from flowing toward the Altar: a guma (small cavity/depression in the stone floor) or smicha (thick blood on the verge of congealing).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-015.htm"
+   ]
+  ],
+  "15b:11:3": [
+   [
+    "Vayikra 22:2",
+    "דַּבֵּר אֶל־אַהֲרֹן וְאֶל־בָּנָיו וְיִנָּזְרוּ מִקָּדְשֵׁי בְנֵי־יִשְׂרָאֵל וְלֹא יְחַלְּלוּ אֶת־שֵׁם קָדְשִׁי אֲשֶׁר הֵם מַקְדִּשִׁים לִי אֲנִי יְהוָה׃ — Speak to Aharon and to his sons, that they separate themselves from the holy things of the children of Yisra᾽el which they hallow to me, and they profane not my holy name, I am the Lord. (Verse commanding: 'Speak to Aaron and to his sons, saying, and let them withdraw from the holies of the Children of Israel, and let them not profane My Holy Name.' Re-punctuated by Levi's Baraisa to bar non-Kohanim from avodah.)",
+    "https://www.sefaria.org/Leviticus.22.2",
+    "pasuk"
+   ]
+  ],
+  "15b:14:1": [
+   [
+    "School of Rabbi Yishmael",
+    "Major Tannaitic academy (D'bei Rabbi Yishmael) famous for its thirteen hermeneutic rules of Torah exegesis and frequent kal vachomer derivations.",
+    "",
+    "sage"
+   ]
+  ],
+  "15b:2:1": [
+   [
+    "Difti",
+    "Town in Babylonia located near Sura, associated with Rav Yirmeyah of Difti.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-015.htm#amudb"
+   ]
+  ],
+  "15b:9:2": [
+   [
+    "Onen",
+    "A mourner on the day of a close relative's death prior to burial (aninuss). An ordinary Kohen who is an onen is disqualified from performing sacrificial avodah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-015.htm#amudb"
+   ]
+  ],
+  "15b:9:3": [
+   [
+    "Tevul Yom",
+    "One who contracted tumah, immersed in a mikvah during the day, and awaits nightfall (ha'erev shemesh) for full purification. Until sunset he remains disqualified from avodah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-015.htm#amudb"
+   ],
+   [
+    "Mechusar Kippurim",
+    "A person (such as a zav or metzora) who completed mikvah immersion and sunset, yet still lacks their mandatory concluding atonement offerings.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-015.htm#amudb"
+   ]
+  ],
+  "15b:9:7": [
+   [
+    "Arel",
+    "Hebrew term meaning 'uncircumcised.' In the Mishnah, it refers to a Kohen who was halachically exempt from circumcision because his brothers died as a result of milah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-015.htm#amudb"
+   ]
+  ],
+  "16a:10:1": [
+   [
+    "Rav Mesharshiya",
+    "Fifth-generation Babylonian Amora, student of Rava, who proposes deriving both a zar's and an onen's invalidation from a seated Kohen (yoshev).",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:13:4": [
+   [
+    "Devarim 18:7",
+    "וְשֵׁרֵת בְּשֵׁם יְהוָה אֱלֹהָיו כְּכָל־אֶחָיו הַלְוִיִּם הָעֹמְדִים שָׁם לִפְנֵי יְהוָה׃ — then he shall minister in the name of the Lord his God, as all his brethren the Levites do, who stand there before the Lord. (States that a Levite or Kohen stands 'lifnei Hashem' ('before Hashem') to minister; expounded to limit the requirement of standing to the Temple rather than a private bamah.)",
+    "https://www.sefaria.org/Deuteronomy.18.7",
+    "pasuk"
+   ]
+  ],
+  "16a:14:3": [
+   [
+    "Vayikra 21:12",
+    "וּמִן־הַמִּקְדָּשׁ לֹא יֵצֵא וְלֹא יְחַלֵּל אֵת מִקְדַּשׁ אֱלֹהָיו כִּי נֵזֶר שֶׁמֶן מִשְׁחַת אֱלֹהָיו עָלָיו אֲנִי יְהוָה׃ — neither shall he go out of the sanctuary, nor profane the sanctuary of his God; for the crown of the anointing oil of his God is upon him: I am the Lord. (Commands the Kohen Gadol not to leave the Sanctuary during mourning for a parent and assures him he will not profane it — implying an ordinary Kohen who stays does profane.)",
+    "https://www.sefaria.org/Leviticus.21.12",
+    "pasuk"
+   ]
+  ],
+  "16a:15:1": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedat), third-generation Amora of Eretz Yisrael and leading disciple of Rabbi Yochanan, who derives an onen's disqualification from Aaron's reply in Vayikra 10:19.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:18:1": [
+   [
+    "D'vei Rabbi Yishmael",
+    "The academy (school) of the Tanna Rabbi Yishmael, famed for its distinct Baraisos and logical kal vachomer derivations across Kodashim.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:2:1": [
+   [
+    "Ba'al Mum & Zar Derivation",
+    "To prove that a non-Kohen (zar) invalidates avodah, the academy of Rabbi Yishmael constructs a kal vachomer from a blemished Kohen (ba'al mum), who may eat kodshei kodashim yet still profanes Temple service.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-016.htm"
+   ]
+  ],
+  "16a:1:1": [
+   [
+    "Zar (Non-Kohen)",
+    "From the root z-r ('stranger'), referring to any Israelite or Levite who is not a male descendant of Aaron and is barred from performing sacrificial avodah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-016.htm"
+   ]
+  ],
+  "16a:6:1": [
+   [
+    "Tzad Hashaveh",
+    "Literally 'the common denominator' — a Talmudic derivation combining two distinct legal cases whose unique stringencies cancel each other out, transferring their shared rule to a third case.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-016.htm"
+   ]
+  ],
+  "16a:5:2": [
+   [
+    "Vayikra 22:2",
+    "דַּבֵּר אֶל־אַהֲרֹן וְאֶל־בָּנָיו וְיִנָּזְרוּ מִקָּדְשֵׁי בְנֵי־יִשְׂרָאֵל וְלֹא יְחַלְּלוּ אֶת־שֵׁם קָדְשִׁי אֲשֶׁר הֵם מַקְדִּשִׁים לִי אֲנִי יְהוָה׃ — Speak to Aharon and to his sons, that they separate themselves from the holy things of the children of Yisra᾽el which they hallow to me, and they profane not my holy name, I am the Lord. (Commands Aaron and his sons to withdraw from the sacred offerings ('v'yinazru') so that they do not profane Hashem's holy Name; used here to note that chillul is already explicit in that verse.)",
+    "https://www.sefaria.org/Leviticus.22.2",
+    "pasuk"
+   ]
+  ],
+  "16a:5:4": [
+   [
+    "Bamidbar 18:4",
+    "וְנִלְווּ עָלֶיךָ וְשָׁמְרוּ אֶת־מִשְׁמֶרֶת אֹהֶל מוֹעֵד לְכֹל עֲבֹדַת הָאֹהֶל וְזָר לֹא־יִקְרַב אֲלֵיכֶם׃ — And they shall be joined to thee, and keep the charge of the Tent of Meeting, for all the service of the tent, and a stranger shall not come near to you. (States 'v'zar lo yikrav aleichem' ('and a non-Kohen shall not come near to you'), supplying the standalone negative warning (azharah) against a zar performing avodah.)",
+    "https://www.sefaria.org/Numbers.18.4",
+    "pasuk"
+   ]
+  ],
+  "16a:6:2": [
+   [
+    "Bamah (Private Altar)",
+    "During eras before the Beis HaMikdash was permanently established (e.g., Gilgal, Nov, Giv'on), private altars (bamos) were permitted where non-Kohanim could offer sacrifices, unlike in the Mikdash.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-016.htm"
+   ]
+  ],
+  "16a:9:4": [
+   [
+    "Rav Samma bar Rava",
+    "Sixth-generation Babylonian Amora, son of Rava, who frequently challenges assumptions in late Talmudic sugyos — here questioning whether an onen was forbidden at a private bamah.",
+    "",
+    "sage"
+   ]
+  ],
+  "16b:10:1": [
+   [
+    "Rav Mesharshiya",
+    "Fifth-generation Babylonian Amora, repeating his kal vachomer from a seated Kohen (yoshev) to establish that an onen profanes Temple service.",
+    "",
+    "sage"
+   ]
+  ],
+  "16b:13:2": [
+   [
+    "Rava",
+    "Fourth-generation Babylonian Amora of Mechoza, whose disputes with Abaye form the backbone of the Bavli; here he initially restricts our Mishnah's onen ruling to private offerings.",
+    "",
+    "sage"
+   ]
+  ],
+  "16b:15:1": [
+   [
+    "Rava bar Ahilai",
+    "Babylonian Amora who dismantles Rava's kal vachomer from tumah to aninus by demonstrating three equally plausible reverse kal vachomers that overturn every baseline law.",
+    "",
+    "sage"
+   ]
+  ],
+  "16b:18:2": [
+   [
+    "Siman (Mnemonic)",
+    "Aramaic/Hebrew term for a memory aid summarizing the four symmetric permutations of Rava's and Rava bar Ahilai's kal vachomer arguments.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-016.htm#amudb"
+   ]
+  ],
+  "16b:5:4": [
+   [
+    "Aninus (Acute Mourning)",
+    "The biblical state of bereavement from the death of a close relative until the end of that day. An ordinary Kohen who is an onen may not eat kodashim or ma'aser sheni, nor perform avodah in the Mikdash.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-016.htm#amudb"
+   ]
+  ],
+  "16b:5:3": [
+   [
+    "Vayikra 10:19",
+    "וַיְדַבֵּר אַהֲרֹן אֶל־מֹשֶׁה הֵן הַיּוֹם הִקְרִיבוּ אֶת־חַטָּאתָם וְאֶת־עֹלָתָם לִפְנֵי יְהוָה וַתִּקְרֶאנָה אֹתִי כָּאֵלֶּה וְאָכַלְתִּי חַטָּאת הַיּוֹם הַיִּיטַב בְּעֵינֵי יְהוָה׃ — And Aharon said to Moshe, Behold, this day have they offered their sin offering and their burnt offering before the Lord; and such things have befallen me that if I had eaten the sin offering today, should it have been accepted in the sight of the Lord? (Aaron's response to Moshe ('Behold, they offered their chatas and olah today') explaining why the Rosh Chodesh chatas was burned after the deaths of Nadav and Avihu.)",
+    "https://www.sefaria.org/Leviticus.10.19",
+    "pasuk"
+   ]
+  ],
+  "16b:6:2": [
+   [
+    "Lo Hutra Miklalo",
+    "Literally 'never released from its general rule' — a prohibition (like zerus or blemish) with no built-in exception inside the Mikdash, unlike tumah or aninus.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-016.htm#amudb"
+   ]
+  ],
+  "17a:1:1": [
+   [
+    "Teiku b'Duchtei",
+    "Literally 'let it remain in its place' — the methodological principle that when two symmetric kal vachomers cancel each other out, each verse stands unqualified as written.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-017.htm"
+   ]
+  ],
+  "17a:2:1": [
+   [
+    "Tevul Yom",
+    "Literally 'one who immersed that day' — a person who completed immersion in a mikveh for tumah but must still wait until nightfall (ha'arev shemesh) before eating terumah or kodashim or performing avodah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-017.htm"
+   ]
+  ],
+  "17a:2:2": [
+   [
+    "Rabbi Simai",
+    "A Tanna of the transitional generation between the Mishnah and the Amoraim (early 3rd century CE), who preserves the exposition redirecting Vayikra 21:6 to a tevul yom.",
+    "",
+    "sage"
+   ]
+  ],
+  "17a:2:5": [
+   [
+    "Vayikra 21:6",
+    "קְדֹשִׁים יִהְיוּ לֵאלֹהֵיהֶם וְלֹא יְחַלְּלוּ שֵׁם אֱלֹהֵיהֶם כִּי אֶת־אִשֵּׁי יְהוָה לֶחֶם אֱלֹהֵיהֶם הֵם מַקְרִיבִם וְהָיוּ קֹדֶשׁ׃ — They shall be holy to their God, and not profane the name of their God: for the offerings of the Lord made by fire, the bread of their God, they do offer: therefore they shall be holy. (States 'kedoshim yihyu... v'lo yechallelu' ('they shall be holy... and they shall not profane'); redirected via 'im eino inyan' to establish that a tevul yom invalidates avodah.)",
+    "https://www.sefaria.org/Leviticus.21.6",
+    "pasuk"
+   ]
+  ],
+  "17a:4:2": [
+   [
+    "Korchah u'Pe'as Zakan",
+    "Prohibitions in Vayikra 21:5 barring Kohanim from plucking out a bald patch or shaving the corners of their beard as mourning rites.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-017.htm"
+   ]
+  ],
+  "17a:6:1": [
+   [
+    "Rabbah",
+    "Rabbah (bar Nachmani), third-generation Babylonian Amora and head of the Pumbedisa academy, famous for sharp analytical questions (here probing why tamei, tevul yom, and mechussar kippurim are all written).",
+    "",
+    "sage"
+   ]
+  ],
+  "17a:6:2": [
+   [
+    "Mechussar Kippurim",
+    "Literally 'lacking atonement' — a zav, zavah, yoledes, or metzora who immersed and waited for sunset (becoming permitted for terumah) but still owes bird or animal offerings before accessing kodashim.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-017.htm"
+   ]
+  ],
+  "17b:1:1": [
+   [
+    "Mechussar Kippurim d'Zav",
+    "A zav who completed his seven clean days, immersion, and sunset, yet still lacks his required pair of bird offerings. Rabbah holds his status remains severe—like a full zav—with respect to kodashim.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-017.htm#amudb"
+   ]
+  ],
+  "17b:2:6": [
+   [
+    "Yosef HaBavli",
+    "A Tanna originally from Babylonia who studied in Eretz Yisrael and holds in this Baraisa that a mechussar kippurim disqualifies the Parah Adumah burning.",
+    "",
+    "sage"
+   ]
+  ],
+  "17b:3:4": [
+   [
+    "Bamidbar 19:19",
+    "וְהִזָּה הַטָּהֹר עַל־הַטָּמֵא בַּיּוֹם הַשְּׁלִישִׁי וּבַיּוֹם הַשְּׁבִיעִי וְחִטְּאוֹ בַּיּוֹם הַשְּׁבִיעִי וְכִבֶּס בְּגָדָיו וְרָחַץ בַּמַּיִם וְטָהֵר בָּעָרֶב׃ — and the clean person shall sprinkle upon the unclean on the third day, and on the seventh day: and on the seventh day he shall purify himself, and wash his clothes, and bathe himself in water, and shall be clean at evening. (States 'v'hizah hatahor al hatamei' ('and the pure one shall sprinkle upon the impure'); the superfluous 'hatahor' validates a tevul yom for the Parah Adumah rite.)",
+    "https://www.sefaria.org/Numbers.19.19",
+    "pasuk"
+   ]
+  ],
+  "17b:6:1": [
+   [
+    "Mechussar Begadim",
+    "Literally 'lacking vestments' — a Kohen who performs Temple service while missing even one of his four (or, for the Kohen Gadol, eight) required bigdei kehunah, invalidating the avodah like a zar.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-017.htm#amudb"
+   ]
+  ],
+  "17b:6:2": [
+   [
+    "Rabbi Avahu",
+    "Third-generation Amora of Caesarea in Eretz Yisrael, leading student of Rabbi Yochanan, citing Shemos 29:9 as the source that priestly status depends on wearing the bigdei kehunah.",
+    "",
+    "sage"
+   ]
+  ],
+  "17b:6:4": [
+   [
+    "Shemos 29:9",
+    "וְחָגַרְתָּ אֹתָם אַבְנֵט אַהֲרֹן וּבָנָיו וְחָבַשְׁתָּ לָהֶם מִגְבָּעֹת וְהָיְתָה לָהֶם כְּהֻנָּה לְחֻקַּת עוֹלָם וּמִלֵּאתָ יַד־אַהֲרֹן וְיַד־בָּנָיו׃ — And thou shalt gird them with girdles, Aharon and his sons, and put the turbans on them: and the priest’s office shall be theirs for a perpetual statute: and thou shalt consecrate Aharon and his sons. (Commands girding Aaron and his sons with belts and turbans, concluding 'and the priesthood shall be theirs as an eternal statute' — tying kehunah directly to wearing the vestments.)",
+    "https://www.sefaria.org/Exodus.29.9",
+    "pasuk"
+   ]
+  ],
+  "17b:7:7": [
+   [
+    "Vayikra 10:9-10",
+    "יַיִן וְשֵׁכָר אַל־תֵּשְׁתְּ אַתָּה וּבָנֶיךָ אִתָּךְ בְּבֹאֲכֶם אֶל־אֹהֶל מוֹעֵד וְלֹא תָמֻתוּ חֻקַּת עוֹלָם לְדֹרֹתֵיכֶם׃ — Do not drink wine or strong drink, thou, nor thy sons with thee, when you enter the Tent of Meeting, lest you die: it shall be a statute for ever throughout your generations: (Forbids Kohanim from drinking wine before entering the Sanctuary 'to distinguish between the sacred and the profane,' anchoring the Baraisa's grouping of shesuyei yayin, mechussar begadim, and unwashed hands and feet.)",
+    "https://www.sefaria.org/Leviticus.10.9",
+    "pasuk"
+   ]
+  ],
+  "18a:11:2": [
+   [
+    "Merushalim, Mesulakim, Meshuchakim",
+    "Three Hebrew terms describing priestly vestments: merushalim (overly long and trailing), mesulakim (hitched up or short), and meshuchakim (old and threadbare but still intact). All three are initially contrasted with torn, soiled, missing, or extra garments.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-018.htm"
+   ]
+  ],
+  "18a:1:2": [
+   [
+    "Gezeirah Shavah: Chukah–Chukah",
+    "The Torah writes the word 'chukah' (statute) both for bigdei kehunah (Shemos 29:9) and for the prohibition against intoxicated Kohanim (Vayikra 10:9). This shared keyword links the disqualifications of lacking vestments, drinking wine, and serving unwashed so that all three invalidate even services not carrying the death penalty for a zar.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-018.htm"
+   ]
+  ],
+  "18a:6:2": [
+   [
+    "Rav (Abba Arikha)",
+    "First-generation Babylonian Amora, founder of the great yeshiva at Sura and close colleague of Shmuel. On Yom Tov he refrained from appointing an amora to broadcast his lecture out of concern that festive wine might impair halachic clarity.",
+    "",
+    "sage"
+   ]
+  ],
+  "18a:7:3": [
+   [
+    "Vayikra 1:7 — U'nasnu Bnei Aharon",
+    "וְנָתְנוּ בְּנֵי אַהֲרֹן הַכֹּהֵן אֵשׁ עַל־הַמִּזְבֵּחַ וְעָרְכוּ עֵצִים עַל־הָאֵשׁ׃ — And the sons of Aharon the priest shall put fire upon the altar, and lay the wood in order upon the fire: (\"And the sons of Aaron the Kohen shall put fire upon the Altar\" — the singular phrase \"the Kohen\" teaches that a Kohen Gadol must serve wearing all eight of his High Priestly vestments; serving in only four renders him a mechusar begadim.)",
+    "https://www.sefaria.org/Leviticus.1.7",
+    "pasuk"
+   ]
+  ],
+  "18b:13:1": [
+   [
+    "Bad (Flax Linen)",
+    "Biblical Hebrew term meaning both pure flax linen (pishtan/butz) and 'alone/single.' The Baraisa derives five requirements for priestly white vestments from this word, distinguishing optimal ideals (l'mitzvah) from indispensable laws (l'akeiv).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-018.htm#amudb"
+   ]
+  ],
+  "18b:2:2": [
+   [
+    "Merushalim and Mesulakim",
+    "Overly long (merushalim) and short/raised (mesulakim) bigdei kehunah are the subject of an Amoraic dispute between Rav and Shmuel. Rami bar Chama resolves Shmuel by distinguishing garments hitched up with the avnet from those originally sewn too short.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-018.htm#amudb"
+   ]
+  ],
+  "18b:2:1": [
+   [
+    "Shmuel (Mar Shmuel)",
+    "Leading first-generation Babylonian Amora and head of the Nehardea academy, renowned for his halachic disputes with Rav. Here he validates trailing bigdei kehunah while disqualifying intrinsically short ones.",
+    "",
+    "sage"
+   ]
+  ],
+  "18b:4:1": [
+   [
+    "Argiza",
+    "A town in Babylonia visited by Rav Huna where his host's son challenged Shmuel's ruling from the Baraisa validating mesulakim.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-018.htm#amudb"
+   ]
+  ],
+  "18b:7:4": [
+   [
+    "Devarim 22:12 — Al Arba Kanfos",
+    "גְּדִלִים תַּעֲשֶׂה־לָּךְ עַל־אַרְבַּע כַּנְפוֹת כְּסוּתְךָ אֲשֶׁר תְּכַסֶּה־בָּהּ׃ — Thou shalt make thee fringes upon the four corners of thy covering, with which thou coverest thyself. (\"You shall make tassels on the four corners of your garment with which you cover yourself\" — cited here as a parallel to test whether an excess (a fifth corner, or trailing fabric) invalidates a required garment.)",
+    "https://www.sefaria.org/Deuteronomy.22.12",
+    "pasuk"
+   ]
+  ],
+  "19a:2:2": [
+   [
+    "Placement of the Avnet (Belt)",
+    "The Kohanim tied their priestly sash (avnet) directly opposite their elbows—neither below the loins nor above the elbow joints—avoiding perspiration zones per Yechezkel 44:18 ('they shall not gird in sweat').",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-019.htm"
+   ],
+   [
+    "King Yazdegerd (Izgadar)",
+    "Sasanian Persian monarch (Yazdegerd I, reigned 399–420 CE) known in the Talmud for his favorable relations with the Babylonian Exilarch Huna bar Nasan. He personally lowered Huna bar Nasan's belt and invoked 'a kingdom of Kohanim.'",
+    "",
+    "sage"
+   ]
+  ],
+  "19a:12:3": [
+   [
+    "Vayikra 6:3 — Yilbash Al Besaro",
+    "וְלָבַשׁ הַכֹּהֵן מִדּוֹ בַד וּמִכְנְסֵי־בַד יִלְבַּשׁ עַל־בְּשָׂרוֹ וְהֵרִים אֶת־הַדֶּשֶׁן אֲשֶׁר תֹּאכַל הָאֵשׁ אֶת־הָעֹלָה עַל־הַמִּזְבֵּחַ וְשָׂמוֹ אֵצֶל הַמִּזְבֵּחַ׃ — And the priest shall put on his linen garment, and his linen breeches shall he put on his flesh, and take up the ashes which the fire has consumed with the burnt offering on the altar, and he shall put them beside the altar. (\"The Kohen shall don his linen tunic... upon his flesh\" — the Scriptural source for the prohibition against any chatzitzah (interposition) between a Kohen's bare skin and his priestly vestments, including arm tefillin beneath the sleeve.)",
+    "https://www.sefaria.org/Leviticus.6.3",
+    "pasuk"
+   ]
+  ],
+  "19a:4:2": [
+   [
+    "Tziltzul Katan (Small Bandage)",
+    "Aramaic/Mishnaic Hebrew term for a small cloth strip or bandage wrapped around a wounded finger. Even when smaller than 3x3 fingerbreadths, R' Yehudah son of R' Chiya disqualifies it because its purposeful function makes it halachically significant (chashiv).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-019.htm"
+   ]
+  ],
+  "19b:11:5": [
+   [
+    "Kiyor (Temple Washbasin)",
+    "The sacred bronze laver positioned between the Tent of Meeting/Heichal and the outer Altar from which Kohanim washed their hands and feet before performing avodah. Per R' Yose bar Chanina, it must hold enough water for four Kohanim simultaneously.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-019.htm#amudb"
+   ]
+  ],
+  "19b:15:3": [
+   [
+    "Shemos 30:20 — B'vo'am / B'gishtam",
+    "בְּבֹאָם אֶל־אֹהֶל מוֹעֵד יִרְחֲצוּ־מַיִם וְלֹא יָמֻתוּ אוֹ בְגִשְׁתָּם אֶל־הַמִּזְבֵּחַ לְשָׁרֵת לְהַקְטִיר אִשֶּׁה לַיהוָה׃ — when they go into the Tent of Meeting, they shall wash with water, that they die not; or when they come near to the altar to minister, to burn offering made by fire to the Lord: (\"When they enter (b'vo'am) the Tent of Meeting they shall wash with water... or when they approach (b'gishtam) the Altar to serve\" — the twin verbs underlying the dispute between Rebbi and R' Elazar bar R' Shimon over whether linah resets kiddush yadayim v'raglayim.)",
+    "https://www.sefaria.org/Exodus.30.20",
+    "pasuk"
+   ]
+  ],
+  "19b:1:1": [
+   [
+    "Space Between Tzitz and Mitznefes",
+    "On the Kohen Gadol's head, a narrow band of hair was visible between the golden forehead plate (tzitz) and the turban (mitznefes). Because head tefillin sit in that uncovered gap, they do not interpose beneath the priestly headpiece.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-019.htm#amudb"
+   ]
+  ],
+  "19b:8:1": [
+   [
+    "Chizkiyah",
+    "First-generation Amora in Eretz Yisrael, son of R' Chiya and teacher of R' Yochanan. He resolves the distinction between morning washing and Yom Kippur intervening washings using Shemos 30:21 ('for him and for his offspring').",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:13:2": [
+   [
+    "Terumas HaDeshen",
+    "The daily morning ritual of lifting a shovelful of ashes from the Mizbei'ach before dawn and placing it east of the ramp—the very first avodah of the sacrificial day.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm"
+   ]
+  ],
+  "20a:15:4": [
+   [
+    "Kerias HaGever",
+    "The pre-dawn call (traditionally either a rooster's crow or the proclamation of the Temple crier Gevini) marking the start of preparations for the morning Temple service.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm"
+   ]
+  ],
+  "20a:1:2": [
+   [
+    "Avodah d'Me'akva Kapparah",
+    "An essential sacrificial service required to achieve atonement—such as shechitah, kabbalah, holachah, or zerikah—contrasted with non-essential rites like burning eimurim.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm"
+   ]
+  ],
+  "20a:2:1": [
+   [
+    "Rav Dimi",
+    "Fourth-generation Amora and one of the leading nechutei (emissaries) who traveled between Eretz Yisrael and Bavel, transmitting the teachings of R' Yochanan to the Babylonian academies.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:2:2": [
+   [
+    "Linah",
+    "Remaining overnight past a consecrated item's halachic deadline (sunset for blood and kemitzah; dawn for limbs and fats), rendering the item disqualified (pasul).",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm"
+   ],
+   [
+    "Ilfa",
+    "A renowned scholar of Eretz Yisrael and close colleague of R' Yochanan who famously left his studies temporarily to pursue commerce before returning to teach halachah.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:6:2": [
+   [
+    "Ben Katin",
+    "A Kohen Gadol of the Second Temple era praised in Yoma 37a for expanding the kiyor to twelve spigots and constructing the wooden muchni pulley mechanism.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:6:3": [
+   [
+    "Muchni",
+    "A wooden wheel-and-pulley mechanism built by Ben Katin to lower the bronze kiyor into a subterranean cistern overnight so its water merged with springwater and avoided linah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm"
+   ]
+  ],
+  "20a:8:3": [
+   [
+    "Ulam",
+    "The grand Entrance Hall immediately east of the Sanctuary (Heichal). The space between the Ulam and the Mizbei'ach (22 amos wide) holds elevated sanctity compared to the eastern courtyard.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm"
+   ]
+  ],
+  "20a:9:4": [
+   [
+    "R' Yose b'R' Yehudah",
+    "Fifth-generation Tanna (son of R' Yehudah bar Ilai) who holds the narrowest definition of tzafon: strictly the area facing the northern wall of the Mizbei'ach.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:9:9": [
+   [
+    "Beis HaChalifos",
+    "The Chamber of Knives situated at the north and south flanks of the Ulam where the Kohanim stored the slaughtering knives; all Tannaim agree its inward recess is invalid for kodshei kodashim.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm"
+   ]
+  ],
+  "20b:12:1": [
+   [
+    "Parah Adumah",
+    "The Red Cow (Bamidbar 19), slaughtered and burned outside the Temple on Har HaMishchah (Mount of Olives) to produce ashes for purifying corpse tumah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm#amudb"
+   ]
+  ],
+  "20b:12:6": [
+   [
+    "Mekidah shel Cheres",
+    "An earthenware pot or basin; according to R' Yochanan, even such a non-sacred earthenware vessel may be used for the Parah Adumah Kohen's washing.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm#amudb"
+   ]
+  ],
+  "20b:16:4": [
+   [
+    "Ha'arev Shemesh",
+    "Waiting for sunset after immersing in a mikveh to complete full Biblical purification from bodily tumah and regain eligibility for Temple service.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm#amudb"
+   ]
+  ],
+  "20b:3:2": [
+   [
+    "Kahanei Chadsei",
+    "Aramaic: 'new Kohanim'—the fresh shift arriving for the new day's service, who had not previously sanctified their hands and feet.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm#amudb"
+   ]
+  ],
+  "20b:4:2": [
+   [
+    "Yetzi'ah",
+    "Physically exiting the walls of the Azarah (Temple Courtyard) after sanctifying hands and feet; the Gemara asks whether leaving causes heisech hada'as requiring fresh kiddush.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm#amudb"
+   ]
+  ],
+  "20b:4:5": [
+   [
+    "Heisech HaDa'as",
+    "Diversion of attention from guarding one's sanctification or sacred status. In Temple law, interrupting focus from active avodah can necessitate renewing kiddush yadayim v'raglayim.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm#amudb"
+   ]
+  ],
+  "20b:7:2": [
+   [
+    "Shelo Rahutz",
+    "A Kohen who has not washed his hands and feet from a kli shareis inside the Azarah; any avodah he performs is disqualified.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-020.htm#amudb"
+   ]
+  ],
+  "20b:9:1": [
+   [
+    "Rav Zevid",
+    "Fifth-generation Babylonian Amora, a senior colleague of Rav Papa who served as head of the academy at Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "21a:1:3": [
+   [
+    "Tzaddokim",
+    "The Sadducees, a Second Temple sect who rejected the Oral Torah; they claimed the Parah Adumah Kohen needed to await sunset (me'oravei shemesh) before burning the cow.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-021.htm"
+   ]
+  ],
+  "21a:2:1": [
+   [
+    "Tevul Yom",
+    "One who contracted tumah and immersed in a mikveh that day, but has not yet awaited sunset (ha'arev shemesh). Generally barred from avodah, yet uniquely permitted for Parah Adumah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-021.htm"
+   ]
+  ],
+  "21a:3:3": [
+   [
+    "Shemos 30:19",
+    "וְרָחֲצוּ אַהֲרֹן וּבָנָיו מִמֶּנּוּ אֶת־יְדֵיהֶם וְאֶת־רַגְלֵיהֶם׃ — For Aharon and his sons shall wash their hands and their feet thereat: (וְרָחֲצוּ אַהֲרֹן וּבָנָיו מִמֶּנּוּ אֶת יְדֵיהֶם וְאֶת רַגְלֵיהֶם — 'And Aharon and his sons shall wash from it their hands and their feet.' The Gemara analyzes whether 'mimenu' (from it) excludes washing inside the kiyor basin.)",
+    "https://www.sefaria.org/Exodus.30.19",
+    "pasuk"
+   ]
+  ],
+  "21a:4:1": [
+   [
+    "Rav Nachman bar Yitzchak",
+    "Fourth-generation Babylonian Amora and head of the academy at Pumbedisa, celebrated for his sharp textual inferences (diyukim) and memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "21a:6:2": [
+   [
+    "Matirin",
+    "The sacrificial elements (such as blood and the kometz of a minchah) that permit the rest of the offering to be eaten or burned on the altar; they become pasul at sunset.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-021.htm"
+   ]
+  ],
+  "21a:7:1": [
+   [
+    "Rav Chisda",
+    "Third-generation Babylonian Amora, colleague of Rav Huna and head of the academy at Sura, who here holds kiyor water is disqualified only at dawn even for matirin.",
+    "",
+    "sage"
+   ]
+  ],
+  "21a:7:2": [
+   [
+    "Amud HaShachar",
+    "The break of dawn—the universal halachic deadline for burning sacrificial limbs (eivarim) and fats on the Mizbei'ach, and according to Rav Chisda, for kiyor linah.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-021.htm"
+   ]
+  ],
+  "21b:10:4": [
+   [
+    "Gilgela",
+    "Aramaic: 'wheel' or 'pulley'—the squeaking wooden wheel of Ben Katin's muchni used to lower the kiyor with a loud sound alerting the Kohanim.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-021.htm#amudb"
+   ]
+  ],
+  "21b:11:2": [
+   [
+    "Chumarteh",
+    "Aramaic: a weighted latch or pulley component (glossed by Rashi as synonymous with gilgela) that generated a sharp noise when lowering the kiyor.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-021.htm#amudb"
+   ]
+  ],
+  "21b:11:3": [
+   [
+    "Gevini Karoz",
+    "Gevini the Temple Crier, whose famous morning proclamation summoned Kohanim, Leviim, and Yisraelim to their respective stations in the Beis HaMikdash.",
+    "",
+    "sage"
+   ]
+  ],
+  "21b:12:2": [
+   [
+    "R' Yose b'R' Chanina",
+    "Second-generation Amora of Eretz Yisrael, disciple of R' Yochanan, who derives the four-Kohen minimum volume of a kiyor from Exodus 40:31.",
+    "",
+    "sage"
+   ]
+  ],
+  "21b:12:4": [
+   [
+    "Shemos 40:31",
+    "וְרָחֲצוּ מִמֶּנּוּ מֹשֶׁה וְאַהֲרֹן וּבָנָיו אֶת־יְדֵיהֶם וְאֶת־רַגְלֵיהֶם׃ — And Moshe and Aharon and his sons washed their hands and their feet thereat: (וְרָחֲצוּ מִמֶּנּוּ מֹשֶׁה וְאַהֲרֹן וּבָנָיו אֶת יְדֵיהֶם וְאֶת רַגְלֵיהֶם — 'And Moshe, Aharon, and his sons washed from it their hands and their feet.' R' Yose b'R' Chanina counts four individuals (Moshe, Aharon, Elazar, Isamar) to set the kiyor's minimum capacity.)",
+    "https://www.sefaria.org/Exodus.40.31",
+    "pasuk"
+   ]
+  ],
+  "21b:1:1": [
+   [
+    "Gezeiras Shiku'a",
+    "A Rabbinic protective decree requiring the kiyor to remain lowered into its cistern overnight so Kohanim would not forget to resubmerge it before its linah deadline.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-021.htm#amudb"
+   ]
+  ],
+  "21b:8:1": [
+   [
+    "Mitzvas Shiku'a",
+    "The positive obligation to lower the kiyor into the subterranean cistern already before evening, distinguishing R' Yochanan from Rav Chisda.",
+    "https://www.dafyomi.co.il/zevachim/backgrnd/zv-in-021.htm#amudb"
+   ]
+  ]
+ }
+}
