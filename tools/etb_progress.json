@@ -86,7 +86,11 @@
    "23a",
    "23b",
    "24a",
-   "24b"
+   "24b",
+   "25a",
+   "25b",
+   "26a",
+   "26b"
   ]
  },
  "log": [
@@ -127,7 +131,8 @@
   "2026-12-27 berakhot 20a all steps (live)",
   "2026-12-27 berakhot 20b all steps (live); claim released",
   "2026-12-27 berakhot 21a-22b all steps (scheduled); FOR AKIVA: translation errors noticed, not changed — 22a line 24 phrase 4 renders חולה המרגיל as 'a healthy person who is accustomed' (should be a sick man who brings it on, per Rashi); 22b line 16 phrase 4 reverses the resolution (Rashi and SA OC 81:2: forward where possible, to the side where not)",
-  "2026-12-27 berakhot 23a-24b all steps (scheduled). FOR AKIVA to check: 24a line 14 phrase 2 (שער שער) the translation gives two opposite readings of Rav Pappa's answer; worth settling from Rashi. The 24b line 1 Rema (OC 97:1) warns against a hand on the chin, though the Gemara says Rebbi did so; the boxes report both without comment."
+  "2026-12-27 berakhot 23a-24b all steps (scheduled). FOR AKIVA to check: 24a line 14 phrase 2 (שער שער) the translation gives two opposite readings of Rav Pappa's answer; worth settling from Rashi. The 24b line 1 Rema (OC 97:1) warns against a hand on the chin, though the Gemara says Rebbi did so; the boxes report both without comment.",
+  "2026-12-27 berakhot 25a-26b all steps (scheduled). FOR AKIVA to check (not changed): 26b line 13 phrase 2 translates פלג מנחה קמא/אחרונה as 'first half or second half of Minchah Ketanah', but Rashi (and the Baraisa's 11 hours less a quarter) read it as plag of minchah gedolah vs. plag of minchah ketanah. Some line notes cite the wrong se'if: 25a line 1 note says SA OC 74:6 (the ruling is OC 91:1); 25a line 2 note says OC 43:2-3 (it is 43:8); 25b line 23 note says SA OC 87:1 rules like Rava against R. Shimon ben Elazar (87:1 is about the pots' material). Aruch HaShulchan OC 76 is linked as #/read/oc/ah/78, the file that holds it."
  ],
  "claimed": {
   "berakhot": [],
