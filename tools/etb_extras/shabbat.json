@@ -1529,18 +1529,8 @@
   "14a": {
    "cx": [
     [
-     "Yerushalmi",
-     "The Yerushalmi (Shabbos 1:4) also lists the things that disqualify terumah among the decrees of that day, and counts the eighteen decrees differently.",
-     [
-      [
-       "Jerusalem Talmud Shabbat 1:4",
-       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
-      ]
-     ]
-    ],
-    [
      "Continues",
-     "The list of what disqualifies terumah (13b, Zavim 5:12) is explained item by item; the sequence of the hand decrees continues on 14b. Rabbi Eliezer and Rabbi Yehoshua's dispute is in Tohoros 2:2 and is explained in Chullin 33b–34a.",
+     "Answers the closing question of 13b on the Eighteen Decrees and continues onto 14b with the chronological order of the hand decrees.",
      [
       [
        "Daf 13b",
@@ -1549,95 +1539,48 @@
       [
        "Daf 14b",
        "#/elucidated/shabbat/14b"
-      ],
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:4 parallels the Eighteen Decrees enacted in Chananyah ben Chizkiyah's upper room and the items that disqualify terumah.",
+     [
       [
-       "Mishnah Tohoros 2:2",
-       "r:Mishnah Tahorot 2:2|https://www.sefaria.org/Mishnah_Tahorot.2.2"
+       "Yerushalmi 1:4",
+       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
       ]
      ]
     ]
    ],
    "hl": [
     [
-     "Not holding a bare Sefer Torah",
-     "[Shulchan Aruch OC 147:1; YD 282:4; Rambam Sefer Torah 10:6]",
-     "It is forbidden to hold a Sefer Torah bare, without a cloth. The Rema cites a view that this applies to other sacred writings; the custom is not so, but it is good to be stringent if one has not washed his hands — and with a Sefer Torah it is forbidden even after washing. The Aruch HaShulchan quotes our Gemara: one loses the reward of that learning or rolling.",
+     "Holding a Sefer Torah bare-handed",
+     "[Shulchan Aruch OC 147:1; YD 282:4]",
+     "One may not hold the parchment of a Sefer Torah directly with bare hands (following Rabbi Parnach's teaching); one uses a cloth, mantle, or wooden rollers (atzei chaim).",
      [
       [
        "Shulchan Aruch Orach Chaim 147:1",
        "#/read/oc/sa/147/s1"
       ],
       [
-       "Mishnah Berurah 147",
-       "#/read/oc/mb/147"
-      ],
-      [
-       "Aruch HaShulchan Orach Chaim 147",
-       "#/read/oc/ah/147"
-      ],
-      [
        "Shulchan Aruch Yoreh De'ah 282:4",
        "#/read/yd/sa/282/s4"
-      ],
-      [
-       "Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll 10:6",
-       "r:Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll 10:6|https://www.sefaria.org/Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll.10.6"
       ]
      ]
     ],
     [
-     "Why hands are washed",
-     "[Mishnah Berurah 158:1]",
-     "One washes before bread even without known tumah. The Mishnah Berurah gives the reason from our Gemara: hands are 'askaniyos' and touch everything, so Kohanim had to wash before terumah; the Sages extended it to everyone who eats bread, and it stands today so that we remain used to eating in purity.",
+     "Netilas yadayim (unwashed hands)",
+     "[Shulchan Aruch OC 158:1; Rambam Shear Avos HaTumos 8:1]",
+     "Because unwashed hands are constantly active (askaniyos) and rabbinically sheni l'tumah, one must wash both hands from a vessel before eating bread; the terumah impurity decrees on eating impure food, drawn water, and scrolls are codified in the Rambam (no practical SA today).",
      [
       [
        "Shulchan Aruch Orach Chaim 158:1",
        "#/read/oc/sa/158/s1"
       ],
       [
-       "Mishnah Berurah 158",
-       "#/read/oc/mb/158"
-      ],
-      [
-       "Shulchan Aruch HaRav 158",
-       "#/read/oc/harav/158"
-      ],
-      [
-       "Aruch HaShulchan Orach Chaim 158",
-       "#/read/oc/ah/158"
-      ]
-     ]
-    ],
-    [
-     "Eating or drinking tamei food",
-     "[Rambam Avos HaTumah 8:10]",
-     "The Sages decreed that one who eats a rishon or sheni, or drinks tamei liquids, is a sheni until he immerses — lest he drink terumah liquid with the food in his mouth, or eat terumah with the liquid.",
-     [
-      [
-       "Mishneh Torah, Other Sources of Defilement 8:10",
-       "r:Mishneh Torah, Other Sources of Defilement 8:10|https://www.sefaria.org/Mishneh_Torah,_Other_Sources_of_Defilement.8.10"
-      ]
-     ]
-    ],
-    [
-     "Drawn water after immersion",
-     "[Rambam Avos HaTumah 9:1]",
-     "One whose head and most of his body entered drawn water, or on whom three lugim of drawn water fell, is like a sheni until he immerses — even a tahor person who is not a tevul yom; the Rambam gives the reason of the foul cave water.",
-     [
-      [
-       "Mishneh Torah, Other Sources of Defilement 9:1",
-       "r:Mishneh Torah, Other Sources of Defilement 9:1|https://www.sefaria.org/Mishneh_Torah,_Other_Sources_of_Defilement.9.1"
-      ]
-     ]
-    ],
-    [
-     "Sacred scrolls and terumah",
-     "[Rambam Avos HaTumah 9:5]",
-     "Because terumah was kept beside the scrolls and mice tore them, terumah that touches any sacred writing is disqualified, and clean hands that touch one become sheniyos.",
-     [
-      [
-       "Mishneh Torah, Other Sources of Defilement 9:5",
-       "r:Mishneh Torah, Other Sources of Defilement 9:5|https://www.sefaria.org/Mishneh_Torah,_Other_Sources_of_Defilement.9.5"
+       "Rambam, Hilchos Shear Avos HaTumos 8:1",
+       "r:Mishneh Torah, Other Sources of Defilement 8:1|https://www.sefaria.org/Mishneh_Torah,_Other_Sources_of_Defilement.8.1"
       ]
      ]
     ]
@@ -1646,22 +1589,8 @@
   "14b": {
    "cx": [
     [
-     "Yerushalmi",
-     "The Yerushalmi (Shabbos 1:4; also Kesubos 8:11) brings the same list — Yose ben Yoezer and Yose ben Yochanan on the lands of the nations and glass, Yehudah ben Tabbai and Shimon ben Shatach on metal vessels, Hillel and Shammai on hands — and Rabbi Levi explains: the halachah was known, forgotten, and the later ones agreed with the earlier, close to the Bavli's 'it was not accepted until their students decreed.'",
-     [
-      [
-       "Jerusalem Talmud Shabbat 1:4",
-       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
-      ],
-      [
-       "Jerusalem Talmud Ketubot 8:11",
-       "r:Jerusalem Talmud Ketubot 8:11|https://www.sefaria.org/Jerusalem_Talmud_Ketubot.8.11"
-      ]
-     ]
-    ],
-    [
      "Continues",
-     "The order of the hand decrees (14a) is settled; the list is examined (tevul yom, liquids, vessels), and the question of who decreed on hands continues on 15a, where Shlomo's decree is limited to kodashim.",
+     "Resolves 14a:9 on the order of the hand decrees, removes tevul yom from the rabbinic tally, and leads into 15a on King Shlomo's enactment and the three disputes of Shammai and Hillel.",
      [
       [
        "Daf 14a",
@@ -1672,52 +1601,38 @@
        "#/elucidated/shabbat/15a"
       ]
      ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:4 parallels the Eighteen Decrees and the earlier enactments of Yose ben Yoezer, Yose ben Yochanan, Shimon ben Shatach, Shammai, and Hillel.",
+     [
+      [
+       "Yerushalmi 1:4",
+       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
+      ]
+     ]
     ]
    ],
    "hl": [
     [
-     "The decree on hands",
-     "[Rambam Avos HaTumah 8:8]",
-     "Shlomo and his court decreed that all hands are sheniyos even without known tumah, because hands are busy — but only for kodesh; the Sages after him extended it to terumah. So one washes before touching terumah, and terumah touched by unwashed hands is disqualified and burned.",
+     "Netilas yadayim instituted by King Shlomo",
+     "[Shulchan Aruch OC 158:1]",
+     "Shulchan Aruch codifies the rabbinic obligation of netilas yadayim before bread, rooted in King Shlomo's enactment for kodashim and the Sages' extension to terumah.",
      [
-      [
-       "Mishneh Torah, Other Sources of Defilement 8:8",
-       "r:Mishneh Torah, Other Sources of Defilement 8:8|https://www.sefaria.org/Mishneh_Torah,_Other_Sources_of_Defilement.8.8"
-      ],
       [
        "Shulchan Aruch Orach Chaim 158:1",
        "#/read/oc/sa/158/s1"
-      ],
-      [
-       "Mishnah Berurah 158",
-       "#/read/oc/mb/158"
       ]
      ]
     ],
     [
-     "Eruv chatzeiros is Shlomo's enactment",
-     "[Shulchan Aruch OC 366:1; Rambam Eruvin 1:2]",
-     "The Sages forbade carrying from the houses into a shared courtyard until the residents make an eruv, joining in one food placed in one house. The Rambam writes that this is the enactment of Shlomo and his court.",
+     "Eiruvei chatzeiros instituted by King Shlomo",
+     "[Shulchan Aruch OC 366:1]",
+     "Carrying from a private house into a shared courtyard on Shabbos requires an eiruv chatzeiros, instituted by King Shlomo and his court as a fence against carrying in a public domain.",
      [
       [
        "Shulchan Aruch Orach Chaim 366:1",
        "#/read/oc/sa/366/s1"
-      ],
-      [
-       "Mishnah Berurah 366",
-       "#/read/oc/mb/366"
-      ],
-      [
-       "Aruch HaShulchan Orach Chaim 366",
-       "#/read/oc/ah/366"
-      ],
-      [
-       "Shulchan Aruch HaRav 366",
-       "#/read/oc/harav/366"
-      ],
-      [
-       "Mishneh Torah, Eruvin 1:2",
-       "r:Mishneh Torah, Eruvin 1:2|https://www.sefaria.org/Mishneh_Torah,_Eruvin.1.2"
       ]
      ]
     ]
@@ -1726,32 +1641,8 @@
   "15a": {
    "cx": [
     [
-     "Yerushalmi",
-     "The Yerushalmi (Shabbos 1:4) discusses the eighteen decrees of that day, how they were counted, and the six doubts for which terumah is burned.",
-     [
-      [
-       "Jerusalem Talmud Shabbat 1:4",
-       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
-      ]
-     ]
-    ],
-    [
-     "Sources",
-     "Shammai and Hillel's three disputes are the opening Mishnayos of Eduyos (1:1–3); the dated tradition of the Sanhedrin's exile forty years before the Churban is also in Avodah Zarah 8b.",
-     [
-      [
-       "Mishnah Eduyot 1:1",
-       "r:Mishnah Eduyot 1:1|https://www.sefaria.org/Mishnah_Eduyot.1.1"
-      ],
-      [
-       "Avodah Zarah 8b",
-       "r:Avodah Zarah 8b|https://www.sefaria.org/Avodah_Zarah.8b"
-      ]
-     ]
-    ],
-    [
      "Continues",
-     "Who decreed on hands (14b) is settled; the eighteen and the three disputes are examined, and the dating of the decree on the lands of the nations continues on 15b.",
+     "Completes 14b:7 on Shlomo's hand-washing decree, lists the three disputes of Shammai and Hillel, and raises the timeline question on foreign lands and glassware resolved on 15b.",
      [
       [
        "Daf 14b",
@@ -1762,28 +1653,38 @@
        "#/elucidated/shabbat/15b"
       ]
      ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:4 parallels the Eighteen Decrees and the chronological traditions of the zugos and early decrees.",
+     [
+      [
+       "Yerushalmi 1:4",
+       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
+      ]
+     ]
     ]
    ],
    "hl": [
     [
-     "The measure for challah",
-     "[Shulchan Aruch YD 324:1]",
-     "Only dough of the five grains is liable to challah, and only from five quarters of a kav — a vessel holding forty-three and a fifth eggs, filled level with flour — as the Sages ruled once the measures were enlarged.",
+     "Minimum dough volume for challah",
+     "[Shulchan Aruch YD 324:1; Rambam Bikkurim 6:15]",
+     "Dough made from the five grain species is obligated in challah once it reaches five-quarters of a kav (an omer, 43.2 egg-volumes), following the Sages' ruling between Shammai and Hillel.",
      [
       [
        "Shulchan Aruch Yoreh De'ah 324:1",
        "#/read/yd/sa/324/s1"
       ],
       [
-       "Aruch HaShulchan Yoreh De'ah 324",
-       "#/read/yd/ah/324"
+       "Rambam, Hilchos Bikkurim 6:15",
+       "r:Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary 6:15|https://www.sefaria.org/Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary.6.15"
       ]
      ]
     ],
     [
-     "Drawn water in a mikvah",
-     "[Shulchan Aruch YD 201:3, 15, 22]",
-     "The forty se'ah must not be drawn water. Three lugim of drawn water falling into a mikvah short of forty se'ah disqualify it (the weavers' testimony); once it has forty se'ah, any amount of drawn water may be added. The Rema: if most is valid and a little drawn, the invalidity is rabbinic.",
+     "Three lugim of drawn water disqualifying a mikveh",
+     "[Shulchan Aruch YD 201:3; 201:15; Rambam Mikvaos 4:1]",
+     "Three lugim of drawn water (mayim she'uvim) falling into an incomplete mikveh holding less than 40 se'ah invalidate it, following the upheld testimony of the two weavers from Shemayah and Avtalyon.",
      [
       [
        "Shulchan Aruch Yoreh De'ah 201:3",
@@ -1794,23 +1695,19 @@
        "#/read/yd/sa/201/s15"
       ],
       [
-       "Shulchan Aruch Yoreh De'ah 201:22",
-       "#/read/yd/sa/201/s22"
-      ],
-      [
-       "Aruch HaShulchan Yoreh De'ah 201",
-       "#/read/yd/ah/201"
+       "Rambam, Hilchos Mikvaos 4:1",
+       "r:Mishneh Torah, Immersion Pools 4:1|https://www.sefaria.org/Mishneh_Torah,_Immersion_Pools.4.1"
       ]
      ]
     ],
     [
-     "Capital cases after the Sanhedrin left",
-     "[Rambam Sanhedrin 14:13]",
-     "Forty years before the Churban capital cases ceased in Israel, though the Beis HaMikdash stood, because the Sanhedrin went into exile and was not in its place in the Mikdash.",
+     "Sanhedrin exile and cessation of capital cases",
+     "[Rambam Sanhedrin 14:11–13]",
+     "Capital cases (dinei nefashos) may be tried only while the Temple stands and the Great Sanhedrin convenes in the Lishkas HaGazis; 40 years before the Churban the Sanhedrin relocated to the Chanuyos and capital trials ceased (no practical SA today).",
      [
       [
-       "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction 14:13",
-       "r:Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction 14:13|https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction.14.13"
+       "Rambam, Hilchos Sanhedrin 14:11",
+       "r:Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction 14:11|https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction.14.11"
       ]
      ]
     ]
@@ -1819,36 +1716,8 @@
   "15b": {
    "cx": [
     [
-     "Yerushalmi",
-     "The Yerushalmi (Shabbos 1:4) counts 'for six doubts terumah is burned' among the eighteen decrees, and attributes the decree on the lands of the nations and glass to Yose ben Yoezer and Yose ben Yochanan.",
-     [
-      [
-       "Jerusalem Talmud Shabbat 1:4",
-       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
-      ]
-     ]
-    ],
-    [
-     "Sources",
-     "The six doubts are the Mishnah in Tohoros 4:5; pitch and myrrh on glass are in Mikvaos 9:5; the Sanhedrin's move to Usha is in Rosh Hashanah 31a.",
-     [
-      [
-       "Mishnah Tahorot 4:5",
-       "r:Mishnah Tahorot 4:5|https://www.sefaria.org/Mishnah_Tahorot.4.5"
-      ],
-      [
-       "Mishnah Mikvaot 9:5",
-       "r:Mishnah Mikvaot 9:5|https://www.sefaria.org/Mishnah_Mikvaot.9.5"
-      ],
-      [
-       "Rosh Hashanah 31a",
-       "r:Rosh Hashanah 31a|https://www.sefaria.org/Rosh_Hashanah.31a"
-      ]
-     ]
-    ],
-    [
      "Continues",
-     "The dating of the lands of the nations (15a) is settled in three stages; the decree on glass is examined and continues on 16a.",
+     "Resolves 15a's timeline of the decrees on foreign lands across three historical stages and opens the inquiry into glassware impurity that continues directly on 16a:1.",
      [
       [
        "Daf 15a",
@@ -1859,28 +1728,23 @@
        "#/elucidated/shabbat/16a"
       ]
      ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:4 parallels the decrees on foreign lands (Eretz Ha'Amim) and glass vessels.",
+     [
+      [
+       "Yerushalmi 1:4",
+       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
+      ]
+     ]
     ]
    ],
    "hl": [
     [
-     "Glass vessels need tevilah",
-     "[Shulchan Aruch YD 120:1]",
-     "Dining vessels of metal or of glass bought from a nochri, even new, must be immersed in a mikvah or spring of forty se'ah; vessels glazed with lead inside are immersed without a berachah, as is the custom.",
-     [
-      [
-       "Shulchan Aruch Yoreh De'ah 120:1",
-       "#/read/yd/sa/120/s1"
-      ],
-      [
-       "Aruch HaShulchan Yoreh De'ah 120",
-       "#/read/yd/ah/120"
-      ]
-     ]
-    ],
-    [
-     "Interposition only when one minds",
-     "[Shulchan Aruch YD 120:13]",
-     "Rust must be removed before immersing a vessel; if not removed, it interposes only if the owner minds it — the rule behind the Mishnah's pitch and myrrh on smooth glass.",
+     "Chatzitzah on vessels during immersion",
+     "[Shulchan Aruch YD 120:13; Aruch HaShulchan YD 120]",
+     "Adhering substances (such as pitch or resin) that an owner minds constitute an interposition (chatzitzah) invalidating vessel immersion in a mikveh, grounded in the Mishnah of pitch and myrrh on glassware cited here.",
      [
       [
        "Shulchan Aruch Yoreh De'ah 120:13",
@@ -1893,13 +1757,3464 @@
      ]
     ],
     [
-     "Six doubts burn terumah",
-     "[Rambam Avos HaTumah 13:13]",
-     "Terumah is burned for six doubts, all rabbinic: a beis haperas, earth from the lands of the nations, garments of an am ha'aretz, found vessels, found spittle, and doubtful human urine — when contact is certain; if contact itself is in doubt, the terumah is suspended.",
+     "Impurity of Eretz Ha'Amim and glassware",
+     "[Shulchan Aruch YD 369:1; Rambam Keilim 1:5]",
+     "Lands outside Eretz Yisrael carry rabbinic corpse-impurity (relevant today to Kohanim leaving Eretz Yisrael, SA YD 369:1); glass vessels contract rabbinic tumah as receptacles and cannot be purified in a mikveh (Rambam Keilim 1:5).",
      [
       [
-       "Mishneh Torah, Other Sources of Defilement 13:13",
-       "r:Mishneh Torah, Other Sources of Defilement 13:13|https://www.sefaria.org/Mishneh_Torah,_Other_Sources_of_Defilement.13.13"
+       "Shulchan Aruch Yoreh De'ah 369:1",
+       "#/read/yd/sa/369/s1"
+      ],
+      [
+       "Rambam, Hilchos Keilim 1:5",
+       "r:Mishneh Torah, Vessels 1:5|https://www.sefaria.org/Mishneh_Torah,_Vessels.1.5"
+      ]
+     ]
+    ]
+   ]
+  },
+  "16a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes the closing question of 15b:9 on glassware contracting exterior tumah and leads into Rav Ashi's alternative explanation on 16b:1.",
+     [
+      [
+       "Daf 15b",
+       "#/elucidated/shabbat/15b"
+      ],
+      [
+       "Daf 16b",
+       "#/elucidated/shabbat/16b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:4 parallels the decree of impurity on glass vessels alongside foreign lands and metalware.",
+     [
+      [
+       "Yerushalmi 1:4",
+       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Glassware impurity, flat utensils, and no tumah yeshanah",
+     "[Rambam Keilim 1:5; 12:10]",
+     "By rabbinic decree, only glass receptacles (not flat pieces, as a hekeira) contract tumah through direct contact, cannot be purified in a mikveh, and if broken and remelted do not revert to their former impurity (no practical SA today).",
+     [
+      [
+       "Rambam, Hilchos Keilim 1:5",
+       "r:Mishneh Torah, Vessels 1:5|https://www.sefaria.org/Mishneh_Torah,_Vessels.1.5"
+      ],
+      [
+       "Rambam, Hilchos Keilim 12:10",
+       "r:Mishneh Torah, Vessels 12:10|https://www.sefaria.org/Mishneh_Torah,_Vessels.12.10"
+      ]
+     ]
+    ]
+   ]
+  },
+  "16b": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes the glassware sugya from 16a with Rav Ashi's view, explains Shimon ben Shatach's metalware decree and vessels under a rainspout, and introduces Rabbi Tarfon's challenge on ovi hamardea that continues on 17a:1.",
+     [
+      [
+       "Daf 16a",
+       "#/elucidated/shabbat/16a"
+      ],
+      [
+       "Daf 17a",
+       "#/elucidated/shabbat/17a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:4 lists the decrees of vessels under a rainspout, movable objects of an ox-goad's thickness, and Shimon ben Shatach's metalware decree.",
+     [
+      [
+       "Yerushalmi 1:4",
+       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Vessels left under a rainspout (mayim she'uvim)",
+     "[Shulchan Aruch YD 201:41; Rambam Mikvaos 4:4]",
+     "Rainwater collected in vessels placed beneath a rainspout—even stone, earth, or dung vessels—becomes drawn water (mayim she'uvim) that invalidates an incomplete mikveh; vessels forgotten in a courtyard during gathering clouds depend on whether the clouds dispersed before raining.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 201:41",
+       "#/read/yd/sa/201/s41"
+      ],
+      [
+       "Rambam, Hilchos Mikvaos 4:4",
+       "r:Mishneh Torah, Immersion Pools 4:4|https://www.sefaria.org/Mishneh_Torah,_Immersion_Pools.4.4"
+      ]
+     ]
+    ],
+    [
+     "Reforged metal vessels (tumah yeshanah) and tevilas keilim",
+     "[Aruch HaShulchan YD 120; Rambam Keilim 12:1–2]",
+     "Broken tamei metal vessels that are melted and reforged revert to their prior impurity as a safeguard for mei chatas (Rambam Keilim 12:1–2; no practical SA for tumah today, though Aruch HaShulchan YD 120 notes why tumah yeshanah does not apply to tevilas keilim).",
+     [
+      [
+       "Aruch HaShulchan Yoreh De'ah 120",
+       "#/read/yd/ah/120"
+      ],
+      [
+       "Rambam, Hilchos Keilim 12:1",
+       "r:Mishneh Torah, Vessels 12:1|https://www.sefaria.org/Mishneh_Torah,_Vessels.12.1"
+      ]
+     ]
+    ],
+    [
+     "Movable objects of an ox-goad's thickness (ovi hamardea)",
+     "[Rambam Tumas Meis 12:5]",
+     "Movable objects whose circumference equals an ox-goad's thickness (one tefach in circumference) convey corpse tumah by overhang by rabbinic decree (no practical SA today).",
+     [
+      [
+       "Rambam, Hilchos Tumas Meis 12:5",
+       "r:Mishneh Torah, Defilement by a Corpse 12:5|https://www.sefaria.org/Mishneh_Torah,_Defilement_by_a_Corpse.12.5"
+      ]
+     ]
+    ]
+   ]
+  },
+  "17a": {
+   "cx": [
+    [
+     "Continues",
+     "Continues Rabbi Tarfon's objection to ovi hamardea from 16b:10, presents the dramatic ha'botzer la'gas confrontation between Shammai and Hillel, and transitions on 17a:10 to gidulei terumah on 17b:1.",
+     [
+      [
+       "Daf 16b",
+       "#/elucidated/shabbat/16b"
+      ],
+      [
+       "Daf 17b",
+       "#/elucidated/shabbat/17b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:4 parallels the attic of Chananyah ben Chizkiyah, the ox-goad decree, and the harvest of grapes for the winepress.",
+     [
+      [
+       "Yerushalmi 1:4",
+       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Fast of 9 Adar (Dispute of Beis Shammai and Beis Hillel)",
+     "[Shulchan Aruch OC 580:2; MB; AH; KH]",
+     "Shulchan Aruch records 9 Adar among the historical fast days commemorating the grievous split between Beis Shammai and Beis Hillel (not an obligatory fast today, preserved as a warning against machlokes).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 580:2",
+       "#/read/oc/sa/580/s2"
+      ],
+      [
+       "Mishnah Berurah 580",
+       "#/read/oc/mb/580"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 580",
+       "#/read/oc/ah/580"
+      ],
+      [
+       "Kaf HaChaim Orach Chaim 580",
+       "#/read/oc/kh/580"
+      ]
+     ]
+    ],
+    [
+     "Harvesting grapes for the winepress (ha'botzer la'gas)",
+     "[Rambam Tum'as Ochalin 11:1]",
+     "Grapes harvested for the winepress are rendered susceptible to tum'ah (hechsher) by Rabbinic decree, incorporating both the testing-juice and pitch-basket rationales (no practical SA today).",
+     [
+      [
+       "Rambam, Hilchos Tum'as Ochalin 11:1",
+       "r:Mishneh Torah, Defilement of Foods 11:1|https://www.sefaria.org/Mishneh_Torah,_Defilement_of_Foods.11.1"
+      ]
+     ]
+    ],
+    [
+     "Ox-goad overhang impurity (ovi ha'mardea)",
+     "[Rambam Tum'as Meis 12:5]",
+     "Movable objects one handbreadth in circumference convey seven-day corpse tum'ah to their carrier by Rabbinic decree, while conveying tum'ah to others only at a full handbreadth in width.",
+     [
+      [
+       "Rambam, Hilchos Tum'as Meis 12:5",
+       "r:Mishneh Torah, Defilement by a Corpse 12:5|https://www.sefaria.org/Mishneh_Torah,_Defilement_by_a_Corpse.12.5"
+      ]
+     ]
+    ]
+   ]
+  },
+  "17b": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes the Eighteen Decrees from 17a and opens Mishnah 1:5 (starting melachah before Shabbos), which finishes mid-sentence on 18a:1.",
+     [
+      [
+       "Daf 17a",
+       "#/elucidated/shabbat/17a"
+      ],
+      [
+       "Daf 18a",
+       "#/elucidated/shabbat/18a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:4 parallels the Eighteen Decrees (gidulei terumah, purse at dusk, gentiles' bread/oil/wine), and 1:5 opens Mishnah 1:5 on Erev Shabbos work.",
+     [
+      [
+       "Yerushalmi 1:4",
+       "r:Jerusalem Talmud Shabbat 1:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.4"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Starting automated processes before Shabbos",
+     "[Shulchan Aruch OC 252:1; MB; AH; HaRav; Rambam Shabbos 3:1]",
+     "Following Beis Hillel, one may begin activities before sunset—such as soaking, dyeing, setting traps, or using timers—even though the process continues automatically on Shabbos, provided no forbidden noise or stoking concern applies.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 252:1",
+       "#/read/oc/sa/252/s1"
+      ],
+      [
+       "Mishnah Berurah 252",
+       "#/read/oc/mb/252"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 252",
+       "#/read/oc/ah/252"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 252",
+       "#/read/oc/harav/252"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 3:1",
+       "r:Mishneh Torah, Sabbath 3:1|https://www.sefaria.org/Mishneh_Torah,_Sabbath.3.1"
+      ]
+     ]
+    ],
+    [
+     "Non-Jewish bread, wine, and oil (Pas Akum & Stam Yeinam)",
+     "[Shulchan Aruch YD 112:1; 123:1; AH; Rambam Ma'achalos Asuros 17:9]",
+     "Non-Jewish bread (Pas Akum) and wine (Stam Yeinam) remain prohibited by Rabbinic decree to prevent intermarriage (with leniencies for commercial bakery bread where Jewish bread is unavailable), whereas Rabbi Yehudah HaNasi's court later permitted non-Jewish oil.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 112:1",
+       "#/read/yd/sa/112/s1"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 123:1",
+       "#/read/yd/sa/123/s1"
+      ],
+      [
+       "Rambam, Hilchos Ma'achalos Asuros 17:9",
+       "r:Mishneh Torah, Forbidden Foods 17:9|https://www.sefaria.org/Mishneh_Torah,_Forbidden_Foods.17.9"
+      ]
+     ]
+    ],
+    [
+     "Crops grown from terumah seed (gidulei terumah)",
+     "[Rambam Terumos 11:21]",
+     "Produce grown from planted terumah seeds retains terumah status by Rabbinic decree so Kohanim will not retain tamei terumah until planting season.",
+     [
+      [
+       "Rambam, Hilchos Terumos 11:21",
+       "r:Mishneh Torah, Heave Offerings 11:21|https://www.sefaria.org/Mishneh_Torah,_Heave_Offerings.11.21"
+      ]
+     ]
+    ]
+   ]
+  },
+  "18a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes Mishnah 1:5 from 17b:7, analyzes kneading (Lash) in ink and the watermill noise vs. shevisas keilim debate, and leads into Beis Shammai's hefker and the stoking decree on 18b:1.",
+     [
+      [
+       "Daf 17b",
+       "#/elucidated/shabbat/17b"
+      ],
+      [
+       "Daf 18b",
+       "#/elucidated/shabbat/18b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:5 parallels Beis Shammai vs. Beis Hillel on shevisas keilim and the baraisa of garden watering, incense, sulfur, and the watermill.",
+     [
+      [
+       "Yerushalmi 1:5",
+       "r:Jerusalem Talmud Shabbat 1:5|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.5"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Shevisas keilim and noisy machinery (mashma'as kol)",
+     "[Shulchan Aruch OC 252:1; 252:5; MB; AH; HaRav; Rambam Shabbos 3:1]",
+     "The halachah follows Beis Hillel that there is no obligation of shevisas keilim; however, Rema (OC 252:5) rules stringently like Rabbah against leaving loud machinery (like a watermill) running on Shabbos due to mashma'as kol (zilusa d'Shabbasa), except where no suspicion arises.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 252:1",
+       "#/read/oc/sa/252/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 252:5",
+       "#/read/oc/sa/252/s5"
+      ],
+      [
+       "Mishnah Berurah 252",
+       "#/read/oc/mb/252"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 252",
+       "#/read/oc/ah/252"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 252",
+       "#/read/oc/harav/252"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 3:1",
+       "r:Mishneh Torah, Sabbath 3:1|https://www.sefaria.org/Mishneh_Torah,_Sabbath.3.1"
+      ]
+     ]
+    ],
+    [
+     "Pouring liquid onto dry powder (Lash)",
+     "[Rambam Shabbos 8:16]",
+     "Regarding the melachah of kneading (Lash), authorities debate whether pouring water onto kneadable or non-kneadable substances suffices without stirring; Rambam rules that actual mixing is required for Biblical liability, though pouring alone is Rabbinically restricted on Shabbos.",
+     [
+      [
+       "Rambam, Hilchos Shabbos 8:16",
+       "r:Mishneh Torah, Sabbath 8:16|https://www.sefaria.org/Mishneh_Torah,_Sabbath.8.16"
+      ]
+     ]
+    ]
+   ]
+  },
+  "18b": {
+   "cx": [
+    [
+     "Continues",
+     "Answers the question from 18a:8 on Beis Shammai, develops the rules of leaving raw pots and roasting meat before Shabbos, and introduces selling chametz to a non-Jew, continuing on 19a:1.",
+     [
+      [
+       "Daf 18a",
+       "#/elucidated/shabbat/18a"
+      ],
+      [
+       "Daf 19a",
+       "#/elucidated/shabbat/19a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:5 parallels the stoking concern (shema yechateh), sealed ovens, and selling or lending to a non-Jew before Shabbos.",
+     [
+      [
+       "Yerushalmi 1:5",
+       "r:Jerusalem Talmud Shabbat 1:5|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.5"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Leaving raw or half-cooked food on the fire before Shabbos (shehiyah)",
+     "[Shulchan Aruch OC 253:1; MB; AH; HaRav; Rambam Shabbos 3:4]",
+     "A completely raw pot (or one with a raw piece of meat/bone added) may be placed on an uncovered fire before Shabbos since it will not be ready for Friday night, whereas partially cooked food requires a covered/raked stove (gerufah u'ktumah) lest one stoke the coals.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 253:1",
+       "#/read/oc/sa/253/s1"
+      ],
+      [
+       "Mishnah Berurah 253",
+       "#/read/oc/mb/253"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 253",
+       "#/read/oc/ah/253"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 253",
+       "#/read/oc/harav/253"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 3:4",
+       "r:Mishneh Torah, Sabbath 3:4|https://www.sefaria.org/Mishneh_Torah,_Sabbath.3.4"
+      ]
+     ]
+    ],
+    [
+     "Roasting meat or vegetables in an oven before Shabbos",
+     "[Shulchan Aruch OC 254:1; 254:8; MB; AH]",
+     "Tender meat (like kid) or raw gourd in a sealed oven, where opening the door lets in a spoiling draft, is permitted before Shabbos, whereas meat directly over open coals must reach Ben Derosai's stage before dark.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 254:1",
+       "#/read/oc/sa/254/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 254:8",
+       "#/read/oc/sa/254/s8"
+      ],
+      [
+       "Mishnah Berurah 254",
+       "#/read/oc/mb/254"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 254",
+       "#/read/oc/ah/254"
+      ]
+     ]
+    ],
+    [
+     "Selling or lending items to a non-Jew on Erev Shabbos",
+     "[Shulchan Aruch OC 246:1; MB; AH; HaRav]",
+     "Following Beis Hillel and Rabbi Akiva, one may sell, lend, or give an item to a non-Jew right before Shabbos as long as he steps outside the Jew's doorway before dark.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 246:1",
+       "#/read/oc/sa/246/s1"
+      ],
+      [
+       "Mishnah Berurah 246",
+       "#/read/oc/mb/246"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 246",
+       "#/read/oc/ah/246"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 246",
+       "#/read/oc/harav/246"
+      ]
+     ]
+    ],
+    [
+     "Selling chametz to a non-Jew before Pesach",
+     "[Shulchan Aruch OC 448:1; MB; AH]",
+     "Following Beis Hillel, one may sell chametz to a non-Jew right up until the time chametz becomes forbidden on Erev Pesach.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 448:1",
+       "#/read/oc/sa/448/s1"
+      ],
+      [
+       "Mishnah Berurah 448",
+       "#/read/oc/mb/448"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 448",
+       "#/read/oc/ah/448"
+      ]
+     ]
+    ]
+   ]
+  },
+  "19a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes the chametz baraisa from 18b:8, covers sending letters, sailing, and military sieges before Shabbos, and opens the Tannaic attribution for olive-press beams that continues on 19b:1.",
+     [
+      [
+       "Daf 18b",
+       "#/elucidated/shabbat/18b"
+      ],
+      [
+       "Daf 19b",
+       "#/elucidated/shabbat/19b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:7–1:8 parallels sending letters via a non-Jew, embarking on a ship within three days of Shabbos, besieging cities (ad ridtah), and olive-press beams.",
+     [
+      [
+       "Yerushalmi 1:7",
+       "r:Jerusalem Talmud Shabbat 1:7|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.7"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Sending letters via a non-Jew before Shabbos",
+     "[Shulchan Aruch OC 247:1; MB; AH; KH; Rambam Shabbos 6:19]",
+     "One may not send a letter with a non-Jew on Thursday or Friday unless a fixed fee (kablanus) is stipulated or a regular postal service (bei davar) operates in the city, and one never instructs him to travel on Shabbos.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 247:1",
+       "#/read/oc/sa/247/s1"
+      ],
+      [
+       "Mishnah Berurah 247",
+       "#/read/oc/mb/247"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 247",
+       "#/read/oc/ah/247"
+      ],
+      [
+       "Kaf HaChaim Orach Chaim 247",
+       "#/read/oc/kh/247"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 6:19",
+       "r:Mishneh Torah, Sabbath 6:19|https://www.sefaria.org/Mishneh_Torah,_Sabbath.6.19"
+      ]
+     ]
+    ],
+    [
+     "Embarking on a sea voyage within three days of Shabbos",
+     "[Shulchan Aruch OC 248:1; 248:4; MB; AH; HaRav]",
+     "One may not board a ship within three days of Shabbos for optional travel, except for a mitzvah (including livelihood/business per many authorities) or a short trip of less than a day's sail.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 248:1",
+       "#/read/oc/sa/248/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 248:4",
+       "#/read/oc/sa/248/s4"
+      ],
+      [
+       "Mishnah Berurah 248",
+       "#/read/oc/mb/248"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 248",
+       "#/read/oc/ah/248"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 248",
+       "#/read/oc/harav/248"
+      ]
+     ]
+    ],
+    [
+     "Besieging a city before Shabbos",
+     "[Shulchan Aruch OC 249:1; MB; AH; Rambam Melachim 6:11]",
+     "An optional siege may not be initiated within three days of Shabbos, but once begun it continues on Shabbos ('ad ridtah'); a defensive or obligatory war may begin even on Shabbos.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 249:1",
+       "#/read/oc/sa/249/s1"
+      ],
+      [
+       "Mishnah Berurah 249",
+       "#/read/oc/mb/249"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 249",
+       "#/read/oc/ah/249"
+      ],
+      [
+       "Rambam, Hilchos Melachim 6:11",
+       "r:Mishneh Torah, Kings and Wars 6:11|https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars.6.11"
+      ]
+     ]
+    ]
+   ]
+  },
+  "19b": {
+   "cx": [
+    [
+     "Continues",
+     "Completes the olive-press sugya from 19a:13, introduces Rav vs. Shmuel on commercial muktzeh, and opens Mishnah 1:10 on roasting, baking, and fires, which continues on 20a:1.",
+     [
+      [
+       "Daf 19a",
+       "#/elucidated/shabbat/19a"
+      ],
+      [
+       "Daf 20a",
+       "#/elucidated/shabbat/20a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:9–1:10 parallels liquids oozing on Shabbos from pre-crushed fruit and Mishnah 1:10 on roasting, baking, and the Pesach offering before dark.",
+     [
+      [
+       "Yerushalmi 1:9",
+       "r:Jerusalem Talmud Shabbat 1:9|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.9"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Roasting food and baking bread before Shabbos",
+     "[Shulchan Aruch OC 254:1; 254:5; MB; AH; HaRav]",
+     "One may not place meat, onions, or eggs to roast, nor bread to bake, right before dark unless they can reach Ben Derosai's stage (or form a crust for bread) before Shabbos begins.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 254:1",
+       "#/read/oc/sa/254/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 254:5",
+       "#/read/oc/sa/254/s5"
+      ],
+      [
+       "Mishnah Berurah 254",
+       "#/read/oc/mb/254"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 254",
+       "#/read/oc/ah/254"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 254",
+       "#/read/oc/harav/254"
+      ]
+     ]
+    ],
+    [
+     "Muktzeh of commercial merchandise and work animals",
+     "[Shulchan Aruch OC 308:1; 310:1; MB; AH; Rambam Shabbos 25:1]",
+     "The halachah follows Rabbi Shimon leniently on general muktzeh, yet items strictly set aside from use due to financial loss (muktzeh machmas chisaron kis) or living animals remain muktzeh.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 308:1",
+       "#/read/oc/sa/308/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 310:1",
+       "#/read/oc/sa/310/s1"
+      ],
+      [
+       "Mishnah Berurah 310",
+       "#/read/oc/mb/310"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 310",
+       "#/read/oc/ah/310"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 25:1",
+       "r:Mishneh Torah, Sabbath 25:1|https://www.sefaria.org/Mishneh_Torah,_Sabbath.25.1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "20a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes Mishnah 1:10 from 19b:6, defines Ma'achal Ben Derosai and bonfire kindling thresholds, and ends with Rav Huna vs. Rav Chisda on reeds and date pits that finishes Perek 1 on 20b.",
+     [
+      [
+       "Daf 19b",
+       "#/elucidated/shabbat/19b"
+      ],
+      [
+       "Daf 20b",
+       "#/elucidated/shabbat/20b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 1:10–1:11 parallels Ma'achal Ben Derosai, bread crusting, the Beis HaMoked hearth, and kindling bonfires or coals before Shabbos.",
+     [
+      [
+       "Yerushalmi 1:10",
+       "r:Jerusalem Talmud Shabbat 1:10|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.1.10"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Ma'achal Ben Derosai and leaving food on a stove (shehiyah)",
+     "[Shulchan Aruch OC 253:1; 254:1; MB; AH; HaRav]",
+     "Following Chananya, food cooked to Ma'achal Ben Derosai before Shabbos may remain even on an unswept, uncovered fire (with Ashkenazi custom favoring covering the burner/blech for partially cooked food).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 253:1",
+       "#/read/oc/sa/253/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 254:1",
+       "#/read/oc/sa/254/s1"
+      ],
+      [
+       "Mishnah Berurah 254",
+       "#/read/oc/mb/254"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 254",
+       "#/read/oc/ah/254"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 254",
+       "#/read/oc/harav/254"
+      ]
+     ]
+    ],
+    [
+     "Kindling a bonfire or coals before Shabbos",
+     "[Shulchan Aruch OC 255:1; 255:2; MB; AH; HaRav]",
+     "A wood fire kindled before Shabbos must catch enough that the flame rises on its own (and for a single thick log, most of its thickness and circumference), whereas coals need only a minimal spark before dark.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 255:1",
+       "#/read/oc/sa/255/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 255:2",
+       "#/read/oc/sa/255/s2"
+      ],
+      [
+       "Mishnah Berurah 255",
+       "#/read/oc/mb/255"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 255",
+       "#/read/oc/ah/255"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 255",
+       "#/read/oc/harav/255"
+      ]
+     ]
+    ]
+   ]
+  },
+  "20b": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes Perek Yetzi'os HaShabbos from 20a, opens Perek 2 (Bameh Madlikin) defining the six disqualified wicks and pitch/wax, and hands off Rami bar Avin's definitions to 21a.",
+     [
+      [
+       "Daf 20a",
+       "#/elucidated/shabbat/20a"
+      ],
+      [
+       "Daf 21a",
+       "#/elucidated/shabbat/21a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:1 opens Mishnah Bameh Madlikin and defines the disqualified wicks and fuels.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Shabbat 2:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Valid Shabbos wicks and solid wax candles",
+     "[Shulchan Aruch OC 264:1; 264:3; MB; AH; HaRav; Rambam Shabbos 5:5]",
+     "Use steady-burning fibers (hackled flax, linen, cotton, hemp) and avoid wool, hair, or rough fibers that sputter; while wax is disqualified as liquid lamp fuel, it may coat wicks, and solid wax candles burn steadily and are permitted.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 264:1",
+       "#/read/oc/sa/264/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 264:3",
+       "#/read/oc/sa/264/s3"
+      ],
+      [
+       "Mishnah Berurah 264",
+       "#/read/oc/mb/264"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 264",
+       "#/read/oc/ah/264"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 264",
+       "#/read/oc/harav/264"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 5:5",
+       "r:Mishneh Torah, Sabbath 5:5|https://www.sefaria.org/Mishneh_Torah,_Sabbath.5.5"
+      ]
+     ]
+    ],
+    [
+     "Fast-burning bonfires before Shabbos",
+     "[Shulchan Aruch OC 255:3; MB; AH]",
+     "Rapidly igniting fuels such as pitch, sulfur, straw, and twigs do not require majority ignition before Shabbos.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 255:3",
+       "#/read/oc/sa/255/s3"
+      ],
+      [
+       "Mishnah Berurah 255",
+       "#/read/oc/mb/255"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 255",
+       "#/read/oc/ah/255"
+      ]
+     ]
+    ]
+   ]
+  },
+  "21a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes 20b's fuel rationale (mesachseches / ein nimshachin) and mixing rules, links them to the Menorah, and launches the Chanukah oils/wicks debate concluding on 21b.",
+     [
+      [
+       "Daf 20b",
+       "#/elucidated/shabbat/20b"
+      ],
+      [
+       "Daf 21b",
+       "#/elucidated/shabbat/21b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:1 parallels shemen kik identifications and Rav Beruna's ruling on molten tallow and fish innards.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Shabbat 2:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Mixing valid oil into disqualified fuels and bonfires",
+     "[Shulchan Aruch OC 264:1; 264:5; MB; AH; HaRav; Rambam Shabbos 5:5]",
+     "Disqualified Shabbos fuels may be burned in a bonfire (just not in a lamp); one may not mix valid oil into inherently thick oils, whereas molten tallow and dissolved fish innards become permitted with a drop of kosher oil.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 264:1",
+       "#/read/oc/sa/264/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 264:5",
+       "#/read/oc/sa/264/s5"
+      ],
+      [
+       "Mishnah Berurah 264",
+       "#/read/oc/mb/264"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 264",
+       "#/read/oc/ah/264"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 264",
+       "#/read/oc/harav/264"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 5:5",
+       "r:Mishneh Torah, Sabbath 5:5|https://www.sefaria.org/Mishneh_Torah,_Sabbath.5.5"
+      ]
+     ]
+    ],
+    [
+     "Wicks and oils for Chanukah",
+     "[Shulchan Aruch OC 673:1; MB; AH]",
+     "Rejecting Rav Huna's stringency, all oils and wicks are valid for Chanukah (olive oil is choicest), as concluded on 21b.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 673:1",
+       "#/read/oc/sa/673/s1"
+      ],
+      [
+       "Mishnah Berurah 673",
+       "#/read/oc/mb/673"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 673",
+       "#/read/oc/ah/673"
+      ]
+     ]
+    ]
+   ]
+  },
+  "21b": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes the Chanukah fuel debate from 21a, presents the core Chanukah laws (timing, Beis Hillel 1-to-8 count, placement, shamash, Mai Chanukah), and opens Rav Kahana's height rule on 22a.",
+     [
+      [
+       "Daf 21a",
+       "#/elucidated/shabbat/21a"
+      ],
+      [
+       "Daf 22a",
+       "#/elucidated/shabbat/22a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:1–2:2 parallels the ban on using Chanukah light for mundane tasks and lamp fuels.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Shabbat 2:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Number of Chanukah lights (Beis Hillel)",
+     "[Shulchan Aruch OC 671:2; MB; AH; KH; Rambam Chanukah 4:1–2]",
+     "Basic obligation is one light per household; mehadrin min ha'mehadrin ascends from 1 on Night 1 to 8 on Night 8 (Sephardi custom: one menorah per household; Ashkenazi custom: each household member lights).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 671:2",
+       "#/read/oc/sa/671/s2"
+      ],
+      [
+       "Mishnah Berurah 671",
+       "#/read/oc/mb/671"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 671",
+       "#/read/oc/ah/671"
+      ],
+      [
+       "Kaf HaChaim Orach Chaim 671",
+       "#/read/oc/kh/671"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:1",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:1|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.1"
+      ]
+     ]
+    ],
+    [
+     "Time of lighting and fuel duration",
+     "[Shulchan Aruch OC 672:1; MB; AH; Rambam Chanukah 4:5]",
+     "Kindle at sunset/nightfall with enough fuel to burn at least 30 minutes past nightfall (ad she'tichleh regel min ha'shuk); if it extinguishes early, one is not obligated to relight (kavtah ein zakuk lah).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 672:1",
+       "#/read/oc/sa/672/s1"
+      ],
+      [
+       "Mishnah Berurah 672",
+       "#/read/oc/mb/672"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 672",
+       "#/read/oc/ah/672"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:5",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:5|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.5"
+      ]
+     ]
+    ],
+    [
+     "All oils and wicks valid on Chanukah",
+     "[Shulchan Aruch OC 673:1; MB; AH; Rambam Chanukah 4:6]",
+     "All wicks and oils are valid on Chanukah (including Friday night), with olive oil and cotton/linen wicks preferred as mitzvah min ha'muvchar.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 673:1",
+       "#/read/oc/sa/673/s1"
+      ],
+      [
+       "Mishnah Berurah 673",
+       "#/read/oc/mb/673"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 673",
+       "#/read/oc/ah/673"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:6",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:6|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.6"
+      ]
+     ]
+    ]
+   ]
+  },
+  "22a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes Rav Kahana's 20-amos limit from 21b, sets left-side placement opposite the mezuzah, derives bizuy mitzvah from kisuy ha'dam, and launches the Rav–Shmuel lamp-to-lamp debate continuing on 22b.",
+     [
+      [
+       "Daf 21b",
+       "#/elucidated/shabbat/21b"
+      ],
+      [
+       "Daf 22b",
+       "#/elucidated/shabbat/22b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:1 parallels the prohibition against checking coins by Chanukah light.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Shabbat 2:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Height and doorway placement of the Chanukah lamp",
+     "[Shulchan Aruch OC 671:6–7; MB; AH; Rambam Chanukah 4:7]",
+     "Place the menorah on the left side opposite the mezuzah, ideally between 3 and 10 tefachim; above 20 amos is invalid (and lowering a lit lamp does not fix it).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 671:6",
+       "#/read/oc/sa/671/s6"
+      ],
+      [
+       "Mishnah Berurah 671",
+       "#/read/oc/mb/671"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 671",
+       "#/read/oc/ah/671"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:7",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:7|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.7"
+      ]
+     ]
+    ],
+    [
+     "No mundane benefit from Chanukah lights",
+     "[Shulchan Aruch OC 673:1; MB; AH; Rambam Chanukah 4:6]",
+     "Using Chanukah light even for casual tasks like counting coins is forbidden (bizuy mitzvah); place a separate shamash alongside.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 673:1",
+       "#/read/oc/sa/673/s1"
+      ],
+      [
+       "Mishnah Berurah 673",
+       "#/read/oc/mb/673"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 673",
+       "#/read/oc/ah/673"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:6",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:6|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.6"
+      ]
+     ]
+    ]
+   ]
+  },
+  "22b": {
+   "cx": [
+    [
+     "Continues",
+     "Continues the Rav–Shmuel lamp-to-lamp debate from 22a, poses the hadlakah vs. hanachah inquiry, and hands off Rabbi Yehoshua ben Levi's decisive proof to 23a.",
+     [
+      [
+       "Daf 22a",
+       "#/elucidated/shabbat/22a"
+      ],
+      [
+       "Daf 23a",
+       "#/elucidated/shabbat/23a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:1 covers general Chanukah and Shabbos lamp regulations.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Shabbat 2:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Lighting one Chanukah lamp from another",
+     "[Shulchan Aruch OC 674:1; MB; AH; Rambam Chanukah 4:9]",
+     "Direct lamp-to-lamp lighting is permitted by strict law while lighting via a mundane splinter is barred; Ashkenazi custom avoids even direct transfer and uses a dedicated shamash.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 674:1",
+       "#/read/oc/sa/674/s1"
+      ],
+      [
+       "Mishnah Berurah 674",
+       "#/read/oc/mb/674"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 674",
+       "#/read/oc/ah/674"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:9",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:9|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.9"
+      ]
+     ]
+    ],
+    [
+     "Kindling in place (hadlakah osah mitzvah)",
+     "[Shulchan Aruch OC 675:1; MB; AH; Rambam Chanukah 4:9]",
+     "The menorah must rest stationary in its designated location when kindled; holding it in hand or lighting indoors and moving it outside does not fulfill the mitzvah.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 675:1",
+       "#/read/oc/sa/675/s1"
+      ],
+      [
+       "Mishnah Berurah 675",
+       "#/read/oc/mb/675"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 675",
+       "#/read/oc/ah/675"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:9",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:9|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.9"
+      ]
+     ]
+    ]
+   ]
+  },
+  "23a": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes hadlakah osah mitzvah from 22b, details women's obligation, guests, blessings (and lo tasur), and introduces chashad via the pe'ah baraita continuing on 23b.",
+     [
+      [
+       "Daf 22b",
+       "#/elucidated/shabbat/22b"
+      ],
+      [
+       "Daf 23b",
+       "#/elucidated/shabbat/23b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:1 provides the broader chapter context on lamp lighting.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Shabbat 2:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Women, minors, and guests lighting Chanukah candles",
+     "[Shulchan Aruch OC 675:3; 677:1; MB; AH; Rambam Chanukah 4:9]",
+     "Women are fully obligated and may light for a household; minors cannot discharge adults; a guest without home lighting contributes a perutah to his host (Sephardi) or lights his own menorah (Ashkenazi).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 675:3",
+       "#/read/oc/sa/675/s3"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 677:1",
+       "#/read/oc/sa/677/s1"
+      ],
+      [
+       "Mishnah Berurah 677",
+       "#/read/oc/mb/677"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 677",
+       "#/read/oc/ah/677"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:9",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:9|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.9"
+      ]
+     ]
+    ],
+    [
+     "Chanukah blessings and two-entrance courtyards",
+     "[Shulchan Aruch OC 676:1; MB; AH; Rambam Chanukah 3:4; 4:10]",
+     "Recite L'hadlik, She'asah Nissim, and Shehecheyanu on Night 1 (omitting Shehecheyanu Nights 2–8); a courtyard with entrances on two sides requires lighting at both to prevent chashad.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 676:1",
+       "#/read/oc/sa/676/s1"
+      ],
+      [
+       "Mishnah Berurah 676",
+       "#/read/oc/mb/676"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 676",
+       "#/read/oc/ah/676"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 3:4",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 3:4|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.3.4"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:10",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:10|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.10"
+      ]
+     ]
+    ]
+   ]
+  },
+  "23b": {
+   "cx": [
+    [
+     "Continues",
+     "Completes the pe'ah chashad proof from 23a, sets distinct-flame and scarcity-priority rules, and introduces the shemen sereifah dispute concluded on 24a:1.",
+     [
+      [
+       "Daf 23a",
+       "#/elucidated/shabbat/23a"
+      ],
+      [
+       "Daf 24a",
+       "#/elucidated/shabbat/24a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:1 parallels Rav Chisda's rule forbidding burning shemen sereifah (kodashim) on Yom Tov.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Shabbat 2:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Distinct Chanukah flames (no bonfire/medurah)",
+     "[Shulchan Aruch OC 671:4; MB; AH; Rambam Chanukah 4:3]",
+     "Arrange Chanukah lights in a straight, evenly spaced row so flames do not merge into a medurah; braided multi-wick candles are invalid.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 671:4",
+       "#/read/oc/sa/671/s4"
+      ],
+      [
+       "Mishnah Berurah 671",
+       "#/read/oc/mb/671"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 671",
+       "#/read/oc/ah/671"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:3",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:3|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.3"
+      ]
+     ]
+    ],
+    [
+     "Priority of Shabbos candle, Chanukah candle, and Kiddush wine",
+     "[Shulchan Aruch OC 678:1; MB; AH; Rambam Chanukah 4:14]",
+     "With limited funds on Friday of Chanukah, prioritize (1) Shabbos candle (shalom bayis), (2) Chanukah candle (pirsumei nisa), and (3) Kiddush wine.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 678:1",
+       "#/read/oc/sa/678/s1"
+      ],
+      [
+       "Mishnah Berurah 678",
+       "#/read/oc/mb/678"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 678",
+       "#/read/oc/ah/678"
+      ],
+      [
+       "Rambam, Hilchos Chanukah 4:14",
+       "r:Mishneh Torah, Scroll of Esther and Hanukkah 4:14|https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah.4.14"
+      ]
+     ]
+    ]
+   ]
+  },
+  "24a": {
+   "cx": [
+    [
+     "Continues",
+     "Confirms Rav Chisda's shemen sereifah ruling from 23b, establishes Al HaNissim in Birkas HaMazon and Musaf plus Ya'aleh v'Yavo on Rosh Chodesh, and continues into Ne'ilah/Magen Avos on 24b.",
+     [
+      [
+       "Daf 23b",
+       "#/elucidated/shabbat/23b"
+      ],
+      [
+       "Daf 24b",
+       "#/elucidated/shabbat/24b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:1 parallels the baraisa barring shemen sereifah on Yom Tov.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Shabbat 2:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Al HaNissim in Amidah, Musaf, and Birkas HaMazon",
+     "[Shulchan Aruch OC 682:1–2; MB; AH; KH; Rambam Tefillah 2:13]",
+     "Recite Al HaNissim in Modim (including Musaf on Shabbos Chanukah and Rosh Chodesh Teves) and in Nodeh Lecha of Birkas HaMazon; if forgotten past the Divine Name, do not repeat.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 682:1",
+       "#/read/oc/sa/682/s1"
+      ],
+      [
+       "Mishnah Berurah 682",
+       "#/read/oc/mb/682"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 682",
+       "#/read/oc/ah/682"
+      ],
+      [
+       "Kaf HaChaim Orach Chaim 682",
+       "#/read/oc/kh/682"
+      ],
+      [
+       "Rambam, Hilchos Tefillah 2:13",
+       "r:Mishneh Torah, Prayer and the Priestly Blessing 2:13|https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.2.13"
+      ]
+     ]
+    ]
+   ]
+  },
+  "24b": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes the liturgical sugya from 24a (Ne'ilah and Berachah Me'ein Sheva), opens Mishnah 2:2 on shemen sereifah and oils, and leaves Rav Ashi's shabbaton proof to finish on 25a.",
+     [
+      [
+       "Daf 24a",
+       "#/elucidated/shabbat/24a"
+      ],
+      [
+       "Daf 25a",
+       "#/elucidated/shabbat/25a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:1–2:2 parallels Mishnah 2:2 on shemen sereifah and Rabbi Yishmael's ban on itran.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Shabbat 2:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Ne'ilah on Shabbos Yom Kippur and Magen Avos on Shabbos Yom Tov",
+     "[Shulchan Aruch OC 623:2; 268:9; MB; AH]",
+     "Mention Shabbos in Ne'ilah when Yom Kippur falls on Shabbos; when Yom Tov falls on Shabbos (other than Pesach Seder night), recite Magen Avos without mentioning Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 623:2",
+       "#/read/oc/sa/623/s2"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 268:9",
+       "#/read/oc/sa/268/s9"
+      ],
+      [
+       "Mishnah Berurah 268",
+       "#/read/oc/mb/268"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 268",
+       "#/read/oc/ah/268"
+      ]
+     ]
+    ],
+    [
+     "No burning kodashim or impure challah on Yom Tov",
+     "[Shulchan Aruch OC 506:4; MB; AH; Rambam Yom Tov 3:8]",
+     "Separated challah temeiah may neither be baked nor burned on Yom Tov; set it aside until after Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 506:4",
+       "#/read/oc/sa/506/s4"
+      ],
+      [
+       "Mishnah Berurah 506",
+       "#/read/oc/mb/506"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 506",
+       "#/read/oc/ah/506"
+      ],
+      [
+       "Rambam, Hilchos Yom Tov 3:8",
+       "r:Mishneh Torah, Rest on a Holiday 3:8|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.8"
+      ]
+     ]
+    ]
+   ]
+  },
+  "25a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes Rav Ashi's shabbaton derivation from 24b, proves weekday burning of impure terumah, and compares kodashim vs. terumah stringencies continuing onto 25b.",
+     [
+      [
+       "Daf 24b",
+       "#/elucidated/shabbat/24b"
+      ],
+      [
+       "Daf 25b",
+       "#/elucidated/shabbat/25b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:1 discusses shemen sereifah as impure terumah oil permitted for weekday burning by a Kohen.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Shabbat 2:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "No burning impure terumah/challah on Yom Tov",
+     "[Shulchan Aruch OC 506:4; MB; AH; Rambam Yom Tov 3:8]",
+     "Although burning impure terumah/challah is permitted on weekdays with benefit, it is forbidden on Yom Tov since a positive mitzvah cannot override Yom Tov's aseh and lo ta'aseh.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 506:4",
+       "#/read/oc/sa/506/s4"
+      ],
+      [
+       "Mishnah Berurah 506",
+       "#/read/oc/mb/506"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 506",
+       "#/read/oc/ah/506"
+      ],
+      [
+       "Rambam, Hilchos Yom Tov 3:8",
+       "r:Mishneh Torah, Rest on a Holiday 3:8|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.8"
+      ]
+     ]
+    ]
+   ]
+  },
+  "25b": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes the kodashim vs. terumah comparison from 25a, establishes Shabbos lamp-lighting as chovah, discusses Erev Shabbos washing and sadin b'tzitzis, and opens the tzori (balsam) sugya continuing on 26a.",
+     [
+      [
+       "Daf 25a",
+       "#/elucidated/shabbat/25a"
+      ],
+      [
+       "Daf 26a",
+       "#/elucidated/shabbat/26a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:2 parallels Rabbi Yishmael's ban on foul-smelling itran.",
+     [
+      [
+       "Yerushalmi 2:2",
+       "r:Jerusalem Talmud Shabbat 2:2|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.2"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Obligation of Shabbos candles (chovah)",
+     "[Shulchan Aruch OC 263:2; MB; AH; HaRav; Rambam Shabbos 5:1]",
+     "Both men and women are obligated to have a lit Shabbos lamp even if they must beg for oil, as an obligation of oneg Shabbos and shalom bayis.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 263:2",
+       "#/read/oc/sa/263/s2"
+      ],
+      [
+       "Mishnah Berurah 263",
+       "#/read/oc/mb/263"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 263",
+       "#/read/oc/ah/263"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 263",
+       "#/read/oc/harav/263"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 5:1",
+       "r:Mishneh Torah, Sabbath 5:1|https://www.sefaria.org/Mishneh_Torah,_Sabbath.5.1"
+      ]
+     ]
+    ],
+    [
+     "No foul-smelling or fragrant lamp oils",
+     "[Shulchan Aruch OC 264:3; MB; AH; Rambam Tzitzis 3:7]",
+     "Do not kindle Shabbos lamps with foul-smelling itran or fragrant tzori; also do not attach wool techeles to a linen garment due to the kesus laylah decree.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 264:3",
+       "#/read/oc/sa/264/s3"
+      ],
+      [
+       "Mishnah Berurah 264",
+       "#/read/oc/mb/264"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 264",
+       "#/read/oc/ah/264"
+      ],
+      [
+       "Rambam, Hilchos Tzitzis 3:7",
+       "r:Mishneh Torah, Fringes 3:7|https://www.sefaria.org/Mishneh_Torah,_Fringes.3.7"
+      ]
+     ]
+    ]
+   ]
+  },
+  "26a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes tzori volatility from 25b, bars tevel tamei and white naphtha, establishes Rabbi Yochanan ben Nuri's permissive oil rule, and launches Rabbi Shimon ben Elazar's flax/tum'ah baraita continuing on 26b.",
+     [
+      [
+       "Daf 25b",
+       "#/elucidated/shabbat/25b"
+      ],
+      [
+       "Daf 26b",
+       "#/elucidated/shabbat/26b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:2 parallels the discussion of regional lamp oils.",
+     [
+      [
+       "Yerushalmi 2:2",
+       "r:Jerusalem Talmud Shabbat 2:2|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.2"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "All clean-drawing oils valid; olive oil choicest",
+     "[Shulchan Aruch OC 264:5–6; MB; AH; Rambam Shabbos 5:11]",
+     "Following Rabbi Yochanan ben Nuri, all non-banned clean-drawing oils are valid for Shabbos lamps, with olive oil choicest; clear strained fish oil is permitted alone.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 264:5",
+       "#/read/oc/sa/264/s5"
+      ],
+      [
+       "Mishnah Berurah 264",
+       "#/read/oc/mb/264"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 264",
+       "#/read/oc/ah/264"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 5:11",
+       "r:Mishneh Torah, Sabbath 5:11|https://www.sefaria.org/Mishneh_Torah,_Sabbath.5.11"
+      ]
+     ]
+    ],
+    [
+     "No kindling with untithed produce (tevel tamei)",
+     "[Shulchan Aruch YD 331:116]",
+     "Never burn untithed Eretz Yisrael oil or derive destructive benefit from tevel even on weekdays until terumos and ma'asros are separated.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 331:116",
+       "#/read/yd/sa/331/s116"
+      ]
+     ]
+    ]
+   ]
+  },
+  "26b": {
+   "cx": [
+    [
+     "Continues",
+     "Connects 26a:9's flax rule to the Tanna d'Vei Rabbi Yishmael on unqualified 'beged' in negaim, and pivots to sheratzim ('o veged') on 27a.",
+     [
+      [
+       "Daf 26a",
+       "#/elucidated/shabbat/26a"
+      ],
+      [
+       "Daf 27a",
+       "#/elucidated/shabbat/27a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:3 parallels Rabbi Shimon ben Elazar's rule that only flax among tree fibers has the 3x3 rule.",
+     [
+      [
+       "Yerushalmi 2:3",
+       "r:Jerusalem Talmud Shabbat 2:3|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Garments susceptible to tzara'as and unqualified 'beged' in tzitzis",
+     "[Shulchan Aruch OC 9:1; MB; AH; Rambam Tum'as Tzara'as 13:1]",
+     "Only wool, linen, and leather contract tzara'as; the hermeneutic rule defining unqualified 'beged' as wool and linen directly informs the Mechaber's ruling on biblical tzitzis obligation.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 9:1",
+       "#/read/oc/sa/9/s1"
+      ],
+      [
+       "Mishnah Berurah 9",
+       "#/read/oc/mb/9"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 9",
+       "#/read/oc/ah/9"
+      ],
+      [
+       "Rambam, Hilchos Tum'as Tzara'as 13:1",
+       "r:Mishneh Torah, Defilement by Leprosy 13:1|https://www.sefaria.org/Mishneh_Torah,_Defilement_by_Leprosy.13.1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "27a": {
+   "cx": [
+    [
+     "Continues",
+     "Answers 26b:6 via 'o veged' in sheratzim, rejects Rav Pappa's kilayim extension, and hands off via Rav Nachman bar Yitzchak to tzitzis on 27b.",
+     [
+      [
+       "Daf 26b",
+       "#/elucidated/shabbat/26b"
+      ],
+      [
+       "Daf 27b",
+       "#/elucidated/shabbat/27b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:3 connects flax susceptibility to the Mishkan curtains.",
+     [
+      [
+       "Yerushalmi 2:3",
+       "r:Jerusalem Talmud Shabbat 2:3|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Materials prohibited as shaatnez (wearing and draping)",
+     "[Shulchan Aruch YD 298:1–2; AH; Rambam Kil'ayim 10:1]",
+     "Biblical shaatnez applies exclusively to sheep's wool combined with linen—both for wearing (levishah) and draping (ha'ala'ah); camel wool, cotton, hemp, and silk are permitted with wool or linen.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 298:1",
+       "#/read/yd/sa/298/s1"
+      ],
+      [
+       "Aruch HaShulchan Yoreh De'ah 298",
+       "#/read/yd/ah/298"
+      ],
+      [
+       "Rambam, Hilchos Kil'ayim 10:1",
+       "r:Mishneh Torah, Diverse Species 10:1|https://www.sefaria.org/Mishneh_Torah,_Diverse_Species.10.1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "27b": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes the 'beged' sugya from 27a with tzitzis (night/blind garments) and sechach, introduces Mishnah 2:3 on flax wicks and tent impurity, and opens the ohel–ohel gezeirah shavah on 28a.",
+     [
+      [
+       "Daf 27a",
+       "#/elucidated/shabbat/27a"
+      ],
+      [
+       "Daf 28a",
+       "#/elucidated/shabbat/28a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:3 parallels Mishnah 2:3 ('kol ha'yotzei min ha'etz') and flax wicks.",
+     [
+      [
+       "Yerushalmi 2:3",
+       "r:Jerusalem Talmud Shabbat 2:3|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Tzitzis on non-wool garments, night garments, and blind wearers",
+     "[Shulchan Aruch OC 9:1; 18:1; MB; AH; Rambam Tzitzis 3:1; 3:7]",
+     "Mechaber rules only wool and linen are biblically obligated in tzitzis (Rema follows Tosafos obligating all fabrics); night garments are exempt while a blind person's daytime garment is obligated.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 9:1",
+       "#/read/oc/sa/9/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 18:1",
+       "#/read/oc/sa/18/s1"
+      ],
+      [
+       "Mishnah Berurah 18",
+       "#/read/oc/mb/18"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 18",
+       "#/read/oc/ah/18"
+      ],
+      [
+       "Rambam, Hilchos Tzitzis 3:1",
+       "r:Mishneh Torah, Fringes 3:1|https://www.sefaria.org/Mishneh_Torah,_Fringes.3.1"
+      ],
+      [
+       "Rambam, Hilchos Tzitzis 3:7",
+       "r:Mishneh Torah, Fringes 3:7|https://www.sefaria.org/Mishneh_Torah,_Fringes.3.7"
+      ]
+     ]
+    ],
+    [
+     "Flax stalks for sechach and valid wicks",
+     "[Shulchan Aruch OC 264:1; 629:4; MB; AH]",
+     "Raw uncombed flax stalks are valid sechach, whereas combed/spun flax is invalid; hackled flax and linen are prime Shabbos wicks.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 264:1",
+       "#/read/oc/sa/264/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 629:4",
+       "#/read/oc/sa/629/s4"
+      ],
+      [
+       "Mishnah Berurah 629",
+       "#/read/oc/mb/629"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 629",
+       "#/read/oc/ah/629"
+      ]
+     ]
+    ]
+   ]
+  },
+  "28a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes 27b:9's ohel–ohel gezeirah shavah, examines the Mishkan's tachash covering and non-kosher hides, and hands off Rava of Barnish's fresh derivation to 28b:1.",
+     [
+      [
+       "Daf 27b",
+       "#/elucidated/shabbat/27b"
+      ],
+      [
+       "Daf 28b",
+       "#/elucidated/shabbat/28b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:3 parallels Rabbi Elazar's inquiry on non-kosher animal hides and tent impurity.",
+     [
+      [
+       "Yerushalmi 2:3",
+       "r:Jerusalem Talmud Shabbat 2:3|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Kosher species for sacred items (tefillin) and tent impurity of hides",
+     "[Shulchan Aruch OC 32:12; MB; AH; Rambam Tum'as Meis 13:1]",
+     "Only hides of kosher species may be used for sacred work like tefillin, whereas both kosher and non-kosher animal hides contract corpse-tent impurity.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 32:12",
+       "#/read/oc/sa/32/s12"
+      ],
+      [
+       "Mishnah Berurah 32",
+       "#/read/oc/mb/32"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 32",
+       "#/read/oc/ah/32"
+      ],
+      [
+       "Rambam, Hilchos Tum'as Meis 13:1",
+       "r:Mishneh Torah, Defilement by a Corpse 13:1|https://www.sefaria.org/Mishneh_Torah,_Defilement_by_a_Corpse.13.1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "28b": {
+   "cx": [
+    [
+     "Continues",
+     "Completes 28a's kosher-hide inquiry for tefillin straps and the tachash, opens Mishnah 2:3 on unsinged cloth wicks, and sets up 29a's challenge to Rav Adda bar Ahava.",
+     [
+      [
+       "Daf 28a",
+       "#/elucidated/shabbat/28a"
+      ],
+      [
+       "Daf 29a",
+       "#/elucidated/shabbat/29a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:3 parallels Mishkan hides, tachash/keresh, and the folded 3x3 cloth wick on Yom Tov.",
+     [
+      [
+       "Yerushalmi 2:3",
+       "r:Jerusalem Talmud Shabbat 2:3|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Kosher-species leather for tefillin parchment, boxes, and straps",
+     "[Shulchan Aruch OC 32:12; 33:3; MB; AH; HaRav; Rambam Tefillin 1:10]",
+     "Tefillin parchment, boxes (battim), stitching sinews, and black straps (retzuos) must all come from kosher species.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 32:12",
+       "#/read/oc/sa/32/s12"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 33:3",
+       "#/read/oc/sa/33/s3"
+      ],
+      [
+       "Mishnah Berurah 33",
+       "#/read/oc/mb/33"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 33",
+       "#/read/oc/ah/33"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 33",
+       "#/read/oc/harav/33"
+      ],
+      [
+       "Rambam, Hilchos Tefillin 1:10",
+       "r:Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll 1:10|https://www.sefaria.org/Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll.1.10"
+      ]
+     ]
+    ]
+   ]
+  },
+  "29a": {
+   "cx": [
+    [
+     "Continues",
+     "Resolves 28b's challenge to Rav Adda bar Ahava, develops nolad of date pits and nutshells on Yom Tov, and introduces kulei matlaniyos continuing on 29b.",
+     [
+      [
+       "Daf 28b",
+       "#/elucidated/shabbat/28b"
+      ],
+      [
+       "Daf 29b",
+       "#/elucidated/shabbat/29b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:3 parallels small-rag tum'ah and broken vessels on Yom Tov.",
+     [
+      [
+       "Yerushalmi 2:3",
+       "r:Jerusalem Talmud Shabbat 2:3|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Pre-singeing new Shabbos wicks",
+     "[Shulchan Aruch OC 264:9; MB; AH; HaRav]",
+     "Strictly speaking unsinged wicks are permitted (rejecting Rabbi Eliezer), though Rema notes the praiseworthy custom to lightly singe new wicks on Friday afternoon (never on Yom Tov).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 264:9",
+       "#/read/oc/sa/264/s9"
+      ],
+      [
+       "Mishnah Berurah 264",
+       "#/read/oc/mb/264"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 264",
+       "#/read/oc/ah/264"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 264",
+       "#/read/oc/harav/264"
+      ]
+     ]
+    ],
+    [
+     "Nutshells and date pits as fuel on Yom Tov (nolad)",
+     "[Shulchan Aruch OC 501:7; MB; AH]",
+     "Hard inedible shells cracked on Yom Tov are nolad/muktzeh and may not be burned as fuel, whereas shells cracked before Yom Tov may be burned.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 501:7",
+       "#/read/oc/sa/501/s7"
+      ],
+      [
+       "Mishnah Berurah 501",
+       "#/read/oc/mb/501"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 501",
+       "#/read/oc/ah/501"
+      ]
+     ]
+    ]
+   ]
+  },
+  "29b": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes small-rag tum'ah from 29a, covers Mishnah 2:4 (oil reservoirs) and dragging furniture (davar she'eino mitkavein), and opens Mishnah 2:5 on extinguishing analyzed on 30a.",
+     [
+      [
+       "Daf 29a",
+       "#/elucidated/shabbat/29a"
+      ],
+      [
+       "Daf 30a",
+       "#/elucidated/shabbat/30a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:4–2:5 parallels the perforated eggshell oil dripper, potter's seal, and Mishnah 2:5 on extinguishing.",
+     [
+      [
+       "Yerushalmi 2:4",
+       "r:Jerusalem Talmud Shabbat 2:4|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.4"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Perforated oil reservoirs and adjacent oil bowls",
+     "[Shulchan Aruch OC 265:1–2; MB; AH; Rambam Shabbos 5:12]",
+     "Do not place a separate dripping oil container over a Shabbos lamp or dip a wick into an adjacent oil bowl unless permanently fused into a single vessel.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 265:1",
+       "#/read/oc/sa/265/s1"
+      ],
+      [
+       "Mishnah Berurah 265",
+       "#/read/oc/mb/265"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 265",
+       "#/read/oc/ah/265"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 5:12",
+       "r:Mishneh Torah, Sabbath 5:12|https://www.sefaria.org/Mishneh_Torah,_Sabbath.5.12"
+      ]
+     ]
+    ],
+    [
+     "Dragging furniture on Shabbos (davar she'eino mitkavein)",
+     "[Shulchan Aruch OC 337:1; MB; AH; Rambam Shabbos 1:5]",
+     "Following Rabbi Shimon, ordinary chairs, tables, and benches may be dragged on Shabbos when one does not intend to make a furrow and gouging is not inevitable (pesik reishei).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 337:1",
+       "#/read/oc/sa/337/s1"
+      ],
+      [
+       "Mishnah Berurah 337",
+       "#/read/oc/mb/337"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 337",
+       "#/read/oc/ah/337"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 1:5",
+       "r:Mishneh Torah, Sabbath 1:5|https://www.sefaria.org/Mishneh_Torah,_Sabbath.1.5"
+      ]
+     ]
+    ]
+   ]
+  },
+  "30a": {
+   "cx": [
+    [
+     "Continues",
+     "Resolves Mishnah 2:5 from 29b around pikuach nefesh, launches Rabbi Tanchum's aggadic pesicha on Dovid and Shlomo, and hands off Dovid's passing and Rabbi Tanchum's ruling to 30b.",
+     [
+      [
+       "Daf 29b",
+       "#/elucidated/shabbat/29b"
+      ],
+      [
+       "Daf 30b",
+       "#/elucidated/shabbat/30b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:5 parallels extinguishing out of fear of gentiles, robbers, or danger to a sick person.",
+     [
+      [
+       "Yerushalmi 2:5",
+       "r:Jerusalem Talmud Shabbat 2:5|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.5"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Extinguishing a light for a dangerously ill patient",
+     "[Shulchan Aruch OC 278:1; MB; AH; HaRav; Rambam Shabbos 1:7]",
+     "Permitted l'chatchilah for a dangerously ill patient (even safek sakanah) who needs sleep to recover; for a non-dangerously ill patient, a Jew may not extinguish directly, though asking a non-Jew or covering safely is permitted.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 278:1",
+       "#/read/oc/sa/278/s1"
+      ],
+      [
+       "Mishnah Berurah 278",
+       "#/read/oc/mb/278"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 278",
+       "#/read/oc/ah/278"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 278",
+       "#/read/oc/harav/278"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 1:7",
+       "r:Mishneh Torah, Sabbath 1:7|https://www.sefaria.org/Mishneh_Torah,_Sabbath.1.7"
+      ]
+     ]
+    ]
+   ]
+  },
+  "30b": {
+   "cx": [
+    [
+     "Continues",
+     "Completes Dovid's passing and Rabbi Tanchum's sermon from 30a, resolves contradictions in Koheles and Mishlei, and introduces Hillel's patience continuing on 31a.",
+     [
+      [
+       "Daf 30a",
+       "#/elucidated/shabbat/30a"
+      ],
+      [
+       "Daf 31a",
+       "#/elucidated/shabbat/31a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:5 anchors extinguishing a lamp for a dangerously ill person.",
+     [
+      [
+       "Yerushalmi 2:5",
+       "r:Jerusalem Talmud Shabbat 2:5|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.5"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Moving a corpse out of the sun on Shabbos (kikar o tinok)",
+     "[Shulchan Aruch OC 311:1; MB; AH; HaRav]",
+     "Within the same domain, place a permitted object (bread or a child) atop a corpse to move it into shade; do not use indirect bed-flipping solely for the corpse.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 311:1",
+       "#/read/oc/sa/311/s1"
+      ],
+      [
+       "Mishnah Berurah 311",
+       "#/read/oc/mb/311"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 311",
+       "#/read/oc/ah/311"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 311",
+       "#/read/oc/harav/311"
+      ]
+     ]
+    ],
+    [
+     "Extinguishing a light for a dangerously ill patient",
+     "[Shulchan Aruch OC 278:1; MB; AH; Rambam Shabbos 1:7]",
+     "Permitted l'chatchilah when sleep is needed for a (even doubtful) life-threatening illness, preferring a non-Jew or safe covering if zero delay.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 278:1",
+       "#/read/oc/sa/278/s1"
+      ],
+      [
+       "Mishnah Berurah 278",
+       "#/read/oc/mb/278"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 278",
+       "#/read/oc/ah/278"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 1:7",
+       "r:Mishneh Torah, Sabbath 1:7|https://www.sefaria.org/Mishneh_Torah,_Sabbath.1.7"
+      ]
+     ]
+    ]
+   ]
+  },
+  "31a": {
+   "cx": [
+    [
+     "Continues",
+     "Recounts Hillel's 400-zuz wager and three converts from 30b, shifts to Reish Lakish and Rava on yiras Hashem, and opens Rabbah bar Rav Huna's parable completed on 31b.",
+     [
+      [
+       "Daf 30b",
+       "#/elucidated/shabbat/30b"
+      ],
+      [
+       "Daf 31b",
+       "#/elucidated/shabbat/31b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Tosafos 31a:10 cites the Yerushalmi explaining why Seder Zera'im is called 'faith' (trusting God when planting).",
+     []
+    ]
+   ],
+   "hl": [
+    [
+     "Fixed daily times for Torah study and honest business",
+     "[Shulchan Aruch OC 155:1; 156:1; MB; AH; HaRav]",
+     "Reflecting Rava's Heavenly courtroom questions, every Jew must conduct business honestly and set fixed daily times for Torah study regardless of occupation.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 155:1",
+       "#/read/oc/sa/155/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 156:1",
+       "#/read/oc/sa/156/s1"
+      ],
+      [
+       "Mishnah Berurah 156",
+       "#/read/oc/mb/156"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 156",
+       "#/read/oc/ah/156"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 156",
+       "#/read/oc/harav/156"
+      ]
+     ]
+    ],
+    [
+     "Patient guidance in conversion",
+     "[Aruch HaShulchan YD 267:10; SA YD 267]",
+     "Following Hillel's model, sincere conversion candidates are guided patiently toward full mitzvah observance rather than repelled in anger.",
+     [
+      [
+       "Aruch HaShulchan Yoreh De'ah 267:10",
+       "#/read/yd/ah/267/s10"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 267",
+       "#/read/yd/sa/267"
+      ]
+     ]
+    ]
+   ]
+  },
+  "31b": {
+   "cx": [
+    [
+     "Continues",
+     "Completes the yiras Shamayim unit from 31a, resolves Rabbi Yosei's wick ruling from Mishnah 2:5, and opens Mishnah 2:6 on niddah, challah, and Shabbos candles continuing on 32a.",
+     [
+      [
+       "Daf 31a",
+       "#/elucidated/shabbat/31a"
+      ],
+      [
+       "Daf 32a",
+       "#/elucidated/shabbat/32a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:5–2:6 parallels Rabbi Yochanan equating Rabbi Yosei and Rabbi Shimon on wicks and opens Mishnah 2:6 on the three women's mitzvos.",
+     [
+      [
+       "Yerushalmi 2:5",
+       "r:Jerusalem Talmud Shabbat 2:5|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.5"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Women's primary obligation in Shabbos candle lighting",
+     "[Shulchan Aruch OC 263:3; MB; AH; HaRav; Rambam Shabbos 5:3]",
+     "A married woman holds primary priority for lighting Shabbos candles (even during niddah), while her husband prepares the lamps and wicks.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 263:3",
+       "#/read/oc/sa/263/s3"
+      ],
+      [
+       "Mishnah Berurah 263",
+       "#/read/oc/mb/263"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 263",
+       "#/read/oc/ah/263"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 263",
+       "#/read/oc/harav/263"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 5:3",
+       "r:Mishneh Torah, Sabbath 5:3|https://www.sefaria.org/Mishneh_Torah,_Sabbath.5.3"
+      ]
+     ]
+    ],
+    [
+     "Extinguishing a wick (melachah she'einah tzrichah l'gufah)",
+     "[Rambam Shabbos 1:7; 12:2; SA OC 278:1]",
+     "Rambam rules like Rabbi Yehudah (biblically liable even without intending charcoal), whereas Ashkenazi poskim follow Rabbi Shimon (rabbinic unless intending charcoal).",
+     [
+      [
+       "Rambam, Hilchos Shabbos 1:7",
+       "r:Mishneh Torah, Sabbath 1:7|https://www.sefaria.org/Mishneh_Torah,_Sabbath.1.7"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 12:2",
+       "r:Mishneh Torah, Sabbath 12:2|https://www.sefaria.org/Mishneh_Torah,_Sabbath.12.2"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 278:1",
+       "#/read/oc/sa/278/s1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "32a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes the Galilean's homily from 31b, teaches not relying on miracles and vidui for the critically ill, and opens Rabban Shimon ben Gamliel's baraisa continuing on 32b.",
+     [
+      [
+       "Daf 31b",
+       "#/elucidated/shabbat/31b"
+      ],
+      [
+       "Daf 32b",
+       "#/elucidated/shabbat/32b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:6 parallels the three mitzvos of women and danger inviting Heavenly accounting.",
+     [
+      [
+       "Yerushalmi 2:6",
+       "r:Jerusalem Talmud Shabbat 2:6|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.6"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Not relying on miracles (avoiding physical danger)",
+     "[Shulchan Aruch OC 263:3; Rambam Rotzeiach 11:4]",
+     "One must actively guard one's safety and never enter hazardous situations expecting a miracle (ein somchin al ha'nes).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 263:3",
+       "#/read/oc/sa/263/s3"
+      ],
+      [
+       "Rambam, Hilchos Rotzeiach 11:4",
+       "r:Mishneh Torah, Murderer and the Preservation of Life 11:4|https://www.sefaria.org/Mishneh_Torah,_Murderer_and_the_Preservation_of_Life.11.4"
+      ]
+     ]
+    ],
+    [
+     "Respecting the Holy Ark and synagogue",
+     "[Shulchan Aruch OC 151:1; MB; AH]",
+     "Treat the synagogue and Aron HaKodesh with reverence in both conduct and terminology, avoiding casual or disrespectful names.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 151:1",
+       "#/read/oc/sa/151/s1"
+      ],
+      [
+       "Mishnah Berurah 151",
+       "#/read/oc/mb/151"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 151",
+       "#/read/oc/ah/151"
+      ]
+     ]
+    ]
+   ]
+  },
+  "32b": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes 32a's baraisa on amei ha'aretz, expands into vows, mezuzah, tzitzis, challah, and tithes, and breaks mid-sentence on robbery into 33a.",
+     [
+      [
+       "Daf 32a",
+       "#/elucidated/shabbat/32a"
+      ],
+      [
+       "Daf 33a",
+       "#/elucidated/shabbat/33a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:6 parallels Mishnah 2:6 and cites 'for the sin of vows children die.'",
+     [
+      [
+       "Yerushalmi 2:6",
+       "r:Jerusalem Talmud Shabbat 2:6|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.6"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Prompt fulfillment of vows and charity pledges",
+     "[Shulchan Aruch YD 203:2; 257:4; AH]",
+     "Avoid making unnecessary vows, and fulfill charity pledges promptly so they do not trigger Heavenly accounting.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 203:2",
+       "#/read/yd/sa/203/s2"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 257:4",
+       "#/read/yd/sa/257/s4"
+      ],
+      [
+       "Aruch HaShulchan Yoreh De'ah 257",
+       "#/read/yd/ah/257"
+      ]
+     ]
+    ],
+    [
+     "Scrupulous observance of tzitzis and mezuzah",
+     "[Shulchan Aruch OC 24:6; SA YD 285:1; MB; AH]",
+     "Scrupulous observance of tzitzis and mezuzah (binding men and women alike) brings great spiritual reward and protection for one's household.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 24:6",
+       "#/read/oc/sa/24/s6"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 285:1",
+       "#/read/yd/sa/285/s1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "33a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes 32b's 9-part sin-and-punishment baraisa through vulgar speech, covers hidrokan, and opens the askarah baraisa continuing on 33b.",
+     [
+      [
+       "Daf 32b",
+       "#/elucidated/shabbat/32b"
+      ],
+      [
+       "Daf 33b",
+       "#/elucidated/shabbat/33b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:6 parallels Heavenly accounting during times of danger.",
+     [
+      [
+       "Yerushalmi 2:6",
+       "r:Jerusalem Talmud Shabbat 2:6|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.6"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Avoiding vulgar speech and corrupt environments",
+     "[Rambam De'os 6:1; 7:2]",
+     "Abstain from vulgar speech (nivlus peh), slander (lashon hara), and even passively sitting where indecent speech is spoken.",
+     [
+      [
+       "Rambam, Hilchos De'os 6:1",
+       "r:Mishneh Torah, Human Dispositions 6:1|https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions.6.1"
+      ],
+      [
+       "Rambam, Hilchos De'os 7:2",
+       "r:Mishneh Torah, Human Dispositions 7:2|https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions.7.2"
+      ]
+     ]
+    ]
+   ]
+  },
+  "33b": {
+   "cx": [
+    [
+     "Continues",
+     "Resolves the askarah dilemma from 33a, narrates Rabbi Shimon bar Yochai's 13 years in the cave, and closes as he prepares to purify Tiveriah on 34a.",
+     [
+      [
+       "Daf 33a",
+       "#/elucidated/shabbat/33a"
+      ],
+      [
+       "Daf 34a",
+       "#/elucidated/shabbat/34a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:6–2:7 provides the surrounding chapter context (the cave narrative itself appears in Yerushalmi Shevi'is 9:1).",
+     [
+      [
+       "Yerushalmi 2:6",
+       "r:Jerusalem Talmud Shabbat 2:6|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.6"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Gratitude for miracles and two Shabbos candles (Zachor & Shamor)",
+     "[Shulchan Aruch OC 218:2; 263:1; MB; AH; Rambam De'os 6:1]",
+     "One saved from danger expresses gratitude through Birkas HaGomel and communal benefit; two Shabbos candles honor Zachor and Shamor.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 218:2",
+       "#/read/oc/sa/218/s2"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 263:1",
+       "#/read/oc/sa/263/s1"
+      ],
+      [
+       "Mishnah Berurah 263",
+       "#/read/oc/mb/263"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 263",
+       "#/read/oc/ah/263"
+      ],
+      [
+       "Rambam, Hilchos De'os 6:1",
+       "r:Mishneh Torah, Human Dispositions 6:1|https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions.6.1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "34a": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes Rabbi Shimon's purification of Tiveriah from 33b, opens Mishnah 2:7 on twilight duties and eiruvin, and transitions into Bein HaShemashos boundaries on 34b.",
+     [
+      [
+       "Daf 33b",
+       "#/elucidated/shabbat/33b"
+      ],
+      [
+       "Daf 34b",
+       "#/elucidated/shabbat/34b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:7 parallels Mishnah 2:7's three Erev Shabbos questions and distinguishes eiruvei techumin from eiruvei chatzeiros.",
+     [
+      [
+       "Yerushalmi 2:7",
+       "r:Jerusalem Talmud Shabbat 2:7|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.7"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Gentle Erev Shabbos reminders and twilight duties",
+     "[Shulchan Aruch OC 260:2; 261:1; 257:1; MB; AH; HaRav; Rambam Shabbos 5:4]",
+     "Ask household members gently before dark about tithing, eiruv, and candles; during Bein HaShemashos, biblical melachos and eiruvei techumin are barred while eiruvei chatzeiros and non-heat-adding hatmanah remain permitted.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 260:2",
+       "#/read/oc/sa/260/s2"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 261:1",
+       "#/read/oc/sa/261/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 257:1",
+       "#/read/oc/sa/257/s1"
+      ],
+      [
+       "Mishnah Berurah 257",
+       "#/read/oc/mb/257"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 257",
+       "#/read/oc/ah/257"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 257",
+       "#/read/oc/harav/257"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 5:4",
+       "r:Mishneh Torah, Sabbath 5:4|https://www.sefaria.org/Mishneh_Torah,_Sabbath.5.4"
+      ]
+     ]
+    ],
+    [
+     "Two separate eiruvin during twilight",
+     "[Shulchan Aruch OC 393:3; MB; AH]",
+     "An agent placing an eiruv chatzeiros for A before sunset (eaten at twilight) and for B at twilight (surviving to nightfall) validates both independently.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 393:3",
+       "#/read/oc/sa/393/s3"
+      ],
+      [
+       "Mishnah Berurah 393",
+       "#/read/oc/mb/393"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 393",
+       "#/read/oc/ah/393"
+      ]
+     ]
+    ]
+   ]
+  },
+  "34b": {
+   "cx": [
+    [
+     "Continues",
+     "Develops Rava's hatmanah rule from 34a and the Tannaitic definitions of Bein HaShemashos, leaving Rav Yosef's 2/3 mil to conclude on 35a.",
+     [
+      [
+       "Daf 34a",
+       "#/elucidated/shabbat/34a"
+      ],
+      [
+       "Daf 35a",
+       "#/elucidated/shabbat/35a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:7 parallels twilight boundaries and permissible twilight acts.",
+     [
+      [
+       "Yerushalmi 2:7",
+       "r:Jerusalem Talmud Shabbat 2:7|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.7"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "No heat-adding insulation even before Shabbos",
+     "[Shulchan Aruch OC 257:1; MB; AH; HaRav]",
+     "Never wrap a pot in a heat-adding medium (davar ha'mosif hevel) even before Shabbos; non-heat-adding insulation is permitted until twilight.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 257:1",
+       "#/read/oc/sa/257/s1"
+      ],
+      [
+       "Mishnah Berurah 257",
+       "#/read/oc/mb/257"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 257",
+       "#/read/oc/ah/257"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 257",
+       "#/read/oc/harav/257"
+      ]
+     ]
+    ],
+    [
+     "Bein HaShemashos prohibition on biblical melachah",
+     "[Shulchan Aruch OC 261:1; MB; AH; Rambam Shabbos 5:4]",
+     "From sunset onward, Bein HaShemashos (3/4 mil) is a biblical doubt forbidding candle lighting and all Torah melachos.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 261:1",
+       "#/read/oc/sa/261/s1"
+      ],
+      [
+       "Mishnah Berurah 261",
+       "#/read/oc/mb/261"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 261",
+       "#/read/oc/ah/261"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 5:4",
+       "r:Mishneh Torah, Sabbath 5:4|https://www.sefaria.org/Mishneh_Torah,_Sabbath.5.4"
+      ]
+     ]
+    ]
+   ]
+  },
+  "35a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes 34b's mil-fraction math, sets visual dusk markers and sequential twilight ordering, and opens Rabbi Yochanan's terumah ruling resolved on 35b.",
+     [
+      [
+       "Daf 34b",
+       "#/elucidated/shabbat/34b"
+      ],
+      [
+       "Daf 35b",
+       "#/elucidated/shabbat/35b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:7 provides the chapter's twilight context (Tosafos 35a also cites Yerushalmi Berachos 1 on immersion timing).",
+     [
+      [
+       "Yerushalmi 2:7",
+       "r:Jerusalem Talmud Shabbat 2:7|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.7"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Tosefes Shabbos and Rabbeinu Tam vs. Geonim",
+     "[Shulchan Aruch OC 261:2; MB; AH; HaRav; Rambam Shabbos 5:4]",
+     "All communities forbid melachah from visible sunset (adding tosefes Shabbos beforehand) per Geonim/Rambam/Gra, while Rabbeinu Tam's 72-minute window is observed only as a stringency at Motzaei Shabbos.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 261:2",
+       "#/read/oc/sa/261/s2"
+      ],
+      [
+       "Mishnah Berurah 261",
+       "#/read/oc/mb/261"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 261",
+       "#/read/oc/ah/261"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 261",
+       "#/read/oc/harav/261"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 5:4",
+       "r:Mishneh Torah, Sabbath 5:4|https://www.sefaria.org/Mishneh_Torah,_Sabbath.5.4"
+      ]
+     ]
+    ]
+   ]
+  },
+  "35b": {
+   "cx": [
+    [
+     "Continues",
+     "Resolves 35a's terumah paradox, defines tzeis ha'kochavim and the six Erev Shabbos shofar blasts, and introduces shofar/trumpet muktzeh concluded on 36a.",
+     [
+      [
+       "Daf 35a",
+       "#/elucidated/shabbat/35a"
+      ],
+      [
+       "Daf 36a",
+       "#/elucidated/shabbat/36a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:7 parallels the closing Erev Shabbos laws and Rabbi Eliezer's incident.",
+     [
+      [
+       "Yerushalmi 2:7",
+       "r:Jerusalem Talmud Shabbat 2:7|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.7"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Three medium stars for Motzaei Shabbos",
+     "[Shulchan Aruch OC 293:2; MB; AH; HaRav]",
+     "Wait until three small clustered stars appear (or an accurate luach time on cloudy nights) before performing melachah after Shabbos.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 293:2",
+       "#/read/oc/sa/293/s2"
+      ],
+      [
+       "Mishnah Berurah 293",
+       "#/read/oc/mb/293"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 293",
+       "#/read/oc/ah/293"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 293",
+       "#/read/oc/harav/293"
+      ]
+     ]
+    ],
+    [
+     "Communal Shabbos alert replacing the six blasts",
+     "[Shulchan Aruch OC 256:1; MB; AH; Rambam Shabbos 5:18]",
+     "In place of the historic six Erev Shabbos shofar blasts, communities announce Shabbos ~30–60 minutes before sunset.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 256:1",
+       "#/read/oc/sa/256/s1"
+      ],
+      [
+       "Mishnah Berurah 256",
+       "#/read/oc/mb/256"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 256",
+       "#/read/oc/ah/256"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 5:18",
+       "r:Mishneh Torah, Sabbath 5:18|https://www.sefaria.org/Mishneh_Torah,_Sabbath.5.18"
+      ]
+     ]
+    ]
+   ]
+  },
+  "36a": {
+   "cx": [
+    [
+     "Continues",
+     "Resolves the shofar/trumpet muktzeh contradiction from 35b, lists five post-Temple semantic swaps, and hands off the Bavel–Borsif ramification to 36b:1.",
+     [
+      [
+       "Daf 35b",
+       "#/elucidated/shabbat/35b"
+      ],
+      [
+       "Daf 36b",
+       "#/elucidated/shabbat/36b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 2:7 concludes Perek Bameh Madlikin.",
+     [
+      [
+       "Yerushalmi 2:7",
+       "r:Jerusalem Talmud Shabbat 2:7|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.2.7"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Moving a kli she'melachto l'issur (including a shofar)",
+     "[Shulchan Aruch OC 308:3; 588:5; MB; AH; HaRav; Rambam Shabbos 25:3]",
+     "Following Rabbi Shimon, a utensil whose primary use is forbidden on Shabbos (like a shofar) may be moved for a permitted use (l'tzorech gufo) or its space (l'tzorech mekomo), but not merely to protect it.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 308:3",
+       "#/read/oc/sa/308/s3"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 588:5",
+       "#/read/oc/sa/588/s5"
+      ],
+      [
+       "Mishnah Berurah 588",
+       "#/read/oc/mb/588"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 588",
+       "#/read/oc/ah/588"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 588",
+       "#/read/oc/harav/588"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 25:3",
+       "r:Mishneh Torah, Sabbath 25:3|https://www.sefaria.org/Mishneh_Torah,_Sabbath.25.3"
+      ]
+     ]
+    ]
+   ]
+  },
+  "36b": {
+   "cx": [
+    [
+     "Continues",
+     "Closes Perek 2 from 36a (gittin accuracy) and opens Perek 3 (Kirah) framing the shehiyah vs. chazarah dilemma resolved on 37a.",
+     [
+      [
+       "Daf 36a",
+       "#/elucidated/shabbat/36a"
+      ],
+      [
+       "Daf 37a",
+       "#/elucidated/shabbat/37a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 3:1 opens Mishnah Kirah and identifies it with Rabbi Yehudah on shehiyah.",
+     [
+      [
+       "Yerushalmi 3:1",
+       "r:Jerusalem Talmud Shabbat 3:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.3.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Shehiyah on a swept or covered fire (blech/plata)",
+     "[Shulchan Aruch OC 253:1; MB; AH; HaRav; Rambam Shabbos 3:4]",
+     "A coal-fueled stove requires sweeping (gerufah) or covering (ketumah, e.g., a blech/plata) for partially cooked food; Mechaber rules stringently like the Sages while Rema follows Chananyah once Ma'achal Ben Derosai is reached.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 253:1",
+       "#/read/oc/sa/253/s1"
+      ],
+      [
+       "Mishnah Berurah 253",
+       "#/read/oc/mb/253"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 253",
+       "#/read/oc/ah/253"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 253",
+       "#/read/oc/harav/253"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 3:4",
+       "r:Mishneh Torah, Sabbath 3:4|https://www.sefaria.org/Mishneh_Torah,_Sabbath.3.4"
+      ]
+     ]
+    ]
+   ]
+  },
+  "37a": {
+   "cx": [
+    [
+     "Continues",
+     "Develops chisuri mechasra, twin stoves, and leaning (lismoch) from 36b, closing with Rav Oshaya's reignited-stove rule analyzed on 37b.",
+     [
+      [
+       "Daf 36b",
+       "#/elucidated/shabbat/36b"
+      ],
+      [
+       "Daf 37b",
+       "#/elucidated/shabbat/37b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 3:1 parallels twin stoves, atop vs. inside, flax tow as ketumah, and reignited banked stoves.",
+     [
+      [
+       "Yerushalmi 3:1",
+       "r:Jerusalem Talmud Shabbat 3:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.3.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Atop vs. inside a stove and leaning beside a wall",
+     "[Shulchan Aruch OC 253:1–2; MB; AH; HaRav; Rambam Shabbos 3:4]",
+     "Returning food on Shabbos is permitted atop a swept/covered stove (not inside an active oven); leaning a pot against an unswept stove's exterior wall is permitted, and dimmed coals or flax tow satisfy ketumah.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 253:1",
+       "#/read/oc/sa/253/s1"
+      ],
+      [
+       "Mishnah Berurah 253",
+       "#/read/oc/mb/253"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 253",
+       "#/read/oc/ah/253"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 253",
+       "#/read/oc/harav/253"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 3:4",
+       "r:Mishneh Torah, Sabbath 3:4|https://www.sefaria.org/Mishneh_Torah,_Sabbath.3.4"
+      ]
+     ]
+    ]
+   ]
+  },
+  "37b": {
+   "cx": [
+    [
+     "Continues",
+     "Expands Rav Oshaya's reignition rule from 37a, sets Rav Nachman's mitztamek food taxonomy, and opens the forgotten-pot inquiry completed on 38a.",
+     [
+      [
+       "Daf 37a",
+       "#/elucidated/shabbat/37a"
+      ],
+      [
+       "Daf 38a",
+       "#/elucidated/shabbat/38a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 3:1 parallels reignited stoves and mitztamek v'yafeh lo vs. v'ra lo.",
+     [
+      [
+       "Yerushalmi 3:1",
+       "r:Jerusalem Talmud Shabbat 3:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.3.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Mitztamek v'yafeh lo vs. v'ra lo",
+     "[Shulchan Aruch OC 253:1; MB; AH; HaRav; Rambam Shabbos 3:8]",
+     "Under the Mechaber's ruling, fully cooked food that improves with simmering (mitztamek v'yafeh lo) requires a covered/swept fire, whereas food that spoils (v'ra lo) is permitted uncovered; Rema follows Chananyah leniently.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 253:1",
+       "#/read/oc/sa/253/s1"
+      ],
+      [
+       "Mishnah Berurah 253",
+       "#/read/oc/mb/253"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 253",
+       "#/read/oc/ah/253"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 253",
+       "#/read/oc/harav/253"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 3:8",
+       "r:Mishneh Torah, Sabbath 3:8|https://www.sefaria.org/Mishneh_Torah,_Sabbath.3.8"
+      ]
+     ]
+    ]
+   ]
+  },
+  "38a": {
+   "cx": [
+    [
+     "Continues",
+     "Answers the forgotten-pot dilemma from 37b:9, explains the Rabbinic penalty against feigning forgetfulness, and introduces Beis Hillel's chazarah ruling analyzed on 38b.",
+     [
+      [
+       "Daf 37b",
+       "#/elucidated/shabbat/37b"
+      ],
+      [
+       "Daf 38b",
+       "#/elucidated/shabbat/38b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 3:1 parallels forgetting a pot on an unswept stove and ma'aseh Shabbos.",
+     [
+      [
+       "Yerushalmi 3:1",
+       "r:Jerusalem Talmud Shabbat 3:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.3.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Forgotten pot on an unswept stove (shachach kedeirah)",
+     "[Shulchan Aruch OC 253:1; 318:1; MB; AH; HaRav]",
+     "Food left improperly before Shabbos that cooked on Shabbos is governed by the ma'aseh Shabbos rules (differentiating unwitting forgetting from intentional transgression, and whether it had reached Ben Derosai).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 253:1",
+       "#/read/oc/sa/253/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 318:1",
+       "#/read/oc/sa/318/s1"
+      ],
+      [
+       "Mishnah Berurah 318",
+       "#/read/oc/mb/318"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 318",
+       "#/read/oc/ah/318"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 318",
+       "#/read/oc/harav/318"
+      ]
+     ]
+    ]
+   ]
+  },
+  "38b": {
+   "cx": [
+    [
+     "Continues",
+     "Details chazarah conditions from 38a:10, contrasts tanur/kupach/kirah, and opens Mishnah 3:3–3:4 on indirect cooking and Tiberias hot springs analyzed on 39a.",
+     [
+      [
+       "Daf 38a",
+       "#/elucidated/shabbat/38a"
+      ],
+      [
+       "Daf 39a",
+       "#/elucidated/shabbat/39a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 3:1 and 3:3 parallel Rav Oshaya's kettle chazarah, stove types, roasting eggs, and the Tiberias pipe.",
+     [
+      [
+       "Yerushalmi 3:1",
+       "r:Jerusalem Talmud Shabbat 3:1|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.3.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Conditions for returning a pot on Shabbos (chazarah)",
+     "[Shulchan Aruch OC 253:2; 253:5; MB; AH; HaRav; Rambam Shabbos 3:4]",
+     "Returning a pot to a swept/covered stove on Shabbos requires it to be fully cooked, still hot, still in hand, and removed with intent to return; dry cooked food may also be warmed atop another hot pot.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 253:2",
+       "#/read/oc/sa/253/s2"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 253:5",
+       "#/read/oc/sa/253/s5"
+      ],
+      [
+       "Mishnah Berurah 253",
+       "#/read/oc/mb/253"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 253",
+       "#/read/oc/ah/253"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 253",
+       "#/read/oc/harav/253"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 3:4",
+       "r:Mishneh Torah, Sabbath 3:4|https://www.sefaria.org/Mishneh_Torah,_Sabbath.3.4"
+      ]
+     ]
+    ],
+    [
+     "Closed cold-water pipes through hot water (Tiberias)",
+     "[Shulchan Aruch OC 326:3; MB; AH]",
+     "Routing a closed cold-water pipe through hot water—even from before Shabbos—is forbidden as heat-adding hatmanah, barring the water for bathing and drinking on Shabbos.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 326:3",
+       "#/read/oc/sa/326/s3"
+      ],
+      [
+       "Mishnah Berurah 326",
+       "#/read/oc/mb/326"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 326",
+       "#/read/oc/ah/326"
+      ]
+     ]
+    ]
+   ]
+  },
+  "39a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes Mar son of Ravina's bishul proof from 38b, sets Rav Nachman's sun vs. fire taxonomy, and opens Rav Chisda's hatmanah ruling on 39b.",
+     [
+      [
+       "Daf 38b",
+       "#/elucidated/shabbat/38b"
+      ],
+      [
+       "Daf 39b",
+       "#/elucidated/shabbat/39b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 3:3 contrasts the Bavli ban on toldos chamah with the Eretz Yisrael view and cites the egg-on-roof baraisa.",
+     [
+      [
+       "Yerushalmi 3:3",
+       "r:Jerusalem Talmud Shabbat 3:3|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.3.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Direct sunlight vs. sun-heated surfaces (toldos chamah)",
+     "[Shulchan Aruch OC 318:3–4; MB; AH; HaRav; Rambam Shabbos 9:3]",
+     "Warming food or water directly in sunlight is permitted, whereas cooking on sun-heated objects (toldos chamah) is Rabbinically forbidden; dry cooked food has no bishul achar bishul, unlike liquids or easily cooked raw fish (kolyas ha'ispanin).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 318:3",
+       "#/read/oc/sa/318/s3"
+      ],
+      [
+       "Mishnah Berurah 318",
+       "#/read/oc/mb/318"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 318",
+       "#/read/oc/ah/318"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 318",
+       "#/read/oc/harav/318"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 9:3",
+       "r:Mishneh Torah, Sabbath 9:3|https://www.sefaria.org/Mishneh_Torah,_Sabbath.9.3"
+      ]
+     ]
+    ]
+   ]
+  },
+  "39b": {
+   "cx": [
+    [
+     "Continues",
+     "Completes Rav Chisda's abolition of heat-adding hatmanah from 39a, analyzes bathing vs. rinsing, and introduces the makhria rule concluding on 40a.",
+     [
+      [
+       "Daf 39a",
+       "#/elucidated/shabbat/39a"
+      ],
+      [
+       "Daf 40a",
+       "#/elucidated/shabbat/40a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 3:3–3:4 parallels the bathing/rinsing decrees and hot/cold water mixing.",
+     [
+      [
+       "Yerushalmi 3:3",
+       "r:Jerusalem Talmud Shabbat 3:3|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.3.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Full-body bathing vs. washing face, hands, and feet",
+     "[Shulchan Aruch OC 326:1; 326:3; MB; AH; HaRav; Rambam Shabbos 22:2]",
+     "Bathing the whole or majority of the body in fire-heated water is forbidden on Shabbos even if heated on Friday; washing face, hands, and feet (a minority of the body) is permitted.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 326:1",
+       "#/read/oc/sa/326/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 326:3",
+       "#/read/oc/sa/326/s3"
+      ],
+      [
+       "Mishnah Berurah 326",
+       "#/read/oc/mb/326"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 326",
+       "#/read/oc/ah/326"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 326",
+       "#/read/oc/harav/326"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 22:2",
+       "r:Mishneh Torah, Sabbath 22:2|https://www.sefaria.org/Mishneh_Torah,_Sabbath.22.2"
+      ]
+     ]
+    ]
+   ]
+  },
+  "40a": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes the makhria exception from 39b, refutes Rav's limb-by-limb bathing, charts the four-stage bathhouse decree, and transitions into hot/cold water mixing on 40b.",
+     [
+      [
+       "Daf 39b",
+       "#/elucidated/shabbat/39b"
+      ],
+      [
+       "Daf 40b",
+       "#/elucidated/shabbat/40b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Shabbos 3:3 parallels the four-stage gezeiras ha'balanim and Bnei Brak bathhouse incident.",
+     [
+      [
+       "Yerushalmi 3:3",
+       "r:Jerusalem Talmud Shabbat 3:3|https://www.sefaria.org/Jerusalem_Talmud_Shabbat.3.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "No limb-by-limb hot bathing and no sweating (gezeiras ha'balanim)",
+     "[Shulchan Aruch OC 326:1; 326:12; MB; AH; HaRav; Rambam Shabbos 22:2]",
+     "Following Shmuel, one may not wash the whole or majority of the body in hot water even limb by limb (eiver eiver), nor induce sweating in a sauna/steam bath, whereas natural hot springs (chamei Teveryah) remain permitted.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 326:1",
+       "#/read/oc/sa/326/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 326:12",
+       "#/read/oc/sa/326/s12"
+      ],
+      [
+       "Mishnah Berurah 326",
+       "#/read/oc/mb/326"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 326",
+       "#/read/oc/ah/326"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 326",
+       "#/read/oc/harav/326"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 22:2",
+       "r:Mishneh Torah, Sabbath 22:2|https://www.sefaria.org/Mishneh_Torah,_Sabbath.22.2"
       ]
      ]
     ]

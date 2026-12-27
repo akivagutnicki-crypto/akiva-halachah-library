@@ -55,3 +55,10 @@ An amud counts as done only when the audit shows every feature ok; then add it t
 - Never clip a chip's text. A line with no Dafyomi term gets the full Concept Background, linked to its amud (`#amudb` on amud b).
 - Verse chips quote the verse itself (Hebrew — English from data/texts/<book>/<chapter>), never the Gemara phrase it is linked to.
 - Check the Dafyomi folder and prefix by opening one page before building: Gittin is `gitin/backgrnd/gi-in-NNN.htm`, not gittin/gt.
+
+## A Word edition already at the Kiddushin standard (plain paragraphs and tables, no footnotes)
+Use `python3 tools/import_kstandard_docx.py PACK FILE.docx --dry --report report.txt` first, read the report, then run it without --dry.
+It refuses a file whose Hebrew or English differs from the app (so text never changes unseen), takes the file's boxes, steps, roadmap,
+Maskana, notes, Connections and titled halachah (links built and checked), and places every Key Term at the phrase where it appears
+(English, then the Hebrew by its consonants, then Sefaria's verse links, last the line that discusses it) — never at the end of the amud.
+Sources found wrong go in tools/import_kstandard_drop.json ({pack: {amud: [source as written]}}) and are reported as dropped.

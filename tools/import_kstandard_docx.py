@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""Bring a "Kiddushin Standard" Word edition of part of a masechta into the Elucidated Talmud Bavli section.
+
+Usage (from the repository's root):
+    python3 tools/import_kstandard_docx.py PACK DOCX [--dry] [--report FILE]
+    e.g. python3 tools/import_kstandard_docx.py shabbat Maseches_Shabbos_14a_40a_Elucidated_Interlinear.docx
+
+The Word file (plain paragraphs, tables, no footnotes or links), per amud:
+    "<Masechta> Daf 14a  —  דַּף ..."             the amud
+    "Daf Overview: ..."                          its background
+    "[GEMARA] 14a:1 — title" / "[MISHNAH] ..."   a line (Sefaria's numbering), then
+        "Concept Background: ..."                (some lines)
+        "Shakla v'Tarya (Step): ..."
+        the interlinear paragraph (Hebrew — English ...)
+        "Elucidation & Meforshim Flow: ..."
+        "Commentary & Sources: ... [Sources: ...]"
+    "Daf 14a — Background Notes & Key Terms" + table  Term (Sage|Background|Pasuk|Place|Word) | Explanation
+    "Daf 14a — Shakla v'Tarya Roadmap" + table         Stage | Summary
+    "Daf 14a Bottom-Line Maskana: ..."
+    "Daf 14a — Halachah l'Ma'aseh" + one paragraph per ruling: "Title [sources]: text"
+    "Yerushalmi: ... | Continues: ..."
+    "Perek N: ..." banners between amudim
+
+The amudim must already be in the app (built from the masechta's Word edition): this script checks that every line's
+Hebrew and English are the same as the app's (and the Hebrew as Sefaria's) and stops if not, so no text can change unseen.
+It then writes, for the amudim of the file:
+    tools/etb_boxes/PACK.json        Concept Background, Shakla v'Tarya (step), Elucidation per line
+    tools/etb_background/PACK.json   the Key Terms placed at the phrase where each appears (sages, background, places, words, pesukim
+                                     with the full verse), never at the end of the amud; a term found nowhere in the lines is reported
+    tools/etb_extras/PACK.json       Connections (Continues + Yerushalmi with links) and the titled Halachah l'Ma'aseh with in-app links
+and in the amud files: the note of each line (the file's Commentary & Sources, keeping the app's source links), the Maskana and
+the roadmap. Then it runs tools/etb_standard.py for the pack. Every source it cannot verify is listed in the report.
+"""
+import difflib, gzip, json, os, re, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+PACK, DOCX = ARGS[0], ARGS[1]
+DRY = '--dry' in sys.argv
+REPORT = sys.argv[sys.argv.index('--report') + 1] if '--report' in sys.argv else None
+D = ROOT / 'data'
+issues = []
+def issue(a, what): issues.append(f'{a}: {what}')
+
+# ---------- read the Word file ----------
+import docx
+from docx.table import Table
+from docx.text.paragraph import Paragraph
+doc = docx.Document(DOCX)
+def blocks():
+    for el in doc.element.body.iterchildren():
+        if el.tag.endswith('}p'): yield Paragraph(el, doc)
+        elif el.tag.endswith('}tbl'): yield Table(el, doc)
+F, cur, line, pend = {}, None, None, None
+for b in blocks():
+    if isinstance(b, Table):
+        rows = [[c.text.strip() for c in r.cells] for r in b.rows]
+        if cur and pend in ('terms', 'rm'): F[cur][pend] = [r for r in rows[1:] if any(r)]
+        continue
+    t = b.text.strip()
+    if not t: continue
+    m = re.match(r'(?:[A-Z][\w\']+ )+Daf (\d+[ab])\s+—', t)
+    if m: cur = m[1]; F[cur] = {'lines': [], 'hl': []}; pend = line = None; continue
+    if not cur: continue
+    if re.match(r'Perek \d+:', t): pend = None; line = None; continue
+    m = re.match(r'\[(GEMARA|MISHNAH)\] (\d+[ab]):(\d+) — (.*)', t)
+    if m: line = {'k': m[1], 'n': int(m[3]), 't': m[4].strip(), 'raw': []}; F[cur]['lines'].append(line); pend = None; continue
+    if t.startswith('Daf Overview:'): F[cur]['bg'] = t.split(':', 1)[1].strip(); continue
+    if re.match(r'Daf \d+[ab] — Background Notes', t): pend = 'terms'; line = None; continue
+    if re.match(r"Daf \d+[ab] — Shakla v'Tarya Roadmap", t): pend = 'rm'; continue
+    if re.match(r'Daf \d+[ab] Bottom-Line Maskana:', t): F[cur]['mk'] = t.split(':', 1)[1].strip(); continue
+    if re.match(r"Daf \d+[ab] — Halachah", t): pend = 'hl'; continue
+    if t.startswith('Yerushalmi:') or t.startswith('Continues:'): F[cur]['cx'] = t; pend = None; continue
+    if pend == 'hl': F[cur]['hl'].append(t); continue
+    if line is None: issue(cur, f'paragraph outside any line: {t[:80]}'); continue
+    m = re.match(r"(Concept Background|Shakla v'Tarya \(([^)]*)\)|Elucidation & Meforshim Flow|Commentary & Sources):\s*(.*)", t, re.S)
+    if m:
+        key = {'Con': 'cb', 'Sha': 'sh', 'Elu': 'el', 'Com': 'cs'}[m[1][:3]]
+        line[key] = [m[2].strip(), m[3].strip()] if key == 'sh' else m[3].strip(); continue
+    line['raw'].append(t)
+
+# ---------- check against the app and Sefaria ----------
+nk = lambda t: re.sub(r'[\u0591-\u05C7]', '', t)
+heb = lambda t: re.sub(r'[ויא]', '', re.sub(r'[^\u05D0-\u05EA]', '', nk(t)).translate(str.maketrans('ךםןףץ', 'כמנפצ')))
+eng = lambda t: re.sub(r'[^a-z ]', '', re.sub(r'[\u0590-\u05FF]+', '', t.lower())).split()
+ratio = lambda a, b: difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+amudim = {}
+for a, v in F.items():
+    f = D / f'etb/{PACK}/{a}.json.gz'
+    if not f.exists(): sys.exit(f'{a} is not in the app; build the masechta first')
+    A = json.loads(gzip.decompress(f.read_bytes())); S = json.loads(gzip.decompress((D / f'texts/{PACK}/{a}.json.gz').read_bytes()))['s']
+    if [x['n'] for x in v['lines']] != list(range(1, len(S) + 1)) or len(A['d']) != len(S): sys.exit(f'{a}: the file has lines {[x["n"] for x in v["lines"]]}, the app {len(A["d"])}, Sefaria {len(S)}')
+    for x in v['lines']:
+        L = A['d'][x['n'] - 1]; raw = ' '.join(x['raw'])
+        if ratio(heb(raw), heb(' '.join(p[0] for p in L['ph']))) < .95: sys.exit(f'{a}:{x["n"]}: the Hebrew differs from the app')
+        if ratio(heb(raw), heb(S[x['n'] - 1][0])) < .9: sys.exit(f'{a}:{x["n"]}: the Hebrew differs from Sefaria')
+        if ratio(eng(raw), eng(' '.join(p[1] for p in L['ph']))) < .9: sys.exit(f'{a}:{x["n"]}: the English differs from the app')
+        for k in ('sh', 'el'):
+            if not x.get(k): issue(a, f'line {x["n"]} has no {k}')
+    amudim[a] = A
+
+# ---------- placing a term at its phrase ----------
+BOOKS = {'Bereishis': 'Genesis', 'Shemos': 'Exodus', 'Vayikra': 'Leviticus', 'Bamidbar': 'Numbers', 'Devarim': 'Deuteronomy', 'Tehillim': 'Psalms',
+         'Mishlei': 'Proverbs', 'Koheles': 'Ecclesiastes', 'Yeshayahu': 'Isaiah', 'Yirmeyahu': 'Jeremiah', 'Yechezkel': 'Ezekiel', 'Iyov': 'Job',
+         'Yehoshua': 'Joshua', 'Shoftim': 'Judges', 'Rus': 'Ruth', 'Esther': 'Esther', 'Daniel': 'Daniel', 'Ezra': 'Ezra', 'Nechemiah': 'Nehemiah',
+         'Nechemyah': 'Nehemiah', 'Shir HaShirim': 'Song of Songs', 'Eichah': 'Lamentations', 'Hoshea': 'Hosea', 'Yoel': 'Joel', 'Amos': 'Amos',
+         'Ovadiah': 'Obadiah', 'Yonah': 'Jonah', 'Michah': 'Micah', 'Nachum': 'Nahum', 'Chavakuk': 'Habakkuk', 'Tzefaniah': 'Zephaniah',
+         'Chaggai': 'Haggai', 'Zechariah': 'Zechariah', 'Zecharyah': 'Zechariah', 'Malachi': 'Malachi', 'Shmuel I': 'I Samuel', 'Shmuel II': 'II Samuel',
+         'Melachim I': 'I Kings', 'Melachim II': 'II Kings', 'Divrei HaYamim I': 'I Chronicles', 'Divrei HaYamim II': 'II Chronicles'}
+fold = lambda s: re.sub(r"[^a-z0-9 ]", '', re.sub(r"[’'`\-]", '', s.lower()))
+def find_phrase(A, needles, prefer=None):
+    """the first phrase (line, phrase) whose English has one of the needles; else the first line whose boxes do (its first phrase)"""
+    needles = [fold(n) for n in needles if n and len(fold(n)) >= 3]
+    order = list(range(len(A['d'])))
+    for n in needles:
+        rx = re.compile(r'\b' + re.escape(n) + r'\b')
+        for i in order:
+            for j, p in enumerate(A['d'][i]['ph']):
+                if rx.search(fold(p[1])): return i + 1, j + 1, 'phrase'
+    for n in needles:
+        rx = re.compile(r'\b' + re.escape(n) + r'\b')
+        for i in order:
+            bx = prefer.get(i + 1, '') if prefer else ''
+            if rx.search(fold(bx)): return i + 1, 1, 'line'
+    return None
+# a transliterated term (Mei Me'aros Mechunasin) is found in the Hebrew by its consonants: מי מערות מכונסין
+HEBC = str.maketrans({'ב': 'B', 'ג': 'G', 'ד': 'D', 'ז': 'Z', 'ח': 'K', 'ט': 'S', 'כ': 'K', 'ך': 'K', 'ל': 'L', 'מ': 'M', 'ם': 'M', 'נ': 'N', 'ן': 'N', 'ס': 'S',
+                      'פ': 'P', 'ף': 'P', 'צ': 'C', 'ץ': 'C', 'ק': 'K', 'ר': 'R', 'ש': 'S', 'ת': 'S', 'א': '', 'ה': '', 'ו': '', 'י': '', 'ע': ''})
+def hskel(t): return re.sub(r'[^\u05D0-\u05EA]', '', nk(t)).translate(HEBC)
+def lskel(t):
+    t = re.sub(r"[^a-z]", '', t.lower())
+    for a_, b_ in (('sh', 'S'), ('ch', 'K'), ('kh', 'K'), ('tz', 'C'), ('ts', 'C'), ('th', 'S')): t = t.replace(a_, b_)
+    t = t.translate(str.maketrans({'b': 'B', 'v': 'B', 'w': 'B', 'g': 'G', 'd': 'D', 'z': 'Z', 't': 'S', 's': 'S', 'k': 'K', 'q': 'K', 'c': 'K', 'l': 'L', 'm': 'M',
+                                   'n': 'N', 'p': 'P', 'f': 'P', 'r': 'R', 'x': 'KS', 'j': 'G'}))
+    return re.sub(r'[a-z]', '', t)
+def find_hebrew(A, names):
+    """(line, phrase) where the term's consonants begin in the Hebrew: exactly, or nearly (a term of six or more, 88%)"""
+    best = None
+    for nm in names:
+        k = lskel(re.sub(r'\(.*?\)', '', nm))
+        if len(k) < 4: continue
+        for i, L in enumerate(A['d']):
+            hs = [hskel(p[0]) for p in L['ph']]; text = ''.join(hs); starts = []
+            for h in hs: starts.append(sum(len(x) for x in hs[:len(starts)]))
+            at = lambda pos: max(j for j, st in enumerate(starts) if st <= pos) + 1
+            pos = text.find(k)
+            if pos >= 0: return i + 1, at(pos), 'phrase'
+            if len(k) >= 6:
+                for st in range(0, max(1, len(text) - len(k) + 1)):
+                    r = ratio(k, text[st:st + len(k)])
+                    if r >= .88 and (not best or r > best[0]): best = (r, i + 1, at(st))
+    return (best[1], best[2], 'phrase') if best else None
+def find_by_meaning(A, text, linebox):
+    """last resort: the line whose boxes share the most words with the term's explanation"""
+    w = set(x for x in fold(text).split() if len(x) > 4)
+    sc = sorted(((len(w & set(fold(linebox.get(i + 1, '')).split())), i + 1) for i in range(len(A['d']))), reverse=True)
+    return (sc[0][1], 1, 'meaning') if sc and sc[0][0] >= 2 else None
+XL = {}
+def tanach_line(a, en_book, c, v):
+    """the line that Sefaria's links tie to this verse"""
+    if a not in XL:
+        f = D / f'x/{PACK}/{a}.json.gz'; XL[a] = json.loads(gzip.decompress(f.read_bytes())).get('l', {}) if f.exists() else {}
+    for ln, es in XL[a].items():
+        for e in es:
+            if e[0] == 'Tanach' and re.fullmatch(rf'{re.escape(en_book)} {c}(?::{v})?', e[1]): return int(ln) + (0 if ln == '0' else 0)
+    return None
+def verse_text(book_en, c, v):
+    f = D / f"texts/{book_en.lower().replace(' ', '-')}/{c}.json.gz"
+    if not f.exists(): return None
+    s = json.loads(gzip.decompress(f.read_bytes()))['s']
+    if v > len(s): return None
+    he, en = [re.sub(r'<[^>]+>', '', x).strip() for x in s[v - 1][:2]]
+    return re.sub(r'[\u0591-\u05AF\u05BD]', '', he).replace('׀', ''), en
+
+# ---------- halachah sources ----------
+RN = {'Shabbos': 'Sabbath', 'Chanukah': 'Scroll of Esther and Hanukkah', 'Keilim': 'Vessels', 'Mikvaos': 'Immersion Pools', "Tum'as Meis": 'Defilement by a Corpse',
+      'Tumas Meis': 'Defilement by a Corpse', 'Yom Tov': 'Rest on a Holiday', 'Tzitzis': 'Fringes', "De'os": 'Human Dispositions', 'Shear Avos HaTumos': 'Other Sources of Defilement',
+      "She'ar Avos HaTumos": 'Other Sources of Defilement', 'Bikkurim': 'First Fruits and other Gifts to Priests Outside the Sanctuary',
+      'Sanhedrin': 'The Sanhedrin and the Penalties within Their Jurisdiction', "Tum'as Ochalin": 'Defilement of Foods', 'Tumas Ochalin': 'Defilement of Foods',
+      "Ma'achalos Asuros": 'Forbidden Foods', 'Terumos': 'Heave Offerings', 'Melachim': 'Kings and Wars', 'Tefillah': 'Prayer and the Priestly Blessing',
+      "Tum'as Tzara'as": 'Defilement by Leprosy', "Kil'ayim": 'Diverse Species', 'Kilayim': 'Diverse Species', 'Tefillin': 'Tefillin, Mezuzah and the Torah Scroll',
+      'Rotzeiach': 'Murderer and the Preservation of Life', 'Berachos': 'Blessings', 'Chametz uMatzah': 'Leavened and Unleavened Bread', 'Shofar': 'Shofar, Sukkah and Lulav',
+      'Lulav': 'Shofar, Sukkah and Lulav', 'Sukkah': 'Shofar, Sukkah and Lulav', 'Ishus': 'Marriage', 'Talmud Torah': 'Torah Study', 'Avodah Zarah': 'Foreign Worship and Customs of the Nations',
+      'Shechitah': 'Ritual Slaughter', 'Eruvin': 'Eruvin', 'Avel': 'Mourning', 'Teshuvah': 'Repentance', 'Yesodei HaTorah': 'Foundations of the Torah', 'Mezuzah': 'Tefillin, Mezuzah and the Torah Scroll',
+      'Sefer Torah': 'Tefillin, Mezuzah and the Torah Scroll', 'Nedarim': 'Vows', 'Shevuos': 'Oaths', 'Issurei Biah': 'Forbidden Intercourse', "Issurei Bi'ah": 'Forbidden Intercourse',
+      'Shvisas Asor': 'Rest on the Tenth of Tishrei', 'Taaniyos': 'Fasts', "Ta'aniyos": 'Fasts', 'Mamrim': 'Rebels', 'Edus': 'Testimony', 'Matnos Aniyim': 'Gifts to the Poor'}
+SEC = {'OC': ('oc', 'Orach Chaim'), 'YD': ('yd', "Yoreh De'ah"), 'EH': ('eh', 'Even HaEzer'), 'CM': ('cm', 'Choshen Mishpat')}
+WORKS = {'MB': ('mb', 'Mishnah Berurah'), 'AH': ('ah', 'Aruch HaShulchan'), 'HaRav': ('harav', 'Shulchan Aruch HaRav'), 'KH': ('kh', 'Kaf HaChaim')}
+_pages = {}
+def anchors(name):
+    if name not in _pages:
+        f = D / f'pages/{name}.json.gz'
+        _pages[name] = (set(re.findall(r'data-a=\\?"([a-z]+\d+)', s := json.dumps(json.loads(gzip.decompress(f.read_bytes())), ensure_ascii=False))), s) if f.exists() else None
+    return _pages[name]
+def rambam_ok(en, c, h):
+    f = D / f"texts/mishneh-torah-{en.lower().replace(',', '').replace(' ', '-')}/{c}.json.gz"
+    return None if not f.exists() else int(h) <= len(json.loads(gzip.decompress(f.read_bytes()))['s'])
+TITLE = json.loads((D / 'toc.json').read_text())
+SEF = next(b for b in TITLE if b['p'] == PACK).get('s') or PACK.replace('-', ' ').title()
+def halachah(a, entry, drop):
+    m = re.match(r'(.*?)\s*\[([^\]]*)\]:\s*(.*)', entry, re.S)
+    if not m: issue(a, f'halachah without [sources]: {entry[:80]}'); return None
+    title, src, text = m[1].strip(), m[2].strip(), m[3].strip()
+    daf = int(re.match(r'\d+', a)[0]); links, kept = [], []
+    ctx = {'work': None, 'sec': None, 'si': None, 'rambam': None}
+    for tok in [t.strip() for t in re.split(r'[;,]\s*', src) if t.strip()]:
+        if tok in drop: issue(a, f'"{title}": dropped "{tok}" (it does not say this)'); continue
+        kept.append(tok)
+        m = re.match(r"(?:(Shulchan Aruch|SA|Aruch HaShulchan|AH|Mishnah Berurah|MB|Kaf HaChaim|KH|Shulchan Aruch HaRav|HaRav)\s+)?(OC|YD|EH|CM)?\s*(\d+)(?::(\d+)(?:[–-]\d+)?)?$", tok)
+        r = re.match(r"Rambam\s+(.+?)\s+(\d+):(\d+)", tok) or (re.match(r"()(\d+):(\d+)$", tok) if ctx['work'] == 'rambam' else None)
+        if r:
+            book = r[1] or ctx['rambam']; ctx.update(work='rambam', rambam=book)
+            en = RN.get(book)
+            if not en: issue(a, f'"{title}": unknown Rambam book "{book}"'); continue
+            if rambam_ok(en, r[2], r[3]) is False: issue(a, f'"{title}": no such halachah, Rambam {book} {r[2]}:{r[3]}'); continue
+            links.append([f'Rambam, Hilchos {book} {r[2]}:{r[3]}', f"r:Mishneh Torah, {en} {r[2]}:{r[3]}|https://www.sefaria.org/Mishneh_Torah,_{en.replace(' ', '_')}.{r[2]}.{r[3]}"]); continue
+        if tok in WORKS:   # "MB", "AH" ... on the siman just cited
+            code, name = WORKS[tok]
+            if not ctx['si'] or (code == 'mb' and ctx['sec'] != 'oc'): continue
+            if anchors(f"{code}-{ctx['sec']}-{ctx['si']}") is None: issue(a, f'"{title}": {name} {ctx["si"]} is not in the library'); continue
+            lab = '' if code == 'mb' else SEC[[k for k, v in SEC.items() if v[0] == ctx['sec']][0]][1] + ' '
+            links.append([f'{name} {lab}{ctx["si"]}', f"#/read/{ctx['sec']}/{code}/{ctx['si']}"]); continue
+        if m and (m[1] or m[2] or ctx['work'] in ('sa', 'ah', 'mb', 'kh', 'harav')):
+            work = {'Shulchan Aruch': 'sa', 'SA': 'sa', 'Aruch HaShulchan': 'ah', 'AH': 'ah', 'Mishnah Berurah': 'mb', 'MB': 'mb', 'Kaf HaChaim': 'kh', 'KH': 'kh',
+                    'Shulchan Aruch HaRav': 'harav', 'HaRav': 'harav'}.get(m[1], ctx['work'] if ctx['work'] != 'rambam' else 'sa')
+            sec = SEC[m[2]][0] if m[2] else (ctx['sec'] or ('oc' if work == 'mb' else None))
+            if not sec: issue(a, f'"{title}": cannot tell the section of "{tok}"'); continue
+            si, se = m[3], m[4]; ctx.update(work=work, sec=sec, si=si)
+            pg = anchors(f'{work}-{sec}-{si}')
+            lab = SEC[[k for k, v in SEC.items() if v[0] == sec][0]][1]
+            name = {'sa': 'Shulchan Aruch', 'ah': 'Aruch HaShulchan', 'mb': 'Mishnah Berurah', 'kh': 'Kaf HaChaim', 'harav': 'Shulchan Aruch HaRav'}[work]
+            if pg is None: issue(a, f'"{title}": {name} {lab} {si} is not in the library'); continue
+            if se and f's{se}' not in pg[0]: issue(a, f'"{title}": {name} {lab} {si} has no se\'if {se}; linked to the siman'); se = None
+            if work == 'sa' and not re.search(rf'Shabbat[ ._]({daf - 1}|{daf}|{daf + 1})[ab.]', pg[1]) and PACK == 'shabbat':
+                issue(a, f'"{title}": check — Shulchan Aruch {lab} {si} does not cite this daf (may still be right as a topical ruling)')
+            links.append([f'{name} {"" if work == "mb" else lab + " "}{si}' + (f':{se}' if se else ''), f'#/read/{sec}/{work}/{si}' + (f'/s{se}' if se else '')]); continue
+        issue(a, f'"{title}": source not understood: "{tok}"')
+    seen = set(); links = [l for l in links if not (l[1] in seen or seen.add(l[1]))]
+    src_out = '; '.join(kept)
+    return [title, f'[{src_out}]', text, links]
+
+# ---------- write ----------
+import ast
+_src = (ROOT / 'tools/etb_playbook.py').read_text(); _m = re.search(r'^DY = (\{.*?^\})', _src, re.S | re.M)
+DYF, DYP = ast.literal_eval(_m[1])[PACK][:2]
+BX = ROOT / f'tools/etb_boxes/{PACK}.json'; BG = ROOT / f'tools/etb_background/{PACK}.json'; EX = ROOT / f'tools/etb_extras/{PACK}.json'
+load = lambda p: json.loads(p.read_text()) if p.exists() else {PACK: {}}
+boxes, back, extras = load(BX), load(BG), load(EX)
+DROP = json.loads((ROOT / 'tools/import_kstandard_drop.json').read_text()).get(PACK, {}) if (ROOT / 'tools/import_kstandard_drop.json').exists() else {}
+STEPS = {'Shakla': 'Shakla', 'Teirutz': 'Teirutz', 'Kasha': 'Kasha', 'Maskana': 'Maskana', 'Raya': 'Raya', 'Mishnah': 'Mishnah', 'Havah Amina': 'Havah Amina', 'Machlokes': 'Machlokes',
+         'Answer': 'Teirutz', 'Question': 'Kasha', 'Proof': 'Raya', 'Conclusion': 'Maskana', 'Dispute': 'Machlokes'}
+order = sorted(F, key=lambda a: (int(a[:-1]), a[-1]))
+allam = sorted([p.name[:-8] for p in (D / f'etb/{PACK}').glob('*.json.gz')], key=lambda a: (int(a[:-1]), a[-1]))
+placed = {'phrase': 0, 'line': 0, 'meaning': 0, 'none': 0}
+for a in order:
+    v, A = F[a], amudim[a]
+    # boxes
+    for x in v['lines']:
+        st = x['sh'][0] if x.get('sh') else 'Shakla'
+        if st not in STEPS: issue(a, f'line {x["n"]}: unknown step "{st}", set to Shakla'); st = 'Shakla'
+        e = {'sh': [STEPS[st], x['sh'][1]]} if x.get('sh') else {}
+        if x.get('cb'): e['cb'] = x['cb']
+        if x.get('el'): e['el'] = x['el']
+        boxes[PACK][f'{a}:{x["n"]}'] = e
+        for L in A['d'][x['n'] - 1:x['n']]:   # let etb_standard rebuild the boxes from the file's
+            L['b'] = [0]
+    # key terms, each at its phrase
+    linebox = {x['n']: ' '.join(str(x.get(k, '')) for k in ('cb', 'sh', 'el', 'cs')) for x in v['lines']}
+    old = back[PACK]
+    have = {c[0] for k, cs in old.items() if k.split(':')[0] == a for c in cs}
+    for term, expl in [r[:2] for r in v.get('terms', [])]:
+        m = re.match(r'(.*?)\s*\((Sage|Background|Pasuk|Place|Word)\)\s*$', term)
+        name, kind = (m[1].strip(), m[2]) if m else (term.strip(), 'Background')
+        if name in have: continue
+        if kind == 'Pasuk':
+            refs = re.findall(r'((?:[A-Z][a-z\']+ ?){1,3}?(?: I{1,2})?) (\d+):(\d+)', name)
+            book = None; out = []
+            nm2 = re.sub(r'\b(I{1,2}) (Shmuel|Melachim|Divrei HaYamim)', r'\2 \1', name)
+            for bk, c, vs in re.findall(r"((?:[A-Z][a-zA-Z']+ ?){1,3}?(?: I{1,2})?)?\s*(\d+):(\d+)", nm2):
+                book = (bk or '').strip() or book
+                if book in BOOKS: out.append((book, int(c), int(vs)))
+            if not out: kind = 'Background'
+        if kind == 'Pasuk':
+            en_book = BOOKS[out[0][0]]
+            texts = [verse_text(BOOKS[b], c, vs) for b, c, vs in out]
+            if None in texts: issue(a, f'pasuk "{name}": verse not found'); continue
+            body = ' '.join(t[0] for t in texts) + ' — ' + ' '.join(t[1] for t in texts) + f' ({expl})'
+            needles = [f'{en_book} {c}:{vs}' for _, c, vs in out] + [f'{b} {c}:{vs}' for b, c, vs in out]
+            pos = find_phrase(A, needles, None)
+            if not pos:
+                ln = tanach_line(a, en_book, out[0][1], out[0][2])
+                if ln is not None:
+                    q = ln if 1 <= ln <= len(A['d']) else None
+                    pos = (q, 1, 'line') if q else None
+            pos = pos or find_phrase(A, needles, linebox) or find_by_meaning(A, expl, linebox)
+            url = f"https://www.sefaria.org/{en_book.replace(' ', '_')}.{out[0][1]}.{out[0][2]}"
+            chip = [name, body, url, 'pasuk']
+        else:
+            alts = [name] + re.findall(r'\(([^)]+)\)', name) + [re.sub(r'\s*\(.*?\)', '', name)] + [p.strip() for p in re.split(r'/| and | & |,', re.sub(r'\s*\(.*?\)', '', name)) if len(p.strip()) > 3]
+            if kind == 'Sage': alts += [re.sub(r'^(Rabbi|Rav|Rabban|Mar|Rabbeinu) ', r"R' ", name)]
+            pos = (find_phrase(A, alts, None) or find_hebrew(A, alts)) if kind == 'Sage' else (find_hebrew(A, alts) or find_phrase(A, alts, None)); pos = pos or find_phrase(A, alts, linebox) or find_by_meaning(A, name + ' ' + expl, linebox)
+            daf = int(re.match(r'\d+', a)[0])
+            chip = [name, expl, '', 'sage'] if kind == 'Sage' else [name, expl, f'https://www.dafyomi.co.il/{DYF}/backgrnd/{DYP}-in-{daf:03d}.htm' + ('#amudb' if a.endswith('b') else '')] + ([] if kind == 'Background' else [] )
+        if not pos: placed['none'] += 1; issue(a, f'{kind.lower()} "{name}" appears in no line; not placed'); continue
+        placed[pos[2]] += 1
+        if pos[2] == 'meaning': issue(a, f'{kind.lower()} "{name}": not named in the text; placed at line {pos[0]}, which discusses it')
+        old.setdefault(f'{a}:{pos[0]}:{pos[1]}', []).append(chip); have.add(name)
+    # connections
+    if v.get('cx'):
+        parts = dict((p.split(':', 1)[0].strip(), p.split(':', 1)[1].strip()) for p in re.split(r'\s+\|\s+', v['cx']) if ':' in p)
+        i = allam.index(a); cx = []
+        links = ([[f'Daf {allam[i - 1]}', f'#/elucidated/{PACK}/{allam[i - 1]}']] if i else []) + ([[f'Daf {allam[i + 1]}', f'#/elucidated/{PACK}/{allam[i + 1]}']] if i + 1 < len(allam) else [])
+        if parts.get('Continues'): cx.append(['Continues', parts['Continues'], links])
+        if parts.get('Yerushalmi'):
+            ym = re.search(r'Yerushalmi (?:Shabbos|Shabbat)? ?(\d+):(\d+)', parts['Yerushalmi'])
+            yl = [[f'Yerushalmi {ym[1]}:{ym[2]}', f'r:Jerusalem Talmud {SEF} {ym[1]}:{ym[2]}|https://www.sefaria.org/Jerusalem_Talmud_{SEF.replace(" ", "_")}.{ym[1]}.{ym[2]}']] if ym else []
+            cx.append(['Yerushalmi', parts['Yerushalmi'], yl])
+        extras[PACK].setdefault(a, {})['cx'] = cx
+    # halachah
+    hl = [h for h in (halachah(a, e, DROP.get(a, [])) for e in v['hl']) if h]
+    if hl: extras[PACK].setdefault(a, {})['hl'] = hl
+    # notes, maskana, roadmap in the amud itself
+    for x in v['lines']:
+        L = A['d'][x['n'] - 1]; fn = str(L.get('fn'))
+        if x.get('cs') and fn in A['notes']:
+            tail = A['notes'][fn][A['notes'][fn].find('[Sources:'):] if '[Sources:' in A['notes'][fn] else ''
+            A['notes'][fn] = re.sub(r'\s*\[Sources:[^\]]*\]\s*$', '', x['cs']).strip() + ('  ' + tail if tail else '')
+    if v.get('mk') and A.get('mk'):
+        mk = A['mk']
+        if isinstance(mk, list) and len(mk) > 1 and isinstance(mk[1], list): mk[1][1] = v['mk']
+    if v.get('bg') and A.get('bg'): A['bg'][1] = v['bg']
+    if v.get('rm'): A['rm'] = [A['rm'][0] if A.get('rm') else f"Daf {a} — Shakla v'Tarya Roadmap", [list(r[:2]) for r in v['rm']]]
+
+print(f'{PACK}: {len(order)} amudim, {sum(len(v["lines"]) for v in F.values())} lines; terms placed at their phrase {placed["phrase"]}, at their line {placed["line"]}, at the line that discusses them {placed["meaning"]}, not found {placed["none"]}; {len(issues)} notes')
+if REPORT: Path(REPORT).write_text('\n'.join(issues) + '\n')
+else: print('\n'.join(issues))
+if DRY: sys.exit(0)
+for a, A in amudim.items(): (D / f'etb/{PACK}/{a}.json.gz').write_bytes(gzip.compress(json.dumps(A, ensure_ascii=False, separators=(',', ':')).encode(), 9))
+BX.write_text(json.dumps(boxes, ensure_ascii=False, indent=1)); BG.write_text(json.dumps(back, ensure_ascii=False, indent=1)); EX.write_text(json.dumps(extras, ensure_ascii=False, indent=1))
+subprocess.run([sys.executable, str(ROOT / 'tools/etb_standard.py'), PACK], check=True)
