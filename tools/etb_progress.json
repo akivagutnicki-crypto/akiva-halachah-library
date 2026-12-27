@@ -185,7 +185,12 @@
   "2026-12-27 berakhot 40b all steps (live); claim released"
  ],
  "claimed": {
-  "berakhot": [],
+  "berakhot": [
+   "41a",
+   "41b",
+   "42a",
+   "42b"
+  ],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them"
  }
 }
