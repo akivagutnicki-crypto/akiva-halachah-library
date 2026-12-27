@@ -5405,6 +5405,93 @@
     "Rava declares anyone who violates a Rabbinic decree is called a transgressor (avaryana), leading into 40b:1."
    ],
    "el": "Rashi connects 'ovrei aveirah' in line 8 to the moral gravity of Rabbinic enactments."
+  },
+  "40b:1": {
+   "sh": [
+    "Teirutz",
+    "Rava's ruling (end of 40a) that one who defies a Rabbinic decree may be called a transgressor follows 'this Tanna', the baraisa that called those who bathed and claimed to be sweating 'ovrei aveirah'."
+   ],
+   "el": "Rashi: that Tanna said 'once transgressors multiplied' the Sages forbade sweating; yet the bathers had broken only a Rabbinic decree (the ban on fire-heated water), and still the Tanna calls them transgressors. So a Rabbinic violation earns the name avaryana."
+  },
+  "40b:2": {
+   "sh": [
+    "Shakla v'Tarya",
+    "The baraisa allowed strolling through the bathhouses of large cities; Rava limits it to cities, not villages, because village bathhouses are small and their steam is dense."
+   ],
+   "el": "Rashi: 'their steam is great, and one sweats there.' Walking through is not bathing, but in a small, steamy room it amounts to the forbidden sweating, so the decree against sweating reaches it."
+  },
+  "40b:3": {
+   "cb": "A bather who stands wet before a fire turns the drops on his skin into a warm-water bath, which the decree of 40a forbids; warming first and rinsing after leaves nothing to warm.",
+   "sh": [
+    "Shakla v'Tarya",
+    "Two baraisos: one may warm himself by a fire and then rinse in cold water, but not rinse first and then warm himself, since he warms the water on his body; one may warm a towel and lay it on his stomach, but not a kettle of hot water, which is forbidden even on a weekday because of danger."
+   ],
+   "el": "Rashi: mafshir means he makes the water on him lukewarm; a warm towel or vessel on the stomach eases pain; the kettle is forbidden on Shabbos lest the hot water spill and he wash in hot water, and on any day because it may be boiling and burn him. Tosafos (Riva): warming water merely to lukewarm is not cooking, but warming it on one's body looks like bathing in hot water. On the kettle Tosafos gives two reasons: the water may spill on the towel and lead to wringing it, or it looks too much like medical treatment, which the Sages forbade on Shabbos."
+  },
+  "40b:4": {
+   "sh": [
+    "Shakla v'Tarya",
+    "A baraisa: a jug of water may be set before a fire to take off the chill, not to heat it; Rabbi Yehudah: a flask of oil may be set there to become lukewarm, not to cook; Rabban Shimon ben Gamliel: a woman may oil her hand, warm it by the fire, and anoint her child."
+   ],
+   "el": "Rashi: 'not to heat' means he may not leave it until it is hot; tafig means its cold changes slightly (he cites Yirmiyahu 48:11 and its Targum). 'Not to cook' means not until the hand recoils from it. From Rabban Shimon ben Gamliel's wording Rashi infers that warming oil in a flask the usual way is forbidden, so he disputes Rabbi Yehudah."
+  },
+  "40b:5": {
+   "sh": [
+    "Shakla v'Tarya",
+    "What does the Tanna Kamma hold about oil? Rabbah and Rav Yosef read him leniently: oil may be heated even to yad soledes bo, since oil has no bishul; Rabbi Yehudah adds that oil has bishul but warming is not its cooking; Rabban Shimon ben Gamliel, that its warming is its cooking."
+   ],
+   "el": "Rashi: the Tanna Kamma spoke only of water because water can be cooked; oil, even when the hand recoils from it, he permits. Rabbi Yehudah allows lukewarm, not cooking heat; Rabban Shimon ben Gamliel allows warming only kil'achar yad, by way of the hand. Rashi on soledes: drawing back in fear of being burned, as in Iyov 6:10."
+  },
+  "40b:6": {
+   "sh": [
+    "Kasha",
+    "Rav Nachman bar Yitzchak reads the Tanna Kamma strictly: even below yad soledes bo oil may not be warmed, for its warming is its cooking; Rabbi Yehudah disagrees. But then Rabban Shimon ben Gamliel says the same as the Tanna Kamma! They differ over warming kil'achar yad."
+   ],
+   "el": "Rashi: 'water' in the Tanna Kamma's words excludes oil — only water may be made lukewarm. The difference: Rabban Shimon ben Gamliel permits warming the oil on one's hand, an unusual way, while the Tanna Kamma forbids even that."
+  },
+  "40b:7": {
+   "cb": "Yad soledes bo — 'the hand recoils from it' — is the heat at which a liquid is reckoned cooked for Shabbos; below it, warming is not bishul.",
+   "sh": [
+    "Maskana",
+    "Rav Yehudah in Shmuel's name: oil and water alike — if the hand recoils from it, forbidden; if not, permitted. Rachava: yad soledes bo is heat that would scald a baby's belly."
+   ],
+   "el": "Rashi: an objective measure is needed because hands differ — one person pulls back from mild heat, another bears hotter liquid. Shmuel's rule is the one the Shulchan Aruch follows (OC 318:14)."
+  },
+  "40b:8": {
+   "cb": "A kli rishon is the vessel heated on the fire; a kli sheini is a vessel into which its contents were poured. The Gemara learns here that a kli sheini does not cook.",
+   "sh": [
+    "Raya",
+    "Rabbi Yitzchak bar Avdimi: I followed Rebbi into the bathhouse and wanted to put a flask of oil into the bath for him; he said, 'Take some in a kli sheini and put it there.' Learn three things: oil has bishul, a kli sheini does not cook, and warming oil is its cooking."
+   ],
+   "el": "Rashi: it was Shabbos, at the hot springs of Teverya, which the Sages permitted; the ambati was a pool in the ground fed by the spring, a kli rishon that cooks even off the fire (as in the Mishnah on 42a). He wanted only to make the oil lukewarm for Rebbi to anoint himself, and still Rebbi forbade it — so warming oil where it can cook is its cooking. Tosafos asks why the vessel matters if heat is the measure, and answers: a kli rishon stood on the fire and its hot walls keep the heat, so the Sages forbade it while the hand recoils; a kli sheini's walls are cool and the liquid keeps cooling."
+  },
+  "40b:9": {
+   "sh": [
+    "Kasha",
+    "How could Rebbi rule in a bathhouse, when Rabbi Yochanan said one may think Torah anywhere except a bathhouse and a privy? If he said it in a secular tongue — Abaye said sacred matters may not be said there in a secular tongue. Answer: separating someone from a prohibition is different."
+   ],
+   "el": "Rashi: a halachic ruling is Torah; sacred words are forbidden in an unclean place even in another language. Tosafos: since even thought was forbidden, the Gemara supposed the ban was only on the Holy Tongue, until Abaye's rule showed otherwise."
+  },
+  "40b:10": {
+   "sh": [
+    "Raya",
+    "A proof: Rabbi Meir's student, in the bathhouse after him, wanted to rinse the floor; Rabbi Meir said, 'One does not rinse.' To oil the floor: 'One does not oil.' So to keep someone from a prohibition is permitted there."
+   ],
+   "el": "Rashi: rinsing the earthen floor is forbidden lest one come to level its hollows. Rabbi Meir answered in the fewest words, stating the ruling without its reason."
+  },
+  "40b:11": {
+   "sh": [
+    "Kasha",
+    "Ravina infers that cooking in the hot springs of Teverya on Shabbos makes one liable, since Rebbi's incident was after the decree and still he required a kli sheini. But Rav Chisda said one is exempt! 'Liable' means makas mardus, Rabbinic lashes."
+   ],
+   "el": "Rashi: by Rebbi's time the decree against sweating in fire-heated baths was in force, so the bath must have been the springs of Teverya; Rebbi's insistence on a kli sheini shows those springs can 'cook'. Mardus is discipline imposed by the Sages."
+  },
+  "40b:12": {
+   "sh": [
+    "Kasha",
+    "Rabbi Zeira saw Rabbi Avahu floating in a bath and did not know whether he lifted his feet off the bottom. Obviously he did not, for a baraisa forbids swimming even in a pool in a courtyard. The Gemara starts to answer, 'This is...', continuing on 41a."
+   ],
+   "el": "Rashi: Rabbi Zeira thought the ban on swimming (Beitzah 36b) was for a river, lest one make a swimmer's float, and not for a bath. The baraisa forbids even a courtyard pool, where neither the float nor splashing water four amos in a public domain is a concern."
   }
  }
 }
