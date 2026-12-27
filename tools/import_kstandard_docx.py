@@ -194,7 +194,7 @@ RN = {'Shabbos': 'Sabbath', 'Chanukah': 'Scroll of Esther and Hanukkah', 'Keilim
       'Lulav': 'Shofar, Sukkah and Lulav', 'Sukkah': 'Shofar, Sukkah and Lulav', 'Ishus': 'Marriage', 'Talmud Torah': 'Torah Study', 'Avodah Zarah': 'Foreign Worship and Customs of the Nations',
       'Shechitah': 'Ritual Slaughter', 'Eruvin': 'Eruvin', 'Avel': 'Mourning', 'Teshuvah': 'Repentance', 'Yesodei HaTorah': 'Foundations of the Torah', 'Mezuzah': 'Tefillin, Mezuzah and the Torah Scroll',
       'Sefer Torah': 'Tefillin, Mezuzah and the Torah Scroll', 'Nedarim': 'Vows', 'Shevuos': 'Oaths', 'Issurei Biah': 'Forbidden Intercourse', "Issurei Bi'ah": 'Forbidden Intercourse',
-      'Shvisas Asor': 'Rest on the Tenth of Tishrei', 'Taaniyos': 'Fasts', "Ta'aniyos": 'Fasts', 'Mamrim': 'Rebels', 'Edus': 'Testimony', 'Matnos Aniyim': 'Gifts to the Poor', "Ma'aser Sheni": "Second Tithes and Fourth Year's Fruit", 'Maaser Sheni': "Second Tithes and Fourth Year's Fruit", "Ma'aser": 'Tithes', 'Maaser': 'Tithes', "Ma'asros": 'Tithes'}
+      'Shvisas Asor': 'Rest on the Tenth of Tishrei', 'Taaniyos': 'Fasts', "Ta'aniyos": 'Fasts', 'Mamrim': 'Rebels', 'Edus': 'Testimony', 'Matnos Aniyim': 'Gifts to the Poor', 'Shofar veSukkah': 'Shofar, Sukkah and Lulav', 'Shofar VeSukkah': 'Shofar, Sukkah and Lulav', 'Shofar, Sukkah veLulav': 'Shofar, Sukkah and Lulav', "Ma'aser Sheni": "Second Tithes and Fourth Year's Fruit", 'Maaser Sheni': "Second Tithes and Fourth Year's Fruit", "Ma'aser": 'Tithes', 'Maaser': 'Tithes', "Ma'asros": 'Tithes'}
 SEC = {'OC': ('oc', 'Orach Chaim'), 'YD': ('yd', "Yoreh De'ah"), 'EH': ('eh', 'Even HaEzer'), 'CM': ('cm', 'Choshen Mishpat')}
 WORKS = {'MB': ('mb', 'Mishnah Berurah'), 'AH': ('ah', 'Aruch HaShulchan'), 'HaRav': ('harav', 'Shulchan Aruch HaRav'), 'KH': ('kh', 'Kaf HaChaim')}
 _pages = {}
@@ -215,7 +215,7 @@ def halachah(a, entry, drop):
     daf = int(re.match(r'\d+', a)[0]); links, kept = [], []
     ctx = {'work': None, 'sec': None, 'si': None, 'rambam': None, 'hsec': None}
     toks = []
-    for t in [t.split(' / ')[0].strip() for t in re.split(r'[;,]\s*', src) if t.strip()]:
+    for t in [t.split(' / ')[0].strip() for t in re.split(r'[;,]\s*|\s+·\s+', src) if t.strip()]:
         mm = re.match(r'(.*?)\s*\((AH|MB|KH|HaRav|BH)\)$', t)
         if mm and re.search(r'(\d+):(\d+)$', mm[1]) and mm[2] != 'BH':   # "OC 340:15 (AH)": the se'if is the AH's
             n2 = re.search(r'(\d+):(\d+)$', mm[1]); toks += [mm[1][:n2.start()] + n2[1], f'{mm[2]} {n2[1]}:{n2[2]}']
@@ -224,7 +224,8 @@ def halachah(a, entry, drop):
     toks = [re.sub(r"\bHarav\b", 'HaRav', re.sub(r"\b(?:Orach Chaim|Orach Chayim)\b", 'OC', re.sub(r"\bYoreh De'?ah\b", 'YD', re.sub(r"\bEven HaEzer\b", 'EH', re.sub(r"\bChoshen Mishpat\b", 'CM', t))))) for t in toks]
     selfref = False
     for tok in toks:
-        if re.match(rf"{re.escape(SEF)}\s+\d+[ab]", tok): selfref = True; continue   # the daf itself
+        if re.match(rf"{re.escape(SEF)}\s+\d+[ab]", tok) or re.match(r"[A-Z][A-Za-z' ]+ \d+[ab](?:[:\d–-]*)$", tok) and not re.match(r"(?:OC|YD|EH|CM|SA|MB|AH|KH|Rambam)\b", tok): selfref = True; continue   # a daf of the Gemara (cited in the text already)
+        if re.match(r"\d+[ab](?:[–-]\d+[ab])?$", tok): continue   # a bare daf
         if selfref and re.match(r"[\d:–-]+$", tok): continue
         selfref = False
         if tok in drop: issue(a, f'"{title}": dropped "{tok}" (it does not say this)'); continue
