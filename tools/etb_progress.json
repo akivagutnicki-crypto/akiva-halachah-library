@@ -161,7 +161,12 @@
   "2026-12-27 berakhot 34b all steps (live); claim released; also fixed 32b:8 pasuk refs (Devarim 9:26, 10:10)"
  ],
  "claimed": {
-  "berakhot": [],
+  "berakhot": [
+   "35a",
+   "35b",
+   "36a",
+   "36b"
+  ],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them"
  }
 }
