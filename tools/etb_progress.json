@@ -50,7 +50,8 @@
    "5a",
    "5b",
    "6a",
-   "6b"
+   "6b",
+   "7a"
   ]
  },
  "log": [
@@ -61,7 +62,8 @@
   "2026-12-27 berakhot 5b (live session)",
   "2026-12-27 berakhot 6a all steps; 2a-5b steps 4-6 (live session)",
   "2026-12-27 live session released its claim; scheduled runs continue from berakhot 6b",
-  "2026-12-27 berakhot 6b all steps (live)"
+  "2026-12-27 berakhot 6b all steps (live)",
+  "2026-12-27 berakhot 7a all steps (live)"
  ],
  "claimed": {
   "berakhot": [
