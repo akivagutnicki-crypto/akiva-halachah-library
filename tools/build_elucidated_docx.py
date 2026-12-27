@@ -760,6 +760,7 @@ def places(t):
                 n, f = m[5], m[6]
                 if not f and m.start() == 0 and siman and siman[:2] == (book, sec) and (f'{"k" if book == "mb" else "s"}{n}' in anchors(book, sec, siman[2]) if len(book) <= 6 else int(n) > int(siman[3])): n, f = siman[2], n   # "334:1; 14", "9:11, 14-15": another se'if of the same siman
                 siman = (book, sec, n, f) if f else None
+                if (book, sec, n) == ('sa', 'yd', '297') and f and re.search(r'\(the siman on animals\)|laws of animal kilayim', x): f = str(int(f) + 40)   # two simanim have this number: the library numbers the second one on from 41
                 if book == 'heatid' and f and twice(sec, n, f): f = ''   # a number that several hilchos of Taharos share: the siman, since its page has that se'if more than once
                 if len(book) > 6: u = f'r:{book} {n}' + (f':{f}' if f else '') + '|https://www.sefaria.org/' + book.replace(' ', '_') + f'.{n}' + (f'.{f}' if f else '')
                 else: u = target(f'https://akivagutnicki-crypto.github.io/akiva-halachah-library/#/read/{sec}/{book}/{n}' + (f'/{"k" if book == "mb" else "s"}{f}' if f else ''), x)
