@@ -167,7 +167,10 @@
    "63b",
    "64a"
   ],
-  "shabbat": []
+  "shabbat": [
+   "2a",
+   "2b"
+  ]
  },
  "log": [
   "2026-12-27 berakhot 2b (boxes for 19 lines, 11 background chips)",
@@ -253,7 +256,8 @@
   "2026-12-27 berakhot 60a-60b all steps (live)",
   "2026-12-27 berakhot 61a-61b all steps (live)",
   "2026-12-27 berakhot 62a-62b all steps (live)",
-  "2026-12-27 berakhot 63a-64a all steps (live) — Berachos complete; released claims"
+  "2026-12-27 berakhot 63a-64a all steps (live) — Berachos complete; released claims",
+  "2026-12-27 shabbat 2a-2b all steps (live)"
  ],
  "claimed": {
   "berakhot": [],

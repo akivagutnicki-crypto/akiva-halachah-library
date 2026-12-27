@@ -1,0 +1,97 @@
+{
+ "shabbat": {
+  "2a": {
+   "cx": [
+    [
+     "Opens",
+     "Maseches Shabbos opens with hotza'ah, transferring between domains; the Gemara compares Shevuos on 2b.",
+     [
+      [
+       "Daf 2b",
+       "#/elucidated/shabbat/2b"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Carrying between domains",
+     "[Shulchan Aruch OC 347:1]",
+     "By Torah law one is liable only for lifting an object from one domain and setting it down in the other; a transfer split between two people is rabbinically forbidden.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 347:1",
+       "#/read/oc/sa/347/s1"
+      ],
+      [
+       "Mishnah Berurah 347",
+       "#/read/oc/mb/347"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 347",
+       "#/read/oc/ah/347"
+      ],
+      [
+       "Shulchan Aruch HaRav 347",
+       "#/read/oc/harav/347"
+      ]
+     ]
+    ],
+    [
+     "Rambam",
+     "[Rambam, Hilchos Shabbos 12:8; 13:1]",
+     "One who does half the melachah and another completes it is exempt.",
+     [
+      [
+       "Rambam, Hilchos Shabbos 12:8",
+       "r:Mishneh Torah, Sabbath 12:8|https://www.sefaria.org/Mishneh_Torah,_Sabbath.12.8"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 13:1",
+       "r:Mishneh Torah, Sabbath 13:1|https://www.sefaria.org/Mishneh_Torah,_Sabbath.13.1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "2b": {
+   "cx": [
+    [
+     "Continues",
+     "The Mishnah's eight cases (2a) are compared with Shevuos; the count of twelve or sixteen continues on 3a.",
+     [
+      [
+       "Daf 2a",
+       "#/elucidated/shabbat/2a"
+      ],
+      [
+       "Daf 3a",
+       "#/elucidated/shabbat/3a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Hotza'ah and hachnasah",
+     "[Shulchan Aruch OC 347:1]",
+     "Bringing in from the public to the private domain is the same melachah as taking out.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 347:1",
+       "#/read/oc/sa/347/s1"
+      ],
+      [
+       "Mishnah Berurah 347",
+       "#/read/oc/mb/347"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 347",
+       "#/read/oc/ah/347"
+      ]
+     ]
+    ]
+   ]
+  }
+ }
+}
