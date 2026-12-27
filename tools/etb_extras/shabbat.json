@@ -103,6 +103,133 @@
      ]
     ]
    ]
+  },
+  "3a": {
+   "cx": [
+    [
+     "Continues",
+     "The count of twelve (2b) is answered; joint performance and lifting one's body follow and continue on 3b.",
+     [
+      [
+       "Daf 2b",
+       "#/elucidated/shabbat/2b"
+      ],
+      [
+       "Daf 3b",
+       "#/elucidated/shabbat/3b"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Trapping harmful creatures",
+     "[Shulchan Aruch OC 316:7]",
+     "Trapping snakes and scorpions so they not bite is exempt; if they threaten life, even killing is permitted.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 316:7",
+       "#/read/oc/sa/316/s7"
+      ],
+      [
+       "Mishnah Berurah 316",
+       "#/read/oc/mb/316"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 316",
+       "#/read/oc/ah/316"
+      ]
+     ]
+    ],
+    [
+     "Lancing an abscess",
+     "[Shulchan Aruch OC 328:28]",
+     "Lancing a boil to let out pus is permitted; to widen the opening as physicians do, forbidden.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 328:28",
+       "#/read/oc/sa/328/s28"
+      ],
+      [
+       "Mishnah Berurah 328",
+       "#/read/oc/mb/328"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 328",
+       "#/read/oc/ah/328"
+      ]
+     ]
+    ],
+    [
+     "Joint performance",
+     "[Rambam, Hilchos Shabbos 1:15]",
+     "A melachah one can do alone, done by two, leaves both exempt.",
+     [
+      [
+       "Rambam, Hilchos Shabbos 1:15",
+       "r:Mishneh Torah, Sabbath 1:15|https://www.sefaria.org/Mishneh_Torah,_Sabbath.1.15"
+      ]
+     ]
+    ]
+   ]
+  },
+  "3b": {
+   "cx": [
+    [
+     "Continues",
+     "Lifting one's body (3a) is completed; the hand as a domain and bringing it back follow and continue on 4a.",
+     [
+      [
+       "Daf 3a",
+       "#/elucidated/shabbat/3a"
+      ],
+      [
+       "Daf 4a",
+       "#/elucidated/shabbat/4a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Bringing back a hand",
+     "[Shulchan Aruch OC 348:1]",
+     "One who put out his hand full of produce below ten tefachim: inadvertently he may bring it back, intentionally not.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 348:1",
+       "#/read/oc/sa/348/s1"
+      ],
+      [
+       "Mishnah Berurah 348",
+       "#/read/oc/mb/348"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 348",
+       "#/read/oc/ah/348"
+      ]
+     ]
+    ],
+    [
+     "Bread placed in the oven",
+     "[Shulchan Aruch OC 254:6]",
+     "Bread put in the oven on Shabbos may be removed before it bakes, to avoid a Torah prohibition.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 254:6",
+       "#/read/oc/sa/254/s6"
+      ],
+      [
+       "Mishnah Berurah 254",
+       "#/read/oc/mb/254"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 254",
+       "#/read/oc/ah/254"
+      ]
+     ]
+    ]
+   ]
   }
  }
 }
