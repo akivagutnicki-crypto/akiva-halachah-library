@@ -148,7 +148,9 @@
    "54a",
    "54b",
    "55a",
-   "55b"
+   "55b",
+   "56a",
+   "56b"
   ]
  },
  "log": [
@@ -227,16 +229,17 @@
   "2026-12-27 berakhot 52a-52b all steps (live)",
   "2026-12-27 berakhot 53a-53b all steps (live); claim 54a-56b",
   "2026-12-27 berakhot 54a-54b all steps (live)",
-  "2026-12-27 berakhot 55a-55b all steps (live)"
+  "2026-12-27 berakhot 55a-55b all steps (live)",
+  "2026-12-27 berakhot 56a-56b all steps (live; aggadah, no halachah); claim 57a-59b"
  ],
  "claimed": {
   "berakhot": [
-   "54a",
-   "54b",
-   "55a",
-   "55b",
-   "56a",
-   "56b"
+   "57a",
+   "57b",
+   "58a",
+   "58b",
+   "59a",
+   "59b"
   ],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them"
  }
