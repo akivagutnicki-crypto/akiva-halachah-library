@@ -1,22 +1,22 @@
 {
  "gittin": {
   "67b:1": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "67b:2": {
    "step": "Shakla"
   },
   "67b:3": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "67b:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "67b:5": {
    "step": "Shakla"
   },
   "67b:6": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "67b:7": {
    "step": "Shakla"
@@ -55,7 +55,7 @@
    "step": "Shakla"
   },
   "67b:19": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "67b:20": {
    "step": "Shakla"
@@ -67,10 +67,10 @@
    "step": "Shakla"
   },
   "13b:1": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "13b:2": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "13b:3": {
    "step": "Shakla"
@@ -85,31 +85,31 @@
    "step": "Kasha"
   },
   "13b:7": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "13b:8": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "13b:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "13b:10": {
    "step": "Kasha"
   },
   "13b:11": {
-   "step": "Shakla"
-  },
-  "13b:12": {
    "step": "Teirutz"
   },
-  "64b:1": {
+  "13b:12": {
    "step": "Shakla"
+  },
+  "64b:1": {
+   "step": "Teirutz"
   },
   "64b:2": {
    "step": "Kasha"
   },
   "64b:3": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "64b:4": {
    "step": "Mishnah"
@@ -127,10 +127,10 @@
    "step": "Teirutz"
   },
   "64b:9": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "64b:10": {
-   "step": "Teirutz"
+   "step": "Machlokes"
   },
   "64b:11": {
    "step": "Kasha"
@@ -142,7 +142,7 @@
    "step": "Teirutz"
   },
   "64b:14": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "39a:1": {
    "step": "Teirutz"
@@ -160,7 +160,7 @@
    "step": "Kasha"
   },
   "39a:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "39a:7": {
    "step": "Machlokes"
@@ -169,7 +169,7 @@
    "step": "Machlokes"
   },
   "39a:9": {
-   "step": "Machlokes"
+   "step": "Raya"
   },
   "39a:10": {
    "step": "Shakla"
@@ -193,10 +193,10 @@
    "step": "Kasha"
   },
   "39a:17": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "39a:18": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "39a:19": {
    "step": "Kasha"
@@ -205,22 +205,22 @@
    "step": "Machlokes"
   },
   "8b:1": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "8b:2": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "8b:3": {
    "step": "Machlokes"
   },
   "8b:4": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "8b:5": {
    "step": "Teirutz"
   },
   "8b:6": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "8b:7": {
    "step": "Kasha"
@@ -241,10 +241,10 @@
    "step": "Kasha"
   },
   "18a:2": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "18a:3": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "18a:4": {
    "step": "Machlokes"
@@ -277,7 +277,7 @@
    "step": "Raya"
   },
   "18a:14": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "18a:15": {
    "step": "Teirutz"
@@ -295,16 +295,16 @@
    "step": "Teirutz"
   },
   "20a:4": {
-   "step": "Machlokes"
-  },
-  "20a:5": {
-   "step": "Machlokes"
-  },
-  "20a:6": {
    "step": "Shakla"
   },
-  "20a:7": {
+  "20a:5": {
+   "step": "Raya"
+  },
+  "20a:6": {
    "step": "Kasha"
+  },
+  "20a:7": {
+   "step": "Shakla"
   },
   "20a:8": {
    "step": "Kasha"
@@ -313,13 +313,13 @@
    "step": "Raya"
   },
   "20a:10": {
-   "step": "Maskana"
+   "step": "Raya"
   },
   "20a:11": {
    "step": "Kasha"
   },
   "20a:12": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "20a:13": {
    "step": "Kasha"
@@ -328,7 +328,7 @@
    "step": "Teirutz"
   },
   "20a:15": {
-   "step": "Teirutz"
+   "step": "Machlokes"
   },
   "20a:16": {
    "step": "Kasha"
@@ -355,7 +355,7 @@
    "step": "Kasha"
   },
   "40a:8": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "40a:9": {
    "step": "Shakla"
@@ -367,7 +367,7 @@
    "step": "Kasha"
   },
   "40a:12": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "40a:13": {
    "step": "Raya"
@@ -391,7 +391,7 @@
    "step": "Shakla"
   },
   "61a:4": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "61a:5": {
    "step": "Shakla"
@@ -421,7 +421,7 @@
    "step": "Kasha"
   },
   "31a:1": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "31a:2": {
    "step": "Mishnah"
@@ -430,7 +430,7 @@
    "step": "Mishnah"
   },
   "31a:4": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "90b:1": {
    "step": "Shakla"
@@ -454,31 +454,31 @@
    "step": "Shakla"
   },
   "90b:8": {
-   "step": "Shakla"
+   "step": "Maskana"
   },
   "22b:1": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "22b:2": {
    "step": "Shakla"
   },
   "22b:3": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "22b:4": {
    "step": "Shakla"
   },
   "22b:5": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "22b:6": {
    "step": "Mishnah"
   },
   "22b:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "75b:1": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "75b:2": {
    "step": "Teirutz"
@@ -490,13 +490,13 @@
    "step": "Shakla"
   },
   "75b:5": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "75b:6": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "75b:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "75b:8": {
    "step": "Teirutz"
@@ -514,7 +514,7 @@
    "step": "Shakla"
   },
   "75b:13": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "75b:14": {
    "step": "Shakla"
@@ -523,10 +523,10 @@
    "step": "Shakla"
   },
   "75b:16": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "75b:17": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "75b:18": {
    "step": "Kasha"
@@ -550,7 +550,7 @@
    "step": "Shakla"
   },
   "40b:5": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "40b:6": {
    "step": "Shakla"
@@ -580,7 +580,7 @@
    "step": "Shakla"
   },
   "81a:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "81a:5": {
    "step": "Kasha"
@@ -592,16 +592,16 @@
    "step": "Kasha"
   },
   "81a:8": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "81a:9": {
-   "step": "Maskana"
+   "step": "Teirutz"
   },
   "81a:10": {
    "step": "Shakla"
   },
   "81a:11": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "81a:12": {
    "step": "Shakla"
@@ -610,10 +610,10 @@
    "step": "Shakla"
   },
   "81a:14": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "81a:15": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "81a:16": {
    "step": "Mishnah"
@@ -637,7 +637,7 @@
    "step": "Mishnah"
   },
   "66b:5": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "66b:6": {
    "step": "Teirutz"
@@ -646,7 +646,7 @@
    "step": "Kasha"
   },
   "66b:8": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "66b:9": {
    "step": "Teirutz"
@@ -661,22 +661,22 @@
    "step": "Kasha"
   },
   "66b:13": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "66b:14": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "66b:15": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "53b:1": {
    "step": "Teirutz"
   },
   "53b:2": {
-   "step": "Raya"
+   "step": "Maskana"
   },
   "53b:3": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "53b:4": {
    "step": "Kasha"
@@ -688,7 +688,7 @@
    "step": "Machlokes"
   },
   "53b:7": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "53b:8": {
    "step": "Kasha"
@@ -712,10 +712,10 @@
    "step": "Shakla"
   },
   "53b:15": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "53b:16": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "43b:1": {
    "step": "Shakla"
@@ -733,7 +733,7 @@
    "step": "Raya"
   },
   "43b:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "43b:7": {
    "step": "Mishnah"
@@ -751,7 +751,7 @@
    "step": "Kasha"
   },
   "43b:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "43b:13": {
    "step": "Teirutz"
@@ -766,7 +766,7 @@
    "step": "Kasha"
   },
   "36b:3": {
-   "step": "Teirutz"
+   "step": "Machlokes"
   },
   "36b:4": {
    "step": "Raya"
@@ -784,7 +784,7 @@
    "step": "Teirutz"
   },
   "36b:9": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "36b:10": {
    "step": "Shakla"
@@ -802,10 +802,10 @@
    "step": "Shakla"
   },
   "46a:1": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "46a:2": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "46a:3": {
    "step": "Raya"
@@ -823,13 +823,13 @@
    "step": "Shakla"
   },
   "46a:8": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "46a:9": {
    "step": "Raya"
   },
   "46a:10": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "46a:11": {
    "step": "Shakla"
@@ -847,13 +847,13 @@
    "step": "Shakla"
   },
   "45b:2": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "45b:3": {
    "step": "Machlokes"
   },
   "45b:4": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "45b:5": {
    "step": "Shakla"
@@ -868,7 +868,7 @@
    "step": "Kasha"
   },
   "45b:9": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "45b:10": {
    "step": "Teirutz"
@@ -901,10 +901,10 @@
    "step": "Shakla"
   },
   "39b:4": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "39b:5": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "39b:6": {
    "step": "Shakla"
@@ -913,7 +913,7 @@
    "step": "Shakla"
   },
   "39b:8": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "39b:9": {
    "step": "Kasha"
@@ -922,7 +922,7 @@
    "step": "Teirutz"
   },
   "39b:11": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "39b:12": {
    "step": "Shakla"
@@ -931,10 +931,10 @@
    "step": "Machlokes"
   },
   "39b:14": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "39b:15": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "39b:16": {
    "step": "Teirutz"
@@ -946,22 +946,22 @@
    "step": "Shakla"
   },
   "3b:1": {
-   "step": "Raya"
+   "step": "Kasha"
   },
   "3b:2": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "3b:3": {
    "step": "Raya"
   },
   "3b:4": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "3b:5": {
    "step": "Kasha"
   },
   "54b:1": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "54b:2": {
    "step": "Teirutz"
@@ -970,10 +970,10 @@
    "step": "Kasha"
   },
   "54b:4": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "54b:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "54b:6": {
    "step": "Mishnah"
@@ -982,10 +982,10 @@
    "step": "Shakla"
   },
   "54b:8": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "54b:9": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "54b:10": {
    "step": "Shakla"
@@ -997,7 +997,7 @@
    "step": "Teirutz"
   },
   "54b:13": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "54b:14": {
    "step": "Shakla"
@@ -1006,13 +1006,13 @@
    "step": "Kasha"
   },
   "54b:16": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "54b:17": {
    "step": "Mishnah"
   },
   "54b:18": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "54b:19": {
    "step": "Shakla"
@@ -1024,7 +1024,7 @@
    "step": "Kasha"
   },
   "83b:3": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "83b:4": {
    "step": "Kasha"
@@ -1033,13 +1033,13 @@
    "step": "Raya"
   },
   "83b:6": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "83b:7": {
    "step": "Teirutz"
   },
   "83b:8": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "83b:9": {
    "step": "Shakla"
@@ -1048,22 +1048,22 @@
    "step": "Kasha"
   },
   "83b:11": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "83b:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "83b:13": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "83b:14": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "83b:15": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "83b:16": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "83b:17": {
    "step": "Shakla"
@@ -1075,10 +1075,10 @@
    "step": "Kasha"
   },
   "83b:20": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "83b:21": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "83b:22": {
    "step": "Shakla"
@@ -1087,7 +1087,7 @@
    "step": "Shakla"
   },
   "83b:24": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "27a:1": {
    "step": "Mishnah"
@@ -1096,7 +1096,7 @@
    "step": "Kasha"
   },
   "27a:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "27a:4": {
    "step": "Shakla"
@@ -1117,10 +1117,10 @@
    "step": "Kasha"
   },
   "42a:1": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "42a:2": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "42a:3": {
    "step": "Kasha"
@@ -1129,28 +1129,28 @@
    "step": "Shakla"
   },
   "42a:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "42a:6": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "42a:7": {
    "step": "Raya"
   },
   "42a:8": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "42a:9": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "42a:10": {
    "step": "Shakla"
   },
   "42a:11": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "42a:12": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "42a:13": {
    "step": "Teirutz"
@@ -1186,34 +1186,34 @@
    "step": "Teirutz"
   },
   "89b:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "89b:8": {
    "step": "Maskana"
   },
   "89b:9": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "89b:10": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "89b:11": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "89b:12": {
    "step": "Shakla"
   },
   "89b:13": {
-   "step": "Shakla"
-  },
-  "89b:14": {
    "step": "Teirutz"
   },
+  "89b:14": {
+   "step": "Kasha"
+  },
   "89b:15": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "89b:16": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "89b:17": {
    "step": "Shakla"
@@ -1222,13 +1222,13 @@
    "step": "Shakla"
   },
   "74a:2": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "74a:3": {
    "step": "Kasha"
   },
   "74a:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "74a:5": {
    "step": "Raya"
@@ -1243,13 +1243,13 @@
    "step": "Mishnah"
   },
   "74a:9": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "74a:10": {
    "step": "Shakla"
   },
   "74a:11": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "74a:12": {
    "step": "Shakla"
@@ -1279,13 +1279,13 @@
    "step": "Teirutz"
   },
   "74a:21": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "11a:1": {
    "step": "Shakla"
   },
   "11a:2": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "11a:3": {
    "step": "Kasha"
@@ -1297,13 +1297,13 @@
    "step": "Teirutz"
   },
   "11a:6": {
-   "step": "Machlokes"
-  },
-  "11a:7": {
    "step": "Shakla"
   },
+  "11a:7": {
+   "step": "Machlokes"
+  },
   "11a:8": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "11a:9": {
    "step": "Shakla"
@@ -1312,16 +1312,16 @@
    "step": "Shakla"
   },
   "11a:11": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "11a:12": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "11a:13": {
    "step": "Kasha"
   },
   "11a:14": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "65b:1": {
    "step": "Shakla"
@@ -1330,16 +1330,16 @@
    "step": "Shakla"
   },
   "65b:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "65b:4": {
    "step": "Kasha"
   },
   "65b:5": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "65b:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "65b:7": {
    "step": "Kasha"
@@ -1360,7 +1360,7 @@
    "step": "Teirutz"
   },
   "65b:13": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "65b:14": {
    "step": "Teirutz"
@@ -1372,10 +1372,10 @@
    "step": "Raya"
   },
   "86b:1": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "86b:2": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "86b:3": {
    "step": "Teirutz"
@@ -1390,7 +1390,7 @@
    "step": "Kasha"
   },
   "86b:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "86b:8": {
    "step": "Kasha"
@@ -1405,7 +1405,7 @@
    "step": "Kasha"
   },
   "86b:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "86b:13": {
    "step": "Shakla"
@@ -1420,25 +1420,25 @@
    "step": "Kasha"
   },
   "86b:17": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "86b:18": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "86b:19": {
    "step": "Kasha"
   },
   "86b:20": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "86b:21": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "86b:22": {
    "step": "Teirutz"
   },
   "86b:23": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "86b:24": {
    "step": "Teirutz"
@@ -1465,25 +1465,25 @@
    "step": "Mishnah"
   },
   "86b:32": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "86b:33": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "86b:34": {
    "step": "Kasha"
   },
   "86b:35": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "86b:36": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "54a:1": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "54a:2": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "54a:3": {
    "step": "Shakla"
@@ -1528,7 +1528,7 @@
    "step": "Kasha"
   },
   "41a:1": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "41a:2": {
    "step": "Machlokes"
@@ -1537,7 +1537,7 @@
    "step": "Machlokes"
   },
   "41a:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "41a:5": {
    "step": "Machlokes"
@@ -1552,10 +1552,10 @@
    "step": "Shakla"
   },
   "41a:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "41a:10": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "41a:11": {
    "step": "Shakla"
@@ -1573,7 +1573,7 @@
    "step": "Shakla"
   },
   "76a:4": {
-   "step": "Raya"
+   "step": "Machlokes"
   },
   "76a:5": {
    "step": "Shakla"
@@ -1582,7 +1582,7 @@
    "step": "Raya"
   },
   "76a:7": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "76a:8": {
    "step": "Shakla"
@@ -1627,19 +1627,19 @@
    "step": "Maskana"
   },
   "9b:2": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "9b:3": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "9b:4": {
-   "step": "Teirutz"
+   "step": "Machlokes"
   },
   "9b:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "9b:6": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "9b:7": {
    "step": "Teirutz"
@@ -1654,7 +1654,7 @@
    "step": "Kasha"
   },
   "9b:11": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "9b:12": {
    "step": "Kasha"
@@ -1720,7 +1720,7 @@
    "step": "Shakla"
   },
   "57b:19": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "57b:20": {
    "step": "Shakla"
@@ -1747,7 +1747,7 @@
    "step": "Shakla"
   },
   "50b:6": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "50b:7": {
    "step": "Teirutz"
@@ -1774,16 +1774,16 @@
    "step": "Kasha"
   },
   "50b:15": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "50b:16": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "18b:1": {
    "step": "Teirutz"
   },
   "18b:2": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "18b:3": {
    "step": "Teirutz"
@@ -1795,10 +1795,10 @@
    "step": "Shakla"
   },
   "18b:6": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "18b:7": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "58b:1": {
    "step": "Raya"
@@ -1813,7 +1813,7 @@
    "step": "Kasha"
   },
   "58b:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "58b:6": {
    "step": "Shakla"
@@ -1831,7 +1831,7 @@
    "step": "Shakla"
   },
   "58b:11": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "58b:12": {
    "step": "Machlokes"
@@ -1864,10 +1864,10 @@
    "step": "Machlokes"
   },
   "38b:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "38b:7": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "38b:8": {
    "step": "Shakla"
@@ -1903,7 +1903,7 @@
    "step": "Machlokes"
   },
   "64a:3": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "64a:4": {
    "step": "Kasha"
@@ -1915,7 +1915,7 @@
    "step": "Teirutz"
   },
   "64a:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "64a:8": {
    "step": "Kasha"
@@ -1927,7 +1927,7 @@
    "step": "Teirutz"
   },
   "64a:11": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "64a:12": {
    "step": "Shakla"
@@ -1939,13 +1939,13 @@
    "step": "Shakla"
   },
   "64a:15": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "64a:16": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "64a:17": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "52b:1": {
    "step": "Shakla"
@@ -1960,10 +1960,10 @@
    "step": "Shakla"
   },
   "52b:5": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "52b:6": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "52b:7": {
    "step": "Shakla"
@@ -1972,13 +1972,13 @@
    "step": "Shakla"
   },
   "52b:9": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "52b:10": {
    "step": "Maskana"
   },
   "52b:11": {
-   "step": "Maskana"
+   "step": "Machlokes"
   },
   "52b:12": {
    "step": "Teirutz"
@@ -1987,7 +1987,7 @@
    "step": "Mishnah"
   },
   "52b:14": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "52b:15": {
    "step": "Kasha"
@@ -2023,7 +2023,7 @@
    "step": "Teirutz"
   },
   "14a:9": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "14a:10": {
    "step": "Shakla"
@@ -2035,10 +2035,10 @@
    "step": "Machlokes"
   },
   "14a:13": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "14a:14": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "14a:15": {
    "step": "Raya"
@@ -2047,7 +2047,7 @@
    "step": "Kasha"
   },
   "14a:17": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "14a:18": {
    "step": "Shakla"
@@ -2083,7 +2083,7 @@
    "step": "Mishnah"
   },
   "80a:10": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "80a:11": {
    "step": "Shakla"
@@ -2095,25 +2095,25 @@
    "step": "Shakla"
   },
   "80a:14": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "80a:15": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "80a:16": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "80a:17": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "80a:18": {
    "step": "Shakla"
   },
   "80a:19": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "84a:1": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "84a:2": {
    "step": "Shakla"
@@ -2125,34 +2125,34 @@
    "step": "Kasha"
   },
   "84a:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "84a:6": {
    "step": "Kasha"
   },
   "84a:7": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "84a:8": {
    "step": "Shakla"
   },
   "84a:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "84a:10": {
-   "step": "Shakla"
+   "step": "Maskana"
   },
   "84a:11": {
-   "step": "Shakla"
+   "step": "Maskana"
   },
   "84a:12": {
    "step": "Raya"
   },
   "84a:13": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "84a:14": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "84a:15": {
    "step": "Maskana"
@@ -2167,13 +2167,13 @@
    "step": "Kasha"
   },
   "84a:19": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "84a:20": {
    "step": "Teirutz"
   },
   "84a:21": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "86a:1": {
    "step": "Shakla"
@@ -2200,7 +2200,7 @@
    "step": "Kasha"
   },
   "86a:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "86a:10": {
    "step": "Kasha"
@@ -2212,25 +2212,25 @@
    "step": "Teirutz"
   },
   "86a:13": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "86a:14": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "86a:15": {
    "step": "Kasha"
   },
   "86a:16": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "86a:17": {
    "step": "Kasha"
   },
   "86a:18": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "86a:19": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "86a:20": {
    "step": "Shakla"
@@ -2242,19 +2242,19 @@
    "step": "Shakla"
   },
   "86a:23": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "46b:1": {
    "step": "Teirutz"
   },
   "46b:2": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "46b:3": {
    "step": "Teirutz"
   },
   "46b:4": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "46b:5": {
    "step": "Mishnah"
@@ -2269,7 +2269,7 @@
    "step": "Shakla"
   },
   "46b:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "46b:10": {
    "step": "Kasha"
@@ -2281,7 +2281,7 @@
    "step": "Teirutz"
   },
   "46b:13": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "46b:14": {
    "step": "Mishnah"
@@ -2290,7 +2290,7 @@
    "step": "Shakla"
   },
   "46b:16": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "46b:17": {
    "step": "Kasha"
@@ -2359,7 +2359,7 @@
    "step": "Shakla"
   },
   "73b:4": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "73b:5": {
    "step": "Teirutz"
@@ -2371,7 +2371,7 @@
    "step": "Shakla"
   },
   "73b:8": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "73b:9": {
    "step": "Teirutz"
@@ -2383,13 +2383,13 @@
    "step": "Shakla"
   },
   "73b:12": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "73b:13": {
    "step": "Teirutz"
   },
   "73b:14": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "73b:15": {
    "step": "Teirutz"
@@ -2413,7 +2413,7 @@
    "step": "Kasha"
   },
   "29a:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "29a:7": {
    "step": "Kasha"
@@ -2428,10 +2428,10 @@
    "step": "Shakla"
   },
   "29a:11": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "29a:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "29a:13": {
    "step": "Kasha"
@@ -2440,7 +2440,7 @@
    "step": "Teirutz"
   },
   "29a:15": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "29a:16": {
    "step": "Machlokes"
@@ -2449,7 +2449,7 @@
    "step": "Shakla"
   },
   "29a:18": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "29a:19": {
    "step": "Machlokes"
@@ -2461,13 +2461,13 @@
    "step": "Shakla"
   },
   "85b:3": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85b:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "85b:5": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85b:6": {
    "step": "Raya"
@@ -2476,10 +2476,10 @@
    "step": "Shakla"
   },
   "85b:8": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "85b:9": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "85b:10": {
    "step": "Shakla"
@@ -2494,19 +2494,19 @@
    "step": "Shakla"
   },
   "85b:14": {
-   "step": "Raya"
+   "step": "Kasha"
   },
   "85b:15": {
    "step": "Raya"
   },
   "85b:16": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "85b:17": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "85b:18": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "30b:1": {
    "step": "Teirutz"
@@ -2518,7 +2518,7 @@
    "step": "Kasha"
   },
   "30b:4": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "30b:5": {
    "step": "Shakla"
@@ -2527,7 +2527,7 @@
    "step": "Raya"
   },
   "30b:7": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "30b:8": {
    "step": "Teirutz"
@@ -2536,16 +2536,16 @@
    "step": "Kasha"
   },
   "30b:10": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "30b:11": {
    "step": "Kasha"
   },
   "30b:12": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "30b:13": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "10a:1": {
    "step": "Teirutz"
@@ -2563,7 +2563,7 @@
    "step": "Mishnah"
   },
   "10a:6": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "10a:7": {
    "step": "Machlokes"
@@ -2572,10 +2572,10 @@
    "step": "Shakla"
   },
   "10a:9": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "10a:10": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "10a:11": {
    "step": "Teirutz"
@@ -2584,7 +2584,7 @@
    "step": "Shakla"
   },
   "28a:2": {
-   "step": "Shakla"
+   "step": "Maskana"
   },
   "28a:3": {
    "step": "Kasha"
@@ -2623,13 +2623,13 @@
    "step": "Kasha"
   },
   "28a:15": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "28a:16": {
    "step": "Shakla"
   },
   "28a:17": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "28a:18": {
    "step": "Teirutz"
@@ -2638,7 +2638,7 @@
    "step": "Teirutz"
   },
   "32b:2": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "32b:3": {
    "step": "Kasha"
@@ -2677,7 +2677,7 @@
    "step": "Machlokes"
   },
   "89a:4": {
-   "step": "Raya"
+   "step": "Machlokes"
   },
   "89a:5": {
    "step": "Shakla"
@@ -2692,7 +2692,7 @@
    "step": "Shakla"
   },
   "89a:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "89a:10": {
    "step": "Shakla"
@@ -2704,10 +2704,10 @@
    "step": "Shakla"
   },
   "89a:13": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "89a:14": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "89a:15": {
    "step": "Kasha"
@@ -2716,7 +2716,7 @@
    "step": "Raya"
   },
   "89a:17": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "89a:18": {
    "step": "Shakla"
@@ -2731,13 +2731,13 @@
    "step": "Shakla"
   },
   "74b:2": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "74b:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "74b:4": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "74b:5": {
    "step": "Kasha"
@@ -2746,7 +2746,7 @@
    "step": "Machlokes"
   },
   "74b:7": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "74b:8": {
    "step": "Shakla"
@@ -2761,19 +2761,19 @@
    "step": "Teirutz"
   },
   "74b:12": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "74b:13": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "74b:14": {
    "step": "Machlokes"
   },
   "74b:15": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "74b:16": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "74b:17": {
    "step": "Shakla"
@@ -2809,7 +2809,7 @@
    "step": "Kasha"
   },
   "25a:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "25a:10": {
    "step": "Raya"
@@ -2824,16 +2824,16 @@
    "step": "Kasha"
   },
   "25a:14": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "25a:15": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "67a:1": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "67a:2": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "67a:3": {
    "step": "Teirutz"
@@ -2866,10 +2866,10 @@
    "step": "Teirutz"
   },
   "67a:13": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "67a:14": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "6a:1": {
    "step": "Shakla"
@@ -2905,13 +2905,13 @@
    "step": "Kasha"
   },
   "6a:12": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "6a:13": {
    "step": "Kasha"
   },
   "6a:14": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "6a:15": {
    "step": "Teirutz"
@@ -2929,82 +2929,82 @@
    "step": "Raya"
   },
   "70a:1": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "70a:2": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:3": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:4": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:5": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "70a:6": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:7": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "70a:8": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:9": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:10": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:11": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:12": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:13": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "70a:14": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:15": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:16": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "70a:17": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:18": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:19": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:20": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "70a:21": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:22": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:23": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:24": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "70a:25": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70a:26": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69a:1": {
    "step": "Shakla"
@@ -3013,7 +3013,7 @@
    "step": "Shakla"
   },
   "69a:3": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69a:4": {
    "step": "Shakla"
@@ -3049,16 +3049,16 @@
    "step": "Shakla"
   },
   "72b:1": {
-   "step": "Raya"
+   "step": "Kasha"
   },
   "72b:2": {
    "step": "Kasha"
   },
   "72b:3": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "72b:4": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "72b:5": {
    "step": "Kasha"
@@ -3073,13 +3073,13 @@
    "step": "Teirutz"
   },
   "72b:9": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "72b:10": {
    "step": "Kasha"
   },
   "72b:11": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "72b:12": {
    "step": "Raya"
@@ -3091,25 +3091,25 @@
    "step": "Raya"
   },
   "72b:15": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "72b:16": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "72b:17": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "72b:18": {
    "step": "Kasha"
   },
   "72b:19": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "72b:20": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "47b:1": {
-   "step": "Machlokes"
+   "step": "Raya"
   },
   "47b:2": {
    "step": "Kasha"
@@ -3130,7 +3130,7 @@
    "step": "Machlokes"
   },
   "47b:8": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "47b:9": {
    "step": "Raya"
@@ -3151,7 +3151,7 @@
    "step": "Shakla"
   },
   "47b:15": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "38a:1": {
    "step": "Teirutz"
@@ -3160,7 +3160,7 @@
    "step": "Raya"
   },
   "38a:3": {
-   "step": "Kasha"
+   "step": "Raya"
   },
   "38a:4": {
    "step": "Raya"
@@ -3190,7 +3190,7 @@
    "step": "Raya"
   },
   "38a:13": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "38a:14": {
    "step": "Kasha"
@@ -3226,10 +3226,10 @@
    "step": "Shakla"
   },
   "56a:7": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "56a:8": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "56a:9": {
    "step": "Shakla"
@@ -3250,7 +3250,7 @@
    "step": "Shakla"
   },
   "56a:15": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "56a:16": {
    "step": "Shakla"
@@ -3259,13 +3259,13 @@
    "step": "Shakla"
   },
   "56a:18": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "79b:1": {
    "step": "Shakla"
   },
   "79b:2": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "79b:3": {
    "step": "Shakla"
@@ -3289,16 +3289,16 @@
    "step": "Mishnah"
   },
   "79b:10": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "79b:11": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "79b:12": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "79b:13": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "79b:14": {
    "step": "Mishnah"
@@ -3316,10 +3316,10 @@
    "step": "Mishnah"
   },
   "16b:1": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "16b:2": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "16b:3": {
    "step": "Kasha"
@@ -3361,7 +3361,7 @@
    "step": "Shakla"
   },
   "19a:1": {
-   "step": "Shakla"
+   "step": "Maskana"
   },
   "19a:2": {
    "step": "Teirutz"
@@ -3379,10 +3379,10 @@
    "step": "Shakla"
   },
   "19a:7": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "19a:8": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "19a:9": {
    "step": "Shakla"
@@ -3391,16 +3391,16 @@
    "step": "Kasha"
   },
   "19a:11": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "19a:12": {
    "step": "Shakla"
   },
   "19a:13": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "19a:14": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "19a:15": {
    "step": "Teirutz"
@@ -3412,16 +3412,16 @@
    "step": "Maskana"
   },
   "72a:1": {
-   "step": "Maskana"
+   "step": "Teirutz"
   },
   "72a:2": {
    "step": "Kasha"
   },
   "72a:3": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "72a:4": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "72a:5": {
    "step": "Raya"
@@ -3442,13 +3442,13 @@
    "step": "Kasha"
   },
   "72a:11": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "72a:12": {
-   "step": "Maskana"
+   "step": "Teirutz"
   },
   "72a:13": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "72a:14": {
    "step": "Teirutz"
@@ -3457,37 +3457,37 @@
    "step": "Teirutz"
   },
   "72a:16": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "72a:17": {
    "step": "Kasha"
   },
   "72a:18": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "72a:19": {
    "step": "Maskana"
   },
   "87a:1": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "87a:2": {
    "step": "Kasha"
   },
   "87a:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "87a:4": {
    "step": "Kasha"
   },
   "87a:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "87a:6": {
    "step": "Kasha"
   },
   "87a:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "87a:8": {
    "step": "Kasha"
@@ -3529,16 +3529,16 @@
    "step": "Teirutz"
   },
   "87a:21": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "87a:22": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "2b:1": {
    "step": "Teirutz"
   },
   "2b:2": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "2b:3": {
    "step": "Shakla"
@@ -3550,7 +3550,7 @@
    "step": "Kasha"
   },
   "2b:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "2b:7": {
    "step": "Teirutz"
@@ -3562,13 +3562,13 @@
    "step": "Maskana"
   },
   "60b:2": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "60b:3": {
-   "step": "Kasha"
+   "step": "Raya"
   },
   "60b:4": {
-   "step": "Teirutz"
+   "step": "Raya"
   },
   "60b:5": {
    "step": "Shakla"
@@ -3577,13 +3577,13 @@
    "step": "Shakla"
   },
   "60b:7": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "60b:8": {
-   "step": "Maskana"
+   "step": "Teirutz"
   },
   "60b:9": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "60b:10": {
    "step": "Shakla"
@@ -3610,13 +3610,13 @@
    "step": "Shakla"
   },
   "21b:1": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "21b:2": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "21b:3": {
-   "step": "Raya"
+   "step": "Machlokes"
   },
   "21b:4": {
    "step": "Shakla"
@@ -3646,13 +3646,13 @@
    "step": "Teirutz"
   },
   "21b:13": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "21b:14": {
    "step": "Shakla"
   },
   "21b:15": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "21b:16": {
    "step": "Shakla"
@@ -3667,10 +3667,10 @@
    "step": "Shakla"
   },
   "7a:3": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "7a:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "7a:5": {
    "step": "Kasha"
@@ -3685,25 +3685,25 @@
    "step": "Raya"
   },
   "7a:9": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "7a:10": {
    "step": "Kasha"
   },
   "7a:11": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "7a:12": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "7a:13": {
    "step": "Kasha"
   },
   "7a:14": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "7a:15": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "7a:16": {
    "step": "Shakla"
@@ -3724,7 +3724,7 @@
    "step": "Raya"
   },
   "4b:1": {
-   "step": "Maskana"
+   "step": "Kasha"
   },
   "4b:2": {
    "step": "Teirutz"
@@ -3742,7 +3742,7 @@
    "step": "Kasha"
   },
   "4b:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "4b:8": {
    "step": "Kasha"
@@ -3751,19 +3751,19 @@
    "step": "Kasha"
   },
   "4b:10": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "4b:11": {
    "step": "Kasha"
   },
   "4b:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "4b:13": {
    "step": "Teirutz"
   },
   "4b:14": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "4b:15": {
    "step": "Maskana"
@@ -3781,7 +3781,7 @@
    "step": "Shakla"
   },
   "12b:2": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "12b:3": {
    "step": "Teirutz"
@@ -3808,16 +3808,16 @@
    "step": "Raya"
   },
   "12b:11": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "12b:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "12b:13": {
-   "step": "Teirutz"
+   "step": "Machlokes"
   },
   "12b:14": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "12b:15": {
    "step": "Teirutz"
@@ -3829,7 +3829,7 @@
    "step": "Shakla"
   },
   "23b:2": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "23b:3": {
    "step": "Shakla"
@@ -3841,7 +3841,7 @@
    "step": "Shakla"
   },
   "23b:6": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "23b:7": {
    "step": "Teirutz"
@@ -3862,10 +3862,10 @@
    "step": "Kasha"
   },
   "23b:13": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "23b:14": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "23b:15": {
    "step": "Raya"
@@ -3883,7 +3883,7 @@
    "step": "Kasha"
   },
   "84b:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "84b:6": {
    "step": "Kasha"
@@ -3892,16 +3892,16 @@
    "step": "Teirutz"
   },
   "84b:8": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "84b:9": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "84b:10": {
    "step": "Shakla"
   },
   "84b:11": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "84b:12": {
    "step": "Shakla"
@@ -3913,7 +3913,7 @@
    "step": "Shakla"
   },
   "84b:15": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "84b:16": {
    "step": "Machlokes"
@@ -3922,7 +3922,7 @@
    "step": "Teirutz"
   },
   "44a:2": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "44a:3": {
    "step": "Kasha"
@@ -3940,19 +3940,19 @@
    "step": "Kasha"
   },
   "44a:8": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "44a:9": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "44a:10": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "44a:11": {
    "step": "Kasha"
   },
   "44a:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "44a:13": {
    "step": "Shakla"
@@ -3982,10 +3982,10 @@
    "step": "Kasha"
   },
   "55b:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "55b:4": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "55b:5": {
    "step": "Teirutz"
@@ -4012,16 +4012,16 @@
    "step": "Mishnah"
   },
   "55b:13": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "55b:14": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "55b:15": {
    "step": "Shakla"
   },
   "55b:16": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "55b:17": {
    "step": "Shakla"
@@ -4045,7 +4045,7 @@
    "step": "Kasha"
   },
   "17b:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "17b:7": {
    "step": "Kasha"
@@ -4063,7 +4063,7 @@
    "step": "Kasha"
   },
   "17b:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "17b:13": {
    "step": "Kasha"
@@ -4072,19 +4072,19 @@
    "step": "Kasha"
   },
   "53a:2": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "53a:3": {
    "step": "Kasha"
   },
   "53a:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "53a:5": {
    "step": "Teirutz"
   },
   "53a:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "53a:7": {
    "step": "Shakla"
@@ -4093,16 +4093,16 @@
    "step": "Kasha"
   },
   "53a:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "53a:10": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "53a:11": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "53a:12": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "53a:13": {
    "step": "Shakla"
@@ -4111,7 +4111,7 @@
    "step": "Kasha"
   },
   "53a:15": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "53a:16": {
    "step": "Kasha"
@@ -4138,7 +4138,7 @@
    "step": "Shakla"
   },
   "60a:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "60a:4": {
    "step": "Shakla"
@@ -4147,7 +4147,7 @@
    "step": "Shakla"
   },
   "60a:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "60a:7": {
    "step": "Kasha"
@@ -4171,7 +4171,7 @@
    "step": "Machlokes"
   },
   "60a:14": {
-   "step": "Raya"
+   "step": "Machlokes"
   },
   "60a:15": {
    "step": "Teirutz"
@@ -4207,10 +4207,10 @@
    "step": "Teirutz"
   },
   "26b:3": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "26b:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "26b:5": {
    "step": "Shakla"
@@ -4228,16 +4228,16 @@
    "step": "Kasha"
   },
   "26b:10": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "26b:11": {
-   "step": "Shakla"
+   "step": "Maskana"
   },
   "26b:12": {
    "step": "Kasha"
   },
   "26b:13": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "26b:14": {
    "step": "Raya"
@@ -4267,19 +4267,19 @@
    "step": "Teirutz"
   },
   "7b:9": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "7b:10": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "4a:1": {
    "step": "Maskana"
   },
   "4a:2": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "4a:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "4a:4": {
    "step": "Kasha"
@@ -4306,7 +4306,7 @@
    "step": "Teirutz"
   },
   "4a:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "4a:13": {
    "step": "Kasha"
@@ -4330,7 +4330,7 @@
    "step": "Kasha"
   },
   "12a:7": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "12a:8": {
    "step": "Raya"
@@ -4351,7 +4351,7 @@
    "step": "Raya"
   },
   "12a:14": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "12a:15": {
    "step": "Teirutz"
@@ -4360,10 +4360,10 @@
    "step": "Shakla"
   },
   "12a:17": {
-   "step": "Raya"
+   "step": "Machlokes"
   },
   "12a:18": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "12a:19": {
    "step": "Kasha"
@@ -4387,7 +4387,7 @@
    "step": "Maskana"
   },
   "50a:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "50a:4": {
    "step": "Kasha"
@@ -4408,10 +4408,10 @@
    "step": "Kasha"
   },
   "50a:10": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "50a:11": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "50a:12": {
    "step": "Kasha"
@@ -4423,7 +4423,7 @@
    "step": "Shakla"
   },
   "50a:15": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "50a:16": {
    "step": "Shakla"
@@ -4432,7 +4432,7 @@
    "step": "Raya"
   },
   "50a:18": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "50a:19": {
    "step": "Maskana"
@@ -4444,19 +4444,19 @@
    "step": "Shakla"
   },
   "19b:3": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "19b:4": {
    "step": "Shakla"
   },
   "19b:5": {
-   "step": "Kasha"
+   "step": "Machlokes"
   },
   "19b:6": {
    "step": "Teirutz"
   },
   "19b:7": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "19b:8": {
    "step": "Shakla"
@@ -4483,7 +4483,7 @@
    "step": "Teirutz"
   },
   "19b:16": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "19b:17": {
    "step": "Kasha"
@@ -4507,13 +4507,13 @@
    "step": "Raya"
   },
   "44b:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "44b:4": {
    "step": "Raya"
   },
   "44b:5": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "44b:6": {
    "step": "Kasha"
@@ -4558,7 +4558,7 @@
    "step": "Teirutz"
   },
   "11b:2": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "11b:3": {
    "step": "Kasha"
@@ -4567,7 +4567,7 @@
    "step": "Teirutz"
   },
   "11b:5": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "11b:6": {
    "step": "Mishnah"
@@ -4588,7 +4588,7 @@
    "step": "Kasha"
   },
   "11b:12": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "11b:13": {
    "step": "Shakla"
@@ -4597,7 +4597,7 @@
    "step": "Machlokes"
   },
   "11b:15": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "57a:1": {
    "step": "Shakla"
@@ -4621,7 +4621,7 @@
    "step": "Shakla"
   },
   "57a:8": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "57a:9": {
    "step": "Shakla"
@@ -4636,28 +4636,28 @@
    "step": "Shakla"
   },
   "57a:13": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "57a:14": {
    "step": "Shakla"
   },
   "57a:15": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "57a:16": {
    "step": "Shakla"
   },
   "57a:17": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "57a:18": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "57a:19": {
    "step": "Shakla"
   },
   "57a:20": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "57a:21": {
    "step": "Shakla"
@@ -4675,7 +4675,7 @@
    "step": "Mishnah"
   },
   "29b:3": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "29b:4": {
    "step": "Kasha"
@@ -4705,7 +4705,7 @@
    "step": "Machlokes"
   },
   "29b:13": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "29b:14": {
    "step": "Kasha"
@@ -4717,7 +4717,7 @@
    "step": "Shakla"
   },
   "29b:17": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "29b:18": {
    "step": "Kasha"
@@ -4726,19 +4726,19 @@
    "step": "Kasha"
   },
   "87b:2": {
-   "step": "Raya"
+   "step": "Kasha"
   },
   "87b:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "87b:4": {
-   "step": "Raya"
+   "step": "Kasha"
   },
   "87b:5": {
    "step": "Kasha"
   },
   "87b:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "87b:7": {
    "step": "Shakla"
@@ -4765,10 +4765,10 @@
    "step": "Kasha"
   },
   "71a:1": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "71a:2": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "71a:3": {
    "step": "Teirutz"
@@ -4780,19 +4780,19 @@
    "step": "Kasha"
   },
   "71a:6": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "71a:7": {
    "step": "Kasha"
   },
   "71a:8": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "71a:9": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "71a:10": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "71a:11": {
    "step": "Kasha"
@@ -4804,7 +4804,7 @@
    "step": "Kasha"
   },
   "71a:14": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "71a:15": {
    "step": "Teirutz"
@@ -4819,13 +4819,13 @@
    "step": "Kasha"
   },
   "22a:1": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "22a:2": {
    "step": "Shakla"
   },
   "22a:3": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "22a:4": {
    "step": "Shakla"
@@ -4873,7 +4873,7 @@
    "step": "Shakla"
   },
   "22a:19": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "62b:1": {
    "step": "Mishnah"
@@ -4885,13 +4885,13 @@
    "step": "Mishnah"
   },
   "62b:4": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "62b:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "62b:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "62b:7": {
    "step": "Raya"
@@ -4903,13 +4903,13 @@
    "step": "Raya"
   },
   "62b:10": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "62b:11": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "62b:12": {
-   "step": "Teirutz"
+   "step": "Raya"
   },
   "62b:13": {
    "step": "Raya"
@@ -4921,7 +4921,7 @@
    "step": "Raya"
   },
   "62b:16": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "62b:17": {
    "step": "Maskana"
@@ -4945,7 +4945,7 @@
    "step": "Raya"
   },
   "41b:6": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "41b:7": {
    "step": "Kasha"
@@ -4963,13 +4963,13 @@
    "step": "Teirutz"
   },
   "41b:12": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "41b:13": {
    "step": "Shakla"
   },
   "41b:14": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "41b:15": {
    "step": "Shakla"
@@ -4984,10 +4984,10 @@
    "step": "Teirutz"
   },
   "82a:1": {
-   "step": "Maskana"
+   "step": "Raya"
   },
   "82a:2": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "82a:3": {
    "step": "Shakla"
@@ -5005,10 +5005,10 @@
    "step": "Mishnah"
   },
   "82a:8": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "82a:9": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "82a:10": {
    "step": "Shakla"
@@ -5017,7 +5017,7 @@
    "step": "Raya"
   },
   "82a:12": {
-   "step": "Maskana"
+   "step": "Raya"
   },
   "82a:13": {
    "step": "Machlokes"
@@ -5026,7 +5026,7 @@
    "step": "Raya"
   },
   "56b:2": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "56b:3": {
    "step": "Shakla"
@@ -5059,7 +5059,7 @@
    "step": "Shakla"
   },
   "56b:13": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "56b:14": {
    "step": "Shakla"
@@ -5074,7 +5074,7 @@
    "step": "Shakla"
   },
   "56b:18": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "47a:1": {
    "step": "Raya"
@@ -5092,7 +5092,7 @@
    "step": "Shakla"
   },
   "47a:6": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "47a:7": {
    "step": "Mishnah"
@@ -5101,7 +5101,7 @@
    "step": "Machlokes"
   },
   "47a:9": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "47a:10": {
    "step": "Shakla"
@@ -5113,7 +5113,7 @@
    "step": "Shakla"
   },
   "47a:13": {
-   "step": "Maskana"
+   "step": "Raya"
   },
   "47a:14": {
    "step": "Kasha"
@@ -5152,10 +5152,10 @@
    "step": "Shakla"
   },
   "26a:9": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "26a:10": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "26a:11": {
    "step": "Shakla"
@@ -5164,19 +5164,19 @@
    "step": "Shakla"
   },
   "26a:13": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "26a:14": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "26a:15": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "26a:16": {
    "step": "Kasha"
   },
   "26a:17": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "5a:1": {
    "step": "Kasha"
@@ -5200,7 +5200,7 @@
    "step": "Teirutz"
   },
   "5a:8": {
-   "step": "Raya"
+   "step": "Kasha"
   },
   "5a:9": {
    "step": "Teirutz"
@@ -5209,7 +5209,7 @@
    "step": "Teirutz"
   },
   "5a:11": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "5a:12": {
    "step": "Kasha"
@@ -5248,7 +5248,7 @@
    "step": "Shakla"
   },
   "13a:7": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "13a:8": {
    "step": "Teirutz"
@@ -5260,13 +5260,13 @@
    "step": "Shakla"
   },
   "13a:11": {
-   "step": "Kasha"
+   "step": "Maskana"
   },
   "33a:1": {
    "step": "Raya"
   },
   "33a:2": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "33a:3": {
    "step": "Raya"
@@ -5278,16 +5278,16 @@
    "step": "Kasha"
   },
   "33a:6": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "33a:7": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "33a:8": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "33a:9": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "33a:10": {
    "step": "Kasha"
@@ -5296,7 +5296,7 @@
    "step": "Machlokes"
   },
   "33a:12": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "90a:1": {
    "step": "Maskana"
@@ -5314,7 +5314,7 @@
    "step": "Kasha"
   },
   "90a:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "90a:7": {
    "step": "Shakla"
@@ -5323,7 +5323,7 @@
    "step": "Kasha"
   },
   "90a:9": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "90a:10": {
    "step": "Shakla"
@@ -5332,13 +5332,13 @@
    "step": "Shakla"
   },
   "90a:12": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "90a:13": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "90a:14": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "90a:15": {
    "step": "Shakla"
@@ -5356,7 +5356,7 @@
    "step": "Raya"
   },
   "24a:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "24a:4": {
    "step": "Raya"
@@ -5365,31 +5365,31 @@
    "step": "Kasha"
   },
   "24a:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "24a:7": {
    "step": "Kasha"
   },
   "24a:8": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "24a:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "24a:10": {
    "step": "Kasha"
   },
   "24a:11": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "24a:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "24a:13": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "24a:14": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "24a:15": {
    "step": "Maskana"
@@ -5407,7 +5407,7 @@
    "step": "Shakla"
   },
   "15a:3": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "15a:4": {
    "step": "Kasha"
@@ -5455,7 +5455,7 @@
    "step": "Kasha"
   },
   "77b:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "77b:6": {
    "step": "Shakla"
@@ -5467,13 +5467,13 @@
    "step": "Kasha"
   },
   "77b:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "77b:10": {
    "step": "Teirutz"
   },
   "77b:11": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "77b:12": {
    "step": "Teirutz"
@@ -5482,7 +5482,7 @@
    "step": "Shakla"
   },
   "77b:14": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "77b:15": {
    "step": "Kasha"
@@ -5494,25 +5494,25 @@
    "step": "Kasha"
   },
   "77b:18": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "77b:19": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "77b:20": {
    "step": "Kasha"
   },
   "5b:1": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "5b:2": {
    "step": "Machlokes"
   },
   "5b:3": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "5b:4": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "5b:5": {
    "step": "Kasha"
@@ -5542,7 +5542,7 @@
    "step": "Kasha"
   },
   "5b:14": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "5b:15": {
    "step": "Teirutz"
@@ -5551,7 +5551,7 @@
    "step": "Raya"
   },
   "5b:17": {
-   "step": "Maskana"
+   "step": "Machlokes"
   },
   "5b:18": {
    "step": "Kasha"
@@ -5614,7 +5614,7 @@
    "step": "Kasha"
   },
   "79a:7": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "79a:8": {
    "step": "Kasha"
@@ -5653,25 +5653,25 @@
    "step": "Teirutz"
   },
   "79a:20": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "79a:21": {
    "step": "Shakla"
   },
   "15b:1": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "15b:2": {
    "step": "Kasha"
   },
   "15b:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "15b:4": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "15b:5": {
-   "step": "Maskana"
+   "step": "Raya"
   },
   "15b:6": {
    "step": "Shakla"
@@ -5707,7 +5707,7 @@
    "step": "Shakla"
   },
   "48a:3": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "48a:4": {
    "step": "Shakla"
@@ -5719,25 +5719,25 @@
    "step": "Kasha"
   },
   "48a:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "48a:8": {
    "step": "Machlokes"
   },
   "48a:9": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "48a:10": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "48a:11": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "48a:12": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "48a:13": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "48a:14": {
    "step": "Shakla"
@@ -5746,7 +5746,7 @@
    "step": "Shakla"
   },
   "48a:16": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "68b:1": {
    "step": "Shakla"
@@ -5767,7 +5767,7 @@
    "step": "Shakla"
   },
   "68b:7": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "68b:8": {
    "step": "Shakla"
@@ -5788,7 +5788,7 @@
    "step": "Shakla"
   },
   "68b:14": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "68b:15": {
    "step": "Shakla"
@@ -5803,7 +5803,7 @@
    "step": "Shakla"
   },
   "68b:19": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "68b:20": {
    "step": "Shakla"
@@ -5818,7 +5818,7 @@
    "step": "Shakla"
   },
   "78a:1": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "78a:2": {
    "step": "Shakla"
@@ -5830,19 +5830,19 @@
    "step": "Raya"
   },
   "78a:5": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "78a:6": {
    "step": "Kasha"
   },
   "78a:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "78a:8": {
    "step": "Shakla"
   },
   "78a:9": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "78a:10": {
    "step": "Raya"
@@ -5860,13 +5860,13 @@
    "step": "Kasha"
   },
   "78a:15": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "78a:16": {
    "step": "Teirutz"
   },
   "78a:17": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "78a:18": {
    "step": "Machlokes"
@@ -5884,7 +5884,7 @@
    "step": "Kasha"
   },
   "78a:23": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "78a:24": {
    "step": "Mishnah"
@@ -5905,10 +5905,10 @@
    "step": "Shakla"
   },
   "76b:1": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "76b:2": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "76b:3": {
    "step": "Kasha"
@@ -5917,10 +5917,10 @@
    "step": "Shakla"
   },
   "76b:5": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "76b:6": {
-   "step": "Kasha"
+   "step": "Machlokes"
   },
   "76b:7": {
    "step": "Raya"
@@ -5929,7 +5929,7 @@
    "step": "Teirutz"
   },
   "76b:9": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "76b:10": {
    "step": "Teirutz"
@@ -5953,7 +5953,7 @@
    "step": "Mishnah"
   },
   "76b:17": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "76b:18": {
    "step": "Shakla"
@@ -5962,13 +5962,13 @@
    "step": "Shakla"
   },
   "76b:20": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "76b:21": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "76b:22": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "21a:1": {
    "step": "Teirutz"
@@ -5995,13 +5995,13 @@
    "step": "Shakla"
   },
   "21a:9": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "21a:10": {
    "step": "Kasha"
   },
   "21a:11": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "21a:12": {
    "step": "Teirutz"
@@ -6016,7 +6016,7 @@
    "step": "Maskana"
   },
   "25b:2": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "25b:3": {
    "step": "Shakla"
@@ -6028,7 +6028,7 @@
    "step": "Shakla"
   },
   "3a:1": {
-   "step": "Maskana"
+   "step": "Teirutz"
   },
   "3a:2": {
    "step": "Kasha"
@@ -6040,7 +6040,7 @@
    "step": "Kasha"
   },
   "3a:5": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "3a:6": {
    "step": "Teirutz"
@@ -6064,7 +6064,7 @@
    "step": "Teirutz"
   },
   "3a:13": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "3a:14": {
    "step": "Shakla"
@@ -6091,7 +6091,7 @@
    "step": "Shakla"
   },
   "58a:6": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "58a:7": {
    "step": "Shakla"
@@ -6115,10 +6115,10 @@
    "step": "Shakla"
   },
   "58a:14": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "58a:15": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "58a:16": {
    "step": "Shakla"
@@ -6148,13 +6148,13 @@
    "step": "Shakla"
   },
   "51a:3": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "51a:4": {
    "step": "Shakla"
   },
   "51a:5": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "51a:6": {
    "step": "Kasha"
@@ -6172,13 +6172,13 @@
    "step": "Kasha"
   },
   "51a:11": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "51a:12": {
    "step": "Teirutz"
   },
   "51a:13": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "51a:14": {
    "step": "Raya"
@@ -6190,22 +6190,22 @@
    "step": "Machlokes"
   },
   "51a:17": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "51a:18": {
-   "step": "Teirutz"
-  },
-  "51a:19": {
    "step": "Shakla"
   },
-  "51a:20": {
+  "51a:19": {
    "step": "Teirutz"
+  },
+  "51a:20": {
+   "step": "Shakla"
   },
   "51a:21": {
    "step": "Kasha"
   },
   "36a:1": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "36a:2": {
    "step": "Teirutz"
@@ -6241,13 +6241,13 @@
    "step": "Shakla"
   },
   "36a:13": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "36a:14": {
    "step": "Raya"
   },
   "82b:1": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "82b:2": {
    "step": "Machlokes"
@@ -6265,7 +6265,7 @@
    "step": "Teirutz"
   },
   "82b:7": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "82b:8": {
    "step": "Kasha"
@@ -6289,10 +6289,10 @@
    "step": "Shakla"
   },
   "82b:15": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "82b:16": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "23a:1": {
    "step": "Shakla"
@@ -6325,7 +6325,7 @@
    "step": "Shakla"
   },
   "23a:11": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "23a:12": {
    "step": "Kasha"
@@ -6367,22 +6367,22 @@
    "step": "Shakla"
   },
   "14b:3": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "14b:4": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "14b:5": {
-   "step": "Shakla"
+   "step": "Maskana"
   },
   "14b:6": {
    "step": "Kasha"
   },
   "14b:7": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "14b:8": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "14b:9": {
    "step": "Teirutz"
@@ -6391,28 +6391,28 @@
    "step": "Teirutz"
   },
   "14b:11": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "14b:12": {
-   "step": "Maskana"
+   "step": "Machlokes"
   },
   "14b:13": {
    "step": "Shakla"
   },
   "14b:14": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "14b:15": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "14b:16": {
    "step": "Teirutz"
   },
   "14b:17": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "14b:18": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "63b:1": {
    "step": "Teirutz"
@@ -6433,7 +6433,7 @@
    "step": "Kasha"
   },
   "63b:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "63b:8": {
    "step": "Machlokes"
@@ -6448,13 +6448,13 @@
    "step": "Shakla"
   },
   "63b:12": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "63b:13": {
    "step": "Kasha"
   },
   "63b:14": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "63b:15": {
    "step": "Teirutz"
@@ -6469,19 +6469,19 @@
    "step": "Shakla"
   },
   "63b:19": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "63b:20": {
    "step": "Maskana"
   },
   "63b:21": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "63b:22": {
    "step": "Kasha"
   },
   "63b:23": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "63b:24": {
    "step": "Mishnah"
@@ -6496,7 +6496,7 @@
    "step": "Kasha"
   },
   "66a:4": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "66a:5": {
    "step": "Teirutz"
@@ -6523,16 +6523,16 @@
    "step": "Mishnah"
   },
   "66a:13": {
-   "step": "Raya"
-  },
-  "66a:14": {
-   "step": "Raya"
-  },
-  "66a:15": {
    "step": "Kasha"
   },
-  "66a:16": {
+  "66a:14": {
+   "step": "Teirutz"
+  },
+  "66a:15": {
    "step": "Shakla"
+  },
+  "66a:16": {
+   "step": "Maskana"
   },
   "66a:17": {
    "step": "Mishnah"
@@ -6541,7 +6541,7 @@
    "step": "Teirutz"
   },
   "27b:2": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "27b:3": {
    "step": "Raya"
@@ -6550,13 +6550,13 @@
    "step": "Teirutz"
   },
   "27b:5": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "27b:6": {
    "step": "Kasha"
   },
   "27b:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "27b:8": {
    "step": "Kasha"
@@ -6574,16 +6574,16 @@
    "step": "Shakla"
   },
   "83a:1": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "83a:2": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "83a:3": {
    "step": "Kasha"
   },
   "83a:4": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "83a:5": {
    "step": "Shakla"
@@ -6607,7 +6607,7 @@
    "step": "Teirutz"
   },
   "83a:12": {
-   "step": "Kasha"
+   "step": "Maskana"
   },
   "83a:13": {
    "step": "Shakla"
@@ -6619,25 +6619,25 @@
    "step": "Kasha"
   },
   "83a:16": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "83a:17": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "83a:18": {
    "step": "Maskana"
   },
   "83a:19": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "83a:20": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "83a:21": {
    "step": "Kasha"
   },
   "83a:22": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "83a:23": {
    "step": "Shakla"
@@ -6646,7 +6646,7 @@
    "step": "Kasha"
   },
   "83a:25": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "83a:26": {
    "step": "Maskana"
@@ -6667,7 +6667,7 @@
    "step": "Shakla"
   },
   "30a:4": {
-   "step": "Kasha"
+   "step": "Machlokes"
   },
   "30a:5": {
    "step": "Machlokes"
@@ -6685,7 +6685,7 @@
    "step": "Teirutz"
   },
   "30a:10": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "30a:11": {
    "step": "Shakla"
@@ -6709,10 +6709,10 @@
    "step": "Shakla"
   },
   "30a:18": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "30a:19": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "30a:20": {
    "step": "Kasha"
@@ -6721,7 +6721,7 @@
    "step": "Maskana"
   },
   "20b:2": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "20b:3": {
    "step": "Kasha"
@@ -6730,7 +6730,7 @@
    "step": "Shakla"
   },
   "20b:5": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "20b:6": {
    "step": "Kasha"
@@ -6757,7 +6757,7 @@
    "step": "Teirutz"
   },
   "20b:14": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "20b:15": {
    "step": "Raya"
@@ -6778,7 +6778,7 @@
    "step": "Shakla"
   },
   "16a:2": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "16a:3": {
    "step": "Teirutz"
@@ -6787,7 +6787,7 @@
    "step": "Shakla"
   },
   "16a:5": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "16a:6": {
    "step": "Kasha"
@@ -6802,25 +6802,25 @@
    "step": "Raya"
   },
   "63a:2": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "63a:3": {
    "step": "Kasha"
   },
   "63a:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "63a:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "63a:6": {
    "step": "Kasha"
   },
   "63a:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "63a:8": {
-   "step": "Teirutz"
+   "step": "Raya"
   },
   "63a:9": {
    "step": "Kasha"
@@ -6835,7 +6835,7 @@
    "step": "Teirutz"
   },
   "63a:13": {
-   "step": "Teirutz"
+   "step": "Machlokes"
   },
   "63a:14": {
    "step": "Shakla"
@@ -6844,37 +6844,37 @@
    "step": "Shakla"
   },
   "63a:16": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "63a:17": {
    "step": "Raya"
   },
   "88a:1": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "88a:2": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "88a:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "88a:4": {
    "step": "Raya"
   },
   "88a:5": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "88a:6": {
    "step": "Kasha"
   },
   "88a:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "88a:8": {
    "step": "Kasha"
   },
   "88a:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "88a:10": {
    "step": "Shakla"
@@ -6886,7 +6886,7 @@
    "step": "Shakla"
   },
   "88a:13": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "88a:14": {
    "step": "Shakla"
@@ -6904,19 +6904,19 @@
    "step": "Kasha"
   },
   "88a:19": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "88a:20": {
    "step": "Kasha"
   },
   "88a:21": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "88a:22": {
    "step": "Kasha"
   },
   "88a:23": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "32a:1": {
    "step": "Shakla"
@@ -6943,7 +6943,7 @@
    "step": "Teirutz"
   },
   "32a:9": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "32a:10": {
    "step": "Shakla"
@@ -6955,7 +6955,7 @@
    "step": "Teirutz"
   },
   "61b:1": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "61b:2": {
    "step": "Teirutz"
@@ -6964,7 +6964,7 @@
    "step": "Kasha"
   },
   "61b:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "61b:5": {
    "step": "Kasha"
@@ -6985,10 +6985,10 @@
    "step": "Kasha"
   },
   "61b:11": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "61b:12": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "61b:13": {
    "step": "Shakla"
@@ -7000,25 +7000,25 @@
    "step": "Raya"
   },
   "49a:3": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "49a:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "49a:5": {
-   "step": "Shakla"
-  },
-  "49a:6": {
    "step": "Kasha"
   },
+  "49a:6": {
+   "step": "Teirutz"
+  },
   "49a:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "49a:8": {
    "step": "Kasha"
   },
   "49a:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "49a:10": {
    "step": "Kasha"
@@ -7030,7 +7030,7 @@
    "step": "Kasha"
   },
   "49b:1": {
-   "step": "Machlokes"
+   "step": "Raya"
   },
   "49b:2": {
    "step": "Raya"
@@ -7081,7 +7081,7 @@
    "step": "Kasha"
   },
   "49b:18": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "49b:19": {
    "step": "Teirutz"
@@ -7096,25 +7096,25 @@
    "step": "Kasha"
   },
   "10b:2": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "10b:3": {
    "step": "Teirutz"
   },
   "10b:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "10b:5": {
    "step": "Kasha"
   },
   "10b:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "10b:7": {
-   "step": "Raya"
+   "step": "Teirutz"
   },
   "10b:8": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "10b:9": {
    "step": "Mishnah"
@@ -7141,10 +7141,10 @@
    "step": "Kasha"
   },
   "51b:1": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "51b:2": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "51b:3": {
    "step": "Shakla"
@@ -7177,10 +7177,10 @@
    "step": "Kasha"
   },
   "6b:4": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "6b:5": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "6b:6": {
    "step": "Shakla"
@@ -7192,7 +7192,7 @@
    "step": "Kasha"
   },
   "6b:9": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "6b:10": {
    "step": "Teirutz"
@@ -7201,10 +7201,10 @@
    "step": "Teirutz"
   },
   "6b:12": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "6b:13": {
-   "step": "Kasha"
+   "step": "Maskana"
   },
   "6b:14": {
    "step": "Shakla"
@@ -7231,7 +7231,7 @@
    "step": "Kasha"
   },
   "85a:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "85a:6": {
    "step": "Teirutz"
@@ -7246,55 +7246,55 @@
    "step": "Shakla"
   },
   "85a:10": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85a:11": {
    "step": "Raya"
   },
   "85a:12": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "85a:13": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85a:14": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "85a:15": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "85a:16": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85a:17": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "85a:18": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85a:19": {
-   "step": "Teirutz"
+   "step": "Raya"
   },
   "85a:20": {
    "step": "Teirutz"
   },
   "85a:21": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85a:22": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85a:23": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85a:24": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85a:25": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "85a:26": {
-   "step": "Shakla"
+   "step": "Maskana"
   },
   "85a:27": {
    "step": "Mishnah"
@@ -7360,7 +7360,7 @@
    "step": "Shakla"
   },
   "77a:5": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "77a:6": {
    "step": "Shakla"
@@ -7372,7 +7372,7 @@
    "step": "Shakla"
   },
   "77a:9": {
-   "step": "Shakla"
+   "step": "Maskana"
   },
   "77a:10": {
    "step": "Mishnah"
@@ -7384,7 +7384,7 @@
    "step": "Shakla"
   },
   "77a:13": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "77a:14": {
    "step": "Shakla"
@@ -7393,88 +7393,88 @@
    "step": "Kasha"
   },
   "77a:16": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "77a:17": {
    "step": "Kasha"
   },
   "77a:18": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "77a:19": {
    "step": "Shakla"
   },
   "69b:1": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "69b:2": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:3": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:4": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "69b:5": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "69b:6": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "69b:7": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:8": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:9": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:10": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:11": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:12": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:13": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:14": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:15": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "69b:16": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "69b:17": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "69b:18": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:19": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "69b:20": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "70b:1": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "70b:2": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70b:3": {
    "step": "Machlokes"
   },
   "70b:4": {
-   "step": "Kasha"
+   "step": "Raya"
   },
   "70b:5": {
    "step": "Machlokes"
@@ -7492,34 +7492,34 @@
    "step": "Raya"
   },
   "70b:10": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "70b:11": {
    "step": "Kasha"
   },
   "70b:12": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "70b:13": {
    "step": "Kasha"
   },
   "70b:14": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "70b:15": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "70b:16": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70b:17": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70b:18": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70b:19": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "70b:20": {
    "step": "Kasha"
@@ -7564,7 +7564,7 @@
    "step": "Teirutz"
   },
   "24b:14": {
-   "step": "Machlokes"
+   "step": "Teirutz"
   },
   "24b:15": {
    "step": "Machlokes"
@@ -7579,7 +7579,7 @@
    "step": "Shakla"
   },
   "68a:2": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "68a:3": {
    "step": "Shakla"
@@ -7606,7 +7606,7 @@
    "step": "Shakla"
   },
   "68a:11": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "68a:12": {
    "step": "Shakla"
@@ -7630,10 +7630,10 @@
    "step": "Teirutz"
   },
   "9a:6": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "9a:7": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "9a:8": {
    "step": "Mishnah"
@@ -7642,7 +7642,7 @@
    "step": "Mishnah"
   },
   "9a:10": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "9a:11": {
    "step": "Teirutz"
@@ -7651,7 +7651,7 @@
    "step": "Shakla"
   },
   "31b:1": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "31b:2": {
    "step": "Raya"
@@ -7675,7 +7675,7 @@
    "step": "Shakla"
   },
   "31b:9": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "31b:10": {
    "step": "Shakla"
@@ -7696,13 +7696,13 @@
    "step": "Shakla"
   },
   "37b:1": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "37b:2": {
    "step": "Kasha"
   },
   "37b:3": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "37b:4": {
    "step": "Teirutz"
@@ -7726,13 +7726,13 @@
    "step": "Kasha"
   },
   "37b:11": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "37b:12": {
    "step": "Shakla"
   },
   "37b:13": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "37b:14": {
    "step": "Shakla"
@@ -7759,16 +7759,16 @@
    "step": "Kasha"
   },
   "75a:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "75a:4": {
    "step": "Kasha"
   },
   "75a:5": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "75a:6": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "75a:7": {
    "step": "Shakla"
@@ -7792,7 +7792,7 @@
    "step": "Teirutz"
   },
   "75a:14": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "52a:1": {
    "step": "Mishnah"
@@ -7804,7 +7804,7 @@
    "step": "Kasha"
   },
   "52a:4": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "52a:5": {
    "step": "Raya"
@@ -7840,10 +7840,10 @@
    "step": "Shakla"
   },
   "52a:16": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "52a:17": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "52a:18": {
    "step": "Shakla"
@@ -7879,19 +7879,19 @@
    "step": "Shakla"
   },
   "59a:5": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "59a:6": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "59a:7": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "59a:8": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "59a:9": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "59a:10": {
    "step": "Mishnah"
@@ -7912,7 +7912,7 @@
    "step": "Teirutz"
   },
   "59a:16": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "59a:17": {
    "step": "Shakla"
@@ -7924,7 +7924,7 @@
    "step": "Kasha"
   },
   "59a:20": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "59a:21": {
    "step": "Mishnah"
@@ -7942,10 +7942,10 @@
    "step": "Shakla"
   },
   "62a:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "62a:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "62a:7": {
    "step": "Shakla"
@@ -7969,7 +7969,7 @@
    "step": "Shakla"
   },
   "62a:14": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "62a:15": {
    "step": "Raya"
@@ -7978,16 +7978,16 @@
    "step": "Shakla"
   },
   "62a:17": {
-   "step": "Shakla"
+   "step": "Maskana"
   },
   "71b:1": {
    "step": "Kasha"
   },
   "71b:2": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "71b:3": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "71b:4": {
    "step": "Machlokes"
@@ -7999,10 +7999,10 @@
    "step": "Teirutz"
   },
   "71b:7": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "71b:8": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "71b:9": {
    "step": "Mishnah"
@@ -8014,16 +8014,16 @@
    "step": "Kasha"
   },
   "71b:12": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "71b:13": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "71b:14": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "71b:15": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "71b:16": {
    "step": "Kasha"
@@ -8065,7 +8065,7 @@
    "step": "Kasha"
   },
   "28b:12": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "28b:13": {
    "step": "Shakla"
@@ -8086,13 +8086,13 @@
    "step": "Teirutz"
   },
   "8a:3": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "8a:4": {
-   "step": "Machlokes"
+   "step": "Shakla"
   },
   "8a:5": {
-   "step": "Raya"
+   "step": "Machlokes"
   },
   "8a:6": {
    "step": "Shakla"
@@ -8101,7 +8101,7 @@
    "step": "Shakla"
   },
   "8a:8": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "8a:9": {
    "step": "Raya"
@@ -8167,10 +8167,10 @@
    "step": "Teirutz"
   },
   "59b:19": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "59b:20": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "59b:21": {
    "step": "Kasha"
@@ -8179,10 +8179,10 @@
    "step": "Kasha"
   },
   "37a:1": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "37a:2": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "37a:3": {
    "step": "Shakla"
@@ -8203,10 +8203,10 @@
    "step": "Raya"
   },
   "37a:9": {
-   "step": "Teirutz"
+   "step": "Machlokes"
   },
   "37a:10": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "37a:11": {
    "step": "Raya"
@@ -8221,7 +8221,7 @@
    "step": "Kasha"
   },
   "37a:15": {
-   "step": "Teirutz"
+   "step": "Machlokes"
   },
   "37a:16": {
    "step": "Teirutz"
@@ -8236,7 +8236,7 @@
    "step": "Kasha"
   },
   "78b:3": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "78b:4": {
    "step": "Shakla"
@@ -8248,10 +8248,10 @@
    "step": "Kasha"
   },
   "78b:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "78b:8": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "78b:9": {
    "step": "Raya"
@@ -8266,7 +8266,7 @@
    "step": "Kasha"
   },
   "78b:13": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "78b:14": {
    "step": "Shakla"
@@ -8281,22 +8281,22 @@
    "step": "Shakla"
   },
   "78b:18": {
-   "step": "Teirutz"
+   "step": "Kasha"
   },
   "78b:19": {
-   "step": "Raya"
-  },
-  "78b:20": {
    "step": "Shakla"
   },
+  "78b:20": {
+   "step": "Teirutz"
+  },
   "35a:1": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "35a:2": {
    "step": "Kasha"
   },
   "35a:3": {
-   "step": "Raya"
+   "step": "Shakla"
   },
   "35a:4": {
    "step": "Teirutz"
@@ -8311,10 +8311,10 @@
    "step": "Teirutz"
   },
   "35a:8": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "35a:9": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "35a:10": {
    "step": "Kasha"
@@ -8323,7 +8323,7 @@
    "step": "Shakla"
   },
   "35a:12": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "35a:13": {
    "step": "Kasha"
@@ -8362,13 +8362,13 @@
    "step": "Machlokes"
   },
   "35b:8": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "35b:9": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "35b:10": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "35b:11": {
    "step": "Kasha"
@@ -8395,7 +8395,7 @@
    "step": "Shakla"
   },
   "43a:8": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "43a:9": {
    "step": "Shakla"
@@ -8419,19 +8419,19 @@
    "step": "Shakla"
   },
   "43a:16": {
-   "step": "Shakla"
+   "step": "Raya"
   },
   "43a:17": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "43a:18": {
    "step": "Shakla"
   },
   "81b:1": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "81b:2": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "81b:3": {
    "step": "Kasha"
@@ -8440,13 +8440,13 @@
    "step": "Teirutz"
   },
   "81b:5": {
-   "step": "Maskana"
+   "step": "Raya"
   },
   "81b:6": {
-   "step": "Machlokes"
+   "step": "Kasha"
   },
   "81b:7": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "81b:8": {
    "step": "Shakla"
@@ -8473,13 +8473,13 @@
    "step": "Kasha"
   },
   "81b:16": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "81b:17": {
    "step": "Kasha"
   },
   "81b:18": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "81b:19": {
    "step": "Machlokes"
@@ -8497,7 +8497,7 @@
    "step": "Shakla"
   },
   "81b:24": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "81b:25": {
    "step": "Shakla"
@@ -8506,7 +8506,7 @@
    "step": "Raya"
   },
   "73a:1": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "73a:2": {
    "step": "Shakla"
@@ -8515,10 +8515,10 @@
    "step": "Maskana"
   },
   "73a:4": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "73a:5": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "73a:6": {
    "step": "Kasha"
@@ -8536,19 +8536,19 @@
    "step": "Shakla"
   },
   "73a:11": {
-   "step": "Kasha"
+   "step": "Machlokes"
   },
   "73a:12": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "73a:13": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "73a:14": {
    "step": "Kasha"
   },
   "73a:15": {
-   "step": "Kasha"
+   "step": "Teirutz"
   },
   "73a:16": {
    "step": "Shakla"
@@ -8587,22 +8587,22 @@
    "step": "Shakla"
   },
   "55a:7": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "55a:8": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "55a:9": {
    "step": "Kasha"
   },
   "55a:10": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "55a:11": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "55a:12": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "55a:13": {
    "step": "Shakla"
@@ -8614,7 +8614,7 @@
    "step": "Kasha"
   },
   "55a:16": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "34a:1": {
    "step": "Kasha"
@@ -8668,7 +8668,7 @@
    "step": "Teirutz"
   },
   "45a:3": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "45a:4": {
    "step": "Maskana"
@@ -8677,16 +8677,16 @@
    "step": "Shakla"
   },
   "45a:6": {
-   "step": "Teirutz"
+   "step": "Shakla"
   },
   "45a:7": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "45a:8": {
-   "step": "Teirutz"
+   "step": "Machlokes"
   },
   "45a:9": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "45a:10": {
    "step": "Shakla"
@@ -8701,7 +8701,7 @@
    "step": "Mishnah"
   },
   "45a:14": {
-   "step": "Kasha"
+   "step": "Shakla"
   },
   "45a:15": {
    "step": "Raya"
@@ -8731,7 +8731,7 @@
    "step": "Mishnah"
   },
   "42b:1": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "42b:2": {
    "step": "Shakla"
@@ -8746,7 +8746,7 @@
    "step": "Teirutz"
   },
   "42b:6": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "42b:7": {
    "step": "Shakla"
@@ -8764,13 +8764,13 @@
    "step": "Teirutz"
   },
   "42b:12": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "42b:13": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "42b:14": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "42b:15": {
    "step": "Raya"
@@ -8779,7 +8779,7 @@
    "step": "Teirutz"
   },
   "42b:17": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "42b:18": {
    "step": "Shakla"
@@ -8797,10 +8797,10 @@
    "step": "Shakla"
   },
   "88b:5": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "88b:6": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "88b:7": {
    "step": "Kasha"
@@ -8815,7 +8815,7 @@
    "step": "Kasha"
   },
   "88b:11": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "88b:12": {
    "step": "Shakla"
@@ -8833,7 +8833,7 @@
    "step": "Teirutz"
   },
   "17a:1": {
-   "step": "Maskana"
+   "step": "Shakla"
   },
   "17a:2": {
    "step": "Kasha"
@@ -8851,10 +8851,10 @@
    "step": "Shakla"
   },
   "17a:7": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "17a:8": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "17a:9": {
    "step": "Mishnah"
@@ -8869,22 +8869,22 @@
    "step": "Shakla"
   },
   "17a:13": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "33b:1": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "33b:2": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "33b:3": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "33b:4": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "33b:5": {
-   "step": "Shakla"
+   "step": "Kasha"
   },
   "33b:6": {
    "step": "Raya"
@@ -8899,7 +8899,7 @@
    "step": "Machlokes"
   },
   "33b:10": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "33b:11": {
    "step": "Maskana"
@@ -8914,7 +8914,7 @@
    "step": "Raya"
   },
   "33b:15": {
-   "step": "Machlokes"
+   "step": "Maskana"
   },
   "80b:1": {
    "step": "Shakla"
@@ -8950,10 +8950,10 @@
    "step": "Shakla"
   },
   "80b:12": {
-   "step": "Raya"
+   "step": "Kasha"
   },
   "80b:13": {
-   "step": "Shakla"
+   "step": "Teirutz"
   },
   "80b:14": {
    "step": "Shakla"
@@ -8968,10 +8968,10 @@
    "step": "Machlokes"
   },
   "80b:18": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "80b:19": {
-   "step": "Shakla"
+   "step": "Machlokes"
   },
   "80b:20": {
    "step": "Kasha"
