@@ -11098,9 +11098,13 @@
     ],
     [
      "The land, bris and Torah",
-     "[Shulchan Aruch OC 187:3]",
+     "[Shulchan Aruch OC 187:2–3]",
      "One who did not say 'eretz chemdah tovah u'rechavah,' bris and Torah, or the kingdom of David, has not fulfilled it.",
      [
+      [
+       "Shulchan Aruch Orach Chaim 187:2",
+       "#/read/oc/sa/187/s2"
+      ],
       [
        "Shulchan Aruch Orach Chaim 187:3",
        "#/read/oc/sa/187/s3"
@@ -11131,6 +11135,176 @@
       [
        "Aruch HaShulchan Orach Chaim 47",
        "#/read/oc/ah/47"
+      ]
+     ]
+    ]
+   ]
+  },
+  "49a": {
+   "cx": [
+    [
+     "Continues",
+     "Essential mentions (48b) are completed; closing with two themes and forgetting Shabbos follow and continue on 49b.",
+     [
+      [
+       "Daf 48b",
+       "#/elucidated/berakhot/48b"
+      ],
+      [
+       "Daf 49b",
+       "#/elucidated/berakhot/49b"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "The third blessing",
+     "[Shulchan Aruch OC 188:3–4]",
+     "One must mention the kingdom of David; it opens 'rachem' and ends 'boneh Yerushalayim.'",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 188:3",
+       "#/read/oc/sa/188/s3"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 188:4",
+       "#/read/oc/sa/188/s4"
+      ],
+      [
+       "Mishnah Berurah 188",
+       "#/read/oc/mb/188"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 188",
+       "#/read/oc/ah/188"
+      ]
+     ]
+    ],
+    [
+     "The fourth blessing",
+     "[Shulchan Aruch OC 189:1]",
+     "Laws of the text of hatov v'hameitiv.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 189:1",
+       "#/read/oc/sa/189/s1"
+      ],
+      [
+       "Mishnah Berurah 189",
+       "#/read/oc/mb/189"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 189",
+       "#/read/oc/ah/189"
+      ]
+     ]
+    ],
+    [
+     "Forgetting Shabbos or Yom Tov",
+     "[Shulchan Aruch OC 188:6]",
+     "One who forgot Shabbos says 'baruch shenasan'; after beginning the fourth blessing he starts again.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 188:6",
+       "#/read/oc/sa/188/s6"
+      ],
+      [
+       "Mishnah Berurah 188",
+       "#/read/oc/mb/188"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 188",
+       "#/read/oc/ah/188"
+      ]
+     ]
+    ],
+    [
+     "Forgetting Rosh Chodesh",
+     "[Shulchan Aruch OC 188:7; 424:1]",
+     "One who forgot ya'aleh v'yavo on Rosh Chodesh does not repeat.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 188:7",
+       "#/read/oc/sa/188/s7"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 424:1",
+       "#/read/oc/sa/424/s1"
+      ],
+      [
+       "Mishnah Berurah 188",
+       "#/read/oc/mb/188"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 188",
+       "#/read/oc/ah/188"
+      ]
+     ]
+    ]
+   ]
+  },
+  "49b": {
+   "cx": [
+    [
+     "Continues",
+     "Forgetting in bentching (49a) is completed; the measure and the formula of zimun (Mishnah 7:3) follow and continue on 50a.",
+     [
+      [
+       "Daf 49a",
+       "#/elucidated/berakhot/49a"
+      ],
+      [
+       "Daf 50a",
+       "#/elucidated/berakhot/50a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Repeating bentching",
+     "[Shulchan Aruch OC 188:6–7]",
+     "On Shabbos and Yom Tov, forgetting after beginning the fourth blessing requires starting again; on Rosh Chodesh one does not repeat.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 188:6",
+       "#/read/oc/sa/188/s6"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 188:7",
+       "#/read/oc/sa/188/s7"
+      ],
+      [
+       "Mishnah Berurah 188",
+       "#/read/oc/mb/188"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 188",
+       "#/read/oc/ah/188"
+      ]
+     ]
+    ],
+    [
+     "The zimun formula",
+     "[Shulchan Aruch OC 192:1]",
+     "With three 'nevarech'; with ten 'nevarech Elokeinu.'",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 192:1",
+       "#/read/oc/sa/192/s1"
+      ],
+      [
+       "Mishnah Berurah 192",
+       "#/read/oc/mb/192"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 192",
+       "#/read/oc/ah/192"
+      ],
+      [
+       "Kaf HaChaim 192:1",
+       "#/read/oc/kh/192/s1"
       ]
      ]
     ]
