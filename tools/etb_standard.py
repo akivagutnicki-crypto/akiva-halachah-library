@@ -126,6 +126,9 @@ def apply(pack, amudim):
                     s['m'] = [r for r in (s.get('m') or []) if r[0] != LIB] + [[LIB, hr]]
             # 3. the footnote's sources
             fn = s.get('fn')
+            if fn and fn in A['notes'] and '[Sources:' in A['notes'][fn] and 'sefaria.org' not in A['notes'][fn] and book and not yer and not s.get('y'):
+                ref = f'{book} {a}:{i}'
+                A['notes'][fn] = A['notes'][fn].replace('[Sources: ', f'[Sources: <a class="s" data-r="{ref}" href="https://www.sefaria.org/{book.replace(" ", "_")}.{a}.{i}">{ref} (Sefaria)</a> | ', 1)
             if fn and fn in A['notes'] and '[Sources:' not in A['notes'][fn] and book and not yer and not s.get('y'):
                 ref = f'{book} {a}:{i}'; links = [f'<a class="s" data-r="{ref}" href="https://www.sefaria.org/{book.replace(" ", "_")}.{a}.{i}">{ref} (Sefaria)</a>']
                 if x is None:
