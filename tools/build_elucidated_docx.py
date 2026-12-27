@@ -833,7 +833,7 @@ def as_yevamos():
             out.append([(re.sub(r' \(Daf .*', ':', k).upper(), *rs[0][1:])] + w + ([('[Akiva Library: ', '', None, None)] + [(re.sub('^AHS ', 'Aruch HaShulchan, ', r[0].strip()[1:-1]), '', to(r), None) for r in lib] if lib else []))
         else: out.append([(re.sub(r'^\[(Rashi|Tosafos) \d+:', r'[\1 ', r[0]), *r[1:]) if r[2] else r for r in rs])   # "[Rashi 9:1]", by the line: at_words() gives each its number on the amud
     if len(out[2]) == 1 and out[2][0][0].startswith(f"Daf {dafim}  •  {dict([(3, 'Three'), (5, 'Five'), (8, 'Eight'), (10, 'Ten'), (11, 'Eleven')]).get(perakim)} Perakim  •  Elucidated Interlinear " + ('Edition' if PACK == 'horayot' else 'Study Draft')):   # Bava Kamma, Bava Metzia: the title page in other words, with a paragraph on how the edition is made
-        out[:5] = [out[0], out[1], [(f'Elucidated Interlinear Study Draft • Daf {dafim} · All {perakim} Perakim ({amud_n} Amudim)', *out[2][0][1:])], [(' • '.join(x.strip() for j in (3, 4) for x in text(out[j]).strip().split('\n')), *out[3][0][1:])]]
+        out[:5] = [out[0], out[1], [(f"Elucidated Interlinear {'Edition' if PACK == 'horayot' else 'Study Draft'} • Daf {dafim} · All {perakim} Perakim ({amud_n} Amudim)", *out[2][0][1:])], [(' • '.join(x.strip() for j in (3, 4) for x in text(out[j]).strip().split('\n')), *out[3][0][1:])]]
     else: out[:4] = [out[0], out[1], [(f'Complete {perakim}-Perek Elucidated Interlinear Edition • Daf {dafim} · All {perakim} Perakim ({amud_n} Amudim)', *out[2][0][1:])], [(text(out[3]).strip().replace('\n', ' • '), *out[3][0][1:])]] if re.sub(r' \((?:Double )?10-Agent Vetted\)$', '', text(out[2]).strip()) == f'Daf {dafim} • Complete {perakim}-Perek Elucidated Interlinear KDP Edition' else bad(2, 'the title page')
     if table: sys.exit(f'perakim of the contents with no banner: {table}')
     return out
@@ -1255,6 +1255,9 @@ else:
     edition['perakim'] = rows(['Perek', 'פֶּרֶק', 'Daf Range', 'Amudim / Segs', 'Library'])
     edition['sections'] = rows(['Section', 'Daf Range', 'Perakim Covered', 'Segs / Phrases / Links', 'Start Link'])
 
+if PACK == 'horayot':   # the file's note on its "Rashi", which stands before the first amud: also at the head of 2a, where the reader begins
+    _n = next(x for x in edition['about'] if x.startswith('In this edition, "Rashi"'))
+    amudim['2a']['bg'][1] = '<b>Note on this edition:</b> ' + EM(_n) + '<br>' + amudim['2a']['bg'][1]
 seg = sum(len(A['d']) for A in amudim.values()); phr = sum(len(s['ph']) for A in amudim.values() for s in A['d'])
 print(f'{PACK}: {len(amudim)} amudim, {seg} segments, {phr} phrases'); print(json.dumps(stats, ensure_ascii=False, indent=1)); print(sum(len(A['hl'][1]) for A in amudim.values() if A.get('hl')), 'halachah boxes;', json.dumps(edition, ensure_ascii=False)) if DRY else 0
 Path(f'/tmp/etb_log_{PACK}.json').write_text(json.dumps(log, ensure_ascii=False, indent=0))
