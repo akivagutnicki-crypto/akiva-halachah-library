@@ -214,7 +214,14 @@ def halachah(a, entry, drop):
     title, src, text = m[1].strip(), m[2].strip(), m[3].strip()
     daf = int(re.match(r'\d+', a)[0]); links, kept = [], []
     ctx = {'work': None, 'sec': None, 'si': None, 'rambam': None, 'hsec': None}
-    for tok in [t.strip() for t in re.split(r'[;,]\s*', src) if t.strip()]:
+    toks = []
+    for t in [t.strip() for t in re.split(r'[;,]\s*', src) if t.strip()]:
+        mm = re.match(r'(.*?)\s*\((AH|MB|KH|HaRav|BH)\)$', t)
+        if mm and re.search(r'(\d+):(\d+)$', mm[1]) and mm[2] != 'BH':   # "OC 340:15 (AH)": the se'if is the AH's
+            n2 = re.search(r'(\d+):(\d+)$', mm[1]); toks += [mm[1][:n2.start()] + n2[1], f'{mm[2]} {n2[1]}:{n2[2]}']
+        else:
+            toks += [mm[1], mm[2]] if mm else [t]
+    for tok in toks:
         if tok in drop: issue(a, f'"{title}": dropped "{tok}" (it does not say this)'); continue
         kept.append(tok)
         m = re.match(r"(?:(Shulchan Aruch|SA|Aruch HaShulchan|AH|Mishnah Berurah|MB|Kaf HaChaim|KH|Shulchan Aruch HaRav|HaRav)\s+)?(OC|YD|EH|CM)?\s*(\d+)(?::(\d+)(?:[–-]\d+)?|[–-]\d+)?$", tok)
@@ -240,6 +247,10 @@ def halachah(a, entry, drop):
             q = links[-1][1].split('/'); pg = anchors(f'kh-{q[2]}-{q[4]}')
             if pg and f'o{o[1]}' in pg[0]:
                 links[-1] = [links[-1][0].split(':')[0] + f':{o[1]}', '/'.join(q[:5]) + f'/o{o[1]}']; continue
+        if tok == 'BH' and ctx['si'] and ctx['sec']:   # Be'er HaGolah on the siman just cited
+            if (D / f"bh/{ctx['sec']}-{ctx['si']}.json.gz").exists():
+                links.append([f"Be'er HaGolah {SEC[[k for k, v in SEC.items() if v[0] == ctx['sec']][0]][1]} {ctx['si']}", f"#/read/{ctx['sec']}/bh/{ctx['si']}"])
+            continue
         if tok in WORKS:   # "MB", "AH" ... on the siman just cited
             code, name = WORKS[tok]
             if not ctx['si'] or (code == 'mb' and ctx['sec'] != 'oc'): continue
@@ -248,7 +259,7 @@ def halachah(a, entry, drop):
             links.append([f'{name} {lab}{ctx["si"]}', f"#/read/{ctx['sec']}/{code}/{ctx['si']}"]); continue
         if m and (m[1] or m[2] or ctx['work'] in ('sa', 'ah', 'mb', 'kh', 'harav')):
             work = {'Shulchan Aruch': 'sa', 'SA': 'sa', 'Aruch HaShulchan': 'ah', 'AH': 'ah', 'Mishnah Berurah': 'mb', 'MB': 'mb', 'Kaf HaChaim': 'kh', 'KH': 'kh',
-                    'Shulchan Aruch HaRav': 'harav', 'HaRav': 'harav'}.get(m[1], ctx['work'] if ctx['work'] != 'rambam' else 'sa')
+                    'Shulchan Aruch HaRav': 'harav', 'HaRav': 'harav'}.get(m[1], ctx['work'] if ctx['work'] in ('sa', 'ah', 'mb', 'kh', 'harav') else 'sa')
             sec = SEC[m[2]][0] if m[2] else (ctx['sec'] or ('oc' if work == 'mb' else None))
             if not sec: issue(a, f'"{title}": cannot tell the section of "{tok}"'); continue
             si, se = m[3], m[4]; ctx.update(work=work, sec=sec, si=si)
