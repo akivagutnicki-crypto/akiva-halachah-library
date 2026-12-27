@@ -71,6 +71,9 @@ for b in blocks():
     if re.match(r"Daf \d+[ab] — Shakla v'Tarya Roadmap", t): pend = 'rm'; continue
     if re.match(r'Daf \d+[ab] Bottom-Line Maskana:', t): F[cur]['mk'] = t.split(':', 1)[1].strip(); continue
     if re.match(r"Daf \d+[ab] — Halachah", t): pend = 'hl'; continue
+    if re.match(r"Yerushalmi( Parallel| [A-Z][\w']+ \d+:\d+(?:[–-]\d+)?)\s*(\([^)]*\))?:", t) and not t.startswith('Yerushalmi:'):
+        y = 'Yerushalmi: ' + re.sub(r'^Yerushalmi Parallel:\s*', '', t)
+        F[cur]['cx'] = (F[cur]['cx'] + ' | ' + y) if F[cur].get('cx') else y; pend = None; continue
     if t.startswith('Yerushalmi:') or t.startswith('Continues:') or re.match(r'Continues (from|on)\b', t, re.I): F[cur]['cx'] = t; pend = None; continue
     if pend == 'hl': F[cur]['hl'].append(t); continue
     if line is None: issue(cur, f'paragraph outside any line: {t[:80]}'); continue
