@@ -1520,34 +1520,6 @@
       "is_aggadata": false,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3a:4",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3a:4",
-              "text": "Marks the transition from the beginning-time of evening Shema to the end-time debate: 'Until the end of the first watch.'"
-            },
-            {
-              "author": "Shita Mekubetzet",
-              "ref": "Shita Mekubetzet on Berakhot 3a:4",
-              "url": "https://www.sefaria.org/Shita_Mekubetzet_on_Berakhot_3a:4",
-              "text": "Collects Rishonim commentary framing why the Mishnah chooses the poetic and cosmic term 'ashmurah' (watch) rather than a plain clock-hour measurement."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Chokhmat Shlomo",
-              "ref": "Chokhmat Shlomo on Berakhot 3a:4",
-              "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Berakhot_3a:4",
-              "text": "Notes the exact textual link back to the Mishnah on 2a as the springboard for the entire discussion of night watches on Daf 3."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -1573,12 +1545,6 @@
               "ref": "Rashi on Berakhot 3a:5",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3a:5",
               "text": "Explains the arithmetic: a standard twelve-hour night divides into three watches of four hours each, or four watches of three hours each."
-            },
-            {
-              "author": "Tosafot",
-              "ref": "Tosafot on Berakhot 3a:5",
-              "url": "https://www.sefaria.org/Tosafot_on_Berakhot_3a:5",
-              "text": "Addresses why the Mishnah speaks in terms of variable seasonal hours (sha'os zmaniyos) rather than fixed sixty-minute hours when defining the end of the first watch."
             },
             {
               "author": "Tosafot HaRosh",
@@ -1648,24 +1614,12 @@
               "ref": "Tosafot HaRosh on Berakhot 3a:6",
               "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3a:6",
               "text": "Emphasizes the parallel between the celestial chorus ('mishmaros barakia') and the physical world, noting that these cosmic transitions leave perceptible traces for human beings."
-            },
-            {
-              "author": "Abudarham",
-              "ref": "Abudarham",
-              "url": "https://www.sefaria.org/Abudarham",
-              "text": "Integrates the three angelic watches into the liturgy and theology of evening prayer and nightly praise."
             }
           ]
         },
         {
           "cat": "Acharonim",
           "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 3a:6",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_3a:6",
-              "text": "Unpacks the symbolism of three watches matching the three shifts of the night, linking human awareness of time directly to spiritual alignment with the heavenly hosts."
-            },
             {
               "author": "Ben Yehoyada",
               "ref": "Ben Yehoyada on Berakhot 3a:6",
@@ -1904,17 +1858,6 @@
           ]
         },
         {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Penei Yehoshua",
-              "ref": "Penei Yehoshua on Berakhot 3a:8",
-              "url": "https://www.sefaria.org/Penei_Yehoshua_on_Berakhot_3a:8",
-              "text": "Analyzes whether the Gemara's question presupposes a fixed halachic definition of evening (tzeis) and morning (alos hashachar) independent of sensory auditory cues."
-            }
-          ]
-        },
-        {
           "cat": "Chassidus",
           "entries": [
             {
@@ -1944,23 +1887,6 @@
       "is_aggadata": false,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3a:9",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3a:9",
-              "text": "Explains the two resolutions: either R' Eliezer specifies three crucial transitional moments (end of the first watch, beginning of the last, and midpoint of the middle—midnight), or he counts the end of all three watches."
-            },
-            {
-              "author": "Ritva",
-              "ref": "Ritva on Berakhot 3a:9",
-              "url": "https://www.sefaria.org/Ritva_on_Berakhot_3a:9",
-              "text": "Notes how the alternative resolution ('end of all three watches') prepares directly for the practical halachic ruling that follows regarding someone waking in a dark house."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -1982,33 +1908,10 @@
           "cat": "Rishonim",
           "entries": [
             {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3a:10",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3a:10",
-              "text": "Explains the practical halachic utility ('l'may nafka minah'): a person sleeping in a dark, windowless house who cannot observe the sky may rely on hearing a wife converse with her husband and a baby nursing to know that the time for morning Shema has arrived."
-            },
-            {
-              "author": "Rashba",
-              "ref": "Rashba on Berakhot 3a:10",
-              "url": "https://www.sefaria.org/Rashba_on_Berakhot_3a:10",
-              "text": "Discusses whether this sign marks alos hashachar (dawn) or misheyakir (when one can recognize an acquaintance), clarifying its halachic applicability to reciting morning Shema."
-            },
-            {
               "author": "Tosafot",
               "ref": "Tosafot on Berakhot 3a:10",
               "url": "https://www.sefaria.org/Tosafot_on_Berakhot_3a:10",
               "text": "Points out the halachic nuance between the earliest permissible time for morning Shema b'dieved and the optimal time l'chatchilah."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Penei Yehoshua",
-              "ref": "Penei Yehoshua on Berakhot 3a:10",
-              "url": "https://www.sefaria.org/Penei_Yehoshua_on_Berakhot_3a:10",
-              "text": "Explores the relationship between auditory signs and visual certainty in determining zmanim for mitzvos dependent on day and night."
             }
           ]
         },
@@ -2030,23 +1933,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.3a.11",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3a:11",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3a:11",
-              "text": "Explains Rav Yitzchak bar Shmuel's teaching in the name of Rav: at each of the three watches of the night, the Holy One, Blessed be He, sits and roars like a lion—'Woe that I have destroyed My house, burned My sanctuary, and exiled My children among the nations!'"
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3a:11",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3a:11",
-              "text": "Notes how the anthropomorphism of Hashem 'roaring like a lion' conveys the intensity of Divine grief over the exile of Israel and the destruction of the Temple."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -2152,18 +2038,6 @@
               "ref": "Rashi on Berakhot 3a:12",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3a:12",
               "text": "Sets the poignant scene: R' Yosi entered one of the ruins of Jerusalem to pray, and Eliyahu HaNavi ('remembered for good') guarded the entrance until R' Yosi finished his prayer, then gently rebuked him for entering a ruin."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3a:12",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3a:12",
-              "text": "Notes why Eliyahu waited until R' Yosi finished his Amidah before speaking to him—both to avoid interrupting his prayer and to protect him from danger during his devotion."
-            },
-            {
-              "author": "Ritva",
-              "ref": "Ritva on Berakhot 3a:12",
-              "url": "https://www.sefaria.org/Ritva_on_Berakhot_3a:12",
-              "text": "Highlights the etiquette of Eliyahu greeting R' Yosi with 'Shalom alecha, Rebbi,' modeling supreme deference toward a Torah scholar even while offering correction."
             }
           ]
         },
@@ -2175,18 +2049,6 @@
               "ref": "Ben Yehoyada on Berakhot 3a:12",
               "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_3a:12",
               "text": "Explains the nuance of 'at that moment I learned three things from him': because Eliyahu appeared frequently to R' Yosi (as Petach Einayim notes), the Baraisa emphasizes that R' Yosi learned these three specific lessons on that single encounter."
-            },
-            {
-              "author": "Petach Einayim (Chida)",
-              "ref": "Petach Einayim on Berakhot 3a:12",
-              "url": "https://www.sefaria.org/Petach_Einayim_on_Berakhot_3a:12",
-              "text": "Notes that Eliyahu was a regular companion and teacher to R' Yosi, making this encounter in the ruins of Jerusalem part of an ongoing prophetic intimacy."
-            },
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 3a:12",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_3a:12",
-              "text": "Points out the dramatic contrast between the desolate ruin and the sacred dialogue between R' Yosi and Eliyahu over prayer and exile."
             }
           ]
         },
@@ -2277,23 +2139,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3a:13",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3a:13",
-              "text": "Enumerates the three practical lessons R' Yosi derived from Eliyahu's brief exchange: (1) one must not enter a ruin, (2) one may pray on the road, and (3) one who prays on the road recites a short prayer."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3a:13",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3a:13",
-              "text": "Explains how R' Yosi inferred the halachah of praying a short prayer on the road from Eliyahu's remark: 'You should have prayed on the road and recited a short prayer.'"
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -2301,12 +2146,6 @@
               "ref": "Ben Yehoyada on Berakhot 3a:13",
               "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_3a:13",
               "text": "Examines why R' Yosi specifically highlights learning 'three things' in that single hour, drawing a lesson in maximizing every spiritual encounter."
-            },
-            {
-              "author": "Chidushei Halachot (Maharsha)",
-              "ref": "Chidushei Halachot on Berakhot 3a:13",
-              "url": "https://www.sefaria.org/Chidushei_Halachot_on_Berakhot_3a:13",
-              "text": "Clarifies the exact legal deduction that makes 'praying on the road' distinct from 'entering a ruin to pray.'"
             }
           ]
         },
@@ -2369,18 +2208,6 @@
               "ref": "Rashi on Berakhot 3a:14:1",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3a:14:1",
               "text": "Explains the Heavenly voice (bas kol) cooing like a dove over the churban, and the comfort offered in the second half: 'Happy is the King Who is praised thus in His house!'—when Israel enters synagogues and study halls and answers 'Yehei Shmei Rabba mevorach!'"
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3a:14",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3a:14",
-              "text": "Notes the pairing of the bas kol's threefold daily lament with Israel's threefold daily response in Kaddish, underscoring the profound reciprocal bond between God and Israel."
-            },
-            {
-              "author": "Abudarham",
-              "ref": "Abudarham",
-              "url": "https://www.sefaria.org/Abudarham",
-              "text": "Highlights this passage as the supreme Talmudic source for the power and sanctity of answering 'Yehei Shmei Rabba' with full concentration."
             }
           ]
         },
@@ -2392,18 +2219,6 @@
               "ref": "Ben Yehoyada on Berakhot 3a:14",
               "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_3a:14",
               "text": "Explains why the bas kol specifically cries three times every day: corresponding to the three daily prayers (Shacharis, Minchah, Ma'ariv), through whose merit the redemption will come. Also explains 'in His house' via the Arizal's teaching that Kaddish elevates the worlds of prayer from Asiyah to Yetzirah and Beriyah."
-            },
-            {
-              "author": "Petach Einayim (Chida)",
-              "ref": "Petach Einayim on Berakhot 3a:14",
-              "url": "https://www.sefaria.org/Petach_Einayim_on_Berakhot_3a:14",
-              "text": "Highlights the phrase 'woe to the father who exiled his children' as a tender expression of unstoppable Divine compassion."
-            },
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 3a:14",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_3a:14",
-              "text": "Contrasts the lion's roar (3a:11) with the dove's coo (3a:14): both express the grief of exile, the former in strength and the latter in mournful yearning."
             }
           ]
         },
@@ -2513,23 +2328,6 @@
               "ref": "Rashi on Berakhot 3a:15",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3a:15",
               "text": "Lists the three reasons one may not enter a ruin: (1) chashad (suspicion of immorality), (2) mapoles (danger of structural collapse), and (3) mazikin (harmful spirits/demons)."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3a:15",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3a:15",
-              "text": "Introduces the Gemara's logical elimination (tzrichusa) asking why all three reasons must be stated independently rather than relying on collapse alone."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Penei Yehoshua",
-              "ref": "Penei Yehoshua on Berakhot 3a:15",
-              "url": "https://www.sefaria.org/Penei_Yehoshua_on_Berakhot_3a:15",
-              "text": "Examines the halachic weight of chashad (avoiding appearances of wrongdoing) alongside physical safety (sakanas mapoles) and spiritual danger (mazikin)."
             }
           ]
         },
@@ -2614,17 +2412,6 @@
       "is_aggadata": false,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:2",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:2",
-              "text": "Explains that in a case of two people entering together, the concern of harmful demons (mazikin) does not apply, since demons generally harm only a solitary person."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -2689,17 +2476,6 @@
       "is_aggadata": false,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Shita Mekubetzet",
-              "ref": "Shita Mekubetzet on Berakhot 3b:4",
-              "url": "https://www.sefaria.org/Shita_Mekubetzet_on_Berakhot_3b:4",
-              "text": "Follows the Gemara's second step in the tzrichusa: why specify the danger of collapse when suspicion and demons might already forbid entry?"
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -2729,17 +2505,6 @@
       "is_aggadata": false,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Shita Mekubetzet",
-              "ref": "Shita Mekubetzet on Berakhot 3b:5",
-              "url": "https://www.sefaria.org/Shita_Mekubetzet_on_Berakhot_3b:5",
-              "text": "Explains that the danger of collapse is specifically needed for two upright, righteous men (shnei kesheirim): onlookers will not suspect them, and demons will not harm two together, yet the crumbling ceiling may still fall."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -2757,17 +2522,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.3b.6",
       "is_aggadata": false,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Shita Mekubetzet",
-              "ref": "Shita Mekubetzet on Berakhot 3b:6",
-              "url": "https://www.sefaria.org/Shita_Mekubetzet_on_Berakhot_3b:6",
-              "text": "Presents the third step of the tzrichusa: why must the Baraisa explicitly mention mazikin (demons) when suspicion and collapse already deter entry?"
-            }
-          ]
-        },
         {
           "cat": "TorahLM",
           "entries": [
@@ -2787,17 +2541,6 @@
       "is_aggadata": false,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Shita Mekubetzet",
-              "ref": "Shita Mekubetzet on Berakhot 3b:7",
-              "url": "https://www.sefaria.org/Shita_Mekubetzet_on_Berakhot_3b:7",
-              "text": "Answers that mazikin applies even in a new ruin (no collapse) entered by two upright men (no suspicion)."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -2815,17 +2558,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.3b.8",
       "is_aggadata": false,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Shita Mekubetzet",
-              "ref": "Shita Mekubetzet on Berakhot 3b:8",
-              "url": "https://www.sefaria.org/Shita_Mekubetzet_on_Berakhot_3b:8",
-              "text": "Challenges that answer: surely if there are two people together, we should not fear mazikin either!"
-            }
-          ]
-        },
         {
           "cat": "TorahLM",
           "entries": [
@@ -2858,12 +2590,6 @@
               "ref": "Tosafot on Berakhot 3b:9",
               "url": "https://www.sefaria.org/Tosafot_on_Berakhot_3b:9",
               "text": "Notes how the alternative answer ('in a field') preserves the rule that mazikin generally do not endanger two people together outside their habitual dwelling."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 3b:9",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_3b:9",
-              "text": "Rationalizes the discussion in terms of real-world dangers lurking in desolate, isolated structures far from human habitation."
             }
           ]
         },
@@ -2896,28 +2622,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.3b.10",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:10",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:10",
-              "text": "Introduces the explicit Tannaitic Baraisa on the number of night watches: Rebbi (R' Yehuda HaNasi) says there are four watches, while R' Nasan says there are three watches."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Ben Yehoyada",
-              "ref": "Ben Yehoyada on Berakhot 3b:10",
-              "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_3b:10",
-              "text": "Notes that both opinions represent true, complementary ways of mapping the spiritual shifts of the night."
-            }
-          ]
-        },
         {
           "cat": "Mussar & Machshavah",
           "entries": [
@@ -2976,34 +2680,6 @@
       "is_aggadata": false,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:11",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:11",
-              "text": "Presents R' Nasan's Scriptural proof from Gideon's night attack in Judges 7:19 ('at the beginning of the middle watch'): there is no 'middle' (tichonah) unless there is one before it and one after it—proving three watches total."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:11",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:11",
-              "text": "Examines the linguistic precision of 'ha'ashmores hatichonah' as implying a unique center between two flanking watches."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Chokhmat Shlomo",
-              "ref": "Chokhmat Shlomo on Berakhot 3b:11",
-              "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Berakhot_3b:11",
-              "text": "Notes the parallel textual usage of 'tichonah' across Tanakh and Tosefta."
-            }
-          ]
-        },
-        {
           "cat": "Meforshei Pesukim & Midrashim",
           "entries": [
             {
@@ -3033,17 +2709,6 @@
       "is_aggadata": false,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:12",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:12",
-              "text": "Explains how Rebbi (who holds four watches) reads 'the middle watch': it means 'one of the middle ones among the middle watches'—i.e., either the second or third watch, both nestled between the first and fourth."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -3061,23 +2726,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.3b.13",
       "is_aggadata": false,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:13",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:13",
-              "text": "Presents R' Nasan's crisp grammatical rebuttal: the verse does not say 'one of the middle ones among the middle watches,' it says 'the middle watch' in the singular!"
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:13",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:13",
-              "text": "Highlights the force of the definite article ('hatichonah') in indicating a single unique midpoint."
-            }
-          ]
-        },
         {
           "cat": "TorahLM",
           "entries": [
@@ -3104,12 +2752,6 @@
               "ref": "Rashi on Berakhot 3b:14",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:14",
               "text": "Explains Rebbi's proof from two verses in Tehillim 119: 'At midnight I rise to give thanks to You' (119:62) and 'My eyes anticipate the watches' (119:148). Since David arose at midnight and still faced plural 'watches' (at least two) before morning, the night must have four watches total."
-            },
-            {
-              "author": "Tosafot",
-              "ref": "Tosafot on Berakhot 3b:14",
-              "url": "https://www.sefaria.org/Tosafot_on_Berakhot_3b:14",
-              "text": "Checks the exact arithmetic of half a night containing two full watches to establish four watches total."
             }
           ]
         },
@@ -3201,29 +2843,6 @@
               "ref": "Rashi on Berakhot 3b:15",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:15",
               "text": "Shows how R' Nasan defends three watches by aligning with R' Yehoshua (Mishnah 9b): kings rise at three hours of the day, so from midnight until David's rising-time (six hours of night + two hours of day = eight hours) encompasses two full four-hour watches—plural 'ashmuros'!"
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:15",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:15",
-              "text": "Checks the math: six hours from midnight to sunrise plus the first two hours of daytime equals eight hours, neatly yielding two four-hour watches."
-            },
-            {
-              "author": "Ritva",
-              "ref": "Ritva on Berakhot 3b:15",
-              "url": "https://www.sefaria.org/Ritva_on_Berakhot_3b:15",
-              "text": "Highlights the conceptual cross-reference to the Mishnah on 9b ('until three hours, for such is the way of kings to rise')."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Penei Yehoshua",
-              "ref": "Penei Yehoshua on Berakhot 3b:15",
-              "url": "https://www.sefaria.org/Penei_Yehoshua_on_Berakhot_3b:15",
-              "text": "Analyzes the slight gap between 'until three hours' in the Mishnah and counting 'two hours' of the day here (i.e. up to the start of the third hour)."
             }
           ]
         },
@@ -3246,23 +2865,6 @@
       "is_aggadata": false,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:16",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:16",
-              "text": "Presents Rav Ashi's elegant linguistic resolution: even one and a half watches (from midnight to dawn in a three-watch night) may naturally be referred to in the plural as 'watches' (ashmuros)."
-            },
-            {
-              "author": "Tosafot",
-              "ref": "Tosafot on Berakhot 3b:16",
-              "url": "https://www.sefaria.org/Tosafot_on_Berakhot_3b:16",
-              "text": "Notes how Rav Ashi removes the need to tie R' Nasan strictly to R' Yehoshua's view on 9b."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -3280,40 +2882,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.3b.17",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:17",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:17",
-              "text": "Explains the incidental teaching (agav) brought in the name of R' Zerika / R' Ami / R' Yehoshua ben Levi: one should not speak in the presence of a deceased person except matters concerning the deceased himself."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:17",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:17",
-              "text": "Notes the principle of lo'eg l'rash ('mocking the poor')—speaking Torah or unrelated matters before one who can no longer fulfill mitzvos or study."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 3b:17",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_3b:17",
-              "text": "Stresses that this law cultivates deep awe, respect, and sensitivity toward the departed soul."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Ben Yehoyada",
-              "ref": "Ben Yehoyada on Berakhot 3b:17",
-              "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_3b:17",
-              "text": "Clarifies how the soul remains aware of what is said in its presence prior to burial, echoing Shabbat 152b."
-            }
-          ]
-        },
         {
           "cat": "Mussar & Machshavah",
           "entries": [
@@ -3379,23 +2947,6 @@
               "ref": "Rashi on Berakhot 3b:18",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:18",
               "text": "Records the first version of R' Abba bar Kahana's qualification: the restriction applies specifically to Torah discussions (so as not to mock the dead who can no longer learn), whereas mundane speech is not restricted."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:18",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:18",
-              "text": "Distinguishes between halachic Torah discourse that triggers lo'eg l'rash and ordinary logistical conversation needed for the household."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Chokhmat Shlomo",
-              "ref": "Chokhmat Shlomo on Berakhot 3b:18",
-              "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Berakhot_3b:18",
-              "text": "Reviews the practical ramifications of R' Abba bar Kahana's first version for Shulchan Aruch Yoreh De'ah 344."
             }
           ]
         },
@@ -3417,29 +2968,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.3b.19",
       "is_aggadata": false,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:19",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:19",
-              "text": "Records the stricter second version ('ika d'amri'): the restriction applies even to words of Torah—and all the more so to idle, mundane chatter!"
-            },
-            {
-              "author": "Ritva",
-              "ref": "Ritva on Berakhot 3b:19",
-              "url": "https://www.sefaria.org/Ritva_on_Berakhot_3b:19",
-              "text": "Explains the rationale of the stricter version: showing total presence, reverence, and lack of frivolity before the deceased."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 3b:19",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_3b:19",
-              "text": "Notes the halachic practice to avoid both frivolous conversation and unrelated Torah study in the immediate presence of the body."
-            }
-          ]
-        },
         {
           "cat": "TorahLM",
           "entries": [
@@ -3466,23 +2994,6 @@
               "ref": "Rashi on Berakhot 3b:20",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:20",
               "text": "Returns to King David's midnight routine: Tehillim 119:147 says 'I anticipated the neshef and cried out,' and Proverbs 7:9 proves neshef means evening—implying David rose already at dusk, not midnight!"
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:20",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:20",
-              "text": "Frames the apparent contradiction between Tehillim 119:62 (midnight) and 119:147 (neshef/dusk) that drives the next several lines."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Ben Yehoyada",
-              "ref": "Ben Yehoyada on Berakhot 3b:20",
-              "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_3b:20",
-              "text": "Connects David's rising at both dusk and midnight to his constant readiness for Divine service without yielding to slumber."
             }
           ]
         },
@@ -3613,29 +3124,6 @@
               "ref": "Rashi on Berakhot 3b:22",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:22",
               "text": "Explains the two iconic descriptions of David's night: R' Zeira says until midnight he would doze like a horse (brief, light slumber), and from midnight onward he would strengthen himself like a lion; Rav Ashi says until midnight he engaged in Torah study, and from midnight onward in songs and praises."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:22",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:22",
-              "text": "Compares the horse's light, intermittent sleep (sixty breaths) with the lion's roaring vigor at midnight."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Ben Yehoyada",
-              "ref": "Ben Yehoyada on Berakhot 3b:22",
-              "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_3b:22",
-              "text": "Explains why the Gemara pairs Torah before midnight with song after midnight: Torah draws down the foundation of understanding, while songs and praises crown the night with joy as dawn approaches."
-            },
-            {
-              "author": "Chidushei Agadot (Maharsha)",
-              "ref": "Chidushei Agadot on Berakhot 3b:22",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_3b:22",
-              "text": "Shows how R' Zeira and Rav Ashi reflect complementary dimensions of David's spiritual rhythm—physical readiness and intellectual/musical elevation."
             }
           ]
         },
@@ -3743,17 +3231,6 @@
       "is_aggadata": false,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:24",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:24",
-              "text": "Notes the attempted answer: 'from evening until the next evening'—meaning a full twenty-four-hour battle."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -3808,23 +3285,6 @@
               "ref": "Rashi on Berakhot 3b:26",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:26",
               "text": "Presents Rava's celebrated linguistic resolution: 'neshef' denotes any transition where one time blows away ('nashaf') and the other arrives—both dawn (night passes, day arrives) and dusk (day passes, night arrives)."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:26",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:26",
-              "text": "Notes the etymological root connecting 'neshef' (twilight) with 'nashaf' (to blow/pass away), neatly accounting for both morning and evening verses."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Chokhmat Shlomo",
-              "ref": "Chokhmat Shlomo on Berakhot 3b:26",
-              "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Berakhot_3b:26",
-              "text": "Reviews Rava's resolution as settling the lexical ambiguity of neshef throughout Tanakh."
             }
           ]
         },
@@ -3846,28 +3306,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.3b.27",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:27",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:27",
-              "text": "Poses the dramatic question: how did King David know the exact moment of midnight when even Moshe Rabbeinu said 'about midnight' (kachatzos, Exodus 11:4)?"
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Ben Yehoyada",
-              "ref": "Ben Yehoyada on Berakhot 3b:27",
-              "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_3b:27",
-              "text": "Explores the contrast between Moshe's prophecy—which bridged the infinite into human language—and David's physical-spiritual sign of the harp."
-            }
-          ]
-        },
         {
           "cat": "Mussar & Machshavah",
           "entries": [
@@ -3944,23 +3382,6 @@
               "ref": "Rashi on Berakhot 3b:28",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:28",
               "text": "Explains why Moshe deliberately said 'kachatzos' ('about midnight') even though Hashem told him 'bachatzos' (exact midnight): lest Pharaoh's astrologers miscalculate the hour and claim Moshe was a liar ('Moshe badai hu')."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:28",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:28",
-              "text": "Underscores the Talmudic axiom: 'Is there any doubt before Heaven?!'—God's knowledge is absolute, and the approximation belongs solely to human perception."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Penei Yehoshua",
-              "ref": "Penei Yehoshua on Berakhot 3b:28",
-              "url": "https://www.sefaria.org/Penei_Yehoshua_on_Berakhot_3b:28",
-              "text": "Examines why Moshe worried about Pharaoh's astrologers disputing the exact second rather than simply trusting the obvious miracle of the plague."
             }
           ]
         },
@@ -4029,41 +3450,6 @@
               "ref": "Rashi on Berakhot 3b:29:1",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:29:1",
               "text": "Explains the famous miracle of David's harp: it hung above his bed with its openings facing north. As taught in Bava Basra 25a, four winds blow each day—east in the first six hours of day, south in the last six, west at the start of night, and the north wind at midnight. Thus, at exact midnight the north wind blew through the harp, making it play by itself and waking David to learn Torah until dawn."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:29",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:29",
-              "text": "Details the transition at dawn: the Sages of Israel would enter before David and report, 'Our lord the King, your people Israel need sustenance (parnasah)!'—and David would humbly tell them, 'Go and sustain one another.'"
-            },
-            {
-              "author": "Abudarham",
-              "ref": "Abudarham",
-              "url": "https://www.sefaria.org/Abudarham",
-              "text": "Cites David's harp and midnight awakening as the foundational archetype of Jewish sacred song and nightly devotion."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Ben Yehoyada",
-              "ref": "Ben Yehoyada on Berakhot 3b:29",
-              "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_3b:29",
-              "text": "Unpacks the deep lesson of David's response ('go sustain one another' / 'a handful does not satisfy the lion'): true Jewish kingship recognizes that material sustenance flows through mutual responsibility and Divine blessing."
-            },
-            {
-              "author": "Chidushei Agadot (Maharsha)",
-              "ref": "Chidushei Agadot on Berakhot 3b:29",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_3b:29",
-              "text": "Explains the synergy between the north wind (symbolizing gold/judgment turning to wisdom) and the harp of David (turning nighttime silence into Torah and melody)."
-            },
-            {
-              "author": "Petach Einayim (Chida)",
-              "ref": "Petach Einayim on Berakhot 3b:29",
-              "url": "https://www.sefaria.org/Petach_Einayim_on_Berakhot_3b:29",
-              "text": "Notes why David needed a miraculous instrument specifically at midnight: uniting the physical world, the wind of heaven, and royal Torah study."
             }
           ]
         },
@@ -4191,12 +3577,6 @@
               "ref": "Rashi on Berakhot 3b:30",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:30",
               "text": "Describes the solemn royal procedure when David realized the nation needed expansion to sustain itself: they consulted with Achitophel (the royal counselor), took counsel with the Sanhedrin, and inquired of the Urim ve'Tumim."
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:30",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:30",
-              "text": "Notes the layered balance of power in Jewish governance: strategic wisdom (Achitophel), halachic and judicial consensus (Sanhedrin), and Divine confirmation (Urim ve'Tumim)."
             }
           ]
         },
@@ -4254,23 +3634,6 @@
               "ref": "Rashi on Berakhot 3b:31",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:31",
               "text": "Provides Rav Yosef's Scriptural anchor from I Chronicles 27:34: 'After Achitophel were Benayahu ben Yehoyada [head of the Sanhedrin] and Evyatar [Kohen Gadol, bearing the Urim ve'Tumim], and the general of the king's army was Yoav.'"
-            },
-            {
-              "author": "Tosafot HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 3b:31",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_3b:31",
-              "text": "Explains how the verse's exact ordering mirrors the sequential consultation of counselor, court, priesthood, and military command."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Chokhmat Shlomo",
-              "ref": "Chokhmat Shlomo on Berakhot 3b:31",
-              "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Berakhot_3b:31",
-              "text": "Clarifies the historical identification of Benayahu ben Yehoyada as head of the Sanhedrin and Evyatar as Kohen Gadol."
             }
           ]
         },
@@ -4303,17 +3666,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.3b.32",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 3b:32",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_3b:32",
-              "text": "Closes the amud by confirming Achitophel's stature via II Samuel 16:23: 'The counsel of Achitophel, which he counseled in those days, was as if a man inquired of the word of God.'"
-            }
-          ]
-        },
         {
           "cat": "Mussar & Machshavah",
           "entries": [
@@ -7235,18 +6587,6 @@
               "ref": "Tzidkat HaTzadik 68:1",
               "url": "https://www.sefaria.org/Tzidkat_HaTzadik_68:1",
               "text": "Rav Tzadok emphasizes that the battlefield is the heart itself: stirring up the Yetzer HaTov means awakening the innate inner desire for closeness to Hashem."
-            },
-            {
-              "author": "Kedushat Levi",
-              "ref": "Kedushat Levi",
-              "url": "https://www.sefaria.org/Kedushat_Levi",
-              "text": "Reb Levi Yitzchak of Berditchev highlights how even the struggle against the Yetzer HaRa transforms darkness into elevated service when paired with Torah and Shema."
-            },
-            {
-              "author": "Sefat Emet",
-              "ref": "Sefat Emet",
-              "url": "https://www.sefaria.org/Sefat_Emet",
-              "text": "The Sefat Emet interprets \"rigzu v'al techeta'u\" as channeling fiery passion exclusively toward avodas Hashem rather than letting it spill into transgression."
             }
           ]
         },
@@ -7582,17 +6922,6 @@
           ]
         },
         {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Rav Tzadok HaKohen (Tzidkat HaTzadik)",
-              "ref": "Tzidkat HaTzadik 243:2",
-              "url": "https://www.sefaria.org/Tzidkat_HaTzadik_243:2",
-              "text": "Rav Tzadok links bedtime Shema to the purification of dreams and nocturnal thoughts: when a person falls asleep immersed in Torah, damaging forces (\"mazikin\") stay away from his imagination."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -7640,12 +6969,6 @@
               "ref": "Rashi on Berakhot 5a:6",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:6",
               "text": "Rashi notes that Reish Lakish applies the very same verse (\"b'nei reshef yagbihu uf\") not just to demons but to all suffering (“yissurin”): constant engagement in Torah distances affliction from a person."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5a:6",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5a:6",
-              "text": "The Meiri emphasizes that Torah study refines a person's conduct and perspective, naturally shielding him from many self-inflicted hardships and spiritual distress."
             }
           ]
         },
@@ -7753,12 +7076,6 @@
               "ref": "Chidushei Agadot on Berakhot 5a:7",
               "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a:7",
               "text": "The Maharsha clarifies why Reish Lakish still needed the proof from Iyov: Shemos 15:26 refers specifically to “machalah” (physical illness), whereas Iyov extends the protection to all forms of suffering and “mazikin”."
-            },
-            {
-              "author": "Tzlach",
-              "ref": "Tziyyun LeNefesh Chayyah on Berakhot 5a:7",
-              "url": "https://www.sefaria.org/Tziyyun_LeNefesh_Chayyah_on_Berakhot_5a:7",
-              "text": "The Tzlach examines the nuance between “bittul Torah” and active illness prevention in Rabbi Yochanan's citation of Shemos 15:26."
             }
           ]
         },
@@ -7849,12 +7166,6 @@
               "ref": "Chidushei Agadot on Berakhot 5a:8",
               "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a:8",
               "text": "The Maharsha asks why Hashem does not \"lose\" the Torah when giving it: unlike a finite physical object, the Torah remains eternally with its Giver while simultaneously belonging completely to Israel."
-            },
-            {
-              "author": "Chida (Petach Einayim)",
-              "ref": "Petach Einayim on Berakhot 5a:8",
-              "url": "https://www.sefaria.org/Petach_Einayim_on_Berakhot_5a:8",
-              "text": "The Chida connects the Divine joy in giving Torah to the bond of love between Hashem and Israel, who alone are entrusted with its inner secrets."
             }
           ]
         },
@@ -7934,12 +7245,6 @@
               "ref": "Rashi on Berakhot 5a:9",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:9",
               "text": "Rashi explains Rava/Rav Chisda's two-step diagnostic when suffering strikes: first scrutinize one's deeds (“yefashpesh b'ma'asav”, Eichah 3:40); if no sin is found, attribute the suffering to “bittul Torah” (neglect of Torah study)."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5a:9",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5a:9",
-              "text": "The Meiri emphasizes that suffering should never breed despair or fatalism; its primary spiritual function is to prompt honest moral introspection and renewed diligence in Torah."
             }
           ]
         },
@@ -8000,17 +7305,6 @@
           ]
         },
         {
-          "cat": "Meforshei Pesukim & Midrashim",
-          "entries": [
-            {
-              "author": "Eichah Rabbah",
-              "ref": "Eichah Rabbah 3:40",
-              "url": "https://www.sefaria.org/Eichah_Rabbah_3:40",
-              "text": "Expounding \"Nachpesah d'racheinu v'nachkorah v'nashuvah ad Hashem,\" the Midrash teaches that searching one's ways is the gateway to returning all the way to Hashem."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -8053,12 +7347,6 @@
               "ref": "Chidushei Agadot on Berakhot 5a:10",
               "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a:10",
               "text": "The Maharsha stresses the high bar required to call suffering “yissurin shel ahavah”—only “after” exhausting introspection and checking “bittul Torah”."
-            },
-            {
-              "author": "Tzlach",
-              "ref": "Tziyyun LeNefesh Chayyah on Berakhot 5a:10",
-              "url": "https://www.sefaria.org/Tziyyun_LeNefesh_Chayyah_on_Berakhot_5a:10",
-              "text": "The Tzlach asks why a loving God would send pain at all, answering that it polishes the soul for an incomparable spiritual station in Olam HaBa."
             }
           ]
         },
@@ -8076,17 +7364,6 @@
               "ref": "Ya'arot Devash I 10:7",
               "url": "https://www.sefaria.org/Ya%27arot_Devash_I_10:7",
               "text": "Rav Yonasan Eybeschutz highlights the humility of checking oneself thoroughly before ever claiming one's trials are afflictions of love."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Rav Tzadok HaKohen (Tzidkat HaTzadik)",
-              "ref": "Tzidkat HaTzadik 105:5",
-              "url": "https://www.sefaria.org/Tzidkat_HaTzadik_105:5",
-              "text": "Rav Tzadok explores how Divine love sometimes expresses itself through hidden discipline rather than open ease, deepening the bond between soul and Creator."
             }
           ]
         },
@@ -8138,12 +7415,6 @@
               "ref": "Rashi on Berakhot 5a:11",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:11",
               "text": "Rashi explains Rav Huna's statement (citing Yeshayahu 53:10): Hashem desires to purify and elevate those He favors through “yissurin”, removing impurities so they stand spotless before Him."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5a:11",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5a:11",
-              "text": "The Meiri warns against fatalistic misreading: this passage addresses one already suffering without sin, comforting him that affliction can refine the spirit rather than signify Divine rejection."
             }
           ]
         },
@@ -8260,17 +7531,6 @@
           ]
         },
         {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Rav Tzadok HaKohen (Tzidkat HaTzadik)",
-              "ref": "Tzidkat HaTzadik 105:5",
-              "url": "https://www.sefaria.org/Tzidkat_HaTzadik_105:5",
-              "text": "Rav Tzadok stresses that inner consent (“kabalas yissurin b'ahavah”) is what transforms judgment (“din”) into mercy (“rachamim”)."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -8311,17 +7571,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5a:13",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:13",
-              "text": "Rashi lists the threefold reward of loving acceptance from Yeshayahu 53:10: seeing offspring (“yireh zera”), prolonged days (“ya'arich yamim”), and—above all—having one's Torah learning endure firmly in his hand (“v'chefetz Hashem b'yado yitzlach”)."
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -8329,12 +7578,6 @@
               "ref": "Chidushei Agadot on Berakhot 5a:13",
               "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a:13",
               "text": "The Maharsha highlights the climax of the verse: \"chefetz Hashem\" refers to Torah study, which sticks with the person who endures trials without losing faith."
-            },
-            {
-              "author": "Chida (Petach Einayim)",
-              "ref": "Petach Einayim on Berakhot 5a:13",
-              "url": "https://www.sefaria.org/Petach_Einayim_on_Berakhot_5a:13",
-              "text": "The Chida connects “talmudo mitkayem b'yado” to the humility forged by suffering, which prevents forgetting."
             }
           ]
         },
@@ -8352,17 +7595,6 @@
               "ref": "Pele Yoetz 267:2",
               "url": "https://www.sefaria.org/Pele_Yoetz_267:2",
               "text": "The Pele Yoetz ties “chefetz Hashem” to faithful persistence in Torah learning even during difficult seasons."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Rav Tzadok HaKohen (Tzidkat HaTzadik)",
-              "ref": "Tzidkat HaTzadik 105:5",
-              "url": "https://www.sefaria.org/Tzidkat_HaTzadik_105:5",
-              "text": "Rav Tzadok cites Berakhot 5a explicitly to show that \"chefetz Hashem\" in Yeshayahu 53:10 means words of Torah becoming permanently etched within the person."
             }
           ]
         },
@@ -8406,17 +7638,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.5a.14",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5a:14",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:14",
-              "text": "Rashi explains the first opinion in the dispute between R' Yaakov bar Idi and R' Acha bar Chanina: “yissurin shel ahavah” are afflictions that do “not” force a person to stop learning Torah (“bittul Torah”), derived from \"Ashrei hagever asher t'yasrenu Yah u'm'Torascha t'lamdenu\" (Tehillim 94:12)."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -8497,17 +7718,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5a:15",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:15",
-              "text": "Rashi explains the second opinion: “yissurin shel ahavah” are afflictions that do “not” prevent a person from praying (“bittul tefillah”), proved from Tehillim 66:20 (\"Baruch Elokim asher lo hesir tefillasi v'chasdo me'iti\")."
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -8580,17 +7790,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.5a.16",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5a:16",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:16",
-              "text": "Rashi notes Rabbi Yochanan's harmonizing ruling: “both” definitions—afflictions without “bittul Torah” and afflictions without “bittul tefillah”—qualify as “yissurin shel ahavah”, as long as the core bond to Hashem remains intact."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -8698,17 +7897,6 @@
           ]
         },
         {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Rav Tzadok HaKohen (Dover Tzedek)",
-              "ref": "Dover Tzedek, Kuntres Ner HaMitzvot 2:253",
-              "url": "https://www.sefaria.org/Dover_Tzedek,_Kuntres_Ner_HaMitzvot_2:253",
-              "text": "Rav Tzadok reads “t'lamdeinu” as a communal teaching: every generation learns from the Torah how to decode hardship as an invitation to growth."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -8749,17 +7937,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5a:18",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:18",
-              "text": "Rashi unpacks the “kal vachomer”: if a Canaanite slave goes free when his master knocks out a single tooth or eye (Shemos 21:26–27), how much more does a person emerge spiritually free—cleansed of sin—when afflictions scour his entire body!"
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -8784,17 +7961,6 @@
               "ref": "Shenei Luchot HaBerit, Aseret HaDibrot, Pesachim, Matzah Ashirah 4:46",
               "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Aseret_HaDibrot,_Pesachim,_Matzah_Ashirah_4:46",
               "text": "The Shelah connects the freedom gained through “yissurin” to true spiritual “cheirus”—liberation from servitude to physical urges."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Rav Tzadok HaKohen (Dover Tzedek)",
-              "ref": "Dover Tzedek, Kuntres Ner HaMitzvot 2:258",
-              "url": "https://www.sefaria.org/Dover_Tzedek,_Kuntres_Ner_HaMitzvot_2:258",
-              "text": "Rav Tzadok teaches that “yissurin” cleanse the soul's garment so completely that it steps into true freedom before Hashem."
             }
           ]
         },
@@ -8846,12 +8012,6 @@
               "ref": "Rashi on Berakhot 5a:19",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:19",
               "text": "Rashi explains Reish Lakish's analogy between the \"covenant of salt\" (Vayikra 2:13) and the \"covenant of afflictions\" (Devarim 28:69): just as salt sweetens meat by drawing out blood, so afflictions cleanse and sweeten a person by purging away sin."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5a:19",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5a:19",
-              "text": "The Meiri extends the metaphor: raw meat left unsalted spoils, and unchecked comfort can corrupt the soul unless tempered by measured discipline."
             }
           ]
         },
@@ -8863,12 +8023,6 @@
               "ref": "Chidushei Agadot on Berakhot 5a:19",
               "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a:19",
               "text": "The Maharsha stresses the word “beris” (covenant): both salt and suffering are enduring, binding covenants designed for preservation—not destruction."
-            },
-            {
-              "author": "Chida (Petach Einayim)",
-              "ref": "Petach Einayim on Berakhot 5a:19",
-              "url": "https://www.sefaria.org/Petach_Einayim_on_Berakhot_5a:19",
-              "text": "The Chida connects the covenant of salt to the durability of the Temple offerings, symbolizing how trials preserve the soul forever."
             }
           ]
         },
@@ -8941,25 +8095,8 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5a:20",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5a:20",
-              "text": "The Meiri frames Rabbi Shimon ben Yochai's celebrated triad—Torah, Eretz Yisrael, and Olam HaBa—as teaching that humanity's highest spiritual treasures require toil, sacrifice, and perseverance rather than passive ease."
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5a:20",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a:20",
-              "text": "The Maharsha explains that all three gifts share an inner transcendence over ordinary nature, which is why each can only be acquired by refining one's physical nature through “yissurin”."
-            },
             {
               "author": "Ben Yehoyada",
               "ref": "Ben Yehoyada on Berakhot 5a:20",
@@ -9061,28 +8198,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5a:21",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:21",
-              "text": "Rashi links the proof for Torah—Tehillim 94:12 (\"Ashrei hagever asher t'yasrenu Yah u'm'Torascha t'lamdenu\")—to the toil and self-denial required to truly acquire Torah."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5a:21",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a:21",
-              "text": "The Maharsha points out that the same verse proves both that “yissurin shel ahavah” do not impede Torah and that Torah itself is acquired through discipline."
-            }
-          ]
-        },
-        {
           "cat": "Mussar & Machshavah",
           "entries": [
             {
@@ -9144,28 +8259,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.5a.22",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5a:22",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:22",
-              "text": "Rashi notes the juxtaposition in Devarim 8:5–7: immediately after \"As a man chastises his son, so Hashem your God chastises you,\" Scripture continues, \"For Hashem your God is bringing you into a good land.\""
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5a:22",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a:22",
-              "text": "The Maharsha explains that the wilderness hardships prepared Israel spiritually to inhabit the Land of Israel without falling into idolatry and ingratitude."
-            }
-          ]
-        },
         {
           "cat": "Mussar & Machshavah",
           "entries": [
@@ -9240,17 +8333,6 @@
           ]
         },
         {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5a:23",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a:23",
-              "text": "The Maharsha contrasts the transient light of a candle (“ner mitzvah”) with the enduring radiance of Olam HaBa (“derech chayim”), unlocked through accepting reproof and affliction."
-            }
-          ]
-        },
-        {
           "cat": "Mussar & Machshavah",
           "entries": [
             {
@@ -9312,28 +8394,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.5a.24",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5a:24",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5a:24",
-              "text": "Rashi bridges the closing line of 5a into the opening of 5b: the Tanna recites before Rabbi Yochanan a baraisa pairing Torah study (“osek baTorah”) and acts of loving-kindness (“gemilus chasadim”) with a third, tragic test—burying one's children."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5a:24",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a:24",
-              "text": "The Maharsha observes how naturally the Gemara moves from the three “gifts” given through suffering (5a:20–23) to the three “atonements”—Torah, chesed, and burying children (5a:24–5b:1)."
-            }
-          ]
-        },
         {
           "cat": "Mussar & Machshavah",
           "entries": [
@@ -9397,17 +8457,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:1",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:1",
-              "text": "Rashi completes the Tanna's baraisa begun at the bottom of 5a: one who engages in Torah, “gemilus chasadim”, and tragically buries his children—accepting the decree faithfully—receives forgiveness for all his iniquities."
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -9426,17 +8475,6 @@
               "ref": "Sha'ar HaGemul of the Ramban 11",
               "url": "https://www.sefaria.org/Sha%27ar_HaGemul_of_the_Ramban_11",
               "text": "The Ramban places the baraisa in dialogue with Rabbi Yochanan's later discussion of bereavement and “yissurin shel ahavah”, cautioning against simplistic judgments of grieving parents."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Beit Yaakov (Ishbitz)",
-              "ref": "Beit Yaakov, Vayikra, Metzora 24:2",
-              "url": "https://www.sefaria.org/Beit_Yaakov,_Vayikra,_Metzora_24:2",
-              "text": "The Ishbitzer tradition illuminates how the Master of Mercy tempers even the harshest decrees with deep compassion and ultimate purification."
             }
           ]
         },
@@ -9481,17 +8519,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:2",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:2",
-              "text": "Rashi explains Rabbi Yochanan's question: Mishlei 16:6 explicitly proves that “chesed” (“gemilus chasadim”, Mishlei 21:21) and “emes” (Torah, Mishlei 23:23, \"Emes k'nei v'al timkor\") atone for iniquity—so where is the biblical source for burying one's children?"
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -9521,12 +8548,6 @@
               "ref": "Tzidkat HaTzadik 182:1",
               "url": "https://www.sefaria.org/Tzidkat_HaTzadik_182:1",
               "text": "Rav Tzadok repeatedly invokes Berakhot 5b (\"ein emes ella Torah\") to explain Tehillim 145:18: calling upon Hashem \"in truth\" means calling upon Him through the words of Torah."
-            },
-            {
-              "author": "Rav Tzadok HaKohen (Peri Tzadik)",
-              "ref": "Peri Tzadik, Chanukah 7:2",
-              "url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7:2",
-              "text": "Links “emes = Torah” (\"buy truth and do not sell it\") to the letter “vav” and the enduring light of Chanukah."
             }
           ]
         },
@@ -9570,17 +8591,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.5b.3",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:3",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:3",
-              "text": "Rashi explains the elder's “gezeirah shavah” (taught in the name of Rabbi Shimon ben Yochai): both Mishlei 16:6 (\"yechupar “avon”\") and Yirmiyahu 32:18 (\"u'meshalem “avon” avos el cheik b'neihem\") share the word “avon”—linking atonement with the tragic loss of children."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -9694,17 +8704,6 @@
           ]
         },
         {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Beit Yaakov (Ishbitz)",
-              "ref": "Beit Yaakov, Vayikra, Metzora 35:10",
-              "url": "https://www.sefaria.org/Beit_Yaakov,_Vayikra,_Metzora_35:10",
-              "text": "Explores the spiritual diagnosis of “tzara'as” in Parshas Metzora and why it demands a different category of healing than “yissurin shel ahavah”."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -9752,12 +8751,6 @@
               "ref": "Rashi on Berakhot 5b:5",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:5",
               "text": "Rashi explains the Gemara's challenge: a baraisa calls the four shades of “tzara'as” (“se'es, baheres”, and their derivatives) a “mizbeach kapparah”—an \"altar of atonement\" that cleanses a person's sins!"
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5b:5",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5b:5",
-              "text": "The Meiri notes the apparent contradiction between viewing “nega'as” as a purifying altar versus excluding them from afflictions of love."
             }
           ]
         },
@@ -9834,17 +8827,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.5b.6",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:6",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:6",
-              "text": "Rashi explains the first resolution: “mizbeach kapparah” (atoning for existing sins) they “are”; “yissurin shel ahavah” (afflictions sent without sin purely to multiply reward) they are “not”."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -9932,18 +8914,6 @@
               "ref": "Rashi on Berakhot 5b:7",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:7",
               "text": "Rashi explains the second resolution (\"ha lan v'ha lehu\"): in Babylonia, “tzara'as” did not trigger the halachic quarantine outside the camp (“yeshivah mi'chutz lamachaneh”), so it could count as “yissurin shel ahavah”; in Eretz Yisrael, where quarantine applied, it caused communal exile and was excluded."
-            },
-            {
-              "author": "Ritva",
-              "ref": "Ritva on Berakhot 5b:7",
-              "url": "https://www.sefaria.org/Ritva_on_Berakhot_5b:7",
-              "text": "The Ritva highlights the halachic precision behind this geographical distinction: only in the Land of Israel did the laws of “metzora” exile a person from the city and its study halls."
-            },
-            {
-              "author": "Rashba",
-              "ref": "Rashba on Berakhot 5b:7",
-              "url": "https://www.sefaria.org/Rashba_on_Berakhot_5b:7",
-              "text": "The Rashba confirms the halachic reality of “tum'as nega'im” as tied to the sanctity of Eretz Yisrael."
             }
           ]
         },
@@ -9955,12 +8925,6 @@
               "ref": "Chidushei Agadot on Berakhot 5b:7",
               "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:7",
               "text": "The Maharsha ties this directly to 5a:14—isolation from the camp causes “bittul Torah” and “bittul tefillah”, disqualifying it from “yissurin shel ahavah”."
-            },
-            {
-              "author": "Rashash",
-              "ref": "Rashash on Berakhot 5b:7",
-              "url": "https://www.sefaria.org/Rashash_on_Berakhot_5b:7",
-              "text": "The Rashash examines the textual nuances of \"ha lan v'ha lehu\" between Bavli and Yerushalmi traditions."
             }
           ]
         },
@@ -9972,17 +8936,6 @@
               "ref": "Sha'ar HaGemul of the Ramban 11",
               "url": "https://www.sefaria.org/Sha%27ar_HaGemul_of_the_Ramban_11",
               "text": "Notes how the severity of an affliction depends deeply on whether it severs a person from sacred community."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Beit Yaakov (Ishbitz)",
-              "ref": "Beit Yaakov, Vayikra, Metzora 24:2",
-              "url": "https://www.sefaria.org/Beit_Yaakov,_Vayikra,_Metzora_24:2",
-              "text": "Explains the heightened spiritual sensitivity of Eretz Yisrael, where impurity manifests outwardly more sharply than in exile."
             }
           ]
         },
@@ -10060,17 +9013,6 @@
           ]
         },
         {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Beit Yaakov (Ishbitz)",
-              "ref": "Beit Yaakov, Vayikra, Metzora 35:10",
-              "url": "https://www.sefaria.org/Beit_Yaakov,_Vayikra,_Metzora_35:10",
-              "text": "Reflects on the inner spiritual dignity hidden in “tzin'ah”—quiet endurance between a soul and Hashem alone."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -10118,18 +9060,6 @@
               "ref": "Rashi on Berakhot 5b:9",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:9",
               "text": "Rashi relates the poignant detail of Rabbi Yochanan carrying the small bone of his tenth departed son (“dein garma d'asira'ah bir”) to comfort mourners—explaining that Rabbi Yochanan excluded only “never having children at all” (“d'lo havu lei klal”), whereas losing children one once had (“d'havu lei u'meisu”) is indeed recognized with tragic compassion as capable of being “yissurin shel ahavah”."
-            },
-            {
-              "author": "Rashba",
-              "ref": "Rashba on Berakhot 5b:9",
-              "url": "https://www.sefaria.org/Rashba_on_Berakhot_5b:9",
-              "text": "The Rashba clarifies how Rabbi Yochanan used his own grief as an act of empathy rather than boastful comparison."
-            },
-            {
-              "author": "Ritva",
-              "ref": "Ritva on Berakhot 5b:9",
-              "url": "https://www.sefaria.org/Ritva_on_Berakhot_5b:9",
-              "text": "The Ritva notes the halachic and ethical significance of Rabbi Yochanan's conduct in “nichum aveilim” (comforting mourners)."
             }
           ]
         },
@@ -10207,17 +9137,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:10",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:10",
-              "text": "Rashi explains the iconic exchange when Rabbi Yochanan visits the ailing Rabbi Chiya bar Abba: \"Are your afflictions dear to you?\" \"Neither they nor their reward!\" (“Lo hen v'lo scharan!”) \"Give me your hand\"—and Rabbi Yochanan lifts him to health."
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -10248,17 +9167,6 @@
               "ref": "Beit Elohim, Shaar HaTeshuvah 9:15",
               "url": "https://www.sefaria.org/Beit_Elohim,_Shaar_HaTeshuvah_9:15",
               "text": "The Mabit analyzes why refusing “yissurin” does not contradict faith—on the contrary, one prefers “yirat” and “ahavas Hashem” out of health and joy."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Ne'ot Deshe (Izhbitz)",
-              "ref": "Ne'ot Deshe, For Purim:6",
-              "url": "https://www.sefaria.org/Ne%27ot_Deshe,_For_Purim:6",
-              "text": "The Izhbitz tradition reads \"lo hen v'lo scharan\" as the highest trust: refusing to seek spiritual grandeur through pain, preferring pure, simple closeness to Hashem."
             }
           ]
         },
@@ -10302,17 +9210,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.5b.11",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:11",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:11",
-              "text": "Rashi notes the exact symmetry: when Rabbi Yochanan himself falls ill, Rabbi Chanina asks the identical question (\"Are your afflictions dear to you?\"), receives the identical answer (\"Lo hen v'lo scharan!\"), takes his hand, and raises him up."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -10386,17 +9283,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.5b.12",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:12",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:12",
-              "text": "Rashi sharpens the Gemara's blunt question: since Rabbi Yochanan plainly possessed the spiritual power to heal Rabbi Chiya bar Abba, why did he need Rabbi Chanina—why couldn't he simply raise “himself” up?"
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -10477,17 +9363,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:13",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:13",
-              "text": "Rashi notes the timeless maxim: “\"Ein chavush matir atzmo m'beis ha'asurim\"”—a prisoner cannot unlock his own cell from the inside; liberation requires an external hand."
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -10495,12 +9370,6 @@
               "ref": "Chidushei Agadot on Berakhot 5b:13",
               "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:13",
               "text": "The Maharsha explains that the “chavush” (prisoner) is bound by the very decree of suffering resting upon him; another righteous person, standing outside that decree, can draw down mercy to release him."
-            },
-            {
-              "author": "Chida (Petach Einayim)",
-              "ref": "Petach Einayim on Berakhot 5b:13",
-              "url": "https://www.sefaria.org/Petach_Einayim_on_Berakhot_5b:13",
-              "text": "The Chida applies the maxim broadly to spiritual stagnation, depression, and exile: we were created to need one another."
             }
           ]
         },
@@ -10592,12 +9461,6 @@
               "ref": "Rashi on Berakhot 5b:14",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:14",
               "text": "Rashi explains the extraordinary scene: Rabbi Yochanan visits Rabbi Elazar in a dark, impoverished room, bares his forearm—whose legendary radiant beauty illuminated the room—and discovers Rabbi Elazar weeping."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5b:14",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5b:14",
-              "text": "The Meiri stresses that Rabbi Elazar was not weeping out of envy or self-pity over his poverty, as his next words immediately reveal."
             }
           ]
         },
@@ -10632,12 +9495,6 @@
               "ref": "Shenei Luchot HaBerit, Toldot Adam, Beit HaBechirah 2",
               "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Toldot_Adam,_Beit_HaBechirah_2",
               "text": "The Shelah sees in the dark room the contrast between the fleeting splendor of the body and the eternal light of the soul."
-            },
-            {
-              "author": "Pele Yoetz",
-              "ref": "Pele Yoetz 398:3",
-              "url": "https://www.sefaria.org/Pele_Yoetz_398:3",
-              "text": "Draws a lesson in humility and compassion: entering a sufferer's darkness with warmth and light."
             }
           ]
         },
@@ -10706,12 +9563,6 @@
               "ref": "Rashi on Berakhot 5b:15",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:15",
               "text": "Rashi captures the poignant dialogue: Rabbi Elazar explains he is weeping “\"l'hai shufra d'balei b'afra\"”—over Rabbi Yochanan's breathtaking beauty that must one day decay in the dust; Rabbi Yochanan agrees, “\"Al da vadai ka bacheis,\"” and both weep together."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5b:15",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5b:15",
-              "text": "The Meiri reads their shared weeping as the highest philosophical sobriety—mourning the mortality of physical perfection so that both remain anchored in the eternal."
             }
           ]
         },
@@ -10734,17 +9585,6 @@
               "ref": "Akeidat Yitzchak 32:1:10",
               "url": "https://www.sefaria.org/Akeidat_Yitzchak_32:1:10",
               "text": "Rabbi Yitzchak Arama reflects on the nobility of mourning physical transience in a spirit of awe rather than vanity."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Mei HaShiloach",
-              "ref": "Mei HaShiloach",
-              "url": "https://www.sefaria.org/Mei_HaShiloach",
-              "text": "The Ishbitzer tradition reads their shared tears as mourning the temporary eclipse of primordial Edenic light within this broken world."
             }
           ]
         },
@@ -10788,28 +9628,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.5b.16",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:16",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:16",
-              "text": "Rashi notes that immediately after their shared weeping, Rabbi Yochanan asks Rabbi Elazar the same question (\"Are your afflictions dear to you?\"), hears \"Neither they nor their reward!,\" takes his hand, and raises him up."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5b:16",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:16",
-              "text": "The Maharsha observes how emotional solidarity (weeping together) precedes physical healing (extending a hand): empathy clears the space for restoration."
-            }
-          ]
-        },
         {
           "cat": "Mussar & Machshavah",
           "entries": [
@@ -10880,29 +9698,6 @@
               "ref": "Rashi on Berakhot 5b:17",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:17",
               "text": "Rashi relates how four hundred barrels of Rav Huna's wine soured into vinegar—and how Rav Yehuda (brother of Rav Salla Chasida) and the Sages urged him: “\"L'ayein mar b'milei\"”—examine your deeds!"
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5b:17",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5b:17",
-              "text": "The Meiri highlights the Sages' courage and Rav Huna's extraordinary humility in welcoming constructive scrutiny after sudden financial ruin."
-            },
-            {
-              "author": "Rashba",
-              "ref": "Rashba on Berakhot 5b:17",
-              "url": "https://www.sefaria.org/Rashba_on_Berakhot_5b:17",
-              "text": "Notes the halachic and ethical norm of self-examination (“pishpush ma'asim”) even over monetary loss."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5b:17",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:17",
-              "text": "The Maharsha observes that Rav Huna's story illustrates in real life the exact principle taught by Rava on 5a:9 (“yefashpesh b'ma'asav”)."
             }
           ]
         },
@@ -10986,17 +9781,6 @@
           ]
         },
         {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5b:18",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:18",
-              "text": "The Maharsha admires Rav Huna's open invitation: \"If anyone has heard anything against me, let him speak!\"—modeling true leadership."
-            }
-          ]
-        },
-        {
           "cat": "Mussar & Machshavah",
           "entries": [
             {
@@ -11004,17 +9788,6 @@
               "ref": "Pele Yoetz 152:4",
               "url": "https://www.sefaria.org/Pele_Yoetz_152:4",
               "text": "Highlights the rarity of a great leader actively inviting criticism about his monetary ethics."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Beit Yaakov (Ishbitz)",
-              "ref": "Beit Yaakov on Torah, Vayishlach 1:2",
-              "url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayishlach_1:2",
-              "text": "Explores how even minute unfairness in business dealings draws immediate Heavenly notice for the righteous."
             }
           ]
         },
@@ -11066,17 +9839,6 @@
               "ref": "Rashi on Berakhot 5b:19",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:19",
               "text": "Rashi gives Rav Huna's initial defense: he felt justified keeping the “shevisha” because the sharecropper was already stealing the entire lot from him!"
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5b:19",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:19",
-              "text": "The Maharsha explains how easily even a towering scholar can rationalize self-help (“avid inish dina l'nafshei”) when wronged by a dishonest worker."
             }
           ]
         },
@@ -11150,23 +9912,6 @@
               "ref": "Rashi on Berakhot 5b:20",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:20",
               "text": "Rashi translates the folk proverb “\"Basar ganava g'nov, v'ta'ama t'eim\"”: \"Steal after a thief and you taste the taste of theft!\" Immediately, Rav Huna commits to paying the sharecropper's due—and either the vinegar miraculously reverted to wine, or the price of vinegar soared until it equaled wine!"
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5b:20",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:20",
-              "text": "The Maharsha contrasts the two endings: an open miracle (vinegar becoming wine) vs. a natural providence miracle (price spike of vinegar)—showing Hashem repays full teshuvah either way."
-            },
-            {
-              "author": "Ben Yehoyada",
-              "ref": "Ben Yehoyada on Berakhot 5b:20",
-              "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_5b:20",
-              "text": "The Ben Yehoyada notes that tasting even the “flavor” of theft is spiritually corrosive to a tzaddik."
             }
           ]
         },
@@ -11258,41 +10003,6 @@
               "ref": "Rosh on Berakhot 1:5",
               "url": "https://www.sefaria.org/Rosh_on_Berakhot_1:5",
               "text": "The Rosh clarifies the two interpretations of “samuch l'mitaso” (close in time vs. close in place—literally without intervening objects)."
-            },
-            {
-              "author": "Rashba",
-              "ref": "Rashba on Berakhot 5b:21",
-              "url": "https://www.sefaria.org/Rashba_on_Berakhot_5b:21",
-              "text": "The Rashba harmonizes Abba Binyamin's devotion with the halachah of praying in the synagogue."
-            },
-            {
-              "author": "Ritva",
-              "ref": "Ritva on Berakhot 5b:21",
-              "url": "https://www.sefaria.org/Ritva_on_Berakhot_5b:21",
-              "text": "The Ritva highlights the virtue of prioritizing prayer as the very first act of the day."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5b:21",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5b:21",
-              "text": "The Meiri frames “samuch l'mitaso” as preserving purity of morning intent before mundane concerns scatter the mind."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Halachot)",
-              "ref": "Chidushei Halachot on Berakhot 5b:21",
-              "url": "https://www.sefaria.org/Chidushei_Halachot_on_Berakhot_5b:21",
-              "text": "The Maharsha discusses how the Rishonim reconcile “samuch l'mitaso” with “netilas yadayim” and walking to shul."
-            },
-            {
-              "author": "Penei Yehoshua",
-              "ref": "Penei Yehoshua on Berakhot 5b:21",
-              "url": "https://www.sefaria.org/Penei_Yehoshua_on_Berakhot_5b:21",
-              "text": "The Penei Yehoshua explains how “\"lifnei\"” means \"immediately after\" rising without intervening secular labor."
             }
           ]
         },
@@ -11366,23 +10076,6 @@
               "ref": "Rashi on Berakhot 5b:22",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:22",
               "text": "Rashi explains Abba Binyamin's second lifelong care: orienting his bed “bein tzafon l'darom”—aligned with its head and foot along the north–south axis, out of reverence for the Shechinah which rests in the West (so marital modesty faces away from East–West)."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5b:22",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5b:22",
-              "text": "The Meiri notes the connection between bedroom orientation, “tzni'us” (modesty), and honoring the Divine Presence."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Rashash",
-              "ref": "Rashash on Berakhot 5b:22",
-              "url": "https://www.sefaria.org/Rashash_on_Berakhot_5b:22",
-              "text": "The Rashash analyzes the exact compass orientation described by the Rishonim and Shulchan Aruch O.C. 3:6 / 240:17."
             }
           ]
         },
@@ -11456,41 +10149,6 @@
               "ref": "Rashi on Berakhot 5b:23",
               "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:23",
               "text": "Rashi explains the blessing cited by Rabbi Chama bar Rabbi Chanina: one who places his bed between north and south merits male children (“banim z'charim”), linked to the wordplay “\"u'tzfuncha\"” (Your hidden treasure / “tzafon”, north) \"fills their belly—they will be satisfied with sons\" (Tehillim 17:14)."
-            },
-            {
-              "author": "Rashba",
-              "ref": "Rashba on Berakhot 5b:23",
-              "url": "https://www.sefaria.org/Rashba_on_Berakhot_5b:23",
-              "text": "Notes the harmony between physical alignment, reverence for the Shechinah, and Divine blessing."
-            },
-            {
-              "author": "Ritva",
-              "ref": "Ritva on Berakhot 5b:23",
-              "url": "https://www.sefaria.org/Ritva_on_Berakhot_5b:23",
-              "text": "Highlights the rabbinic tradition connecting sanctity in marital life with blessed offspring."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5b:23",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5b:23",
-              "text": "Frames the blessing as the reward for conducting intimate life with “kedushah” and reverence."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5b:23",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:23",
-              "text": "The Maharsha points out the homiletical play between “tzefuncha” (treasured) and “tzafon” (north), teaching that honoring the hidden Divine Presence draws hidden blessing."
-            },
-            {
-              "author": "Ben Yehoyada",
-              "ref": "Ben Yehoyada on Berakhot 5b:23",
-              "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_5b:23",
-              "text": "Links the north–south axis to the placement of the Menorah (south) and Shulchan (north) in the Mishkan and Beis HaMikdash."
             }
           ]
         },
@@ -11586,17 +10244,6 @@
           ]
         },
         {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5b:24",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:24",
-              "text": "The Maharsha observes how Rav Nachman adds protection and full term (“laledes”) to Rabbi Chama's blessing of male children."
-            }
-          ]
-        },
-        {
           "cat": "Mussar & Machshavah",
           "entries": [
             {
@@ -11678,29 +10325,6 @@
               "ref": "Rosh on Berakhot 1:5",
               "url": "https://www.sefaria.org/Rosh_on_Berakhot_1:5",
               "text": "The Rosh clarifies when one must wait and how the rule reflects the sacred bond of praying together."
-            },
-            {
-              "author": "Rashba",
-              "ref": "Rashba on Berakhot 5b:25",
-              "url": "https://www.sefaria.org/Rashba_on_Berakhot_5b:25",
-              "text": "The Rashba notes that this teaches mutual camaraderie: treating a companion's prayer as lightly as one treats one's own destroys the communal power of “tefillah”."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 5b:25",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_5b:25",
-              "text": "The Meiri frames the rule as preserving “ahavas re'im” (brotherly love), without which even fluent prayer lacks acceptance."
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5b:25",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:25",
-              "text": "The Maharsha observes the “midah k'neged midah”: he abandoned his friend's prayer in haste, so his own prayer is torn up in his face."
             }
           ]
         },
@@ -11767,28 +10391,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:26",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:26",
-              "text": "Rashi unpacks the second half of Iyov 18:4 (“v'ye'tak tzur mim'komo”): because \"tzur\" (Rock) designates the Holy One, Blessed be He (Devarim 32:18), abandoning one's friend in prayer even causes the Shechinah to depart from Israel!"
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5b:26",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:26",
-              "text": "The Maharsha explains why departing alone repels the Shechinah: the Divine Presence rests where two Jews are united in prayer; breaking that pair removes the resting place (“makom”) of the Shechinah."
-            }
-          ]
-        },
-        {
           "cat": "Mussar & Machshavah",
           "entries": [
             {
@@ -11850,28 +10452,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.5b.27",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 5b:27",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_5b:27",
-              "text": "Rashi sets up the closing question of 5b leading directly to 6a: “\"V'im himtin lo mah s'charo?\"”—if one “did” wait patiently for his friend to finish praying, what is his reward?"
-            }
-          ]
-        },
-        {
-          "cat": "Acharonim",
-          "entries": [
-            {
-              "author": "Maharsha (Chidushei Agadot)",
-              "ref": "Chidushei Agadot on Berakhot 5b:27",
-              "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5b:27",
-              "text": "The Maharsha observes how the Talmud ends the amud on anticipation—measuring the positive reward (“s'charo”) of fellowship against the severe warning just given."
-            }
-          ]
-        },
         {
           "cat": "Mussar & Machshavah",
           "entries": [
@@ -12048,17 +10628,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayikra 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayikra_1",
-              "text": "The Shelah treats the concealment of mazikin as a profound lesson in Divine chesed and human humility: we rely at every moment on Hashem's hidden guardianship against forces we cannot perceive."
-            }
-          ]
-        },
-        {
           "cat": "Chassidus",
           "entries": [
             {
@@ -12127,17 +10696,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Pele Yoetz",
-              "ref": "Pele Yoetz, Bitachon 1",
-              "url": "https://www.sefaria.org/Pele_Yoetz,_Bitachon_1",
-              "text": "Mussar works cite Abaye's image to underscore how utterly dependent a person is on Hashem's protection at every step, inspiring sincere recitation of Tefillas HaDerech, Shema al HaMitah, and constant vigilance in mitzvos."
-            }
-          ]
-        },
-        {
           "cat": "Chassidus",
           "entries": [
             {
@@ -12177,17 +10735,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6a.4",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6a:4",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6a.4",
-              "text": "Rashi connects Rav Huna's statement directly to Tehillim 91:7 ('Shir shel Pegaim'): 'A thousand shall fall at your side and ten thousand at your right hand, yet it shall not reach you' — interpreting 'fall' (yipol) in the sense of camping/dwelling close alongside."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -12268,17 +10815,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayikra 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayikra_1",
-              "text": "Mussar thinkers draw encouragement from Rava's observation: physical fatigue, torn clothing, or discomfort encountered while pursuing Torah should never discourage a student, for resistance confirms the immense spiritual worth of the gathering."
-            }
-          ]
-        },
-        {
           "cat": "Chassidus",
           "entries": [
             {
@@ -12347,17 +10883,6 @@
           ]
         },
         {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Sichat Malakhei HaSharet",
-              "ref": "Mei HaShiloach, Genesis, Bereishit 1",
-              "url": "https://www.sefaria.org/Mei_HaShiloach,_Genesis,_Bereishit_1",
-              "text": "Chassidic masters caution that attempting to force premature spiritual disclosure ('peeking behind the veil') leads to harm; true spiritual vision comes only through humility, mitzvos, and Divine grace."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -12421,28 +10946,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Pele Yoetz",
-              "ref": "Pele Yoetz, Tefillah 1",
-              "url": "https://www.sefaria.org/Pele_Yoetz,_Tefillah_1",
-              "text": "Pele Yoetz stresses that while Hashem hears every broken heart anywhere, the shul is the designated sanctuary where the barriers to tefillah are removed."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Likutei Halakhot",
-              "ref": "Likutei Halakhot, Orach Chaim, Tefillah 1",
-              "url": "https://www.sefaria.org/Likutei_Halakhot,_Orach_Chaim,_Tefillah_1",
-              "text": "Chassidic thought highlights the sequence 'rinah' before 'tefillah': song elevates the heart into joy and unifies the congregation, creating the spiritual atmosphere in which supplication rises cleanly to Heaven."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -12502,17 +11005,6 @@
               "ref": "Penei Yehoshua on Berakhot 6a:3",
               "url": "https://www.sefaria.org/Penei_Yehoshua_on_Berakhot_6a.3",
               "text": "Penei Yehoshua similarly examines the double derivation from Tehillim 82:1, clarifying the distinction between the permanent sanctity of the shul edifice and the active resting of the Shechinah during a minyan."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Mei HaShiloach",
-              "ref": "Mei HaShiloach, Exodus, Terumah 1",
-              "url": "https://www.sefaria.org/Mei_HaShiloach,_Exodus,_Terumah_1",
-              "text": "Chassidic masters emphasize that 'nitzav' (stands firmly) denotes an immediate, attentive readiness: Hashem is not distant, waiting to be summoned, but stands ready inside the congregation."
             }
           ]
         },
@@ -12727,17 +11219,6 @@
           ]
         },
         {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Sefat Emet",
-              "ref": "Sefat Emet, Deuteronomy, VaEtchanan 1",
-              "url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_VaEtchanan_1",
-              "text": "Chassidic masters see the chavrusa as the engine of Torah vibrancy: when two souls clash respectfully for the sake of Heaven, the sparks of truth draw Hashem's attentive ear ('vayakshev Hashem vayishma')."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -12785,12 +11266,6 @@
               "ref": "Meiri on Berakhot 6a:3",
               "url": "https://www.sefaria.org/Meiri_on_Berakhot_6a.3",
               "text": "Meiri counsels that a person's thoughts should always chase after mitzvos, because noble intention itself has intrinsic value and leads toward action; if prevented by circumstances beyond one's control (ones), Heaven credits it as accomplished."
-            },
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6a:12",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6a.12",
-              "text": "Rashi explains 'l'choshvei shmo' as those who contemplate performing a mitzvah for the sake of Hashem's Name but are involuntarily hindered."
             }
           ]
         },
@@ -12819,17 +11294,6 @@
               "ref": "Mesillat Yesharim 1",
               "url": "https://www.sefaria.org/Mesillat_Yesharim_1",
               "text": "Mussar classics celebrate this principle as an immense comfort and motivator: sincerity of will is never wasted in the heavenly ledger."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Be'er Mayim Chaim",
-              "ref": "Be'er Mayim Chaim, Bereishit 1",
-              "url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Bereishit_1",
-              "text": "Chassidic masters teach that pure thought (machshavah tovah) already elevates the upper worlds even before physical execution occurs."
             }
           ]
         },
@@ -13010,17 +11474,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6a:15",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6a.15",
-              "text": "Rashi explains the potential misconception: one might assume that adjudicating monetary disputes is merely a civic exercise in peacemaking (shalma b'alma) rather than Torah study. The verse teaches that true judgment IS Torah and directly summons the Shechinah."
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -13100,17 +11553,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayikra 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayikra_1",
-              "text": "The Shelah draws a powerful lesson on punctuality: since the Shechinah arrives before the minyan completes ten, how ashamed a person should be to arrive late to shul and keep the Divine Presence waiting!"
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -13147,12 +11589,6 @@
               "ref": "Tosafot HaRosh on Berakhot 6a:4",
               "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_6a.4",
               "text": "Tosafot HaRosh demystifies the bold anthropomorphism: just as Jews bind tefillin opposite the heart and upon the brain to continuously remember Hashem, so too, metaphorically, Hashem 'binds' a lasting token of love to remember Israel forever for good."
-            },
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6a:17",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6a.17",
-              "text": "Rashi notes the poetic metaphor deriving 'arm of His strength' as tefillin, parallel to the binding on a person's arm."
             }
           ]
         },
@@ -13259,17 +11695,6 @@
           ]
         },
         {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Yismach Moshe / Mei HaShiloach",
-              "ref": "Yismach Moshe, Deuteronomy, VeZot HaBerachah 1",
-              "url": "https://www.sefaria.org/Yismach_Moshe,_Deuteronomy,_VeZot_HaBerachah_1",
-              "text": "Chassidus pairs the right hand (Torah = Chesed/illumination) with the left arm (tefillin = Gevurah/discipline/binding): both are required to swear an enduring covenant."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -13317,17 +11742,6 @@
               "ref": "Ben Yehoyada on Berakhot 6a:14",
               "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_6a.14",
               "text": "The Ben Yehoyada notes why the nations specifically 'see' the head tefillin: unlike the arm tefillin hidden beneath the sleeve, the shel rosh sits openly at the crown of the head, radiating awe and dignity."
-            }
-          ]
-        },
-        {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vaetchanan 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vaetchanan_1",
-              "text": "The Shelah teaches that the awe tefillin inspire in others depends on wearing them with inner reverence and moral integrity — so the Name of Hashem truly rests upon the wearer."
             }
           ]
         },
@@ -13456,17 +11870,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Ki Tavo 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Ki_Tavo_1",
-              "text": "Mussar classics emphasize that this reciprocity carries solemn responsibility: since Hashem proudly wears Israel's praise, Jews must live in a manner worthy of that royal endorsement."
-            }
-          ]
-        },
-        {
           "cat": "Chassidus",
           "entries": [
             {
@@ -13506,28 +11909,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6a.22",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6a:22",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6a.22",
-              "text": "Rashi notes the exact verbal parallel of 'Echad': Israel proclaims 'Hashem Echad' (Devarim 6:4), and Hashem answers with 'goy echad' (I Chronicles 17:21)."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Mei HaShiloach / Tanya",
-              "ref": "Tanya, Part I, Likutei Amarim 1",
-              "url": "https://www.sefaria.org/Tanya,_Part_I,_Likutei_Amarim_1",
-              "text": "Chassidic masters stress that the unity of God ('Echad') is made visible on earth through the unity and uniqueness of the Jewish people ('goy echad')."
-            }
-          ]
-        },
         {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
@@ -13620,17 +12001,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6a:24",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6a.24",
-              "text": "Rashi identifies each of the quoted pesukim (Devarim 4:7, 4:8, 33:29, 4:34, 26:19), all celebrating Israel's closeness to God, righteous statutes, redemption from Egypt, and supreme renown."
-            }
-          ]
-        },
-        {
           "cat": "Chassidus",
           "entries": [
             {
@@ -13670,28 +12040,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6a.25",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6a:25",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6a.25",
-              "text": "Rashi explains the thematic pairing into four compartments: the two 'Mi goy gadol' verses share one chamber; 'Ashrecha Yisrael' joins 'Mi k'amcha Yisrael'; 'O ha'nisah Elokim' stands alone; and 'u'l'sitcha elyon' fills the fourth chamber."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Ohr LaShamayim / Agra DeKala",
-              "ref": "Agra DeKala, VaEtchanan 1",
-              "url": "https://www.sefaria.org/Agra_DeKala,_VaEtchanan_1",
-              "text": "Chassidic masters see in the fourfold grouping the complete arc of Jewish history: Torah and prayer, mutual uniqueness, miraculous redemption, and ultimate exaltation."
-            }
-          ]
-        },
         {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
@@ -13807,28 +12155,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayikra 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayikra_1",
-              "text": "The Shelah underscores the comfort and awe in this image: every individual regular in shul is personally missed by the Creator of the universe."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Be'er Mayim Chaim",
-              "ref": "Be'er Mayim Chaim, Bereishit 1",
-              "url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Bereishit_1",
-              "text": "Chassidic masters emphasize that consistency (kevi'us) creates a personal channel in Heaven — when a regular misses his day, that channel stands visibly open."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -13857,17 +12183,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6b.3",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6b:3",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6b.3",
-              "text": "Rashi contrasts the two clauses of Yeshayahu 50:10: one absent for a mitzvah walks in 'darkness' temporarily yet still possesses 'nogah' (shining light); one absent for an optional personal matter has 'ein nogah lo' — no spiritual radiance to shield him."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -13908,28 +12223,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6b.4",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6b:4",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6b.4",
-              "text": "Rashi explains the implicit rebuke: he stayed away from shul out of financial anxiety or personal preoccupation when he ought to have trusted that Hashem would sustain him without sacrificing his daily tefillah."
-            }
-          ]
-        },
-        {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Pele Yoetz",
-              "ref": "Pele Yoetz, Bitachon 1",
-              "url": "https://www.sefaria.org/Pele_Yoetz,_Bitachon_1",
-              "text": "Bitachon is tested precisely when attending shul appears to cost time or livelihood; stepping forward with trust affirms who truly grants sustenance."
-            }
-          ]
-        },
         {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
@@ -13978,17 +12271,6 @@
               "ref": "Chidushei Agadot on Berakhot 6b:2",
               "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_6b.2",
               "text": "Maharsha connects this directly to 6a:16: because the Shechinah precedes a regular congregation of ten into the shul, finding the quorum missing prompts the plaintive call of Yeshayahu 50:2 ('Why did I come and there is no one?')."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Sefat Emet",
-              "ref": "Sefat Emet, Deuteronomy, VaEtchanan 1",
-              "url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_VaEtchanan_1",
-              "text": "Chassidus hears Yeshayahu 50:2 not as cold fury, but as the tender disappointment of a King who came early to greet His children and found the banquet hall empty."
             }
           ]
         },
@@ -14056,17 +12338,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayera 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayera_1",
-              "text": "The Shelah celebrates makom kavua as the foundation of constancy in Jewish life: stability in place nurtures stability in soul."
-            }
-          ]
-        },
-        {
           "cat": "Chassidus",
           "entries": [
             {
@@ -14113,17 +12384,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6b:7",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6b.7",
-              "text": "Rashi notes that the fixed worshipper is eulogized with two crowns — 'anav' (humble) and 'chasid' (pious) — recognizing his lifelong devotion to prayer modeled on Avraham."
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -14131,28 +12391,6 @@
               "ref": "Ben Yehoyada on Berakhot 6b:5",
               "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_6b.5",
               "text": "Addressing why humility ('anav') is praised here, the Ben Yehoyada explains that within a shul some seats are prominent and others humble; one who modestly settles into an unassuming fixed seat and never demands honor earns the title 'anav!'"
-            }
-          ]
-        },
-        {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayera 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayera_1",
-              "text": "Mussar writers emphasize that true humility and piety are forged in quiet, unglamorous daily habits like showing up to the same seat every morning."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Toldot Yaakov Yosef / Be'er Mayim Chaim",
-              "ref": "Be'er Mayim Chaim, Bereishit 1",
-              "url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Bereishit_1",
-              "text": "Chassidus connects 'chasid' (devoted lover) with 'anav' (humble): constancy without arrogance is the purest mark of a student of Avraham Avinu."
             }
           ]
         },
@@ -14185,17 +12423,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6b.8",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6b:8",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6b.8",
-              "text": "Rashi traces the gezeirah shavah: 'vayashkem Avraham... el hamakom asher amad sham' (Bereishis 19:27), paired with 'vaya'amod Pinchas vayefallel' (Tehillim 106:30), proving that 'amidah' (standing) denotes tefillah."
-            }
-          ]
-        },
         {
           "cat": "Chassidus",
           "entries": [
@@ -14276,17 +12503,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayikra 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayikra_1",
-              "text": "Mussar classics emphasize that our very footsteps betray the longing of our heart: hurry toward holiness, linger when parting from it."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -14323,17 +12539,6 @@
               "ref": "Chidushei Agadot on Berakhot 6b:5",
               "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_6b.5",
               "text": "Maharsha explains the lion image: just as a person hearing a lion's roar runs urgently even on Shabbos out of awe and necessity, so too a scholar runs eagerly after the call of halachah."
-            }
-          ]
-        },
-        {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Pele Yoetz / Ya'arot Devash",
-              "ref": "Pele Yoetz, Limud Torah 1",
-              "url": "https://www.sefaria.org/Pele_Yoetz,_Limud_Torah_1",
-              "text": "Mussar masters highlight Rabbi Zeira's intellectual humility: as soon as he learned the Torah source permitting running to the shiur, he immediately embraced the practice."
             }
           ]
         },
@@ -14616,28 +12821,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Pele Yoetz",
-              "ref": "Pele Yoetz, Tzedakah 1",
-              "url": "https://www.sefaria.org/Pele_Yoetz,_Tzedakah_1",
-              "text": "Mussar classics emphasize Yeshayahu 58:7: the ultimate purpose of fasting is breaking bread with the hungry."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Mei HaShiloach / Be'er Mayim Chaim",
-              "ref": "Be'er Mayim Chaim, Bereishit 1",
-              "url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Bereishit_1",
-              "text": "Chassidus explains that abstaining from food softens the heart so a person tastes the hunger of the poor and acts generously."
-            }
-          ]
-        },
-        {
           "cat": "TorahLM",
           "entries": [
             {
@@ -14674,17 +12857,6 @@
               "ref": "Chidushei Agadot on Berakhot 6b:9",
               "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_6b.9",
               "text": "Maharsha cross-references Mo'ed Katan 28b ('d'yadil yadlunei'), stressing that sincere eulogy arouses teshuvah among the living as well as honoring the departed."
-            }
-          ]
-        },
-        {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Pele Yoetz",
-              "ref": "Pele Yoetz, Hesped 1",
-              "url": "https://www.sefaria.org/Pele_Yoetz,_Hesped_1",
-              "text": "A meaningful hesped turns grief into spiritual awakening — reminding the living of what truly endures."
             }
           ]
         },
@@ -14831,17 +13003,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6b.19",
       "is_aggadata": false,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6b:19",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6b.19",
-              "text": "Rashi explains Abaye's mitigation: if one prays outside behind the shul while turning his face toward the shul (so he prays in solidarity with the congregation), it is entirely permitted."
-            }
-          ]
-        },
         {
           "cat": "Chassidus",
           "entries": [
@@ -15008,17 +13169,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Pele Yoetz",
-              "ref": "Pele Yoetz, Tefillah 1",
-              "url": "https://www.sefaria.org/Pele_Yoetz,_Tefillah_1",
-              "text": "Mussar classics treat this line as a wake-up call: we stand in the King's throne room three times daily — never treat a royal audience like a chore."
-            }
-          ]
-        },
-        {
           "cat": "Chassidus",
           "entries": [
             {
@@ -15070,28 +13220,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayikra 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayikra_1",
-              "text": "Mussar masters draw a double lesson: strive to rely on Hashem rather than mortals, and treat every person who asks for help with extraordinary gentleness so you never cause their face to blanch."
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Be'er Mayim Chaim",
-              "ref": "Be'er Mayim Chaim, Bereishit 1",
-              "url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Bereishit_1",
-              "text": "Chassidus points out that the true reason we recite 'al tatzricheinu l'ydei matnas basar v'dam' in Birkas HaMazon is to spare the soul the humiliation of shifting colors before flesh and blood."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -15120,17 +13248,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6b.24",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6b:24",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6b.24",
-              "text": "Rashi describes Rav Dimi's explanation: the 'k'rum' is a shimmering bird found in the coastal cities whose plumage shifts through dazzling hues whenever the sun strikes it."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -15205,17 +13322,6 @@
           ]
         },
         {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shemirat HaLashon / Pele Yoetz",
-              "ref": "Pele Yoetz, Tzedakah 1",
-              "url": "https://www.sefaria.org/Pele_Yoetz,_Tzedakah_1",
-              "text": "Mussar classics emphasize that how you give tzedakah — with warmth and a gentle face — matters as much as what you give."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -15252,12 +13358,6 @@
               "ref": "Tosafot HaRosh on Berakhot 6b:6",
               "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_6b.6",
               "text": "Tosafot HaRosh asks why the afternoon service alone is called 'Minchah' when there was also a morning meal-offering, answering that Shacharis and Maariv already have names drawn from their times of day, leaving 'Minchah' as the distinctive title of the afternoon prayer."
-            },
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6b:26",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6b.26",
-              "text": "Rashi explains the special vigilance required for Minchah: unlike Shacharis (on waking) and Maariv (at bedtime), Minchah arrives right in the middle of the busy workday when distraction threatens to push it aside."
             }
           ]
         },
@@ -15275,17 +13375,6 @@
               "ref": "Ben Yehoyada on Berakhot 6b:11",
               "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_6b.11",
               "text": "The Ben Yehoyada notes the extraordinary potency of Minchah as an hour of Divine favor when Eliyahu's brief prayer reversed an entire nation's heart."
-            }
-          ]
-        },
-        {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayikra 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayikra_1",
-              "text": "Mussar masters celebrate Minchah as the spiritual anchor of the afternoon: pausing mid-day to declare Hashem's sovereignty sanctifies all the labor before and after."
             }
           ]
         },
@@ -15335,17 +13424,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6b.27",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6b:27",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6b.27",
-              "text": "Rashi explains the doubled plea: first, 'answer me' by sending fire from Heaven; second, 'answer me' so the onlookers recognize it as a genuine miracle of Hashem rather than sorcery."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -15397,17 +13475,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6b.28",
       "is_aggadata": false,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6b:28",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6b.28",
-              "text": "Rashi maps the two additional daily prayers to incense and morning readiness: Maariv mirrors the fragrant evening offering ('ketores'), and Shacharis carries the doubled emphasis 'boker... boker' (Tehillim 5:4)."
-            }
-          ]
-        },
         {
           "cat": "Acharonim",
           "entries": [
@@ -15468,17 +13535,6 @@
               "ref": "Ben Yehoyada on Berakhot 6b:14",
               "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_6b.14",
               "text": "He notes that a true Jewish marriage is built for avodas Hashem, elevating the celebration beyond mere feasting."
-            }
-          ]
-        },
-        {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayikra 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayikra_1",
-              "text": "Mussar writers emphasize that a guest who eats and leaves without greeting or dancing with the chasan has taken the physical benefit while withholding the spiritual gift."
             }
           ]
         },
@@ -15551,17 +13607,6 @@
           ]
         },
         {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Likutei Halakhot",
-              "ref": "Likutei Halakhot, Even HaEzer, Kiddushin 1",
-              "url": "https://www.sefaria.org/Likutei_Halakhot,_Even_HaEzer,_Kiddushin_1",
-              "text": "Chassidus celebrates the link between Sinai and the chuppah: Matan Torah itself was a cosmic wedding between Hashem and Klal Yisrael!"
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -15590,17 +13635,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.6b.31",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 6b:31",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_6b.31",
-              "text": "Rashi notes the objection from Shemos 20:15 ('And all the people saw the voices'), which appears to add additional voices beyond the five counted in chapter 19."
-            }
-          ]
-        },
         {
           "cat": "Chassidus",
           "entries": [
@@ -15717,17 +13751,6 @@
               "ref": "Ben Yehoyada on Berakhot 6b:15",
               "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_6b.15",
               "text": "The Ben Yehoyada notes why the Gemara asks 'what is his reward?': so one doesn't mistakenly assume that enjoying the sumptuous meal itself is his only reward!"
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Likutei Halakhot",
-              "ref": "Likutei Halakhot, Even HaEzer, Kiddushin 1",
-              "url": "https://www.sefaria.org/Likutei_Halakhot,_Even_HaEzer,_Kiddushin_1",
-              "text": "Chassidus sees every joyous Jewish wedding as a literal brick placed back into the rebuilt walls of Yerushalayim — fulfilling the daily prayer of Sheva Berachos."
             }
           ]
         },
@@ -15862,17 +13885,6 @@
           ]
         },
         {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Tanya / Mei HaShiloach",
-              "ref": "Mei HaShiloach, Genesis, Bereishit 1",
-              "url": "https://www.sefaria.org/Mei_HaShiloach,_Genesis,_Bereishit_1",
-              "text": "Chassidic masters balance this teaching with humility: remember 'the world was created for me' to never belittle your spiritual mission, yet 'I am dust and ashes' to avoid pride."
-            }
-          ]
-        },
-        {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
             {
@@ -15920,17 +13932,6 @@
               "ref": "Ben Yehoyada on Berakhot 6b:17",
               "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_6b.17",
               "text": "Completing his synthesis, the Ben Yehoyada notes that Rabbi Abba bar Kahana views the God-fearing person as balancing the scales of Creation, while Ben Azzai teaches the world exists purely to accompany him as a supporting retinue."
-            }
-          ]
-        },
-        {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Shenei Luchot HaBerit (Shelah)",
-              "ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Bereshit 1",
-              "url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Bereshit_1",
-              "text": "This line anchors a Jew's sense of existential responsibility: when you act with fear of Heaven, the entire cosmos stands beside you in partnership."
             }
           ]
         },
@@ -16011,28 +14012,6 @@
               "ref": "Ben Yehoyada on Berakhot 6b:19",
               "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot_6b.19",
               "text": "He concludes the daf by emphasizing that returning a greeting costs nothing yet bestows priceless honor — sealing Berachos Daf 6 on the very theme with which it opened: Shalom!"
-            }
-          ]
-        },
-        {
-          "cat": "Mussar & Machshavah",
-          "entries": [
-            {
-              "author": "Pele Yoetz",
-              "ref": "Pele Yoetz, Shalom 1",
-              "url": "https://www.sefaria.org/Pele_Yoetz,_Shalom_1",
-              "text": "Mussar classics marvel at the structural bookend of Daf 6: 6a opens with 'your peace will be like a river,' and 6b closes with actively giving and returning 'Shalom.'"
-            }
-          ]
-        },
-        {
-          "cat": "Chassidus",
-          "entries": [
-            {
-              "author": "Sefat Emet / Likutei Halakhot",
-              "ref": "Likutei Halakhot, Orach Chaim, Tefillah 1",
-              "url": "https://www.sefaria.org/Likutei_Halakhot,_Orach_Chaim,_Tefillah_1",
-              "text": "Since 'Shalom' is one of the very Names of Hashem, greeting another Jew first literally shares the light of God's presence with him."
             }
           ]
         },
@@ -22890,12 +20869,6 @@
         {
           "cat": "Mussar & Machshavah",
           "entries": [
-            {
-              "author": "Pele Yoetz (R' Eliezer Papo)",
-              "ref": "Pele Yoetz 259:9",
-              "url": "https://www.sefaria.org/Pele_Yoetz_259:9",
-              "text": "Addressing Rav Huna bar Yehuda's warning (Yeshayahu 1:28) that leaving while the Sefer Torah is open earns the verdict 'they who forsake the Lord will perish', Pele Yoetz (R' Eliezer Papo) elaborates on this teaching of the Gemara (see cited Hebrew text at Sefaria). Codified in Shulchan Aruch OC 146:1, departing during “kriyas haTorah” gives the appearance of fleeing from the Divine Word."
-            },
             {
               "author": "Shelah (R' Yeshayah Horowitz)",
               "ref": "Shenei Luchot HaBerit, Aseret HaDibrot, Tamid, Ner Mitzva 127",
@@ -29779,17 +27752,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 10a:25",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_10a%3A25",
-              "text": "Walks through each of the five parallels between HaKadosh Baruch Hu and the human neshamah—filling the world/body, seeing without being seen, sustaining the world/body, purity, and dwelling in innermost chambers—justifying the fivefold 'Barechi nafshi.'"
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -30710,17 +28672,6 @@
       "is_aggadata": true,
       "sections": [
         {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 10b:2",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_10b%3A2",
-              "text": "Contextualizes Chizkiyahu's illness and Yeshayahu's visit (Yeshayahu 38:2): turning his face to the wall exemplifies unbroken devotion and humility in prayer even after a harsh prophetic decree."
-            }
-          ]
-        },
-        {
           "cat": "Acharonim",
           "entries": [
             {
@@ -31103,17 +29054,6 @@
       "gemara_url": "https://www.sefaria.org/Berakhot.10b.6",
       "is_aggadata": true,
       "sections": [
-        {
-          "cat": "Rishonim",
-          "entries": [
-            {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 10b:6",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_10b%3A6",
-              "text": "Lists Chizkiyahu's six famous deeds (matching Pesachim 56a)—three approved by the Sages and three disapproved—highlighting how even a righteous king submits his judgment to Rabbinic review."
-            }
-          ]
-        },
         {
           "cat": "Kabbalah & Meforshei Zohar",
           "entries": [
@@ -32497,12 +30437,6 @@
           "cat": "Rishonim",
           "entries": [
             {
-              "author": "Rashi",
-              "ref": "Rashi on Berakhot 10b:25",
-              "url": "https://www.sefaria.org/Rashi_on_Berakhot_10b%3A25",
-              "text": "Explains the gezerah shavah of 'tamid' connecting the Shunamite's constant hospitality to Elisha with the daily tamid sacrifice in the Beis HaMikdash."
-            },
-            {
               "author": "Rif",
               "ref": "Rif Berakhot 5a:4",
               "url": "https://www.sefaria.org/Rif_Berakhot_5a%3A4",
@@ -32627,12 +30561,6 @@
               "ref": "Rif Berakhot 5a:2",
               "url": "https://www.sefaria.org/Rif_Berakhot_5a%3A2",
               "text": "Codifies the practical halachah from Berachos 10b that one must not stand on an elevated bed, chair, or bench while praying Shemoneh Esrei, as there is no haughtiness before HaKadosh Baruch Hu."
-            },
-            {
-              "author": "Meiri",
-              "ref": "Meiri on Berakhot 10b:26",
-              "url": "https://www.sefaria.org/Meiri_on_Berakhot_10b%3A26",
-              "text": "Clarifies that standing on an elevated surface during tefillah violates proper humility unless it is a designated bimah/duchan for the chazzan to be heard by the congregation."
             },
             {
               "author": "Meiri",
@@ -32959,12 +30887,6 @@
               "ref": "Rif Berakhot 5a:3",
               "url": "https://www.sefaria.org/Rif_Berakhot_5a%3A3",
               "text": "Rules halachically that it is forbidden to eat or drink before reciting Shacharis based on 'lo tochlu al hadam'—do not eat before praying for your blood (life-force)."
-            },
-            {
-              "author": "Tosafos HaRosh",
-              "ref": "Tosafot HaRosh on Berakhot 10b:29",
-              "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot_10b%3A29",
-              "text": "Defines the boundary of the prohibition on eating before prayer and clarifies when water or medicine for one's health is permitted."
             },
             {
               "author": "Sefer Mitzvot Gadol",
