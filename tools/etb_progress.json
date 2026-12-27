@@ -62,7 +62,13 @@
   "2026-12-27 live session released its claim; scheduled runs continue from berakhot 6b"
  ],
  "claimed": {
-  "berakhot": [],
+  "berakhot": [
+   "6b",
+   "7a",
+   "7b",
+   "8a",
+   "8b"
+  ],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them"
  }
 }
