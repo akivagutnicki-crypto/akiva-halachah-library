@@ -1,0 +1,2799 @@
+{
+ "beitzah": {
+  "2a": {
+   "cx": [
+    [
+     "Continues",
+     "Beitzah 2b — Continues Rav Nachman's distinction to Yom Tov, explains Rebbi's editorial policy, and introduces Rabbah's hachanah.",
+     [
+      [
+       "Daf 2b",
+       "#/elucidated/beitzah/2b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 — Opens with the same dispute between Beis Shammai and Beis Hillel regarding an egg laid on Yom Tov and analyzes muktzeh and nolad.",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Egg Laid on Yom Tov (Beitzah Noladah)",
+     "[Shulchan Aruch OC 513:1; Mishnah Berurah 513:1; Rambam Shevisas Yom Tov 1:19]",
+     "According to final halachah (developed on 2b–4b), an egg laid on Yom Tov is forbidden both to eat and to move on that day. The Rema clarifies that the restriction is against moving (tiltul), not merely brushing against it.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:1",
+       "#/read/oc/sa/513/s1"
+      ],
+      [
+       "Mishnah Berurah 513:1",
+       "#/read/oc/mb/513/k1"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 1:19",
+       "r:Mishneh Torah, Rest on a Holiday 1:19|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.19"
+      ]
+     ]
+    ],
+    [
+     "Covering the Blood (Kisuy HaDam) on Yom Tov",
+     "[Shulchan Aruch OC 498:14; Aruch HaShulchan OC 498:24; Kaf HaChaim 498:14]",
+     "Halachah follows Beis Hillel that one may not slaughter a wild animal or bird on Yom Tov unless loose earth or pre-Yom Tov stove ashes were prepared before the festival for covering the blood.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 498:14",
+       "#/read/oc/sa/498/s14"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 498:24",
+       "#/read/oc/ah/498/s24"
+      ],
+      [
+       "Kaf HaChaim Orach Chaim 498:14",
+       "#/read/oc/kh/498/o14"
+      ]
+     ]
+    ],
+    [
+     "Muktzeh & Nolad Distinction",
+     "[Shulchan Aruch OC 308:27; Aruch HaShulchan OC 308:6; Shulchan Aruch OC 324:6]",
+     "Regarding ordinary Shabbos muktzeh, halachah generally follows Rabbi Shimon's lenient position, whereas regarding nolad on Yom Tov and cutting carrion/gourds for animals (OC 324:6) specific rules apply.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 308:27",
+       "#/read/oc/sa/308/s27"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 308:6",
+       "#/read/oc/ah/308/s6"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 324:6",
+       "#/read/oc/sa/324/s6"
+      ]
+     ]
+    ]
+   ]
+  },
+  "2b": {
+   "cx": [
+    [
+     "Continues",
+     "Beitzah 3a — Resolves Abaye's challenge to Rav Yosef, introduces Rabbi Yitzchak's oozed-juice decree, and cites Rabbi Yochanan's contradiction in Rabbi Yehudah.",
+     [
+      [
+       "Daf 2a",
+       "#/elucidated/beitzah/2a"
+      ],
+      [
+       "Daf 3a",
+       "#/elucidated/beitzah/3a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 — Parallel discussion of hachanah and whether a finished egg found inside a slaughtered hen is considered fully formed.",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Hachanah — Preparation Between Shabbos and Yom Tov",
+     "[Shulchan Aruch OC 513:1; Mishnah Berurah 513:1; Rambam Shevisas Yom Tov 1:19]",
+     "Final halachah follows Rabbah's rationale of hachanah: an egg laid on Yom Tov (even from a hen kept for eating) is prohibited that day, with Rabbinic decrees extending the ban to ordinary Yom Tov and Shabbos days.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:1",
+       "#/read/oc/sa/513/s1"
+      ],
+      [
+       "Mishnah Berurah 513:1",
+       "#/read/oc/mb/513/k1"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 1:19",
+       "r:Mishneh Torah, Rest on a Holiday 1:19|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.19"
+      ]
+     ]
+    ],
+    [
+     "Finished Eggs Inside a Slaughtered Hen",
+     "[Shulchan Aruch OC 513:5; Rambam Shevisas Yom Tov 1:19–20; Aruch HaShulchan OC 513:2]",
+     "Following the Baraisa on 2b, fully formed eggs discovered inside a hen slaughtered on Yom Tov are permitted to be eaten that day, since they were not laid and the Sages do not decree on rare occurrences.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:5",
+       "#/read/oc/sa/513/s5"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 1:19",
+       "r:Mishneh Torah, Rest on a Holiday 1:19|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.19"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 513:2",
+       "#/read/oc/ah/513/s2"
+      ]
+     ]
+    ],
+    [
+     "Cutting Wood & Beams Broken on Yom Tov",
+     "[Shulchan Aruch OC 501:1; Mishnah Berurah 501:1]",
+     "Reflecting the anonymous Yom Tov Mishnah cited on 2b, one may not chop firewood from structural beams or from a beam that broke on Yom Tov itself.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 501:1",
+       "#/read/oc/sa/501/s1"
+      ],
+      [
+       "Mishnah Berurah 501:1",
+       "#/read/oc/mb/501/k1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "3a": {
+   "cx": [
+    [
+     "Continues",
+     "Beitzah 3b — Ravina's non-reversal resolution, the Baraisa of a doubtful egg (safek), and the dispute over items sold by count (davar she-b'minyan).",
+     [
+      [
+       "Daf 2b",
+       "#/elucidated/beitzah/2b"
+      ],
+      [
+       "Daf 3b",
+       "#/elucidated/beitzah/3b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 — Parallel analysis of the prohibition of plucking and squeezing on Yom Tov and the relationship to ochel nefesh.",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Squeezing Fruit & Oozed Juice (Mashkin SheZavu)",
+     "[Shulchan Aruch OC 320:1; Mishnah Berurah 320:1; Kaf HaChaim 320:1]",
+     "One may not squeeze grapes or olives on Shabbos or Yom Tov, and juice that oozes out on its own is forbidden that day. Halachic codification of Shabbos 143b appears in OC 320:1.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 320:1",
+       "#/read/oc/sa/320/s1"
+      ],
+      [
+       "Mishnah Berurah 320:1",
+       "#/read/oc/mb/320/k1"
+      ],
+      [
+       "Kaf HaChaim Orach Chaim 320:1",
+       "#/read/oc/kh/320/s1"
+      ]
+     ]
+    ],
+    [
+     "Egg Laid on Rosh Hashanah & Two Days of Yom Tov",
+     "[Shulchan Aruch OC 513:5; Mishnah Berurah 513:5; Shulchan Aruch OC 601:2]",
+     "Even though Rav Yosef, Rabbi Yitzchak, and Rabbi Yochanan treat the egg as a Rabbinic decree, final halachah adopts Rabbah's hachanah framework (OC 513:1). On the two days of Rosh Hashanah (which are one sanctity, kedushah achas), an egg laid on day one remains forbidden on day two.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:5",
+       "#/read/oc/sa/513/s5"
+      ],
+      [
+       "Mishnah Berurah 513:5",
+       "#/read/oc/mb/513/k5"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 601:2",
+       "#/read/oc/sa/601/s2"
+      ]
+     ]
+    ],
+    [
+     "Fallen Fruit (Peiros HaNoshrim) on Yom Tov",
+     "[Shulchan Aruch OC 322:3; Rambam Shevisas Yom Tov 1:19]",
+     "Fruit that falls from a tree on Shabbos or Yom Tov is forbidden to eat or handle that day lest one climb and pluck.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 322:3",
+       "#/read/oc/sa/322/s3"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 1:19",
+       "r:Mishneh Torah, Rest on a Holiday 1:19|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.19"
+      ]
+     ]
+    ]
+   ]
+  },
+  "3b": {
+   "cx": [
+    [
+     "Continues",
+     "Beitzah 4a — Completes the quote from Mishnah Terumos 4:10 and analyzes the Baraisa of the doubtful egg further.",
+     [
+      [
+       "Daf 3a",
+       "#/elucidated/beitzah/3a"
+      ],
+      [
+       "Daf 4a",
+       "#/elucidated/beitzah/4a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 — Parallel discussion of a doubtful egg, covering it with a utensil, and non-nullification of counted items.",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Doubtful Egg (Safek) & Inverting a Utensil",
+     "[Shulchan Aruch OC 513:1–2; Shulchan Aruch OC 310:6; Rambam Shevisas Yom Tov 1:20]",
+     "A doubtful egg (whether laid on Yom Tov or a weekday) is forbidden to eat and move on Yom Tov, and if mixed among a thousand all are forbidden because it is a davar she'yesh lo matirin. One may invert a vessel over the egg so that it does not break.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:1",
+       "#/read/oc/sa/513/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 310:6",
+       "#/read/oc/sa/310/s6"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 1:20",
+       "r:Mishneh Torah, Rest on a Holiday 1:20|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.20"
+      ]
+     ]
+    ],
+    [
+     "Nullification of Counted Items (Davar SheB'Minyan)",
+     "[Shulchan Aruch YD 101:1; Shulchan Aruch YD 110:1; Aruch HaShulchan YD 110:1]",
+     "Halachah regarding the nullification of significant items sold by count (davar she-b'minyan) and the special status of davar she'yesh lo matirin (which is never nullified in its own kind) is codified in Yoreh De'ah 101–102 and 110.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 101:1",
+       "#/read/yd/sa/101/s1"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 110:1",
+       "#/read/yd/sa/110/s1"
+      ],
+      [
+       "Aruch HaShulchan Yoreh De'ah 110:1",
+       "#/read/yd/ah/110/s1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "4a": {
+   "cx": [
+    [
+     "Continues",
+     "Rav Pappa's delayed answer concludes at the top of 4b with Rava's ruling in favor of Rav.",
+     [
+      [
+       "Daf 3b",
+       "#/elucidated/beitzah/3b"
+      ],
+      [
+       "Daf 4b",
+       "#/elucidated/beitzah/4b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 parallels the opening discussion of an egg laid on Yom Tov and adjacent holy days.",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Egg Laid on Adjacent Shabbos and Yom Tov",
+     "[Shulchan Aruch OC 513:5; Rambam Hilchos Shevisas Yom Tov 1:21]",
+     "Final halachah follows Rav: an egg laid on Shabbos is forbidden on an immediately following Yom Tov, and an egg laid on Yom Tov is forbidden on an immediately following Shabbos.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:5",
+       "#/read/oc/sa/513/s5"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 1:21",
+       "r:Mishneh Torah, Rest on a Holiday 1:21|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.21"
+      ]
+     ]
+    ],
+    [
+     "Davar She'yesh Lo Matirin in Rabbinic Prohibitions",
+     "[Shulchan Aruch OC 513:1–2; YD 102:1]",
+     "Following Rav Ashi, an egg whose day of laying is uncertain (safek Yom Tov safek chol) is a davar she'yesh lo matirin and is not nullified even though the prohibition is Rabbinic.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:1",
+       "#/read/oc/sa/513/s1"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 102:1",
+       "#/read/yd/sa/102/s1"
+      ]
+     ]
+    ],
+    [
+     "Refraining from Halachic Rulings After Wine",
+     "[Shulchan Aruch YD 242:13]",
+     "Rav Pappa's deferral reflects the practical caution against deciding halachah after drinking wine at festive meals until the mind is completely clear.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 242:13",
+       "#/read/yd/sa/242/s13"
+      ]
+     ]
+    ]
+   ]
+  },
+  "4b": {
+   "cx": [
+    [
+     "Continues",
+     "The Rosh Hashanah Mishnah on delayed witnesses continues directly at the top of 5a.",
+     [
+      [
+       "Daf 4a",
+       "#/elucidated/beitzah/4a"
+      ],
+      [
+       "Daf 5a",
+       "#/elucidated/beitzah/5a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 parallels the discussion of fallen wood, Diaspora festivals, and Rosh Hashanah.",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Rav's Three Rulings on Eggs Across Adjacent Days",
+     "[Shulchan Aruch OC 513:5; Rambam Hilchos Shevisas Yom Tov 1:21–24]",
+     "Halachah follows Rava's summary of Rav: an egg laid on Day 1 of Diaspora Pesach, Shavuos, or Sukkos is permitted on Day 2, whereas an egg laid on Day 1 of Rosh Hashanah or on adjacent Shabbos and Yom Tov is forbidden the next day.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:5",
+       "#/read/oc/sa/513/s5"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 1:21",
+       "r:Mishneh Torah, Rest on a Holiday 1:21|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.21"
+      ]
+     ]
+    ],
+    [
+     "Burning Fallen Wood in a Yom Tov Oven",
+     "[Shulchan Aruch OC 507:2]",
+     "Following Rav Masnah, if forbidden fallen wood lands inside an oven on Yom Tov, one may add a majority of prepared wood on top of it and burn them together.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 507:2",
+       "#/read/oc/sa/507/s2"
+      ]
+     ]
+    ],
+    [
+     "Intentional Nullification of Rabbinic Prohibitions",
+     "[Shulchan Aruch YD 99:5–6; YD 102:4]",
+     "The Mishnah forbids deliberately nullifying a Biblical prohibition (ein mevatlin issur lechatchilah), while the Gemara distinguishes Rabbinic prohibitions and items consumed by burning.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 99:5",
+       "#/read/yd/sa/99/s5"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 102:4",
+       "#/read/yd/sa/102/s4"
+      ]
+     ]
+    ]
+   ]
+  },
+  "5a": {
+   "cx": [
+    [
+     "Continues",
+     "The incident of Rabbi Eliezer's vineyard near Kfar Tavi concludes at the top of 5b.",
+     [
+      [
+       "Daf 4b",
+       "#/elucidated/beitzah/4b"
+      ],
+      [
+       "Daf 5b",
+       "#/elucidated/beitzah/5b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 parallels the discussion of Rosh Hashanah testimony and Rabban Yochanan ben Zakkai's enactment.",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Two Days of Rosh Hashanah as One Sanctity",
+     "[Shulchan Aruch OC 513:5; Rambam Hilchos Shevisas Yom Tov 1:23]",
+     "The two days of Rosh Hashanah are treated everywhere (including Eretz Yisrael) as one continuous sanctity (kedushah achas, yoma arichta), so an egg laid on Day 1 is forbidden on Day 2.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:5",
+       "#/read/oc/sa/513/s5"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 1:23",
+       "r:Mishneh Torah, Rest on a Holiday 1:23|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.23"
+      ]
+     ]
+    ],
+    [
+     "Formal Vote Required to Repeal a Court Decree",
+     "[Rambam Hilchos Mamrim 2:2]",
+     "Rav Yosef's principle that any enactment passed by a formal vote (davar she'b'minyan) requires another formal vote to repeal it—even after its original reason ceases—is codified in Rambam.",
+     [
+      [
+       "Rambam, Hilchos Mamrim 2:2",
+       "r:Mishneh Torah, Rebels 2:2|https://www.sefaria.org/Mishneh_Torah,_Rebels.2.2"
+      ]
+     ]
+    ]
+   ]
+  },
+  "5b": {
+   "cx": [
+    [
+     "Continues",
+     "Follows into Daf 6a, which addresses the laws of an egg, a chick, and preparing for burial on Yom Tov.",
+     [
+      [
+       "Daf 5a",
+       "#/elucidated/beitzah/5a"
+      ],
+      [
+       "Daf 6a",
+       "#/elucidated/beitzah/6a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 parallels the Rosh Hashanah egg ruling and Rabban Yochanan ben Zakkai's enactment.",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Halachah Follows Rav in Three Egg Rulings",
+     "[Shulchan Aruch OC 513:5; Rambam Hilchos Shevisas Yom Tov 1:21–24]",
+     "Rava's conclusion is settled halachah: an egg laid on Day 1 of Diaspora Pesach, Shavuos, or Sukkos is permitted on Day 2, while an egg laid on Day 1 of Rosh Hashanah or adjacent Shabbos and Yom Tov is forbidden the next day.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:5",
+       "#/read/oc/sa/513/s5"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 1:21",
+       "r:Mishneh Torah, Rest on a Holiday 1:21|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.21"
+      ]
+     ]
+    ],
+    [
+     "Repealing a Formal Rabbinic Enactment",
+     "[Rambam Hilchos Mamrim 2:2]",
+     "Any enactment passed by a formal court vote requires a subsequent formal vote to repeal it, even after the original rationale no longer applies.",
+     [
+      [
+       "Rambam, Hilchos Mamrim 2:2",
+       "r:Mishneh Torah, Rebels 2:2|https://www.sefaria.org/Mishneh_Torah,_Rebels.2.2"
+      ]
+     ]
+    ]
+   ]
+  },
+  "6a": {
+   "cx": [
+    [
+     "Continues",
+     "Next amud — Abaye's challenge to Rabbah's defense of Rav on a calf from a tereifah",
+     [
+      [
+       "Daf 5b",
+       "#/elucidated/beitzah/5b"
+      ],
+      [
+       "Daf 6b",
+       "#/elucidated/beitzah/6b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 — parallel discussion of Yom Tov Sheni, Rosh Hashanah eggs, and newly born animals",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Burial on Yom Tov Rishon & Sheni",
+     "[Shulchan Aruch OC 526:1; 526:4; Mishnah Berurah 526]",
+     "On Yom Tov Rishon, non-Jews handle burial melachah (digging, shrouds, coffin) while Jews may wash, dress, and carry the body; on Yom Tov Sheni (including Rosh Hashanah), Jews may perform burial tasks directly, subject to modern poskim's discussion of Ravina's caution.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 526:1",
+       "#/read/oc/sa/526/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 526:4",
+       "#/read/oc/sa/526/s4"
+      ],
+      [
+       "Mishnah Berurah 526",
+       "#/read/oc/mb/526"
+      ]
+     ]
+    ],
+    [
+     "Conditional Eruv Tavshilin on Rosh Hashanah",
+     "[Shulchan Aruch OC 527:22; Rambam Hilchos Shevisas Yom Tov 6:1]",
+     "Rav Ashi's ruling is codified: one may make a conditional eruv tavshilin on the first day of Diaspora Pesach, Shavuos, or Sukkos, but never on the first day of Rosh Hashanah.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 527:22",
+       "#/read/oc/sa/527/s22"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 6:1",
+       "r:Mishneh Torah, Rest on a Holiday 6:1|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.6.1"
+      ]
+     ]
+    ],
+    [
+     "Chick Hatched on Yom Tov",
+     "[Shulchan Aruch OC 513:6; Rambam Hilchos Shevisas Yom Tov 2:1]",
+     "Final halachah follows Rav: a chick hatched on Yom Tov is prohibited as muktzeh, unlike a calf born on Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:6",
+       "#/read/oc/sa/513/s6"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 2:1",
+       "r:Mishneh Torah, Rest on a Holiday 2:1|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.2.1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "6b": {
+   "cx": [
+    [
+     "Continues",
+     "Next amud — the merchant who requested eggs of a live, cackling hen (mekach ta'us)",
+     [
+      [
+       "Daf 6a",
+       "#/elucidated/beitzah/6a"
+      ],
+      [
+       "Daf 7a",
+       "#/elucidated/beitzah/7a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 — parallel discussion of unlaid eggs and newly hatched chicks on Yom Tov",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Eggs Found Inside a Slaughtered Hen with Milk",
+     "[Shulchan Aruch YD 87:5; Shach YD 87:10; Aruch HaShulchan YD 87:19]",
+     "Fully formed eggs with both white and yolk found inside a slaughtered hen may be eaten with milk, while eggs with only a yolk may not be cooked with milk. The Shach is stringent while the shell is still soft, and notes a custom against eating even hard-shelled unlaid eggs with milk.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 87:5",
+       "#/read/yd/sa/87/s5"
+      ],
+      [
+       "Aruch HaShulchan Yoreh De'ah 87:19",
+       "#/read/yd/ah/87/s19"
+      ]
+     ]
+    ],
+    [
+     "Animal Dying on Yom Tov / Prepared for Dogs",
+     "[Shulchan Aruch OC 518:6; Shulchan Aruch OC 324:7]",
+     "On Yom Tov, one may not move an animal that died unless it was already near death beforehand, because what is prepared for humans is not prepared for dogs.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 518:6",
+       "#/read/oc/sa/518/s6"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 324:7",
+       "#/read/oc/sa/324/s7"
+      ]
+     ]
+    ],
+    [
+     "Chick Hatched on Yom Tov & Blind Chicks",
+     "[Shulchan Aruch OC 513:6; Shulchan Aruch YD 15:1]",
+     "A chick hatched on Yom Tov is forbidden as muktzeh following Rav, whereas Yoreh De'ah 15:1 does not codify Rabbi Eliezer ben Yaakov's weekday ban on unopened chicks (though the Rosh is stringent).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:6",
+       "#/read/oc/sa/513/s6"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 15:1",
+       "#/read/yd/sa/15/s1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "7a": {
+   "cx": [
+    [
+     "Continues",
+     "Next amud — maximum distance a rooster prevents ground conception (sixty houses)",
+     [
+      [
+       "Daf 6b",
+       "#/elucidated/beitzah/6b"
+      ],
+      [
+       "Daf 7b",
+       "#/elucidated/beitzah/7b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:1 — parallel analysis of eggs laid on Yom Tov and unlaid eggs",
+     [
+      [
+       "Yerushalmi 1:1",
+       "r:Jerusalem Talmud Beitzah 1:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Checking a Hen's Nest on Erev Yom Tov",
+     "[Shulchan Aruch OC 513:6; Mishnah Berurah 513; Aruch HaShulchan OC 513:9]",
+     "An egg found early on Yom Tov morning after an empty Erev Yom Tov check is permitted when a rooster is within daytime hearing distance, and forbidden when the hen has no rooster.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 513:6",
+       "#/read/oc/sa/513/s6"
+      ],
+      [
+       "Mishnah Berurah 513",
+       "#/read/oc/mb/513"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 513:9",
+       "#/read/oc/ah/513/s9"
+      ]
+     ]
+    ],
+    [
+     "Attached Eggs Found Inside a Hen (Milk & Meat)",
+     "[Shulchan Aruch YD 87:5; Aruch HaShulchan YD 87:21]",
+     "Fully formed eggs with both white and yolk may be eaten with milk even if still attached by sinews, though the Shach notes stringency when the shell is still soft.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 87:5",
+       "#/read/yd/sa/87/s5"
+      ],
+      [
+       "Aruch HaShulchan Yoreh De'ah 87:21",
+       "#/read/yd/ah/87/s21"
+      ]
+     ]
+    ],
+    [
+     "Mistaken Sale of Eggs (Mekach Ta'us)",
+     "[Shulchan Aruch CM 232:30; AH 232:30; Rambam Hilchos Mechirah 15:6]",
+     "A buyer who explicitly requests eggs from a live hen or rooster-fertilized eggs is presumed to seek hatching eggs; substituting non-viable eggs voids the sale.",
+     [
+      [
+       "Aruch HaShulchan Choshen Mishpat 232:30",
+       "#/read/cm/ah/232/s30"
+      ],
+      [
+       "Aruch HaShulchan Choshen Mishpat 232:30",
+       "#/read/cm/ah/232/s30"
+      ],
+      [
+       "Rambam, Hilchos Mechirah 15:6",
+       "r:Mishneh Torah, Sales 15:6|https://www.sefaria.org/Mishneh_Torah,_Sales.15.6"
+      ]
+     ]
+    ]
+   ]
+  },
+  "7b": {
+   "cx": [
+    [
+     "Continues",
+     "Next amud — Rav Chiya bar Ashi's answer on crushing clods when covering blood on Yom Tov",
+     [
+      [
+       "Daf 7a",
+       "#/elucidated/beitzah/7a"
+      ],
+      [
+       "Daf 8a",
+       "#/elucidated/beitzah/8a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:2 — parallel discussion of chametz/sourdough measures and covering blood on Yom Tov",
+     [
+      [
+       "Yerushalmi 1:2",
+       "r:Jerusalem Talmud Beitzah 1:2|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.2"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Minimum Measure of Chametz & Sourdough on Pesach",
+     "[Shulchan Aruch OC 442:7; Rambam Hilchos Chametz u'Matzah 1:1–2]",
+     "Halachah follows Beis Hillel: both chametz and sourdough carry the minimum measure of a k'zayis for both eating and removal (biur).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 442:7",
+       "#/read/oc/sa/442/s7"
+      ],
+      [
+       "Rambam, Hilchos Chametz u'Matzah 1:1",
+       "r:Mishneh Torah, Leavened and Unleavened Bread 1:1|https://www.sefaria.org/Mishneh_Torah,_Leavened_and_Unleavened_Bread.1.1"
+      ]
+     ]
+    ],
+    [
+     "Covering Blood (Kisuy HaDam) on Yom Tov",
+     "[Shulchan Aruch OC 498:14; Rambam Hilchos Shevisas Yom Tov 2:18]",
+     "Halachah follows Beis Hillel: one may not slaughter a wild beast or bird on Yom Tov unless loose earth was prepared beforehand; if he already slaughtered, he may cover the blood using a spade inserted before Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 498:14",
+       "#/read/oc/sa/498/s14"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 2:18",
+       "r:Mishneh Torah, Rest on a Holiday 2:18|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.2.18"
+      ]
+     ]
+    ],
+    [
+     "Uncovered Crushed Garlic (Giluy)",
+     "[Shulchan Aruch YD 116:1]",
+     "See Shulchan Aruch Yoreh De'ah 116:1 regarding contemporary application of giluy concerns for uncovered liquids and moist foods.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 116:1",
+       "#/read/yd/sa/116/s1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "8a": {
+   "cx": [
+    [
+     "Continues",
+     "The koy Baraisa challenge continues on 8b, rejecting the 'lacks prepared earth' reading and developing three new rationales.",
+     [
+      [
+       "Daf 7b",
+       "#/elucidated/beitzah/7b"
+      ],
+      [
+       "Daf 8b",
+       "#/elucidated/beitzah/8b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:2 treats the same laws of covering blood on Yom Tov, loose earth, stove ash, and the koy.",
+     [
+      [
+       "Yerushalmi 1:2",
+       "r:Jerusalem Talmud Beitzah 1:2|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.2"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Designated Earth and Pre-Yom Tov Stove Ash for Kisui HaDam",
+     "[Shulchan Aruch OC 498:14–15; 498:17; Rambam Hilchos Shevisas Yom Tov 2:18; 3:1]",
+     "Earth designated in a specific corner before Yom Tov, as well as stove ash from a fire kindled before Yom Tov, may be used to cover the blood of a slaughtered chayah or bird on Yom Tov. Cold ash newly formed from a fire lit on Yom Tov is forbidden as nolad, though hot ash/embers still hot enough to roast an egg may be handled.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 498:14",
+       "#/read/oc/sa/498/s14"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 498:17",
+       "#/read/oc/sa/498/s17"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 2:18",
+       "r:Mishneh Torah, Rest on a Holiday 2:18|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.2.18"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 3:1",
+       "r:Mishneh Torah, Rest on a Holiday 3:1|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.1"
+      ]
+     ]
+    ],
+    [
+     "Handling Earth and Ash — Yoreh De'ah & Orach Chaim Rules",
+     "[Shulchan Aruch OC 308:38; YD 28:3; Aruch HaShulchan OC 498:30]",
+     "Loose earth set aside in a designated corner is not muktzeh and retains its preparedness for covering blood or infant waste; without designation, indoor earth merges with the floor and may not be moved on Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 308:38",
+       "#/read/oc/sa/308/s38"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 28:3",
+       "#/read/yd/sa/28/s3"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 498:30",
+       "#/read/oc/ah/498/s30"
+      ]
+     ]
+    ]
+   ]
+  },
+  "8b": {
+   "cx": [
+    [
+     "Continues",
+     "Rabbah's ruling on a bird slaughtered Erev Yom Tov introduces the challah-from-Erev-Yom-Tov debate at the top of 9a.",
+     [
+      [
+       "Daf 8a",
+       "#/elucidated/beitzah/8a"
+      ],
+      [
+       "Daf 9a",
+       "#/elucidated/beitzah/9a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:2 parallels the Yom Tov restrictions on covering the blood of a koy and mixed blood.",
+     [
+      [
+       "Yerushalmi 1:2",
+       "r:Jerusalem Talmud Beitzah 1:2|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.2"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Koy and Mixed Blood on Yom Tov",
+     "[Shulchan Aruch OC 498:18–19; Rambam Hilchos Shevisas Yom Tov 3:1–2]",
+     "One may not slaughter a koy on Yom Tov, and if it was slaughtered, its blood may not be covered on Yom Tov. Likewise, if blood of a domesticated animal mixed with that of a chayah or bird, it may not be covered unless all of it can be covered in a single thrust (d'kirah achas).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 498:18",
+       "#/read/oc/sa/498/s18"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 3:1",
+       "r:Mishneh Torah, Rest on a Holiday 3:1|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.1"
+      ]
+     ]
+    ],
+    [
+     "Earth Designated for Waste vs. Bird Blood, and Pre-Yom Tov Slaughter",
+     "[Shulchan Aruch OC 498:20; Mishnah Berurah 498:87; 498:106; Kaf HaChaim 498:114]",
+     "Earth designated for infant waste may be used for bird blood; conversely, Rava forbids using bird-blood earth for waste (though Mishnah Berurah 498:87 notes lenient opinions). A bird slaughtered on Erev Yom Tov may not have its blood covered on Yom Tov because it could have been covered beforehand.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 498:20",
+       "#/read/oc/sa/498/s20"
+      ],
+      [
+       "Mishnah Berurah 498:87",
+       "#/read/oc/mb/498/k87"
+      ],
+      [
+       "Mishnah Berurah 498:106",
+       "#/read/oc/mb/498/k106"
+      ],
+      [
+       "Kaf HaChaim Orach Chaim 498:114",
+       "#/read/oc/kh/498/o114"
+      ]
+     ]
+    ]
+   ]
+  },
+  "9a": {
+   "cx": [
+    [
+     "Continues",
+     "The dovecote ladder sugya continues on 9b with Rabbi Shimon ben Elazar's Baraisa and Rabbi Chiya's sons.",
+     [
+      [
+       "Daf 8b",
+       "#/elucidated/beitzah/8b"
+      ],
+      [
+       "Daf 9b",
+       "#/elucidated/beitzah/9b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:3 discusses moving a ladder from one dovecote to another and tilting it between windows.",
+     [
+      [
+       "Yerushalmi 1:3",
+       "r:Jerusalem Talmud Beitzah 1:3|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Separating Challah on Yom Tov",
+     "[Shulchan Aruch OC 506:3; Rambam Hilchos Shevisas Yom Tov 3:8]",
+     "One may separate challah on Yom Tov from dough kneaded on Yom Tov. Outside the Land of Israel, if one forgot to separate challah from dough kneaded before Yom Tov, one eats the bread, leaves over a piece for challah, and separates it after Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 506:3",
+       "#/read/oc/sa/506/s3"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 3:8",
+       "r:Mishneh Torah, Rest on a Holiday 3:8|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.8"
+      ]
+     ]
+    ],
+    [
+     "Maris Ayin in Private Chambers & Dovecote Ladders",
+     "[Shulchan Aruch OC 301:45; 518:4; Rambam Hilchos Shevisas Yom Tov 5:4]",
+     "Halachah follows Rav that wherever the Sages forbade an act because of maris ayin, it is forbidden even in innermost private chambers. Moving a clearly recognizable dovecote ladder between dovecotes on Yom Tov is permitted.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 301:45",
+       "#/read/oc/sa/301/s45"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 518:4",
+       "#/read/oc/sa/518/s4"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 5:4",
+       "r:Mishneh Torah, Rest on a Holiday 5:4|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.5.4"
+      ]
+     ]
+    ]
+   ]
+  },
+  "9b": {
+   "cx": [
+    [
+     "Continues",
+     "Leads directly into the dove-designation Mishnah and Rabbi Yochanan's reversal analysis on 10a.",
+     [
+      [
+       "Daf 9a",
+       "#/elucidated/beitzah/9a"
+      ],
+      [
+       "Daf 10a",
+       "#/elucidated/beitzah/10a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 1:3 parallels the dispute over dovecote vs. attic ladders and tilting them on Yom Tov.",
+     [
+      [
+       "Yerushalmi 1:3",
+       "r:Jerusalem Talmud Beitzah 1:3|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Dovecote Ladders vs. Attic Ladders on Yom Tov",
+     "[Shulchan Aruch OC 518:4; Mishnah Berurah 518:4; Rambam Hilchos Shevisas Yom Tov 5:4]",
+     "One may move a designated dovecote ladder from one dovecote to another on Yom Tov. Carrying an attic ladder, however, is forbidden due to maris ayin lest onlookers think one is going to plaster or repair a roof.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 518:4",
+       "#/read/oc/sa/518/s4"
+      ],
+      [
+       "Mishnah Berurah 518:4",
+       "#/read/oc/mb/518/k4"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 5:4",
+       "r:Mishneh Torah, Rest on a Holiday 5:4|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.5.4"
+      ]
+     ]
+    ],
+    [
+     "Kisui HaDam — Standard Text vs. Reversal",
+     "[Shulchan Aruch OC 498:14–15; Shulchan Aruch HaRav OC 498:36; Rambam Shevisas Yom Tov 2:18; 3:1]",
+     "Regarding Rabbi Yochanan's suggested reversal of the blood-covering Mishnah, practical halachah follows the standard printed text (Beis Hillel) requiring loose earth prepared before Yom Tov unless a spade was already inserted in loose soil.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 498:14",
+       "#/read/oc/sa/498/s14"
+      ],
+      [
+       "Shulchan Aruch HaRav Orach Chaim 498:36",
+       "#/read/oc/harav/498/s36"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 2:18",
+       "r:Mishneh Torah, Rest on a Holiday 2:18|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.2.18"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 3:1",
+       "r:Mishneh Torah, Rest on a Holiday 3:1|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "10a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes Rava's explanation of why selecting doves on Yom Tov itself is forbidden and introduces the Mishnah of swapped doves.",
+     [
+      [
+       "Daf 9b",
+       "#/elucidated/beitzah/9b"
+      ],
+      [
+       "Daf 10b",
+       "#/elucidated/beitzah/10b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Talmud Yerushalmi Beitzah 1:6–7 parallels the dovecote designation dispute and the comparison to Beis Shammai's stringencies on pestles, hides, and shutters.",
+     [
+      [
+       "Yerushalmi 1:6",
+       "r:Jerusalem Talmud Beitzah 1:6|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.6"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Designating Doves Before Yom Tov",
+     "[Shulchan Aruch OC 497:10; Rambam Hilchos Shevisas Yom Tov 2:5–6]",
+     "One may not take fledgling doves from a dovecote on Yom Tov unless they were designated on Erev Yom Tov. In line with Beis Hillel, one need not physically stir them; standing before the dovecote on Erev Yom Tov and verbally specifying which particular birds will be taken ('this one and this one') removes their muktzeh status.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 497:10",
+       "#/read/oc/sa/497/s10"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 2:5",
+       "r:Mishneh Torah, Rest on a Holiday 2:5|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.2.5"
+      ]
+     ]
+    ],
+    [
+     "Heavy Pestles, Freshly Flayed Hides, and Shop Shutters",
+     "[Shulchan Aruch OC 499:3; 499:5; 519:1–2; Rambam Hilchos Shevisas Yom Tov 3:4; 4:12]",
+     "Halachah follows Beis Hillel in all three cases discussed on 10a: a heavy pestle may be handled to chop meat on Yom Tov (as a utensil used for a permitted need), a freshly flayed hide may be spread before tramplers (being usable to sit on), and unhinged shop shutters may be removed and replaced.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 499:3",
+       "#/read/oc/sa/499/s3"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 499:5",
+       "#/read/oc/sa/499/s5"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 519:1",
+       "#/read/oc/sa/519/s1"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 3:4",
+       "r:Mishneh Torah, Rest on a Holiday 3:4|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.4"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 4:12",
+       "r:Mishneh Torah, Rest on a Holiday 4:12|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.4.12"
+      ]
+     ]
+    ]
+   ]
+  },
+  "10b": {
+   "cx": [
+    [
+     "Continues",
+     "Finishes Rebbi's answer on tied purses and analyzes Abaye's ledge and Rava's stacked-nest cases.",
+     [
+      [
+       "Daf 10a",
+       "#/elucidated/beitzah/10a"
+      ],
+      [
+       "Daf 11a",
+       "#/elucidated/beitzah/11a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Talmud Yerushalmi Beitzah 1:7 parallels the Mishnah of black/white and two/three designated doves.",
+     [
+      [
+       "Yerushalmi 1:7",
+       "r:Jerusalem Talmud Beitzah 1:7|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.7"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Swapped or Changed Designated Doves",
+     "[Shulchan Aruch OC 497:12; Rambam Hilchos Shevisas Yom Tov 2:7]",
+     "If one designated black doves before Yom Tov and found white ones (or vice versa), or designated two and found three, all are forbidden as possible muktzeh. If one designated three and found two, those two are permitted, assuming one hopped away.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 497:12",
+       "#/read/oc/sa/497/s12"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 2:7",
+       "r:Mishneh Torah, Rest on a Holiday 2:7|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.2.7"
+      ]
+     ]
+    ],
+    [
+     "Lost Items & Majority vs. Proximity",
+     "[Shulchan Aruch CM 260:8; Aruch HaShulchan HeAtid Zeraim 128:2]",
+     "When resolving doubts over the source of items found near a nest or dovecote, halachah distinguishes between hopping fledglings and flying birds, interacting with the broader rules of majority and proximity in monetary and ritual law.",
+     [
+      [
+       "Shulchan Aruch Choshen Mishpat 260:8",
+       "#/read/cm/sa/260/s8"
+      ],
+      [
+       "Aruch HaShulchan HeAtid, Zeraim 128:2",
+       "#/read/zeraim/heatid/128/s2"
+      ]
+     ]
+    ]
+   ]
+  },
+  "11a": {
+   "cx": [
+    [
+     "Continues",
+     "Answers why spreading a hide differs from airing out forbidden fat (chelev) and analyzes shop shutters.",
+     [
+      [
+       "Daf 10b",
+       "#/elucidated/beitzah/10b"
+      ],
+      [
+       "Daf 11b",
+       "#/elucidated/beitzah/11b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Talmud Yerushalmi Beitzah 1:8–9 parallels the pestle, chopping block, hide, and salting disputes.",
+     [
+      [
+       "Yerushalmi 1:8",
+       "r:Jerusalem Talmud Beitzah 1:8|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.8"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Pestle, Chopping Block, and Salting on a Hide",
+     "[Shulchan Aruch OC 499:3; 499:5; 504:2; Rambam Hilchos Shevisas Yom Tov 3:4]",
+     "One may move a dedicated chopping block or even a heavy pestle to chop meat on Yom Tov, though it may not be moved again without need afterward. One may lightly salt meat for roasting on a freshly flayed hide, but not with the heavy salting used for a cooking pot.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 499:3",
+       "#/read/oc/sa/499/s3"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 499:5",
+       "#/read/oc/sa/499/s5"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 504:2",
+       "#/read/oc/sa/504/s2"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 3:4",
+       "r:Mishneh Torah, Rest on a Holiday 3:4|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.4"
+      ]
+     ]
+    ],
+    [
+     "Doves Found Outside the Nest & Hopping Birds",
+     "[Shulchan Aruch OC 497:14; Shulchan Aruch CM 260:8]",
+     "Young hopping doves found outside their nest are permitted only if there is no other nest within fifty cubits in line of sight. Flying doves found outside are subject to stricter uncertainty rules.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 497:14",
+       "#/read/oc/sa/497/s14"
+      ],
+      [
+       "Shulchan Aruch Choshen Mishpat 260:8",
+       "#/read/cm/sa/260/s8"
+      ]
+     ]
+    ]
+   ]
+  },
+  "11b": {
+   "cx": [
+    [
+     "Continues",
+     "Moves to the final Mishnah of Chapter 1 on the next daf (Beitzah 12a).",
+     [
+      [
+       "Daf 11a",
+       "#/elucidated/beitzah/11a"
+      ],
+      [
+       "Daf 12a",
+       "#/elucidated/beitzah/12a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Talmud Yerushalmi Beitzah 1:9 parallels the shop shutters dispute and Ulla's 'sofan mishum techilasan' cases.",
+     [
+      [
+       "Yerushalmi 1:9",
+       "r:Jerusalem Talmud Beitzah 1:9|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.9"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Salting Multiple Pieces of Meat on Yom Tov",
+     "[Shulchan Aruch OC 500:5; Mishnah Berurah 500:5]",
+     "One may salt several pieces of meat together at the same time on Yom Tov even if he needs only one piece for the festival meal, following Shmuel's ruling. Doing so in one act adds no forbidden labor.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 500:5",
+       "#/read/oc/sa/500/s5"
+      ],
+      [
+       "Mishnah Berurah 500:5",
+       "#/read/oc/mb/500/k5"
+      ]
+     ]
+    ],
+    [
+     "Removing & Replacing Shop Shutters",
+     "[Shulchan Aruch OC 519:1; 313:5; Rambam Hilchos Shevisas Yom Tov 4:12]",
+     "Following Abaye's resolution, unhinged shop shutters may be removed and replaced on Yom Tov. Shutters with side hinges may not be replaced (resembling permanent building), while central-pin shutters reflect the Tannaitic dispute. The leniency applies specifically to shops, not private homes.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 519:1",
+       "#/read/oc/sa/519/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 313:5",
+       "#/read/oc/sa/313/s5"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 4:12",
+       "r:Mishneh Torah, Rest on a Holiday 4:12|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.4.12"
+      ]
+     ]
+    ],
+    [
+     "Replacing a Bandage in the Temple & Freshly Flayed Hides",
+     "[Shulchan Aruch OC 328:25; 499:3]",
+     "Because the Sages permitted the end for the beginning, the hide leniency applies only to animals slaughtered on Yom Tov (not Erev Yom Tov), and the Temple bandage leniency applied only to Kohanim fit for avodah.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 328:25",
+       "#/read/oc/sa/328/s25"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 499:3",
+       "#/read/oc/sa/499/s3"
+      ]
+     ]
+    ]
+   ]
+  },
+  "12a": {
+   "cx": [
+    [
+     "Continues",
+     "The five-lashes Baraisa and the mitoch analysis continue directly on Beitzah 12b.",
+     [
+      [
+       "Daf 11b",
+       "#/elucidated/beitzah/11b"
+      ],
+      [
+       "Daf 12b",
+       "#/elucidated/beitzah/12b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Parallel discussion of Beis Shammai and Beis Hillel's dispute over carrying a child, lulav, or Sefer Torah on Yom Tov in Yerushalmi Beitzah 1:7.",
+     [
+      [
+       "Yerushalmi 1:7",
+       "r:Jerusalem Talmud Beitzah 1:7|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.7"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Carrying on Yom Tov (Hotza'ah & Mitoch)",
+     "[Shulchan Aruch OC 518:1; MB 518:1; Rambam Rest on a Holiday 1:4]",
+     "The halachah follows Beis Hillel that carrying is permitted on Yom Tov under the principle of mitoch for items that serve a Yom Tov need (such as a child, a lulav, or a Sefer Torah). However, following Tosafos and the Rishonim, carrying objects that serve no Yom Tov purpose at all (such as stones) remains forbidden.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 518:1",
+       "#/read/oc/sa/518/s1"
+      ],
+      [
+       "Mishnah Berurah 518:1",
+       "#/read/oc/mb/518/k1"
+      ],
+      [
+       "Rambam, Hilchos Rest on a Holiday 1:4",
+       "r:Mishneh Torah, Rest on a Holiday 1:4|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.4"
+      ]
+     ]
+    ],
+    [
+     "Slaughtering Voluntary Offerings & Mitoch Beyond Food",
+     "[Shulchan Aruch OC 495:1; OC 528:1; MB 528:1]",
+     "The principle of mitoch applies broadly to melachos permitted for food preparation on Yom Tov—such as slaughtering, baking, cooking, and kindling—subject to the Rishonim's limitation that there be some legitimate Yom Tov benefit. One does not need an eruv chatzeiros to carry within a shared courtyard on Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 495:1",
+       "#/read/oc/sa/495/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 528:1",
+       "#/read/oc/sa/528/s1"
+      ],
+      [
+       "Mishnah Berurah 528:1",
+       "#/read/oc/mb/528/k1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "12b": {
+   "cx": [
+    [
+     "Continues",
+     "The resolution of rubbing grain ears and terumah obligation continues directly on Beitzah 13a.",
+     [
+      [
+       "Daf 12a",
+       "#/elucidated/beitzah/12a"
+      ],
+      [
+       "Daf 13a",
+       "#/elucidated/beitzah/13a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Parallel discussion of delivering challah, priestly gifts, and terumah on Yom Tov in Yerushalmi Beitzah 1:9.",
+     [
+      [
+       "Yerushalmi 1:9",
+       "r:Jerusalem Talmud Beitzah 1:9|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.9"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Delivering Challah, Priestly Gifts & Terumah on Yom Tov",
+     "[Shulchan Aruch OC 506:3; MB 506:3; Rambam Rest on a Holiday 3:10]",
+     "The halachah follows Rabbi Yosi (according to Beis Hillel): one may bring challah and priestly gifts (zeroa, lechayayim, keivah) separated on Yom Tov to a kohen, and even terumah separated before Yom Tov may be delivered to a kohen on Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 506:3",
+       "#/read/oc/sa/506/s3"
+      ],
+      [
+       "Mishnah Berurah 506:3",
+       "#/read/oc/mb/506/k3"
+      ],
+      [
+       "Rambam, Hilchos Rest on a Holiday 3:10",
+       "r:Mishneh Torah, Rest on a Holiday 3:10|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.10"
+      ]
+     ]
+    ],
+    [
+     "Rubbing Grain Ears & Winnowing Chaff on Yom Tov vs. Shabbos",
+     "[Shulchan Aruch OC 510:1; OC 319:7; MB 510:1]",
+     "On Yom Tov one may rub grain ears and crush legume pods and blow away chaff little by little, even using a kanon or tamchui, but not a wooden tray or sieve. On Shabbos one may not rub ears off the stalk and may blow chaff only from hand to hand, without a kanon or tamchui.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 510:1",
+       "#/read/oc/sa/510/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 319:7",
+       "#/read/oc/sa/319/s7"
+      ],
+      [
+       "Mishnah Berurah 510:1",
+       "#/read/oc/mb/510/k1"
+      ]
+     ]
+    ],
+    [
+     "Kindling Fire (Hav'arah) Under Mitoch",
+     "[Shulchan Aruch OC 495:1; KH 495:1]",
+     "The halachah follows Beis Hillel that kindling from an existing flame for Yom Tov needs falls under mitoch and is permitted on Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 495:1",
+       "#/read/oc/sa/495/s1"
+      ],
+      [
+       "Kaf HaChaim Orach Chaim 495:1",
+       "#/read/oc/kh/495/o1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "13a": {
+   "cx": [
+    [
+     "Continues",
+     "Completes the Baraisa on processing a Levi's premature tithes on Beitzah 13b.",
+     [
+      [
+       "Daf 12b",
+       "#/elucidated/beitzah/12b"
+      ],
+      [
+       "Daf 13b",
+       "#/elucidated/beitzah/13b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Parallel discussion of tithing obligations for grain ears and legumes and premature ma'aser rishon in Yerushalmi Ma'asros 4:5.",
+     [
+      [
+       "Yerushalmi 4:5",
+       "r:Jerusalem Talmud Beitzah 4:5|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.4.5"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Premature Ma'aser Rishon & Terumas Ma'aser",
+     "[Shulchan Aruch YD 331:110; YD 331:130; Rambam Tithes 3:1]",
+     "First tithe (ma'aser rishon) taken by a Levi prematurely while still in the ears becomes tevel for terumas ma'aser by its very designation. As a rabbinic penalty for circumventing the proper tithing order, the Levi must process the grain, grapes, or olives before separating terumas ma'aser for the kohen.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 331:110",
+       "#/read/yd/sa/331/s110"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 331:130",
+       "#/read/yd/sa/331/s130"
+      ],
+      [
+       "Rambam, Hilchos Tithes 3:1",
+       "r:Mishneh Torah, Tithes 3:1|https://www.sefaria.org/Mishneh_Torah,_Tithes.3.1"
+      ]
+     ]
+    ],
+    [
+     "Separating Terumah on Yom Tov & Grain Ears",
+     "[Shulchan Aruch OC 524:1; MB 510:5; Rambam Heave Offerings 3:13]",
+     "One may not separate terumah or ma'asros on Yom Tov from produce that was already obligated before Yom Tov. For grain ears and legumes brought into the house to rub as melilos, see Yoreh De'ah 331:88 and Mishnah Berurah 510:5.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 524:1",
+       "#/read/oc/sa/524/s1"
+      ],
+      [
+       "Mishnah Berurah 510:5",
+       "#/read/oc/mb/510/k5"
+      ],
+      [
+       "Rambam, Hilchos Heave Offerings 3:13",
+       "r:Mishneh Torah, Heave Offerings 3:13|https://www.sefaria.org/Mishneh_Torah,_Heave_Offerings.3.13"
+      ]
+     ]
+    ]
+   ]
+  },
+  "13b": {
+   "cx": [
+    [
+     "Continues",
+     "Rav Adda bar Ahavah's ruling on how to blow away chaff on Shabbos continues directly on Beitzah 14a.",
+     [
+      [
+       "Daf 13a",
+       "#/elucidated/beitzah/13a"
+      ],
+      [
+       "Daf 14a",
+       "#/elucidated/beitzah/14a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Parallel discussion of peeling barley, rubbing grain ears, and casual snacking vs. fixed meals in Yerushalmi Ma'asros 4:5.",
+     [
+      [
+       "Yerushalmi 4:5",
+       "r:Jerusalem Talmud Beitzah 4:5|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.4.5"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Peeling Barley & Rubbing Grain Ears on Shabbos vs. Yom Tov",
+     "[Shulchan Aruch OC 319:6; OC 319:8; OC 510:1; MB 319:6]",
+     "On Shabbos, rubbing grain ears off the stalk is forbidden, and blowing away chaff requires a shinui (an unusual manner). On Yom Tov, rubbing grain ears is permitted with a shinui—between the fingertips (thumb against one finger, two fingers, or all fingers).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 319:6",
+       "#/read/oc/sa/319/s6"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 319:8",
+       "#/read/oc/sa/319/s8"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 510:1",
+       "#/read/oc/sa/510/s1"
+      ],
+      [
+       "Mishnah Berurah 319:6",
+       "#/read/oc/mb/319/k6"
+      ]
+     ]
+    ],
+    [
+     "Measuring Terumas Ma'aser vs. Estimation",
+     "[Shulchan Aruch YD 331:24; YD 331:87]",
+     "Unlike terumah gedolah (which has no biblical minimum and may be separated by estimation), the practical halachah rules that terumas ma'aser is not separated by estimate but measured accurately (YD 331:24). For peeling barley and rubbing grain ears with respect to ma'aser, see YD 331:87.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 331:24",
+       "#/read/yd/sa/331/s24"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 331:87",
+       "#/read/yd/sa/331/s87"
+      ]
+     ]
+    ]
+   ]
+  },
+  "14a": {
+   "cx": [
+    [
+     "Continues",
+     "Next amud: Beitzah 14b (Rava's resolution on mortars, borer of legumes, sending gifts and garments on Yom Tov).",
+     [
+      [
+       "Daf 13b",
+       "#/elucidated/beitzah/13b"
+      ],
+      [
+       "Daf 14b",
+       "#/elucidated/beitzah/14b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Parallel discussion on pounding spices, salt, and mortars on Yom Tov in Yerushalmi Beitzah 1:8.",
+     [
+      [
+       "Yerushalmi 1:8",
+       "r:Jerusalem Talmud Beitzah 1:8|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.8"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Pounding Spices and Salt on Yom Tov",
+     "[Shulchan Aruch OC 504:1; MB 504:1; Rambam Shevisas Yom Tov 3:12]",
+     "Spices may be pounded in their normal manner in a stone mortar on Yom Tov (avoiding a pepper mill, which is a weekday apparatus). Salt should be pounded with a slight shinui, such as tilting the mortar sideways.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 504:1",
+       "#/read/oc/sa/504/s1"
+      ],
+      [
+       "Mishnah Berurah 504:1",
+       "#/read/oc/mb/504/k1"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 3:12",
+       "r:Mishneh Torah, Rest on a Holiday 3:12|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.12"
+      ]
+     ]
+    ],
+    [
+     "Winnowing Previously Rubbed Grain on Shabbos",
+     "[Shulchan Aruch OC 319:7; OC 510:1; MB 510:1]",
+     "Following Rabbi Elazar's conclusion, one who blows chaff off previously rubbed kernels does so by blowing forcefully from one hand rather than using the normal two-handed method.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 319:7",
+       "#/read/oc/sa/319/s7"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 510:1",
+       "#/read/oc/sa/510/s1"
+      ],
+      [
+       "Mishnah Berurah 510:1",
+       "#/read/oc/mb/510/k1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "14b": {
+   "cx": [
+    [
+     "Continues",
+     "Next amud: Beitzah 15a (stiff shaatnez felt, nail-studded sandals, sending tefillin on Yom Tov).",
+     [
+      [
+       "Daf 14a",
+       "#/elucidated/beitzah/14a"
+      ],
+      [
+       "Daf 15a",
+       "#/elucidated/beitzah/15a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Parallel discussion on selecting legumes and sending gifts on Yom Tov in Yerushalmi Beitzah 1:9–10.",
+     [
+      [
+       "Yerushalmi 1:9",
+       "r:Jerusalem Talmud Beitzah 1:9|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.9"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Selecting (Borer) Legumes on Yom Tov",
+     "[Shulchan Aruch OC 510:2; MB 510:2; Rambam Shevisas Yom Tov 3:15–16]",
+     "When removing waste requires less effort than picking out the food, one may remove the waste; otherwise one picks out the food. One may use a kanon or tamchui, but not a tray or sieve.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 510:2",
+       "#/read/oc/sa/510/s2"
+      ],
+      [
+       "Mishnah Berurah 510:2",
+       "#/read/oc/mb/510/k2"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 3:15",
+       "r:Mishneh Torah, Rest on a Holiday 3:15|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.3.15"
+      ]
+     ]
+    ],
+    [
+     "Sending Gifts (Doron) on Yom Tov",
+     "[Shulchan Aruch OC 516:1; MB 516:1]",
+     "One may send animals, food, and usable garments on Yom Tov, but not raw grain (following Beis Hillel). One may not send gifts via three or more messengers walking in a procession.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 516:1",
+       "#/read/oc/sa/516/s1"
+      ],
+      [
+       "Mishnah Berurah 516:1",
+       "#/read/oc/mb/516/k1"
+      ]
+     ]
+    ],
+    [
+     "Shaatnez Bedding Under Mattresses",
+     "[Shulchan Aruch YD 301:1; AH YD 301:2]",
+     "By rabbinic decree, one may not sleep on soft shaatnez bedding even if ten mattresses intervene between one's body and the shaatnez.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 301:1",
+       "#/read/yd/sa/301/s1"
+      ],
+      [
+       "Aruch HaShulchan Yoreh De'ah 301:2",
+       "#/read/yd/ah/301/s2"
+      ]
+     ]
+    ]
+   ]
+  },
+  "15a": {
+   "cx": [
+    [
+     "Continues",
+     "Next amud: Beitzah 15b (Chapter Two opening: Mishnah on eruv tavshilin and Yom Tov joy).",
+     [
+      [
+       "Daf 14b",
+       "#/elucidated/beitzah/14b"
+      ],
+      [
+       "Daf 15b",
+       "#/elucidated/beitzah/15b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Parallel discussion on sending shoes and tefillin on Yom Tov in Yerushalmi Beitzah 1:10.",
+     [
+      [
+       "Yerushalmi 1:10",
+       "r:Jerusalem Talmud Beitzah 1:10|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.1.10"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Sending Finished Garments and Tefillin on Yom Tov",
+     "[Shulchan Aruch OC 516:3; MB 516:3; Rambam Shevisas Yom Tov 5:6–8]",
+     "One may send tefillin as a gift on Yom Tov since they are fully finished and usable on a weekday, whereas nail-studded sandals and unfinished shoes may not be sent.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 516:3",
+       "#/read/oc/sa/516/s3"
+      ],
+      [
+       "Mishnah Berurah 516:3",
+       "#/read/oc/mb/516/k3"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 5:6",
+       "r:Mishneh Torah, Rest on a Holiday 5:6|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.5.6"
+      ]
+     ]
+    ],
+    [
+     "Safeguarding Tefillin at the Onset of Shabbos",
+     "[Shulchan Aruch OC 266:10; OC 30:3; OC 301:42]",
+     "One caught on the road or in the study hall wearing tefillin as Shabbos begins covers them and leaves them at the nearest safe house; if unguarded from thieves, he may wear them home.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 266:10",
+       "#/read/oc/sa/266/s10"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 30:3",
+       "#/read/oc/sa/30/s3"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 301:42",
+       "#/read/oc/sa/301/s42"
+      ]
+     ]
+    ]
+   ]
+  },
+  "15b": {
+   "cx": [
+    [
+     "Continues",
+     "Next amud: Beitzah 16a (Rav Tachlifa's Baraisa on annual livelihood and further laws of eruv tavshilin).",
+     [
+      [
+       "Daf 15a",
+       "#/elucidated/beitzah/15a"
+      ],
+      [
+       "Daf 16a",
+       "#/elucidated/beitzah/16a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Parallel discussion on eruv tavshilin in Yerushalmi Beitzah 2:1.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Beitzah 2:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Eruv Tavshilin When Yom Tov Falls on Friday",
+     "[Shulchan Aruch OC 527:1–2; MB 527:1; Rambam Shevisas Yom Tov 6:1–2]",
+     "When Yom Tov falls on Friday, one prepares one cooked dish (following Beis Hillel) on Erev Yom Tov to permit cooking for Shabbos. If only a tiny remnant remains before Shabbos cooking finishes, one may still rely upon it.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 527:1",
+       "#/read/oc/sa/527/s1"
+      ],
+      [
+       "Mishnah Berurah 527:1",
+       "#/read/oc/mb/527/k1"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 6:1",
+       "r:Mishneh Torah, Rest on a Holiday 6:1|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.6.1"
+      ]
+     ]
+    ],
+    [
+     "Dividing Yom Tov: Half for Hashem, Half for Joy",
+     "[Shulchan Aruch OC 529:1; MB 529:1; OC 242:1]",
+     "Following Rabbi Yehoshua, one divides Yom Tov half for prayer and Torah study and half for festive eating and drinking, honoring the day according to one's means.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 529:1",
+       "#/read/oc/sa/529/s1"
+      ],
+      [
+       "Mishnah Berurah 529:1",
+       "#/read/oc/mb/529/k1"
+      ],
+      [
+       "Mishnah Berurah 242:1",
+       "#/read/oc/mb/242/k1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "16a": {
+   "cx": [
+    [
+     "Continues",
+     "The discussion of kasa d'harsana concludes on the opening line of Beitzah 16b.",
+     [
+      [
+       "Daf 15b",
+       "#/elucidated/beitzah/15b"
+      ],
+      [
+       "Daf 16b",
+       "#/elucidated/beitzah/16b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Compare Yerushalmi Beitzah 2:1 on the nature of eruv tavshilin and the requirement of a cooked dish prepared on Erev Yom Tov.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Beitzah 2:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Honoring Shabbos & Yom Tov Spending",
+     "[SA OC 242:1; 250:1-2; MB 529:2]",
+     "One should spend generously in honor of Shabbos and Yom Tov, relying on Divine reimbursement outside the annual fixed decree.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 242:1",
+       "#/read/oc/sa/242/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 250:1",
+       "#/read/oc/sa/250/s1"
+      ],
+      [
+       "Mishnah Berurah 529:2",
+       "#/read/oc/mb/529/k2"
+      ]
+     ]
+    ],
+    [
+     "Valid Dish for Eruv Tavshilin",
+     "[SA OC 527:2; Rambam Shevisas Yom Tov 6:2]",
+     "An eruv tavshilin requires a cooked side dish (tavshil) fit to accompany bread, containing at least a k'zayis; bread or daysa alone does not suffice.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 527:2",
+       "#/read/oc/sa/527/s2"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 6:2",
+       "r:Mishneh Torah, Rest on a Holiday 6:2|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.6.2"
+      ]
+     ]
+    ],
+    [
+     "Bishul Akum for Small Salted Fish",
+     "[SA YD 113:1]",
+     "Small salted fish edible raw are exempt from bishul akum, while a flour-and-fish fry (kasa d'harsana) cooked by a non-Jew is forbidden because flour is primary.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 113:1",
+       "#/read/yd/sa/113/s1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "16b": {
+   "cx": [
+    [
+     "Continues",
+     "Rav's 'kilkul' rejoinder completes on Beitzah 17a:1.",
+     [
+      [
+       "Daf 16a",
+       "#/elucidated/beitzah/16a"
+      ],
+      [
+       "Daf 17a",
+       "#/elucidated/beitzah/17a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Compare Yerushalmi Eruvin 3:6 and Yerushalmi Beitzah 2:1 regarding making eruvei chatzeiros on Yom Tov for Shabbos.",
+     [
+      [
+       "Yerushalmi 3:6",
+       "r:Jerusalem Talmud Beitzah 3:6|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.3.6"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "K'zayis Minimum & Communal Eruv Tavshilin",
+     "[SA OC 527:3; 5-10; Rambam Shevisas Yom Tov 6:3-7]",
+     "A single k'zayis suffices for an eruv tavshilin even for a hundred people; a town rabbi's communal eruv covers anyone within the techum who forgot accidentally, but not a negligent repeater.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 527:3",
+       "#/read/oc/sa/527/s3"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 5",
+       "#/read/oc/sa/5"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 6:3",
+       "r:Mishneh Torah, Rest on a Holiday 6:3|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.6.3"
+      ]
+     ]
+    ],
+    [
+     "Eruvei Chatzeiros on Yom Tov for Shabbos",
+     "[SA OC 528:2; OC 393:1]",
+     "One may not establish eruvei techumin or eruvei chatzeiros on Yom Tov for Shabbos (see 17a:1 for Rav Huna's ruling following Rebbi stringently).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 528:2",
+       "#/read/oc/sa/528/s2"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 393:1",
+       "#/read/oc/sa/393/s1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "17a": {
+   "cx": [
+    [
+     "Continues",
+     "The proof regarding 'avar v'afah' completes on Beitzah 17b:1.",
+     [
+      [
+       "Daf 16b",
+       "#/elucidated/beitzah/16b"
+      ],
+      [
+       "Daf 17b",
+       "#/elucidated/beitzah/17b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Compare Yerushalmi Eruvin 3:6 and Yerushalmi Berachos 4:3 on the prayer liturgy when Yom Tov falls on Shabbos and conditional eruvin.",
+     [
+      [
+       "Yerushalmi 3:6",
+       "r:Jerusalem Talmud Beitzah 3:6|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.3.6"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Amidah When Yom Tov Falls on Shabbos",
+     "[SA OC 487:1; MB 487:1]",
+     "When Yom Tov falls on Shabbos, one recites seven berachos, opening and closing the middle blessing with Shabbos and concluding 'Mekadesh HaShabbos, Yisrael v'HaZemanim.'",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 487:1",
+       "#/read/oc/sa/487/s1"
+      ],
+      [
+       "Mishnah Berurah 487:1",
+       "#/read/oc/mb/487/k1"
+      ]
+     ]
+    ],
+    [
+     "Rosh Chodesh or Chol HaMoed on Shabbos",
+     "[SA OC 425:1; 490:2]",
+     "One recites Ya'aleh v'Yavo in Avodah (Retzei) during Shacharis, Minchah, and (on Chol HaMoed) Ma'ariv; omitting it requires repeating the Amidah.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 425:1",
+       "#/read/oc/sa/425/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 490:2",
+       "#/read/oc/sa/490/s2"
+      ]
+     ]
+    ],
+    [
+     "Filling an Oven & Transferring Flour",
+     "[SA OC 507:6; 527:19-20; Rambam Shevisas Yom Tov 1:10; 6:9-11]",
+     "One may fill an oven with bread on Yom Tov because it bakes better when full. One who forgot an eruv tavshilin may transfer ownership of his flour to a neighbor who made one.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 507:6",
+       "#/read/oc/sa/507/s6"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 527:19",
+       "#/read/oc/sa/527/s19"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 1:10",
+       "r:Mishneh Torah, Rest on a Holiday 1:10|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.1.10"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 6:9",
+       "r:Mishneh Torah, Rest on a Holiday 6:9|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.6.9"
+      ]
+     ]
+    ]
+   ]
+  },
+  "17b": {
+   "cx": [
+    [
+     "Continues",
+     "Rabbah's rabbinic decree against immersing vessels on Shabbos unfolds on Beitzah 18a.",
+     [
+      [
+       "Daf 17a",
+       "#/elucidated/beitzah/17a"
+      ],
+      [
+       "Daf 18a",
+       "#/elucidated/beitzah/18a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Compare Yerushalmi Beitzah 2:1–2 on the number of dishes for eruv tavshilin and immersing vessels when Yom Tov follows Shabbos.",
+     [
+      [
+       "Yerushalmi 2:1",
+       "r:Jerusalem Talmud Beitzah 2:1|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.1"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "One Dish vs. Bread & Dish for Eruv Tavshilin",
+     "[SA OC 527:2-3; 15; 17; Rambam Shevisas Yom Tov 6:1-6]",
+     "By Talmudic law one cooked dish suffices; universal custom (following Rabeinu Tam and the Ri) sets aside both bread and a cooked dish. If the eruv is eaten after kneading has begun, one may finish that dough.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 527:2",
+       "#/read/oc/sa/527/s2"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 527:15",
+       "#/read/oc/sa/527/s15"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 527:17",
+       "#/read/oc/sa/527/s17"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 6:1",
+       "r:Mishneh Torah, Rest on a Holiday 6:1|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.6.1"
+      ]
+     ]
+    ],
+    [
+     "Immersing Vessels on Shabbos & Yom Tov",
+     "[SA OC 323:7; 509:7; Rambam Shabbos 23:8]",
+     "Impure vessels may not be immersed on Shabbos because it resembles repairing a vessel. For new vessels requiring tevilah on Shabbos/Yom Tov, see Shulchan Aruch and Rema on gifting to a non-Jew or drawing water from a mikveh.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 323:7",
+       "#/read/oc/sa/323/s7"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 509:7",
+       "#/read/oc/sa/509/s7"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 23:8",
+       "r:Mishneh Torah, Sabbath 23:8|https://www.sefaria.org/Mishneh_Torah,_Sabbath.23.8"
+      ]
+     ]
+    ],
+    [
+     "Benefit from Willful Shabbos Violations",
+     "[SA OC 318:1; MB 318:1]",
+     "Food cooked willfully on Shabbos is forbidden to benefit from; compare the rabbinic penalties analyzed on this amud.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 318:1",
+       "#/read/oc/sa/318/s1"
+      ],
+      [
+       "Mishnah Berurah 318:1",
+       "#/read/oc/mb/318/k1"
+      ]
+     ]
+    ]
+   ]
+  },
+  "18a": {
+   "cx": [
+    [
+     "Continues",
+     "Continues Rav Nachman bar Yitzchak's defense of bathing in foul water on Beitzah 18b.",
+     [
+      [
+       "Daf 17b",
+       "#/elucidated/beitzah/17b"
+      ],
+      [
+       "Daf 18b",
+       "#/elucidated/beitzah/18b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 2:3 parallels the discussion of immersing vessels and hashakah on Yom Tov.",
+     [
+      [
+       "Yerushalmi 2:3",
+       "r:Jerusalem Talmud Beitzah 2:3|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Immersing Impure Vessels on Shabbos and Yom Tov",
+     "[Shulchan Aruch OC 323:7; Rambam Shevisas Yom Tov 4:17–18]",
+     "One may not immerse a vessel that became tamei before Yom Tov on Yom Tov itself, nor immerse a vessel on Shabbos, because it appears like repairing a utensil (Rava). However, a vessel contaminated on Yom Tov or by a vlad hatumah may be immersed, and one may draw water using an impure bucket. For a new vessel bought from a non-Jew (tevilas keilim), Shulchan Aruch OC 323:7 cites opposing views, and Mishnah Berurah 323:33 notes poskim who forbid it.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 323:7",
+       "#/read/oc/sa/323/s7"
+      ],
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 4:17",
+       "r:Mishneh Torah, Rest on a Holiday 4:17|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.4.17"
+      ]
+     ]
+    ],
+    [
+     "Human Immersion on Shabbos and Yom Tov",
+     "[Shulchan Aruch OC 326:8; YD 197:2; Rambam Shabbos 23:8]",
+     "A person is permitted to immerse in a mikveh on Shabbos and Yom Tov, because entering the water appears merely like cooling off or washing rather than repairing oneself. See Rema on Yoreh De'ah 197:2 regarding a niddah's immersion on Shabbos night.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 326:8",
+       "#/read/oc/sa/326/s8"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 197:2",
+       "#/read/yd/sa/197/s2"
+      ],
+      [
+       "Rambam, Hilchos Shabbos 23:8",
+       "r:Mishneh Torah, Sabbath 23:8|https://www.sefaria.org/Mishneh_Torah,_Sabbath.23.8"
+      ]
+     ]
+    ]
+   ]
+  },
+  "18b": {
+   "cx": [
+    [
+     "Continues",
+     "Completes the reconciliation with the Sages on Beitzah 19a.",
+     [
+      [
+       "Daf 18a",
+       "#/elucidated/beitzah/18a"
+      ],
+      [
+       "Daf 19a",
+       "#/elucidated/beitzah/19a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 2:3 parallels the discussion of immersing a vessel on top of its water.",
+     [
+      [
+       "Yerushalmi 2:3",
+       "r:Jerusalem Talmud Beitzah 2:3|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.3"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Rinsing Aching Teeth With Vinegar on Shabbos",
+     "[Shulchan Aruch OC 328:32; Mishnah Berurah 328]",
+     "One with a toothache may not sip vinegar and spit it out on Shabbos because that is visibly a medicinal act, but may dip bread in vinegar normally and eat it even if it brings relief.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 328:32",
+       "#/read/oc/sa/328/s32"
+      ],
+      [
+       "Mishnah Berurah 328",
+       "#/read/oc/mb/328"
+      ]
+     ]
+    ],
+    [
+     "Ritual Immersion on Yom Kippur and Tishah B'Av",
+     "[Shulchan Aruch OC 554:8; OC 613:12; YD 197:2]",
+     "While the Baraisa permits all obligated to immerse to do so on Yom Kippur and Tishah B'Av, contemporary halachah follows the Rishonim's distinction cited by Tosafos, prohibiting a niddah's immersion on Yom Kippur and Tishah B'Av (delaying until the following night) while permitting it on Shabbos and Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 554:8",
+       "#/read/oc/sa/554/s8"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 613:12",
+       "#/read/oc/sa/613/s12"
+      ],
+      [
+       "Shulchan Aruch Yoreh De'ah 197:2",
+       "#/read/yd/sa/197/s2"
+      ]
+     ]
+    ],
+    [
+     "Immersing a Vessel Together With Its Water on Yom Tov",
+     "[Rambam Shevisas Yom Tov 4:17]",
+     "One may perform hashakah to purify impure water in a stone vessel on Yom Tov, and if one needs to purify the water itself on Yom Tov, Rambam rules one may immerse the vessel together with its water in it.",
+     [
+      [
+       "Rambam, Hilchos Shevisas Yom Tov 4:17",
+       "r:Mishneh Torah, Rest on a Holiday 4:17|https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday.4.17"
+      ]
+     ]
+    ]
+   ]
+  },
+  "19a": {
+   "cx": [
+    [
+     "Continues",
+     "Concludes Rav Yosef's supporting Baraisa on Beitzah 19b.",
+     [
+      [
+       "Daf 18b",
+       "#/elucidated/beitzah/18b"
+      ],
+      [
+       "Daf 19b",
+       "#/elucidated/beitzah/19b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 2:4 parallels the Mishnah on bringing shelamim, olos, and semichah on Yom Tov.",
+     [
+      [
+       "Yerushalmi 2:4",
+       "r:Jerusalem Talmud Beitzah 2:4|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.4"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Festival Offerings and Semichah on Yom Tov",
+     "[Rambam Hilchos Chagigah 1:1–10]",
+     "The halachah follows Beis Hillel: both shalmei chagigah and olas re'iyah may be offered on Yom Tov, and semichah is performed on them. However, voluntary nedarim and nedavos may not be offered on Yom Tov itself.",
+     [
+      [
+       "Rambam, Hilchos Chagigah 1:1",
+       "r:Mishneh Torah, Festival Offering 1:1|https://www.sefaria.org/Mishneh_Torah,_Festival_Offering.1.1"
+      ]
+     ]
+    ],
+    [
+     "Immersing New Vessels on Yom Tov",
+     "[Shulchan Aruch OC 323:7; 509:7]",
+     "Because purity immersions for terumah and kodashim are not practiced today, the relevant vessel immersion is tevilas keilim for vessels acquired from a non-Jew. Shulchan Aruch OC 323:7 cites opposing views, and Mishnah Berurah 323:33 notes poskim who rule it is forbidden on Shabbos and Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 323:7",
+       "#/read/oc/sa/323/s7"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 509:7",
+       "#/read/oc/sa/509/s7"
+      ]
+     ]
+    ]
+   ]
+  },
+  "19b": {
+   "cx": [
+    [
+     "Continues",
+     "Continues Reish Lakish's inquiry to Rabbi Yochanan on Beitzah 20a.",
+     [
+      [
+       "Daf 19a",
+       "#/elucidated/beitzah/19a"
+      ],
+      [
+       "Daf 20a",
+       "#/elucidated/beitzah/20a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 2:4 parallels the dispute over offering nedarim and nedavos on Yom Tov.",
+     [
+      [
+       "Yerushalmi 2:4",
+       "r:Jerusalem Talmud Beitzah 2:4|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.4"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Bal Te'acher Across the Three Pilgrimage Festivals",
+     "[Rambam Hilchos Maaseh HaKorbanos 14:13]",
+     "The halachah follows the Tanna Kamma: one violates bal te'acher as soon as three pilgrimage festivals pass after a vow was made, even if those festivals did not pass in chronological order (Pesach, Shavuos, Sukkos).",
+     [
+      [
+       "Rambam, Hilchos Maaseh HaKorbanos 14:13",
+       "r:Mishneh Torah, Sacrificial Procedure 14:13|https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.14.13"
+      ]
+     ]
+    ],
+    [
+     "Fulfilling Simchah vs. Chagigah With a Pre-Vowed Todah",
+     "[Rambam Hilchos Chagigah 2:10; 2:14]",
+     "A person may fulfill his festival obligation of simchah (rejoicing) with a todah or other previously vowed offering, but may never fulfill the obligatory shalmei chagigah with it, because every obligatory offering must come from unconsecrated funds (chullin)—even if he explicitly stipulated otherwise.",
+     [
+      [
+       "Rambam, Hilchos Chagigah 2:10",
+       "r:Mishneh Torah, Festival Offering 2:10|https://www.sefaria.org/Mishneh_Torah,_Festival_Offering.2.10"
+      ],
+      [
+       "Rambam, Hilchos Chagigah 2:14",
+       "r:Mishneh Torah, Festival Offering 2:14|https://www.sefaria.org/Mishneh_Torah,_Festival_Offering.2.14"
+      ]
+     ]
+    ]
+   ]
+  },
+  "20a": {
+   "cx": [
+    [
+     "Continues",
+     "Continues from Beitzah 19b: Reish Lakish's inquiry to Rabbi Yochanan regarding stipulating todah for chagigah and maaser sheni for nezirus begins on 19b. Continues on Beitzah 20b: Bava ben Buta brings the flocks of Kedar into the Azarah to establish Beis Hillel's ruling on semichah on Yom Tov.",
+     [
+      [
+       "Daf 19b",
+       "#/elucidated/beitzah/19b"
+      ],
+      [
+       "Daf 20b",
+       "#/elucidated/beitzah/20b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 2:4 (and Chagigah 2:2) transmits the parallel debate over semichah on Yom Tov and Hillel's Azarah incident.",
+     [
+      [
+       "Yerushalmi 2:4",
+       "r:Jerusalem Talmud Beitzah 2:4|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.4"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Conditional Gifts & Clause Order",
+     "[Shulchan Aruch CM 253:12]",
+     "A gift or vow formulated with the obligation stated before an intended action ('give him 400 zuz and let him marry') takes effect unconditionally; reversing the order ('let him marry and give') conditions the transfer on fulfillment.",
+     [
+      [
+       "Shulchan Aruch Choshen Mishpat 253:12",
+       "#/read/cm/sa/253/s12"
+      ]
+     ]
+    ],
+    [
+     "Semichah on Obligatory Festival Offerings",
+     "[Rambam Maaseh HaKorbanos 3:6–13]",
+     "Following Beis Hillel, obligatory festival offerings (such as shalmei chagigah) require semichah immediately before slaughter (techef l'semichah shechitah), even on Yom Tov.",
+     [
+      [
+       "Rambam, Hilchos Maaseh HaKorbanos 3:6",
+       "r:Mishneh Torah, Sacrificial Procedure 3:6|https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.3.6"
+      ]
+     ]
+    ]
+   ]
+  },
+  "20b": {
+   "cx": [
+    [
+     "Continues",
+     "Continues from Beitzah 20a: Bava ben Buta's intervention begins at the bottom of 20a after Beis Shammai briefly prevailed over Beis Hillel. Continues on Beitzah 21a: The Shavuos lambs Mishnah finishes on 21a:1, resolving the challenge against Rabbah bar Rav Huna.",
+     [
+      [
+       "Daf 20a",
+       "#/elucidated/beitzah/20a"
+      ],
+      [
+       "Daf 21a",
+       "#/elucidated/beitzah/21a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 2:4 parallels the dispute over offering olas re'iyah and nedarim/nedavos on Yom Tov.",
+     [
+      [
+       "Yerushalmi 2:4",
+       "r:Jerusalem Talmud Beitzah 2:4|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.4"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Lachem — Excluding Non-Jews & Voluntary Offerings",
+     "[Shulchan Aruch OC 512:1]",
+     "The Torah's phrase 'lachem' ('for you') excludes preparing food on Yom Tov specifically for non-Jews or animals, as well as bringing voluntary offerings (nedarim and nedavos) on Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 512:1",
+       "#/read/oc/sa/512/s1"
+      ]
+     ]
+    ],
+    [
+     "Olas Re'iyah & Voluntary Offerings on Yom Tov",
+     "[Rambam Chagigah 1:8–9]",
+     "Fixed-time festival offerings (olas re'iyah and shalmei chagigah) are offered on Yom Tov following Beis Hillel, whereas voluntary offerings (nedarim and nedavos) may not be offered on Yom Tov.",
+     [
+      [
+       "Rambam, Hilchos Chagigah 1:8",
+       "r:Mishneh Torah, Festival Offering 1:8|https://www.sefaria.org/Mishneh_Torah,_Festival_Offering.1.8"
+      ]
+     ]
+    ]
+   ]
+  },
+  "21a": {
+   "cx": [
+    [
+     "Continues",
+     "Continues from Beitzah 20b: The Shavuos lambs Mishnah cited on 20b:14 finishes on 21a:1. Continues on Beitzah 21b: The Tannaitic dispute between Rabbi Yosi HaGlili and Rabbi Akiva over 'lachem' concludes at the top of 21b.",
+     [
+      [
+       "Daf 20b",
+       "#/elucidated/beitzah/20b"
+      ],
+      [
+       "Daf 21b",
+       "#/elucidated/beitzah/21b"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 2:4 and Pesachim 3:1 parallel the rules on dough co-owned with non-Jews and dogs' dough on Yom Tov.",
+     [
+      [
+       "Yerushalmi 2:4",
+       "r:Jerusalem Talmud Beitzah 2:4|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.4"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Co-Owned Animal & Dough on Yom Tov",
+     "[Shulchan Aruch OC 498:11; 512:2]",
+     "One may slaughter an animal jointly owned with a non-Jew on Yom Tov because meat cannot be obtained otherwise; co-owned dough, however, must be divided before baking so one does not bake specifically for the non-Jew.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 498:11",
+       "#/read/oc/sa/498/s11"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 512:2",
+       "#/read/oc/sa/512/s2"
+      ]
+     ]
+    ],
+    [
+     "Dogs' Dough — Challah & Yom Tov Baking",
+     "[Shulchan Aruch YD 330:9; OC 454:2]",
+     "Dogs' dough eaten by shepherds is obligated in challah, may be baked on Yom Tov, and fulfills the Pesach matzah obligation; if intended solely for dogs, it is exempt from challah and may not be baked on Yom Tov.",
+     [
+      [
+       "Shulchan Aruch Yoreh De'ah 330:9",
+       "#/read/yd/sa/330/s9"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 454:2",
+       "#/read/oc/sa/454/s2"
+      ]
+     ]
+    ]
+   ]
+  },
+  "21b": {
+   "cx": [
+    [
+     "Continues",
+     "Continues from Beitzah 21a: Completes the Tannaitic dispute over 'lachem' and dogs begun at 21a:15. Continues on Beitzah 22a: Rav Huna's ruling on eruv tavshilin and Rabban Gamliel's three stringencies continue directly onto 22a.",
+     [
+      [
+       "Daf 21a",
+       "#/elucidated/beitzah/21a"
+      ],
+      [
+       "Daf 22a",
+       "#/elucidated/beitzah/22a"
+      ]
+     ]
+    ],
+    [
+     "Yerushalmi",
+     "Yerushalmi Beitzah 2:5–6 parallels the Mishnayos on heating water for washing feet, building a bonfire, and Rabban Gamliel's three stringencies.",
+     [
+      [
+       "Yerushalmi 2:5",
+       "r:Jerusalem Talmud Beitzah 2:5|https://www.sefaria.org/Jerusalem_Talmud_Beitzah.2.5"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Inviting a Non-Jew on Shabbos vs. Yom Tov",
+     "[Shulchan Aruch OC 512:1]",
+     "One may invite a non-Jew to a meal on Shabbos, but not on Yom Tov lest one cook extra for him. An uninvited non-Jewish guest on Yom Tov may share food already prepared without extra exertion.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 512:1",
+       "#/read/oc/sa/512/s1"
+      ]
+     ]
+    ],
+    [
+     "Date Pits & Moving Muktzeh with Bread",
+     "[Shulchan Aruch OC 308:36; 310:8]",
+     "Date pits may be handled on Yom Tov because they serve as fuel; on Shabbos, items of lighter muktzeh status may be moved indirectly alongside permitted bread ('oseh adam kol tzorko b'pas').",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 308:36",
+       "#/read/oc/sa/308/s36"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 310:8",
+       "#/read/oc/sa/310/s8"
+      ]
+     ]
+    ],
+    [
+     "Heating Water & Bonfires on Yom Tov",
+     "[Shulchan Aruch OC 511:1]",
+     "Following Beis Hillel, one may heat water on Yom Tov for washing feet or bodily comfort and may build a bonfire to warm oneself opposite it.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 511:1",
+       "#/read/oc/sa/511/s1"
+      ]
+     ]
+    ]
+   ]
+  }
+ }
+}

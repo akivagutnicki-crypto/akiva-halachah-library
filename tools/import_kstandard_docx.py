@@ -71,7 +71,7 @@ for b in blocks():
     if re.match(r"Daf \d+[ab] — Shakla v'Tarya Roadmap", t): pend = 'rm'; continue
     if re.match(r'Daf \d+[ab] Bottom-Line Maskana:', t): F[cur]['mk'] = t.split(':', 1)[1].strip(); continue
     if re.match(r"Daf \d+[ab] — Halachah", t): pend = 'hl'; continue
-    if t.startswith('Yerushalmi:') or t.startswith('Continues:') or re.match(r'Continues (from|on) \d+[ab]:', t): F[cur]['cx'] = t; pend = None; continue
+    if t.startswith('Yerushalmi:') or t.startswith('Continues:') or re.match(r'Continues (from|on)\b', t, re.I): F[cur]['cx'] = t; pend = None; continue
     if pend == 'hl': F[cur]['hl'].append(t); continue
     if line is None: issue(cur, f'paragraph outside any line: {t[:80]}'); continue
     m = re.match(r"(Concept Background|Shakla v'Tarya \(([^)]*)\)|Elucidation & Meforshim Flow|Commentary & Sources):\s*(.*)", t, re.S)
@@ -230,7 +230,7 @@ def halachah(a, entry, drop):
     _t2 = []
     for t in toks:
         t = re.sub(r"^(?:AH |AHS )?HeAtid\b", 'Aruch HaShulchan HeAtid', t.replace("He'Atid", 'HeAtid'))
-        t = re.sub(r"^(?:AHS|AhS|AHs)\b", 'AH', t); t = re.sub(r"^HARav\b", 'HaRav', t); t = re.sub(r"^Rema\s+(?=OC|YD|EH|CM)", 'SA ', t)
+        t = re.sub(r"^(?:AHS|AhS|AHs)\b", 'AH', t); t = re.sub(r"^HARav\b", 'HaRav', t); t = re.sub(r"^Rema\s+(?=OC|YD|EH|CM)", 'SA ', t); t = re.sub(r"^Shach\s+(\d+:\d+)", r'Shach YD \1', t)
         t = re.sub(r"^MT\s+", 'Rambam ', t)
         lw = re.match(r"Laws of ([A-Z][\w' ]+?)(?:\s+(\d+:\d+.*))?$", t)
         if lw:
@@ -284,7 +284,7 @@ def halachah(a, entry, drop):
             book = re.sub(r"^(?:Hil\.|Hilchos|Hilchot|Hil)\s+", '', book.strip())
             book = {'Shabbat': 'Shabbos', 'Eivel': 'Avel', 'Mikvaot': 'Mikvaos', 'Berachot': 'Berachos', 'Tefillin uMezuzah': 'Tefillin'}.get(book, book)
             ctx.update(work='rambam', rambam=book)
-            en = RN.get(book)
+            en = RN.get(book) or next((v for v in RN.values() if v.lower() == book.lower()), None)
             if not en: issue(a, f'"{title}": unknown Rambam book "{book}"'); continue
             if rambam_ok(en, r[2], r[3]) is False:
                 issue(a, f'"{title}": no such halachah, Rambam {book} {r[2]}:{r[3]}; linked to the perek')
