@@ -262,7 +262,11 @@ def halachah(a, entry, drop):
                     'Shulchan Aruch HaRav': 'harav', 'HaRav': 'harav'}.get(m[1], ctx['work'] if ctx['work'] in ('sa', 'ah', 'mb', 'kh', 'harav') else 'sa')
             sec = SEC[m[2]][0] if m[2] else (ctx['sec'] or ('oc' if work == 'mb' else None))
             if not sec: issue(a, f'"{title}": cannot tell the section of "{tok}"'); continue
-            si, se = m[3], m[4]; ctx.update(work=work, sec=sec, si=si)
+            si, se = m[3], m[4]
+            if not (m[1] or m[2]) and se is None and ctx.get('se') and ctx['si'] and not re.search(r'[–-]', tok):   # "308:7, 10, 12": more se'ifim of the same siman
+                pg0 = anchors(f"{work}-{sec}-{ctx['si']}")
+                if pg0 and f's{si}' in pg0[0]: si, se = ctx['si'], si
+            ctx.update(work=work, sec=sec, si=si, se=se)
             pg = anchors(f'{work}-{sec}-{si}')
             if pg is None and not m[2]:
                 for alt in ('oc', 'yd', 'eh', 'cm'):
