@@ -821,6 +821,49 @@
      ]
     ]
    ]
+  },
+  "7b": {
+   "cx": [
+    [
+     "Continues",
+     "The series of Rabbi Yochanan in the name of Rabbi Shimon ben Yochai runs from here into 8a, where the teaching about davening at the time of the tzibbur is completed.",
+     [
+      [
+       "Daf 7a",
+       "#/elucidated/berakhot/7a"
+      ],
+      [
+       "Daf 8a",
+       "#/elucidated/berakhot/8a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Davening at the time of the tzibbur",
+     "[Shulchan Aruch OC 90:9]",
+     "One should try to daven in shul with the tzibbur; one who cannot come should daven at the time the tzibbur davens.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 90:9",
+       "#/read/oc/sa/90/s9"
+      ],
+      [
+       "Mishnah Berurah 90",
+       "#/read/oc/mb/90"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 90",
+       "#/read/oc/ah/90"
+      ],
+      [
+       "Kaf HaChaim 90:9",
+       "#/read/oc/kh/90/s9"
+      ]
+     ]
+    ]
+   ]
   }
  }
 }
