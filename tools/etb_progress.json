@@ -58,27 +58,11 @@
   "2026-12-27 berakhot 4a-4b (live session)",
   "2026-12-27 berakhot 5a (live session)",
   "2026-12-27 berakhot 5b (live session)",
-  "2026-12-27 berakhot 6a all steps; 2a-5b steps 4-6 (live session)"
+  "2026-12-27 berakhot 6a all steps; 2a-5b steps 4-6 (live session)",
+  "2026-12-27 live session released its claim; scheduled runs continue from berakhot 6b"
  ],
  "claimed": {
-  "berakhot": [
-   "3a",
-   "3b",
-   "4a",
-   "4b",
-   "5a",
-   "5b",
-   "6a",
-   "6b",
-   "7a",
-   "7b",
-   "8a",
-   "8b",
-   "9a",
-   "9b",
-   "10a",
-   "10b"
-  ],
+  "berakhot": [],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them"
  }
 }
