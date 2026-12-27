@@ -792,6 +792,19 @@ AS_YEVAMOS = {'ketubot': ('Kesubos', '2a–112b', 13, 222, 'Rashi:'), 'nedarim':
               'menachot': ('Menachos', '2a–110a', 13, 217, ('Sources:',))}   # the name, the dafim, the perakim, the amudim, and the label that opens a line's row
 
 
+USED = set()
+def fix_runs(key, rs):
+    """Menachos: a place Akiva approved, corrected in the words and the link of the runs that hold it (each pair: the old words, the new; the same pair is tried on each link)."""
+    out = []
+    for r in rs:
+        t, u = r[0], r[2]
+        for j, (old, new) in enumerate(CORR.get(key, [])):
+            if old in t: t = t.replace(old, new); USED.add((key, j)); stats['places corrected'] += 1
+            if u and old in u: u = u.replace(old, new); USED.add((key, j))
+        out.append((t, r[1], u, r[3]))
+    return out
+
+
 def as_yevamos():
     """Kesubos, Nedarim: the parts of Yevamos's layout in other clothes, turned here into that layout, each part checked: the amud's links stand in a paragraph of their own under its heading, the labels
     are not in capitals, a perek's banner stands under the roadmap or in the middle of the amud, and the row of Rashi, Tosafos and Halachah has empty parts and a button in brackets for a siman that its words name already."""
@@ -889,6 +902,7 @@ def inline():
             A['hl'] = [f"Daf {a} — " + ('Halachic Sources' if k[-1] == 'S' else "Halachah l'Ma'aseh"), [['', '', box(i, rs[1:j], '')[1], [[re.sub(r'^MB (?=\d)', 'Mishnah Berurah ', r[0].strip()), target(re.sub(r'/#/ahs/(\w+)/', r'/#/read/\1/ah/', r[2].replace('/#/mb/', '/#/read/oc/mb/')), r[0].strip())] for r in rs[j:] if r[2]]]]]; continue
         if k == 'MENACHOS HALACHAH' and 'mk' in A and 'hl' not in A: A['hl'] = [f'Daf {a} — Halachic Sources and Rulings', []]; continue
         if k == 'MENACHOS HALACHAH ENTRY' and 'hl' in A:
+            rs = fix_runs(f'{a}:hl', rs)
             tl = rs[1][1] == 'b' and not rs[1][2]   # one entry (Daf 13b) has no title, and the closing prayer of the masechta stands last
             if any(r[3] or r[1] == 'b' and r[0].strip() for r in rs[1 + tl:]): bad(i, 'a halachic source')
             A['hl'][1].append([EM(rs[1][0].strip().rstrip(':')) if tl else '', '', EM(''.join(r[0] for r in rs[1 + tl:] if not r[2]).strip()), [[r[0].strip().strip('[]'), target(r[2], r[0].strip())] for r in rs[1 + tl:] if r[2]]]); continue
@@ -906,7 +920,7 @@ def inline():
             continue
         if step == 4:
             if cur['m'] or not ROW.match(t): bad(i, 'after the line’s notes')
-            cur['m'] = row(i, rs); continue
+            cur['m'] = row(i, fix_runs(f'{a}:{len(A["d"])}r', rs) if PACK == 'menachot' else rs); continue
         if HEAD[step] is None: cur['ph'], cur['fn'] = phrases(i, [r for r in rs if r[0].strip() or r[3]]); cur['b'].append(0)
         else:
             if not k.startswith(HEAD[step]): bad(i, f'expected {HEAD[step]}')
@@ -1277,6 +1291,11 @@ if PACK == 'horayot':   # the file's note on its "Rashi", which stands before th
     _n = next(x for x in edition['about'] if x.startswith('In this edition, "Rashi"'))
     amudim['2a']['bg'][1] = '<b>Note on this edition:</b> ' + EM(_n) + '<br>' + amudim['2a']['bg'][1]
 seg = sum(len(A['d']) for A in amudim.values()); phr = sum(len(s['ph']) for A in amudim.values() for s in A['d'])
+if PACK == 'menachot':
+    for key in CORR:
+        if key.endswith(('hl', 'r')) and ':' in key:
+            for j, _ in enumerate(CORR[key]):
+                if (key, j) not in USED: sys.exit(f'correction {key} #{j + 1}: not found in the file; see tools/etb_corrections.json')
 print(f'{PACK}: {len(amudim)} amudim, {seg} segments, {phr} phrases'); print(json.dumps(stats, ensure_ascii=False, indent=1)); print(sum(len(A['hl'][1]) for A in amudim.values() if A.get('hl')), 'halachah boxes;', json.dumps(edition, ensure_ascii=False)) if DRY else 0
 Path(f'/tmp/etb_log_{PACK}.json').write_text(json.dumps(log, ensure_ascii=False, indent=0))
 for old, new in CORR.get('ed:he', []):
