@@ -64,7 +64,7 @@ for b in blocks():
     if m: cur = m[1]; F[cur] = {'lines': [], 'hl': []}; pend = line = None; continue
     if not cur: continue
     if re.match(r'Perek \d+:', t): pend = None; line = None; continue
-    m = re.match(r'\[(GEMARA|MISHNAH)\] (\d+[ab]):(\d+) — (.*)', t)
+    m = re.match(r'\[(GEMARA|MISHNAH)\] (\d+[ab]):(\d+) —\s*(.*)', t)
     if m: line = {'k': m[1], 'n': int(m[3]), 't': m[4].strip(), 'raw': []}; F[cur]['lines'].append(line); pend = None; continue
     if t.startswith('Daf Overview:'): F[cur]['bg'] = t.split(':', 1)[1].strip(); continue
     if re.match(r'Daf \d+[ab] — Background Notes', t): pend = 'terms'; line = None; continue
