@@ -230,6 +230,114 @@
      ]
     ]
    ]
+  },
+  "4a": {
+   "cx": [
+    [
+     "Continues",
+     "Bringing back a hand (3b) is completed; the oven question and four tefachim follow and continue on 4b.",
+     [
+      [
+       "Daf 3b",
+       "#/elucidated/shabbat/3b"
+      ],
+      [
+       "Daf 4b",
+       "#/elucidated/shabbat/4b"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Bringing the hand back",
+     "[Shulchan Aruch OC 348:1]",
+     "Inadvertently he may bring his hand back to the same domain; not to another courtyard.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 348:1",
+       "#/read/oc/sa/348/s1"
+      ],
+      [
+       "Mishnah Berurah 348",
+       "#/read/oc/mb/348"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 348",
+       "#/read/oc/ah/348"
+      ]
+     ]
+    ],
+    [
+     "Removing bread from the oven",
+     "[Shulchan Aruch OC 254:6]",
+     "Bread put in the oven on Shabbos, even intentionally, may be removed before it bakes.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 254:6",
+       "#/read/oc/sa/254/s6"
+      ],
+      [
+       "Mishnah Berurah 254",
+       "#/read/oc/mb/254"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 254",
+       "#/read/oc/ah/254"
+      ]
+     ]
+    ],
+    [
+     "Place of four tefachim",
+     "[Shulchan Aruch OC 347:1]",
+     "Torah liability requires lifting and setting down in proper domains; a hand is treated as a place of four.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 347:1",
+       "#/read/oc/sa/347/s1"
+      ],
+      [
+       "Mishnah Berurah 347",
+       "#/read/oc/mb/347"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 347",
+       "#/read/oc/ah/347"
+      ]
+     ]
+    ]
+   ]
+  },
+  "4b": {
+   "cx": [
+    [
+     "Continues",
+     "Kelutah and four tefachim (4a) continue; Rebbi's views on throwing follow and continue on 5a.",
+     [
+      [
+       "Daf 4a",
+       "#/elucidated/shabbat/4a"
+      ],
+      [
+       "Daf 5a",
+       "#/elucidated/shabbat/5a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Throwing through a domain",
+     "[Rambam, Hilchos Shabbos 13:16]",
+     "On throwing an object through an intervening domain.",
+     [
+      [
+       "Rambam, Hilchos Shabbos 13:16",
+       "r:Mishneh Torah, Sabbath 13:16|https://www.sefaria.org/Mishneh_Torah,_Sabbath.13.16"
+      ]
+     ]
+    ]
+   ]
   }
  }
 }
