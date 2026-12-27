@@ -419,6 +419,123 @@
      ]
     ]
    ]
+  },
+  "6a": {
+   "cx": [
+    [
+     "Continues",
+     "The colonnade (5b) is completed; the four domains of Shabbos are defined and continue on 6b.",
+     [
+      [
+       "Daf 5b",
+       "#/elucidated/shabbat/5b"
+      ],
+      [
+       "Daf 6b",
+       "#/elucidated/shabbat/6b"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "The four domains",
+     "[Shulchan Aruch OC 345:1–2, 7, 14, 19]",
+     "Private (enclosed ten tefachim, four square), public (sixteen amos wide, open), karmelis (rabbinic), and exempt place (under four by four).",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 345:1",
+       "#/read/oc/sa/345/s1"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 345:2",
+       "#/read/oc/sa/345/s2"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 345:7",
+       "#/read/oc/sa/345/s7"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 345:14",
+       "#/read/oc/sa/345/s14"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 345:19",
+       "#/read/oc/sa/345/s19"
+      ],
+      [
+       "Mishnah Berurah 345",
+       "#/read/oc/mb/345"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 345",
+       "#/read/oc/ah/345"
+      ]
+     ]
+    ],
+    [
+     "Throwing and handing",
+     "[Shulchan Aruch OC 346:1]",
+     "By Torah law one is liable for taking out, bringing in, throwing and handing between domains.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 346:1",
+       "#/read/oc/sa/346/s1"
+      ],
+      [
+       "Mishnah Berurah 346",
+       "#/read/oc/mb/346"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 346",
+       "#/read/oc/ah/346"
+      ]
+     ]
+    ]
+   ]
+  },
+  "6b": {
+   "cx": [
+    [
+     "Continues",
+     "The four domains (6a) continue: the desert, Issi ben Yehudah's scroll and the valley follow and continue on 7a.",
+     [
+      [
+       "Daf 6a",
+       "#/elucidated/shabbat/6a"
+      ],
+      [
+       "Daf 7a",
+       "#/elucidated/shabbat/7a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Karmelis",
+     "[Shulchan Aruch OC 345:14, 18]",
+     "A karmelis — sea, valley, colonnade — is rabbinic; it must be at least four by four.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 345:14",
+       "#/read/oc/sa/345/s14"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 345:18",
+       "#/read/oc/sa/345/s18"
+      ],
+      [
+       "Mishnah Berurah 345",
+       "#/read/oc/mb/345"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 345",
+       "#/read/oc/ah/345"
+      ]
+     ]
+    ]
+   ]
   }
  }
 }
