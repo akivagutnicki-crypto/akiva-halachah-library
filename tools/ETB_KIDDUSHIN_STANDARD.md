@@ -38,7 +38,7 @@ An amud counts as done only when the audit shows every feature ok; then add it t
 
 ## A run (scheduled, hourly)
 1. Clone/attach `akivagutnicki-crypto/akiva-halachah-library` with push access; `git pull`.
-2. Run `python3 tools/etb_audit.py --next`: it names the masechta (first in `order` not ALL), its plan, and the next ~6 amudim (claimed ones skipped) with exactly what each lacks. Do only what is listed.
+2. Run `python3 tools/etb_audit.py --next`, then read that masechta's section in `tools/ETB_MASECHTOS.md` (its halachah map, Dafyomi folder, commentaries and pitfalls; regenerate with `python3 tools/etb_playbook.py`). it names the masechta (first in `order` not ALL), its plan, and the next ~6 amudim (claimed ones skipped) with exactly what each lacks. Do only what is listed.
 3. For each amud:
    - `python3 tools/etb_amud.py <pack> <amud>` prints the lines, notes, Rashi and Tosafos. Read the lines (`data/etb/<pack>/<a>.json.gz`: `d[i].ph` = [Hebrew, English, marks, notes]), its Rashi and Tosafos (`data/tos/rashi-<pack>/<a>.json.gz`, `tos-<pack>`), and the amud's roadmap (`rm`).
    - talmud.dev MCP (Talmud_MCP): `GET /api/dafyomi/<SefariaTractate>/<daf>a` → `amudim.a.background.body.glossary` (entries with Hebrew title + line; continuation entries have no marker); `GET /api/marks/<t>/<page>` and the `argument-move` mark for the steps. talmud.dev is AI-made: use it as leads only.
