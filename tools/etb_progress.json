@@ -185,7 +185,9 @@
    "9a",
    "9b",
    "10a",
-   "10b"
+   "10b",
+   "11a",
+   "11b"
   ]
  },
  "log": [
@@ -281,7 +283,8 @@
   "2026-12-27 shabbat 7a-7b all steps (live); claim 8a-10b",
   "2026-12-27 shabbat 8a-8b all steps (live)",
   "2026-12-27 shabbat 9a-9b all steps (live)",
-  "2026-12-27 shabbat 10a-10b all steps (live); claim 11a-13b"
+  "2026-12-27 shabbat 10a-10b all steps (live); claim 11a-13b",
+  "2026-12-27 shabbat 11a-11b all steps (live)"
  ],
  "claimed": {
   "berakhot": [],
