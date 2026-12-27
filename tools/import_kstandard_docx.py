@@ -194,7 +194,7 @@ RN = {'Shabbos': 'Sabbath', 'Chanukah': 'Scroll of Esther and Hanukkah', 'Keilim
       'Lulav': 'Shofar, Sukkah and Lulav', 'Sukkah': 'Shofar, Sukkah and Lulav', 'Ishus': 'Marriage', 'Talmud Torah': 'Torah Study', 'Avodah Zarah': 'Foreign Worship and Customs of the Nations',
       'Shechitah': 'Ritual Slaughter', 'Eruvin': 'Eruvin', 'Avel': 'Mourning', 'Teshuvah': 'Repentance', 'Yesodei HaTorah': 'Foundations of the Torah', 'Mezuzah': 'Tefillin, Mezuzah and the Torah Scroll',
       'Sefer Torah': 'Tefillin, Mezuzah and the Torah Scroll', 'Nedarim': 'Vows', 'Shevuos': 'Oaths', 'Issurei Biah': 'Forbidden Intercourse', "Issurei Bi'ah": 'Forbidden Intercourse',
-      'Shvisas Asor': 'Rest on the Tenth of Tishrei', 'Taaniyos': 'Fasts', "Ta'aniyos": 'Fasts', 'Mamrim': 'Rebels', 'Edus': 'Testimony', 'Matnos Aniyim': 'Gifts to the Poor', 'Shofar veSukkah': 'Shofar, Sukkah and Lulav', 'Shofar VeSukkah': 'Shofar, Sukkah and Lulav', 'Shofar, Sukkah veLulav': 'Shofar, Sukkah and Lulav', "Ma'aser Sheni": "Second Tithes and Fourth Year's Fruit", 'Maaser Sheni': "Second Tithes and Fourth Year's Fruit", "Ma'aser": 'Tithes', 'Maaser': 'Tithes', "Ma'asros": 'Tithes'}
+      'Shvisas Asor': 'Rest on the Tenth of Tishrei', 'Taaniyos': 'Fasts', "Ta'aniyos": 'Fasts', 'Mamrim': 'Rebels', 'Edus': 'Testimony', 'Matnos Aniyim': 'Gifts to the Poor', 'Bias HaMikdash': 'Admission into the Sanctuary', "Bi'as HaMikdash": 'Admission into the Sanctuary', 'Beis HaBechirah': 'The Chosen Temple', 'Klei HaMikdash': 'Vessels of the Sanctuary and Those who Serve Therein', 'Shekalim': 'Sheqel Dues', 'Tum\'as Meis': 'Defilement by a Corpse', 'Shofar veSukkah': 'Shofar, Sukkah and Lulav', 'Shofar VeSukkah': 'Shofar, Sukkah and Lulav', 'Shofar, Sukkah veLulav': 'Shofar, Sukkah and Lulav', "Ma'aser Sheni": "Second Tithes and Fourth Year's Fruit", 'Maaser Sheni': "Second Tithes and Fourth Year's Fruit", "Ma'aser": 'Tithes', 'Maaser': 'Tithes', "Ma'asros": 'Tithes'}
 SEC = {'OC': ('oc', 'Orach Chaim'), 'YD': ('yd', "Yoreh De'ah"), 'EH': ('eh', 'Even HaEzer'), 'CM': ('cm', 'Choshen Mishpat')}
 WORKS = {'MB': ('mb', 'Mishnah Berurah'), 'AH': ('ah', 'Aruch HaShulchan'), 'HaRav': ('harav', 'Shulchan Aruch HaRav'), 'KH': ('kh', 'Kaf HaChaim')}
 _pages = {}
@@ -231,7 +231,7 @@ def halachah(a, entry, drop):
         if tok in drop: issue(a, f'"{title}": dropped "{tok}" (it does not say this)'); continue
         kept.append(tok)
         m = re.match(r"(?:(Shulchan Aruch|SA|Aruch HaShulchan|AH|Mishnah Berurah|MB|Kaf HaChaim|KH|Shulchan Aruch HaRav|HaRav)\s+)?(OC|YD|EH|CM)?\s*(\d+)(?::(\d+)(?:[–-]\d+)?|[–-]\d+)?$", tok)
-        r = re.match(r"Rambam\s+(.+?)\s+(\d+):(\d+)", tok) or (re.match(r"()(\d+):(\d+)$", tok) if ctx['work'] == 'rambam' else None)
+        r = re.match(r"(?:Rambam,?\s+)?((?:Hilchos|Hil\.)\s+.+?)\s+(\d+):(\d+)", tok) or re.match(r"Rambam\s+(.+?)\s+(\d+):(\d+)", tok) or (re.match(r"()(\d+):(\d+)$", tok) if ctx['work'] == 'rambam' else None)
         if r:
             book = r[1] or ctx['rambam']
             book = re.sub(r"^(?:Hil\.|Hilchos|Hilchot|Hil)\s+", '', book.strip())
@@ -239,7 +239,9 @@ def halachah(a, entry, drop):
             ctx.update(work='rambam', rambam=book)
             en = RN.get(book)
             if not en: issue(a, f'"{title}": unknown Rambam book "{book}"'); continue
-            if rambam_ok(en, r[2], r[3]) is False: issue(a, f'"{title}": no such halachah, Rambam {book} {r[2]}:{r[3]}'); continue
+            if rambam_ok(en, r[2], r[3]) is False:
+                issue(a, f'"{title}": no such halachah, Rambam {book} {r[2]}:{r[3]}; linked to the perek')
+                links.append([f'Rambam, Hilchos {book} {r[2]}', f"r:Mishneh Torah, {en} {r[2]}|https://www.sefaria.org/Mishneh_Torah,_{en.replace(' ', '_')}.{r[2]}"]); continue
             links.append([f'Rambam, Hilchos {book} {r[2]}:{r[3]}', f"r:Mishneh Torah, {en} {r[2]}:{r[3]}|https://www.sefaria.org/Mishneh_Torah,_{en.replace(' ', '_')}.{r[2]}.{r[3]}"]); continue
         h = re.match(r"Aruch HaShulchan HeAtid\s+(Kodashim|Taharos|Zeraim|Taharot|Zera'im)\s+(\d+)(?::(\d+))?$", tok)
         if not h and ctx['work'] == 'heatid':
@@ -251,6 +253,11 @@ def halachah(a, entry, drop):
             if pg is None: issue(a, f'"{title}": Aruch HaShulchan HeAtid {h[1]} {h[2]} is not in the library'); continue
             se = h[3] if h[3] and f's{h[3]}' in pg[0] else None
             links.append([f'Aruch HaShulchan HeAtid, {h[1]} {h[2]}' + (f':{se}' if se else ''), f'#/read/{sec}/heatid/{h[2]}' + (f'/s{se}' if se else '')]); continue
+        k = re.match(r"s\.?\s?k\.?\s+(\d+)$", tok)   # "MB 346, s.k. 14"
+        if k and links and '/mb/' in links[-1][1]:
+            q = links[-1][1].split('/'); pg = anchors(f'mb-{q[2]}-{q[4]}')
+            if pg and f'k{k[1]}' in pg[0]:
+                links[-1] = [links[-1][0].split(':')[0] + f':{k[1]}', '/'.join(q[:5]) + f'/k{k[1]}']; continue
         o = re.match(r"os\s+(\d+)$", tok)   # "KH 607, os 51"
         if o and links and '/kh/' in links[-1][1]:
             q = links[-1][1].split('/'); pg = anchors(f'kh-{q[2]}-{q[4]}')
@@ -270,6 +277,8 @@ def halachah(a, entry, drop):
             work = {'Shulchan Aruch': 'sa', 'SA': 'sa', 'Aruch HaShulchan': 'ah', 'AH': 'ah', 'Mishnah Berurah': 'mb', 'MB': 'mb', 'Kaf HaChaim': 'kh', 'KH': 'kh',
                     'Shulchan Aruch HaRav': 'harav', 'HaRav': 'harav'}.get(m[1], ctx['work'] if ctx['work'] in ('sa', 'ah', 'mb', 'kh', 'harav') else 'sa')
             sec = SEC[m[2]][0] if m[2] else (ctx['sec'] or ('oc' if work == 'mb' else None))
+            if not sec:
+                sec = next((alt for alt in ('oc', 'yd', 'eh', 'cm') if anchors(f'{work}-{alt}-{m[3]}')), None)
             if not sec: issue(a, f'"{title}": cannot tell the section of "{tok}"'); continue
             si, se = m[3], m[4]
             if not (m[1] or m[2]) and se is None and ctx.get('se') and ctx['si'] and not re.search(r'[–-]', tok):   # "308:7, 10, 12": more se'ifim of the same siman
