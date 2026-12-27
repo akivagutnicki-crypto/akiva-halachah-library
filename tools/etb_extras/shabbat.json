@@ -896,6 +896,130 @@
      ]
     ]
    ]
+  },
+  "10a": {
+   "cx": [
+    [
+     "Continues",
+     "Minchah's start (9b) is completed; dressing for prayer, judgment, mealtimes and the bathhouse follow and continue on 10b.",
+     [
+      [
+       "Daf 9b",
+       "#/elucidated/shabbat/9b"
+      ],
+      [
+       "Daf 10b",
+       "#/elucidated/shabbat/10b"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Dressing for prayer",
+     "[Shulchan Aruch OC 91:2, 5–6]",
+     "One girds a belt, does not pray in a money belt or uncovered, and the wise pray wrapped.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 91:2",
+       "#/read/oc/sa/91/s2"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 91:5",
+       "#/read/oc/sa/91/s5"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 91:6",
+       "#/read/oc/sa/91/s6"
+      ],
+      [
+       "Mishnah Berurah 91",
+       "#/read/oc/mb/91"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 91",
+       "#/read/oc/ah/91"
+      ]
+     ]
+    ],
+    [
+     "Mealtime",
+     "[Shulchan Aruch OC 157:1]",
+     "At the fourth hour one sets his meal; a scholar at his study until the sixth.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 157:1",
+       "#/read/oc/sa/157/s1"
+      ],
+      [
+       "Mishnah Berurah 157",
+       "#/read/oc/mb/157"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 157",
+       "#/read/oc/ah/157"
+      ]
+     ]
+    ],
+    [
+     "Prayer in a bathhouse",
+     "[Shulchan Aruch OC 84:1]",
+     "A new bathhouse not yet used is permitted; in a used one the outer room is permitted, the middle room greetings only.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 84:1",
+       "#/read/oc/sa/84/s1"
+      ],
+      [
+       "Mishnah Berurah 84",
+       "#/read/oc/mb/84"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 84",
+       "#/read/oc/ah/84"
+      ]
+     ]
+    ]
+   ]
+  },
+  "10b": {
+   "cx": [
+    [
+     "Continues",
+     "The bathhouse (10a) is completed; Shalom as the Name, informing of a gift and favoring a son follow; the next teachings continue on 11a.",
+     [
+      [
+       "Daf 10a",
+       "#/elucidated/shabbat/10a"
+      ],
+      [
+       "Daf 11a",
+       "#/elucidated/shabbat/11a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "No 'Shalom' in a bathhouse",
+     "[Shulchan Aruch OC 84:1]",
+     "In the inner room no greeting with 'Shalom,' which is a Name of Hashem.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 84:1",
+       "#/read/oc/sa/84/s1"
+      ],
+      [
+       "Mishnah Berurah 84",
+       "#/read/oc/mb/84"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 84",
+       "#/read/oc/ah/84"
+      ]
+     ]
+    ]
+   ]
   }
  }
 }
