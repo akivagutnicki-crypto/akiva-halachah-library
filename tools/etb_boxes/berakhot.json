@@ -1,0 +1,107 @@
+{
+ "berakhot": {
+  "2a:1": {
+   "cb": "The Torah commands Keri'as Shema twice daily, \"when you lie down and when you rise up\" (Devarim 6:7). This Mishnah fixes the earliest time for the evening reading by an event everyone in the Mikdash era knew: a Kohen who had become tamei immersed by day, but could eat terumah only once night fell. Night is divided into three watches (ashmuros), so \"the end of the first watch\" means one third of the night.",
+   "sh": [
+    "Mishnah",
+    "The Mishnah sets the start of the evening Shema at the time tamei Kohanim, after immersion and nightfall, may eat terumah, and gives Rabbi Eliezer's end point: the close of the first watch."
+   ],
+   "el": "Rashi explains that these Kohanim had become tamei and immersed; their purification is complete at nightfall, the emergence of the stars, even before they bring an atonement offering. He adds that the Shema said in shul before nightfall is not the main fulfillment; one fulfills it with the Shema said at bedtime. Tosafos challenges this at length and brings Rabbeinu Tam's view that the shul Shema may count, following Rabbi Yehudah, who holds that night for this purpose begins at plag haminchah."
+  },
+  "2a:2": {
+   "sh": [
+    "Mishnah",
+    "The Sages extend the time to midnight, later than Rabbi Eliezer's first watch."
+   ],
+   "el": "As the end of the Mishnah will explain, the Sages' midnight is a fence: by Torah law the time runs until dawn, but they set midnight so a person will not delay and miss it entirely."
+  },
+  "2a:3": {
+   "sh": [
+    "Mishnah",
+    "Rabban Gamliel gives the latest view: the evening Shema may be said until dawn."
+   ],
+   "el": "Rashi explains that for Rabban Gamliel the whole night is the time of \"when you lie down,\" so the mitzvah runs until alos hashachar (dawn)."
+  },
+  "2a:4": {
+   "cb": "A beis hamishteh is a feast house, such as a wedding meal. Those busy with such a mitzvah meal were exempt from other mitzvos while engaged in it, which is why Rabban Gamliel's sons came home so late.",
+   "sh": [
+    "Mishnah",
+    "An incident shows Rabban Gamliel ruling in practice: since dawn had not risen, his sons must still read Shema; he adds that every 'until midnight' of the Sages really runs until dawn."
+   ],
+   "el": "Rabban Gamliel's reply shows that the Sages themselves agree with him on the Torah law. Their midnight is only a precaution, so where someone missed it, he still reads until dawn."
+  },
+  "2a:5": {
+   "cb": "After the blood of an offering is sprinkled by day, its fats and limbs may be burned on the Mizbe'ach all night. Offerings eaten for one day and a night may be eaten until dawn; whatever is left after that is nosar.",
+   "sh": [
+    "Mishnah",
+    "The Mishnah lists other night deadlines that run until dawn by Torah law, and explains that the Sages' 'until midnight' is a fence to keep people from sin."
+   ],
+   "el": "Rashi explains that the fats and limbs come from offerings whose blood was sprinkled by day; they may be put on the fire all night, and become disqualified at dawn only if they are still below the Mizbe'ach, as it says \"it shall not remain overnight until morning\" (Shemos 34:25). The one-day offerings include a chatas, an asham, the lambs of Shavuos, menachos and a todah. Rashi explains the fence: for offerings, the Sages forbade eating after midnight so no one would eat past dawn and incur kares; for Shema, it pushes a person not to say \"I still have time\" until dawn passes. He adds that the Sages never actually limited the burning of fats and limbs to midnight; the Mishnah mentions them only to show the general rule."
+  },
+  "2a:6": {
+   "sh": [
+    "Kasha",
+    "The Gemara asks what source the Tanna stands on, that he opens by asking 'from when' before teaching that there is an obligation at all."
+   ],
+   "el": "Rashi explains the difficulty: one first establishes that a mitzvah exists, and only then asks its time. Since the Mishnah jumps straight to the time, it must be relying on something already known."
+  },
+  "2a:7": {
+   "sh": [
+    "Kasha",
+    "A second question: why does the Mishnah begin with the evening Shema rather than the morning?"
+   ],
+   "el": "Tosafos explains the Gemara's expectation: in the Tamid offering the Torah writes the morning lamb first (Bamidbar 28:4), so one would expect morning to come first here too."
+  },
+  "2a:8": {
+   "sh": [
+    "Teirutz",
+    "The Tanna relies on the verse 'when you lie down and when you rise up,' which both creates the obligation and puts lying down first."
+   ],
+   "el": "Rashi explains that this one answer settles both questions: the obligation is known from the verse, and the verse itself mentions the evening before the morning, so the Mishnah follows its order."
+  },
+  "2a:9": {
+   "sh": [
+    "Teirutz",
+    "Alternatively, the Tanna follows the order of Creation, where evening precedes morning."
+   ],
+   "el": "\"There was evening and there was morning, one day\" (Bereishis 1:5) teaches that the day begins at night, so the Mishnah opens with the evening Shema."
+  },
+  "2a:10": {
+   "sh": [
+    "Kasha",
+    "If the order follows Creation, the later Mishnah on the blessings of Shema should also put evening first, but it begins with the morning."
+   ],
+   "el": "Tosafos explains why this objection is aimed only at the second answer: the verse 'when you lie down' governs Shema itself, but the order of Creation should apply to the blessings as well. Tosafos also notes the Yerushalmi's source for the seven daily blessings of Shema, \"Seven times a day I praise You\" (Tehillim 119:164)."
+  },
+  "2a:11": {
+   "sh": [
+    "Teirutz",
+    "The Tanna began with evening, then taught the morning; while on the morning, he finished its laws before returning to the evening."
+   ],
+   "el": "Rashi explains that this is a matter of style: having just reached the morning Shema, the Tanna completed the laws of the morning before going back to the evening."
+  },
+  "2a:12": {
+   "cb": "Tzeis hakochavim, the emergence of the stars, is halachic nightfall, the start of the time for the mitzvos of the night.",
+   "sh": [
+    "Kasha",
+    "Since Kohanim eat terumah from the emergence of the stars, why does the Mishnah not say 'from the emergence of the stars' plainly?"
+   ],
+   "el": "Rashi explains that the emergence of the stars is the completion of sunset spoken of in the verse, as the Gemara proves on 2b."
+  },
+  "2a:13": {
+   "cb": "A person purifying from certain kinds of tumah (such as a zav or metzora) goes through three stages: immersion, nightfall, and an atonement offering the next day. The question is which stage permits terumah.",
+   "sh": [
+    "Teirutz",
+    "The Mishnah teaches incidentally that a Kohen's missing atonement offering does not hold him back from terumah; sunset alone permits it, as the Baraisa learns from 'and the sun sets and he becomes pure.'"
+   ],
+   "el": "Tosafos asks why the Mishnah needs to teach this indirectly when it is stated explicitly in the Mishnah in Nega'im (14:3), cited on Yevamos 74b. Tosafos answers that it is the Tanna's way to teach a law in passing alongside the main subject."
+  },
+  "2a:14": {
+   "sh": [
+    "Kasha",
+    "How do we know that 'and the sun sets' means the actual setting of the sun, and 'he becomes pure' means the day is cleared away, and not that he is purified by his offering?"
+   ],
+   "el": "The proof comes at the top of 2b. There the Gemara weighs whether the words could instead mean the next morning's daybreak, with his purity coming through his offering; Rashi and Tosafos differ on how to read the key phrase \"bi'as oro.\""
+  }
+ }
+}

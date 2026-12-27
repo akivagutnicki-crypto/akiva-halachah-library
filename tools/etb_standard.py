@@ -10,6 +10,10 @@ MK = {0: ('rashi', 'rashi', 'Rashi'), 1: ('tosafos', 'tos', 'Tosafos'), 2: ('ras
 NAMES = {'tamid': {0: 'Mefaresh'}, 'nedarim': {0: 'Mefaresh'}, 'nazir': {0: 'Mefaresh'}}
 TOC = {b['p']: b['t'] for b in json.loads((ROOT / 'data/toc.json').read_text()) if isinstance(b, dict) and b.get('p')}
 _cache = {}
+def _load(kind, pack):
+    f = ROOT / f'tools/etb_{kind}/{pack}.json'
+    return json.loads(f.read_text()).get(pack, {}) if f.exists() else {}
+SH_STEP = {'Mishnah': 'Mishnah', 'Kasha': 'Kasha', 'Teirutz': 'Teirutz', 'Raya': 'Raya', 'Maskana': 'Maskana', 'Havah Amina': 'Havah Amina', 'Shakla': "Shakla v'Tarya"}
 def comm(route):
     m = re.fullmatch(r'#/(rashi|tosafos)/([\w-]+)/(\w+)/(\d+)', route or '')
     if not m: return None
@@ -23,10 +27,20 @@ def dh(route):
     w = translit(d['h']).split()
     return ' '.join(w[:5]) + ('…' if len(w) > 5 else '')
 def apply(pack, amudim):
-    book = TOC.get(pack, ''); yer = pack.startswith('jerusalem')
+    book = TOC.get(pack, ''); yer = pack.startswith('jerusalem'); BX = _load('boxes', pack); BG = _load('background', pack)
     for a, A in amudim.items():
         x = None
         for i, s in enumerate(A['d'], 1):
+            # 0. the boxes before and after the interlinear, where the file gave the line none (Kiddushin's layout): Concept Background, Shakla v'Tarya with its step, the text, Elucidation
+            bx = BX.get(f'{a}:{i}')
+            if bx and not [b for b in s.get('b', []) if b]:
+                s['b'] = ([['Concept Background', bx['cb']]] if bx.get('cb') else []) + ([[f"Shakla v'Tarya ({bx['sh'][0]})", bx['sh'][1]]] if bx.get('sh') else []) + [0] + ([['Elucidation & Meforshim Flow', bx['el']]] if bx.get('el') else [])
+            # 0b. a hard word or idea explained at its own phrase (in our words, with the Dafyomi Background note it is drawn from)
+            for j, ph in enumerate(s['ph'], 1):
+                g = BG.get(f'{a}:{i}:{j}')
+                if g:
+                    while len(ph) < 4: ph.append([])
+                    ph[3:] = [ph[3], g]
             # 1. the rows of buttons, where the line has none of its own for that commentary
             have = {r[0] for r in s.get('m') or []}; add = {}
             for ph in s['ph']:

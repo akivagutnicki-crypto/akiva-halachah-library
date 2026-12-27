@@ -70,14 +70,14 @@ const etbSup = k => `<sup class="n etb-fn" data-n="${k}" role="button" tabindex=
 // the phrases of a line. Some amudim have [Rashi] or [Tosafos] typed inside the words, at the very word it is on: the phrase's mark goes there (one typed again opens the line's last such mark)
 function etbPhrases(p, ph) {
   const seen = ph.flatMap(x => x[2]).reduceRight((o, m) => (o[m[0]] = m, o), {});
-  return ph.map(([he, en, mk, fns], j) => {
+  return ph.map(([he, en, mk, fns, bg], j) => {
     const left = [...mk], put = h => h.replace(/\s*\[(Rashi|Tosafos)\]/g, (x, w) => {
       const k = w === 'Rashi' ? 0 : 1, i = left.findIndex(m => m[0] === k), m = i < 0 ? seen[k] : left.splice(i, 1)[0];
       return m ? etbMark(p, seen[k] = m) : x;
     });
     const H = put(esc(he)), E = put(etbEn(en));
     left.forEach(m => { seen[m[0]] = m; });
-    return `${he ? `<span class="he" lang="he" dir="rtl">${H}</span><span class="sep"> — </span>` : ''}<span class="en">${E}</span>${left.map(m => etbMark(p, m)).join('<wbr>')}${(fns || []).map(etbSup).join('')}${j < ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`;
+    return `${he ? `<span class="he" lang="he" dir="rtl">${H}</span><span class="sep"> — </span>` : ''}<span class="en">${E}</span>${left.map(m => etbMark(p, m)).join('<wbr>')}${(fns || []).map(etbSup).join('')}${(bg || []).map(([t, h, u]) => `<button class="etb-bgk" data-bt="${esc(t)}" data-bh="${esc(h)}" data-bu="${esc(u || '')}" title="Background: ${esc(t)}">ⓘ ${esc(t)}</button>`).join('')}${j < ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`;
   });
 }
 function etbSeg(b, a, s, i) {
@@ -203,3 +203,9 @@ talmudHome = async function (kind, pack) {
   if (pack) { const b = etbBook(pack); if (b) $('#view .section-head')?.insertAdjacentHTML('afterend', `<p class="etb-go"><a class="chip" href="${etbHref(pack)}">${esc(etbTitle(b))} ›</a></p>`); }
   else if (!kind || kind === 'bavli' || kind === 'yerushalmi') $('#view .prose')?.insertAdjacentHTML('afterend', `<p class="etb-go"><a class="chip" href="#/elucidated">${ETB_NAME} ›</a></p>`);
 };
+
+// a hard word or idea, explained at its phrase: opens in the note window, with the Dafyomi Background page it is drawn from (which opens inside the reader)
+document.addEventListener('click', e => { const k = e.target.closest('.etb-bgk'); if (!k) return; e.preventDefault();
+  $('#noteTitle').textContent = 'Background · ' + k.dataset.bt;
+  $('#noteBody').innerHTML = `<p>${esc(k.dataset.bh)}</p>${k.dataset.bu ? `<p class="mef"><a href="${esc(k.dataset.bu)}">Dafyomi Background (Kollel Iyun Hadaf) ↗</a></p>` : ''}`;
+  $('#noteModal').hidden = false; });

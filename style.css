@@ -490,3 +490,6 @@ sup.yn,sup.yn-s{position:relative}sup.yn::after{content:"";position:absolute;ins
 .web-card{max-width:980px;height:88vh;max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
 .web-card iframe{flex:1;border:0;width:100%;background:#fff}
 @media (max-width:860px){.web-card{height:94vh;max-height:94vh;border-radius:14px 14px 0 0}}
+
+.etb-bgk{font:500 .62em/1 var(--sans);color:#2f6f6a;background:color-mix(in srgb,#3b8a84 12%,var(--surface));border:1px solid color-mix(in srgb,#3b8a84 35%,transparent);border-radius:999px;padding:3px 8px;margin:0 3px;vertical-align:.25em;cursor:pointer;white-space:nowrap}
+.etb-bgk:hover{background:color-mix(in srgb,#3b8a84 22%,var(--surface))}
