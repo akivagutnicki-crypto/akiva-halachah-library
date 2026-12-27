@@ -128,7 +128,9 @@
    "44a",
    "44b",
    "45a",
-   "45b"
+   "45b",
+   "46a",
+   "46b"
   ]
  },
  "log": [
@@ -197,7 +199,8 @@
   "2026-12-27 berakhot 41b-42b all steps (live); claim released",
   "2026-12-27 berakhot 43a-43b all steps (live)",
   "2026-12-27 berakhot 44a-44b all steps (live); claim released",
-  "2026-12-27 berakhot 45a-45b all steps (live)"
+  "2026-12-27 berakhot 45a-45b all steps (live)",
+  "2026-12-27 berakhot 46a-46b all steps (live)"
  ],
  "claimed": {
   "berakhot": [
