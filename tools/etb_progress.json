@@ -97,7 +97,8 @@
    "28b",
    "29a",
    "29b",
-   "30a"
+   "30a",
+   "30b"
   ]
  },
  "log": [
@@ -143,15 +144,11 @@
   "2026-12-27 berakhot 27a-28b all steps (scheduled). FOR AKIVA to check (not changed): 27a line 11 phrase 4 adds a gloss on 'divide the morning into two mornings' ('ending the first at three hours, or moving into hour four') that Rashi does not give and that is unclear. Sage chips left out where the identity is uncertain (Rav Yitzchak on 27a, Rabbi Yoshiyah on 27b). Ammonite convert ruling (SA EH 4:10) and teaching an unfit student (YD 246:7) are in the halachah boxes from the app's SA only (no MB/KH for EH/YD).",
   "2026-12-27 berakhot 29a all steps (live)",
   "2026-12-27 berakhot 29b all steps (live)",
-  "2026-12-27 berakhot 30a all steps (live)"
+  "2026-12-27 berakhot 30a all steps (live)",
+  "2026-12-27 berakhot 30b all steps (live); claim released; also fixed translations flagged for 22a,22b,24a,26b,27a and notes 25a(1120),25b(1168); 25a note 1119 (SA 74:6) checked and is correct"
  ],
  "claimed": {
-  "berakhot": [
-   "29a",
-   "29b",
-   "30a",
-   "30b"
-  ],
+  "berakhot": [],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them"
  }
 }
