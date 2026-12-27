@@ -1319,6 +1319,7 @@ for a in MORE:   # what the app has no page for opens Sefaria's text
                 if m and int(m[1]) > n0: r = D[int(m[1]) - 1]['r']; l[1] = f'r:{r}|{url(r)}'
 if MORE: print('Rashis that open Sefaria:', stats['a Rashi the app lacks: opens Sefaria'])
 if DRY: sys.exit()
+import etb_standard; etb_standard.apply(PACK, amudim)   # the Kiddushin standard: rows of commentary buttons named by their dibbur hamaschil, and the sources at the end of each note
 out = ROOT / f'data/etb/{PACK}'; out.mkdir(parents=True, exist_ok=True)
 for f in out.glob('*.json.gz'): f.unlink()
 for a, A in amudim.items():
