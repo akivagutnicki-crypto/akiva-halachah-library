@@ -150,7 +150,9 @@
    "55a",
    "55b",
    "56a",
-   "56b"
+   "56b",
+   "57a",
+   "57b"
   ]
  },
  "log": [
@@ -230,7 +232,8 @@
   "2026-12-27 berakhot 53a-53b all steps (live); claim 54a-56b",
   "2026-12-27 berakhot 54a-54b all steps (live)",
   "2026-12-27 berakhot 55a-55b all steps (live)",
-  "2026-12-27 berakhot 56a-56b all steps (live; aggadah, no halachah); claim 57a-59b"
+  "2026-12-27 berakhot 56a-56b all steps (live; aggadah, no halachah); claim 57a-59b",
+  "2026-12-27 berakhot 57a-57b all steps (live)"
  ],
  "claimed": {
   "berakhot": [
