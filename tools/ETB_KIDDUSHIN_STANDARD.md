@@ -48,3 +48,10 @@ An amud counts as done only when the audit shows every feature ok; then add it t
 5. `python3 tools/etb_standard.py <pack>`; commit (`tools/etb_boxes tools/etb_background tools/etb_progress.json data/etb/<pack>`), `git pull --rebase`, push.
 6. Add the amudim to `done_amudim` and a log line (date, pack, amudim). When a masechta is finished, say so in the run's report.
 7. Never touch Hebrew text or the existing translation in these runs; if an error is noticed, note it in the log for Akiva instead.
+
+
+## Dafyomi background chips (rules learned Dec 27)
+- Every Dafyomi Background page has an anchor at each entry (`#1`, `#2`, … `#14b`) and `#amudb` where amud b begins. A chip for a term links to its own entry: `.../ma-in-002.htm#1`. Get the entry ids from the page itself (open it in Chrome and read the elements with numeric ids; some pages are windows-1255, decode them as such).
+- Never clip a chip's text. A line with no Dafyomi term gets the full Concept Background, linked to its amud (`#amudb` on amud b).
+- Verse chips quote the verse itself (Hebrew — English from data/texts/<book>/<chapter>), never the Gemara phrase it is linked to.
+- Check the Dafyomi folder and prefix by opening one page before building: Gittin is `gitin/backgrnd/gi-in-NNN.htm`, not gittin/gt.

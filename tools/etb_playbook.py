@@ -18,7 +18,7 @@ DY = {
  'keritot': ('kerisus', 'kr'), 'meilah': ('meilah', 'ml'), 'tamid': ('tamid', 'tm', 'verify: the data now points at ml-in-025, which is Me\'ilah\'s code'),
  'yoma': ('yoma', 'yo', 'verify'), 'megillah': ('megilah', 'mg'), 'moed-katan': ('mkatan', 'mo'), 'chagigah': ('chagigah', 'cg'),
  'yevamot': ('yevamos', 'ye'), 'ketubot': ('kesuvos', 'ks'), 'nedarim': ('nedarim', 'nd'), 'nazir': ('nazir', 'nz'), 'sotah': ('sotah', 'so'),
- 'gittin': ('gittin', 'gt'), 'kiddushin': ('kidushin', 'kd', 'verify'), 'bava-kamma': ('bkama', 'bk'), 'bava-metzia': ('bmetzia', 'bm'),
+ 'gittin': ('gitin', 'gi'), 'kiddushin': ('kidushin', 'kd'), 'bava-kamma': ('bkama', 'bk'), 'bava-metzia': ('bmetzia', 'bm'),
  'bava-batra': ('bbasra', 'bb'), 'sanhedrin': ('sanhedrin', 'sn'), 'makkot': ('makos', 'ma'), 'shevuot': ('shevuos', 'sv'),
  'avodah-zarah': ('azarah', 'az'), 'horayot': ('horayos', 'ho'), 'bekhorot': ('bechoros', 'bc', 'verify'), 'arakhin': ('erchin', 'er', 'verify'),
  'temurah': ('temurah', 'tm', 'verify (Tamid may share the code)'), 'jerusalem-talmud-shekalim': ('shekalim', 'sk', 'verify: Dafyomi covers Shekalim by the Vilna daf'),
