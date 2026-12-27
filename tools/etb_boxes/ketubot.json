@@ -1,0 +1,9118 @@
+{
+"ketubot": {
+"67b:1": {
+"step": "Shakla"
+},
+"67b:2": {
+"step": "Shakla"
+},
+"67b:3": {
+"step": "Raya"
+},
+"67b:4": {
+"step": "Shakla"
+},
+"67b:5": {
+"step": "Raya"
+},
+"67b:6": {
+"step": "Teirutz"
+},
+"67b:7": {
+"step": "Shakla"
+},
+"67b:8": {
+"step": "Shakla"
+},
+"67b:9": {
+"step": "Teirutz"
+},
+"67b:10": {
+"step": "Raya"
+},
+"67b:11": {
+"step": "Teirutz"
+},
+"67b:12": {
+"step": "Shakla"
+},
+"67b:13": {
+"step": "Teirutz"
+},
+"67b:14": {
+"step": "Raya"
+},
+"67b:15": {
+"step": "Shakla"
+},
+"67b:16": {
+"step": "Teirutz"
+},
+"67b:17": {
+"step": "Shakla"
+},
+"67b:18": {
+"step": "Shakla"
+},
+"92b:1": {
+"step": "Teirutz"
+},
+"92b:2": {
+"step": "Teirutz"
+},
+"92b:3": {
+"step": "Shakla"
+},
+"92b:4": {
+"step": "Kasha"
+},
+"13b:1": {
+"step": "Maskana"
+},
+"13b:2": {
+"step": "Teirutz"
+},
+"13b:3": {
+"step": "Teirutz"
+},
+"13b:4": {
+"step": "Shakla"
+},
+"13b:5": {
+"step": "Raya"
+},
+"13b:6": {
+"step": "Teirutz"
+},
+"13b:7": {
+"step": "Teirutz"
+},
+"13b:8": {
+"step": "Shakla"
+},
+"13b:9": {
+"step": "Teirutz"
+},
+"13b:10": {
+"step": "Kasha"
+},
+"13b:11": {
+"step": "Raya"
+},
+"13b:12": {
+"step": "Shakla"
+},
+"13b:13": {
+"step": "Teirutz"
+},
+"13b:14": {
+"step": "Kasha"
+},
+"13b:15": {
+"step": "Raya"
+},
+"13b:16": {
+"step": "Kasha"
+},
+"13b:17": {
+"step": "Shakla"
+},
+"64b:1": {
+"step": "Maskana"
+},
+"64b:2": {
+"step": "Shakla"
+},
+"64b:3": {
+"step": "Mishnah"
+},
+"64b:4": {
+"step": "Mishnah"
+},
+"64b:5": {
+"step": "Mishnah"
+},
+"64b:6": {
+"step": "Mishnah"
+},
+"64b:7": {
+"step": "Shakla"
+},
+"64b:8": {
+"step": "Shakla"
+},
+"64b:9": {
+"step": "Shakla"
+},
+"64b:10": {
+"step": "Shakla"
+},
+"64b:11": {
+"step": "Shakla"
+},
+"64b:12": {
+"step": "Shakla"
+},
+"64b:13": {
+"step": "Teirutz"
+},
+"64b:14": {
+"step": "Kasha"
+},
+"64b:15": {
+"step": "Shakla"
+},
+"64b:16": {
+"step": "Teirutz"
+},
+"64b:17": {
+"step": "Kasha"
+},
+"64b:18": {
+"step": "Raya"
+},
+"39a:1": {
+"step": "Shakla"
+},
+"39a:2": {
+"step": "Shakla"
+},
+"39a:3": {
+"step": "Shakla"
+},
+"39a:4": {
+"step": "Kasha"
+},
+"39a:5": {
+"step": "Shakla"
+},
+"39a:6": {
+"step": "Teirutz"
+},
+"39a:7": {
+"step": "Mishnah"
+},
+"39a:8": {
+"step": "Mishnah"
+},
+"39a:9": {
+"step": "Kasha"
+},
+"8b:1": {
+"step": "Teirutz"
+},
+"8b:2": {
+"step": "Shakla"
+},
+"8b:3": {
+"step": "Shakla"
+},
+"8b:4": {
+"step": "Shakla"
+},
+"8b:5": {
+"step": "Shakla"
+},
+"8b:6": {
+"step": "Kasha"
+},
+"8b:7": {
+"step": "Shakla"
+},
+"8b:8": {
+"step": "Shakla"
+},
+"8b:9": {
+"step": "Raya"
+},
+"8b:10": {
+"step": "Shakla"
+},
+"8b:11": {
+"step": "Shakla"
+},
+"8b:12": {
+"step": "Shakla"
+},
+"8b:13": {
+"step": "Teirutz"
+},
+"8b:14": {
+"step": "Shakla"
+},
+"8b:15": {
+"step": "Shakla"
+},
+"18a:1": {
+"step": "Maskana"
+},
+"18a:2": {
+"step": "Kasha"
+},
+"18a:3": {
+"step": "Kasha"
+},
+"18a:4": {
+"step": "Shakla"
+},
+"18a:5": {
+"step": "Shakla"
+},
+"18a:6": {
+"step": "Kasha"
+},
+"18a:7": {
+"step": "Teirutz"
+},
+"18a:8": {
+"step": "Shakla"
+},
+"18a:9": {
+"step": "Machlokes"
+},
+"20a:1": {
+"step": "Maskana"
+},
+"20a:2": {
+"step": "Kasha"
+},
+"20a:3": {
+"step": "Shakla"
+},
+"20a:4": {
+"step": "Shakla"
+},
+"20a:5": {
+"step": "Shakla"
+},
+"20a:6": {
+"step": "Kasha"
+},
+"20a:7": {
+"step": "Shakla"
+},
+"20a:8": {
+"step": "Shakla"
+},
+"20a:9": {
+"step": "Shakla"
+},
+"20a:10": {
+"step": "Shakla"
+},
+"40a:1": {
+"step": "Raya"
+},
+"40a:2": {
+"step": "Kasha"
+},
+"40a:3": {
+"step": "Teirutz"
+},
+"40a:4": {
+"step": "Mishnah"
+},
+"40a:5": {
+"step": "Shakla"
+},
+"40a:6": {
+"step": "Shakla"
+},
+"40a:7": {
+"step": "Shakla"
+},
+"40a:8": {
+"step": "Mishnah"
+},
+"40a:9": {
+"step": "Kasha"
+},
+"61a:1": {
+"step": "Raya"
+},
+"61a:2": {
+"step": "Machlokes"
+},
+"61a:3": {
+"step": "Teirutz"
+},
+"61a:4": {
+"step": "Kasha"
+},
+"61a:5": {
+"step": "Kasha"
+},
+"61a:6": {
+"step": "Teirutz"
+},
+"61a:7": {
+"step": "Kasha"
+},
+"61a:8": {
+"step": "Shakla"
+},
+"61a:9": {
+"step": "Teirutz"
+},
+"61a:10": {
+"step": "Shakla"
+},
+"61a:11": {
+"step": "Shakla"
+},
+"61a:12": {
+"step": "Shakla"
+},
+"61a:13": {
+"step": "Shakla"
+},
+"61a:14": {
+"step": "Shakla"
+},
+"61a:15": {
+"step": "Shakla"
+},
+"61a:16": {
+"step": "Raya"
+},
+"109a:1": {
+"step": "Mishnah"
+},
+"109a:2": {
+"step": "Shakla"
+},
+"109a:3": {
+"step": "Machlokes"
+},
+"109a:4": {
+"step": "Shakla"
+},
+"109a:5": {
+"step": "Shakla"
+},
+"109a:6": {
+"step": "Teirutz"
+},
+"109a:7": {
+"step": "Shakla"
+},
+"109a:8": {
+"step": "Shakla"
+},
+"109a:9": {
+"step": "Shakla"
+},
+"109a:10": {
+"step": "Shakla"
+},
+"109a:11": {
+"step": "Maskana"
+},
+"109a:12": {
+"step": "Mishnah"
+},
+"109a:13": {
+"step": "Mishnah"
+},
+"109a:14": {
+"step": "Shakla"
+},
+"31a:1": {
+"step": "Shakla"
+},
+"31a:2": {
+"step": "Shakla"
+},
+"31a:3": {
+"step": "Shakla"
+},
+"31a:4": {
+"step": "Shakla"
+},
+"31a:5": {
+"step": "Kasha"
+},
+"31a:6": {
+"step": "Kasha"
+},
+"31a:7": {
+"step": "Kasha"
+},
+"31a:8": {
+"step": "Shakla"
+},
+"31a:9": {
+"step": "Teirutz"
+},
+"111b:1": {
+"step": "Raya"
+},
+"111b:2": {
+"step": "Shakla"
+},
+"111b:3": {
+"step": "Shakla"
+},
+"111b:4": {
+"step": "Shakla"
+},
+"111b:5": {
+"step": "Kasha"
+},
+"111b:6": {
+"step": "Shakla"
+},
+"111b:7": {
+"step": "Shakla"
+},
+"111b:8": {
+"step": "Shakla"
+},
+"111b:9": {
+"step": "Shakla"
+},
+"111b:10": {
+"step": "Shakla"
+},
+"111b:11": {
+"step": "Shakla"
+},
+"111b:12": {
+"step": "Shakla"
+},
+"111b:13": {
+"step": "Raya"
+},
+"111b:14": {
+"step": "Shakla"
+},
+"111b:15": {
+"step": "Shakla"
+},
+"111b:16": {
+"step": "Shakla"
+},
+"111b:17": {
+"step": "Shakla"
+},
+"111b:18": {
+"step": "Shakla"
+},
+"111b:19": {
+"step": "Shakla"
+},
+"111b:20": {
+"step": "Shakla"
+},
+"111b:21": {
+"step": "Shakla"
+},
+"111b:22": {
+"step": "Shakla"
+},
+"111b:23": {
+"step": "Shakla"
+},
+"90b:1": {
+"step": "Shakla"
+},
+"90b:2": {
+"step": "Shakla"
+},
+"90b:3": {
+"step": "Shakla"
+},
+"90b:4": {
+"step": "Shakla"
+},
+"90b:5": {
+"step": "Shakla"
+},
+"90b:6": {
+"step": "Shakla"
+},
+"90b:7": {
+"step": "Kasha"
+},
+"90b:8": {
+"step": "Shakla"
+},
+"90b:9": {
+"step": "Kasha"
+},
+"90b:10": {
+"step": "Machlokes"
+},
+"90b:11": {
+"step": "Teirutz"
+},
+"90b:12": {
+"step": "Machlokes"
+},
+"90b:13": {
+"step": "Teirutz"
+},
+"90b:14": {
+"step": "Shakla"
+},
+"90b:15": {
+"step": "Teirutz"
+},
+"90b:16": {
+"step": "Kasha"
+},
+"90b:17": {
+"step": "Machlokes"
+},
+"90b:18": {
+"step": "Machlokes"
+},
+"90b:19": {
+"step": "Machlokes"
+},
+"90b:20": {
+"step": "Teirutz"
+},
+"22b:1": {
+"step": "Shakla"
+},
+"22b:2": {
+"step": "Shakla"
+},
+"22b:3": {
+"step": "Kasha"
+},
+"22b:4": {
+"step": "Teirutz"
+},
+"22b:5": {
+"step": "Shakla"
+},
+"22b:6": {
+"step": "Teirutz"
+},
+"22b:7": {
+"step": "Teirutz"
+},
+"22b:8": {
+"step": "Kasha"
+},
+"22b:9": {
+"step": "Teirutz"
+},
+"22b:10": {
+"step": "Teirutz"
+},
+"22b:11": {
+"step": "Machlokes"
+},
+"75b:1": {
+"step": "Mishnah"
+},
+"75b:2": {
+"step": "Raya"
+},
+"75b:3": {
+"step": "Raya"
+},
+"75b:4": {
+"step": "Shakla"
+},
+"75b:5": {
+"step": "Raya"
+},
+"75b:6": {
+"step": "Shakla"
+},
+"75b:7": {
+"step": "Kasha"
+},
+"75b:8": {
+"step": "Teirutz"
+},
+"75b:9": {
+"step": "Kasha"
+},
+"75b:10": {
+"step": "Shakla"
+},
+"108a:1": {
+"step": "Shakla"
+},
+"108a:2": {
+"step": "Shakla"
+},
+"108a:3": {
+"step": "Kasha"
+},
+"108a:4": {
+"step": "Shakla"
+},
+"108a:5": {
+"step": "Shakla"
+},
+"108a:6": {
+"step": "Shakla"
+},
+"40b:1": {
+"step": "Shakla"
+},
+"40b:2": {
+"step": "Raya"
+},
+"40b:3": {
+"step": "Raya"
+},
+"40b:4": {
+"step": "Raya"
+},
+"40b:5": {
+"step": "Kasha"
+},
+"40b:6": {
+"step": "Raya"
+},
+"40b:7": {
+"step": "Raya"
+},
+"40b:8": {
+"step": "Shakla"
+},
+"40b:9": {
+"step": "Mishnah"
+},
+"40b:10": {
+"step": "Shakla"
+},
+"40b:11": {
+"step": "Raya"
+},
+"40b:12": {
+"step": "Teirutz"
+},
+"40b:13": {
+"step": "Kasha"
+},
+"81a:1": {
+"step": "Raya"
+},
+"81a:2": {
+"step": "Kasha"
+},
+"81a:3": {
+"step": "Teirutz"
+},
+"81a:4": {
+"step": "Shakla"
+},
+"81a:5": {
+"step": "Raya"
+},
+"81a:6": {
+"step": "Teirutz"
+},
+"81a:7": {
+"step": "Kasha"
+},
+"81a:8": {
+"step": "Shakla"
+},
+"81a:9": {
+"step": "Kasha"
+},
+"81a:10": {
+"step": "Shakla"
+},
+"81a:11": {
+"step": "Kasha"
+},
+"81a:12": {
+"step": "Machlokes"
+},
+"66b:1": {
+"step": "Mishnah"
+},
+"66b:2": {
+"step": "Shakla"
+},
+"66b:3": {
+"step": "Kasha"
+},
+"66b:4": {
+"step": "Mishnah"
+},
+"66b:5": {
+"step": "Kasha"
+},
+"66b:6": {
+"step": "Teirutz"
+},
+"66b:7": {
+"step": "Shakla"
+},
+"66b:8": {
+"step": "Kasha"
+},
+"66b:9": {
+"step": "Shakla"
+},
+"66b:10": {
+"step": "Teirutz"
+},
+"66b:11": {
+"step": "Shakla"
+},
+"66b:12": {
+"step": "Raya"
+},
+"66b:13": {
+"step": "Shakla"
+},
+"66b:14": {
+"step": "Kasha"
+},
+"53b:1": {
+"step": "Teirutz"
+},
+"53b:2": {
+"step": "Shakla"
+},
+"53b:3": {
+"step": "Machlokes"
+},
+"53b:4": {
+"step": "Machlokes"
+},
+"53b:5": {
+"step": "Kasha"
+},
+"53b:6": {
+"step": "Shakla"
+},
+"53b:7": {
+"step": "Machlokes"
+},
+"53b:8": {
+"step": "Shakla"
+},
+"53b:9": {
+"step": "Shakla"
+},
+"53b:10": {
+"step": "Raya"
+},
+"53b:11": {
+"step": "Machlokes"
+},
+"53b:12": {
+"step": "Shakla"
+},
+"53b:13": {
+"step": "Shakla"
+},
+"53b:14": {
+"step": "Shakla"
+},
+"43b:1": {
+"step": "Teirutz"
+},
+"43b:2": {
+"step": "Teirutz"
+},
+"43b:3": {
+"step": "Mishnah"
+},
+"43b:4": {
+"step": "Shakla"
+},
+"43b:5": {
+"step": "Shakla"
+},
+"43b:6": {
+"step": "Kasha"
+},
+"43b:7": {
+"step": "Shakla"
+},
+"43b:8": {
+"step": "Kasha"
+},
+"43b:9": {
+"step": "Machlokes"
+},
+"43b:10": {
+"step": "Kasha"
+},
+"43b:11": {
+"step": "Kasha"
+},
+"43b:12": {
+"step": "Kasha"
+},
+"43b:13": {
+"step": "Teirutz"
+},
+"36b:1": {
+"step": "Teirutz"
+},
+"36b:2": {
+"step": "Teirutz"
+},
+"36b:3": {
+"step": "Teirutz"
+},
+"36b:4": {
+"step": "Shakla"
+},
+"36b:5": {
+"step": "Teirutz"
+},
+"36b:6": {
+"step": "Mishnah"
+},
+"36b:7": {
+"step": "Mishnah"
+},
+"36b:8": {
+"step": "Shakla"
+},
+"36b:9": {
+"step": "Teirutz"
+},
+"36b:10": {
+"step": "Kasha"
+},
+"36b:11": {
+"step": "Shakla"
+},
+"36b:12": {
+"step": "Teirutz"
+},
+"36b:13": {
+"step": "Teirutz"
+},
+"36b:14": {
+"step": "Teirutz"
+},
+"36b:15": {
+"step": "Kasha"
+},
+"91a:1": {
+"step": "Shakla"
+},
+"91a:2": {
+"step": "Kasha"
+},
+"91a:3": {
+"step": "Machlokes"
+},
+"91a:4": {
+"step": "Kasha"
+},
+"91a:5": {
+"step": "Shakla"
+},
+"91a:6": {
+"step": "Kasha"
+},
+"91a:7": {
+"step": "Shakla"
+},
+"91a:8": {
+"step": "Maskana"
+},
+"91a:9": {
+"step": "Shakla"
+},
+"91a:10": {
+"step": "Kasha"
+},
+"91a:11": {
+"step": "Shakla"
+},
+"91a:12": {
+"step": "Maskana"
+},
+"91a:13": {
+"step": "Mishnah"
+},
+"91a:14": {
+"step": "Mishnah"
+},
+"91a:15": {
+"step": "Mishnah"
+},
+"91a:16": {
+"step": "Mishnah"
+},
+"91a:17": {
+"step": "Mishnah"
+},
+"91a:18": {
+"step": "Raya"
+},
+"91a:19": {
+"step": "Shakla"
+},
+"91a:20": {
+"step": "Shakla"
+},
+"91a:21": {
+"step": "Shakla"
+},
+"91b:1": {
+"step": "Shakla"
+},
+"91b:2": {
+"step": "Shakla"
+},
+"91b:3": {
+"step": "Shakla"
+},
+"91b:4": {
+"step": "Shakla"
+},
+"91b:5": {
+"step": "Shakla"
+},
+"91b:6": {
+"step": "Teirutz"
+},
+"91b:7": {
+"step": "Kasha"
+},
+"91b:8": {
+"step": "Maskana"
+},
+"91b:9": {
+"step": "Shakla"
+},
+"91b:10": {
+"step": "Shakla"
+},
+"91b:11": {
+"step": "Shakla"
+},
+"91b:12": {
+"step": "Maskana"
+},
+"91b:13": {
+"step": "Shakla"
+},
+"91b:14": {
+"step": "Maskana"
+},
+"91b:15": {
+"step": "Shakla"
+},
+"91b:16": {
+"step": "Shakla"
+},
+"91b:17": {
+"step": "Kasha"
+},
+"91b:18": {
+"step": "Shakla"
+},
+"46a:1": {
+"step": "Shakla"
+},
+"46a:2": {
+"step": "Teirutz"
+},
+"46a:3": {
+"step": "Shakla"
+},
+"46a:4": {
+"step": "Raya"
+},
+"46a:5": {
+"step": "Shakla"
+},
+"46a:6": {
+"step": "Raya"
+},
+"46a:7": {
+"step": "Kasha"
+},
+"46a:8": {
+"step": "Kasha"
+},
+"46a:9": {
+"step": "Shakla"
+},
+"46a:10": {
+"step": "Shakla"
+},
+"46a:11": {
+"step": "Shakla"
+},
+"46a:12": {
+"step": "Teirutz"
+},
+"46a:13": {
+"step": "Shakla"
+},
+"46a:14": {
+"step": "Kasha"
+},
+"46a:15": {
+"step": "Kasha"
+},
+"46a:16": {
+"step": "Teirutz"
+},
+"46a:17": {
+"step": "Raya"
+},
+"46a:18": {
+"step": "Teirutz"
+},
+"46a:19": {
+"step": "Machlokes"
+},
+"46a:20": {
+"step": "Shakla"
+},
+"46a:21": {
+"step": "Shakla"
+},
+"46a:22": {
+"step": "Shakla"
+},
+"46a:23": {
+"step": "Kasha"
+},
+"46a:24": {
+"step": "Teirutz"
+},
+"46a:25": {
+"step": "Teirutz"
+},
+"46a:26": {
+"step": "Kasha"
+},
+"45b:1": {
+"step": "Kasha"
+},
+"45b:2": {
+"step": "Teirutz"
+},
+"45b:3": {
+"step": "Kasha"
+},
+"45b:4": {
+"step": "Teirutz"
+},
+"45b:5": {
+"step": "Shakla"
+},
+"45b:6": {
+"step": "Raya"
+},
+"45b:7": {
+"step": "Teirutz"
+},
+"45b:8": {
+"step": "Teirutz"
+},
+"45b:9": {
+"step": "Raya"
+},
+"45b:10": {
+"step": "Shakla"
+},
+"45b:11": {
+"step": "Machlokes"
+},
+"45b:12": {
+"step": "Shakla"
+},
+"45b:13": {
+"step": "Shakla"
+},
+"45b:14": {
+"step": "Kasha"
+},
+"39b:1": {
+"step": "Kasha"
+},
+"39b:2": {
+"step": "Kasha"
+},
+"39b:3": {
+"step": "Shakla"
+},
+"39b:4": {
+"step": "Shakla"
+},
+"39b:5": {
+"step": "Raya"
+},
+"39b:6": {
+"step": "Raya"
+},
+"39b:7": {
+"step": "Machlokes"
+},
+"39b:8": {
+"step": "Shakla"
+},
+"39b:9": {
+"step": "Machlokes"
+},
+"39b:10": {
+"step": "Machlokes"
+},
+"39b:11": {
+"step": "Kasha"
+},
+"3b:1": {
+"step": "Machlokes"
+},
+"3b:2": {
+"step": "Shakla"
+},
+"3b:3": {
+"step": "Teirutz"
+},
+"3b:4": {
+"step": "Shakla"
+},
+"3b:5": {
+"step": "Teirutz"
+},
+"3b:6": {
+"step": "Teirutz"
+},
+"3b:7": {
+"step": "Teirutz"
+},
+"3b:8": {
+"step": "Teirutz"
+},
+"3b:9": {
+"step": "Teirutz"
+},
+"54b:1": {
+"step": "Shakla"
+},
+"54b:2": {
+"step": "Shakla"
+},
+"54b:3": {
+"step": "Machlokes"
+},
+"54b:4": {
+"step": "Teirutz"
+},
+"54b:5": {
+"step": "Maskana"
+},
+"54b:6": {
+"step": "Mishnah"
+},
+"54b:7": {
+"step": "Mishnah"
+},
+"54b:8": {
+"step": "Shakla"
+},
+"54b:9": {
+"step": "Raya"
+},
+"54b:10": {
+"step": "Shakla"
+},
+"54b:11": {
+"step": "Shakla"
+},
+"106a:1": {
+"step": "Teirutz"
+},
+"106a:2": {
+"step": "Shakla"
+},
+"106a:3": {
+"step": "Shakla"
+},
+"106a:4": {
+"step": "Teirutz"
+},
+"106a:5": {
+"step": "Raya"
+},
+"106a:6": {
+"step": "Shakla"
+},
+"106a:7": {
+"step": "Shakla"
+},
+"106a:8": {
+"step": "Shakla"
+},
+"106a:9": {
+"step": "Raya"
+},
+"106a:10": {
+"step": "Machlokes"
+},
+"106a:11": {
+"step": "Kasha"
+},
+"106a:12": {
+"step": "Teirutz"
+},
+"106a:13": {
+"step": "Machlokes"
+},
+"106a:14": {
+"step": "Raya"
+},
+"109b:1": {
+"step": "Shakla"
+},
+"109b:2": {
+"step": "Shakla"
+},
+"109b:3": {
+"step": "Shakla"
+},
+"109b:4": {
+"step": "Shakla"
+},
+"109b:5": {
+"step": "Teirutz"
+},
+"109b:6": {
+"step": "Shakla"
+},
+"109b:7": {
+"step": "Mishnah"
+},
+"109b:8": {
+"step": "Teirutz"
+},
+"109b:9": {
+"step": "Teirutz"
+},
+"109b:10": {
+"step": "Shakla"
+},
+"109b:11": {
+"step": "Teirutz"
+},
+"109b:12": {
+"step": "Teirutz"
+},
+"109b:13": {
+"step": "Shakla"
+},
+"109b:14": {
+"step": "Shakla"
+},
+"94b:1": {
+"step": "Shakla"
+},
+"94b:2": {
+"step": "Machlokes"
+},
+"94b:3": {
+"step": "Kasha"
+},
+"94b:4": {
+"step": "Kasha"
+},
+"94b:5": {
+"step": "Kasha"
+},
+"94b:6": {
+"step": "Machlokes"
+},
+"94b:7": {
+"step": "Shakla"
+},
+"94b:8": {
+"step": "Shakla"
+},
+"94b:9": {
+"step": "Teirutz"
+},
+"94b:10": {
+"step": "Shakla"
+},
+"94b:11": {
+"step": "Shakla"
+},
+"94b:12": {
+"step": "Teirutz"
+},
+"94b:13": {
+"step": "Shakla"
+},
+"83b:1": {
+"step": "Shakla"
+},
+"83b:2": {
+"step": "Shakla"
+},
+"83b:3": {
+"step": "Kasha"
+},
+"83b:4": {
+"step": "Raya"
+},
+"83b:5": {
+"step": "Teirutz"
+},
+"83b:6": {
+"step": "Shakla"
+},
+"83b:7": {
+"step": "Shakla"
+},
+"83b:8": {
+"step": "Shakla"
+},
+"83b:9": {
+"step": "Shakla"
+},
+"83b:10": {
+"step": "Shakla"
+},
+"83b:11": {
+"step": "Shakla"
+},
+"83b:12": {
+"step": "Shakla"
+},
+"83b:13": {
+"step": "Shakla"
+},
+"83b:14": {
+"step": "Maskana"
+},
+"83b:15": {
+"step": "Shakla"
+},
+"27a:1": {
+"step": "Teirutz"
+},
+"27a:2": {
+"step": "Raya"
+},
+"27a:3": {
+"step": "Raya"
+},
+"27a:4": {
+"step": "Kasha"
+},
+"27a:5": {
+"step": "Teirutz"
+},
+"27a:6": {
+"step": "Raya"
+},
+"27a:7": {
+"step": "Mishnah"
+},
+"27a:8": {
+"step": "Kasha"
+},
+"27a:9": {
+"step": "Shakla"
+},
+"27a:10": {
+"step": "Teirutz"
+},
+"27a:11": {
+"step": "Machlokes"
+},
+"27a:12": {
+"step": "Shakla"
+},
+"27a:13": {
+"step": "Kasha"
+},
+"27a:14": {
+"step": "Shakla"
+},
+"27a:15": {
+"step": "Shakla"
+},
+"27a:16": {
+"step": "Machlokes"
+},
+"27a:17": {
+"step": "Kasha"
+},
+"27a:18": {
+"step": "Kasha"
+},
+"105a:1": {
+"step": "Mishnah"
+},
+"105a:2": {
+"step": "Kasha"
+},
+"105a:3": {
+"step": "Teirutz"
+},
+"105a:4": {
+"step": "Shakla"
+},
+"105a:5": {
+"step": "Teirutz"
+},
+"105a:6": {
+"step": "Teirutz"
+},
+"105a:7": {
+"step": "Raya"
+},
+"105a:8": {
+"step": "Shakla"
+},
+"105a:9": {
+"step": "Teirutz"
+},
+"105a:10": {
+"step": "Shakla"
+},
+"105a:11": {
+"step": "Teirutz"
+},
+"105a:12": {
+"step": "Teirutz"
+},
+"105a:13": {
+"step": "Shakla"
+},
+"105a:14": {
+"step": "Shakla"
+},
+"105a:15": {
+"step": "Shakla"
+},
+"105a:16": {
+"step": "Teirutz"
+},
+"42a:1": {
+"step": "Mishnah"
+},
+"42a:2": {
+"step": "Shakla"
+},
+"42a:3": {
+"step": "Machlokes"
+},
+"42a:4": {
+"step": "Shakla"
+},
+"42a:5": {
+"step": "Teirutz"
+},
+"42a:6": {
+"step": "Teirutz"
+},
+"42a:7": {
+"step": "Kasha"
+},
+"42a:8": {
+"step": "Kasha"
+},
+"42a:9": {
+"step": "Shakla"
+},
+"89b:1": {
+"step": "Shakla"
+},
+"89b:2": {
+"step": "Kasha"
+},
+"89b:3": {
+"step": "Shakla"
+},
+"89b:4": {
+"step": "Shakla"
+},
+"89b:5": {
+"step": "Kasha"
+},
+"89b:6": {
+"step": "Teirutz"
+},
+"89b:7": {
+"step": "Kasha"
+},
+"89b:8": {
+"step": "Shakla"
+},
+"89b:9": {
+"step": "Raya"
+},
+"89b:10": {
+"step": "Shakla"
+},
+"89b:11": {
+"step": "Raya"
+},
+"89b:12": {
+"step": "Shakla"
+},
+"89b:13": {
+"step": "Kasha"
+},
+"89b:14": {
+"step": "Kasha"
+},
+"89b:15": {
+"step": "Shakla"
+},
+"89b:16": {
+"step": "Mishnah"
+},
+"89b:17": {
+"step": "Mishnah"
+},
+"89b:18": {
+"step": "Shakla"
+},
+"89b:19": {
+"step": "Shakla"
+},
+"89b:20": {
+"step": "Shakla"
+},
+"89b:21": {
+"step": "Raya"
+},
+"74a:1": {
+"step": "Maskana"
+},
+"74a:2": {
+"step": "Teirutz"
+},
+"74a:3": {
+"step": "Kasha"
+},
+"74a:4": {
+"step": "Shakla"
+},
+"74a:5": {
+"step": "Kasha"
+},
+"74a:6": {
+"step": "Raya"
+},
+"74a:7": {
+"step": "Shakla"
+},
+"74a:8": {
+"step": "Kasha"
+},
+"74a:9": {
+"step": "Shakla"
+},
+"74a:10": {
+"step": "Shakla"
+},
+"74a:11": {
+"step": "Shakla"
+},
+"74a:12": {
+"step": "Raya"
+},
+"74a:13": {
+"step": "Raya"
+},
+"11a:1": {
+"step": "Shakla"
+},
+"11a:2": {
+"step": "Mishnah"
+},
+"11a:3": {
+"step": "Shakla"
+},
+"11a:4": {
+"step": "Kasha"
+},
+"11a:5": {
+"step": "Kasha"
+},
+"11a:6": {
+"step": "Teirutz"
+},
+"11a:7": {
+"step": "Raya"
+},
+"11a:8": {
+"step": "Teirutz"
+},
+"11a:9": {
+"step": "Kasha"
+},
+"11a:10": {
+"step": "Teirutz"
+},
+"11a:11": {
+"step": "Kasha"
+},
+"11a:12": {
+"step": "Teirutz"
+},
+"11a:13": {
+"step": "Machlokes"
+},
+"11a:14": {
+"step": "Machlokes"
+},
+"11a:15": {
+"step": "Mishnah"
+},
+"11a:16": {
+"step": "Mishnah"
+},
+"106b:1": {
+"step": "Raya"
+},
+"106b:2": {
+"step": "Kasha"
+},
+"106b:3": {
+"step": "Shakla"
+},
+"106b:4": {
+"step": "Teirutz"
+},
+"106b:5": {
+"step": "Shakla"
+},
+"106b:6": {
+"step": "Shakla"
+},
+"106b:7": {
+"step": "Shakla"
+},
+"106b:8": {
+"step": "Shakla"
+},
+"106b:9": {
+"step": "Shakla"
+},
+"106b:10": {
+"step": "Machlokes"
+},
+"106b:11": {
+"step": "Shakla"
+},
+"106b:12": {
+"step": "Teirutz"
+},
+"106b:13": {
+"step": "Kasha"
+},
+"106b:14": {
+"step": "Shakla"
+},
+"106b:15": {
+"step": "Raya"
+},
+"65b:1": {
+"step": "Teirutz"
+},
+"65b:2": {
+"step": "Raya"
+},
+"65b:3": {
+"step": "Teirutz"
+},
+"65b:4": {
+"step": "Shakla"
+},
+"65b:5": {
+"step": "Shakla"
+},
+"65b:6": {
+"step": "Raya"
+},
+"65b:7": {
+"step": "Kasha"
+},
+"65b:8": {
+"step": "Raya"
+},
+"65b:9": {
+"step": "Raya"
+},
+"65b:10": {
+"step": "Raya"
+},
+"65b:11": {
+"step": "Shakla"
+},
+"65b:12": {
+"step": "Shakla"
+},
+"65b:13": {
+"step": "Mishnah"
+},
+"65b:14": {
+"step": "Mishnah"
+},
+"65b:15": {
+"step": "Kasha"
+},
+"65b:16": {
+"step": "Machlokes"
+},
+"65b:17": {
+"step": "Kasha"
+},
+"86b:1": {
+"step": "Shakla"
+},
+"86b:2": {
+"step": "Shakla"
+},
+"86b:3": {
+"step": "Teirutz"
+},
+"86b:4": {
+"step": "Kasha"
+},
+"86b:5": {
+"step": "Teirutz"
+},
+"86b:6": {
+"step": "Mishnah"
+},
+"86b:7": {
+"step": "Shakla"
+},
+"86b:8": {
+"step": "Raya"
+},
+"86b:9": {
+"step": "Teirutz"
+},
+"86b:10": {
+"step": "Shakla"
+},
+"86b:11": {
+"step": "Raya"
+},
+"86b:12": {
+"step": "Mishnah"
+},
+"86b:13": {
+"step": "Mishnah"
+},
+"86b:14": {
+"step": "Mishnah"
+},
+"86b:15": {
+"step": "Mishnah"
+},
+"86b:16": {
+"step": "Kasha"
+},
+"54a:1": {
+"step": "Shakla"
+},
+"54a:2": {
+"step": "Shakla"
+},
+"54a:3": {
+"step": "Shakla"
+},
+"54a:4": {
+"step": "Kasha"
+},
+"54a:5": {
+"step": "Shakla"
+},
+"54a:6": {
+"step": "Shakla"
+},
+"54a:7": {
+"step": "Teirutz"
+},
+"54a:8": {
+"step": "Shakla"
+},
+"54a:9": {
+"step": "Shakla"
+},
+"54a:10": {
+"step": "Maskana"
+},
+"54a:11": {
+"step": "Kasha"
+},
+"54a:12": {
+"step": "Shakla"
+},
+"54a:13": {
+"step": "Shakla"
+},
+"54a:14": {
+"step": "Shakla"
+},
+"54a:15": {
+"step": "Shakla"
+},
+"54a:16": {
+"step": "Shakla"
+},
+"54a:17": {
+"step": "Shakla"
+},
+"54a:18": {
+"step": "Shakla"
+},
+"54a:19": {
+"step": "Kasha"
+},
+"54a:20": {
+"step": "Shakla"
+},
+"54a:21": {
+"step": "Raya"
+},
+"54a:22": {
+"step": "Shakla"
+},
+"54a:23": {
+"step": "Shakla"
+},
+"41a:1": {
+"step": "Mishnah"
+},
+"41a:2": {
+"step": "Shakla"
+},
+"41a:3": {
+"step": "Shakla"
+},
+"41a:4": {
+"step": "Kasha"
+},
+"41a:5": {
+"step": "Shakla"
+},
+"41a:6": {
+"step": "Shakla"
+},
+"41a:7": {
+"step": "Kasha"
+},
+"41a:8": {
+"step": "Teirutz"
+},
+"41a:9": {
+"step": "Shakla"
+},
+"41a:10": {
+"step": "Kasha"
+},
+"41a:11": {
+"step": "Kasha"
+},
+"110b:1": {
+"step": "Mishnah"
+},
+"110b:2": {
+"step": "Mishnah"
+},
+"110b:3": {
+"step": "Kasha"
+},
+"110b:4": {
+"step": "Kasha"
+},
+"110b:5": {
+"step": "Shakla"
+},
+"110b:6": {
+"step": "Shakla"
+},
+"110b:7": {
+"step": "Mishnah"
+},
+"110b:8": {
+"step": "Mishnah"
+},
+"110b:9": {
+"step": "Shakla"
+},
+"110b:10": {
+"step": "Shakla"
+},
+"110b:11": {
+"step": "Shakla"
+},
+"110b:12": {
+"step": "Shakla"
+},
+"110b:13": {
+"step": "Shakla"
+},
+"110b:14": {
+"step": "Shakla"
+},
+"110b:15": {
+"step": "Shakla"
+},
+"110b:16": {
+"step": "Kasha"
+},
+"110b:17": {
+"step": "Shakla"
+},
+"110b:18": {
+"step": "Shakla"
+},
+"110b:19": {
+"step": "Shakla"
+},
+"110b:20": {
+"step": "Shakla"
+},
+"110b:21": {
+"step": "Teirutz"
+},
+"110b:22": {
+"step": "Shakla"
+},
+"110b:23": {
+"step": "Shakla"
+},
+"110b:24": {
+"step": "Shakla"
+},
+"110b:25": {
+"step": "Shakla"
+},
+"94a:1": {
+"step": "Machlokes"
+},
+"94a:2": {
+"step": "Teirutz"
+},
+"94a:3": {
+"step": "Teirutz"
+},
+"94a:4": {
+"step": "Machlokes"
+},
+"94a:5": {
+"step": "Machlokes"
+},
+"94a:6": {
+"step": "Machlokes"
+},
+"94a:7": {
+"step": "Shakla"
+},
+"94a:8": {
+"step": "Shakla"
+},
+"94a:9": {
+"step": "Kasha"
+},
+"94a:10": {
+"step": "Raya"
+},
+"94a:11": {
+"step": "Machlokes"
+},
+"94a:12": {
+"step": "Shakla"
+},
+"94a:13": {
+"step": "Machlokes"
+},
+"94a:14": {
+"step": "Shakla"
+},
+"76a:1": {
+"step": "Teirutz"
+},
+"76a:2": {
+"step": "Shakla"
+},
+"76a:3": {
+"step": "Kasha"
+},
+"76a:4": {
+"step": "Shakla"
+},
+"76a:5": {
+"step": "Machlokes"
+},
+"76a:6": {
+"step": "Raya"
+},
+"9b:1": {
+"step": "Raya"
+},
+"9b:2": {
+"step": "Raya"
+},
+"9b:3": {
+"step": "Shakla"
+},
+"9b:4": {
+"step": "Teirutz"
+},
+"9b:5": {
+"step": "Shakla"
+},
+"9b:6": {
+"step": "Raya"
+},
+"57b:1": {
+"step": "Mishnah"
+},
+"57b:2": {
+"step": "Raya"
+},
+"57b:3": {
+"step": "Raya"
+},
+"57b:4": {
+"step": "Shakla"
+},
+"57b:5": {
+"step": "Raya"
+},
+"57b:6": {
+"step": "Shakla"
+},
+"57b:7": {
+"step": "Shakla"
+},
+"57b:8": {
+"step": "Raya"
+},
+"57b:9": {
+"step": "Kasha"
+},
+"57b:10": {
+"step": "Teirutz"
+},
+"57b:11": {
+"step": "Shakla"
+},
+"57b:12": {
+"step": "Shakla"
+},
+"57b:13": {
+"step": "Kasha"
+},
+"57b:14": {
+"step": "Shakla"
+},
+"57b:15": {
+"step": "Shakla"
+},
+"57b:16": {
+"step": "Kasha"
+},
+"50b:1": {
+"step": "Shakla"
+},
+"50b:2": {
+"step": "Teirutz"
+},
+"50b:3": {
+"step": "Shakla"
+},
+"50b:4": {
+"step": "Shakla"
+},
+"50b:5": {
+"step": "Raya"
+},
+"50b:6": {
+"step": "Kasha"
+},
+"50b:7": {
+"step": "Shakla"
+},
+"50b:8": {
+"step": "Shakla"
+},
+"50b:9": {
+"step": "Shakla"
+},
+"50b:10": {
+"step": "Kasha"
+},
+"50b:11": {
+"step": "Teirutz"
+},
+"18b:1": {
+"step": "Teirutz"
+},
+"18b:2": {
+"step": "Shakla"
+},
+"18b:3": {
+"step": "Mishnah"
+},
+"18b:4": {
+"step": "Shakla"
+},
+"18b:5": {
+"step": "Kasha"
+},
+"18b:6": {
+"step": "Shakla"
+},
+"18b:7": {
+"step": "Shakla"
+},
+"58b:1": {
+"step": "Teirutz"
+},
+"58b:2": {
+"step": "Teirutz"
+},
+"58b:3": {
+"step": "Mishnah"
+},
+"58b:4": {
+"step": "Raya"
+},
+"58b:5": {
+"step": "Shakla"
+},
+"58b:6": {
+"step": "Raya"
+},
+"58b:7": {
+"step": "Raya"
+},
+"58b:8": {
+"step": "Teirutz"
+},
+"58b:9": {
+"step": "Machlokes"
+},
+"58b:10": {
+"step": "Shakla"
+},
+"58b:11": {
+"step": "Kasha"
+},
+"58b:12": {
+"step": "Teirutz"
+},
+"58b:13": {
+"step": "Machlokes"
+},
+"58b:14": {
+"step": "Shakla"
+},
+"58b:15": {
+"step": "Shakla"
+},
+"58b:16": {
+"step": "Shakla"
+},
+"38b:1": {
+"step": "Kasha"
+},
+"38b:2": {
+"step": "Teirutz"
+},
+"38b:3": {
+"step": "Raya"
+},
+"38b:4": {
+"step": "Shakla"
+},
+"38b:5": {
+"step": "Shakla"
+},
+"38b:6": {
+"step": "Teirutz"
+},
+"38b:7": {
+"step": "Shakla"
+},
+"38b:8": {
+"step": "Shakla"
+},
+"38b:9": {
+"step": "Shakla"
+},
+"38b:10": {
+"step": "Kasha"
+},
+"64a:1": {
+"step": "Shakla"
+},
+"64a:2": {
+"step": "Shakla"
+},
+"64a:3": {
+"step": "Shakla"
+},
+"64a:4": {
+"step": "Shakla"
+},
+"64a:5": {
+"step": "Teirutz"
+},
+"64a:6": {
+"step": "Teirutz"
+},
+"64a:7": {
+"step": "Shakla"
+},
+"64a:8": {
+"step": "Shakla"
+},
+"64a:9": {
+"step": "Teirutz"
+},
+"64a:10": {
+"step": "Shakla"
+},
+"64a:11": {
+"step": "Shakla"
+},
+"64a:12": {
+"step": "Raya"
+},
+"64a:13": {
+"step": "Kasha"
+},
+"52b:1": {
+"step": "Shakla"
+},
+"52b:2": {
+"step": "Kasha"
+},
+"52b:3": {
+"step": "Shakla"
+},
+"52b:4": {
+"step": "Teirutz"
+},
+"52b:5": {
+"step": "Shakla"
+},
+"52b:6": {
+"step": "Shakla"
+},
+"52b:7": {
+"step": "Mishnah"
+},
+"52b:8": {
+"step": "Mishnah"
+},
+"52b:9": {
+"step": "Shakla"
+},
+"52b:10": {
+"step": "Kasha"
+},
+"52b:11": {
+"step": "Raya"
+},
+"52b:12": {
+"step": "Shakla"
+},
+"52b:13": {
+"step": "Kasha"
+},
+"52b:14": {
+"step": "Teirutz"
+},
+"52b:15": {
+"step": "Teirutz"
+},
+"52b:16": {
+"step": "Teirutz"
+},
+"52b:17": {
+"step": "Shakla"
+},
+"52b:18": {
+"step": "Raya"
+},
+"14a:1": {
+"step": "Shakla"
+},
+"14a:2": {
+"step": "Kasha"
+},
+"14a:3": {
+"step": "Teirutz"
+},
+"14a:4": {
+"step": "Kasha"
+},
+"14a:5": {
+"step": "Teirutz"
+},
+"14a:6": {
+"step": "Kasha"
+},
+"14a:7": {
+"step": "Teirutz"
+},
+"14a:8": {
+"step": "Teirutz"
+},
+"14a:9": {
+"step": "Shakla"
+},
+"14a:10": {
+"step": "Teirutz"
+},
+"80a:1": {
+"step": "Shakla"
+},
+"80a:2": {
+"step": "Shakla"
+},
+"80a:3": {
+"step": "Shakla"
+},
+"80a:4": {
+"step": "Teirutz"
+},
+"80a:5": {
+"step": "Shakla"
+},
+"80a:6": {
+"step": "Machlokes"
+},
+"80a:7": {
+"step": "Teirutz"
+},
+"80a:8": {
+"step": "Shakla"
+},
+"80a:9": {
+"step": "Shakla"
+},
+"80a:10": {
+"step": "Kasha"
+},
+"80a:11": {
+"step": "Teirutz"
+},
+"80a:12": {
+"step": "Teirutz"
+},
+"80a:13": {
+"step": "Shakla"
+},
+"84a:1": {
+"step": "Kasha"
+},
+"84a:2": {
+"step": "Teirutz"
+},
+"84a:3": {
+"step": "Kasha"
+},
+"84a:4": {
+"step": "Teirutz"
+},
+"84a:5": {
+"step": "Kasha"
+},
+"84a:6": {
+"step": "Teirutz"
+},
+"84a:7": {
+"step": "Kasha"
+},
+"84a:8": {
+"step": "Shakla"
+},
+"84a:9": {
+"step": "Shakla"
+},
+"84a:10": {
+"step": "Raya"
+},
+"84a:11": {
+"step": "Teirutz"
+},
+"84a:12": {
+"step": "Mishnah"
+},
+"84a:13": {
+"step": "Mishnah"
+},
+"84a:14": {
+"step": "Kasha"
+},
+"84a:15": {
+"step": "Teirutz"
+},
+"84a:16": {
+"step": "Machlokes"
+},
+"84a:17": {
+"step": "Machlokes"
+},
+"84a:18": {
+"step": "Kasha"
+},
+"86a:1": {
+"step": "Shakla"
+},
+"86a:2": {
+"step": "Shakla"
+},
+"86a:3": {
+"step": "Shakla"
+},
+"86a:4": {
+"step": "Machlokes"
+},
+"86a:5": {
+"step": "Raya"
+},
+"86a:6": {
+"step": "Shakla"
+},
+"86a:7": {
+"step": "Shakla"
+},
+"86a:8": {
+"step": "Kasha"
+},
+"86a:9": {
+"step": "Raya"
+},
+"86a:10": {
+"step": "Raya"
+},
+"46b:1": {
+"step": "Shakla"
+},
+"46b:2": {
+"step": "Mishnah"
+},
+"46b:3": {
+"step": "Mishnah"
+},
+"46b:4": {
+"step": "Raya"
+},
+"46b:5": {
+"step": "Kasha"
+},
+"46b:6": {
+"step": "Kasha"
+},
+"46b:7": {
+"step": "Kasha"
+},
+"46b:8": {
+"step": "Raya"
+},
+"46b:9": {
+"step": "Raya"
+},
+"46b:10": {
+"step": "Teirutz"
+},
+"46b:11": {
+"step": "Kasha"
+},
+"46b:12": {
+"step": "Teirutz"
+},
+"46b:13": {
+"step": "Raya"
+},
+"46b:14": {
+"step": "Kasha"
+},
+"65a:1": {
+"step": "Shakla"
+},
+"65a:2": {
+"step": "Raya"
+},
+"65a:3": {
+"step": "Teirutz"
+},
+"65a:4": {
+"step": "Kasha"
+},
+"65a:5": {
+"step": "Shakla"
+},
+"65a:6": {
+"step": "Teirutz"
+},
+"65a:7": {
+"step": "Shakla"
+},
+"65a:8": {
+"step": "Teirutz"
+},
+"65a:9": {
+"step": "Shakla"
+},
+"65a:10": {
+"step": "Shakla"
+},
+"65a:11": {
+"step": "Shakla"
+},
+"65a:12": {
+"step": "Teirutz"
+},
+"65a:13": {
+"step": "Kasha"
+},
+"65a:14": {
+"step": "Kasha"
+},
+"65a:15": {
+"step": "Machlokes"
+},
+"65a:16": {
+"step": "Kasha"
+},
+"73b:1": {
+"step": "Teirutz"
+},
+"73b:2": {
+"step": "Kasha"
+},
+"73b:3": {
+"step": "Shakla"
+},
+"73b:4": {
+"step": "Shakla"
+},
+"73b:5": {
+"step": "Teirutz"
+},
+"73b:6": {
+"step": "Machlokes"
+},
+"73b:7": {
+"step": "Kasha"
+},
+"73b:8": {
+"step": "Machlokes"
+},
+"73b:9": {
+"step": "Kasha"
+},
+"73b:10": {
+"step": "Kasha"
+},
+"73b:11": {
+"step": "Teirutz"
+},
+"73b:12": {
+"step": "Machlokes"
+},
+"73b:13": {
+"step": "Kasha"
+},
+"73b:14": {
+"step": "Teirutz"
+},
+"73b:15": {
+"step": "Kasha"
+},
+"73b:16": {
+"step": "Shakla"
+},
+"73b:17": {
+"step": "Shakla"
+},
+"29a:1": {
+"step": "Mishnah"
+},
+"29a:2": {
+"step": "Mishnah"
+},
+"29a:3": {
+"step": "Teirutz"
+},
+"29a:4": {
+"step": "Shakla"
+},
+"29a:5": {
+"step": "Shakla"
+},
+"29a:6": {
+"step": "Shakla"
+},
+"85b:1": {
+"step": "Maskana"
+},
+"85b:2": {
+"step": "Shakla"
+},
+"85b:3": {
+"step": "Shakla"
+},
+"85b:4": {
+"step": "Shakla"
+},
+"85b:5": {
+"step": "Shakla"
+},
+"85b:6": {
+"step": "Shakla"
+},
+"85b:7": {
+"step": "Shakla"
+},
+"85b:8": {
+"step": "Shakla"
+},
+"85b:9": {
+"step": "Shakla"
+},
+"85b:10": {
+"step": "Shakla"
+},
+"30b:1": {
+"step": "Shakla"
+},
+"30b:2": {
+"step": "Raya"
+},
+"30b:3": {
+"step": "Shakla"
+},
+"30b:4": {
+"step": "Kasha"
+},
+"30b:5": {
+"step": "Kasha"
+},
+"30b:6": {
+"step": "Shakla"
+},
+"100a:1": {
+"step": "Shakla"
+},
+"100a:2": {
+"step": "Shakla"
+},
+"100a:3": {
+"step": "Shakla"
+},
+"100a:4": {
+"step": "Kasha"
+},
+"100a:5": {
+"step": "Teirutz"
+},
+"100a:6": {
+"step": "Shakla"
+},
+"100a:7": {
+"step": "Teirutz"
+},
+"100a:8": {
+"step": "Kasha"
+},
+"100a:9": {
+"step": "Raya"
+},
+"100a:10": {
+"step": "Raya"
+},
+"100a:11": {
+"step": "Machlokes"
+},
+"100a:12": {
+"step": "Maskana"
+},
+"100a:13": {
+"step": "Shakla"
+},
+"100a:14": {
+"step": "Kasha"
+},
+"100a:15": {
+"step": "Shakla"
+},
+"10a:1": {
+"step": "Shakla"
+},
+"10a:2": {
+"step": "Teirutz"
+},
+"10a:3": {
+"step": "Shakla"
+},
+"10a:4": {
+"step": "Kasha"
+},
+"10a:5": {
+"step": "Shakla"
+},
+"10a:6": {
+"step": "Raya"
+},
+"10a:7": {
+"step": "Shakla"
+},
+"10a:8": {
+"step": "Raya"
+},
+"10a:9": {
+"step": "Teirutz"
+},
+"10a:10": {
+"step": "Shakla"
+},
+"10a:11": {
+"step": "Shakla"
+},
+"10a:12": {
+"step": "Shakla"
+},
+"10a:13": {
+"step": "Kasha"
+},
+"28a:1": {
+"step": "Raya"
+},
+"28a:2": {
+"step": "Shakla"
+},
+"28a:3": {
+"step": "Raya"
+},
+"28a:4": {
+"step": "Raya"
+},
+"28a:5": {
+"step": "Shakla"
+},
+"28a:6": {
+"step": "Teirutz"
+},
+"28a:7": {
+"step": "Shakla"
+},
+"28a:8": {
+"step": "Mishnah"
+},
+"28a:9": {
+"step": "Mishnah"
+},
+"28a:10": {
+"step": "Mishnah"
+},
+"28a:11": {
+"step": "Shakla"
+},
+"28a:12": {
+"step": "Shakla"
+},
+"28a:13": {
+"step": "Shakla"
+},
+"28a:14": {
+"step": "Shakla"
+},
+"28a:15": {
+"step": "Raya"
+},
+"28a:16": {
+"step": "Kasha"
+},
+"32b:1": {
+"step": "Shakla"
+},
+"32b:2": {
+"step": "Shakla"
+},
+"32b:3": {
+"step": "Raya"
+},
+"32b:4": {
+"step": "Kasha"
+},
+"32b:5": {
+"step": "Teirutz"
+},
+"32b:6": {
+"step": "Raya"
+},
+"32b:7": {
+"step": "Raya"
+},
+"32b:8": {
+"step": "Kasha"
+},
+"92a:1": {
+"step": "Shakla"
+},
+"92a:2": {
+"step": "Teirutz"
+},
+"92a:3": {
+"step": "Shakla"
+},
+"92a:4": {
+"step": "Shakla"
+},
+"92a:5": {
+"step": "Shakla"
+},
+"92a:6": {
+"step": "Shakla"
+},
+"92a:7": {
+"step": "Shakla"
+},
+"92a:8": {
+"step": "Shakla"
+},
+"92a:9": {
+"step": "Shakla"
+},
+"92a:10": {
+"step": "Shakla"
+},
+"89a:1": {
+"step": "Mishnah"
+},
+"89a:2": {
+"step": "Mishnah"
+},
+"89a:3": {
+"step": "Mishnah"
+},
+"89a:4": {
+"step": "Raya"
+},
+"89a:5": {
+"step": "Shakla"
+},
+"89a:6": {
+"step": "Teirutz"
+},
+"89a:7": {
+"step": "Shakla"
+},
+"89a:8": {
+"step": "Shakla"
+},
+"89a:9": {
+"step": "Raya"
+},
+"89a:10": {
+"step": "Kasha"
+},
+"89a:11": {
+"step": "Teirutz"
+},
+"74b:1": {
+"step": "Maskana"
+},
+"74b:2": {
+"step": "Shakla"
+},
+"74b:3": {
+"step": "Teirutz"
+},
+"74b:4": {
+"step": "Shakla"
+},
+"74b:5": {
+"step": "Teirutz"
+},
+"74b:6": {
+"step": "Kasha"
+},
+"25a:1": {
+"step": "Kasha"
+},
+"25a:2": {
+"step": "Teirutz"
+},
+"25a:3": {
+"step": "Kasha"
+},
+"25a:4": {
+"step": "Teirutz"
+},
+"25a:5": {
+"step": "Raya"
+},
+"25a:6": {
+"step": "Teirutz"
+},
+"25a:7": {
+"step": "Raya"
+},
+"25a:8": {
+"step": "Raya"
+},
+"25a:9": {
+"step": "Teirutz"
+},
+"25a:10": {
+"step": "Machlokes"
+},
+"25a:11": {
+"step": "Machlokes"
+},
+"98a:1": {
+"step": "Maskana"
+},
+"98a:2": {
+"step": "Raya"
+},
+"98a:3": {
+"step": "Kasha"
+},
+"98a:4": {
+"step": "Raya"
+},
+"98a:5": {
+"step": "Shakla"
+},
+"98a:6": {
+"step": "Kasha"
+},
+"98a:7": {
+"step": "Raya"
+},
+"98a:8": {
+"step": "Maskana"
+},
+"98a:9": {
+"step": "Maskana"
+},
+"98a:10": {
+"step": "Mishnah"
+},
+"98a:11": {
+"step": "Mishnah"
+},
+"98a:12": {
+"step": "Mishnah"
+},
+"98a:13": {
+"step": "Mishnah"
+},
+"98a:14": {
+"step": "Kasha"
+},
+"98a:15": {
+"step": "Shakla"
+},
+"110a:1": {
+"step": "Mishnah"
+},
+"110a:2": {
+"step": "Shakla"
+},
+"110a:3": {
+"step": "Teirutz"
+},
+"110a:4": {
+"step": "Mishnah"
+},
+"110a:5": {
+"step": "Shakla"
+},
+"110a:6": {
+"step": "Shakla"
+},
+"110a:7": {
+"step": "Machlokes"
+},
+"110a:8": {
+"step": "Shakla"
+},
+"110a:9": {
+"step": "Shakla"
+},
+"110a:10": {
+"step": "Kasha"
+},
+"110a:11": {
+"step": "Shakla"
+},
+"110a:12": {
+"step": "Shakla"
+},
+"110a:13": {
+"step": "Kasha"
+},
+"110a:14": {
+"step": "Kasha"
+},
+"110a:15": {
+"step": "Shakla"
+},
+"110a:16": {
+"step": "Shakla"
+},
+"110a:17": {
+"step": "Shakla"
+},
+"110a:18": {
+"step": "Kasha"
+},
+"110a:19": {
+"step": "Shakla"
+},
+"110a:20": {
+"step": "Shakla"
+},
+"110a:21": {
+"step": "Mishnah"
+},
+"102a:1": {
+"step": "Teirutz"
+},
+"102a:2": {
+"step": "Shakla"
+},
+"102a:3": {
+"step": "Raya"
+},
+"102a:4": {
+"step": "Teirutz"
+},
+"102a:5": {
+"step": "Kasha"
+},
+"102a:6": {
+"step": "Machlokes"
+},
+"102a:7": {
+"step": "Machlokes"
+},
+"102a:8": {
+"step": "Shakla"
+},
+"102a:9": {
+"step": "Shakla"
+},
+"102a:10": {
+"step": "Shakla"
+},
+"67a:1": {
+"step": "Teirutz"
+},
+"67a:2": {
+"step": "Shakla"
+},
+"67a:3": {
+"step": "Shakla"
+},
+"67a:4": {
+"step": "Shakla"
+},
+"67a:5": {
+"step": "Teirutz"
+},
+"67a:6": {
+"step": "Kasha"
+},
+"67a:7": {
+"step": "Shakla"
+},
+"67a:8": {
+"step": "Shakla"
+},
+"67a:9": {
+"step": "Shakla"
+},
+"67a:10": {
+"step": "Shakla"
+},
+"67a:11": {
+"step": "Mishnah"
+},
+"67a:12": {
+"step": "Raya"
+},
+"67a:13": {
+"step": "Shakla"
+},
+"6a:1": {
+"step": "Maskana"
+},
+"6a:2": {
+"step": "Machlokes"
+},
+"6a:3": {
+"step": "Kasha"
+},
+"6a:4": {
+"step": "Teirutz"
+},
+"6a:5": {
+"step": "Machlokes"
+},
+"6a:6": {
+"step": "Teirutz"
+},
+"6a:7": {
+"step": "Kasha"
+},
+"6a:8": {
+"step": "Shakla"
+},
+"70a:1": {
+"step": "Shakla"
+},
+"70a:2": {
+"step": "Teirutz"
+},
+"70a:3": {
+"step": "Mishnah"
+},
+"70a:4": {
+"step": "Shakla"
+},
+"70a:5": {
+"step": "Raya"
+},
+"70a:6": {
+"step": "Shakla"
+},
+"70a:7": {
+"step": "Mishnah"
+},
+"70a:8": {
+"step": "Mishnah"
+},
+"70a:9": {
+"step": "Mishnah"
+},
+"70a:10": {
+"step": "Mishnah"
+},
+"70a:11": {
+"step": "Kasha"
+},
+"70a:12": {
+"step": "Kasha"
+},
+"70a:13": {
+"step": "Teirutz"
+},
+"69a:1": {
+"step": "Kasha"
+},
+"69a:2": {
+"step": "Kasha"
+},
+"69a:3": {
+"step": "Teirutz"
+},
+"69a:4": {
+"step": "Teirutz"
+},
+"69a:5": {
+"step": "Kasha"
+},
+"69a:6": {
+"step": "Teirutz"
+},
+"69a:7": {
+"step": "Kasha"
+},
+"69a:8": {
+"step": "Raya"
+},
+"69a:9": {
+"step": "Teirutz"
+},
+"69a:10": {
+"step": "Shakla"
+},
+"69a:11": {
+"step": "Machlokes"
+},
+"69a:12": {
+"step": "Kasha"
+},
+"69a:13": {
+"step": "Raya"
+},
+"69a:14": {
+"step": "Shakla"
+},
+"69a:15": {
+"step": "Shakla"
+},
+"69a:16": {
+"step": "Teirutz"
+},
+"69a:17": {
+"step": "Shakla"
+},
+"72b:1": {
+"step": "Teirutz"
+},
+"72b:2": {
+"step": "Shakla"
+},
+"72b:3": {
+"step": "Raya"
+},
+"72b:4": {
+"step": "Shakla"
+},
+"72b:5": {
+"step": "Raya"
+},
+"72b:6": {
+"step": "Shakla"
+},
+"72b:7": {
+"step": "Kasha"
+},
+"72b:8": {
+"step": "Mishnah"
+},
+"72b:9": {
+"step": "Mishnah"
+},
+"72b:10": {
+"step": "Raya"
+},
+"72b:11": {
+"step": "Shakla"
+},
+"72b:12": {
+"step": "Teirutz"
+},
+"72b:13": {
+"step": "Teirutz"
+},
+"72b:14": {
+"step": "Machlokes"
+},
+"47b:1": {
+"step": "Shakla"
+},
+"47b:2": {
+"step": "Teirutz"
+},
+"47b:3": {
+"step": "Shakla"
+},
+"47b:4": {
+"step": "Raya"
+},
+"47b:5": {
+"step": "Shakla"
+},
+"47b:6": {
+"step": "Kasha"
+},
+"47b:7": {
+"step": "Teirutz"
+},
+"47b:8": {
+"step": "Kasha"
+},
+"47b:9": {
+"step": "Teirutz"
+},
+"47b:10": {
+"step": "Shakla"
+},
+"47b:11": {
+"step": "Shakla"
+},
+"38a:1": {
+"step": "Shakla"
+},
+"38a:2": {
+"step": "Shakla"
+},
+"38a:3": {
+"step": "Shakla"
+},
+"38a:4": {
+"step": "Teirutz"
+},
+"38a:5": {
+"step": "Teirutz"
+},
+"38a:6": {
+"step": "Mishnah"
+},
+"38a:7": {
+"step": "Raya"
+},
+"38a:8": {
+"step": "Kasha"
+},
+"38a:9": {
+"step": "Machlokes"
+},
+"38a:10": {
+"step": "Teirutz"
+},
+"38a:11": {
+"step": "Kasha"
+},
+"56a:1": {
+"step": "Shakla"
+},
+"56a:2": {
+"step": "Shakla"
+},
+"56a:3": {
+"step": "Shakla"
+},
+"56a:4": {
+"step": "Shakla"
+},
+"56a:5": {
+"step": "Maskana"
+},
+"56a:6": {
+"step": "Kasha"
+},
+"56a:7": {
+"step": "Raya"
+},
+"56a:8": {
+"step": "Kasha"
+},
+"56a:9": {
+"step": "Teirutz"
+},
+"56a:10": {
+"step": "Shakla"
+},
+"56a:11": {
+"step": "Kasha"
+},
+"56a:12": {
+"step": "Shakla"
+},
+"56a:13": {
+"step": "Teirutz"
+},
+"56a:14": {
+"step": "Teirutz"
+},
+"56a:15": {
+"step": "Kasha"
+},
+"56a:16": {
+"step": "Shakla"
+},
+"56a:17": {
+"step": "Shakla"
+},
+"56a:18": {
+"step": "Kasha"
+},
+"79b:1": {
+"step": "Shakla"
+},
+"79b:2": {
+"step": "Kasha"
+},
+"79b:3": {
+"step": "Shakla"
+},
+"79b:4": {
+"step": "Shakla"
+},
+"79b:5": {
+"step": "Kasha"
+},
+"79b:6": {
+"step": "Teirutz"
+},
+"79b:7": {
+"step": "Shakla"
+},
+"79b:8": {
+"step": "Shakla"
+},
+"79b:9": {
+"step": "Teirutz"
+},
+"79b:10": {
+"step": "Teirutz"
+},
+"79b:11": {
+"step": "Mishnah"
+},
+"79b:12": {
+"step": "Machlokes"
+},
+"79b:13": {
+"step": "Machlokes"
+},
+"79b:14": {
+"step": "Mishnah"
+},
+"79b:15": {
+"step": "Shakla"
+},
+"112a:1": {
+"step": "Shakla"
+},
+"112a:2": {
+"step": "Shakla"
+},
+"112a:3": {
+"step": "Shakla"
+},
+"112a:4": {
+"step": "Shakla"
+},
+"112a:5": {
+"step": "Shakla"
+},
+"112a:6": {
+"step": "Shakla"
+},
+"112a:7": {
+"step": "Shakla"
+},
+"112a:8": {
+"step": "Shakla"
+},
+"112a:9": {
+"step": "Shakla"
+},
+"112a:10": {
+"step": "Shakla"
+},
+"112a:11": {
+"step": "Shakla"
+},
+"112a:12": {
+"step": "Teirutz"
+},
+"112a:13": {
+"step": "Shakla"
+},
+"112a:14": {
+"step": "Shakla"
+},
+"112a:15": {
+"step": "Shakla"
+},
+"112a:16": {
+"step": "Shakla"
+},
+"112a:17": {
+"step": "Teirutz"
+},
+"112a:18": {
+"step": "Shakla"
+},
+"16b:1": {
+"step": "Maskana"
+},
+"16b:2": {
+"step": "Shakla"
+},
+"16b:3": {
+"step": "Raya"
+},
+"16b:4": {
+"step": "Raya"
+},
+"16b:5": {
+"step": "Machlokes"
+},
+"16b:6": {
+"step": "Teirutz"
+},
+"16b:7": {
+"step": "Shakla"
+},
+"16b:8": {
+"step": "Machlokes"
+},
+"16b:9": {
+"step": "Shakla"
+},
+"16b:10": {
+"step": "Shakla"
+},
+"16b:11": {
+"step": "Raya"
+},
+"16b:12": {
+"step": "Shakla"
+},
+"19a:1": {
+"step": "Teirutz"
+},
+"19a:2": {
+"step": "Shakla"
+},
+"19a:3": {
+"step": "Kasha"
+},
+"19a:4": {
+"step": "Shakla"
+},
+"19a:5": {
+"step": "Shakla"
+},
+"19a:6": {
+"step": "Shakla"
+},
+"19a:7": {
+"step": "Shakla"
+},
+"19a:8": {
+"step": "Shakla"
+},
+"19a:9": {
+"step": "Shakla"
+},
+"19a:10": {
+"step": "Shakla"
+},
+"19a:11": {
+"step": "Raya"
+},
+"19a:12": {
+"step": "Shakla"
+},
+"72a:1": {
+"step": "Teirutz"
+},
+"72a:2": {
+"step": "Shakla"
+},
+"72a:3": {
+"step": "Teirutz"
+},
+"72a:4": {
+"step": "Shakla"
+},
+"72a:5": {
+"step": "Shakla"
+},
+"72a:6": {
+"step": "Kasha"
+},
+"72a:7": {
+"step": "Shakla"
+},
+"72a:8": {
+"step": "Raya"
+},
+"72a:9": {
+"step": "Mishnah"
+},
+"72a:10": {
+"step": "Mishnah"
+},
+"72a:11": {
+"step": "Kasha"
+},
+"72a:12": {
+"step": "Kasha"
+},
+"72a:13": {
+"step": "Teirutz"
+},
+"72a:14": {
+"step": "Kasha"
+},
+"72a:15": {
+"step": "Teirutz"
+},
+"72a:16": {
+"step": "Shakla"
+},
+"72a:17": {
+"step": "Raya"
+},
+"72a:18": {
+"step": "Shakla"
+},
+"72a:19": {
+"step": "Raya"
+},
+"87a:1": {
+"step": "Machlokes"
+},
+"87a:2": {
+"step": "Kasha"
+},
+"87a:3": {
+"step": "Teirutz"
+},
+"87a:4": {
+"step": "Teirutz"
+},
+"87a:5": {
+"step": "Machlokes"
+},
+"87a:6": {
+"step": "Shakla"
+},
+"87a:7": {
+"step": "Shakla"
+},
+"87a:8": {
+"step": "Shakla"
+},
+"87a:9": {
+"step": "Shakla"
+},
+"87a:10": {
+"step": "Maskana"
+},
+"87a:11": {
+"step": "Mishnah"
+},
+"87a:12": {
+"step": "Mishnah"
+},
+"87a:13": {
+"step": "Mishnah"
+},
+"87a:14": {
+"step": "Mishnah"
+},
+"87a:15": {
+"step": "Mishnah"
+},
+"87a:16": {
+"step": "Mishnah"
+},
+"2b:1": {
+"step": "Shakla"
+},
+"2b:2": {
+"step": "Raya"
+},
+"2b:3": {
+"step": "Shakla"
+},
+"2b:4": {
+"step": "Raya"
+},
+"2b:5": {
+"step": "Shakla"
+},
+"2b:6": {
+"step": "Raya"
+},
+"2b:7": {
+"step": "Raya"
+},
+"2b:8": {
+"step": "Kasha"
+},
+"2b:9": {
+"step": "Raya"
+},
+"2b:10": {
+"step": "Raya"
+},
+"2b:11": {
+"step": "Raya"
+},
+"2b:12": {
+"step": "Raya"
+},
+"2b:13": {
+"step": "Raya"
+},
+"2b:14": {
+"step": "Teirutz"
+},
+"60b:1": {
+"step": "Shakla"
+},
+"60b:2": {
+"step": "Shakla"
+},
+"60b:3": {
+"step": "Shakla"
+},
+"60b:4": {
+"step": "Shakla"
+},
+"60b:5": {
+"step": "Maskana"
+},
+"60b:6": {
+"step": "Shakla"
+},
+"60b:7": {
+"step": "Kasha"
+},
+"60b:8": {
+"step": "Raya"
+},
+"60b:9": {
+"step": "Maskana"
+},
+"60b:10": {
+"step": "Maskana"
+},
+"60b:11": {
+"step": "Shakla"
+},
+"60b:12": {
+"step": "Kasha"
+},
+"60b:13": {
+"step": "Teirutz"
+},
+"60b:14": {
+"step": "Teirutz"
+},
+"60b:15": {
+"step": "Shakla"
+},
+"93a:1": {
+"step": "Kasha"
+},
+"93a:2": {
+"step": "Raya"
+},
+"93a:3": {
+"step": "Mishnah"
+},
+"93a:4": {
+"step": "Mishnah"
+},
+"93a:5": {
+"step": "Mishnah"
+},
+"93a:6": {
+"step": "Kasha"
+},
+"93a:7": {
+"step": "Teirutz"
+},
+"93a:8": {
+"step": "Kasha"
+},
+"93a:9": {
+"step": "Machlokes"
+},
+"93a:10": {
+"step": "Shakla"
+},
+"93a:11": {
+"step": "Kasha"
+},
+"93a:12": {
+"step": "Teirutz"
+},
+"93a:13": {
+"step": "Shakla"
+},
+"93a:14": {
+"step": "Shakla"
+},
+"93a:15": {
+"step": "Shakla"
+},
+"93a:16": {
+"step": "Machlokes"
+},
+"93a:17": {
+"step": "Maskana"
+},
+"21b:1": {
+"step": "Shakla"
+},
+"21b:2": {
+"step": "Shakla"
+},
+"21b:3": {
+"step": "Kasha"
+},
+"21b:4": {
+"step": "Shakla"
+},
+"21b:5": {
+"step": "Shakla"
+},
+"21b:6": {
+"step": "Machlokes"
+},
+"21b:7": {
+"step": "Machlokes"
+},
+"21b:8": {
+"step": "Kasha"
+},
+"21b:9": {
+"step": "Shakla"
+},
+"21b:10": {
+"step": "Kasha"
+},
+"21b:11": {
+"step": "Teirutz"
+},
+"7a:1": {
+"step": "Kasha"
+},
+"7a:2": {
+"step": "Shakla"
+},
+"7a:3": {
+"step": "Raya"
+},
+"7a:4": {
+"step": "Raya"
+},
+"7a:5": {
+"step": "Teirutz"
+},
+"7a:6": {
+"step": "Teirutz"
+},
+"7a:7": {
+"step": "Raya"
+},
+"7a:8": {
+"step": "Shakla"
+},
+"7a:9": {
+"step": "Raya"
+},
+"7a:10": {
+"step": "Raya"
+},
+"7a:11": {
+"step": "Maskana"
+},
+"7a:12": {
+"step": "Shakla"
+},
+"7a:13": {
+"step": "Kasha"
+},
+"7a:14": {
+"step": "Shakla"
+},
+"7a:15": {
+"step": "Kasha"
+},
+"7a:16": {
+"step": "Teirutz"
+},
+"4b:1": {
+"step": "Teirutz"
+},
+"4b:2": {
+"step": "Shakla"
+},
+"4b:3": {
+"step": "Shakla"
+},
+"4b:4": {
+"step": "Teirutz"
+},
+"4b:5": {
+"step": "Teirutz"
+},
+"4b:6": {
+"step": "Kasha"
+},
+"4b:7": {
+"step": "Teirutz"
+},
+"4b:8": {
+"step": "Shakla"
+},
+"4b:9": {
+"step": "Shakla"
+},
+"4b:10": {
+"step": "Shakla"
+},
+"4b:11": {
+"step": "Kasha"
+},
+"4b:12": {
+"step": "Teirutz"
+},
+"97a:1": {
+"step": "Maskana"
+},
+"97a:2": {
+"step": "Shakla"
+},
+"97a:3": {
+"step": "Raya"
+},
+"97a:4": {
+"step": "Shakla"
+},
+"97a:5": {
+"step": "Shakla"
+},
+"97a:6": {
+"step": "Kasha"
+},
+"97a:7": {
+"step": "Shakla"
+},
+"97a:8": {
+"step": "Teirutz"
+},
+"97a:9": {
+"step": "Shakla"
+},
+"97a:10": {
+"step": "Shakla"
+},
+"97a:11": {
+"step": "Raya"
+},
+"97a:12": {
+"step": "Raya"
+},
+"97a:13": {
+"step": "Teirutz"
+},
+"97a:14": {
+"step": "Kasha"
+},
+"97a:15": {
+"step": "Maskana"
+},
+"97a:16": {
+"step": "Mishnah"
+},
+"97a:17": {
+"step": "Mishnah"
+},
+"97a:18": {
+"step": "Kasha"
+},
+"12b:1": {
+"step": "Teirutz"
+},
+"12b:2": {
+"step": "Teirutz"
+},
+"12b:3": {
+"step": "Kasha"
+},
+"12b:4": {
+"step": "Teirutz"
+},
+"12b:5": {
+"step": "Mishnah"
+},
+"12b:6": {
+"step": "Machlokes"
+},
+"12b:7": {
+"step": "Shakla"
+},
+"12b:8": {
+"step": "Machlokes"
+},
+"12b:9": {
+"step": "Machlokes"
+},
+"12b:10": {
+"step": "Teirutz"
+},
+"12b:11": {
+"step": "Teirutz"
+},
+"12b:12": {
+"step": "Raya"
+},
+"23b:1": {
+"step": "Mishnah"
+},
+"23b:2": {
+"step": "Shakla"
+},
+"23b:3": {
+"step": "Shakla"
+},
+"23b:4": {
+"step": "Shakla"
+},
+"23b:5": {
+"step": "Shakla"
+},
+"23b:6": {
+"step": "Teirutz"
+},
+"23b:7": {
+"step": "Kasha"
+},
+"23b:8": {
+"step": "Shakla"
+},
+"23b:9": {
+"step": "Kasha"
+},
+"23b:10": {
+"step": "Shakla"
+},
+"23b:11": {
+"step": "Kasha"
+},
+"23b:12": {
+"step": "Shakla"
+},
+"23b:13": {
+"step": "Mishnah"
+},
+"23b:14": {
+"step": "Shakla"
+},
+"23b:15": {
+"step": "Shakla"
+},
+"93b:1": {
+"step": "Shakla"
+},
+"93b:2": {
+"step": "Machlokes"
+},
+"93b:3": {
+"step": "Kasha"
+},
+"93b:4": {
+"step": "Shakla"
+},
+"93b:5": {
+"step": "Kasha"
+},
+"93b:6": {
+"step": "Teirutz"
+},
+"93b:7": {
+"step": "Kasha"
+},
+"93b:8": {
+"step": "Kasha"
+},
+"93b:9": {
+"step": "Teirutz"
+},
+"93b:10": {
+"step": "Mishnah"
+},
+"93b:11": {
+"step": "Mishnah"
+},
+"93b:12": {
+"step": "Kasha"
+},
+"84b:1": {
+"step": "Kasha"
+},
+"84b:2": {
+"step": "Machlokes"
+},
+"84b:3": {
+"step": "Shakla"
+},
+"84b:4": {
+"step": "Machlokes"
+},
+"84b:5": {
+"step": "Teirutz"
+},
+"84b:6": {
+"step": "Teirutz"
+},
+"84b:7": {
+"step": "Teirutz"
+},
+"84b:8": {
+"step": "Teirutz"
+},
+"84b:9": {
+"step": "Shakla"
+},
+"84b:10": {
+"step": "Kasha"
+},
+"84b:11": {
+"step": "Shakla"
+},
+"84b:12": {
+"step": "Shakla"
+},
+"44a:1": {
+"step": "Teirutz"
+},
+"44a:2": {
+"step": "Kasha"
+},
+"44a:3": {
+"step": "Teirutz"
+},
+"44a:4": {
+"step": "Shakla"
+},
+"44a:5": {
+"step": "Shakla"
+},
+"44a:6": {
+"step": "Shakla"
+},
+"44a:7": {
+"step": "Shakla"
+},
+"44a:8": {
+"step": "Shakla"
+},
+"44a:9": {
+"step": "Kasha"
+},
+"44a:10": {
+"step": "Maskana"
+},
+"44a:11": {
+"step": "Mishnah"
+},
+"44a:12": {
+"step": "Mishnah"
+},
+"44a:13": {
+"step": "Mishnah"
+},
+"55b:1": {
+"step": "Raya"
+},
+"55b:2": {
+"step": "Kasha"
+},
+"55b:3": {
+"step": "Shakla"
+},
+"55b:4": {
+"step": "Shakla"
+},
+"55b:5": {
+"step": "Shakla"
+},
+"103a:1": {
+"step": "Raya"
+},
+"103a:2": {
+"step": "Shakla"
+},
+"103a:3": {
+"step": "Machlokes"
+},
+"103a:4": {
+"step": "Machlokes"
+},
+"103a:5": {
+"step": "Shakla"
+},
+"103a:6": {
+"step": "Shakla"
+},
+"103a:7": {
+"step": "Shakla"
+},
+"103a:8": {
+"step": "Mishnah"
+},
+"103a:9": {
+"step": "Mishnah"
+},
+"103a:10": {
+"step": "Mishnah"
+},
+"103a:11": {
+"step": "Shakla"
+},
+"103a:12": {
+"step": "Shakla"
+},
+"103a:13": {
+"step": "Shakla"
+},
+"103a:14": {
+"step": "Shakla"
+},
+"103a:15": {
+"step": "Teirutz"
+},
+"103a:16": {
+"step": "Shakla"
+},
+"103a:17": {
+"step": "Raya"
+},
+"103a:18": {
+"step": "Kasha"
+},
+"103a:19": {
+"step": "Mishnah"
+},
+"103a:20": {
+"step": "Shakla"
+},
+"103a:21": {
+"step": "Raya"
+},
+"103a:22": {
+"step": "Raya"
+},
+"103a:23": {
+"step": "Raya"
+},
+"103a:24": {
+"step": "Raya"
+},
+"103a:25": {
+"step": "Shakla"
+},
+"103a:26": {
+"step": "Kasha"
+},
+"103a:27": {
+"step": "Raya"
+},
+"103a:28": {
+"step": "Teirutz"
+},
+"103a:29": {
+"step": "Kasha"
+},
+"103a:30": {
+"step": "Shakla"
+},
+"103a:31": {
+"step": "Shakla"
+},
+"103a:32": {
+"step": "Teirutz"
+},
+"103a:33": {
+"step": "Shakla"
+},
+"17b:1": {
+"step": "Teirutz"
+},
+"17b:2": {
+"step": "Teirutz"
+},
+"17b:3": {
+"step": "Shakla"
+},
+"17b:4": {
+"step": "Shakla"
+},
+"17b:5": {
+"step": "Kasha"
+},
+"17b:6": {
+"step": "Teirutz"
+},
+"17b:7": {
+"step": "Shakla"
+},
+"17b:8": {
+"step": "Shakla"
+},
+"17b:9": {
+"step": "Shakla"
+},
+"17b:10": {
+"step": "Teirutz"
+},
+"17b:11": {
+"step": "Shakla"
+},
+"17b:12": {
+"step": "Shakla"
+},
+"17b:13": {
+"step": "Mishnah"
+},
+"17b:14": {
+"step": "Shakla"
+},
+"17b:15": {
+"step": "Teirutz"
+},
+"17b:16": {
+"step": "Teirutz"
+},
+"53a:1": {
+"step": "Shakla"
+},
+"53a:2": {
+"step": "Teirutz"
+},
+"53a:3": {
+"step": "Shakla"
+},
+"53a:4": {
+"step": "Shakla"
+},
+"53a:5": {
+"step": "Kasha"
+},
+"53a:6": {
+"step": "Teirutz"
+},
+"53a:7": {
+"step": "Shakla"
+},
+"53a:8": {
+"step": "Teirutz"
+},
+"53a:9": {
+"step": "Kasha"
+},
+"53a:10": {
+"step": "Kasha"
+},
+"53a:11": {
+"step": "Teirutz"
+},
+"53a:12": {
+"step": "Teirutz"
+},
+"53a:13": {
+"step": "Shakla"
+},
+"53a:14": {
+"step": "Teirutz"
+},
+"53a:15": {
+"step": "Shakla"
+},
+"60a:1": {
+"step": "Shakla"
+},
+"60a:2": {
+"step": "Shakla"
+},
+"60a:3": {
+"step": "Shakla"
+},
+"60a:4": {
+"step": "Machlokes"
+},
+"60a:5": {
+"step": "Shakla"
+},
+"60a:6": {
+"step": "Shakla"
+},
+"60a:7": {
+"step": "Shakla"
+},
+"60a:8": {
+"step": "Teirutz"
+},
+"60a:9": {
+"step": "Shakla"
+},
+"60a:10": {
+"step": "Maskana"
+},
+"60a:11": {
+"step": "Teirutz"
+},
+"60a:12": {
+"step": "Shakla"
+},
+"60a:13": {
+"step": "Shakla"
+},
+"60a:14": {
+"step": "Machlokes"
+},
+"2a:1": {
+"step": "Mishnah"
+},
+"2a:2": {
+"step": "Shakla"
+},
+"2a:3": {
+"step": "Shakla"
+},
+"2a:4": {
+"step": "Shakla"
+},
+"2a:5": {
+"step": "Shakla"
+},
+"2a:6": {
+"step": "Shakla"
+},
+"2a:7": {
+"step": "Shakla"
+},
+"2a:8": {
+"step": "Shakla"
+},
+"2a:9": {
+"step": "Shakla"
+},
+"2a:10": {
+"step": "Shakla"
+},
+"2a:11": {
+"step": "Teirutz"
+},
+"26b:1": {
+"step": "Kasha"
+},
+"26b:2": {
+"step": "Shakla"
+},
+"26b:3": {
+"step": "Kasha"
+},
+"26b:4": {
+"step": "Machlokes"
+},
+"26b:5": {
+"step": "Shakla"
+},
+"26b:6": {
+"step": "Mishnah"
+},
+"26b:7": {
+"step": "Shakla"
+},
+"26b:8": {
+"step": "Kasha"
+},
+"26b:9": {
+"step": "Shakla"
+},
+"7b:1": {
+"step": "Kasha"
+},
+"7b:2": {
+"step": "Teirutz"
+},
+"7b:3": {
+"step": "Raya"
+},
+"7b:4": {
+"step": "Shakla"
+},
+"7b:5": {
+"step": "Teirutz"
+},
+"7b:6": {
+"step": "Shakla"
+},
+"7b:7": {
+"step": "Shakla"
+},
+"7b:8": {
+"step": "Shakla"
+},
+"7b:9": {
+"step": "Teirutz"
+},
+"7b:10": {
+"step": "Shakla"
+},
+"7b:11": {
+"step": "Shakla"
+},
+"7b:12": {
+"step": "Shakla"
+},
+"95a:1": {
+"step": "Teirutz"
+},
+"95a:2": {
+"step": "Shakla"
+},
+"95a:3": {
+"step": "Mishnah"
+},
+"95a:4": {
+"step": "Kasha"
+},
+"95a:5": {
+"step": "Kasha"
+},
+"95a:6": {
+"step": "Teirutz"
+},
+"95a:7": {
+"step": "Shakla"
+},
+"95a:8": {
+"step": "Shakla"
+},
+"95a:9": {
+"step": "Kasha"
+},
+"95a:10": {
+"step": "Teirutz"
+},
+"95a:11": {
+"step": "Teirutz"
+},
+"95a:12": {
+"step": "Shakla"
+},
+"95a:13": {
+"step": "Raya"
+},
+"95a:14": {
+"step": "Teirutz"
+},
+"95a:15": {
+"step": "Teirutz"
+},
+"95a:16": {
+"step": "Kasha"
+},
+"95a:17": {
+"step": "Shakla"
+},
+"95a:18": {
+"step": "Kasha"
+},
+"4a:1": {
+"step": "Shakla"
+},
+"4a:2": {
+"step": "Shakla"
+},
+"4a:3": {
+"step": "Shakla"
+},
+"4a:4": {
+"step": "Shakla"
+},
+"4a:5": {
+"step": "Raya"
+},
+"4a:6": {
+"step": "Shakla"
+},
+"4a:7": {
+"step": "Raya"
+},
+"4a:8": {
+"step": "Teirutz"
+},
+"4a:9": {
+"step": "Kasha"
+},
+"4a:10": {
+"step": "Kasha"
+},
+"12a:1": {
+"step": "Machlokes"
+},
+"12a:2": {
+"step": "Shakla"
+},
+"12a:3": {
+"step": "Shakla"
+},
+"12a:4": {
+"step": "Shakla"
+},
+"12a:5": {
+"step": "Shakla"
+},
+"12a:6": {
+"step": "Shakla"
+},
+"12a:7": {
+"step": "Mishnah"
+},
+"12a:8": {
+"step": "Shakla"
+},
+"12a:9": {
+"step": "Shakla"
+},
+"12a:10": {
+"step": "Shakla"
+},
+"12a:11": {
+"step": "Kasha"
+},
+"12a:12": {
+"step": "Shakla"
+},
+"12a:13": {
+"step": "Shakla"
+},
+"12a:14": {
+"step": "Mishnah"
+},
+"12a:15": {
+"step": "Kasha"
+},
+"12a:16": {
+"step": "Teirutz"
+},
+"50a:1": {
+"step": "Maskana"
+},
+"50a:2": {
+"step": "Raya"
+},
+"50a:3": {
+"step": "Shakla"
+},
+"50a:4": {
+"step": "Kasha"
+},
+"50a:5": {
+"step": "Shakla"
+},
+"50a:6": {
+"step": "Shakla"
+},
+"50a:7": {
+"step": "Teirutz"
+},
+"50a:8": {
+"step": "Shakla"
+},
+"50a:9": {
+"step": "Shakla"
+},
+"50a:10": {
+"step": "Teirutz"
+},
+"50a:11": {
+"step": "Shakla"
+},
+"50a:12": {
+"step": "Teirutz"
+},
+"50a:13": {
+"step": "Shakla"
+},
+"50a:14": {
+"step": "Teirutz"
+},
+"50a:15": {
+"step": "Shakla"
+},
+"19b:1": {
+"step": "Shakla"
+},
+"19b:2": {
+"step": "Shakla"
+},
+"19b:3": {
+"step": "Shakla"
+},
+"19b:4": {
+"step": "Shakla"
+},
+"19b:5": {
+"step": "Shakla"
+},
+"19b:6": {
+"step": "Kasha"
+},
+"19b:7": {
+"step": "Shakla"
+},
+"19b:8": {
+"step": "Shakla"
+},
+"19b:9": {
+"step": "Shakla"
+},
+"19b:10": {
+"step": "Kasha"
+},
+"19b:11": {
+"step": "Kasha"
+},
+"44b:1": {
+"step": "Raya"
+},
+"44b:2": {
+"step": "Shakla"
+},
+"44b:3": {
+"step": "Kasha"
+},
+"44b:4": {
+"step": "Machlokes"
+},
+"44b:5": {
+"step": "Kasha"
+},
+"44b:6": {
+"step": "Shakla"
+},
+"44b:7": {
+"step": "Machlokes"
+},
+"44b:8": {
+"step": "Raya"
+},
+"44b:9": {
+"step": "Shakla"
+},
+"44b:10": {
+"step": "Kasha"
+},
+"44b:11": {
+"step": "Teirutz"
+},
+"44b:12": {
+"step": "Shakla"
+},
+"107b:1": {
+"step": "Shakla"
+},
+"107b:2": {
+"step": "Kasha"
+},
+"107b:3": {
+"step": "Raya"
+},
+"107b:4": {
+"step": "Teirutz"
+},
+"107b:5": {
+"step": "Kasha"
+},
+"107b:6": {
+"step": "Shakla"
+},
+"107b:7": {
+"step": "Kasha"
+},
+"107b:8": {
+"step": "Teirutz"
+},
+"107b:9": {
+"step": "Shakla"
+},
+"107b:10": {
+"step": "Shakla"
+},
+"107b:11": {
+"step": "Shakla"
+},
+"107b:12": {
+"step": "Maskana"
+},
+"107b:13": {
+"step": "Maskana"
+},
+"107b:14": {
+"step": "Shakla"
+},
+"107b:15": {
+"step": "Mishnah"
+},
+"107b:16": {
+"step": "Mishnah"
+},
+"107b:17": {
+"step": "Shakla"
+},
+"96a:1": {
+"step": "Raya"
+},
+"96a:2": {
+"step": "Raya"
+},
+"96a:3": {
+"step": "Shakla"
+},
+"96a:4": {
+"step": "Shakla"
+},
+"96a:5": {
+"step": "Shakla"
+},
+"96a:6": {
+"step": "Shakla"
+},
+"96a:7": {
+"step": "Shakla"
+},
+"96a:8": {
+"step": "Raya"
+},
+"96a:9": {
+"step": "Shakla"
+},
+"96a:10": {
+"step": "Kasha"
+},
+"96a:11": {
+"step": "Raya"
+},
+"96a:12": {
+"step": "Shakla"
+},
+"96a:13": {
+"step": "Shakla"
+},
+"96a:14": {
+"step": "Teirutz"
+},
+"96a:15": {
+"step": "Shakla"
+},
+"96a:16": {
+"step": "Kasha"
+},
+"11b:1": {
+"step": "Mishnah"
+},
+"11b:2": {
+"step": "Mishnah"
+},
+"11b:3": {
+"step": "Teirutz"
+},
+"11b:4": {
+"step": "Machlokes"
+},
+"11b:5": {
+"step": "Kasha"
+},
+"11b:6": {
+"step": "Teirutz"
+},
+"11b:7": {
+"step": "Machlokes"
+},
+"11b:8": {
+"step": "Shakla"
+},
+"11b:9": {
+"step": "Kasha"
+},
+"11b:10": {
+"step": "Teirutz"
+},
+"11b:11": {
+"step": "Raya"
+},
+"11b:12": {
+"step": "Shakla"
+},
+"11b:13": {
+"step": "Teirutz"
+},
+"11b:14": {
+"step": "Shakla"
+},
+"11b:15": {
+"step": "Shakla"
+},
+"11b:16": {
+"step": "Shakla"
+},
+"57a:1": {
+"step": "Maskana"
+},
+"57a:2": {
+"step": "Maskana"
+},
+"57a:3": {
+"step": "Machlokes"
+},
+"57a:4": {
+"step": "Machlokes"
+},
+"57a:5": {
+"step": "Machlokes"
+},
+"57a:6": {
+"step": "Machlokes"
+},
+"57a:7": {
+"step": "Shakla"
+},
+"57a:8": {
+"step": "Kasha"
+},
+"57a:9": {
+"step": "Machlokes"
+},
+"57a:10": {
+"step": "Mishnah"
+},
+"57a:11": {
+"step": "Mishnah"
+},
+"57a:12": {
+"step": "Mishnah"
+},
+"57a:13": {
+"step": "Mishnah"
+},
+"29b:1": {
+"step": "Shakla"
+},
+"29b:2": {
+"step": "Kasha"
+},
+"29b:3": {
+"step": "Shakla"
+},
+"29b:4": {
+"step": "Shakla"
+},
+"29b:5": {
+"step": "Shakla"
+},
+"29b:6": {
+"step": "Shakla"
+},
+"29b:7": {
+"step": "Shakla"
+},
+"29b:8": {
+"step": "Shakla"
+},
+"29b:9": {
+"step": "Machlokes"
+},
+"29b:10": {
+"step": "Teirutz"
+},
+"104a:1": {
+"step": "Shakla"
+},
+"104a:2": {
+"step": "Shakla"
+},
+"104a:3": {
+"step": "Shakla"
+},
+"104a:4": {
+"step": "Shakla"
+},
+"104a:5": {
+"step": "Shakla"
+},
+"104a:6": {
+"step": "Teirutz"
+},
+"104a:7": {
+"step": "Kasha"
+},
+"104a:8": {
+"step": "Shakla"
+},
+"104a:9": {
+"step": "Mishnah"
+},
+"104a:10": {
+"step": "Mishnah"
+},
+"104a:11": {
+"step": "Mishnah"
+},
+"104a:12": {
+"step": "Kasha"
+},
+"104a:13": {
+"step": "Teirutz"
+},
+"104a:14": {
+"step": "Kasha"
+},
+"104a:15": {
+"step": "Kasha"
+},
+"104a:16": {
+"step": "Teirutz"
+},
+"104a:17": {
+"step": "Machlokes"
+},
+"104a:18": {
+"step": "Kasha"
+},
+"104a:19": {
+"step": "Teirutz"
+},
+"104a:20": {
+"step": "Kasha"
+},
+"104a:21": {
+"step": "Shakla"
+},
+"104a:22": {
+"step": "Shakla"
+},
+"87b:1": {
+"step": "Mishnah"
+},
+"87b:2": {
+"step": "Shakla"
+},
+"87b:3": {
+"step": "Kasha"
+},
+"87b:4": {
+"step": "Teirutz"
+},
+"87b:5": {
+"step": "Shakla"
+},
+"87b:6": {
+"step": "Raya"
+},
+"87b:7": {
+"step": "Teirutz"
+},
+"87b:8": {
+"step": "Shakla"
+},
+"87b:9": {
+"step": "Shakla"
+},
+"87b:10": {
+"step": "Shakla"
+},
+"87b:11": {
+"step": "Kasha"
+},
+"87b:12": {
+"step": "Shakla"
+},
+"87b:13": {
+"step": "Kasha"
+},
+"87b:14": {
+"step": "Teirutz"
+},
+"87b:15": {
+"step": "Shakla"
+},
+"71a:1": {
+"step": "Maskana"
+},
+"71a:2": {
+"step": "Shakla"
+},
+"71a:3": {
+"step": "Shakla"
+},
+"71a:4": {
+"step": "Machlokes"
+},
+"71a:5": {
+"step": "Machlokes"
+},
+"71a:6": {
+"step": "Kasha"
+},
+"71a:7": {
+"step": "Teirutz"
+},
+"71a:8": {
+"step": "Kasha"
+},
+"71a:9": {
+"step": "Kasha"
+},
+"71a:10": {
+"step": "Kasha"
+},
+"71a:11": {
+"step": "Kasha"
+},
+"71a:12": {
+"step": "Shakla"
+},
+"71a:13": {
+"step": "Kasha"
+},
+"22a:1": {
+"step": "Teirutz"
+},
+"22a:2": {
+"step": "Raya"
+},
+"22a:3": {
+"step": "Shakla"
+},
+"22a:4": {
+"step": "Teirutz"
+},
+"22a:5": {
+"step": "Mishnah"
+},
+"22a:6": {
+"step": "Raya"
+},
+"22a:7": {
+"step": "Kasha"
+},
+"22a:8": {
+"step": "Shakla"
+},
+"22a:9": {
+"step": "Shakla"
+},
+"22a:10": {
+"step": "Raya"
+},
+"22a:11": {
+"step": "Kasha"
+},
+"62b:1": {
+"step": "Kasha"
+},
+"62b:2": {
+"step": "Shakla"
+},
+"62b:3": {
+"step": "Maskana"
+},
+"62b:4": {
+"step": "Shakla"
+},
+"62b:5": {
+"step": "Shakla"
+},
+"62b:6": {
+"step": "Shakla"
+},
+"62b:7": {
+"step": "Shakla"
+},
+"62b:8": {
+"step": "Shakla"
+},
+"62b:9": {
+"step": "Raya"
+},
+"62b:10": {
+"step": "Shakla"
+},
+"62b:11": {
+"step": "Shakla"
+},
+"62b:12": {
+"step": "Shakla"
+},
+"62b:13": {
+"step": "Shakla"
+},
+"62b:14": {
+"step": "Shakla"
+},
+"62b:15": {
+"step": "Teirutz"
+},
+"41b:1": {
+"step": "Shakla"
+},
+"41b:2": {
+"step": "Kasha"
+},
+"41b:3": {
+"step": "Kasha"
+},
+"41b:4": {
+"step": "Kasha"
+},
+"41b:5": {
+"step": "Kasha"
+},
+"41b:6": {
+"step": "Shakla"
+},
+"41b:7": {
+"step": "Shakla"
+},
+"41b:8": {
+"step": "Shakla"
+},
+"41b:9": {
+"step": "Shakla"
+},
+"41b:10": {
+"step": "Shakla"
+},
+"41b:11": {
+"step": "Mishnah"
+},
+"41b:12": {
+"step": "Mishnah"
+},
+"101b:1": {
+"step": "Maskana"
+},
+"101b:2": {
+"step": "Shakla"
+},
+"101b:3": {
+"step": "Teirutz"
+},
+"101b:4": {
+"step": "Shakla"
+},
+"101b:5": {
+"step": "Shakla"
+},
+"101b:6": {
+"step": "Machlokes"
+},
+"101b:7": {
+"step": "Kasha"
+},
+"101b:8": {
+"step": "Teirutz"
+},
+"101b:9": {
+"step": "Teirutz"
+},
+"101b:10": {
+"step": "Kasha"
+},
+"101b:11": {
+"step": "Teirutz"
+},
+"101b:12": {
+"step": "Maskana"
+},
+"101b:13": {
+"step": "Mishnah"
+},
+"101b:14": {
+"step": "Mishnah"
+},
+"101b:15": {
+"step": "Mishnah"
+},
+"101b:16": {
+"step": "Mishnah"
+},
+"101b:17": {
+"step": "Mishnah"
+},
+"101b:18": {
+"step": "Machlokes"
+},
+"101b:19": {
+"step": "Shakla"
+},
+"101b:20": {
+"step": "Teirutz"
+},
+"101b:21": {
+"step": "Kasha"
+},
+"82a:1": {
+"step": "Raya"
+},
+"82a:2": {
+"step": "Shakla"
+},
+"82a:3": {
+"step": "Shakla"
+},
+"82a:4": {
+"step": "Raya"
+},
+"82a:5": {
+"step": "Shakla"
+},
+"82a:6": {
+"step": "Teirutz"
+},
+"82a:7": {
+"step": "Teirutz"
+},
+"82a:8": {
+"step": "Teirutz"
+},
+"82a:9": {
+"step": "Kasha"
+},
+"82a:10": {
+"step": "Shakla"
+},
+"82a:11": {
+"step": "Shakla"
+},
+"82a:12": {
+"step": "Teirutz"
+},
+"82a:13": {
+"step": "Shakla"
+},
+"82a:14": {
+"step": "Kasha"
+},
+"56b:1": {
+"step": "Kasha"
+},
+"56b:2": {
+"step": "Shakla"
+},
+"56b:3": {
+"step": "Kasha"
+},
+"56b:4": {
+"step": "Mishnah"
+},
+"56b:5": {
+"step": "Teirutz"
+},
+"56b:6": {
+"step": "Shakla"
+},
+"56b:7": {
+"step": "Shakla"
+},
+"56b:8": {
+"step": "Shakla"
+},
+"56b:9": {
+"step": "Kasha"
+},
+"56b:10": {
+"step": "Teirutz"
+},
+"56b:11": {
+"step": "Teirutz"
+},
+"56b:12": {
+"step": "Shakla"
+},
+"47a:1": {
+"step": "Shakla"
+},
+"47a:2": {
+"step": "Raya"
+},
+"47a:3": {
+"step": "Raya"
+},
+"47a:4": {
+"step": "Kasha"
+},
+"47a:5": {
+"step": "Raya"
+},
+"47a:6": {
+"step": "Raya"
+},
+"47a:7": {
+"step": "Raya"
+},
+"47a:8": {
+"step": "Machlokes"
+},
+"47a:9": {
+"step": "Machlokes"
+},
+"47a:10": {
+"step": "Raya"
+},
+"47a:11": {
+"step": "Machlokes"
+},
+"26a:1": {
+"step": "Raya"
+},
+"26a:2": {
+"step": "Shakla"
+},
+"26a:3": {
+"step": "Shakla"
+},
+"26a:4": {
+"step": "Teirutz"
+},
+"26a:5": {
+"step": "Teirutz"
+},
+"26a:6": {
+"step": "Kasha"
+},
+"26a:7": {
+"step": "Teirutz"
+},
+"26a:8": {
+"step": "Kasha"
+},
+"26a:9": {
+"step": "Shakla"
+},
+"26a:10": {
+"step": "Machlokes"
+},
+"5a:1": {
+"step": "Teirutz"
+},
+"5a:2": {
+"step": "Kasha"
+},
+"5a:3": {
+"step": "Shakla"
+},
+"5a:4": {
+"step": "Shakla"
+},
+"5a:5": {
+"step": "Shakla"
+},
+"5a:6": {
+"step": "Shakla"
+},
+"5a:7": {
+"step": "Shakla"
+},
+"5a:8": {
+"step": "Kasha"
+},
+"5a:9": {
+"step": "Shakla"
+},
+"5a:10": {
+"step": "Shakla"
+},
+"5a:11": {
+"step": "Shakla"
+},
+"5a:12": {
+"step": "Kasha"
+},
+"5a:13": {
+"step": "Raya"
+},
+"5a:14": {
+"step": "Shakla"
+},
+"13a:1": {
+"step": "Maskana"
+},
+"13a:2": {
+"step": "Mishnah"
+},
+"13a:3": {
+"step": "Shakla"
+},
+"13a:4": {
+"step": "Shakla"
+},
+"13a:5": {
+"step": "Kasha"
+},
+"13a:6": {
+"step": "Teirutz"
+},
+"13a:7": {
+"step": "Shakla"
+},
+"13a:8": {
+"step": "Kasha"
+},
+"13a:9": {
+"step": "Teirutz"
+},
+"13a:10": {
+"step": "Mishnah"
+},
+"13a:11": {
+"step": "Mishnah"
+},
+"13a:12": {
+"step": "Teirutz"
+},
+"13a:13": {
+"step": "Kasha"
+},
+"13a:14": {
+"step": "Teirutz"
+},
+"13a:15": {
+"step": "Teirutz"
+},
+"13a:16": {
+"step": "Kasha"
+},
+"13a:17": {
+"step": "Shakla"
+},
+"13a:18": {
+"step": "Kasha"
+},
+"33a:1": {
+"step": "Shakla"
+},
+"33a:2": {
+"step": "Kasha"
+},
+"33a:3": {
+"step": "Raya"
+},
+"33a:4": {
+"step": "Shakla"
+},
+"33a:5": {
+"step": "Kasha"
+},
+"33a:6": {
+"step": "Shakla"
+},
+"33a:7": {
+"step": "Kasha"
+},
+"33a:8": {
+"step": "Raya"
+},
+"33a:9": {
+"step": "Raya"
+},
+"33a:10": {
+"step": "Kasha"
+},
+"90a:1": {
+"step": "Maskana"
+},
+"90a:2": {
+"step": "Mishnah"
+},
+"90a:3": {
+"step": "Shakla"
+},
+"90a:4": {
+"step": "Kasha"
+},
+"90a:5": {
+"step": "Kasha"
+},
+"90a:6": {
+"step": "Shakla"
+},
+"90a:7": {
+"step": "Shakla"
+},
+"90a:8": {
+"step": "Mishnah"
+},
+"90a:9": {
+"step": "Mishnah"
+},
+"90a:10": {
+"step": "Shakla"
+},
+"90a:11": {
+"step": "Shakla"
+},
+"90a:12": {
+"step": "Shakla"
+},
+"90a:13": {
+"step": "Shakla"
+},
+"90a:14": {
+"step": "Maskana"
+},
+"90a:15": {
+"step": "Teirutz"
+},
+"24a:1": {
+"step": "Maskana"
+},
+"24a:2": {
+"step": "Shakla"
+},
+"24a:3": {
+"step": "Shakla"
+},
+"24a:4": {
+"step": "Teirutz"
+},
+"24a:5": {
+"step": "Shakla"
+},
+"24a:6": {
+"step": "Machlokes"
+},
+"24a:7": {
+"step": "Shakla"
+},
+"24a:8": {
+"step": "Kasha"
+},
+"24a:9": {
+"step": "Shakla"
+},
+"24a:10": {
+"step": "Kasha"
+},
+"15a:1": {
+"step": "Shakla"
+},
+"15a:2": {
+"step": "Shakla"
+},
+"15a:3": {
+"step": "Shakla"
+},
+"15a:4": {
+"step": "Shakla"
+},
+"15a:5": {
+"step": "Teirutz"
+},
+"15a:6": {
+"step": "Teirutz"
+},
+"15a:7": {
+"step": "Kasha"
+},
+"15a:8": {
+"step": "Shakla"
+},
+"15a:9": {
+"step": "Raya"
+},
+"15a:10": {
+"step": "Raya"
+},
+"15a:11": {
+"step": "Raya"
+},
+"15a:12": {
+"step": "Raya"
+},
+"15a:13": {
+"step": "Raya"
+},
+"15a:14": {
+"step": "Shakla"
+},
+"15a:15": {
+"step": "Maskana"
+},
+"15a:16": {
+"step": "Machlokes"
+},
+"15a:17": {
+"step": "Kasha"
+},
+"77b:1": {
+"step": "Shakla"
+},
+"77b:2": {
+"step": "Shakla"
+},
+"77b:3": {
+"step": "Shakla"
+},
+"77b:4": {
+"step": "Shakla"
+},
+"77b:5": {
+"step": "Shakla"
+},
+"77b:6": {
+"step": "Shakla"
+},
+"77b:7": {
+"step": "Shakla"
+},
+"77b:8": {
+"step": "Shakla"
+},
+"77b:9": {
+"step": "Kasha"
+},
+"77b:10": {
+"step": "Shakla"
+},
+"77b:11": {
+"step": "Shakla"
+},
+"77b:12": {
+"step": "Teirutz"
+},
+"77b:13": {
+"step": "Shakla"
+},
+"77b:14": {
+"step": "Maskana"
+},
+"96b:1": {
+"step": "Shakla"
+},
+"96b:2": {
+"step": "Teirutz"
+},
+"96b:3": {
+"step": "Machlokes"
+},
+"96b:4": {
+"step": "Shakla"
+},
+"96b:5": {
+"step": "Teirutz"
+},
+"96b:6": {
+"step": "Raya"
+},
+"96b:7": {
+"step": "Teirutz"
+},
+"99a:1": {
+"step": "Raya"
+},
+"99a:2": {
+"step": "Teirutz"
+},
+"99a:3": {
+"step": "Shakla"
+},
+"99a:4": {
+"step": "Shakla"
+},
+"99a:5": {
+"step": "Shakla"
+},
+"99a:6": {
+"step": "Shakla"
+},
+"99a:7": {
+"step": "Kasha"
+},
+"99a:8": {
+"step": "Raya"
+},
+"99a:9": {
+"step": "Raya"
+},
+"99a:10": {
+"step": "Teirutz"
+},
+"99a:11": {
+"step": "Kasha"
+},
+"99a:12": {
+"step": "Shakla"
+},
+"99a:13": {
+"step": "Teirutz"
+},
+"99a:14": {
+"step": "Raya"
+},
+"99b:1": {
+"step": "Maskana"
+},
+"99b:2": {
+"step": "Shakla"
+},
+"99b:3": {
+"step": "Teirutz"
+},
+"99b:4": {
+"step": "Raya"
+},
+"99b:5": {
+"step": "Teirutz"
+},
+"99b:6": {
+"step": "Machlokes"
+},
+"99b:7": {
+"step": "Machlokes"
+},
+"99b:8": {
+"step": "Shakla"
+},
+"99b:9": {
+"step": "Kasha"
+},
+"99b:10": {
+"step": "Shakla"
+},
+"99b:11": {
+"step": "Raya"
+},
+"99b:12": {
+"step": "Raya"
+},
+"99b:13": {
+"step": "Raya"
+},
+"99b:14": {
+"step": "Shakla"
+},
+"99b:15": {
+"step": "Teirutz"
+},
+"99b:16": {
+"step": "Mishnah"
+},
+"99b:17": {
+"step": "Mishnah"
+},
+"99b:18": {
+"step": "Shakla"
+},
+"5b:1": {
+"step": "Shakla"
+},
+"5b:2": {
+"step": "Shakla"
+},
+"5b:3": {
+"step": "Shakla"
+},
+"5b:4": {
+"step": "Shakla"
+},
+"5b:5": {
+"step": "Shakla"
+},
+"5b:6": {
+"step": "Shakla"
+},
+"5b:7": {
+"step": "Shakla"
+},
+"5b:8": {
+"step": "Shakla"
+},
+"5b:9": {
+"step": "Shakla"
+},
+"5b:10": {
+"step": "Maskana"
+},
+"34b:1": {
+"step": "Teirutz"
+},
+"34b:2": {
+"step": "Maskana"
+},
+"34b:3": {
+"step": "Teirutz"
+},
+"34b:4": {
+"step": "Shakla"
+},
+"34b:5": {
+"step": "Teirutz"
+},
+"34b:6": {
+"step": "Shakla"
+},
+"34b:7": {
+"step": "Machlokes"
+},
+"34b:8": {
+"step": "Kasha"
+},
+"34b:9": {
+"step": "Shakla"
+},
+"34b:10": {
+"step": "Kasha"
+},
+"79a:1": {
+"step": "Shakla"
+},
+"79a:2": {
+"step": "Shakla"
+},
+"79a:3": {
+"step": "Kasha"
+},
+"79a:4": {
+"step": "Shakla"
+},
+"79a:5": {
+"step": "Shakla"
+},
+"79a:6": {
+"step": "Kasha"
+},
+"79a:7": {
+"step": "Shakla"
+},
+"79a:8": {
+"step": "Teirutz"
+},
+"79a:9": {
+"step": "Mishnah"
+},
+"79a:10": {
+"step": "Mishnah"
+},
+"79a:11": {
+"step": "Mishnah"
+},
+"79a:12": {
+"step": "Shakla"
+},
+"79a:13": {
+"step": "Shakla"
+},
+"79a:14": {
+"step": "Shakla"
+},
+"97b:1": {
+"step": "Shakla"
+},
+"97b:2": {
+"step": "Shakla"
+},
+"97b:3": {
+"step": "Kasha"
+},
+"97b:4": {
+"step": "Teirutz"
+},
+"97b:5": {
+"step": "Shakla"
+},
+"97b:6": {
+"step": "Teirutz"
+},
+"97b:7": {
+"step": "Kasha"
+},
+"97b:8": {
+"step": "Teirutz"
+},
+"97b:9": {
+"step": "Kasha"
+},
+"97b:10": {
+"step": "Mishnah"
+},
+"97b:11": {
+"step": "Shakla"
+},
+"97b:12": {
+"step": "Shakla"
+},
+"97b:13": {
+"step": "Kasha"
+},
+"97b:14": {
+"step": "Teirutz"
+},
+"97b:15": {
+"step": "Shakla"
+},
+"15b:1": {
+"step": "Mishnah"
+},
+"15b:2": {
+"step": "Raya"
+},
+"15b:3": {
+"step": "Teirutz"
+},
+"15b:4": {
+"step": "Teirutz"
+},
+"15b:5": {
+"step": "Shakla"
+},
+"15b:6": {
+"step": "Shakla"
+},
+"15b:7": {
+"step": "Shakla"
+},
+"15b:8": {
+"step": "Shakla"
+},
+"15b:9": {
+"step": "Raya"
+},
+"15b:10": {
+"step": "Teirutz"
+},
+"15b:11": {
+"step": "Maskana"
+},
+"15b:12": {
+"step": "Mishnah"
+},
+"15b:13": {
+"step": "Mishnah"
+},
+"48a:1": {
+"step": "Shakla"
+},
+"48a:2": {
+"step": "Raya"
+},
+"48a:3": {
+"step": "Machlokes"
+},
+"48a:4": {
+"step": "Teirutz"
+},
+"48a:5": {
+"step": "Maskana"
+},
+"48a:6": {
+"step": "Raya"
+},
+"48a:7": {
+"step": "Teirutz"
+},
+"48a:8": {
+"step": "Shakla"
+},
+"48a:9": {
+"step": "Shakla"
+},
+"48a:10": {
+"step": "Shakla"
+},
+"48a:11": {
+"step": "Shakla"
+},
+"48a:12": {
+"step": "Maskana"
+},
+"48a:13": {
+"step": "Mishnah"
+},
+"68b:1": {
+"step": "Shakla"
+},
+"68b:2": {
+"step": "Raya"
+},
+"68b:3": {
+"step": "Shakla"
+},
+"68b:4": {
+"step": "Kasha"
+},
+"68b:5": {
+"step": "Shakla"
+},
+"68b:6": {
+"step": "Raya"
+},
+"68b:7": {
+"step": "Maskana"
+},
+"68b:8": {
+"step": "Shakla"
+},
+"68b:9": {
+"step": "Teirutz"
+},
+"68b:10": {
+"step": "Shakla"
+},
+"68b:11": {
+"step": "Shakla"
+},
+"68b:12": {
+"step": "Kasha"
+},
+"68b:13": {
+"step": "Maskana"
+},
+"78a:1": {
+"step": "Mishnah"
+},
+"78a:2": {
+"step": "Mishnah"
+},
+"78a:3": {
+"step": "Mishnah"
+},
+"78a:4": {
+"step": "Mishnah"
+},
+"78a:5": {
+"step": "Machlokes"
+},
+"78a:6": {
+"step": "Shakla"
+},
+"78a:7": {
+"step": "Shakla"
+},
+"78a:8": {
+"step": "Machlokes"
+},
+"76b:1": {
+"step": "Raya"
+},
+"76b:2": {
+"step": "Shakla"
+},
+"76b:3": {
+"step": "Raya"
+},
+"76b:4": {
+"step": "Raya"
+},
+"76b:5": {
+"step": "Raya"
+},
+"76b:6": {
+"step": "Raya"
+},
+"76b:7": {
+"step": "Raya"
+},
+"76b:8": {
+"step": "Teirutz"
+},
+"76b:9": {
+"step": "Raya"
+},
+"76b:10": {
+"step": "Raya"
+},
+"76b:11": {
+"step": "Shakla"
+},
+"76b:12": {
+"step": "Shakla"
+},
+"21a:1": {
+"step": "Shakla"
+},
+"21a:2": {
+"step": "Kasha"
+},
+"21a:3": {
+"step": "Shakla"
+},
+"21a:4": {
+"step": "Shakla"
+},
+"21a:5": {
+"step": "Shakla"
+},
+"21a:6": {
+"step": "Shakla"
+},
+"21a:7": {
+"step": "Shakla"
+},
+"21a:8": {
+"step": "Shakla"
+},
+"21a:9": {
+"step": "Shakla"
+},
+"21a:10": {
+"step": "Shakla"
+},
+"21a:11": {
+"step": "Shakla"
+},
+"21a:12": {
+"step": "Shakla"
+},
+"21a:13": {
+"step": "Shakla"
+},
+"21a:14": {
+"step": "Shakla"
+},
+"21a:15": {
+"step": "Shakla"
+},
+"25b:1": {
+"step": "Raya"
+},
+"25b:2": {
+"step": "Shakla"
+},
+"25b:3": {
+"step": "Shakla"
+},
+"25b:4": {
+"step": "Teirutz"
+},
+"25b:5": {
+"step": "Raya"
+},
+"25b:6": {
+"step": "Kasha"
+},
+"25b:7": {
+"step": "Shakla"
+},
+"25b:8": {
+"step": "Teirutz"
+},
+"25b:9": {
+"step": "Teirutz"
+},
+"25b:10": {
+"step": "Kasha"
+},
+"3a:1": {
+"step": "Shakla"
+},
+"3a:2": {
+"step": "Kasha"
+},
+"3a:3": {
+"step": "Shakla"
+},
+"3a:4": {
+"step": "Kasha"
+},
+"3a:5": {
+"step": "Shakla"
+},
+"3a:6": {
+"step": "Kasha"
+},
+"3a:7": {
+"step": "Teirutz"
+},
+"3a:8": {
+"step": "Teirutz"
+},
+"3a:9": {
+"step": "Kasha"
+},
+"3a:10": {
+"step": "Kasha"
+},
+"3a:11": {
+"step": "Teirutz"
+},
+"3a:12": {
+"step": "Shakla"
+},
+"3a:13": {
+"step": "Shakla"
+},
+"3a:14": {
+"step": "Teirutz"
+},
+"98b:1": {
+"step": "Teirutz"
+},
+"98b:2": {
+"step": "Teirutz"
+},
+"98b:3": {
+"step": "Teirutz"
+},
+"98b:4": {
+"step": "Shakla"
+},
+"98b:5": {
+"step": "Raya"
+},
+"98b:6": {
+"step": "Raya"
+},
+"98b:7": {
+"step": "Teirutz"
+},
+"98b:8": {
+"step": "Raya"
+},
+"98b:9": {
+"step": "Raya"
+},
+"98b:10": {
+"step": "Teirutz"
+},
+"58a:1": {
+"step": "Shakla"
+},
+"58a:2": {
+"step": "Shakla"
+},
+"58a:3": {
+"step": "Machlokes"
+},
+"58a:4": {
+"step": "Machlokes"
+},
+"58a:5": {
+"step": "Machlokes"
+},
+"58a:6": {
+"step": "Machlokes"
+},
+"58a:7": {
+"step": "Shakla"
+},
+"58a:8": {
+"step": "Shakla"
+},
+"58a:9": {
+"step": "Teirutz"
+},
+"58a:10": {
+"step": "Shakla"
+},
+"58a:11": {
+"step": "Shakla"
+},
+"51a:1": {
+"step": "Shakla"
+},
+"51a:2": {
+"step": "Raya"
+},
+"51a:3": {
+"step": "Teirutz"
+},
+"51a:4": {
+"step": "Machlokes"
+},
+"51a:5": {
+"step": "Shakla"
+},
+"51a:6": {
+"step": "Shakla"
+},
+"51a:7": {
+"step": "Raya"
+},
+"51a:8": {
+"step": "Mishnah"
+},
+"51a:9": {
+"step": "Mishnah"
+},
+"51a:10": {
+"step": "Mishnah"
+},
+"51a:11": {
+"step": "Shakla"
+},
+"51a:12": {
+"step": "Teirutz"
+},
+"51a:13": {
+"step": "Shakla"
+},
+"51a:14": {
+"step": "Raya"
+},
+"101a:1": {
+"step": "Shakla"
+},
+"101a:2": {
+"step": "Kasha"
+},
+"101a:3": {
+"step": "Teirutz"
+},
+"101a:4": {
+"step": "Machlokes"
+},
+"101a:5": {
+"step": "Machlokes"
+},
+"101a:6": {
+"step": "Shakla"
+},
+"101a:7": {
+"step": "Shakla"
+},
+"101a:8": {
+"step": "Machlokes"
+},
+"101a:9": {
+"step": "Shakla"
+},
+"101a:10": {
+"step": "Shakla"
+},
+"101a:11": {
+"step": "Shakla"
+},
+"101a:12": {
+"step": "Maskana"
+},
+"101a:13": {
+"step": "Shakla"
+},
+"101a:14": {
+"step": "Machlokes"
+},
+"101a:15": {
+"step": "Teirutz"
+},
+"101a:16": {
+"step": "Raya"
+},
+"101a:17": {
+"step": "Shakla"
+},
+"101a:18": {
+"step": "Raya"
+},
+"36a:1": {
+"step": "Shakla"
+},
+"36a:2": {
+"step": "Shakla"
+},
+"36a:3": {
+"step": "Shakla"
+},
+"36a:4": {
+"step": "Kasha"
+},
+"36a:5": {
+"step": "Shakla"
+},
+"36a:6": {
+"step": "Shakla"
+},
+"36a:7": {
+"step": "Kasha"
+},
+"36a:8": {
+"step": "Kasha"
+},
+"36a:9": {
+"step": "Teirutz"
+},
+"36a:10": {
+"step": "Kasha"
+},
+"82b:1": {
+"step": "Shakla"
+},
+"82b:2": {
+"step": "Raya"
+},
+"82b:3": {
+"step": "Shakla"
+},
+"82b:4": {
+"step": "Shakla"
+},
+"82b:5": {
+"step": "Shakla"
+},
+"82b:6": {
+"step": "Shakla"
+},
+"82b:7": {
+"step": "Raya"
+},
+"82b:8": {
+"step": "Shakla"
+},
+"82b:9": {
+"step": "Shakla"
+},
+"82b:10": {
+"step": "Shakla"
+},
+"82b:11": {
+"step": "Shakla"
+},
+"82b:12": {
+"step": "Shakla"
+},
+"82b:13": {
+"step": "Shakla"
+},
+"82b:14": {
+"step": "Maskana"
+},
+"111a:1": {
+"step": "Shakla"
+},
+"111a:2": {
+"step": "Shakla"
+},
+"111a:3": {
+"step": "Shakla"
+},
+"111a:4": {
+"step": "Shakla"
+},
+"111a:5": {
+"step": "Shakla"
+},
+"111a:6": {
+"step": "Shakla"
+},
+"111a:7": {
+"step": "Shakla"
+},
+"111a:8": {
+"step": "Shakla"
+},
+"111a:9": {
+"step": "Shakla"
+},
+"111a:10": {
+"step": "Shakla"
+},
+"111a:11": {
+"step": "Kasha"
+},
+"111a:12": {
+"step": "Shakla"
+},
+"111a:13": {
+"step": "Shakla"
+},
+"111a:14": {
+"step": "Shakla"
+},
+"111a:15": {
+"step": "Shakla"
+},
+"111a:16": {
+"step": "Shakla"
+},
+"111a:17": {
+"step": "Kasha"
+},
+"111a:18": {
+"step": "Raya"
+},
+"111a:19": {
+"step": "Shakla"
+},
+"111a:20": {
+"step": "Shakla"
+},
+"111a:21": {
+"step": "Teirutz"
+},
+"111a:22": {
+"step": "Shakla"
+},
+"111a:23": {
+"step": "Shakla"
+},
+"111a:24": {
+"step": "Raya"
+},
+"111a:25": {
+"step": "Shakla"
+},
+"111a:26": {
+"step": "Shakla"
+},
+"111a:27": {
+"step": "Raya"
+},
+"95b:1": {
+"step": "Shakla"
+},
+"95b:2": {
+"step": "Teirutz"
+},
+"95b:3": {
+"step": "Maskana"
+},
+"95b:4": {
+"step": "Shakla"
+},
+"95b:5": {
+"step": "Shakla"
+},
+"95b:6": {
+"step": "Kasha"
+},
+"95b:7": {
+"step": "Teirutz"
+},
+"95b:8": {
+"step": "Maskana"
+},
+"95b:9": {
+"step": "Kasha"
+},
+"95b:10": {
+"step": "Kasha"
+},
+"95b:11": {
+"step": "Teirutz"
+},
+"95b:12": {
+"step": "Shakla"
+},
+"95b:13": {
+"step": "Shakla"
+},
+"95b:14": {
+"step": "Maskana"
+},
+"95b:15": {
+"step": "Mishnah"
+},
+"95b:16": {
+"step": "Raya"
+},
+"95b:17": {
+"step": "Raya"
+},
+"23a:1": {
+"step": "Kasha"
+},
+"23a:2": {
+"step": "Teirutz"
+},
+"23a:3": {
+"step": "Shakla"
+},
+"23a:4": {
+"step": "Shakla"
+},
+"23a:5": {
+"step": "Raya"
+},
+"23a:6": {
+"step": "Shakla"
+},
+"23a:7": {
+"step": "Shakla"
+},
+"23a:8": {
+"step": "Shakla"
+},
+"23a:9": {
+"step": "Shakla"
+},
+"23a:10": {
+"step": "Machlokes"
+},
+"23a:11": {
+"step": "Teirutz"
+},
+"23a:12": {
+"step": "Teirutz"
+},
+"23a:13": {
+"step": "Shakla"
+},
+"23a:14": {
+"step": "Shakla"
+},
+"23a:15": {
+"step": "Shakla"
+},
+"23a:16": {
+"step": "Shakla"
+},
+"23a:17": {
+"step": "Shakla"
+},
+"23a:18": {
+"step": "Teirutz"
+},
+"14b:1": {
+"step": "Shakla"
+},
+"14b:2": {
+"step": "Shakla"
+},
+"14b:3": {
+"step": "Shakla"
+},
+"14b:4": {
+"step": "Kasha"
+},
+"14b:5": {
+"step": "Kasha"
+},
+"14b:6": {
+"step": "Kasha"
+},
+"14b:7": {
+"step": "Shakla"
+},
+"14b:8": {
+"step": "Shakla"
+},
+"14b:9": {
+"step": "Shakla"
+},
+"14b:10": {
+"step": "Shakla"
+},
+"14b:11": {
+"step": "Teirutz"
+},
+"14b:12": {
+"step": "Mishnah"
+},
+"14b:13": {
+"step": "Kasha"
+},
+"63b:1": {
+"step": "Maskana"
+},
+"63b:2": {
+"step": "Shakla"
+},
+"63b:3": {
+"step": "Kasha"
+},
+"63b:4": {
+"step": "Shakla"
+},
+"63b:5": {
+"step": "Maskana"
+},
+"63b:6": {
+"step": "Raya"
+},
+"63b:7": {
+"step": "Machlokes"
+},
+"63b:8": {
+"step": "Raya"
+},
+"63b:9": {
+"step": "Shakla"
+},
+"66a:1": {
+"step": "Kasha"
+},
+"66a:2": {
+"step": "Raya"
+},
+"66a:3": {
+"step": "Teirutz"
+},
+"66a:4": {
+"step": "Shakla"
+},
+"66a:5": {
+"step": "Kasha"
+},
+"66a:6": {
+"step": "Teirutz"
+},
+"66a:7": {
+"step": "Shakla"
+},
+"66a:8": {
+"step": "Mishnah"
+},
+"66a:9": {
+"step": "Mishnah"
+},
+"66a:10": {
+"step": "Mishnah"
+},
+"27b:1": {
+"step": "Shakla"
+},
+"27b:2": {
+"step": "Shakla"
+},
+"27b:3": {
+"step": "Teirutz"
+},
+"27b:4": {
+"step": "Teirutz"
+},
+"27b:5": {
+"step": "Kasha"
+},
+"27b:6": {
+"step": "Teirutz"
+},
+"27b:7": {
+"step": "Teirutz"
+},
+"27b:8": {
+"step": "Kasha"
+},
+"27b:9": {
+"step": "Teirutz"
+},
+"27b:10": {
+"step": "Teirutz"
+},
+"27b:11": {
+"step": "Shakla"
+},
+"27b:12": {
+"step": "Teirutz"
+},
+"27b:13": {
+"step": "Shakla"
+},
+"27b:14": {
+"step": "Machlokes"
+},
+"27b:15": {
+"step": "Teirutz"
+},
+"27b:16": {
+"step": "Raya"
+},
+"27b:17": {
+"step": "Mishnah"
+},
+"27b:18": {
+"step": "Shakla"
+},
+"27b:19": {
+"step": "Shakla"
+},
+"27b:20": {
+"step": "Shakla"
+},
+"83a:1": {
+"step": "Mishnah"
+},
+"83a:2": {
+"step": "Mishnah"
+},
+"83a:3": {
+"step": "Mishnah"
+},
+"83a:4": {
+"step": "Shakla"
+},
+"83a:5": {
+"step": "Kasha"
+},
+"83a:6": {
+"step": "Shakla"
+},
+"83a:7": {
+"step": "Raya"
+},
+"83a:8": {
+"step": "Shakla"
+},
+"83a:9": {
+"step": "Machlokes"
+},
+"83a:10": {
+"step": "Shakla"
+},
+"30a:1": {
+"step": "Shakla"
+},
+"30a:2": {
+"step": "Teirutz"
+},
+"30a:3": {
+"step": "Teirutz"
+},
+"30a:4": {
+"step": "Shakla"
+},
+"30a:5": {
+"step": "Shakla"
+},
+"30a:6": {
+"step": "Raya"
+},
+"30a:7": {
+"step": "Kasha"
+},
+"30a:8": {
+"step": "Shakla"
+},
+"20b:1": {
+"step": "Shakla"
+},
+"20b:2": {
+"step": "Mishnah"
+},
+"20b:3": {
+"step": "Shakla"
+},
+"20b:4": {
+"step": "Kasha"
+},
+"20b:5": {
+"step": "Shakla"
+},
+"20b:6": {
+"step": "Shakla"
+},
+"20b:7": {
+"step": "Mishnah"
+},
+"20b:8": {
+"step": "Shakla"
+},
+"16a:1": {
+"step": "Mishnah"
+},
+"16a:2": {
+"step": "Kasha"
+},
+"16a:3": {
+"step": "Teirutz"
+},
+"16a:4": {
+"step": "Kasha"
+},
+"16a:5": {
+"step": "Raya"
+},
+"16a:6": {
+"step": "Shakla"
+},
+"16a:7": {
+"step": "Shakla"
+},
+"16a:8": {
+"step": "Shakla"
+},
+"16a:9": {
+"step": "Shakla"
+},
+"16a:10": {
+"step": "Shakla"
+},
+"16a:11": {
+"step": "Shakla"
+},
+"16a:12": {
+"step": "Shakla"
+},
+"16a:13": {
+"step": "Machlokes"
+},
+"16a:14": {
+"step": "Shakla"
+},
+"63a:1": {
+"step": "Shakla"
+},
+"63a:2": {
+"step": "Teirutz"
+},
+"63a:3": {
+"step": "Shakla"
+},
+"63a:4": {
+"step": "Mishnah"
+},
+"63a:5": {
+"step": "Kasha"
+},
+"63a:6": {
+"step": "Teirutz"
+},
+"63a:7": {
+"step": "Kasha"
+},
+"63a:8": {
+"step": "Kasha"
+},
+"63a:9": {
+"step": "Kasha"
+},
+"88a:1": {
+"step": "Raya"
+},
+"88a:2": {
+"step": "Kasha"
+},
+"88a:3": {
+"step": "Kasha"
+},
+"88a:4": {
+"step": "Shakla"
+},
+"88a:5": {
+"step": "Teirutz"
+},
+"88a:6": {
+"step": "Shakla"
+},
+"88a:7": {
+"step": "Kasha"
+},
+"88a:8": {
+"step": "Shakla"
+},
+"88a:9": {
+"step": "Raya"
+},
+"88a:10": {
+"step": "Shakla"
+},
+"88a:11": {
+"step": "Machlokes"
+},
+"102b:1": {
+"step": "Teirutz"
+},
+"102b:2": {
+"step": "Shakla"
+},
+"102b:3": {
+"step": "Shakla"
+},
+"102b:4": {
+"step": "Kasha"
+},
+"102b:5": {
+"step": "Kasha"
+},
+"102b:6": {
+"step": "Kasha"
+},
+"102b:7": {
+"step": "Raya"
+},
+"102b:8": {
+"step": "Kasha"
+},
+"102b:9": {
+"step": "Teirutz"
+},
+"102b:10": {
+"step": "Kasha"
+},
+"102b:11": {
+"step": "Teirutz"
+},
+"102b:12": {
+"step": "Kasha"
+},
+"102b:13": {
+"step": "Kasha"
+},
+"102b:14": {
+"step": "Kasha"
+},
+"102b:15": {
+"step": "Teirutz"
+},
+"102b:16": {
+"step": "Shakla"
+},
+"102b:17": {
+"step": "Raya"
+},
+"102b:18": {
+"step": "Kasha"
+},
+"102b:19": {
+"step": "Raya"
+},
+"102b:20": {
+"step": "Raya"
+},
+"32a:1": {
+"step": "Shakla"
+},
+"32a:2": {
+"step": "Shakla"
+},
+"32a:3": {
+"step": "Shakla"
+},
+"32a:4": {
+"step": "Raya"
+},
+"32a:5": {
+"step": "Kasha"
+},
+"32a:6": {
+"step": "Raya"
+},
+"32a:7": {
+"step": "Kasha"
+},
+"32a:8": {
+"step": "Kasha"
+},
+"61b:1": {
+"step": "Shakla"
+},
+"61b:2": {
+"step": "Shakla"
+},
+"61b:3": {
+"step": "Shakla"
+},
+"61b:4": {
+"step": "Maskana"
+},
+"61b:5": {
+"step": "Shakla"
+},
+"61b:6": {
+"step": "Shakla"
+},
+"61b:7": {
+"step": "Shakla"
+},
+"61b:8": {
+"step": "Shakla"
+},
+"61b:9": {
+"step": "Mishnah"
+},
+"61b:10": {
+"step": "Mishnah"
+},
+"61b:11": {
+"step": "Raya"
+},
+"61b:12": {
+"step": "Raya"
+},
+"61b:13": {
+"step": "Machlokes"
+},
+"61b:14": {
+"step": "Shakla"
+},
+"61b:15": {
+"step": "Machlokes"
+},
+"61b:16": {
+"step": "Machlokes"
+},
+"61b:17": {
+"step": "Shakla"
+},
+"49a:1": {
+"step": "Kasha"
+},
+"49a:2": {
+"step": "Shakla"
+},
+"49a:3": {
+"step": "Shakla"
+},
+"49a:4": {
+"step": "Raya"
+},
+"49a:5": {
+"step": "Raya"
+},
+"49a:6": {
+"step": "Mishnah"
+},
+"49a:7": {
+"step": "Shakla"
+},
+"49a:8": {
+"step": "Machlokes"
+},
+"49a:9": {
+"step": "Shakla"
+},
+"49a:10": {
+"step": "Teirutz"
+},
+"49a:11": {
+"step": "Teirutz"
+},
+"49b:1": {
+"step": "Maskana"
+},
+"49b:2": {
+"step": "Teirutz"
+},
+"49b:3": {
+"step": "Teirutz"
+},
+"49b:4": {
+"step": "Shakla"
+},
+"49b:5": {
+"step": "Shakla"
+},
+"49b:6": {
+"step": "Shakla"
+},
+"49b:7": {
+"step": "Raya"
+},
+"49b:8": {
+"step": "Shakla"
+},
+"49b:9": {
+"step": "Kasha"
+},
+"49b:10": {
+"step": "Raya"
+},
+"49b:11": {
+"step": "Raya"
+},
+"49b:12": {
+"step": "Teirutz"
+},
+"49b:13": {
+"step": "Shakla"
+},
+"10b:1": {
+"step": "Teirutz"
+},
+"10b:2": {
+"step": "Shakla"
+},
+"10b:3": {
+"step": "Kasha"
+},
+"10b:4": {
+"step": "Teirutz"
+},
+"10b:5": {
+"step": "Shakla"
+},
+"10b:6": {
+"step": "Machlokes"
+},
+"10b:7": {
+"step": "Teirutz"
+},
+"10b:8": {
+"step": "Mishnah"
+},
+"10b:9": {
+"step": "Shakla"
+},
+"10b:10": {
+"step": "Shakla"
+},
+"10b:11": {
+"step": "Shakla"
+},
+"10b:12": {
+"step": "Shakla"
+},
+"10b:13": {
+"step": "Shakla"
+},
+"10b:14": {
+"step": "Teirutz"
+},
+"10b:15": {
+"step": "Shakla"
+},
+"112b:1": {
+"step": "Shakla"
+},
+"112b:2": {
+"step": "Shakla"
+},
+"112b:3": {
+"step": "Raya"
+},
+"112b:4": {
+"step": "Maskana"
+},
+"107a:1": {
+"step": "Machlokes"
+},
+"107a:2": {
+"step": "Machlokes"
+},
+"107a:3": {
+"step": "Shakla"
+},
+"107a:4": {
+"step": "Shakla"
+},
+"107a:5": {
+"step": "Raya"
+},
+"107a:6": {
+"step": "Kasha"
+},
+"107a:7": {
+"step": "Kasha"
+},
+"107a:8": {
+"step": "Teirutz"
+},
+"107a:9": {
+"step": "Kasha"
+},
+"107a:10": {
+"step": "Kasha"
+},
+"107a:11": {
+"step": "Teirutz"
+},
+"107a:12": {
+"step": "Teirutz"
+},
+"107a:13": {
+"step": "Shakla"
+},
+"107a:14": {
+"step": "Shakla"
+},
+"51b:1": {
+"step": "Shakla"
+},
+"51b:2": {
+"step": "Machlokes"
+},
+"51b:3": {
+"step": "Teirutz"
+},
+"51b:4": {
+"step": "Shakla"
+},
+"51b:5": {
+"step": "Kasha"
+},
+"51b:6": {
+"step": "Teirutz"
+},
+"51b:7": {
+"step": "Shakla"
+},
+"51b:8": {
+"step": "Shakla"
+},
+"51b:9": {
+"step": "Kasha"
+},
+"51b:10": {
+"step": "Shakla"
+},
+"51b:11": {
+"step": "Kasha"
+},
+"51b:12": {
+"step": "Machlokes"
+},
+"51b:13": {
+"step": "Raya"
+},
+"51b:14": {
+"step": "Shakla"
+},
+"51b:15": {
+"step": "Shakla"
+},
+"51b:16": {
+"step": "Shakla"
+},
+"51b:17": {
+"step": "Kasha"
+},
+"51b:18": {
+"step": "Teirutz"
+},
+"51b:19": {
+"step": "Teirutz"
+},
+"51b:20": {
+"step": "Shakla"
+},
+"6b:1": {
+"step": "Shakla"
+},
+"6b:2": {
+"step": "Shakla"
+},
+"6b:3": {
+"step": "Kasha"
+},
+"6b:4": {
+"step": "Shakla"
+},
+"6b:5": {
+"step": "Machlokes"
+},
+"6b:6": {
+"step": "Raya"
+},
+"6b:7": {
+"step": "Teirutz"
+},
+"6b:8": {
+"step": "Machlokes"
+},
+"6b:9": {
+"step": "Shakla"
+},
+"6b:10": {
+"step": "Kasha"
+},
+"6b:11": {
+"step": "Kasha"
+},
+"6b:12": {
+"step": "Kasha"
+},
+"6b:13": {
+"step": "Kasha"
+},
+"85a:1": {
+"step": "Shakla"
+},
+"85a:2": {
+"step": "Kasha"
+},
+"85a:3": {
+"step": "Shakla"
+},
+"85a:4": {
+"step": "Shakla"
+},
+"85a:5": {
+"step": "Shakla"
+},
+"85a:6": {
+"step": "Machlokes"
+},
+"85a:7": {
+"step": "Maskana"
+},
+"85a:8": {
+"step": "Shakla"
+},
+"85a:9": {
+"step": "Shakla"
+},
+"85a:10": {
+"step": "Shakla"
+},
+"85a:11": {
+"step": "Kasha"
+},
+"85a:12": {
+"step": "Shakla"
+},
+"85a:13": {
+"step": "Shakla"
+},
+"85a:14": {
+"step": "Shakla"
+},
+"85a:15": {
+"step": "Shakla"
+},
+"85a:16": {
+"step": "Kasha"
+},
+"85a:17": {
+"step": "Teirutz"
+},
+"85a:18": {
+"step": "Raya"
+},
+"48b:1": {
+"step": "Mishnah"
+},
+"48b:2": {
+"step": "Teirutz"
+},
+"48b:3": {
+"step": "Shakla"
+},
+"48b:4": {
+"step": "Kasha"
+},
+"48b:5": {
+"step": "Shakla"
+},
+"48b:6": {
+"step": "Shakla"
+},
+"48b:7": {
+"step": "Shakla"
+},
+"48b:8": {
+"step": "Shakla"
+},
+"48b:9": {
+"step": "Shakla"
+},
+"48b:10": {
+"step": "Maskana"
+},
+"48b:11": {
+"step": "Kasha"
+},
+"48b:12": {
+"step": "Teirutz"
+},
+"48b:13": {
+"step": "Machlokes"
+},
+"48b:14": {
+"step": "Kasha"
+},
+"48b:15": {
+"step": "Raya"
+},
+"48b:16": {
+"step": "Raya"
+},
+"77a:1": {
+"step": "Shakla"
+},
+"77a:2": {
+"step": "Mishnah"
+},
+"77a:3": {
+"step": "Shakla"
+},
+"77a:4": {
+"step": "Kasha"
+},
+"77a:5": {
+"step": "Shakla"
+},
+"77a:6": {
+"step": "Shakla"
+},
+"77a:7": {
+"step": "Shakla"
+},
+"77a:8": {
+"step": "Mishnah"
+},
+"77a:9": {
+"step": "Mishnah"
+},
+"77a:10": {
+"step": "Shakla"
+},
+"77a:11": {
+"step": "Shakla"
+},
+"77a:12": {
+"step": "Teirutz"
+},
+"77a:13": {
+"step": "Raya"
+},
+"77a:14": {
+"step": "Raya"
+},
+"77a:15": {
+"step": "Raya"
+},
+"77a:16": {
+"step": "Raya"
+},
+"77a:17": {
+"step": "Teirutz"
+},
+"77a:18": {
+"step": "Shakla"
+},
+"69b:1": {
+"step": "Shakla"
+},
+"69b:2": {
+"step": "Raya"
+},
+"69b:3": {
+"step": "Raya"
+},
+"69b:4": {
+"step": "Shakla"
+},
+"69b:5": {
+"step": "Mishnah"
+},
+"69b:6": {
+"step": "Teirutz"
+},
+"69b:7": {
+"step": "Machlokes"
+},
+"69b:8": {
+"step": "Kasha"
+},
+"69b:9": {
+"step": "Machlokes"
+},
+"69b:10": {
+"step": "Shakla"
+},
+"69b:11": {
+"step": "Shakla"
+},
+"69b:12": {
+"step": "Teirutz"
+},
+"69b:13": {
+"step": "Teirutz"
+},
+"70b:1": {
+"step": "Teirutz"
+},
+"70b:2": {
+"step": "Teirutz"
+},
+"70b:3": {
+"step": "Kasha"
+},
+"70b:4": {
+"step": "Teirutz"
+},
+"70b:5": {
+"step": "Teirutz"
+},
+"70b:6": {
+"step": "Teirutz"
+},
+"70b:7": {
+"step": "Shakla"
+},
+"70b:8": {
+"step": "Shakla"
+},
+"70b:9": {
+"step": "Shakla"
+},
+"70b:10": {
+"step": "Kasha"
+},
+"70b:11": {
+"step": "Kasha"
+},
+"70b:12": {
+"step": "Teirutz"
+},
+"70b:13": {
+"step": "Kasha"
+},
+"70b:14": {
+"step": "Kasha"
+},
+"70b:15": {
+"step": "Teirutz"
+},
+"70b:16": {
+"step": "Shakla"
+},
+"70b:17": {
+"step": "Shakla"
+},
+"24b:1": {
+"step": "Shakla"
+},
+"24b:2": {
+"step": "Shakla"
+},
+"24b:3": {
+"step": "Kasha"
+},
+"24b:4": {
+"step": "Kasha"
+},
+"24b:5": {
+"step": "Shakla"
+},
+"24b:6": {
+"step": "Shakla"
+},
+"24b:7": {
+"step": "Machlokes"
+},
+"24b:8": {
+"step": "Shakla"
+},
+"24b:9": {
+"step": "Machlokes"
+},
+"24b:10": {
+"step": "Kasha"
+},
+"24b:11": {
+"step": "Shakla"
+},
+"24b:12": {
+"step": "Shakla"
+},
+"24b:13": {
+"step": "Machlokes"
+},
+"24b:14": {
+"step": "Shakla"
+},
+"24b:15": {
+"step": "Raya"
+},
+"24b:16": {
+"step": "Kasha"
+},
+"68a:1": {
+"step": "Shakla"
+},
+"68a:2": {
+"step": "Shakla"
+},
+"68a:3": {
+"step": "Shakla"
+},
+"68a:4": {
+"step": "Kasha"
+},
+"68a:5": {
+"step": "Shakla"
+},
+"68a:6": {
+"step": "Shakla"
+},
+"68a:7": {
+"step": "Mishnah"
+},
+"68a:8": {
+"step": "Mishnah"
+},
+"68a:9": {
+"step": "Shakla"
+},
+"68a:10": {
+"step": "Teirutz"
+},
+"68a:11": {
+"step": "Shakla"
+},
+"68a:12": {
+"step": "Shakla"
+},
+"68a:13": {
+"step": "Shakla"
+},
+"68a:14": {
+"step": "Shakla"
+},
+"68a:15": {
+"step": "Maskana"
+},
+"68a:16": {
+"step": "Teirutz"
+},
+"68a:17": {
+"step": "Raya"
+},
+"68a:18": {
+"step": "Kasha"
+},
+"68a:19": {
+"step": "Shakla"
+},
+"9a:1": {
+"step": "Shakla"
+},
+"9a:2": {
+"step": "Kasha"
+},
+"9a:3": {
+"step": "Teirutz"
+},
+"9a:4": {
+"step": "Kasha"
+},
+"9a:5": {
+"step": "Teirutz"
+},
+"9a:6": {
+"step": "Kasha"
+},
+"9a:7": {
+"step": "Kasha"
+},
+"9a:8": {
+"step": "Shakla"
+},
+"9a:9": {
+"step": "Shakla"
+},
+"9a:10": {
+"step": "Shakla"
+},
+"9a:11": {
+"step": "Kasha"
+},
+"31b:1": {
+"step": "Kasha"
+},
+"31b:2": {
+"step": "Shakla"
+},
+"31b:3": {
+"step": "Shakla"
+},
+"31b:4": {
+"step": "Shakla"
+},
+"31b:5": {
+"step": "Teirutz"
+},
+"31b:6": {
+"step": "Shakla"
+},
+"31b:7": {
+"step": "Shakla"
+},
+"31b:8": {
+"step": "Shakla"
+},
+"31b:9": {
+"step": "Shakla"
+},
+"31b:10": {
+"step": "Shakla"
+},
+"31b:11": {
+"step": "Teirutz"
+},
+"31b:12": {
+"step": "Kasha"
+},
+"37b:1": {
+"step": "Machlokes"
+},
+"37b:2": {
+"step": "Shakla"
+},
+"37b:3": {
+"step": "Shakla"
+},
+"37b:4": {
+"step": "Shakla"
+},
+"37b:5": {
+"step": "Kasha"
+},
+"37b:6": {
+"step": "Teirutz"
+},
+"37b:7": {
+"step": "Shakla"
+},
+"37b:8": {
+"step": "Shakla"
+},
+"37b:9": {
+"step": "Shakla"
+},
+"37b:10": {
+"step": "Shakla"
+},
+"37b:11": {
+"step": "Kasha"
+},
+"37b:12": {
+"step": "Shakla"
+},
+"37b:13": {
+"step": "Shakla"
+},
+"37b:14": {
+"step": "Teirutz"
+},
+"75a:1": {
+"step": "Raya"
+},
+"75a:2": {
+"step": "Machlokes"
+},
+"75a:3": {
+"step": "Teirutz"
+},
+"75a:4": {
+"step": "Kasha"
+},
+"75a:5": {
+"step": "Raya"
+},
+"75a:6": {
+"step": "Maskana"
+},
+"75a:7": {
+"step": "Shakla"
+},
+"75a:8": {
+"step": "Teirutz"
+},
+"75a:9": {
+"step": "Teirutz"
+},
+"75a:10": {
+"step": "Shakla"
+},
+"75a:11": {
+"step": "Teirutz"
+},
+"75a:12": {
+"step": "Shakla"
+},
+"75a:13": {
+"step": "Shakla"
+},
+"75a:14": {
+"step": "Shakla"
+},
+"75a:15": {
+"step": "Mishnah"
+},
+"52a:1": {
+"step": "Teirutz"
+},
+"52a:2": {
+"step": "Shakla"
+},
+"52a:3": {
+"step": "Kasha"
+},
+"52a:4": {
+"step": "Teirutz"
+},
+"52a:5": {
+"step": "Machlokes"
+},
+"52a:6": {
+"step": "Shakla"
+},
+"52a:7": {
+"step": "Kasha"
+},
+"52a:8": {
+"step": "Kasha"
+},
+"52a:9": {
+"step": "Kasha"
+},
+"52a:10": {
+"step": "Teirutz"
+},
+"52a:11": {
+"step": "Machlokes"
+},
+"52a:12": {
+"step": "Teirutz"
+},
+"52a:13": {
+"step": "Shakla"
+},
+"52a:14": {
+"step": "Shakla"
+},
+"52a:15": {
+"step": "Shakla"
+},
+"52a:16": {
+"step": "Shakla"
+},
+"108b:1": {
+"step": "Shakla"
+},
+"108b:2": {
+"step": "Mishnah"
+},
+"108b:3": {
+"step": "Shakla"
+},
+"108b:4": {
+"step": "Teirutz"
+},
+"108b:5": {
+"step": "Mishnah"
+},
+"108b:6": {
+"step": "Teirutz"
+},
+"108b:7": {
+"step": "Kasha"
+},
+"108b:8": {
+"step": "Teirutz"
+},
+"108b:9": {
+"step": "Shakla"
+},
+"108b:10": {
+"step": "Machlokes"
+},
+"108b:11": {
+"step": "Kasha"
+},
+"108b:12": {
+"step": "Teirutz"
+},
+"108b:13": {
+"step": "Teirutz"
+},
+"108b:14": {
+"step": "Teirutz"
+},
+"108b:15": {
+"step": "Mishnah"
+},
+"105b:1": {
+"step": "Maskana"
+},
+"105b:2": {
+"step": "Teirutz"
+},
+"105b:3": {
+"step": "Shakla"
+},
+"105b:4": {
+"step": "Kasha"
+},
+"105b:5": {
+"step": "Teirutz"
+},
+"105b:6": {
+"step": "Shakla"
+},
+"105b:7": {
+"step": "Shakla"
+},
+"105b:8": {
+"step": "Shakla"
+},
+"105b:9": {
+"step": "Shakla"
+},
+"105b:10": {
+"step": "Shakla"
+},
+"105b:11": {
+"step": "Shakla"
+},
+"105b:12": {
+"step": "Machlokes"
+},
+"105b:13": {
+"step": "Shakla"
+},
+"105b:14": {
+"step": "Shakla"
+},
+"105b:15": {
+"step": "Shakla"
+},
+"105b:16": {
+"step": "Shakla"
+},
+"105b:17": {
+"step": "Shakla"
+},
+"104b:1": {
+"step": "Shakla"
+},
+"104b:2": {
+"step": "Kasha"
+},
+"104b:3": {
+"step": "Teirutz"
+},
+"104b:4": {
+"step": "Shakla"
+},
+"104b:5": {
+"step": "Machlokes"
+},
+"104b:6": {
+"step": "Shakla"
+},
+"104b:7": {
+"step": "Machlokes"
+},
+"104b:8": {
+"step": "Raya"
+},
+"104b:9": {
+"step": "Shakla"
+},
+"104b:10": {
+"step": "Shakla"
+},
+"104b:11": {
+"step": "Teirutz"
+},
+"104b:12": {
+"step": "Shakla"
+},
+"104b:13": {
+"step": "Shakla"
+},
+"104b:14": {
+"step": "Shakla"
+},
+"104b:15": {
+"step": "Shakla"
+},
+"104b:16": {
+"step": "Teirutz"
+},
+"104b:17": {
+"step": "Teirutz"
+},
+"104b:18": {
+"step": "Maskana"
+},
+"104b:19": {
+"step": "Mishnah"
+},
+"59a:1": {
+"step": "Shakla"
+},
+"59a:2": {
+"step": "Machlokes"
+},
+"59a:3": {
+"step": "Kasha"
+},
+"59a:4": {
+"step": "Raya"
+},
+"59a:5": {
+"step": "Teirutz"
+},
+"59a:6": {
+"step": "Shakla"
+},
+"59a:7": {
+"step": "Kasha"
+},
+"59a:8": {
+"step": "Shakla"
+},
+"59a:9": {
+"step": "Shakla"
+},
+"59a:10": {
+"step": "Teirutz"
+},
+"59a:11": {
+"step": "Kasha"
+},
+"59a:12": {
+"step": "Teirutz"
+},
+"59a:13": {
+"step": "Shakla"
+},
+"59a:14": {
+"step": "Shakla"
+},
+"59a:15": {
+"step": "Shakla"
+},
+"59a:16": {
+"step": "Shakla"
+},
+"62a:1": {
+"step": "Machlokes"
+},
+"62a:2": {
+"step": "Raya"
+},
+"62a:3": {
+"step": "Machlokes"
+},
+"62a:4": {
+"step": "Teirutz"
+},
+"62a:5": {
+"step": "Raya"
+},
+"62a:6": {
+"step": "Shakla"
+},
+"62a:7": {
+"step": "Shakla"
+},
+"62a:8": {
+"step": "Raya"
+},
+"62a:9": {
+"step": "Teirutz"
+},
+"62a:10": {
+"step": "Kasha"
+},
+"71b:1": {
+"step": "Maskana"
+},
+"71b:2": {
+"step": "Machlokes"
+},
+"71b:3": {
+"step": "Teirutz"
+},
+"71b:4": {
+"step": "Teirutz"
+},
+"71b:5": {
+"step": "Kasha"
+},
+"71b:6": {
+"step": "Kasha"
+},
+"71b:7": {
+"step": "Shakla"
+},
+"71b:8": {
+"step": "Teirutz"
+},
+"71b:9": {
+"step": "Mishnah"
+},
+"71b:10": {
+"step": "Mishnah"
+},
+"71b:11": {
+"step": "Mishnah"
+},
+"71b:12": {
+"step": "Kasha"
+},
+"71b:13": {
+"step": "Teirutz"
+},
+"71b:14": {
+"step": "Shakla"
+},
+"71b:15": {
+"step": "Shakla"
+},
+"71b:16": {
+"step": "Kasha"
+},
+"28b:1": {
+"step": "Shakla"
+},
+"28b:2": {
+"step": "Machlokes"
+},
+"28b:3": {
+"step": "Teirutz"
+},
+"28b:4": {
+"step": "Shakla"
+},
+"28b:5": {
+"step": "Teirutz"
+},
+"28b:6": {
+"step": "Teirutz"
+},
+"28b:7": {
+"step": "Raya"
+},
+"28b:8": {
+"step": "Shakla"
+},
+"28b:9": {
+"step": "Shakla"
+},
+"28b:10": {
+"step": "Shakla"
+},
+"28b:11": {
+"step": "Machlokes"
+},
+"28b:12": {
+"step": "Machlokes"
+},
+"28b:13": {
+"step": "Shakla"
+},
+"28b:14": {
+"step": "Maskana"
+},
+"8a:1": {
+"step": "Shakla"
+},
+"8a:2": {
+"step": "Shakla"
+},
+"8a:3": {
+"step": "Shakla"
+},
+"8a:4": {
+"step": "Shakla"
+},
+"8a:5": {
+"step": "Shakla"
+},
+"8a:6": {
+"step": "Shakla"
+},
+"8a:7": {
+"step": "Shakla"
+},
+"8a:8": {
+"step": "Shakla"
+},
+"8a:9": {
+"step": "Teirutz"
+},
+"8a:10": {
+"step": "Shakla"
+},
+"8a:11": {
+"step": "Teirutz"
+},
+"8a:12": {
+"step": "Teirutz"
+},
+"8a:13": {
+"step": "Raya"
+},
+"8a:14": {
+"step": "Shakla"
+},
+"8a:15": {
+"step": "Teirutz"
+},
+"59b:1": {
+"step": "Shakla"
+},
+"59b:2": {
+"step": "Teirutz"
+},
+"59b:3": {
+"step": "Shakla"
+},
+"59b:4": {
+"step": "Teirutz"
+},
+"59b:5": {
+"step": "Shakla"
+},
+"59b:6": {
+"step": "Mishnah"
+},
+"59b:7": {
+"step": "Mishnah"
+},
+"59b:8": {
+"step": "Teirutz"
+},
+"59b:9": {
+"step": "Shakla"
+},
+"59b:10": {
+"step": "Shakla"
+},
+"59b:11": {
+"step": "Teirutz"
+},
+"59b:12": {
+"step": "Maskana"
+},
+"59b:13": {
+"step": "Shakla"
+},
+"37a:1": {
+"step": "Shakla"
+},
+"37a:2": {
+"step": "Teirutz"
+},
+"37a:3": {
+"step": "Shakla"
+},
+"37a:4": {
+"step": "Teirutz"
+},
+"37a:5": {
+"step": "Kasha"
+},
+"37a:6": {
+"step": "Shakla"
+},
+"37a:7": {
+"step": "Teirutz"
+},
+"37a:8": {
+"step": "Kasha"
+},
+"37a:9": {
+"step": "Teirutz"
+},
+"37a:10": {
+"step": "Machlokes"
+},
+"37a:11": {
+"step": "Kasha"
+},
+"78b:1": {
+"step": "Raya"
+},
+"78b:2": {
+"step": "Shakla"
+},
+"78b:3": {
+"step": "Kasha"
+},
+"78b:4": {
+"step": "Kasha"
+},
+"78b:5": {
+"step": "Teirutz"
+},
+"78b:6": {
+"step": "Shakla"
+},
+"78b:7": {
+"step": "Raya"
+},
+"78b:8": {
+"step": "Shakla"
+},
+"78b:9": {
+"step": "Teirutz"
+},
+"78b:10": {
+"step": "Shakla"
+},
+"78b:11": {
+"step": "Raya"
+},
+"78b:12": {
+"step": "Shakla"
+},
+"35a:1": {
+"step": "Kasha"
+},
+"35a:2": {
+"step": "Kasha"
+},
+"35a:3": {
+"step": "Shakla"
+},
+"35a:4": {
+"step": "Machlokes"
+},
+"35a:5": {
+"step": "Raya"
+},
+"35a:6": {
+"step": "Shakla"
+},
+"35b:1": {
+"step": "Kasha"
+},
+"35b:2": {
+"step": "Kasha"
+},
+"35b:3": {
+"step": "Raya"
+},
+"35b:4": {
+"step": "Kasha"
+},
+"35b:5": {
+"step": "Shakla"
+},
+"35b:6": {
+"step": "Kasha"
+},
+"35b:7": {
+"step": "Shakla"
+},
+"35b:8": {
+"step": "Kasha"
+},
+"43a:1": {
+"step": "Teirutz"
+},
+"43a:2": {
+"step": "Teirutz"
+},
+"43a:3": {
+"step": "Shakla"
+},
+"43a:4": {
+"step": "Shakla"
+},
+"43a:5": {
+"step": "Teirutz"
+},
+"43a:6": {
+"step": "Teirutz"
+},
+"43a:7": {
+"step": "Kasha"
+},
+"43a:8": {
+"step": "Teirutz"
+},
+"43a:9": {
+"step": "Kasha"
+},
+"43a:10": {
+"step": "Kasha"
+},
+"43a:11": {
+"step": "Shakla"
+},
+"43a:12": {
+"step": "Teirutz"
+},
+"43a:13": {
+"step": "Kasha"
+},
+"43a:14": {
+"step": "Maskana"
+},
+"43a:15": {
+"step": "Raya"
+},
+"43a:16": {
+"step": "Kasha"
+},
+"43a:17": {
+"step": "Shakla"
+},
+"100b:1": {
+"step": "Teirutz"
+},
+"100b:2": {
+"step": "Shakla"
+},
+"100b:3": {
+"step": "Machlokes"
+},
+"100b:4": {
+"step": "Shakla"
+},
+"100b:5": {
+"step": "Shakla"
+},
+"100b:6": {
+"step": "Teirutz"
+},
+"100b:7": {
+"step": "Kasha"
+},
+"100b:8": {
+"step": "Shakla"
+},
+"100b:9": {
+"step": "Teirutz"
+},
+"100b:10": {
+"step": "Teirutz"
+},
+"100b:11": {
+"step": "Teirutz"
+},
+"100b:12": {
+"step": "Raya"
+},
+"100b:13": {
+"step": "Teirutz"
+},
+"100b:14": {
+"step": "Teirutz"
+},
+"100b:15": {
+"step": "Shakla"
+},
+"100b:16": {
+"step": "Teirutz"
+},
+"100b:17": {
+"step": "Shakla"
+},
+"100b:18": {
+"step": "Shakla"
+},
+"100b:19": {
+"step": "Maskana"
+},
+"100b:20": {
+"step": "Mishnah"
+},
+"100b:21": {
+"step": "Mishnah"
+},
+"100b:22": {
+"step": "Mishnah"
+},
+"100b:23": {
+"step": "Shakla"
+},
+"100b:24": {
+"step": "Shakla"
+},
+"100b:25": {
+"step": "Shakla"
+},
+"100b:26": {
+"step": "Shakla"
+},
+"100b:27": {
+"step": "Shakla"
+},
+"81b:1": {
+"step": "Kasha"
+},
+"81b:2": {
+"step": "Shakla"
+},
+"81b:3": {
+"step": "Teirutz"
+},
+"81b:4": {
+"step": "Raya"
+},
+"81b:5": {
+"step": "Shakla"
+},
+"81b:6": {
+"step": "Raya"
+},
+"81b:7": {
+"step": "Teirutz"
+},
+"81b:8": {
+"step": "Kasha"
+},
+"81b:9": {
+"step": "Raya"
+},
+"81b:10": {
+"step": "Kasha"
+},
+"81b:11": {
+"step": "Teirutz"
+},
+"81b:12": {
+"step": "Kasha"
+},
+"81b:13": {
+"step": "Teirutz"
+},
+"103b:1": {
+"step": "Shakla"
+},
+"103b:2": {
+"step": "Shakla"
+},
+"103b:3": {
+"step": "Teirutz"
+},
+"103b:4": {
+"step": "Shakla"
+},
+"103b:5": {
+"step": "Teirutz"
+},
+"103b:6": {
+"step": "Teirutz"
+},
+"103b:7": {
+"step": "Teirutz"
+},
+"103b:8": {
+"step": "Teirutz"
+},
+"103b:9": {
+"step": "Shakla"
+},
+"103b:10": {
+"step": "Shakla"
+},
+"103b:11": {
+"step": "Teirutz"
+},
+"103b:12": {
+"step": "Raya"
+},
+"103b:13": {
+"step": "Kasha"
+},
+"103b:14": {
+"step": "Shakla"
+},
+"103b:15": {
+"step": "Shakla"
+},
+"103b:16": {
+"step": "Teirutz"
+},
+"103b:17": {
+"step": "Shakla"
+},
+"103b:18": {
+"step": "Machlokes"
+},
+"103b:19": {
+"step": "Shakla"
+},
+"103b:20": {
+"step": "Shakla"
+},
+"103b:21": {
+"step": "Shakla"
+},
+"103b:22": {
+"step": "Shakla"
+},
+"103b:23": {
+"step": "Kasha"
+},
+"103b:24": {
+"step": "Teirutz"
+},
+"103b:25": {
+"step": "Shakla"
+},
+"103b:26": {
+"step": "Shakla"
+},
+"73a:1": {
+"step": "Teirutz"
+},
+"73a:2": {
+"step": "Shakla"
+},
+"73a:3": {
+"step": "Shakla"
+},
+"73a:4": {
+"step": "Shakla"
+},
+"73a:5": {
+"step": "Shakla"
+},
+"73a:6": {
+"step": "Kasha"
+},
+"55a:1": {
+"step": "Shakla"
+},
+"55a:2": {
+"step": "Machlokes"
+},
+"55a:3": {
+"step": "Machlokes"
+},
+"55a:4": {
+"step": "Maskana"
+},
+"55a:5": {
+"step": "Machlokes"
+},
+"55a:6": {
+"step": "Shakla"
+},
+"55a:7": {
+"step": "Machlokes"
+},
+"55a:8": {
+"step": "Shakla"
+},
+"55a:9": {
+"step": "Machlokes"
+},
+"55a:10": {
+"step": "Raya"
+},
+"34a:1": {
+"step": "Shakla"
+},
+"34a:2": {
+"step": "Teirutz"
+},
+"34a:3": {
+"step": "Raya"
+},
+"34a:4": {
+"step": "Shakla"
+},
+"34a:5": {
+"step": "Machlokes"
+},
+"34a:6": {
+"step": "Kasha"
+},
+"34a:7": {
+"step": "Shakla"
+},
+"34a:8": {
+"step": "Shakla"
+},
+"34a:9": {
+"step": "Shakla"
+},
+"34a:10": {
+"step": "Teirutz"
+},
+"45a:1": {
+"step": "Shakla"
+},
+"45a:2": {
+"step": "Kasha"
+},
+"45a:3": {
+"step": "Shakla"
+},
+"45a:4": {
+"step": "Teirutz"
+},
+"45a:5": {
+"step": "Teirutz"
+},
+"45a:6": {
+"step": "Machlokes"
+},
+"45a:7": {
+"step": "Shakla"
+},
+"42b:1": {
+"step": "Kasha"
+},
+"42b:2": {
+"step": "Raya"
+},
+"42b:3": {
+"step": "Shakla"
+},
+"42b:4": {
+"step": "Teirutz"
+},
+"42b:5": {
+"step": "Shakla"
+},
+"42b:6": {
+"step": "Shakla"
+},
+"42b:7": {
+"step": "Teirutz"
+},
+"42b:8": {
+"step": "Kasha"
+},
+"42b:9": {
+"step": "Shakla"
+},
+"42b:10": {
+"step": "Shakla"
+},
+"42b:11": {
+"step": "Shakla"
+},
+"42b:12": {
+"step": "Kasha"
+},
+"42b:13": {
+"step": "Shakla"
+},
+"42b:14": {
+"step": "Shakla"
+},
+"42b:15": {
+"step": "Kasha"
+},
+"42b:16": {
+"step": "Shakla"
+},
+"88b:1": {
+"step": "Shakla"
+},
+"88b:2": {
+"step": "Machlokes"
+},
+"88b:3": {
+"step": "Kasha"
+},
+"88b:4": {
+"step": "Shakla"
+},
+"88b:5": {
+"step": "Machlokes"
+},
+"88b:6": {
+"step": "Shakla"
+},
+"88b:7": {
+"step": "Kasha"
+},
+"88b:8": {
+"step": "Shakla"
+},
+"88b:9": {
+"step": "Machlokes"
+},
+"88b:10": {
+"step": "Kasha"
+},
+"88b:11": {
+"step": "Machlokes"
+},
+"88b:12": {
+"step": "Mishnah"
+},
+"17a:1": {
+"step": "Shakla"
+},
+"17a:2": {
+"step": "Raya"
+},
+"17a:3": {
+"step": "Shakla"
+},
+"17a:4": {
+"step": "Shakla"
+},
+"17a:5": {
+"step": "Shakla"
+},
+"17a:6": {
+"step": "Shakla"
+},
+"17a:7": {
+"step": "Teirutz"
+},
+"17a:8": {
+"step": "Shakla"
+},
+"17a:9": {
+"step": "Shakla"
+},
+"17a:10": {
+"step": "Teirutz"
+},
+"17a:11": {
+"step": "Shakla"
+},
+"17a:12": {
+"step": "Shakla"
+},
+"33b:1": {
+"step": "Teirutz"
+},
+"33b:2": {
+"step": "Kasha"
+},
+"33b:3": {
+"step": "Raya"
+},
+"33b:4": {
+"step": "Raya"
+},
+"33b:5": {
+"step": "Kasha"
+},
+"33b:6": {
+"step": "Shakla"
+},
+"33b:7": {
+"step": "Kasha"
+},
+"33b:8": {
+"step": "Shakla"
+},
+"33b:9": {
+"step": "Kasha"
+},
+"33b:10": {
+"step": "Shakla"
+},
+"33b:11": {
+"step": "Kasha"
+},
+"33b:12": {
+"step": "Raya"
+},
+"33b:13": {
+"step": "Kasha"
+},
+"33b:14": {
+"step": "Kasha"
+},
+"80b:1": {
+"step": "Shakla"
+},
+"80b:2": {
+"step": "Shakla"
+},
+"80b:3": {
+"step": "Shakla"
+},
+"80b:4": {
+"step": "Maskana"
+},
+"80b:5": {
+"step": "Shakla"
+},
+"80b:6": {
+"step": "Mishnah"
+},
+"80b:7": {
+"step": "Mishnah"
+},
+"80b:8": {
+"step": "Mishnah"
+},
+"80b:9": {
+"step": "Mishnah"
+},
+"80b:10": {
+"step": "Mishnah"
+},
+"80b:11": {
+"step": "Mishnah"
+},
+"80b:12": {
+"step": "Mishnah"
+},
+"80b:13": {
+"step": "Mishnah"
+},
+"80b:14": {
+"step": "Teirutz"
+}
+}
+}
