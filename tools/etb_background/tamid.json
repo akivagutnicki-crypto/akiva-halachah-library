@@ -1,0 +1,958 @@
+{
+ "tamid": {
+  "27a:4:2": [
+   [
+    "Rav Yehuda",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:5:2": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:9:2": [
+   [
+    "Rabbi Yehoshua ben Levi",
+    "Rabbi Yehoshua ben Levi, an early Amora of Lod.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:13:2": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:13:4": [
+   [
+    "Rabbi Natan",
+    "Rabbi Natan (HaBavli), a Tanna from Bavel.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:17:1": [
+   [
+    "Rav Pappa",
+    "Rav Pappa, student of Abaye and Rava, head of the yeshivah of Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:3:1": [
+   [
+    "Shemos 25:17",
+    "וְעָשִׂיתָ כַפֹּרֶת זָהָב טָהוֹר אַמָּתַיִם וָחֵצִי אָרְכָּהּ וְאַמָּה וָחֵצִי רָחְבָּהּ׃ — And thou shalt make a covering of pure gold: two cubits and a half shall be its length, and a cubit and a half its breadth.",
+    "https://www.sefaria.org/Exodus.25.17",
+    "pasuk"
+   ]
+  ],
+  "27a:4:3": [
+   [
+    "Divrei HaYamim I 26:17",
+    "לַמִּזְרָח הַלְוִיִּם שִׁשָּׁה לַצָּפוֹנָה לַיּוֹם אַרְבָּעָה לַנֶּגְבָּה לַיּוֹם אַרְבָּעָה וְלָאֲסֻפִּים שְׁנַיִם שְׁנָיִם׃ — Eastwards were six Levites, northwards four a day, southwards four a day, and towards Asuppim two and two.",
+    "https://www.sefaria.org/I_Chronicles.26.17",
+    "pasuk"
+   ]
+  ],
+  "27a:7:1": [
+   [
+    "Divrei HaYamim I 26:18",
+    "לַפַּרְבָּר לַמַּעֲרָב אַרְבָּעָה לַמְסִלָּה שְׁנַיִם לַפַּרְבָּר׃ — At Parbar westwards, four at the causeway, and two at Parbar.",
+    "https://www.sefaria.org/I_Chronicles.26.18",
+    "pasuk"
+   ]
+  ],
+  "29a:6:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "29a:7:1": [
+   [
+    "Rabbi Ami",
+    "Rabbi Ami, an Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "29a:11:1": [
+   [
+    "Shmuel",
+    "Shmuel, first-generation Amora of Neharde'a, Rav's colleague; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "29a:8:2": [
+   [
+    "Devarim 1:28",
+    "אָנָה אֲנַחְנוּ עֹלִים אַחֵינוּ הֵמַסּוּ אֶת־לְבָבֵנוּ לֵאמֹר עַם גָּדוֹל וָרָם מִמֶּנּוּ עָרִים גְּדֹלֹת וּבְצוּרֹת בַּשָּׁמָיִם וְגַם־בְּנֵי עֲנָקִים רָאִינוּ שָׁם׃ — Whither shall we go up? our brethren have made our heart faint, saying, The people are greater and taller than we; the cities are great and fortified up to heaven; and moreover we have seen the sons of the ῾Anaqim there.",
+    "https://www.sefaria.org/Deuteronomy.1.28",
+    "pasuk"
+   ],
+   [
+    "Devarim 9:1",
+    "שְׁמַע יִשְׂרָאֵל אַתָּה עֹבֵר הַיּוֹם אֶת־הַיַּרְדֵּן לָבֹא לָרֶשֶׁת גּוֹיִם גְּדֹלִים וַעֲצֻמִים מִמֶּךָּ עָרִים גְּדֹלֹת וּבְצֻרֹת בַּשָּׁמָיִם׃ — Hear, O Yisra᾽el: Thou art to pass over the Yarden this day, to go in to possess nations greater and mightier than thyself, cities great and fortified up to heaven,",
+    "https://www.sefaria.org/Deuteronomy.9.1",
+    "pasuk"
+   ]
+  ],
+  "29a:10:2": [
+   [
+    "Melachim I 1:40",
+    "וַיַּעֲלוּ כָל־הָעָם אַחֲרָיו וְהָעָם מְחַלְּלִים בַּחֲלִלִים וּשְׂמֵחִים שִׂמְחָה גְדוֹלָה וַתִּבָּקַע הָאָרֶץ בְּקוֹלָם׃ — And all the people came up after him, and the people piped with pipes, and rejoiced with great joy, so that the earth was split with the sound of them.",
+    "https://www.sefaria.org/I_Kings.1.40",
+    "pasuk"
+   ]
+  ],
+  "30b:3:6": [
+   [
+    "Yechezkel 44:2",
+    "וַיֹּאמֶר אֵלַי יְהוָה הַשַּׁעַר הַזֶּה סָגוּר יִהְיֶה לֹא יִפָּתֵחַ וְאִישׁ לֹא־יָבֹא בוֹ כִּי יְהוָה אֱלֹהֵי־יִשְׂרָאֵל בָּא בוֹ וְהָיָה סָגוּר׃ — Then the Lord said to me; This gate shall be shut, it shall not be opened, and no man shall enter in by it; because the Lord, the God of Yisra᾽el, has entered in by it, therefore it shall be shut.",
+    "https://www.sefaria.org/Ezekiel.44.2",
+    "pasuk"
+   ]
+  ],
+  "28a:1:4": [
+   [
+    "Rabbi Eliezer ben Yaakov",
+    "Rabbi Eliezer ben Yaakov, a Tanna whose Mishnah is 'small but clean.'",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:2:1": [
+   [
+    "Rabbi Chiya bar Abba",
+    "Rabbi Chiya bar Abba, a student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:3:1": [
+   [
+    "Rebbi",
+    "Rebbi, Rabbi Yehudah HaNasi, compiler of the Mishnah.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:6:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:10:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "32b:10:3": [
+   [
+    "Rabbi Eliezer ben Yaakov",
+    "Rabbi Eliezer ben Yaakov, a Tanna whose Mishnah is 'small but clean.'",
+    "",
+    "sage"
+   ]
+  ],
+  "32b:6:1": [
+   [
+    "Kumi Roni Va'lailah (קומי רוני בלילה)",
+    "Arise, cry out in the night (Eichah 2:19). This verse refers to learning Torah, the true alternative to Alexander's worldview (MAHARSHA).",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-032.htm#42"
+   ],
+   [
+    "Eichah 2:19",
+    "קוּמִי רֹנִּי בליל [בַלַּיְלָה] לְרֹאשׁ אַשְׁמֻרוֹת שִׁפְכִי כַמַּיִם לִבֵּךְ נֹכַח פְּנֵי אֲדֹנָי שְׂאִי אֵלָיו כַּפַּיִךְ עַל־נֶפֶשׁ עוֹלָלַיִךְ הָעֲטוּפִים בְּרָעָב בְּרֹאשׁ כָּל־חוּצוֹת׃ — Arise, cry out in the night: in the beginning of the watches pour out thy heart like water before the face of the Lord: lift up thy hands towards him for the life of thy young children, that faint for hunger at the head of every street.",
+    "https://www.sefaria.org/Lamentations.2.19",
+    "pasuk"
+   ],
+   [
+    "Yeshayahu 54:13",
+    "וְכָל־בָּנַיִךְ לִמּוּדֵי יְהוָה וְרַב שְׁלוֹם בָּנָיִךְ׃ — And all thy children shall be taught of the Lord; and great shall be the peace of thy children.",
+    "https://www.sefaria.org/Isaiah.54.13",
+    "pasuk"
+   ]
+  ],
+  "26b:6:3": [
+   [
+    "Li'vlosh ha'Azarah (לבלוש העזרה)",
+    "To check the Azarah.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-026.htm#15"
+   ],
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "26b:6:4": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "26b:7:3": [
+   [
+    "Melachim I 6:7",
+    "וְהַבַּיִת בְּהִבָּנֹתוֹ אֶבֶן־שְׁלֵמָה מַסָּע נִבְנָה וּמַקָּבוֹת וְהַגַּרְזֶן כָּל־כְּלִי בַרְזֶל לֹא־נִשְׁמַע בַּבַּיִת בְּהִבָּנֹתוֹ׃ — And the house, when it was in building, was built of stone made ready before it was brought there: so that there was neither hammer nor axe nor any tool of iron heard in the house, while it was being built.",
+    "https://www.sefaria.org/I_Kings.6.7",
+    "pasuk"
+   ]
+  ],
+  "26b:8:2": [
+   [
+    "Melachim I 7:10",
+    "וּמְיֻסָּד אֲבָנִים יְקָרוֹת אֲבָנִים גְּדֹלוֹת אַבְנֵי עֶשֶׂר אַמּוֹת וְאַבְנֵי שְׁמֹנֶה אַמּוֹת׃ — And the foundation was of costly stones, great stones, stones of ten cubits, and stones of eight cubits.",
+    "https://www.sefaria.org/I_Kings.7.10",
+    "pasuk"
+   ]
+  ],
+  "29b:1:2": [
+   [
+    "Rabbi Tzadok",
+    "Rabbi Tzadok, a Tanna who saw the Churban.",
+    "",
+    "sage"
+   ]
+  ],
+  "29b:2:2": [
+   [
+    "Rebbi Shimon ha'Sgan (רבי שמעון הסגן)",
+    "Rebbi Shimon, the deputy Kohen Gadol (according to the Shitah Mekubetzes, the Girsa is Rebbi Shimon ben ha'Segan)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-029.htm#18"
+   ],
+   [
+    "Rabban Shimon ben Gamliel",
+    "Rabban Shimon ben Gamliel, Nasi, father of Rebbi.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "29b:4:5": [
+   [
+    "Rav Acha bar Yaakov",
+    "Rav Acha bar Yaakov, a Babylonian Amora.",
+    "",
+    "sage"
+   ]
+  ],
+  "29b:6:4": [
+   [
+    "Shikmah (שקמה)",
+    "Sycomore tree (or Egyptian fig)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-029.htm#30"
+   ],
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "29b:5:1": [
+   [
+    "Vayikra 1:8",
+    "וְעָרְכוּ בְּנֵי אַהֲרֹן הַכֹּהֲנִים אֵת הַנְּתָחִים אֶת־הָרֹאשׁ וְאֶת־הַפָּדֶר עַל־הָעֵצִים אֲשֶׁר עַל־הָאֵשׁ אֲשֶׁר עַל־הַמִּזְבֵּחַ׃ — and the priests, Aharon’s sons, shall lay the parts, the head, and the fat, in order upon the wood that is on the fire which is upon the altar:",
+    "https://www.sefaria.org/Leviticus.1.8",
+    "pasuk"
+   ]
+  ],
+  "26a:5:2": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "26a:10:1": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "33a:13:1": [
+   [
+    "Vayikra 16:17",
+    "וְכָל־אָדָם לֹא־יִהְיֶה בְּאֹהֶל מוֹעֵד בְּבֹאוֹ לְכַפֵּר בַּקֹּדֶשׁ עַד־צֵאתוֹ וְכִפֶּר בַּעֲדוֹ וּבְעַד בֵּיתוֹ וּבְעַד כָּל־קְהַל יִשְׂרָאֵל׃ — And there shall be no man in the Tent of Meeting when he goes in to make atonement in the holy place, until he comes out, and have made atonement for himself, and for his household, and for all the congregation of Yisra᾽el.",
+    "https://www.sefaria.org/Leviticus.16.17",
+    "pasuk"
+   ]
+  ],
+  "27b:3:2": [
+   [
+    "Rabbi Yehoshua ben Levi",
+    "Rabbi Yehoshua ben Levi, an early Amora of Lod.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "27b:4:2": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "27b:10:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "27b:11:2": [
+   [
+    "Rabbi Abba",
+    "Rabbi Abba, an Amora who went from Bavel to Eretz Yisrael.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Safra",
+    "Rav Safra, a Babylonian Amora.",
+    "",
+    "sage"
+   ]
+  ],
+  "27b:13:2": [
+   [
+    "Rabban Shimon ben Gamliel",
+    "Rabban Shimon ben Gamliel, Nasi, father of Rebbi.",
+    "",
+    "sage"
+   ]
+  ],
+  "27b:14:1": [
+   [
+    "Rav Huna",
+    "Rav Huna, Rav's student and successor as head of the yeshivah of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "27b:1:1": [
+   [
+    "Shemos 39:29",
+    "וְאֶת־הָאַבְנֵט שֵׁשׁ מָשְׁזָר וּתְכֵלֶת וְאַרְגָּמָן וְתוֹלַעַת שָׁנִי מַעֲשֵׂה רֹקֵם כַּאֲשֶׁר צִוָּה יְהוָה אֶת־מֹשֶׁה׃ — and a girdle of fine twined linen, and blue, and purple, and scarlet, the work of an embroiderer; as the Lord commanded Moshe.",
+    "https://www.sefaria.org/Exodus.39.29",
+    "pasuk"
+   ]
+  ],
+  "27b:2:1": [
+   [
+    "Vayikra 19:19",
+    "אֶת־חֻקֹּתַי תִּשְׁמֹרוּ בְּהֶמְתְּךָ לֹא־תַרְבִּיעַ כִּלְאַיִם שָׂדְךָ לֹא־תִזְרַע כִּלְאָיִם וּבֶגֶד כִּלְאַיִם שַׁעַטְנֵז לֹא יַעֲלֶה עָלֶיךָ׃ — You shall keep my statutes. Thou shalt not let thy cattle gender with a diverse kind: thou shalt not sow thy field with mingled seed: neither shall a garment mingled of linen and wool come upon thee.",
+    "https://www.sefaria.org/Leviticus.19.19",
+    "pasuk"
+   ]
+  ],
+  "30a:2:3": [
+   [
+    "Rav Chisda",
+    "Rav Chisda, student of Rav, an Amora of Sura.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Huna",
+    "Rav Huna, Rav's student and successor as head of the yeshivah of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "30a:8:3": [
+   [
+    "Masya Ben Shmuel Omer (מתיא בן שמואל אומר)",
+    "(a) Masya ben Shmuel argues with the Tana Kama, contending that the answer was not Barkai but He'ir Penei Chol ha'Mizrach; (b)…",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-030.htm#12"
+   ],
+   [
+    "Shmuel",
+    "Shmuel, first-generation Amora of Neharde'a, Rav's colleague; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "30a:9:1": [
+   [
+    "Shemos 25:30",
+    "וְנָתַתָּ עַל־הַשֻּׁלְחָן לֶחֶם פָּנִים לְפָנַי תָּמִיד׃ — And thou shalt set upon the table showbread before me always.",
+    "https://www.sefaria.org/Exodus.25.30",
+    "pasuk"
+   ]
+  ],
+  "32a:3:2": [
+   [
+    "Bereishis 1:1",
+    "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ׃ — IN THE BEGINNING God created the heaven and the earth.",
+    "https://www.sefaria.org/Genesis.1.1",
+    "pasuk"
+   ],
+   [
+    "Bereishis 1:2",
+    "וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃ — And the earth was without form and void; and darkness was on the face of the deep. And a wind from God moved over the surface of the waters.",
+    "https://www.sefaria.org/Genesis.1.2",
+    "pasuk"
+   ]
+  ],
+  "32a:4:2": [
+   [
+    "Bereishis 1:3",
+    "וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃ — And God said, Let there be light: and there was light.",
+    "https://www.sefaria.org/Genesis.1.3",
+    "pasuk"
+   ]
+  ],
+  "31b:5:3": [
+   [
+    "Rav Chisda",
+    "Rav Chisda, student of Rav, an Amora of Sura.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Huna",
+    "Rav Huna, Rav's student and successor as head of the yeshivah of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "31b:11:4": [
+   [
+    "Rav Yitzchak",
+    "Rav Yitzchak, a Babylonian Amora.",
+    "",
+    "sage"
+   ]
+  ],
+  "31b:5:1": [
+   [
+    "Vayikra 18:3",
+    "כְּמַעֲשֵׂה אֶרֶץ־מִצְרַיִם אֲשֶׁר יְשַׁבְתֶּם־בָּהּ לֹא תַעֲשׂוּ וּכְמַעֲשֵׂה אֶרֶץ־כְּנַעַן אֲשֶׁר אֲנִי מֵבִיא אֶתְכֶם שָׁמָּה לֹא תַעֲשׂוּ וּבְחֻקֹּתֵיהֶם לֹא תֵלֵכוּ׃ — After the doings of the land of Miżrayim, in which you dwelt, shall you not do: and after the doings of the land of Kena῾an, into which I bring you, shall you not do: neither shall you walk in their practices.",
+    "https://www.sefaria.org/Leviticus.18.3",
+    "pasuk"
+   ]
+  ],
+  "28b:3:2": [
+   [
+    "Rabbi Eliezer ben Yaakov",
+    "Rabbi Eliezer ben Yaakov, a Tanna whose Mishnah is 'small but clean.'",
+    "",
+    "sage"
+   ]
+  ],
+  "28b:4:2": [
+   [
+    "Rav Chisda",
+    "Rav Chisda, student of Rav, an Amora of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "28b:6:2": [
+   [
+    "Rabbah",
+    "Rabbah (bar Nachmani), head of the yeshivah of Pumbedisa, teacher of Abaye.",
+    "",
+    "sage"
+   ]
+  ],
+  "28b:6:3": [
+   [
+    "L'hachem Chamim L'revichah (להחם חמין לרביכה)",
+    "To heat up water for the preparation of the Chavitin (which are called Revichah since one of the processes in their preparation is…",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-028.htm#25"
+   ],
+   [
+    "Rav Yehuda",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "28b:2:1": [
+   [
+    "Vayikra 1:16",
+    "וְהֵסִיר אֶת־מֻרְאָתוֹ בְּנֹצָתָהּ וְהִשְׁלִיךְ אֹתָהּ אֵצֶל הַמִּזְבֵּחַ קֵדְמָה אֶל־מְקוֹם הַדָּשֶׁן׃ — and he shall remove its crop with its feathers, and cast it beside the altar on the east part, by the place of the ashes:",
+    "https://www.sefaria.org/Leviticus.1.16",
+    "pasuk"
+   ]
+  ],
+  "28b:3:3": [
+   [
+    "Vayikra 6:5",
+    "וְהָאֵשׁ עַל־הַמִּזְבֵּחַ תּוּקַד־בּוֹ לֹא תִכְבֶּה וּבִעֵר עָלֶיהָ הַכֹּהֵן עֵצִים בַּבֹּקֶר בַּבֹּקֶר וְעָרַךְ עָלֶיהָ הָעֹלָה וְהִקְטִיר עָלֶיהָ חֶלְבֵי הַשְּׁלָמִים׃ — And the fire upon the altar shall be kept burning in it; it shall not be put out: and the priest shall burn wood on it every morning, and lay the burnt offering in order upon it; and he shall burn on it the fat of the peace offerings.",
+    "https://www.sefaria.org/Leviticus.6.5",
+    "pasuk"
+   ],
+   [
+    "Devarim 16:21",
+    "לֹא־תִטַּע לְךָ אֲשֵׁרָה כָּל־עֵץ אֵצֶל מִזְבַּח יְהוָה אֱלֹהֶיךָ אֲשֶׁר תַּעֲשֶׂה־לָּךְ׃ — Thou shalt not plant thee an ashera of any tree near the altar of the Lord thy God, which thou shalt make thee.",
+    "https://www.sefaria.org/Deuteronomy.16.21",
+    "pasuk"
+   ]
+  ],
+  "33b:5:4": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "33b:5:5": [
+   [
+    "Vayikra 9:22",
+    "וַיִּשָּׂא אַהֲרֹן אֶת־ידו [יָדָיו] אֶל־הָעָם וַיְבָרְכֵם וַיֵּרֶד מֵעֲשֹׂת הַחַטָּאת וְהָעֹלָה וְהַשְּׁלָמִים׃ — And Aharon lifted up his hand towards the people, and blessed them, and came down from offering the sin offering, and the burnt offering, and the peace offerings.",
+    "https://www.sefaria.org/Leviticus.9.22",
+    "pasuk"
+   ],
+   [
+    "Shemos 28:36",
+    "וְעָשִׂיתָ צִּיץ זָהָב טָהוֹר וּפִתַּחְתָּ עָלָיו פִּתּוּחֵי חֹתָם קֹדֶשׁ לַיהוָה׃ — And thou shalt make a plate of pure gold, and engrave upon it, like the engravings of a signet, Holiness to the Lord.",
+    "https://www.sefaria.org/Exodus.28.36",
+    "pasuk"
+   ]
+  ],
+  "31a:4:1": [
+   [
+    "Peder",
+    "The sheet of fat that covers the innards; it was laid over the neck incision so that the blood would not show, and offered with the limbs (Rashi; Rosh).",
+    "",
+    "word"
+   ]
+  ],
+  "25b:1:3": [
+   [
+    "Beis Avtinas (בית אבטינס)",
+    "This Lishkah had an upper story where a Kohen stood guard. It is the place where the Ketores was made.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-025.htm#3"
+   ]
+  ],
+  "25b:3:1": [
+   [
+    "Pirchei Kehunah (פרחי כהונה)",
+    "Young Kohanim.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-025.htm#11"
+   ]
+  ],
+  "26a:3:4": [
+   [
+    "Mi'kros ha'Gever (מקרות הגבר)",
+    "(a) from the crowing of the rooster; (b) from the call of the man who announced, Arise, Kohanim to your service.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-026.htm#5"
+   ]
+  ],
+  "26a:4:2": [
+   [
+    "Yavo V'yafis (יבא ויפיס)",
+    "Should come and take part in the lottery.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-026.htm#6"
+   ]
+  ],
+  "26a:1:1": [
+   [
+    "B'mesibah (במסיבה)",
+    "In the tunnel.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-026.htm#1"
+   ]
+  ],
+  "26b:7:2": [
+   [
+    "Gezerta D'itztavsa D'salkei Behu L'itztavsa (גזרתא דאצטבתא דסלקי בהו לאצטבתא)",
+    "The hewn stone platforms upon which they would climb up to their beds, which were upon other narrower platforms.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-026.htm#17"
+   ]
+  ],
+  "26b:1:2": [
+   [
+    "Gevihei Migbah Ka'aliyos (גביהי מגבה כעליות)",
+    "They were elevated like upper stories (having been built upon a mound)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-026.htm#8"
+   ]
+  ],
+  "26b:3:2": [
+   [
+    "V'yilavu Alecha Vi'sharesucha (וילוו עליך וישרתוך)",
+    "And they will be your associates and minister to you (Bamidbar 18:2)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-026.htm#11"
+   ]
+  ],
+  "27a:17:2": [
+   [
+    "Tefilin Min ha'Tzad Sharyan (תפילין מן הצד שריין)",
+    "It is permitted to sleep with Tefilin at one's side (on the bed)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-027.htm#18"
+   ]
+  ],
+  "27a:3:8": [
+   [
+    "Achorei Beis ha'Kapores (אחורי בית הכפורת)",
+    "The eleven Amos behind the Heichal, between the Heichal and the western wall of the Azarah.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-027.htm#6"
+   ]
+  ],
+  "27a:6:3": [
+   [
+    "B'tzavsa Hu D'azil (בצוותא הוא דאזיל)",
+    "He went to keep him company.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-027.htm#11"
+   ]
+  ],
+  "27b:14:2": [
+   [
+    "Chashich Takin Nafshach; Kadim Takin Nafshach (חשיך תקין נפשך וקדים תקין נפשך)",
+    "Relieve yourself when it becomes dark; relieve yourself early in the morning before it becomes light (when people are not around)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-027.htm#32"
+   ]
+  ],
+  "27b:4:3": [
+   [
+    "Namta Gamda D'narash, Shari (נמטא גמדא דנרש שריא)",
+    "Hard felt that is produced in Narash is permitted to sit upon.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-027.htm#25"
+   ]
+  ],
+  "27b:3:1": [
+   [
+    "D'mafsik Midi (דמפסיק מידי)",
+    "He places something between him and the Kil'ayim.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-027.htm#23"
+   ]
+  ],
+  "28a:7:4": [
+   [
+    "Hatzbi'u (הצביעו)",
+    "Put out one or two fingers.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-028.htm#5"
+   ]
+  ],
+  "28a:12:1": [
+   [
+    "Achsadra (אכסדרה)",
+    "The area inside and adjacent to the walls of the Azarah that was covered with a roof supported by pillars.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-028.htm#8"
+   ]
+  ],
+  "28a:11:1": [
+   [
+    "Pishpesh (הפשפש)",
+    "The small door or gate contained in (or next to) a larger one.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-028.htm#7"
+   ]
+  ],
+  "28b:2:2": [
+   [
+    "Holech L'mizracho Shel Kevesh (הולך במזרחו של כבש)",
+    "He would walk on the eastern side of the ramp.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-028.htm#17"
+   ]
+  ],
+  "28b:10:3": [
+   [
+    "Lo Hayu Medashnin Oso (לא היו מדשנין אותו)",
+    "They would not remove its ashes.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-028.htm#32"
+   ]
+  ],
+  "28b:1:1": [
+   [
+    "Muchni La'kiyor (מוכני לכיור)",
+    "The pulley used to raise and lower the Kiyor.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-028.htm#14"
+   ]
+  ],
+  "29a:3:5": [
+   [
+    "Matzisin Es ha'Alyesa (מציתים את האליתא)",
+    "Light the kindling wood.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-029.htm#6"
+   ]
+  ],
+  "29a:5:3": [
+   [
+    "Bazichei Levonah (בזיכי לבונה)",
+    "The bowls of frankincense.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-029.htm#7"
+   ]
+  ],
+  "29a:13:3": [
+   [
+    "Al Pesach ha'Heichal (על פתח ההיכל)",
+    "At the door of the Heichal of the Beis ha'Mikdash.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-029.htm#14"
+   ]
+  ],
+  "29a:7:2": [
+   [
+    "Leshon Havai (לשון הבאי)",
+    "An exaggerated fashion.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-029.htm#10"
+   ]
+  ],
+  "29b:5:3": [
+   [
+    "Etzim ha'Nitochim Liheyos Esh (עצים הנתוכים להיות אש)",
+    "Wood that melts into fire, i.e. it burns quickly.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-029.htm#25"
+   ]
+  ],
+  "30a:9:7": [
+   [
+    "Lishkah She'osin Bah Lechem ha'Panim (לשכה שעושין בה לחם הפנים)",
+    "The Chamber of the Bakers of the Lechem ha'Panim was the southeastern chamber of the Beis ha'Moked.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-030.htm#17"
+   ]
+  ],
+  "30a:3:3": [
+   [
+    "Mekomos Mekomos Avdei (מקומות מקומות עבדי)",
+    "The fine kindling wood was placed in numerous places.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-030.htm#6"
+   ]
+  ],
+  "30a:1:5": [
+   [
+    "Telas Breichi Minaihu (תלת בריכי מינייהו)",
+    "And three branches from it (the resulting tree, that will eventually grow very thick branches)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-030.htm#3"
+   ]
+  ],
+  "30b:6:1": [
+   [
+    "Kol Gevini Karoz (קול גביני כרוז)",
+    "The voice of Gevini the Announcer. He would stand every morning on Har ha'Bayis in front of the closed door of the Beis ha'Moked and…",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-030.htm#33"
+   ]
+  ],
+  "30b:8:6": [
+   [
+    "Shulchanos Shel Shayish (שולחנות של שיש)",
+    "Eight marble tables upon which the intestines were washed.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-030.htm#41"
+   ]
+  ],
+  "30b:7:1": [
+   [
+    "Pitum ha'Ketores (פיטום הקטורת)",
+    "The compounding of the Ketores.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-030.htm#35"
+   ]
+  ],
+  "30b:3:1": [
+   [
+    "Pishpesh ha'Tzefoni (פשפש הצפוני)",
+    "The small entrance to the north of the entrance to the Heichal that led into the most northeastern compartment.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-030.htm#24"
+   ]
+  ],
+  "31a:4:8": [
+   [
+    "Shulchanos Shel Shayish (שולחנות של שיש)",
+    "Eight marble tables upon which the intestines were washed.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-031.htm#6"
+   ]
+  ],
+  "31a:5:3": [
+   [
+    "Etzba ha'Kaved (אצבע הכבד)",
+    "The caudal lobe of the liver, or the diaphragm.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-031.htm#7"
+   ]
+  ],
+  "31a:1:2": [
+   [
+    "Arkuvo (ערקובו)",
+    "The joint of the lower knee.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-031.htm#1"
+   ]
+  ],
+  "31b:4:2": [
+   [
+    "Yad V'regel K'akeidas Yitzchak Ben Avraham (יד ורגל כעקידת יצחק בן אברהם)",
+    "With each foreleg tied to each hind leg, like the binding of Yitzchak the son of Avraham.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-031.htm#13"
+   ]
+  ],
+  "31b:9:1": [
+   [
+    "Shenayim Mi'bifinim Al Pesach ha'Bayis (שנים מבפנים על פתח הבית)",
+    "The two tables in the Ulam, at the entrance to the Heichal, are used as temporary stations for the Lechem ha'Panim.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-031.htm#20"
+   ]
+  ],
+  "31b:15:1": [
+   [
+    "Aleksandrus Mokdon (אלכסנדרוס מוקדון)",
+    "Alexander the Macedonian; also known as Alexander the Great, the first king of the Greek Empire.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-031.htm#27"
+   ]
+  ],
+  "31b:10:2": [
+   [
+    "Echad Shel Zahav Bi'fnim (אחד של זהב בפנים)",
+    "The Golden Table in the Heichal, upon which the Lechem ha'Panim is placed.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-031.htm#22"
+   ]
+  ],
+  "32a:7:1": [
+   [
+    "Eidein Miskeri Chakim (אידין מתקרי חכים)",
+    "Who is considered (lit. called) a wise person?",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-032.htm#8"
+   ]
+  ],
+  "32a:8:2": [
+   [
+    "V'yiskabel Al Biryasa (ויתקבל על ברייתא)",
+    "And be acceptable to people.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-032.htm#10"
+   ]
+  ],
+  "32a:13:2": [
+   [
+    "Kiburei D'misnei (קיבורי דמתני)",
+    "Coils of linen rope.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-032.htm#26"
+   ]
+  ],
+  "32a:6:2": [
+   [
+    "Akra'i B'alma (אקראי בעלמא)",
+    "(a) by chance; (b) according to the reading A'KERA'EI B'ALMA, only with regard to verses (MAHARSHA)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-032.htm#7"
+   ]
+  ],
+  "32b:3:1": [
+   [
+    "Idli Kulei (אידלי כוליה)",
+    "He went all the way up along the bank (i.e. he followed the river to its source)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-032.htm#34"
+   ]
+  ],
+  "32b:4:1": [
+   [
+    "D'visra V'dama (דבישרא ודמא)",
+    "Of flesh and blood.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-032.htm#38"
+   ]
+  ],
+  "32b:10:1": [
+   [
+    "Chadashim L'ketores (חדשים לקטרת)",
+    "All those Kohanim who have not as yet performed the Avodah of the Ketores (lit. the new ones) may join in the lottery for the Ketores.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-032.htm#44"
+   ]
+  ],
+  "33a:2:6": [
+   [
+    "Nispazer Mimenu K'kav Gechalim (נתפזר ממנו כקב גחלים)",
+    "About a Kav of coals spilled out (since the silver Machtah held four Kabin and the gold one held three)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-033.htm#3"
+   ]
+  ],
+  "33a:5:1": [
+   [
+    "Bein ha'Ulam La'mizbe'ach (בין האולם ולמזבח)",
+    "The area between the Ulam and the Mizbe'ach.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-033.htm#8"
+   ]
+  ],
+  "33a:11:4": [
+   [
+    "Shema Taschil Mipanecha (שמא תתחיל מפניך)",
+    "Lest you start placing the incense on the coals nearest you.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-033.htm#16"
+   ]
+  ],
+  "33a:1:3": [
+   [
+    "Metuteles (מטוטלת)",
+    "(a) a coverlet of leather or cloth used to retain the potency of the Ketores; (b) according to the Girsa Metulteles, a ring used to lift…",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-033.htm#1"
+   ]
+  ],
+  "33b:6:1": [
+   [
+    "B'zman She'hayah Kohen Gadol Rotzeh L'haktir (בזמן שכהן גדול רוצה להקטיר)",
+    "When the Kohen Gadol wanted to personally throw all of the parts of the Korban Tamid onto the fires of the Mizbe'ach.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-033.htm#23"
+   ]
+  ],
+  "33b:7:3": [
+   [
+    "Nishmat ha'Sheni V'halach Lo (נשמט השני והלך לו)",
+    "The second one who carries parts of the Korban to the Kevesh withdraws from the…",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-033.htm#31"
+   ]
+  ],
+  "33b:1:4": [
+   [
+    "Avanim Tovos (אבנים טובות)",
+    "The gems that were on (a) the Kisfos ha'Efod (RAMBAM, BARTENURA); (b) the Choshen (ROSH)",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-033.htm#18"
+   ]
+  ],
+  "33b:9:2": [
+   [
+    "Shulchan ha'Chalavim (שלחן החלבים)",
+    "The marble table located to the west of the ramp on which were placed the Eivarim and Eimurim of a Korban Yachid.",
+    "https://www.dafyomi.co.il/tamid/backgrnd/ml-in-033.htm#33"
+   ]
+  ],
+  "25b:1:5": [
+   [
+    "Beis HaMoked",
+    "The Chamber of the Hearth: a large domed hall on the north side of the Azarah, half of it outside the sanctified area, where the elder Kohanim slept and kept the keys of the Azarah, and where a fire burned for warming (Middos 1:6-8).",
+    "",
+    "place"
+   ]
+  ]
+ }
+}
