@@ -46,13 +46,15 @@
    "3a",
    "3b",
    "4a",
-   "4b"
+   "4b",
+   "5a"
   ]
  },
  "log": [
   "2026-12-27 berakhot 2b (boxes for 19 lines, 11 background chips)",
   "2026-12-27 berakhot 3a-3b (live session)",
-  "2026-12-27 berakhot 4a-4b (live session)"
+  "2026-12-27 berakhot 4a-4b (live session)",
+  "2026-12-27 berakhot 5a (live session)"
  ],
  "claimed": {
   "berakhot": [
