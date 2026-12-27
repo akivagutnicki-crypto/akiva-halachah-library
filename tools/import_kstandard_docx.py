@@ -294,11 +294,13 @@ def halachah(a, entry, drop):
         m = re.match(r"(?:(Shulchan Aruch|SA|Aruch HaShulchan|AH|Mishnah Berurah|MB|Kaf HaChaim|KH|Shulchan Aruch HaRav|HaRav)\s+)?(OC|YD|EH|CM)?\s*(\d+)(?::(\d+)(?:[–-]\d+)?|[–-]\d+)?$", tok)
         if tok in ('Rambam', 'Rambam:', 'Mishneh Torah'): ctx.update(work='rambam', rambam=None); continue
         if tok in ('Shulchan Aruch', 'SA', 'Shulchan Aruch:'): ctx.update(work='sa'); continue
+        if tok in ('Aruch HaShulchan', 'AH'): ctx.update(work='ah'); continue
+        if tok in ('Mishnah Berurah', 'MB'): ctx.update(work='mb', sec='oc'); continue
         rb = re.match(r"(?:Rambam,?\s+)?(?:Hilchos|Hil\.)\s+([^\d]+?)$", tok)
         if rb and rb[1].strip() in RN: ctx.update(work='rambam', rambam=rb[1].strip()); continue
         if tok in ('Aruch HaShulchan HeAtid', 'Aruch HaShulchan HeAtid:'): ctx.update(work='heatid', hsec=None); continue
         if ctx['work'] == 'heatid':
-            hs2 = re.match(r"(Kodashim|Taharos|Zeraim|Taharot|Zera'im|Shonos)\s+(\d+)(?::(\d+))?$", tok)
+            hs2 = re.match(r"(Kodashim|Taharos|Zeraim|Taharot|Zera'im|Shonos)\s+(\d+)(?::(\d+))?(?:[–-]\d+)?$", tok)
             if hs2: tok = f"Aruch HaShulchan HeAtid {hs2[1]} {hs2[2]}" + (f":{hs2[3]}" if hs2[3] else '')
         if tok in SEC: ctx.update(sec=SEC[tok][0]); continue
         if re.match(r"Mishnah (?!Berurah)\w", tok): continue   # a Mishnah, cited in the text already
