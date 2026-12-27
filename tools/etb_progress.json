@@ -65,7 +65,8 @@
    "12b",
    "13a",
    "13b",
-   "14a"
+   "14a",
+   "14b"
   ]
  },
  "log": [
@@ -91,14 +92,15 @@
   "2026-12-27 berakhot 12b all steps (live)",
   "2026-12-27 berakhot 13a all steps (live)",
   "2026-12-27 berakhot 13b all steps (live)",
-  "2026-12-27 berakhot 14a all steps (live)"
+  "2026-12-27 berakhot 14a all steps (live)",
+  "2026-12-27 berakhot 14b all steps (live)"
  ],
  "claimed": {
   "berakhot": [
-   "13a",
-   "13b",
-   "14a",
-   "14b"
+   "15a",
+   "15b",
+   "16a",
+   "16b"
   ],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them"
  }
