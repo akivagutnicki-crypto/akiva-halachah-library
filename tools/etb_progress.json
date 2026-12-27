@@ -105,7 +105,8 @@
    "32b",
    "33a",
    "33b",
-   "34a"
+   "34a",
+   "34b"
   ]
  },
  "log": [
@@ -156,15 +157,11 @@
   "2026-12-27 berakhot 31a-32b all steps (scheduled). FOR AKIVA to check (not changed): 31b line 18 phrase 2 follows Rashi (tzachor = ruddy, gichor = too pale) while other sources reverse them; the chip notes both. 32b line 8 cites 'Devarim 9:18-19' but the pesukim quoted are Devarim 9:26 and 10:10. 31b has no Rashi buttons shown in etb_amud output though rashi-berakhot/31b exists; worth a look. Sage chip skipped for Rav Hamnuna Zuti, Rav Kahana and Rabbi Oshaya (identity uncertain).",
   "2026-12-27 berakhot 33a all steps (live)",
   "2026-12-27 berakhot 33b all steps (live)",
-  "2026-12-27 berakhot 34a all steps (live)"
+  "2026-12-27 berakhot 34a all steps (live)",
+  "2026-12-27 berakhot 34b all steps (live); claim released; also fixed 32b:8 pasuk refs (Devarim 9:26, 10:10)"
  ],
  "claimed": {
-  "berakhot": [
-   "33a",
-   "33b",
-   "34a",
-   "34b"
-  ],
+  "berakhot": [],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them"
  }
 }
