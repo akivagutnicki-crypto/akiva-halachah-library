@@ -791,6 +791,111 @@
      ]
     ]
    ]
+  },
+  "9a": {
+   "cx": [
+    [
+     "Continues",
+     "The threshold (8b) is completed with Acherim and the high threshold; the Mishnah on Minchah opens on 9b.",
+     [
+      [
+       "Daf 8b",
+       "#/elucidated/shabbat/8b"
+      ],
+      [
+       "Daf 9b",
+       "#/elucidated/shabbat/9b"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Karmelis and exempt place",
+     "[Shulchan Aruch OC 345:14, 19]",
+     "A threshold under four by four is an exempt place; alleys without a lechi are karmelis.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 345:14",
+       "#/read/oc/sa/345/s14"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 345:19",
+       "#/read/oc/sa/345/s19"
+      ],
+      [
+       "Mishnah Berurah 345",
+       "#/read/oc/mb/345"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 345",
+       "#/read/oc/ah/345"
+      ]
+     ]
+    ]
+   ]
+  },
+  "9b": {
+   "cx": [
+    [
+     "Continues",
+     "Shabbos transfers (9a) pause; the Mishnah on activities before Minchah opens and continues on 10a.",
+     [
+      [
+       "Daf 9a",
+       "#/elucidated/shabbat/9a"
+      ],
+      [
+       "Daf 10a",
+       "#/elucidated/shabbat/10a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Before Minchah",
+     "[Shulchan Aruch OC 232:2]",
+     "Close to Minchah one may not sit for a haircut, enter a bathhouse or tannery, begin a meal or a judgment until he prays; if he began, he need not stop.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 232:2",
+       "#/read/oc/sa/232/s2"
+      ],
+      [
+       "Mishnah Berurah 232",
+       "#/read/oc/mb/232"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 232",
+       "#/read/oc/ah/232"
+      ],
+      [
+       "Kaf HaChaim 232:2",
+       "#/read/oc/kh/232/s2"
+      ]
+     ]
+    ],
+    [
+     "A small meal",
+     "[Shulchan Aruch OC 232:3]",
+     "The prohibition is a fixed meal; snacking is permitted.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 232:3",
+       "#/read/oc/sa/232/s3"
+      ],
+      [
+       "Mishnah Berurah 232",
+       "#/read/oc/mb/232"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 232",
+       "#/read/oc/ah/232"
+      ]
+     ]
+    ]
+   ]
   }
  }
 }
