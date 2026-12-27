@@ -877,7 +877,7 @@ def inline():
                     for old, new in CORR.get(f'{a}:{len(A["d"])}r', []) if k == 'Halachah' else []:   # places that Akiva approved: corrected before each is opened
                         if x.count(old) != 1 and new not in x: sys.exit(f'correction {a}:{len(A["d"])}r: the file no longer has "{old}" once; see tools/etb_corrections.json')
                         x = x.replace(old, new) if x.count(old) == 1 else x; stats['places under a line corrected'] += 1
-                    if k == 'Halachah': cur['m'] = [[k, places(x)]]
+                    if k == 'Halachah': cur['m'] = [[k, places(x)]] if x.strip() else []   # a place Akiva had taken away (corrected to ""): no row
                     else: cur['b'].append([k, EM(x)])
             continue
         if step == 4:
