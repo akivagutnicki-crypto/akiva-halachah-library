@@ -17,7 +17,7 @@ Berachos 2a is the approved model: `#/elucidated/berakhot/2a`.
 
 ## A run (scheduled, hourly)
 1. Clone/attach `akivagutnicki-crypto/akiva-halachah-library` with push access; `git pull`.
-2. Read `tools/etb_progress.json`; take the first masechta in `order` that `etb_gaps.py` shows unfinished; take its next ~6 amudim.
+2. Read `tools/etb_progress.json`; take the first masechta in `order` that `etb_gaps.py` shows unfinished; take its next ~6 amudim, skipping any listed under `claimed` (those are being done in a live session; if a claimed amud is done, it is no longer missing).
 3. For each amud:
    - Read the lines (`data/etb/<pack>/<a>.json.gz`: `d[i].ph` = [Hebrew, English, marks, notes]), its Rashi and Tosafos (`data/tos/rashi-<pack>/<a>.json.gz`, `tos-<pack>`), and the amud's roadmap (`rm`).
    - talmud.dev MCP (Talmud_MCP): `GET /api/dafyomi/<SefariaTractate>/<daf>a` → `amudim.a.background.body.glossary` (entries with Hebrew title + line; continuation entries have no marker); `GET /api/marks/<t>/<page>` and the `argument-move` mark for the steps. talmud.dev is AI-made: use it as leads only.
