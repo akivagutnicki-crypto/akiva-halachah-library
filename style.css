@@ -493,3 +493,7 @@ sup.yn,sup.yn-s{position:relative}sup.yn::after{content:"";position:absolute;ins
 
 .etb-bgk{font:500 .62em/1 var(--sans);color:#2f6f6a;background:color-mix(in srgb,#3b8a84 12%,var(--surface));border:1px solid color-mix(in srgb,#3b8a84 35%,transparent);border-radius:999px;padding:3px 8px;margin:0 3px;vertical-align:.25em;cursor:pointer;white-space:nowrap}
 .etb-bgk:hover{background:color-mix(in srgb,#3b8a84 22%,var(--surface))}
+
+.etb-bgk.k-pasuk{color:#7a4f1d;background:color-mix(in srgb,#c08a3e 13%,var(--surface));border-color:color-mix(in srgb,#c08a3e 40%,transparent)}
+.etb-bgk.k-sage{color:#4b3f7a;background:color-mix(in srgb,#6b5fb0 12%,var(--surface));border-color:color-mix(in srgb,#6b5fb0 35%,transparent)}
+.etb-bgk.k-word,.etb-bgk.k-place{color:#555;background:var(--chip);border-color:var(--line)}

@@ -8,10 +8,15 @@ Berachos 2a is the approved model: `#/elucidated/berakhot/2a`.
    Steps: Mishnah, Havah Amina, Kasha, Raya, Teirutz, Maskana (or "Shakla v'Tarya" for a plain move). Masechtos that already have the boxes only need the step named (`"step"`) and anything missing.
 2. **Background chips**: each Dafyomi Background (Kollel Iyun HaDaf) entry for the amud placed at the phrase it explains, **in our own words** (never copy their text), 1–3 sentences, with the Dafyomi page as the link.
 3. Rashi/Tosafos buttons with the dibbur hamaschil, footnote sources, and halachah links to the app's own seforim — these are automatic (`tools/etb_standard.py`).
+4. **More chips at their phrases** (same file as the background chips, with a 4th field for the kind): `pasuk` (why the Gemara brings it; link to Sefaria), `sage` (who the Tanna/Amora is — first mention on the amud only, conservative facts, respectful tone), `word` (root and language of a hard word), `place`. talmud.dev: `/api/pesukim/{t}/{p}`, the `rabbi` mark, `/api/rabbi/{slug}`, `/api/word-info`, the `places` mark — leads only; its sage data has errors (verify generation and identity).
+5. **The amud's Connections box** (`cx` in `tools/etb_extras/<pack>.json`): the Yerushalmi parallel (`/api/yerushalmi`), and where the sugya comes from or continues (`/api/bridge`), each with links (`r:Jerusalem Talmud …|sefaria url` opens inside the app; `#/elucidated/<pack>/<amud>`).
+6. **Halachah l'Ma'aseh in the Kiddushin style** (`hl` in `tools/etb_extras/<pack>.json`): titled rulings `[title, "[sources]", text, links]`, written from the app's own Shulchan Aruch pages (`data/pages/sa-<sec>-<siman>.json.gz`; `/home/claude/ber/hal.py`-style lookup through `etb_standard.sa_of`) and the Rambam (`/api/halacha-text`). Every link goes to the app's seforim: `#/read/oc/sa/235/s1`, `#/read/oc/mb/235`, `#/read/oc/ah/235`, `#/read/oc/kh/235/s1`, `#/read/<sec>/harav/<siman>`, `#/read/<sec>/heatid/<siman>`, and the Rambam as `r:Mishneh Torah, <Sefaria name> 1:9|<sefaria url>`. The automatic "In the Halachah Library" entry stays last.
+Do **all six for each amud** before moving on. Berachos 2a–2b are the model for 4–6; Berachos 3a–5b still need 4–6 (backfill them first).
 
 ## Files (never edit data/etb by hand; the builder and etb_standard rebuild it)
 - `tools/etb_boxes/<pack>.json` → `{"<pack>": {"2a:1": {"cb": "...", "sh": ["Mishnah", "..."], "el": "..."}, "3a:4": {"step": "Kasha"}}}`
 - `tools/etb_background/<pack>.json` → `{"<pack>": {"2a:1:3": [["Ashmurah", "our explanation", "<dafyomi background url>"]]}}` — key = amud:line:phrase (1-based phrase).
+- `tools/etb_extras/<pack>.json` → `{"<pack>": {"2a": {"cx": [["Yerushalmi", "text", [[label, link]]]], "hl": [["title", "[sources]", "text", [[label, link]]]]}}}`
 - `tools/etb_progress.json` — order of masechtos, amudim done, a log line per run.
 - Apply: `python3 tools/etb_standard.py <pack>` (idempotent). Gaps: `python3 tools/etb_gaps.py <pack>`.
 

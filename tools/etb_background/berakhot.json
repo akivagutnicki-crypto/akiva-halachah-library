@@ -38,6 +38,12 @@
     "Ya'aleh Amud ha'Shachar",
     "Alos hashachar, the first light of dawn on the eastern horizon. There are differing opinions about how long before sunrise it comes.",
     "https://dafyomi.co.il/berachos/backgrnd/br-in-002.htm"
+   ],
+   [
+    "Rabban Gamliel",
+    "Rabban Gamliel of Yavneh, Nasi of the Sanhedrin in the generation after the Churban, who led the restoration of Torah leadership at Yavneh. He is the grandson of Rabban Gamliel the Elder.",
+    "",
+    "sage"
    ]
   ],
   "2a:4:1": [
@@ -177,6 +183,12 @@
     "Heref Ayin",
     "The blink of an eye.",
     "https://dafyomi.co.il/berachos/backgrnd/br-in-002.htm"
+   ],
+   [
+    "Rabbi Yosi",
+    "Rabbi Yosi ben Chalafta of Tzippori, a student of Rabbi Akiva; the halachah generally follows him against his colleagues.",
+    "",
+    "sage"
    ]
   ],
   "3a:6:4": [
@@ -1031,6 +1043,62 @@
     "Tzur Yeladcha Teshi",
     "Devarim 32:18: you forgot the Rock who bore you.",
     "https://dafyomi.co.il/berachos/backgrnd/br-in-005.htm"
+   ]
+  ],
+  "2a:1:4": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer ben Hurkenus, a Tanna of the generation after the Churban and the leading student of Rabban Yochanan ben Zakkai, who called him 'a cemented cistern that loses not a drop.' He headed a yeshiva in Lod.",
+    "",
+    "sage"
+   ]
+  ],
+  "2a:8:1": [
+   [
+    "Devarim 6:7",
+    "\"When you lie down and when you rise up\": the Gemara's answer is that the Tanna stands on this verse, which is both the source of the obligation of Shema and the reason evening comes first.",
+    "https://www.sefaria.org/Deuteronomy.6.7",
+    "pasuk"
+   ]
+  ],
+  "2a:9:3": [
+   [
+    "Bereishis 1:5",
+    "\"There was evening and there was morning, one day\": the second answer, that the Mishnah follows the order of Creation, in which the day begins at night.",
+    "https://www.sefaria.org/Genesis.1.5",
+    "pasuk"
+   ]
+  ],
+  "2b:2:1": [
+   [
+    "Rabbah bar Rav Shila",
+    "An Amora of Bavel; his grammatical proof here was not known in Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:8:3": [
+   [
+    "Rabbi Meir",
+    "A Tanna of the generation after Rabbi Akiva and his leading student; an anonymous Mishnah follows Rabbi Meir.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:13:4": [
+   [
+    "Rabbi Yehoshua",
+    "Rabbi Yehoshua ben Chananya, a Tanna and student of Rabban Yochanan ben Zakkai, often in dispute with Rabbi Eliezer.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:13:7": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah bar Ila'i, a student of Rabbi Akiva; 'Rabbi Yehudah' without more means him.",
+    "",
+    "sage"
    ]
   ]
  }

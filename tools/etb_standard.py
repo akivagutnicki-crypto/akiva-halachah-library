@@ -78,7 +78,7 @@ def library_entry(book, a):
     return links[:30]
 LIB = 'In the Halachah Library'
 def apply(pack, amudim):
-    book = TOC.get(pack, ''); yer = pack.startswith('jerusalem'); BX = _load('boxes', pack); BG = _load('background', pack)
+    book = TOC.get(pack, ''); yer = pack.startswith('jerusalem'); BX = _load('boxes', pack); BG = _load('background', pack); EX = _load('extras', pack)
     for a, A in amudim.items():
         x = None
         for i, s in enumerate(A['d'], 1):
@@ -136,6 +136,11 @@ def apply(pack, amudim):
                 bg = next((u for t, u in A.get('x', []) if t == 'Dafyomi Background'), None)
                 if bg: links.append(f'<a class="s-out" href="{bg}" target="_blank" rel="noopener">Dafyomi Background</a>')
                 A['notes'][fn] = A['notes'][fn].rstrip() + '  [Sources: ' + ' | '.join(links) + ']'
+        # 3b. the amud's connections (the Yerushalmi parallel, where the sugya comes from and goes to) and its rulings in the Kiddushin style, written in tools/etb_extras
+        ex = EX.get(a) or {}
+        if ex.get('cx'): A['cx'] = ex['cx']
+        if ex.get('hl'):
+            A['hl'] = [A['hl'][0] if A.get('hl') else f"Daf {a} — Halachah l'Ma'aseh", [list(e) for e in ex['hl']] + [e for e in (A.get('hl') or [None, []])[1] if e[0] == LIB]]
         # 4. the amud's box of halachah: where the works in this app cite the daf, by work
         if book and not yer:
             lk = library_entry(book, a)

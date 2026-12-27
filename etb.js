@@ -66,6 +66,7 @@ function etbLink([t, to]) {
 const ETB_MK = [['rsh', '/rashi/rashi'], ['tsf', '/tosafos/tos'], ['rsk', '/rashi/rosh'], ['rsh', '/rashi/rashbam'], ['rsh', 'Korban HaEdah'], ['tsf', 'Penei Moshe'], ['rsk', '/tosafos/ran']]; // (the Korban HaEdah and Penei Moshe on Shekalim, opened from Sefaria; the Ran on Nedarim) Rashi (in Tamid, Nedarim and Nazir the Mefaresh), Tosafos, the Rosh on Tamid, the Rashbam on Pesachim
 const etbMark = (p, [k, a, n, lab]) => k === 4 || k === 5 ? `<a class="s etb-mk ${ETB_MK[k][0]}" title="${ETB_MK[k][1]}" data-r="${esc(n)}" href="https://www.sefaria.org/${esc(n.replace(/ (?=\d)/, '.').replace(/ /g, '_').replace(/:/g, '.'))}">${esc(lab)}</a>` : typeof n === 'string' ? `<a class="s etb-mk ${ETB_MK[k][0]}" data-r="${esc(n)}" href="https://www.sefaria.org/${esc(n.replace(/ (\d+[ab]):/, '.$1.').replace(/ /g, '_').replace(/:/g, '.'))}">${esc(lab)}</a>`
   : n ? `<a class="etb-mk ${ETB_MK[k][0]}" data-etbt="${ETB_MK[k][1].split('/')[2]}-${p}|${a}|${n}" href="#${ETB_MK[k][1]}-${p}/${a}/${n}">${esc(lab)}</a>` : `<span class="etb-mk">${esc(lab)}</span>`;
+const ETB_BGK = { pasuk: 'Pasuk', sage: 'Sage', word: 'Word', place: 'Place' }, ETB_BGI = { pasuk: '❝', sage: '◉', word: 'א', place: '⌖' };
 const etbSup = k => `<sup class="n etb-fn" data-n="${k}" role="button" tabindex="0" aria-label="Note ${k}">${k}</sup>`;
 // the phrases of a line. Some amudim have [Rashi] or [Tosafos] typed inside the words, at the very word it is on: the phrase's mark goes there (one typed again opens the line's last such mark)
 function etbPhrases(p, ph) {
@@ -77,7 +78,7 @@ function etbPhrases(p, ph) {
     });
     const H = put(esc(he)), E = put(etbEn(en));
     left.forEach(m => { seen[m[0]] = m; });
-    return `${he ? `<span class="he" lang="he" dir="rtl">${H}</span><span class="sep"> — </span>` : ''}<span class="en">${E}</span>${left.map(m => etbMark(p, m)).join('<wbr>')}${(fns || []).map(etbSup).join('')}${(bg || []).map(([t, h, u]) => `<button class="etb-bgk" data-bt="${esc(t)}" data-bh="${esc(h)}" data-bu="${esc(u || '')}" title="Background: ${esc(t)}">ⓘ ${esc(t)}</button>`).join('')}${j < ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`;
+    return `${he ? `<span class="he" lang="he" dir="rtl">${H}</span><span class="sep"> — </span>` : ''}<span class="en">${E}</span>${left.map(m => etbMark(p, m)).join('<wbr>')}${(fns || []).map(etbSup).join('')}${(bg || []).map(([t, h, u, k]) => `<button class="etb-bgk${k ? ' k-' + k : ''}" data-bk="${esc(ETB_BGK[k] || 'Background')}" data-bt="${esc(t)}" data-bh="${esc(h)}" data-bu="${esc(u || '')}" title="${esc(ETB_BGK[k] || 'Background')}: ${esc(t)}">${ETB_BGI[k] || 'ⓘ'} ${esc(t)}</button>`).join('')}${j < ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`;
   });
 }
 function etbSeg(b, a, s, i) {
@@ -118,7 +119,7 @@ async function etbReader(p, a, n) {
   ETBV = { b, a, A, G, X, T, cur: -1 };
   $('#etbHe').textContent = `${b.he} · ${A.he}`; if (etbYer(p)) $('#etbGem').href = etbPlain(p, a, 1, A.d[0]);
   $('#text').innerHTML = `${A.pk ? `<div class="etb-pk big"><span>${esc(A.pk[0])}</span><span lang="he" dir="rtl">${esc(A.pk[1])}</span></div>` : ''}
-   <div class="etb-amud"><p class="corr etb-box etb-bg"><span class="en"><b class="etb-lab">${esc(A.bg[0])}</b> ${A.bg[1]}</span></p>${A.rm ? `<div class="corr etb-box etb-rm"><p class="etb-lab">${esc(A.rm[0])}</p>${A.rm[1].map(([k, h]) => `<p><b>${esc(k)}:</b> ${h}</p>`).join('')}</div>` : ''}${A.x.length ? `<div class="tos-meta">${A.x.map(([t, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>` : ''}</div>
+   <div class="etb-amud"><p class="corr etb-box etb-bg"><span class="en"><b class="etb-lab">${esc(A.bg[0])}</b> ${A.bg[1]}</span></p>${A.rm ? `<div class="corr etb-box etb-rm"><p class="etb-lab">${esc(A.rm[0])}</p>${A.rm[1].map(([k, h]) => `<p><b>${esc(k)}:</b> ${h}</p>`).join('')}</div>` : ''}${A.cx && A.cx.length ? `<div class="corr etb-box etb-rm etb-cx"><p class="etb-lab">Daf ${esc(a)} — Connections</p>${A.cx.map(([k, h, ls]) => `<p><b>${esc(k)}:</b> ${h}${(ls || []).length ? ' ' + ls.map(etbLink).join('<i> · </i>') : ''}</p>`).join('')}</div>` : ''}${A.x.length ? `<div class="tos-meta">${A.x.map(([t, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>` : ''}</div>
    ${A.d.map((s, i) => etbSeg(b, a, s, i)).join('')}
    <section class="etb-end" id="eMaskana"><p class="etb-eh">${esc(A.mk[0])}</p>${A.mk[1] ? etbBox(A.mk[1], 'etb-bl') : ''}<ul>${A.mk[2].map(x => `<li>${x}</li>`).join('')}</ul></section>
    ${A.hl ? `<section class="etb-end hal" id="eHalachah"><p class="etb-eh">${esc(A.hl[0])}</p>${A.hl[1].map(([t, q, h, ls]) => `<div class="etb-hal">${t ? `<p class="etb-ht">${t}</p>` : ''}${q ? `<p class="etb-hs">${q}</p>` : ''}${h ? `<p>${h}</p>` : ''}${ls.length ? `<div class="etb-m"><div><b>Open in Library</b> ${ls.map(etbLink).join('<i> · </i>')}</div></div>` : ''}</div>`).join('')}</section>` : ''}
@@ -206,6 +207,6 @@ talmudHome = async function (kind, pack) {
 
 // a hard word or idea, explained at its phrase: opens in the note window, with the Dafyomi Background page it is drawn from (which opens inside the reader)
 document.addEventListener('click', e => { const k = e.target.closest('.etb-bgk'); if (!k) return; e.preventDefault();
-  $('#noteTitle').textContent = 'Background · ' + k.dataset.bt;
-  $('#noteBody').innerHTML = `<p>${esc(k.dataset.bh)}</p>${k.dataset.bu ? `<p class="mef"><a href="${esc(k.dataset.bu)}">Dafyomi Background (Kollel Iyun Hadaf) ↗</a></p>` : ''}`;
+  $('#noteTitle').textContent = (k.dataset.bk || 'Background') + ' · ' + k.dataset.bt;
+  $('#noteBody').innerHTML = `<p>${esc(k.dataset.bh)}</p>${k.dataset.bu ? `<p class="mef"><a ${k.dataset.bu[0] === '#' || /sefaria\.org/.test(k.dataset.bu) ? '' : ''}href="${esc(k.dataset.bu)}">${/dafyomi/.test(k.dataset.bu) ? 'Dafyomi Background (Kollel Iyun Hadaf)' : /sefaria/.test(k.dataset.bu) ? 'Open the source' : 'Open'} ↗</a></p>` : ''}`;
   $('#noteModal').hidden = false; });
