@@ -104,7 +104,8 @@
    "32a",
    "32b",
    "33a",
-   "33b"
+   "33b",
+   "34a"
   ]
  },
  "log": [
@@ -154,7 +155,8 @@
   "2026-12-27 berakhot 30b all steps (live); claim released; also fixed translations flagged for 22a,22b,24a,26b,27a and notes 25a(1120),25b(1168); 25a note 1119 (SA 74:6) checked and is correct",
   "2026-12-27 berakhot 31a-32b all steps (scheduled). FOR AKIVA to check (not changed): 31b line 18 phrase 2 follows Rashi (tzachor = ruddy, gichor = too pale) while other sources reverse them; the chip notes both. 32b line 8 cites 'Devarim 9:18-19' but the pesukim quoted are Devarim 9:26 and 10:10. 31b has no Rashi buttons shown in etb_amud output though rashi-berakhot/31b exists; worth a look. Sage chip skipped for Rav Hamnuna Zuti, Rav Kahana and Rabbi Oshaya (identity uncertain).",
   "2026-12-27 berakhot 33a all steps (live)",
-  "2026-12-27 berakhot 33b all steps (live)"
+  "2026-12-27 berakhot 33b all steps (live)",
+  "2026-12-27 berakhot 34a all steps (live)"
  ],
  "claimed": {
   "berakhot": [
