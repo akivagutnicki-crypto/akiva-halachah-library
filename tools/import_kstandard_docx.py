@@ -213,11 +213,11 @@ def halachah(a, entry, drop):
     if not m: issue(a, f'halachah without [sources]: {entry[:80]}'); return None
     title, src, text = m[1].strip(), m[2].strip(), m[3].strip()
     daf = int(re.match(r'\d+', a)[0]); links, kept = [], []
-    ctx = {'work': None, 'sec': None, 'si': None, 'rambam': None}
+    ctx = {'work': None, 'sec': None, 'si': None, 'rambam': None, 'hsec': None}
     for tok in [t.strip() for t in re.split(r'[;,]\s*', src) if t.strip()]:
         if tok in drop: issue(a, f'"{title}": dropped "{tok}" (it does not say this)'); continue
         kept.append(tok)
-        m = re.match(r"(?:(Shulchan Aruch|SA|Aruch HaShulchan|AH|Mishnah Berurah|MB|Kaf HaChaim|KH|Shulchan Aruch HaRav|HaRav)\s+)?(OC|YD|EH|CM)?\s*(\d+)(?::(\d+)(?:[–-]\d+)?)?$", tok)
+        m = re.match(r"(?:(Shulchan Aruch|SA|Aruch HaShulchan|AH|Mishnah Berurah|MB|Kaf HaChaim|KH|Shulchan Aruch HaRav|HaRav)\s+)?(OC|YD|EH|CM)?\s*(\d+)(?::(\d+)(?:[–-]\d+)?|[–-]\d+)?$", tok)
         r = re.match(r"Rambam\s+(.+?)\s+(\d+):(\d+)", tok) or (re.match(r"()(\d+):(\d+)$", tok) if ctx['work'] == 'rambam' else None)
         if r:
             book = r[1] or ctx['rambam']; ctx.update(work='rambam', rambam=book)
@@ -226,11 +226,20 @@ def halachah(a, entry, drop):
             if rambam_ok(en, r[2], r[3]) is False: issue(a, f'"{title}": no such halachah, Rambam {book} {r[2]}:{r[3]}'); continue
             links.append([f'Rambam, Hilchos {book} {r[2]}:{r[3]}', f"r:Mishneh Torah, {en} {r[2]}:{r[3]}|https://www.sefaria.org/Mishneh_Torah,_{en.replace(' ', '_')}.{r[2]}.{r[3]}"]); continue
         h = re.match(r"Aruch HaShulchan HeAtid\s+(Kodashim|Taharos|Zeraim|Taharot|Zera'im)\s+(\d+)(?::(\d+))?$", tok)
+        if not h and ctx['work'] == 'heatid':
+            h2 = re.match(r"(\d+)(?::(\d+))?$", tok)
+            if h2: h = [None, ctx['hsec'], h2[1], h2[2]]
         if h:
+            ctx.update(work='heatid', hsec=h[1], si=None)
             sec = {'Taharos': 'taharot', 'Zera\'im': 'zeraim'}.get(h[1], h[1].lower()); pg = anchors(f'heatid-{sec}-{h[2]}')
             if pg is None: issue(a, f'"{title}": Aruch HaShulchan HeAtid {h[1]} {h[2]} is not in the library'); continue
             se = h[3] if h[3] and f's{h[3]}' in pg[0] else None
             links.append([f'Aruch HaShulchan HeAtid, {h[1]} {h[2]}' + (f':{se}' if se else ''), f'#/read/{sec}/heatid/{h[2]}' + (f'/s{se}' if se else '')]); continue
+        o = re.match(r"os\s+(\d+)$", tok)   # "KH 607, os 51"
+        if o and links and '/kh/' in links[-1][1]:
+            q = links[-1][1].split('/'); pg = anchors(f'kh-{q[2]}-{q[4]}')
+            if pg and f'o{o[1]}' in pg[0]:
+                links[-1] = [links[-1][0].split(':')[0] + f':{o[1]}', '/'.join(q[:5]) + f'/o{o[1]}']; continue
         if tok in WORKS:   # "MB", "AH" ... on the siman just cited
             code, name = WORKS[tok]
             if not ctx['si'] or (code == 'mb' and ctx['sec'] != 'oc'): continue
@@ -244,6 +253,9 @@ def halachah(a, entry, drop):
             if not sec: issue(a, f'"{title}": cannot tell the section of "{tok}"'); continue
             si, se = m[3], m[4]; ctx.update(work=work, sec=sec, si=si)
             pg = anchors(f'{work}-{sec}-{si}')
+            if pg is None and not m[2]:
+                for alt in ('oc', 'yd', 'eh', 'cm'):
+                    if anchors(f'{work}-{alt}-{si}'): sec = alt; ctx['sec'] = alt; pg = anchors(f'{work}-{sec}-{si}'); break
             lab = SEC[[k for k, v in SEC.items() if v[0] == sec][0]][1]
             name = {'sa': 'Shulchan Aruch', 'ah': 'Aruch HaShulchan', 'mb': 'Mishnah Berurah', 'kh': 'Kaf HaChaim', 'harav': 'Shulchan Aruch HaRav'}[work]
             if pg is None: issue(a, f'"{title}": {name} {lab} {si} is not in the library'); continue
