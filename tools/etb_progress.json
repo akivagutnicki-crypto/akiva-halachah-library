@@ -1,6 +1,51 @@
 {
- "order": ["berakhot", "shabbat", "eruvin", "pesachim", "rosh-hashanah", "sukkah", "beitzah", "taanit", "niddah", "zevachim", "menachot", "chullin", "keritot", "meilah", "tamid",
-           "yoma", "megillah", "moed-katan", "chagigah", "yevamot", "ketubot", "nedarim", "nazir", "sotah", "gittin", "kiddushin", "bava-kamma", "bava-metzia", "bava-batra", "sanhedrin", "makkot", "shevuot", "avodah-zarah", "horayot", "bekhorot", "arakhin", "temurah", "jerusalem-talmud-shekalim"],
- "done_amudim": {"berakhot": ["2a"]},
- "log": []
+ "order": [
+  "berakhot",
+  "shabbat",
+  "eruvin",
+  "pesachim",
+  "rosh-hashanah",
+  "sukkah",
+  "beitzah",
+  "taanit",
+  "niddah",
+  "zevachim",
+  "menachot",
+  "chullin",
+  "keritot",
+  "meilah",
+  "tamid",
+  "yoma",
+  "megillah",
+  "moed-katan",
+  "chagigah",
+  "yevamot",
+  "ketubot",
+  "nedarim",
+  "nazir",
+  "sotah",
+  "gittin",
+  "kiddushin",
+  "bava-kamma",
+  "bava-metzia",
+  "bava-batra",
+  "sanhedrin",
+  "makkot",
+  "shevuot",
+  "avodah-zarah",
+  "horayot",
+  "bekhorot",
+  "arakhin",
+  "temurah",
+  "jerusalem-talmud-shekalim"
+ ],
+ "done_amudim": {
+  "berakhot": [
+   "2a",
+   "2b"
+  ]
+ },
+ "log": [
+  "2026-12-27 berakhot 2b (boxes for 19 lines, 11 background chips)"
+ ]
 }

@@ -102,6 +102,144 @@
     "How do we know that 'and the sun sets' means the actual setting of the sun, and 'he becomes pure' means the day is cleared away, and not that he is purified by his offering?"
    ],
    "el": "The proof comes at the top of 2b. There the Gemara weighs whether the words could instead mean the next morning's daybreak, with his purity coming through his offering; Rashi and Tosafos differ on how to read the key phrase \"bi'as oro.\""
+  },
+  "2b:1": {
+   "cb": "The Gemara is weighing two readings of \"u'va hashemesh v'taher\" (Vayikra 22:7): either sunset and nightfall, or the next morning's daylight, when the person brings his offering and is fully purified.",
+   "sh": [
+    "Havah Amina",
+    "Perhaps 'and the sun sets' means the coming of the next morning's light, and 'he becomes pure' means the man becomes pure by bringing his offering."
+   ],
+   "el": "Rashi explains the suggestion: a zav or metzora, who needs an offering, could not eat terumah until sunrise of the eighth day, when he brings it. Tosafos challenges this reading: the question belongs on Yevamos 74b, the Torah uses 'zarach' for sunrise, not 'ba,' and the context does not fit. Tosafos reads the doubt instead as whether the verse means the start of sunset or its completion at the emergence of the stars."
+  },
+  "2b:2": {
+   "sh": [
+    "Teirutz",
+    "Rabbah bar Rav Shila proves from the grammar: had the verse meant the man, it would have written 'v'yitar'; 'v'taher' means the day has cleared, as people say, 'the sun has set and the day has cleared.'"
+   ],
+   "el": "Rashi explains that 'v'taher' is read as a statement of the day becoming clear once the sun has gone, not an instruction about the Kohen. Tosafos explains why 'v'taher' elsewhere can mean a person becomes pure: there the context leaves no doubt, but here, where it could also mean the day, the Torah would have written 'v'yitar' if it meant the man."
+  },
+  "2b:3": {
+   "sh": [
+    "Shakla",
+    "In Eretz Yisrael, where Rabbah bar Rav Shila's proof was not known, they asked the same question as an open inquiry."
+   ],
+   "el": "\"Ma'arava,\" the West, is how the Bavli refers to the academies of Eretz Yisrael. They framed the same two readings without a resolution."
+  },
+  "2b:4": {
+   "sh": [
+    "Maskana",
+    "They resolved it from the Baraisa that gives the sign as the emergence of the stars: the verse means sunset and nightfall."
+   ],
+   "el": "Rashi ties this back to his reading at the start of the amud: since the Baraisa fixes the time Kohanim eat terumah at the emergence of the stars, it shows that the missing offering, which could only be brought the next morning, does not hold back terumah."
+  },
+  "2b:5": {
+   "cb": "A poor man with no lamp eats his simple meal of bread and salt early, before it is fully dark.",
+   "sh": [
+    "Kasha",
+    "A Baraisa sets the evening Shema from when a poor man sits down to his bread and salt until he gets up from his meal, which seems to contradict our Mishnah."
+   ],
+   "el": "Tosafos asks how a poor man may eat before Shema and Maariv, which is forbidden (Berachos 4b). Tosafos answers that the time given is a sign, not literal: the time begins a little before he eats, and he says Shema and davens while his meal is being prepared."
+  },
+  "2b:6": {
+   "sh": [
+    "Shakla",
+    "The end time certainly disagrees with our Mishnah; the Gemara asks whether the start time does as well."
+   ],
+   "el": "Getting up from his meal comes early in the night, earlier than any end time in the Mishnah, so the latter clause must be a separate view. The question is only about the start."
+  },
+  "2b:7": {
+   "sh": [
+    "Teirutz",
+    "No: the poor man's meal and the Kohen's terumah are the same time."
+   ],
+   "el": "On this suggestion the Baraisa and the Mishnah describe the same moment in different words, and do not disagree on the start time."
+  },
+  "2b:8": {
+   "cb": "Nechemyah describes the rebuilding of Yerushalayim's wall under threat: half the people worked and half stood guard with spears, from dawn until the stars came out.",
+   "sh": [
+    "Kasha",
+    "Another Baraisa: Rabbi Meir sets the start when people sit down to their Friday night meal; the Sages say when Kohanim may eat terumah, with the emergence of the stars as the sign, alluded to in Nechemyah."
+   ],
+   "el": "Rashi explains that people eat early on Friday night, while it is still day, to welcome Shabbos. He explains why the verse is only an allusion: the verse could mean that the builders simply worked past nightfall, so it does not prove that day lasts until the stars. Tosafos adds that the verse does not discuss Shema at all, so it can only indicate when night begins."
+  },
+  "2b:9": {
+   "sh": [
+    "Kasha",
+    "Why does the Baraisa need the second verse, 'and it says'?"
+   ],
+   "el": "The first verse alone shows work from dawn until the stars came out; the Gemara asks what the second verse adds."
+  },
+  "2b:10": {
+   "sh": [
+    "Teirutz",
+    "Without it one could say night begins at sunset and the builders worked into the dark and started before light; the second verse shows night was for guarding and day for work, so their work hours were day."
+   ],
+   "el": "Rashi explains that 'the night shall be a guard and the day work' shows the builders counted all their working hours, until the stars came out, as day."
+  },
+  "2b:11": {
+   "sh": [
+    "Kasha",
+    "If the poor man and the Kohen are one time, and the poor man and ordinary people are one time, the Sages would be saying the same as Rabbi Meir."
+   ],
+   "el": "Rashi explains the assumption that the poor man and ordinary people eat at the same time; then the Sages' Kohen and Rabbi Meir's people would be the same, yet the Baraisa presents them as arguing."
+  },
+  "2b:12": {
+   "sh": [
+    "Teirutz",
+    "No: the poor man and the Kohen may still be one time, while ordinary people, who eat earlier on Friday night, are a different time."
+   ],
+   "el": "Ordinary people sit down to their Friday night meal while it is still day; the poor man, who eats without a lamp, eats later, and could coincide with the Kohen."
+  },
+  "2b:13": {
+   "cb": "This Baraisa gives five views on when the evening Shema begins, each tied to a familiar moment: the onset of Shabbos on Friday, the Kohen's purity, his immersion, the poor man's meal, and most people's evening meal.",
+   "sh": [
+    "Kasha",
+    "A five-view Baraisa: Rabbi Eliezer (when Shabbos begins), Rabbi Yehoshua (when Kohanim are purified), Rabbi Meir (when Kohanim immerse), Rabbi Chanina (the poor man), and Rabbi Achai (when most people recline to eat)."
+   ],
+   "el": "Rashi defines 'when the day becomes sanctified' as bein hashemashos, when Shabbos takes effect out of doubt. Rabbi Yehudah objects to Rabbi Meir that Kohanim immerse while it is still day. Rashi's text adds 'later than all of them' to Rabbi Achai; the Maharsha marks this as an error, since the Gemara soon asks which of the poor man and the Kohen is later."
+  },
+  "2b:14": {
+   "sh": [
+    "Kasha",
+    "If the poor man and the Kohen were one time, Rabbi Chanina would be saying the same as Rabbi Yehoshua."
+   ],
+   "el": "The two appear in the Baraisa as separate views, so their times must differ."
+  },
+  "2b:15": {
+   "sh": [
+    "Maskana",
+    "So the poor man's time and the Kohen's time are separate. Indeed, learn it from this."
+   ],
+   "el": "This settles the earlier suggestion: the Baraisa proves the two benchmarks are different moments."
+  },
+  "2b:16": {
+   "sh": [
+    "Maskana",
+    "Which is later? The poor man, for if he were earlier, Rabbi Chanina would be the same as Rabbi Eliezer."
+   ],
+   "el": "Tosafos explains why the Gemara does not place the poor man at some point between the others: the time of 'when you lie down' cannot be divided so finely that every view has its own slot."
+  },
+  "2b:17": {
+   "sh": [
+    "Kasha",
+    "The Gemara returns to Rabbi Yehudah's objection: do Kohanim not immerse while it is still day?"
+   ],
+   "el": "Tosafos turns the objection back on Rabbi Yehudah himself, who allows Maariv right after plag haminchah (Berachos 27a), also still day. Tosafos answers that Rabbi Yehudah does not tie the time of tefillah to 'when you lie down,' while the Rabbanan, who tie Shema to it, face the objection."
+  },
+  "2b:18": {
+   "sh": [
+    "Kasha",
+    "Rabbi Yehudah's objection seems right; how could Rabbi Meir answer it?"
+   ],
+   "el": "Immersion by day would put the Shema before night, which seems impossible."
+  },
+  "2b:19": {
+   "cb": "Bein hashemashos is the twilight between sunset and the emergence of the stars. Rabbi Yehudah holds it lasts the time to walk part of a mil; Rabbi Yosi holds it is only an instant.",
+   "sh": [
+    "Teirutz",
+    "Rabbi Meir answers that he means Rabbi Yosi's bein hashemashos, which is the blink of an eye; Kohanim immerse just before it, right at nightfall."
+   ],
+   "el": "Rashi explains that Rabbi Yehudah's twilight begins about half a mil before the emergence of the stars. On Rabbi Yosi's view, Kohanim need only immerse moments before nightfall. The Ra'avad, cited by the Rashba, objects that the immersion would then fall in the half mil that is day for Rabbi Yosi."
   }
  }
 }
