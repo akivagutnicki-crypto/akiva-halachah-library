@@ -78,7 +78,11 @@
    "19a",
    "19b",
    "20a",
-   "20b"
+   "20b",
+   "21a",
+   "21b",
+   "22a",
+   "22b"
   ]
  },
  "log": [
@@ -117,15 +121,11 @@
   "2026-12-27 berakhot 19a all steps (live)",
   "2026-12-27 berakhot 19b all steps (live)",
   "2026-12-27 berakhot 20a all steps (live)",
-  "2026-12-27 berakhot 20b all steps (live); claim released"
+  "2026-12-27 berakhot 20b all steps (live); claim released",
+  "2026-12-27 berakhot 21a-22b all steps (scheduled); FOR AKIVA: translation errors noticed, not changed — 22a line 24 phrase 4 renders חולה המרגיל as 'a healthy person who is accustomed' (should be a sick man who brings it on, per Rashi); 22b line 16 phrase 4 reverses the resolution (Rashi and SA OC 81:2: forward where possible, to the side where not)"
  ],
  "claimed": {
-  "berakhot": [
-   "21a",
-   "21b",
-   "22a",
-   "22b"
-  ],
+  "berakhot": [],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them"
  }
 }
