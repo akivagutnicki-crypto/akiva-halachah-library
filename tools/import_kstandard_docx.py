@@ -194,7 +194,7 @@ RN = {'Shabbos': 'Sabbath', 'Chanukah': 'Scroll of Esther and Hanukkah', 'Keilim
       'Lulav': 'Shofar, Sukkah and Lulav', 'Sukkah': 'Shofar, Sukkah and Lulav', 'Ishus': 'Marriage', 'Talmud Torah': 'Torah Study', 'Avodah Zarah': 'Foreign Worship and Customs of the Nations',
       'Shechitah': 'Ritual Slaughter', 'Eruvin': 'Eruvin', 'Avel': 'Mourning', 'Teshuvah': 'Repentance', 'Yesodei HaTorah': 'Foundations of the Torah', 'Mezuzah': 'Tefillin, Mezuzah and the Torah Scroll',
       'Sefer Torah': 'Tefillin, Mezuzah and the Torah Scroll', 'Nedarim': 'Vows', 'Shevuos': 'Oaths', 'Issurei Biah': 'Forbidden Intercourse', "Issurei Bi'ah": 'Forbidden Intercourse',
-      'Shvisas Asor': 'Rest on the Tenth of Tishrei', 'Taaniyos': 'Fasts', "Ta'aniyos": 'Fasts', 'Mamrim': 'Rebels', 'Edus': 'Testimony', 'Matnos Aniyim': 'Gifts to the Poor'}
+      'Shvisas Asor': 'Rest on the Tenth of Tishrei', 'Taaniyos': 'Fasts', "Ta'aniyos": 'Fasts', 'Mamrim': 'Rebels', 'Edus': 'Testimony', 'Matnos Aniyim': 'Gifts to the Poor', "Ma'aser Sheni": "Second Tithes and Fourth Year's Fruit", 'Maaser Sheni': "Second Tithes and Fourth Year's Fruit", "Ma'aser": 'Tithes', 'Maaser': 'Tithes', "Ma'asros": 'Tithes'}
 SEC = {'OC': ('oc', 'Orach Chaim'), 'YD': ('yd', "Yoreh De'ah"), 'EH': ('eh', 'Even HaEzer'), 'CM': ('cm', 'Choshen Mishpat')}
 WORKS = {'MB': ('mb', 'Mishnah Berurah'), 'AH': ('ah', 'Aruch HaShulchan'), 'HaRav': ('harav', 'Shulchan Aruch HaRav'), 'KH': ('kh', 'Kaf HaChaim')}
 _pages = {}
@@ -221,7 +221,12 @@ def halachah(a, entry, drop):
             n2 = re.search(r'(\d+):(\d+)$', mm[1]); toks += [mm[1][:n2.start()] + n2[1], f'{mm[2]} {n2[1]}:{n2[2]}']
         else:
             toks += [mm[1], mm[2]] if mm else [t]
+    toks = [re.sub(r"\bHarav\b", 'HaRav', re.sub(r"\b(?:Orach Chaim|Orach Chayim)\b", 'OC', re.sub(r"\bYoreh De'?ah\b", 'YD', re.sub(r"\bEven HaEzer\b", 'EH', re.sub(r"\bChoshen Mishpat\b", 'CM', t))))) for t in toks]
+    selfref = False
     for tok in toks:
+        if re.match(rf"{re.escape(SEF)}\s+\d+[ab]", tok): selfref = True; continue   # the daf itself
+        if selfref and re.match(r"[\d:–-]+$", tok): continue
+        selfref = False
         if tok in drop: issue(a, f'"{title}": dropped "{tok}" (it does not say this)'); continue
         kept.append(tok)
         m = re.match(r"(?:(Shulchan Aruch|SA|Aruch HaShulchan|AH|Mishnah Berurah|MB|Kaf HaChaim|KH|Shulchan Aruch HaRav|HaRav)\s+)?(OC|YD|EH|CM)?\s*(\d+)(?::(\d+)(?:[–-]\d+)?|[–-]\d+)?$", tok)
