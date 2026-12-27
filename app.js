@@ -489,6 +489,13 @@ function aboutView() {
 function applyLang() { $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === S.lang)); const r = $('#reader'); if (!r) return; r.classList.remove('mode-he', 'mode-en'); if (S.lang !== 'both') r.classList.add('mode-' + S.lang); }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); }
 function setFont(d) { const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 20; const v = Math.max(15, Math.min(30, cur + d)); document.documentElement.style.setProperty('--fs', v + 'px'); store.set('fs', v); }
+// Dafyomi Background and Outline (and WebShas) open in a window inside the reader, not in another app
+const IN_APP = /^https?:\/\/(www\.)?(dafyomi\.co\.il|webshas\.org)\//;
+function openWeb(url, title) { $('#webTitle').textContent = title || 'Page'; $('#webOut').href = url; $('#webFrame').src = url; $('#webModal').hidden = false; }
+document.addEventListener('click', e => {
+  const w = e.target.closest('a[href]'); if (!w || !IN_APP.test(w.href) || e.metaKey || e.ctrlKey || w.id === 'webOut') return;
+  e.preventDefault(); e.stopPropagation(); openWeb(w.href, w.textContent.replace(/\s*↗\s*$/, '').trim());
+}, true);
 document.addEventListener('click', e => {
   const a = e.target.closest('a.s');
   if (a && a.dataset.r) { e.preventDefault(); follow(rifRef(a), linkContext(a), !!a.dataset.m, a.dataset.h ? { lines: a.dataset.h.split(',').map(Number), label: a.dataset.hk || '' } : null); return; }
@@ -510,6 +517,8 @@ document.addEventListener('change', e => {
   if (e.target.id === 'simSel') go(`#/read/${S.sec}/${pickWork(S.sec, e.target.value, S.work)}/${e.target.value}`);
   if (e.target.id === 'anSel' && e.target.value) { if (S.work === 'mt' || S.work === 'bh') { const el = $('#text').querySelector(`[data-a="${CSS.escape(e.target.value)}"]`); el?.scrollIntoView(); } else { history.replaceState(null, '', `#/read/${S.sec}/${S.work}/${S.siman}/${e.target.value}`); jump(e.target.value); remember(); } }
 });
+$('#webClose').onclick = () => { $('#webModal').hidden = true; $('#webFrame').src = 'about:blank'; };
+$('#webModal').addEventListener('click', e => { if (e.target.id === 'webModal') $('#webClose').click(); });
 $('#panelClose').onclick = closePanel; $('#noteClose').onclick = () => $('#noteModal').hidden = true;
 $('#noteModal').addEventListener('click', e => { if (e.target.id === 'noteModal') $('#noteModal').hidden = true; });
 const drawerMode = () => innerWidth <= 860 || (innerWidth <= 1100 && matchMedia('(orientation: portrait)').matches);

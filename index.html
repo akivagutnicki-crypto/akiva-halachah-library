@@ -76,6 +76,12 @@
     <div class="modal-body" id="noteBody"></div>
   </div>
 </div>
+<div class="modal web-modal" id="webModal" hidden>
+  <div class="modal-card web-card" role="dialog" aria-modal="true" aria-labelledby="webTitle">
+    <div class="modal-head"><div class="kicker" id="webTitle"></div><span><a class="chip" id="webOut" href="#" target="_blank" rel="noopener">Open in browser ↗</a> <button class="icon-btn" id="webClose" aria-label="Close">✕</button></span></div>
+    <iframe id="webFrame" title="Page" referrerpolicy="no-referrer"></iframe>
+  </div>
+</div>
 <div class="toast" id="toast" hidden></div>
 <script src="app.js" defer></script>
 <script src="src.js" defer></script>

@@ -486,3 +486,7 @@ a.etb-mk,span.etb-mk{font-family:var(--sans);font-size:.58em;font-weight:600;bor
 sup.yn,sup.yn-s{position:relative}sup.yn::after{content:"";position:absolute;inset:-9px -4px}
 .eng sup:not(.n){font-size:.65em;line-height:0}
 .yn-b{direction:ltr;overflow-wrap:break-word}.yn-b img{max-width:100%;height:auto;background:#fff}.modal-body .yn-by{margin:14px 0 0;font-family:var(--sans);font-size:12px;color:var(--muted)}#noteBody [data-yb]{margin-bottom:12px}
+
+.web-card{max-width:980px;height:88vh;max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.web-card iframe{flex:1;border:0;width:100%;background:#fff}
+@media (max-width:860px){.web-card{height:94vh;max-height:94vh;border-radius:14px 14px 0 0}}
