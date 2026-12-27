@@ -794,7 +794,8 @@
    "when": "2026-12-27",
    "pack": "shabbat",
    "what": "40b–60a imported from the Kiddushin-standard Word edition"
-  }
+  },
+  "2026-12-27 (scheduled) note: the hand-built 40b of the earlier scheduled run was superseded by the live Word-edition import of 40b–60a; a hand-built 41a was discarded unpushed. Scheduled run stopped before 60b, since a live import of the next Word file would overwrite it — Akiva: add the range being imported under 'claimed' so scheduled runs skip it. Still open for Akiva: the 40b Tosafos summary on the kettle (ובלבד שלא יביא קומקומוס) misstates Tosafos' two reasons (Tosafos: spilling on the towel → wringing, or refuah); 41a line 9 translates להפשירן as 'cool down the hot water' (Rav Adda bar Masna/Rashi: make the cold water lukewarm)."
  ],
  "claimed": {
   "berakhot": [],
