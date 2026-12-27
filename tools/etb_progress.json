@@ -1231,6 +1231,33 @@
    "109a",
    "109b",
    "110a"
+  ],
+  "horayot": [
+   "2a",
+   "2b",
+   "3a",
+   "3b",
+   "4a",
+   "4b",
+   "5a",
+   "5b",
+   "6a",
+   "6b",
+   "7a",
+   "7b",
+   "8a",
+   "8b",
+   "9a",
+   "9b",
+   "10a",
+   "10b",
+   "11a",
+   "11b",
+   "12a",
+   "12b",
+   "13a",
+   "13b",
+   "14a"
   ]
  },
  "log": [
@@ -1355,7 +1382,8 @@
   "2026-12-27 shabbat 80b-100a imported from docx (40 amudim, 349 lines); 62 Dafyomi anchors; importer: HeAtid continuations, siman ranges, KH os, section fallback",
   "2026-12-27 menachot: Kiddushin standard - boxes (line note + Rashi/Tosafos), 3,783 steps hand-reviewed, Rashi-edition background at the phrase with exact Dafyomi entries (256) , sage/verse chips, Connections (continues + Mishnah/Tosefta), 10 halachah digests titled with in-app links",
   "2026-12-27 shabbat 100b-120a imported from docx (40 amudim, 420 lines); 81 Dafyomi anchors; importer: Be'er HaGolah (BH), '(AH)' se'if suffix",
-  "2026-12-27 shabbat 120b-140a imported from docx (40 amudim, 688 lines); 51 Dafyomi anchors; importer: bare numbers after si:se read as more se'ifim"
+  "2026-12-27 shabbat 120b-140a imported from docx (40 amudim, 688 lines); 51 Dafyomi anchors; importer: bare numbers after si:se read as more se'ifim",
+  "2026-12-27 horayot: Kiddushin standard - steps hand-reviewed (451 lines), Rashi-edition background at the phrase (26 exact Dafyomi entries), sage/verse chips, Yerushalmi Connections, 25 halachah digests titled with Rambam/SA links"
  ],
  "claimed": {
   "berakhot": [],
