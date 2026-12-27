@@ -191,7 +191,11 @@
    "12a",
    "12b",
    "13a",
-   "13b"
+   "13b",
+   "14a",
+   "14b",
+   "15a",
+   "15b"
   ],
   "kiddushin": [
    "2a",
@@ -455,7 +459,8 @@
   "2026-12-27 shabbat 11a-11b all steps (live)",
   "2026-12-27 shabbat 12a-12b all steps (live)",
   "2026-12-27 shabbat 13a-13b all steps (live); released claims",
-  "2026-12-27 kiddushin: all 162 amudim complete (live) — sources, steps, halachah 64a-b, Connections+Yerushalmi, background/sage/pasuk chips"
+  "2026-12-27 kiddushin: all 162 amudim complete (live) — sources, steps, halachah 64a-b, Connections+Yerushalmi, background/sage/pasuk chips",
+  "2026-12-27 shabbat 14a-15b all six features (scheduled): boxes+steps, background/sage/pasuk chips, Connections+Yerushalmi, titled halachah replacing old digests (old 15a/15b digests pointed to OC 347/308, unrelated; replaced)"
  ],
  "claimed": {
   "berakhot": [],
