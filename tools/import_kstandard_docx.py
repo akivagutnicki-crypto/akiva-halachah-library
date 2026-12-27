@@ -225,6 +225,12 @@ def halachah(a, entry, drop):
             if not en: issue(a, f'"{title}": unknown Rambam book "{book}"'); continue
             if rambam_ok(en, r[2], r[3]) is False: issue(a, f'"{title}": no such halachah, Rambam {book} {r[2]}:{r[3]}'); continue
             links.append([f'Rambam, Hilchos {book} {r[2]}:{r[3]}', f"r:Mishneh Torah, {en} {r[2]}:{r[3]}|https://www.sefaria.org/Mishneh_Torah,_{en.replace(' ', '_')}.{r[2]}.{r[3]}"]); continue
+        h = re.match(r"Aruch HaShulchan HeAtid\s+(Kodashim|Taharos|Zeraim|Taharot|Zera'im)\s+(\d+)(?::(\d+))?$", tok)
+        if h:
+            sec = {'Taharos': 'taharot', 'Zera\'im': 'zeraim'}.get(h[1], h[1].lower()); pg = anchors(f'heatid-{sec}-{h[2]}')
+            if pg is None: issue(a, f'"{title}": Aruch HaShulchan HeAtid {h[1]} {h[2]} is not in the library'); continue
+            se = h[3] if h[3] and f's{h[3]}' in pg[0] else None
+            links.append([f'Aruch HaShulchan HeAtid, {h[1]} {h[2]}' + (f':{se}' if se else ''), f'#/read/{sec}/heatid/{h[2]}' + (f'/s{se}' if se else '')]); continue
         if tok in WORKS:   # "MB", "AH" ... on the siman just cited
             code, name = WORKS[tok]
             if not ctx['si'] or (code == 'mb' and ctx['sec'] != 'oc'): continue
@@ -241,10 +247,14 @@ def halachah(a, entry, drop):
             lab = SEC[[k for k, v in SEC.items() if v[0] == sec][0]][1]
             name = {'sa': 'Shulchan Aruch', 'ah': 'Aruch HaShulchan', 'mb': 'Mishnah Berurah', 'kh': 'Kaf HaChaim', 'harav': 'Shulchan Aruch HaRav'}[work]
             if pg is None: issue(a, f'"{title}": {name} {lab} {si} is not in the library'); continue
-            if se and f's{se}' not in pg[0]: issue(a, f'"{title}": {name} {lab} {si} has no se\'if {se}; linked to the siman'); se = None
+            anc = None
+            if se:   # MB is cited by se'if katan, Kaf HaChaim by os; the rest by se'if
+                for pre in {'mb': 'ks', 'kh': 'os'}.get(work, 's'):
+                    if f'{pre}{se}' in pg[0]: anc = f'{pre}{se}'; break
+                if not anc: issue(a, f'"{title}": {name} {lab} {si} has no se\'if {se}; linked to the siman'); se = None
             if work == 'sa' and not re.search(rf'Shabbat[ ._]({daf - 1}|{daf}|{daf + 1})[ab.]', pg[1]) and PACK == 'shabbat':
                 issue(a, f'"{title}": check — Shulchan Aruch {lab} {si} does not cite this daf (may still be right as a topical ruling)')
-            links.append([f'{name} {"" if work == "mb" else lab + " "}{si}' + (f':{se}' if se else ''), f'#/read/{sec}/{work}/{si}' + (f'/s{se}' if se else '')]); continue
+            links.append([f'{name} {"" if work == "mb" else lab + " "}{si}' + (f':{se}' if se else ''), f'#/read/{sec}/{work}/{si}' + (f'/{anc}' if se else '')]); continue
         issue(a, f'"{title}": source not understood: "{tok}"')
     seen = set(); links = [l for l in links if not (l[1] in seen or seen.add(l[1]))]
     src_out = '; '.join(kept)

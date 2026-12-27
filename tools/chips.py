@@ -16,7 +16,9 @@ def verse(book,c,v):
 P=f'/home/claude/akiva-halachah-library/tools/etb_background/{PACK}.json'
 G=json.load(open(P)) if os.path.exists(P) else {PACK:{}}; B=G[PACK]; st={'sage':0,'pasuk':0}
 for f in glob.glob(f'{R}/etb/{PACK}/*.json.gz'):
-    a=os.path.basename(f)[:-8]; A=json.load(gzip.open(f))
+    a=os.path.basename(f)[:-8]
+    if os.environ.get('ONLY') and a not in os.environ['ONLY'].split(','): continue
+    A=json.load(gzip.open(f))
     have={c[0] for k,v in B.items() if k.split(':')[0]==a for c in v}; seen=set(x for x in have)
     for i,L in enumerate(A['d'],1):
         for j,p in enumerate(L['ph'],1):
