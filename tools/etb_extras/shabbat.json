@@ -338,6 +338,87 @@
      ]
     ]
    ]
+  },
+  "5a": {
+   "cx": [
+    [
+     "Continues",
+     "Rebbi's views (4b) continue; a hand counts as four tefachim, and catching a thrown object follow and continue on 5b.",
+     [
+      [
+       "Daf 4b",
+       "#/elucidated/shabbat/4b"
+      ],
+      [
+       "Daf 5b",
+       "#/elucidated/shabbat/5b"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "A hand counts as four tefachim",
+     "[Rambam, Hilchos Shabbos 13:2]",
+     "A man's hand counts for him as four by four: lifting from one's hand in one domain and setting in another's hand in the other is liable.",
+     [
+      [
+       "Rambam, Hilchos Shabbos 13:2",
+       "r:Mishneh Torah, Sabbath 13:2|https://www.sefaria.org/Mishneh_Torah,_Sabbath.13.2"
+      ]
+     ]
+    ],
+    [
+     "Transfer between domains",
+     "[Shulchan Aruch OC 347:1]",
+     "Lifting and setting down between proper domains is a Torah prohibition.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 347:1",
+       "#/read/oc/sa/347/s1"
+      ],
+      [
+       "Mishnah Berurah 347",
+       "#/read/oc/mb/347"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 347",
+       "#/read/oc/ah/347"
+      ]
+     ]
+    ]
+   ]
+  },
+  "5b": {
+   "cx": [
+    [
+     "Continues",
+     "Catching (5a) is completed; resting on water, standing with a load, and the colonnade follow and continue on 6a.",
+     [
+      [
+       "Daf 5a",
+       "#/elucidated/shabbat/5a"
+      ],
+      [
+       "Daf 6a",
+       "#/elucidated/shabbat/6a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Carrying until he stops",
+     "[Rambam, Hilchos Shabbos 13:8]",
+     "One loaded going in and out is liable only when he stops; within four amos stopping to rest exempt, to adjust liable; beyond, the reverse.",
+     [
+      [
+       "Rambam, Hilchos Shabbos 13:8",
+       "r:Mishneh Torah, Sabbath 13:8|https://www.sefaria.org/Mishneh_Torah,_Sabbath.13.8"
+      ]
+     ]
+    ]
+   ]
   }
  }
 }
