@@ -1014,6 +1014,111 @@
      ]
     ]
    ]
+  },
+  "8b": {
+   "cx": [
+    [
+     "Continues",
+     "Shnayim mikra from 8a is completed; the Gemara returns to the Mishnah of 2a (Rabban Gamliel) and the time after dawn, which continues on 9a.",
+     [
+      [
+       "Daf 8a",
+       "#/elucidated/berakhot/8a"
+      ],
+      [
+       "Daf 9a",
+       "#/elucidated/berakhot/9a"
+      ],
+      [
+       "Daf 2a",
+       "#/elucidated/berakhot/2a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Shnayim mikra v'echad targum",
+     "[Shulchan Aruch OC 285:1]",
+     "One must read each week's parsha twice in Mikra and once in Targum, even verses of names.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 285:1",
+       "#/read/oc/sa/285/s1"
+      ],
+      [
+       "Mishnah Berurah 285",
+       "#/read/oc/mb/285"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 285",
+       "#/read/oc/ah/285"
+      ],
+      [
+       "Kaf HaChaim 285:1",
+       "#/read/oc/kh/285/s1"
+      ]
+     ]
+    ],
+    [
+     "Passing outside a shul",
+     "[Shulchan Aruch OC 90:8]",
+     "One may not pass outside the shul on the side of its entrance while the tzibbur davens, for it looks as if he denies Hashem; the exceptions of Abaye are brought there.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 90:8",
+       "#/read/oc/sa/90/s8"
+      ],
+      [
+       "Mishnah Berurah 90",
+       "#/read/oc/mb/90"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 90",
+       "#/read/oc/ah/90"
+      ]
+     ]
+    ],
+    [
+     "Evening Shema after dawn",
+     "[Shulchan Aruch OC 235:4; 58:3–5]",
+     "One who reads evening Shema after dawn and before sunrise has not fulfilled it, except one who was prevented by circumstances; morning Shema read from dawn is valid after the fact.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 235:4",
+       "#/read/oc/sa/235/s4"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 58:4",
+       "#/read/oc/sa/58/s4"
+      ],
+      [
+       "Shulchan Aruch Orach Chaim 58:5",
+       "#/read/oc/sa/58/s5"
+      ],
+      [
+       "Mishnah Berurah 235",
+       "#/read/oc/mb/235"
+      ],
+      [
+       "Mishnah Berurah 58",
+       "#/read/oc/mb/58"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 235",
+       "#/read/oc/ah/235"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 58",
+       "#/read/oc/ah/58"
+      ],
+      [
+       "Shulchan Aruch HaRav 58",
+       "#/read/oc/harav/58"
+      ]
+     ]
+    ]
+   ]
   }
  }
 }
