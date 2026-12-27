@@ -1,0 +1,6 @@
+{
+ "order": ["berakhot", "shabbat", "eruvin", "pesachim", "rosh-hashanah", "sukkah", "beitzah", "taanit", "niddah", "zevachim", "menachot", "chullin", "keritot", "meilah", "tamid",
+           "yoma", "megillah", "moed-katan", "chagigah", "yevamot", "ketubot", "nedarim", "nazir", "sotah", "gittin", "kiddushin", "bava-kamma", "bava-metzia", "bava-batra", "sanhedrin", "makkot", "shevuot", "avodah-zarah", "horayot", "bekhorot", "arakhin", "temurah", "jerusalem-talmud-shekalim"],
+ "done_amudim": {"berakhot": ["2a"]},
+ "log": []
+}

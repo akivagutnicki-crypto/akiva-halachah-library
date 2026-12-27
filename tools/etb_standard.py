@@ -86,6 +86,14 @@ def apply(pack, amudim):
             bx = BX.get(f'{a}:{i}')
             if bx and not [b for b in s.get('b', []) if b]:
                 s['b'] = ([['Concept Background', bx['cb']]] if bx.get('cb') else []) + ([[f"Shakla v'Tarya ({bx['sh'][0]})", bx['sh'][1]]] if bx.get('sh') else []) + [0] + ([['Elucidation & Meforshim Flow', bx['el']]] if bx.get('el') else [])
+            elif bx:   # the line has boxes of its own: only what it lacks is added, and a plain Shakla v'Tarya box is given its step
+                b = s['b']; labs = [x[0] for x in b if x]
+                if bx.get('step'):
+                    for x in b:
+                        if x and x[0] == "Shakla v'Tarya": x[0] = f"Shakla v'Tarya ({bx['step']})"
+                if bx.get('cb') and 'Concept Background' not in labs: b.insert(0, ['Concept Background', bx['cb']])
+                if bx.get('sh') and not any(l.startswith('Shakla') for l in labs): b.insert(b.index(0), [f"Shakla v'Tarya ({bx['sh'][0]})", bx['sh'][1]])
+                if bx.get('el') and 'Elucidation & Meforshim Flow' not in labs: b.insert(b.index(0) + 1, ['Elucidation & Meforshim Flow', bx['el']])
             # 0b. a hard word or idea explained at its own phrase (in our words, with the Dafyomi Background note it is drawn from)
             for j, ph in enumerate(s['ph'], 1):
                 g = BG.get(f'{a}:{i}:{j}')
