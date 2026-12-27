@@ -22,7 +22,7 @@ for f in glob.glob(f'{R}/etb/{PACK}/*.json.gz'):
     have={c[0] for k,v in B.items() if k.split(':')[0]==a for c in v}; seen=set(x for x in have)
     for i,L in enumerate(A['d'],1):
         for j,p in enumerate(L['ph'],1):
-            eng=p[1]
+            eng=re.sub(r"\bR' ","Rabbi ",p[1])
             for nm in names:
                 if nm in seen: continue
                 if re.search(r"(?<!Beis )\b"+re.escape(nm)+r"\b(?!\s+(?:bar|ben|the son|HaNasi))",eng):
