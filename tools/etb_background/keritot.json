@@ -1,0 +1,4713 @@
+{
+ "keritot": {
+  "13b:3:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "13b:5:3": [
+   [
+    "Rav Yehudah",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "13b:6:1": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 10:9",
+    "יַיִן וְשֵׁכָר אַל־תֵּשְׁתְּ אַתָּה וּבָנֶיךָ אִתָּךְ בְּבֹאֲכֶם אֶל־אֹהֶל מוֹעֵד וְלֹא תָמֻתוּ חֻקַּת עוֹלָם לְדֹרֹתֵיכֶם׃ — Do not drink wine or strong drink, thou, nor thy sons with thee, when you enter the Tent of Meeting, lest you die: it shall be a statute for ever throughout your generations:",
+    "https://www.sefaria.org/Leviticus.10.9",
+    "pasuk"
+   ]
+  ],
+  "13b:9:1": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "13b:14:1": [
+   [
+    "Rav Acha",
+    "Rav Acha, a Babylonian Amora.",
+    "",
+    "sage"
+   ]
+  ],
+  "13b:14:2": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "13b:22:1": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "13b:11:1": [
+   [
+    "Bamidbar 6:3",
+    "מִיַּיִן וְשֵׁכָר יַזִּיר חֹמֶץ יַיִן וְחֹמֶץ שֵׁכָר לֹא יִשְׁתֶּה וְכָל־מִשְׁרַת עֲנָבִים לֹא יִשְׁתֶּה וַעֲנָבִים לַחִים וִיבֵשִׁים לֹא יֹאכֵל׃ — he shall abstain from wine and strong drink, and shall drink no vinegar of wine, or vinegar of strong drink, nor shall he drink any liquor of grapes, nor eat moist grapes, or dried.",
+    "https://www.sefaria.org/Numbers.6.3",
+    "pasuk"
+   ]
+  ],
+  "13b:16:1": [
+   [
+    "Vayikra 10:10",
+    "וּלֲהַבְדִּיל בֵּין הַקֹּדֶשׁ וּבֵין הַחֹל וּבֵין הַטָּמֵא וּבֵין הַטָּהוֹר׃ — and that you may differentiate between holy and unholy, and between unclean and clean;",
+    "https://www.sefaria.org/Leviticus.10.10",
+    "pasuk"
+   ],
+   [
+    "And to distinguish (ולהבדיל)",
+    "The Gemara quotes a Baraisa expounding Leviticus 10:10, which immediately follows the prohibition against priests entering the Tent of Meeting while intoxicated: and to distinguish between the sacred and the profane.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-013.htm#amudb"
+   ]
+  ],
+  "8b:2:2": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "8b:15:1": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "8b:19:2": [
+   [
+    "Rav Pappa",
+    "Rav Pappa, student of Abaye and Rava, head of the yeshivah of Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "8b:8:1": [
+   [
+    "Vayikra 15:2",
+    "דַּבְּרוּ אֶל־בְּנֵי יִשְׂרָאֵל וַאֲמַרְתֶּם אֲלֵהֶם אִישׁ אִישׁ כִּי יִהְיֶה זָב מִבְּשָׂרוֹ זוֹבוֹ טָמֵא הוּא׃ — Speak to the children of Yisra᾽el, and say to them, When any man has a running issue out of his flesh, because of his issue he is unclean.",
+    "https://www.sefaria.org/Leviticus.15.2",
+    "pasuk"
+   ]
+  ],
+  "8b:9:2": [
+   [
+    "Vayikra 13:45",
+    "וְהַצָּרוּעַ אֲשֶׁר־בּוֹ הַנֶּגַע בְּגָדָיו יִהְיוּ פְרֻמִים וְרֹאשׁוֹ יִהְיֶה פָרוּעַ וְעַל־שָׂפָם יַעְטֶה וְטָמֵא טָמֵא יִקְרָא׃ — And the diseased man in whom the plague is, his clothes shall be rent, and the hair of his head shall grow long, and he shall put a covering upon his upper lip, and shall cry, Unclean, unclean.",
+    "https://www.sefaria.org/Leviticus.13.45",
+    "pasuk"
+   ]
+  ],
+  "8b:10:1": [
+   [
+    "Vayikra 13:44",
+    "אִישׁ־צָרוּעַ הוּא טָמֵא הוּא טַמֵּא יְטַמְּאֶנּוּ הַכֹּהֵן בְּרֹאשׁוֹ נִגְעוֹ׃ — he is diseased, he is unclean: the priest shall pronounce him utterly unclean; his plague is in his head.",
+    "https://www.sefaria.org/Leviticus.13.44",
+    "pasuk"
+   ]
+  ],
+  "18a:1:4": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "18a:3:1": [
+   [
+    "Rav Nachman",
+    "Rav Nachman (bar Yaakov), an Amora of Neharde'a; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "18a:6:3": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "18a:6:4": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "18a:10:3": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "18a:15:1": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:1:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ],
+   [
+    "Shmuel",
+    "Shmuel, first-generation Amora of Neharde'a, Rav's colleague; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:1:2": [
+   [
+    "Rabbi Yehoshua",
+    "Rabbi Yehoshua (ben Chananyah), a Tanna, student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:2:1": [
+   [
+    "Rabbi Yehuda",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:6:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:9:2": [
+   [
+    "Rabbi Shimon ben Elazar",
+    "Rabbi Shimon ben Elazar, a Tanna, student of Rabbi Meir.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Tzadok",
+    "Rabbi Tzadok, a Tanna who saw the Churban.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:10:1": [
+   [
+    "Rabbi Chanina",
+    "Rabbi Chanina (bar Chama), Rebbi's student, head of the yeshivah of Tzippori.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:10:3": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "22b:1:2": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "22b:3:1": [
+   [
+    "Rav Pappa",
+    "Rav Pappa, student of Abaye and Rava, head of the yeshivah of Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "22b:21:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "22b:26:3": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "22b:26:4": [
+   [
+    "Rabbi Yosei",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "22b:1:1": [
+   [
+    "Vayikra 5:17",
+    "וְאִם־נֶפֶשׁ כִּי תֶחֱטָא וְעָשְׂתָה אַחַת מִכָּל־מִצְוֺת יְהוָה אֲשֶׁר לֹא תֵעָשֶׂינָה וְלֹא־יָדַע וְאָשֵׁם וְנָשָׂא עֲוֺנוֹ׃ — And if a person sin, and commit any of these things which are forbidden to be done by the commandments of the Lord; though he know it not, yet is he guilty, and shall bear his iniquity.",
+    "https://www.sefaria.org/Leviticus.5.17",
+    "pasuk"
+   ]
+  ],
+  "22b:4:1": [
+   [
+    "Vayikra 4:27",
+    "וְאִם־נֶפֶשׁ אַחַת תֶּחֱטָא בִשְׁגָגָה מֵעַם הָאָרֶץ בַּעֲשֹׂתָהּ אַחַת מִמִּצְוֺת יְהוָה אֲשֶׁר לֹא־תֵעָשֶׂינָה וְאָשֵׁם׃ — And if anyone of the common people sin through ignorance, by doing something against any one of the commandments of the Lord concerning things which ought not to be done, and be guilty;",
+    "https://www.sefaria.org/Leviticus.4.27",
+    "pasuk"
+   ]
+  ],
+  "22b:11:1": [
+   [
+    "Vayikra 5:15",
+    "נֶפֶשׁ כִּי־תִמְעֹל מַעַל וְחָטְאָה בִּשְׁגָגָה מִקָּדְשֵׁי יְהוָה וְהֵבִיא אֶת־אֲשָׁמוֹ לַיהוָה אַיִל תָּמִים מִן־הַצֹּאן בְּעֶרְכְּךָ כֶּסֶף־שְׁקָלִים בְּשֶׁקֶל־הַקֹּדֶשׁ לְאָשָׁם׃ — If a person commit a trespass, and sin through ignorance, in the holy things of the Lord; then he shall bring for his guilt to the Lord a ram without blemish out of the flocks, by value (two) silver shekels, after the shekel of the sanctuary, for a guilt offering.",
+    "https://www.sefaria.org/Leviticus.5.15",
+    "pasuk"
+   ]
+  ],
+  "3b:1:2": [
+   [
+    "Rav Nachman",
+    "Rav Nachman (bar Yaakov), an Amora of Neharde'a; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ],
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:2:1": [
+   [
+    "Rav Pappa",
+    "Rav Pappa, student of Abaye and Rava, head of the yeshivah of Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:4:1": [
+   [
+    "Rav Bibi",
+    "Rav Bibi, a Babylonian Amora.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:7:2": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:10:1": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:15:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ],
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:19:2": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:27:1": [
+   [
+    "Ulla",
+    "Ulla, an Amora of Eretz Yisrael who brought its teachings to Bavel.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:3:1": [
+   [
+    "Shemos 20:20",
+    "לֹא תַעֲשׂוּן אִתִּי אֱלֹהֵי כֶסֶף וֵאלֹהֵי זָהָב לֹא תַעֲשׂוּ לָכֶם׃ — You shall not make with me gods of silver, neither shall you make for yourselves gods of gold.",
+    "https://www.sefaria.org/Exodus.20.20",
+    "pasuk"
+   ],
+   [
+    "Shemos 20:23",
+    "וְלֹא־תַעֲלֶה בְמַעֲלֹת עַל־מִזְבְּחִי אֲשֶׁר לֹא־תִגָּלֶה עֶרְוָתְךָ עָלָיו׃ — Neither shalt thou go up by steps to my altar, that thy nakedness be not exposed on it.",
+    "https://www.sefaria.org/Exodus.20.23",
+    "pasuk"
+   ]
+  ],
+  "3b:12:1": [
+   [
+    "Devarim 12:13",
+    "הִשָּׁמֶר לְךָ פֶּן־תַּעֲלֶה עֹלֹתֶיךָ בְּכָל־מָקוֹם אֲשֶׁר תִּרְאֶה׃ — Take heed to thyself that thou offer not thy burnt offerings in every place that thou seest:",
+    "https://www.sefaria.org/Deuteronomy.12.13",
+    "pasuk"
+   ]
+  ],
+  "27a:15:1": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:15:3": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:23:3": [
+   [
+    "Rabbi Shimon ben Yochai",
+    "Rabbi Shimon bar Yochai, a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:26:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:26:4": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:16:1": [
+   [
+    "Vayikra 7:12",
+    "אִם עַל־תּוֹדָה יַקְרִיבֶנּוּ וְהִקְרִיב עַל־זֶבַח הַתּוֹדָה חַלּוֹת מַצּוֹת בְּלוּלֹת בַּשֶּׁמֶן וּרְקִיקֵי מַצּוֹת מְשֻׁחִים בַּשָּׁמֶן וְסֹלֶת מֻרְבֶּכֶת חַלֹּת בְּלוּלֹת בַּשָּׁמֶן׃ — If he offer it for a thanksgiving, then he shall offer with the sacrifice of thanksgiving unleavened cakes mingled with oil, and unleavened wafers anointed with oil, and cakes mingled with oil, of fine flour, well soaked.",
+    "https://www.sefaria.org/Leviticus.7.12",
+    "pasuk"
+   ]
+  ],
+  "27a:22:1": [
+   [
+    "Vayikra 5:15",
+    "נֶפֶשׁ כִּי־תִמְעֹל מַעַל וְחָטְאָה בִּשְׁגָגָה מִקָּדְשֵׁי יְהוָה וְהֵבִיא אֶת־אֲשָׁמוֹ לַיהוָה אַיִל תָּמִים מִן־הַצֹּאן בְּעֶרְכְּךָ כֶּסֶף־שְׁקָלִים בְּשֶׁקֶל־הַקֹּדֶשׁ לְאָשָׁם׃ — If a person commit a trespass, and sin through ignorance, in the holy things of the Lord; then he shall bring for his guilt to the Lord a ram without blemish out of the flocks, by value (two) silver shekels, after the shekel of the sanctuary, for a guilt offering.",
+    "https://www.sefaria.org/Leviticus.5.15",
+    "pasuk"
+   ],
+   [
+    "Devarim 12:11",
+    "וְהָיָה הַמָּקוֹם אֲשֶׁר־יִבְחַר יְהוָה אֱלֹהֵיכֶם בּוֹ לְשַׁכֵּן שְׁמוֹ שָׁם שָׁמָּה תָבִיאוּ אֵת כָּל־אֲשֶׁר אָנֹכִי מְצַוֶּה אֶתְכֶם עוֹלֹתֵיכֶם וְזִבְחֵיכֶם מַעְשְׂרֹתֵיכֶם וּתְרֻמַת יֶדְכֶם וְכֹל מִבְחַר נִדְרֵיכֶם אֲשֶׁר תִּדְּרוּ לַיהוָה׃ — then there shall be a place which the Lord your God shall choose to cause his name to dwell there; there shall you bring all that I command you; your burnt offerings, and your sacrifices, your tithes, and the offering of your hand, and all your choice vows which you vow to the Lord:",
+    "https://www.sefaria.org/Deuteronomy.12.11",
+    "pasuk"
+   ]
+  ],
+  "11a:2:3": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 19:20",
+    "וְאִישׁ כִּי־יִשְׁכַּב אֶת־אִשָּׁה שִׁכְבַת־זֶרַע וְהִוא שִׁפְחָה נֶחֱרֶפֶת לְאִישׁ וְהָפְדֵּה לֹא נִפְדָּתָה אוֹ חֻפְשָׁה לֹא נִתַּן־לָהּ בִּקֹּרֶת תִּהְיֶה לֹא יוּמְתוּ כִּי־לֹא חֻפָּשָׁה׃ — And whoever lies carnally with a woman, that is a bondmaid, designated to a man, and not wholly redeemed, nor freedom given her; inquiry shall be made; they shall not be put to death, because she was not free.",
+    "https://www.sefaria.org/Leviticus.19.20",
+    "pasuk"
+   ]
+  ],
+  "11a:2:4": [
+   [
+    "Rabbi Yishmael",
+    "Rabbi Yishmael (ben Elisha), a Tanna, author of the thirteen rules of exegesis.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:2:5": [
+   [
+    "Rabbi Eliezer ben Yaakov",
+    "Rabbi Eliezer ben Yaakov, a Tanna whose Mishnah is 'small but clean.'",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:4:2": [
+   [
+    "Rabbi Yitzchak",
+    "Rabbi Yitzchak (Nafcha), an Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ],
+   [
+    "She shall be subjected to reading (תהא בקריאה)",
+    "The Gemara asks how we know that the Torah's word bikkores denotes lashes. Rabbi Yitzchak reads it as a term of reading, citing the baraita where the senior judge recites verses while the lashes are administered.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-011.htm"
+   ]
+  ],
+  "11a:4:4": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:5:3": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:9:2": [
+   [
+    "Rav Chisda",
+    "Rav Chisda, student of Rav, an Amora of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:11:2": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:17:2": [
+   [
+    "Rav Yehudah",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:19:1": [
+   [
+    "Rav Sheshes",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:6:1": [
+   [
+    "Vayikra 19:21",
+    "וְהֵבִיא אֶת־אֲשָׁמוֹ לַיהוָה אֶל־פֶּתַח אֹהֶל מוֹעֵד אֵיל אָשָׁם׃ — And he shall bring his guilt offering to the Lord, to the door of the Tent of Meeting, a ram for a guilt offering.",
+    "https://www.sefaria.org/Leviticus.19.21",
+    "pasuk"
+   ]
+  ],
+  "11a:8:2": [
+   [
+    "Mishlei 27:22",
+    "אִם תִּכְתּוֹשׁ־אֶת־הָאֱוִיל בַּמַּכְתֵּשׁ בְּתוֹךְ הָרִיפוֹת בַּעֱלִי לֹא־תָסוּר מֵעָלָיו אִוַּלְתּוֹ׃ — Though thou shouldst grind a fool in a mortar among crushed grain with a pestle, yet will his foolishness not depart from him.",
+    "https://www.sefaria.org/Proverbs.27.22",
+    "pasuk"
+   ]
+  ],
+  "9b:3:1": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Chisda",
+    "Rav Chisda, student of Rav, an Amora of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "9b:4:1": [
+   [
+    "Rebbi",
+    "Rebbi, Rabbi Yehudah HaNasi, compiler of the Mishnah.",
+    "",
+    "sage"
+   ]
+  ],
+  "9b:14:1": [
+   [
+    "Rabbi Eliezer ben Yaakov",
+    "Rabbi Eliezer ben Yaakov, a Tanna whose Mishnah is 'small but clean.'",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "9b:15:1": [
+   [
+    "Rav Yehudah",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ],
+   [
+    "The birds (צפרין)",
+    "Rabbi Eliezer ben Yaakov holds the third opinion: his purification refers to what causes him purity, which the Gemara identifies as the live birds.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-009.htm#amudb"
+   ]
+  ],
+  "9b:19:1": [
+   [
+    "Rav Sheshes",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "9b:1:1": [
+   [
+    "Vayikra 19:20",
+    "וְאִישׁ כִּי־יִשְׁכַּב אֶת־אִשָּׁה שִׁכְבַת־זֶרַע וְהִוא שִׁפְחָה נֶחֱרֶפֶת לְאִישׁ וְהָפְדֵּה לֹא נִפְדָּתָה אוֹ חֻפְשָׁה לֹא נִתַּן־לָהּ בִּקֹּרֶת תִּהְיֶה לֹא יוּמְתוּ כִּי־לֹא חֻפָּשָׁה׃ — And whoever lies carnally with a woman, that is a bondmaid, designated to a man, and not wholly redeemed, nor freedom given her; inquiry shall be made; they shall not be put to death, because she was not free.",
+    "https://www.sefaria.org/Leviticus.19.20",
+    "pasuk"
+   ]
+  ],
+  "9b:6:1": [
+   [
+    "Bamidbar 6:11",
+    "וְעָשָׂה הַכֹּהֵן אֶחָד לְחַטָּאת וְאֶחָד לְעֹלָה וְכִפֶּר עָלָיו מֵאֲשֶׁר חָטָא עַל־הַנָּפֶשׁ וְקִדַּשׁ אֶת־רֹאשׁוֹ בַּיּוֹם הַהוּא׃ — and the priest shall offer the one for a sin offering, and the other for a burnt offering, and make atonement for him, for that he sinned by the dead, and shall hallow his head that same day.",
+    "https://www.sefaria.org/Numbers.6.11",
+    "pasuk"
+   ]
+  ],
+  "9b:8:1": [
+   [
+    "Vayikra 14:9",
+    "וְהָיָה בַיּוֹם הַשְּׁבִיעִי יְגַלַּח אֶת־כָּל־שְׂעָרוֹ אֶת־רֹאשׁוֹ וְאֶת־זְקָנוֹ וְאֵת גַּבֹּת עֵינָיו וְאֶת־כָּל־שְׂעָרוֹ יְגַלֵּחַ וְכִבֶּס אֶת־בְּגָדָיו וְרָחַץ אֶת־בְּשָׂרוֹ בַּמַּיִם וְטָהֵר׃ — And it shall be on the seventh day, that he shall shave all his hair off his head and his beard and his eyebrows, even all his hair he shall shave off: and he shall bathe his clothes, also he shall wash his flesh in water, and he shall be clean.",
+    "https://www.sefaria.org/Leviticus.14.9",
+    "pasuk"
+   ]
+  ],
+  "18b:1:1": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "18b:3:1": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "18b:4:1": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "18b:5:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "18b:6:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "18b:20:1": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "18b:20:2": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "18b:3:3": [
+   [
+    "Vayikra 5:18",
+    "וְהֵבִיא אַיִל תָּמִים מִן־הַצֹּאן בְּעֶרְכְּךָ לְאָשָׁם אֶל־הַכֹּהֵן וְכִפֶּר עָלָיו הַכֹּהֵן עַל שִׁגְגָתוֹ אֲשֶׁר־שָׁגָג וְהוּא לֹא־יָדַע וְנִסְלַח לוֹ׃ — And he shall bring a ram without blemish out of the flock, according to the valuation, for a guilt offering, to the priest: and the priest shall make atonement for him concerning his ignorance wherein he erred and knew it not, and it shall be forgiven him.",
+    "https://www.sefaria.org/Leviticus.5.18",
+    "pasuk"
+   ]
+  ],
+  "18b:17:1": [
+   [
+    "Vayikra 5:15",
+    "נֶפֶשׁ כִּי־תִמְעֹל מַעַל וְחָטְאָה בִּשְׁגָגָה מִקָּדְשֵׁי יְהוָה וְהֵבִיא אֶת־אֲשָׁמוֹ לַיהוָה אַיִל תָּמִים מִן־הַצֹּאן בְּעֶרְכְּךָ כֶּסֶף־שְׁקָלִים בְּשֶׁקֶל־הַקֹּדֶשׁ לְאָשָׁם׃ — If a person commit a trespass, and sin through ignorance, in the holy things of the Lord; then he shall bring for his guilt to the Lord a ram without blemish out of the flocks, by value (two) silver shekels, after the shekel of the sanctuary, for a guilt offering.",
+    "https://www.sefaria.org/Leviticus.5.15",
+    "pasuk"
+   ]
+  ],
+  "14a:1:2": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "14a:7:1": [
+   [
+    "Ulla",
+    "Ulla, an Amora of Eretz Yisrael who brought its teachings to Bavel.",
+    "",
+    "sage"
+   ]
+  ],
+  "14a:12:1": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "14a:12:2": [
+   [
+    "Rav Pappa",
+    "Rav Pappa, student of Abaye and Rava, head of the yeshivah of Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "14a:17:1": [
+   [
+    "Vayikra 16:21",
+    "וְסָמַךְ אַהֲרֹן אֶת־שְׁתֵּי ידו [יָדָיו] עַל רֹאשׁ הַשָּׂעִיר הַחַי וְהִתְוַדָּה עָלָיו אֶת־כָּל־עֲוֺנֹת בְּנֵי יִשְׂרָאֵל וְאֶת־כָּל־פִּשְׁעֵיהֶם לְכָל־חַטֹּאתָם וְנָתַן אֹתָם עַל־רֹאשׁ הַשָּׂעִיר וְשִׁלַּח בְּיַד־אִישׁ עִתִּי הַמִּדְבָּרָה׃ — and Aharon shall lay both his hands upon the head of the live goat, and confess over him all the iniquities of the children of Yisra᾽el, and all their transgressions in all their sins, putting them upon the head of the goat, and shall send him away by the hand of an appointed man into the wilderness:",
+    "https://www.sefaria.org/Leviticus.16.21",
+    "pasuk"
+   ]
+  ],
+  "10a:1:1": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:3:1": [
+   [
+    "Rav Huna",
+    "Rav Huna, Rav's student and successor as head of the yeshivah of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:4:2": [
+   [
+    "Rav Chisda",
+    "Rav Chisda, student of Rav, an Amora of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:11:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:11:2": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:11:3": [
+   [
+    "Rabbi Yishmael",
+    "Rabbi Yishmael (ben Elisha), a Tanna, author of the thirteen rules of exegesis.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:18:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:13:2": [
+   [
+    "Vayikra 12:5",
+    "וְאִם־נְקֵבָה תֵלֵד וְטָמְאָה שְׁבֻעַיִם כְּנִדָּתָהּ וְשִׁשִּׁים יוֹם וְשֵׁשֶׁת יָמִים תֵּשֵׁב עַל־דְּמֵי טָהֳרָה׃ — But if she bear a female child, then she shall be unclean two weeks, as in her menstruation: and she shall continue in the blood of her purifying for sixty six days.",
+    "https://www.sefaria.org/Leviticus.12.5",
+    "pasuk"
+   ]
+  ],
+  "10a:18:2": [
+   [
+    "Vayikra 12:4",
+    "וּשְׁלֹשִׁים יוֹם וּשְׁלֹשֶׁת יָמִים תֵּשֵׁב בִּדְמֵי טָהֳרָה בְּכָל־קֹדֶשׁ לֹא־תִגָּע וְאֶל־הַמִּקְדָּשׁ לֹא תָבֹא עַד־מְלֹאת יְמֵי טָהֳרָהּ׃ — And she shall then continue in the blood of her purifying for thirty three days: she shall touch no hallowed thing, nor come in to the sanctuary, until the days of her purifying are fulfilled.",
+    "https://www.sefaria.org/Leviticus.12.4",
+    "pasuk"
+   ]
+  ],
+  "28a:2:1": [
+   [
+    "Rav Huna",
+    "Rav Huna, Rav's student and successor as head of the yeshivah of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:5:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:6:1": [
+   [
+    "Rabbi Oshaya",
+    "Rabbi Oshaya, an early Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:9:1": [
+   [
+    "Rav Chisda",
+    "Rav Chisda, student of Rav, an Amora of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:20:1": [
+   [
+    "Rav Sheshet",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:20:2": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:4:1": [
+   [
+    "Shemos 12:5",
+    "שֶׂה תָמִים זָכָר בֶּן־שָׁנָה יִהְיֶה לָכֶם מִן־הַכְּבָשִׂים וּמִן־הָעִזִּים תִּקָּחוּ׃ — Your lamb shall be without blemish, a male of the first year: you shall take it from the sheep, or from the goats:",
+    "https://www.sefaria.org/Exodus.12.5",
+    "pasuk"
+   ]
+  ],
+  "28a:10:2": [
+   [
+    "Vayikra 12:8",
+    "וְאִם־לֹא תִמְצָא יָדָהּ דֵּי שֶׂה וְלָקְחָה שְׁתֵּי־תֹרִים אוֹ שְׁנֵי בְּנֵי יוֹנָה אֶחָד לְעֹלָה וְאֶחָד לְחַטָּאת וְכִפֶּר עָלֶיהָ הַכֹּהֵן וְטָהֵרָה׃ — And if she be not able to bring a lamb, then she shall bring two turtledoves, or two young pigeons; the one for the burnt offering, and the other for a sin offering: and the priest shall make atonement for her, and she shall be clean.",
+    "https://www.sefaria.org/Leviticus.12.8",
+    "pasuk"
+   ],
+   [
+    "Vayikra 15:30",
+    "וְעָשָׂה הַכֹּהֵן אֶת־הָאֶחָד חַטָּאת וְאֶת־הָאֶחָד עֹלָה וְכִפֶּר עָלֶיהָ הַכֹּהֵן לִפְנֵי יְהוָה מִזּוֹב טֻמְאָתָהּ׃ — And the priest shall offer the one for a sin offering, and the other for a burnt offering; and the priest shall make atonement for her before the Lord for the issue of her uncleanness.",
+    "https://www.sefaria.org/Leviticus.15.30",
+    "pasuk"
+   ]
+  ],
+  "25a:1:1": [
+   [
+    "Rabbi Yannai",
+    "Rabbi Yannai, an early Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ],
+   [
+    "Devarim 21:4",
+    "וְהוֹרִדוּ זִקְנֵי הָעִיר הַהִוא אֶת־הָעֶגְלָה אֶל־נַחַל אֵיתָן אֲשֶׁר לֹא־יֵעָבֵד בּוֹ וְלֹא יִזָּרֵעַ וְעָרְפוּ־שָׁם אֶת־הָעֶגְלָה בַּנָּחַל׃ — and the elders of that city shall bring down the heifer to a rough ravine, which is neither ploughed nor sown, and shall break the heifer’s neck there in the ravine:",
+    "https://www.sefaria.org/Deuteronomy.21.4",
+    "pasuk"
+   ],
+   [
+    "I heard a boundary (גבול שמעתי)",
+    "Turning to the topic of the eglah arufah (the decapitated heifer), Rabbi Yannai states that he heard a boundary regarding it and forgot what it was, while his colleagues suggest its descent into the harsh valley renders it prohibited.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-025.htm"
+   ]
+  ],
+  "25a:2:1": [
+   [
+    "Rav Hamnuna",
+    "Rav Hamnuna, a Babylonian Amora of Rav Chisda's circle.",
+    "",
+    "sage"
+   ]
+  ],
+  "25a:2:3": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "25a:8:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "25a:13:1": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "25a:19:1": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:2:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:7:2": [
+   [
+    "Rabbi Yehoshua ben Levi",
+    "Rabbi Yehoshua ben Levi, an early Amora of Lod.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:15:8": [
+   [
+    "Rabbi Natan",
+    "Rabbi Natan (HaBavli), a Tanna from Bavel.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:16:3": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:17:1": [
+   [
+    "Rabbi Chanina",
+    "Rabbi Chanina (bar Chama), Rebbi's student, head of the yeshivah of Tzippori.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:20:1": [
+   [
+    "Rabbi Oshaya",
+    "Rabbi Oshaya, an early Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:21:1": [
+   [
+    "Rav Yosef",
+    "Rav Yosef (bar Chiya), head of the yeshivah of Pumbedisa, called 'Sinai' for his breadth.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:3:4": [
+   [
+    "Yeshayahu 30:20",
+    "וְנָתַן לָכֶם אֲדֹנָי לֶחֶם צָר וּמַיִם לָחַץ וְלֹא־יִכָּנֵף עוֹד מוֹרֶיךָ וְהָיוּ עֵינֶיךָ רֹאוֹת אֶת־מוֹרֶיךָ׃ — And the Lord shall give you the bread of adversity, and the water of affliction; yet thy teacher shall not withdraw himself any more, but thy eyes shall see thy teacher:",
+    "https://www.sefaria.org/Isaiah.30.20",
+    "pasuk"
+   ]
+  ],
+  "6a:5:1": [
+   [
+    "Shmuel I 2:1",
+    "וַתִּתְפַּלֵּל חַנָּה וַתֹּאמַר עָלַץ לִבִּי בַּיהוָה רָמָה קַרְנִי בַּיהוָה רָחַב פִּי עַל־אוֹיְבַי כִּי שָׂמַחְתִּי בִּישׁוּעָתֶךָ׃ — And Ḥanna prayed, and said, My heart rejoices in the Lord, my horn is exalted in the Lord: my mouth is enlarged over my enemies; because I rejoice in Thy salvation.",
+    "https://www.sefaria.org/I_Samuel.2.1",
+    "pasuk"
+   ]
+  ],
+  "6a:6:1": [
+   [
+    "Shemos 30:38",
+    "אִישׁ אֲשֶׁר־יַעֲשֶׂה כָמוֹהָ לְהָרִיחַ בָּהּ וְנִכְרַת מֵעַמָּיו׃ — Whoever shall make like to that, to partake of its scent, shall even be cut off from his people.",
+    "https://www.sefaria.org/Exodus.30.38",
+    "pasuk"
+   ]
+  ],
+  "16b:1:1": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "16b:2:1": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "16b:3:1": [
+   [
+    "Rabbah",
+    "Rabbah (bar Nachmani), head of the yeshivah of Pumbedisa, teacher of Abaye.",
+    "",
+    "sage"
+   ],
+   [
+    "One sin offering (חטאת אחת)",
+    "Rashi explains the ruling of the first clause of Kelal Gadol: why someone who forgets the essence of Shabbat brings only one chatas despite transgressing over many Shabbatot.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-016.htm#amudb"
+   ]
+  ],
+  "16b:9:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "16b:11:1": [
+   [
+    "Rav Chisda",
+    "Rav Chisda, student of Rav, an Amora of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "16b:14:3": [
+   [
+    "Rabban Gamliel",
+    "Rabban Gamliel, Nasi of the Sanhedrin.",
+    "",
+    "sage"
+   ]
+  ],
+  "19a:1:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "19a:2:2": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "19a:4:1": [
+   [
+    "Rabbi Yishmael",
+    "Rabbi Yishmael (ben Elisha), a Tanna, author of the thirteen rules of exegesis.",
+    "",
+    "sage"
+   ],
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "19a:4:2": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "19a:12:4": [
+   [
+    "Rabbi Yehoshua",
+    "Rabbi Yehoshua (ben Chananyah), a Tanna, student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "19a:13:1": [
+   [
+    "Rabbi Yosei",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "19a:14:3": [
+   [
+    "Rabbi Yehuda",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "19a:8:1": [
+   [
+    "Vayikra 5:2",
+    "אוֹ נֶפֶשׁ אֲשֶׁר תִּגַּע בְּכָל־דָּבָר טָמֵא אוֹ בְנִבְלַת חַיָּה טְמֵאָה אוֹ בְּנִבְלַת בְּהֵמָה טְמֵאָה אוֹ בְּנִבְלַת שֶׁרֶץ טָמֵא וְנֶעְלַם מִמֶּנּוּ וְהוּא טָמֵא וְאָשֵׁם׃ — Or if a person touch any unclean thing, whether it be a carcass of an unclean beast, or a carcass of unclean cattle, or the carcass of unclean creeping things, and if it be hidden from him, so that he be unclean, and guilty:",
+    "https://www.sefaria.org/Leviticus.5.2",
+    "pasuk"
+   ],
+   [
+    "Vayikra 4:23",
+    "אוֹ־הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא בָּהּ וְהֵבִיא אֶת־קָרְבָּנוֹ שְׂעִיר עִזִּים זָכָר תָּמִים׃ — or if his sin, wherein he has sinned, come to his knowledge; he shall bring his offering, a kid of the goats, a male without blemish:",
+    "https://www.sefaria.org/Leviticus.4.23",
+    "pasuk"
+   ],
+   [
+    "Vayikra 4:28",
+    "אוֹ הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא וְהֵבִיא קָרְבָּנוֹ שְׂעִירַת עִזִּים תְּמִימָה נְקֵבָה עַל־חַטָּאתוֹ אֲשֶׁר חָטָא׃ — or if his sin, which he has sinned, come to his knowledge: then he shall bring his offering, a kid of the goats, a female without blemish, for his sin which he has sinned.",
+    "https://www.sefaria.org/Leviticus.4.28",
+    "pasuk"
+   ]
+  ],
+  "2b:1:2": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:4:1": [
+   [
+    "Rabbi Eliezer ben Yaakov",
+    "Rabbi Eliezer ben Yaakov, a Tanna whose Mishnah is 'small but clean.'",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:6:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:8:3": [
+   [
+    "Rabbi Yehuda",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:9:1": [
+   [
+    "Rebbi",
+    "Rebbi, Rabbi Yehudah HaNasi, compiler of the Mishnah.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:16:1": [
+   [
+    "Rabbi Oshaya",
+    "Rabbi Oshaya, an early Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:20:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:26:1": [
+   [
+    "Rav Huna",
+    "Rav Huna, Rav's student and successor as head of the yeshivah of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:27:1": [
+   [
+    "Rabbi Yitzchak",
+    "Rabbi Yitzchak (Nafcha), an Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:5:1": [
+   [
+    "Vayikra 5:1",
+    "וְנֶפֶשׁ כִּי־תֶחֱטָא וְשָׁמְעָה קוֹל אָלָה וְהוּא עֵד אוֹ רָאָה אוֹ יָדָע אִם־לוֹא יַגִּיד וְנָשָׂא עֲוֺנוֹ׃ — And if a person sin, and hear the voice of adjuration, and is a witness, whether he has seen or known of it; if he do not utter it, then he shall bear his iniquity.",
+    "https://www.sefaria.org/Leviticus.5.1",
+    "pasuk"
+   ]
+  ],
+  "2b:12:1": [
+   [
+    "Bamidbar 6:11",
+    "וְעָשָׂה הַכֹּהֵן אֶחָד לְחַטָּאת וְאֶחָד לְעֹלָה וְכִפֶּר עָלָיו מֵאֲשֶׁר חָטָא עַל־הַנָּפֶשׁ וְקִדַּשׁ אֶת־רֹאשׁוֹ בַּיּוֹם הַהוּא׃ — and the priest shall offer the one for a sin offering, and the other for a burnt offering, and make atonement for him, for that he sinned by the dead, and shall hallow his head that same day.",
+    "https://www.sefaria.org/Numbers.6.11",
+    "pasuk"
+   ]
+  ],
+  "2b:18:1": [
+   [
+    "Vayikra 18:29",
+    "כִּי כָּל־אֲשֶׁר יַעֲשֶׂה מִכֹּל הַתּוֹעֵבוֹת הָאֵלֶּה וְנִכְרְתוּ הַנְּפָשׁוֹת הָעֹשֹׂת מִקֶּרֶב עַמָּם׃ — For whoever shall commit any of these abominations, even the persons that commit them shall be cut off from among their people.",
+    "https://www.sefaria.org/Leviticus.18.29",
+    "pasuk"
+   ]
+  ],
+  "21b:10:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "21b:11:1": [
+   [
+    "Rav Yehudah",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "21b:14:1": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "21b:18:1": [
+   [
+    "Rav Sheshes",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "21b:9:1": [
+   [
+    "Vayikra 19:19",
+    "אֶת־חֻקֹּתַי תִּשְׁמֹרוּ בְּהֶמְתְּךָ לֹא־תַרְבִּיעַ כִּלְאַיִם שָׂדְךָ לֹא־תִזְרַע כִּלְאָיִם וּבֶגֶד כִּלְאַיִם שַׁעַטְנֵז לֹא יַעֲלֶה עָלֶיךָ׃ — You shall keep my statutes. Thou shalt not let thy cattle gender with a diverse kind: thou shalt not sow thy field with mingled seed: neither shall a garment mingled of linen and wool come upon thee.",
+    "https://www.sefaria.org/Leviticus.19.19",
+    "pasuk"
+   ],
+   [
+    "Devarim 22:10",
+    "לֹא־תַחֲרֹשׁ בְּשׁוֹר־וּבַחֲמֹר יַחְדָּו׃ — Thou shalt not plough with an ox and an ass together.",
+    "https://www.sefaria.org/Deuteronomy.22.10",
+    "pasuk"
+   ]
+  ],
+  "7a:2:4": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:4:1": [
+   [
+    "Rav Yosef",
+    "Rav Yosef (bar Chiya), head of the yeshivah of Pumbedisa, called 'Sinai' for his breadth.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 5:11",
+    "וְאִם־לֹא תַשִּׂיג יָדוֹ לִשְׁתֵּי תֹרִים אוֹ לִשְׁנֵי בְנֵי־יוֹנָה וְהֵבִיא אֶת־קָרְבָּנוֹ אֲשֶׁר חָטָא עֲשִׂירִת הָאֵפָה סֹלֶת לְחַטָּאת לֹא־יָשִׂים עָלֶיהָ שֶׁמֶן וְלֹא־יִתֵּן עָלֶיהָ לְבֹנָה כִּי חַטָּאת הִיא׃ — But if he be not able to bring two turtledoves, or two young pigeons, then he that sinned shall bring for his offering the tenth part of an efa of fine flour for a sin offering; he shall put no oil upon it, neither shall he put any frankincense upon it: for it is a sin offering.",
+    "https://www.sefaria.org/Leviticus.5.11",
+    "pasuk"
+   ]
+  ],
+  "7a:5:2": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:6:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:6:7": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Acha",
+    "Rav Acha, a Babylonian Amora.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:9:4": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:10:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:11:3": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:15:1": [
+   [
+    "Ulla",
+    "Ulla, an Amora of Eretz Yisrael who brought its teachings to Bavel.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:18:2": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ],
+   [
+    "Rebbi",
+    "Rebbi, Rabbi Yehudah HaNasi, compiler of the Mishnah.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:24:1": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:1:1": [
+   [
+    "Vayikra 22:14",
+    "וְאִישׁ כִּי־יֹאכַל קֹדֶשׁ בִּשְׁגָגָה וְיָסַף חֲמִשִׁיתוֹ עָלָיו וְנָתַן לַכֹּהֵן אֶת־הַקֹּדֶשׁ׃ — And if a man eat of the holy thing unwittingly, then he shall add the fifth part thereof to it, and shall give the holy thing to the priest.",
+    "https://www.sefaria.org/Leviticus.22.14",
+    "pasuk"
+   ],
+   [
+    "Vayikra 21:9",
+    "וּבַת אִישׁ כֹּהֵן כִּי תֵחֵל לִזְנוֹת אֶת־אָבִיהָ הִיא מְחַלֶּלֶת בָּאֵשׁ תִּשָּׂרֵף׃ — And the daughter of any priest, if she profane herself by playing the harlot, she profanes her father: she shall be burnt with fire.",
+    "https://www.sefaria.org/Leviticus.21.9",
+    "pasuk"
+   ]
+  ],
+  "4b:1:1": [
+   [
+    "Rabbi Yishmael",
+    "Rabbi Yishmael (ben Elisha), a Tanna, author of the thirteen rules of exegesis.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Chanina",
+    "Rabbi Chanina (bar Chama), Rebbi's student, head of the yeshivah of Tzippori.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Sheshet",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "4b:1:2": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "4b:2:1": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "4b:2:2": [
+   [
+    "Rabbi Yehoshua",
+    "Rabbi Yehoshua (ben Chananyah), a Tanna, student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "4b:4:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 3:17",
+    "חֻקַּת עוֹלָם לְדֹרֹתֵיכֶם בְּכֹל מוֹשְׁבֹתֵיכֶם כָּל־חֵלֶב וְכָל־דָּם לֹא תֹאכֵלוּ׃ — It shall be a perpetual statute for your generations throughout all your dwellings, that you eat neither fat nor blood.",
+    "https://www.sefaria.org/Leviticus.3.17",
+    "pasuk"
+   ],
+   [
+    "Vayikra 7:23",
+    "דַּבֵּר אֶל־בְּנֵי יִשְׂרָאֵל לֵאמֹר כָּל־חֵלֶב שׁוֹר וְכֶשֶׂב וָעֵז לֹא תֹאכֵלוּ׃ — Speak to the children of Yisra᾽el, saying, You shall eat no manner of fat, of ox, or of sheep, or of goat.",
+    "https://www.sefaria.org/Leviticus.7.23",
+    "pasuk"
+   ],
+   [
+    "Vayikra 22:10",
+    "וְכָל־זָר לֹא־יֹאכַל קֹדֶשׁ תּוֹשַׁב כֹּהֵן וְשָׂכִיר לֹא־יֹאכַל קֹדֶשׁ׃ — No stranger shall eat of the holy thing: a tenant of a priest, or a hired servant, shall not eat of the holy thing.",
+    "https://www.sefaria.org/Leviticus.22.10",
+    "pasuk"
+   ]
+  ],
+  "4b:21:1": [
+   [
+    "Ravina",
+    "Ravina, colleague of Rav Ashi in editing the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:2:1": [
+   [
+    "Ravina",
+    "Ravina, colleague of Rav Ashi in editing the Bavli.",
+    "",
+    "sage"
+   ],
+   [
+    "Regarding ritual impurity (בטומאה)",
+    "In the context of the Sages declining to concede to Rabbi Yehudah regarding ritual impurity, Rashi clarifies what practical consequence is at stake when no Temple entry occurred.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-012.htm#amudb"
+   ]
+  ],
+  "12b:4:1": [
+   [
+    "Rabbi Yehuda",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Nachman",
+    "Rav Nachman (bar Yaakov), an Amora of Neharde'a; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:4:2": [
+   [
+    "Rav Yosef",
+    "Rav Yosef (bar Chiya), head of the yeshivah of Pumbedisa, called 'Sinai' for his breadth.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:5:1": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:6:1": [
+   [
+    "Rav Sheshes",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:7:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 5:1",
+    "וְנֶפֶשׁ כִּי־תֶחֱטָא וְשָׁמְעָה קוֹל אָלָה וְהוּא עֵד אוֹ רָאָה אוֹ יָדָע אִם־לוֹא יַגִּיד וְנָשָׂא עֲוֺנוֹ׃ — And if a person sin, and hear the voice of adjuration, and is a witness, whether he has seen or known of it; if he do not utter it, then he shall bear his iniquity.",
+    "https://www.sefaria.org/Leviticus.5.1",
+    "pasuk"
+   ]
+  ],
+  "12b:8:2": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:12:3": [
+   [
+    "Rabbi Yehoshua",
+    "Rabbi Yehoshua (ben Chananyah), a Tanna, student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:18:2": [
+   [
+    "Rabban Gamliel",
+    "Rabban Gamliel, Nasi of the Sanhedrin.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:22:3": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:9:1": [
+   [
+    "Vayikra 4:28",
+    "אוֹ הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא וְהֵבִיא קָרְבָּנוֹ שְׂעִירַת עִזִּים תְּמִימָה נְקֵבָה עַל־חַטָּאתוֹ אֲשֶׁר חָטָא׃ — or if his sin, which he has sinned, come to his knowledge: then he shall bring his offering, a kid of the goats, a female without blemish, for his sin which he has sinned.",
+    "https://www.sefaria.org/Leviticus.4.28",
+    "pasuk"
+   ]
+  ],
+  "23b:3:1": [
+   [
+    "Rebbi",
+    "Rebbi, Rabbi Yehudah HaNasi, compiler of the Mishnah.",
+    "",
+    "sage"
+   ]
+  ],
+  "23b:7:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "23b:12:2": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "23b:13:2": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "23b:14:3": [
+   [
+    "Rabbi Yosi",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "23b:21:1": [
+   [
+    "Rav Sheshes",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "23b:1:1": [
+   [
+    "Vayikra 7:20",
+    "וְהַנֶּפֶשׁ אֲשֶׁר־תֹּאכַל בָּשָׂר מִזֶּבַח הַשְּׁלָמִים אֲשֶׁר לַיהוָה וְטֻמְאָתוֹ עָלָיו וְנִכְרְתָה הַנֶּפֶשׁ הַהִוא מֵעַמֶּיהָ׃ — But the person that eats of the flesh of the sacrifice of peace offerings, that pertain to the Lord, having his uncleanness upon him, that soul shall be cut off from his people.",
+    "https://www.sefaria.org/Leviticus.7.20",
+    "pasuk"
+   ],
+   [
+    "Vayikra 7:21",
+    "וְנֶפֶשׁ כִּי־תִגַּע בְּכָל־טָמֵא בְּטֻמְאַת אָדָם אוֹ בִּבְהֵמָה טְמֵאָה אוֹ בְּכָל־שֶׁקֶץ טָמֵא וְאָכַל מִבְּשַׂר־זֶבַח הַשְּׁלָמִים אֲשֶׁר לַיהוָה וְנִכְרְתָה הַנֶּפֶשׁ הַהִוא מֵעַמֶּיהָ׃ — Moreover the person that shall touch any unclean thing, such as the uncleanness of man, of any unclean beast, or any abominable unclean thing, and eat of the flesh of the sacrifice of peace offerings, which pertain to the Lord, that soul shall be cut off from his people.",
+    "https://www.sefaria.org/Leviticus.7.21",
+    "pasuk"
+   ]
+  ],
+  "23b:5:1": [
+   [
+    "Vayikra 3:16",
+    "וְהִקְטִירָם הַכֹּהֵן הַמִּזְבֵּחָה לֶחֶם אִשֶּׁה לְרֵיחַ נִיחֹחַ כָּל־חֵלֶב לַיהוָה׃ — And the priest shall burn them upon the altar: it is the food of the offering made by fire for a sweet savour: all the fat is the Lord’s.",
+    "https://www.sefaria.org/Leviticus.3.16",
+    "pasuk"
+   ]
+  ],
+  "17b:6:1": [
+   [
+    "Rav Assi",
+    "Rav Asi, a Babylonian Amora of Rav's generation.",
+    "",
+    "sage"
+   ]
+  ],
+  "17b:9:1": [
+   [
+    "Rav Huna",
+    "Rav Huna, Rav's student and successor as head of the yeshivah of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "17b:12:1": [
+   [
+    "Rav Yehudah",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "17b:13:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "17b:14:1": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ],
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "17b:21:1": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "17b:7:2": [
+   [
+    "Vayikra 5:17",
+    "וְאִם־נֶפֶשׁ כִּי תֶחֱטָא וְעָשְׂתָה אַחַת מִכָּל־מִצְוֺת יְהוָה אֲשֶׁר לֹא תֵעָשֶׂינָה וְלֹא־יָדַע וְאָשֵׁם וְנָשָׂא עֲוֺנוֹ׃ — And if a person sin, and commit any of these things which are forbidden to be done by the commandments of the Lord; though he know it not, yet is he guilty, and shall bear his iniquity.",
+    "https://www.sefaria.org/Leviticus.5.17",
+    "pasuk"
+   ],
+   [
+    "It is written mitzvat in the singular (מצות כתיב)",
+    "The Gemara traces the root of the dispute between Rav Asi and Chiyya bar Rav to a classic exegetical disagreement. Rav Asi holds yesh em lamasoret, the written consonantal text is authoritative, because the verse writes mitzvat in the singular.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-017.htm#amudb"
+   ]
+  ],
+  "17b:13:2": [
+   [
+    "Vayikra 4:22",
+    "אֲשֶׁר נָשִׂיא יֶחֱטָא וְעָשָׂה אַחַת מִכָּל־מִצְוֺת יְהוָה אֱלֹהָיו אֲשֶׁר לֹא־תֵעָשֶׂינָה בִּשְׁגָגָה וְאָשֵׁם׃ — When a ruler has sinned, and done something through ignorance against any one of the commandments of the Lord his God concerning things which should not be done, and has incurred guilt;",
+    "https://www.sefaria.org/Leviticus.4.22",
+    "pasuk"
+   ]
+  ],
+  "2a:4:3": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "2a:2:1": [
+   [
+    "Vayikra 20:5",
+    "וְשַׂמְתִּי אֲנִי אֶת־פָּנַי בָּאִישׁ הַהוּא וּבְמִשְׁפַּחְתּוֹ וְהִכְרַתִּי אֹתוֹ וְאֵת כָּל־הַזֹּנִים אַחֲרָיו לִזְנוֹת אַחֲרֵי הַמֹּלֶךְ מִקֶּרֶב עַמָּם׃ — then I will set my face against that man, and against his family, and will cut him off, and all that go astray after him, going astray after Molekh, from among their people.",
+    "https://www.sefaria.org/Leviticus.20.5",
+    "pasuk"
+   ]
+  ],
+  "2a:5:2": [
+   [
+    "Bamidbar 15:29",
+    "הָאֶזְרָח בִּבְנֵי יִשְׂרָאֵל וְלַגֵּר הַגָּר בְּתוֹכָם תּוֹרָה אַחַת יִהְיֶה לָכֶם לָעֹשֶׂה בִּשְׁגָגָה׃ — You shall have one Tora for him who sins through ignorance, both for him that is born among the children of Yisra᾽el, and for the stranger that sojourns among them.",
+    "https://www.sefaria.org/Numbers.15.29",
+    "pasuk"
+   ],
+   [
+    "Bamidbar 15:30",
+    "וְהַנֶּפֶשׁ אֲשֶׁר־תַּעֲשֶׂה בְּיָד רָמָה מִן־הָאֶזְרָח וּמִן־הַגֵּר אֶת־יְהוָה הוּא מְגַדֵּף וְנִכְרְתָה הַנֶּפֶשׁ הַהִוא מִקֶּרֶב עַמָּהּ׃ — But the person that acts presumptuously, whether he be born in the land, or a stranger, that person dishonours the Lord; and that soul shall be cut off from among his people.",
+    "https://www.sefaria.org/Numbers.15.30",
+    "pasuk"
+   ]
+  ],
+  "26b:2:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 4:13",
+    "וְאִם כָּל־עֲדַת יִשְׂרָאֵל יִשְׁגּוּ וְנֶעְלַם דָּבָר מֵעֵינֵי הַקָּהָל וְעָשׂוּ אַחַת מִכָּל־מִצְוֺת יְהוָה אֲשֶׁר לֹא־תֵעָשֶׂינָה וְאָשֵׁמוּ׃ — And if the whole congregation of Yisra᾽el sin through ignorance, and the thing be hid from the eyes of the assembly, and they have done something against any of the commandments of the Lord concerning things which should not be done, and have incurred guilt;",
+    "https://www.sefaria.org/Leviticus.4.13",
+    "pasuk"
+   ]
+  ],
+  "26b:5:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 4:23",
+    "אוֹ־הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא בָּהּ וְהֵבִיא אֶת־קָרְבָּנוֹ שְׂעִיר עִזִּים זָכָר תָּמִים׃ — or if his sin, wherein he has sinned, come to his knowledge; he shall bring his offering, a kid of the goats, a male without blemish:",
+    "https://www.sefaria.org/Leviticus.4.23",
+    "pasuk"
+   ],
+   [
+    "Vayikra 4:28",
+    "אוֹ הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא וְהֵבִיא קָרְבָּנוֹ שְׂעִירַת עִזִּים תְּמִימָה נְקֵבָה עַל־חַטָּאתוֹ אֲשֶׁר חָטָא׃ — or if his sin, which he has sinned, come to his knowledge: then he shall bring his offering, a kid of the goats, a female without blemish, for his sin which he has sinned.",
+    "https://www.sefaria.org/Leviticus.4.28",
+    "pasuk"
+   ]
+  ],
+  "26b:5:3": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "26b:10:3": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:1:4": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:8:3": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:10:5": [
+   [
+    "Rabbi Yosei",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:11:7": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:16:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:16:3": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:19:4": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:21:3": [
+   [
+    "Beis Shammai",
+    "Beis Shammai, the school of Shammai.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:21:4": [
+   [
+    "Beis Hillel",
+    "Beis Hillel, the school of Hillel, whose view is the halachah.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:2:1": [
+   [
+    "Bamidbar 9:13",
+    "וְהָאִישׁ אֲשֶׁר־הוּא טָהוֹר וּבְדֶרֶךְ לֹא־הָיָה וְחָדַל לַעֲשׂוֹת הַפֶּסַח וְנִכְרְתָה הַנֶּפֶשׁ הַהִוא מֵעַמֶּיהָ כִּי קָרְבַּן יְהוָה לֹא הִקְרִיב בְּמֹעֲדוֹ חֶטְאוֹ יִשָּׂא הָאִישׁ הַהוּא׃ — But the man that is clean, and is not on a journey, and fails to keep the passover, then that person shall be cut off from among his people: because he brought not the offering of the Lord in its appointed season; that man shall bear his sin.",
+    "https://www.sefaria.org/Numbers.9.13",
+    "pasuk"
+   ],
+   [
+    "Bamidbar 15:30",
+    "וְהַנֶּפֶשׁ אֲשֶׁר־תַּעֲשֶׂה בְּיָד רָמָה מִן־הָאֶזְרָח וּמִן־הַגֵּר אֶת־יְהוָה הוּא מְגַדֵּף וְנִכְרְתָה הַנֶּפֶשׁ הַהִוא מִקֶּרֶב עַמָּהּ׃ — But the person that acts presumptuously, whether he be born in the land, or a stranger, that person dishonours the Lord; and that soul shall be cut off from among his people.",
+    "https://www.sefaria.org/Numbers.15.30",
+    "pasuk"
+   ],
+   [
+    "Vayikra 24:15",
+    "וְאֶל־בְּנֵי יִשְׂרָאֵל תְּדַבֵּר לֵאמֹר אִישׁ אִישׁ כִּי־יְקַלֵּל אֱלֹהָיו וְנָשָׂא חֶטְאוֹ׃ — And thou shalt speak to the children of Yisra᾽el, saying, Whoever curses his God shall bear his sin.",
+    "https://www.sefaria.org/Leviticus.24.15",
+    "pasuk"
+   ]
+  ],
+  "4a:1:2": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ],
+   [
+    "And its essence is in the heart (וישנו בלב)",
+    "The Gemara asked why the movement of a blasphemer's lips should not count as a physical action requiring a sin-offering. Rava replied that blasphemy is different because its essence lies in the heart, whereas elsewhere moving one's lips does count as an action.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-004.htm"
+   ]
+  ],
+  "4a:2:1": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "4a:3:2": [
+   [
+    "Rabbi Yishmael",
+    "Rabbi Yishmael (ben Elisha), a Tanna, author of the thirteen rules of exegesis.",
+    "",
+    "sage"
+   ]
+  ],
+  "4a:25:1": [
+   [
+    "Rav Zevid",
+    "Rav Zevid, a Babylonian Amora.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Mari",
+    "Rav Mari, a Babylonian Amora.",
+    "",
+    "sage"
+   ]
+  ],
+  "4a:27:1": [
+   [
+    "Rabbi Chanina",
+    "Rabbi Chanina (bar Chama), Rebbi's student, head of the yeshivah of Tzippori.",
+    "",
+    "sage"
+   ]
+  ],
+  "4a:30:1": [
+   [
+    "Rav Chisda",
+    "Rav Chisda, student of Rav, an Amora of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "4a:32:1": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Sheshet",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "4a:2:2": [
+   [
+    "Devarim 17:6",
+    "עַל־פִּי שְׁנַיִם עֵדִים אוֹ שְׁלֹשָׁה עֵדִים יוּמַת הַמֵּת לֹא יוּמַת עַל־פִּי עֵד אֶחָד׃ — At the mouth of two witnesses, or three witnesses, shall he that is worthy of death be put to death; but at the mouth of one witness he shall not be put to death.",
+    "https://www.sefaria.org/Deuteronomy.17.6",
+    "pasuk"
+   ]
+  ],
+  "4a:3:1": [
+   [
+    "Vayikra 7:23",
+    "דַּבֵּר אֶל־בְּנֵי יִשְׂרָאֵל לֵאמֹר כָּל־חֵלֶב שׁוֹר וְכֶשֶׂב וָעֵז לֹא תֹאכֵלוּ׃ — Speak to the children of Yisra᾽el, saying, You shall eat no manner of fat, of ox, or of sheep, or of goat.",
+    "https://www.sefaria.org/Leviticus.7.23",
+    "pasuk"
+   ]
+  ],
+  "4a:8:1": [
+   [
+    "Shemos 19:13",
+    "לֹא־תִגַּע בּוֹ יָד כִּי־סָקוֹל יִסָּקֵל אוֹ־יָרֹה יִיָּרֶה אִם־בְּהֵמָה אִם־אִישׁ לֹא יִחְיֶה בִּמְשֹׁךְ הַיֹּבֵל הֵמָּה יַעֲלוּ בָהָר׃ — no hand shall touch him, but he shall surely be stoned, or shot through; whether it be beast or man, it shall not live: when the horn sounds long, they shall come up to the mountain.",
+    "https://www.sefaria.org/Exodus.19.13",
+    "pasuk"
+   ]
+  ],
+  "12a:2:1": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "12a:8:1": [
+   [
+    "Rabbi Ami",
+    "Rabbi Ami, an Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "12a:11:3": [
+   [
+    "Rabbi Yehuda",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "12a:10:1": [
+   [
+    "Vayikra 5:5",
+    "וְהָיָה כִי־יֶאְשַׁם לְאַחַת מֵאֵלֶּה וְהִתְוַדָּה אֲשֶׁר חָטָא עָלֶיהָ׃ — And it shall be, when he shall be guilty in one of these things, that he shall confess that he has sinned in that thing:",
+    "https://www.sefaria.org/Leviticus.5.5",
+    "pasuk"
+   ]
+  ],
+  "19b:1:2": [
+   [
+    "Rav Nachman",
+    "Rav Nachman (bar Yaakov), an Amora of Neharde'a; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ],
+   [
+    "Shmuel",
+    "Shmuel, first-generation Amora of Neharde'a, Rav's colleague; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ],
+   [
+    "One who is misasek with forbidden fats (מתעסק בחלבים)",
+    "The Gemara asks which category of misasek Rabbi Eliezer means to exclude with the word bah. If it refers to forbidden fats or forbidden relations, Rav Nachman says in the name of Shmuel that one who is misasek in those areas is liable because he derived physical pleasure.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-019.htm#amudb"
+   ]
+  ],
+  "19b:3:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "19b:3:2": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "19b:5:1": [
+   [
+    "Rabbi Yosei",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "19b:8:1": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "19b:9:1": [
+   [
+    "Rav Yosef",
+    "Rav Yosef (bar Chiya), head of the yeshivah of Pumbedisa, called 'Sinai' for his breadth.",
+    "",
+    "sage"
+   ]
+  ],
+  "19b:10:1": [
+   [
+    "Rabbi Yehoshua",
+    "Rabbi Yehoshua (ben Chananyah), a Tanna, student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Yehuda",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "19b:10:3": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "19b:18:1": [
+   [
+    "Rav Yehuda",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "19b:10:2": [
+   [
+    "Vayikra 5:17",
+    "וְאִם־נֶפֶשׁ כִּי תֶחֱטָא וְעָשְׂתָה אַחַת מִכָּל־מִצְוֺת יְהוָה אֲשֶׁר לֹא תֵעָשֶׂינָה וְלֹא־יָדַע וְאָשֵׁם וְנָשָׂא עֲוֺנוֹ׃ — And if a person sin, and commit any of these things which are forbidden to be done by the commandments of the Lord; though he know it not, yet is he guilty, and shall bear his iniquity.",
+    "https://www.sefaria.org/Leviticus.5.17",
+    "pasuk"
+   ],
+   [
+    "Vayikra 5:1",
+    "וְנֶפֶשׁ כִּי־תֶחֱטָא וְשָׁמְעָה קוֹל אָלָה וְהוּא עֵד אוֹ רָאָה אוֹ יָדָע אִם־לוֹא יַגִּיד וְנָשָׂא עֲוֺנוֹ׃ — And if a person sin, and hear the voice of adjuration, and is a witness, whether he has seen or known of it; if he do not utter it, then he shall bear his iniquity.",
+    "https://www.sefaria.org/Leviticus.5.1",
+    "pasuk"
+   ]
+  ],
+  "19b:13:2": [
+   [
+    "Vayikra 4:23",
+    "אוֹ־הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא בָּהּ וְהֵבִיא אֶת־קָרְבָּנוֹ שְׂעִיר עִזִּים זָכָר תָּמִים׃ — or if his sin, wherein he has sinned, come to his knowledge; he shall bring his offering, a kid of the goats, a male without blemish:",
+    "https://www.sefaria.org/Leviticus.4.23",
+    "pasuk"
+   ]
+  ],
+  "11b:2:2": [
+   [
+    "Rav Sheshes",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "11b:7:1": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "11b:2:4": [
+   [
+    "Vayikra 19:20",
+    "וְאִישׁ כִּי־יִשְׁכַּב אֶת־אִשָּׁה שִׁכְבַת־זֶרַע וְהִוא שִׁפְחָה נֶחֱרֶפֶת לְאִישׁ וְהָפְדֵּה לֹא נִפְדָּתָה אוֹ חֻפְשָׁה לֹא נִתַּן־לָהּ בִּקֹּרֶת תִּהְיֶה לֹא יוּמְתוּ כִּי־לֹא חֻפָּשָׁה׃ — And whoever lies carnally with a woman, that is a bondmaid, designated to a man, and not wholly redeemed, nor freedom given her; inquiry shall be made; they shall not be put to death, because she was not free.",
+    "https://www.sefaria.org/Leviticus.19.20",
+    "pasuk"
+   ]
+  ],
+  "11b:20:3": [
+   [
+    "Vayikra 4:23",
+    "אוֹ־הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא בָּהּ וְהֵבִיא אֶת־קָרְבָּנוֹ שְׂעִיר עִזִּים זָכָר תָּמִים׃ — or if his sin, wherein he has sinned, come to his knowledge; he shall bring his offering, a kid of the goats, a male without blemish:",
+    "https://www.sefaria.org/Leviticus.4.23",
+    "pasuk"
+   ],
+   [
+    "Vayikra 4:28",
+    "אוֹ הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא וְהֵבִיא קָרְבָּנוֹ שְׂעִירַת עִזִּים תְּמִימָה נְקֵבָה עַל־חַטָּאתוֹ אֲשֶׁר חָטָא׃ — or if his sin, which he has sinned, come to his knowledge: then he shall bring his offering, a kid of the goats, a female without blemish, for his sin which he has sinned.",
+    "https://www.sefaria.org/Leviticus.4.28",
+    "pasuk"
+   ]
+  ],
+  "22a:2:1": [
+   [
+    "Rav Sheshes",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:5:2": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:10:3": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:10:4": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:13:3": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:13:4": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:14:1": [
+   [
+    "Rabbi Yishmael",
+    "Rabbi Yishmael (ben Elisha), a Tanna, author of the thirteen rules of exegesis.",
+    "",
+    "sage"
+   ],
+   [
+    "Bamidbar 23:24",
+    "הֶן־עָם כְּלָבִיא יָקוּם וְכַאֲרִי יִתְנַשָּׂא לֹא יִשְׁכַּב עַד־יֹאכַל טֶרֶף וְדַם־חֲלָלִים יִשְׁתֶּה׃ — Behold, the people shall rise up as a great lion, and lift up himself as a young lion: he shall not lie down until he eat of the prey, and drink the blood of the slain.",
+    "https://www.sefaria.org/Numbers.23.24",
+    "pasuk"
+   ]
+  ],
+  "22a:17:1": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:18:1": [
+   [
+    "Rav Nachman bar Yitzchak",
+    "Rav Nachman bar Yitzchak, student of Rava, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:20:1": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:21:1": [
+   [
+    "Rabbi Tarfon",
+    "Rabbi Tarfon, a Tanna and Kohen, colleague of Rabbi Akiva.",
+    "",
+    "sage"
+   ],
+   [
+    "Marginal gloss (גליון)",
+    "A marginal gloss attributed to Tosafot elaborates on the mechanics of Rabbi Tarfon's conditional meilah payment.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-022.htm"
+   ]
+  ],
+  "22a:3:1": [
+   [
+    "Vayikra 11:29",
+    "וְזֶה לָכֶם הַטָּמֵא בַּשֶּׁרֶץ הַשֹּׁרֵץ עַל־הָאָרֶץ הַחֹלֶד וְהָעַכְבָּר וְהַצָּב לְמִינֵהוּ׃ — These also shall be unclean to you among the creeping things that creep upon the earth; the rat, and the mouse, and the tortoise after its kind.",
+    "https://www.sefaria.org/Leviticus.11.29",
+    "pasuk"
+   ]
+  ],
+  "22a:17:3": [
+   [
+    "Vayikra 17:11",
+    "כִּי נֶפֶשׁ הַבָּשָׂר בַּדָּם הִוא וַאֲנִי נְתַתִּיו לָכֶם עַל־הַמִּזְבֵּחַ לְכַפֵּר עַל־נַפְשֹׁתֵיכֶם כִּי־הַדָּם הוּא בַּנֶּפֶשׁ יְכַפֵּר׃ — For the life of the flesh is in the blood: and I have given it to you upon the altar to make atonement for your souls: for it is the blood that makes an atonement for the soul.",
+    "https://www.sefaria.org/Leviticus.17.11",
+    "pasuk"
+   ]
+  ],
+  "26a:1:1": [
+   [
+    "Rav Dimi",
+    "Rav Dimi, who carried teachings from Eretz Yisrael to Bavel.",
+    "",
+    "sage"
+   ],
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 16:21",
+    "וְסָמַךְ אַהֲרֹן אֶת־שְׁתֵּי ידו [יָדָיו] עַל רֹאשׁ הַשָּׂעִיר הַחַי וְהִתְוַדָּה עָלָיו אֶת־כָּל־עֲוֺנֹת בְּנֵי יִשְׂרָאֵל וְאֶת־כָּל־פִּשְׁעֵיהֶם לְכָל־חַטֹּאתָם וְנָתַן אֹתָם עַל־רֹאשׁ הַשָּׂעִיר וְשִׁלַּח בְּיַד־אִישׁ עִתִּי הַמִּדְבָּרָה׃ — and Aharon shall lay both his hands upon the head of the live goat, and confess over him all the iniquities of the children of Yisra᾽el, and all their transgressions in all their sins, putting them upon the head of the goat, and shall send him away by the hand of an appointed man into the wilderness:",
+    "https://www.sefaria.org/Leviticus.16.21",
+    "pasuk"
+   ],
+   [
+    "Vayikra 16:16",
+    "וְכִפֶּר עַל־הַקֹּדֶשׁ מִטֻּמְאֹת בְּנֵי יִשְׂרָאֵל וּמִפִּשְׁעֵיהֶם לְכָל־חַטֹּאתָם וְכֵן יַעֲשֶׂה לְאֹהֶל מוֹעֵד הַשֹּׁכֵן אִתָּם בְּתוֹךְ טֻמְאֹתָם׃ — and he shall make atonement for the holy place, because of the uncleanness of the children of Yisra᾽el, and because of their transgressions in all their sins: and so shall he do for the Tent of Meeting, that remains among them in the midst of their uncleanness.",
+    "https://www.sefaria.org/Leviticus.16.16",
+    "pasuk"
+   ]
+  ],
+  "26a:3:1": [
+   [
+    "Rav Huna",
+    "Rav Huna, Rav's student and successor as head of the yeshivah of Sura.",
+    "",
+    "sage"
+   ],
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "26a:10:1": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "26a:11:3": [
+   [
+    "Rabbi Oshaya",
+    "Rabbi Oshaya, an early Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "26a:12:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "26a:18:1": [
+   [
+    "Rav Pappa",
+    "Rav Pappa, student of Abaye and Rava, head of the yeshivah of Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "26a:19:3": [
+   [
+    "Rabbi Zeira",
+    "Rabbi Zeira, an Amora who left Bavel for Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "26a:2:1": [
+   [
+    "Vayikra 16:30",
+    "כִּי־בַיּוֹם הַזֶּה יְכַפֵּר עֲלֵיכֶם לְטַהֵר אֶתְכֶם מִכֹּל חַטֹּאתֵיכֶם לִפְנֵי יְהוָה תִּטְהָרוּ׃ — for on that day will he forgive you, to cleanse you, that you may be clean from all your sins before the Lord.",
+    "https://www.sefaria.org/Leviticus.16.30",
+    "pasuk"
+   ]
+  ],
+  "5a:3:1": [
+   [
+    "Rabbi Yitzchak",
+    "Rabbi Yitzchak (Nafcha), an Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 23:14",
+    "וְלֶחֶם וְקָלִי וְכַרְמֶל לֹא תֹאכְלוּ עַד־עֶצֶם הַיּוֹם הַזֶּה עַד הֲבִיאֲכֶם אֶת־קָרְבַּן אֱלֹהֵיכֶם חֻקַּת עוֹלָם לְדֹרֹתֵיכֶם בְּכֹל מֹשְׁבֹתֵיכֶם׃ — And you shall eat neither bread, nor parched corn, nor green ears, until that very day, until you have brought an offering to your God: it shall be a statute for ever throughout your generations in all your dwellings.",
+    "https://www.sefaria.org/Leviticus.23.14",
+    "pasuk"
+   ]
+  ],
+  "5a:10:1": [
+   [
+    "Rabbi Yannai",
+    "Rabbi Yannai, an early Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:11:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:12:1": [
+   [
+    "Rabbi Simai",
+    "Rabbi Simai, a Tanna of the last generation.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:14:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:15:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:17:1": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ],
+   [
+    "Those liable to stoning (נסקלין)",
+    "Rav Ashi adds a fourth example of the importance of gezeirah shavah, stating that the execution by stoning for most of those sentenced to stoning is derived only through a gezeirah shavah.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-005.htm"
+   ]
+  ],
+  "5a:26:6": [
+   [
+    "Rav Yehudah",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:28:2": [
+   [
+    "Ravina",
+    "Ravina, colleague of Rav Ashi in editing the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:29:3": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:29:4": [
+   [
+    "Rabbi Yose",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:1:1": [
+   [
+    "Devarim 12:17",
+    "לֹא־תוּכַל לֶאֱכֹל בִּשְׁעָרֶיךָ מַעְשַׂר דְּגָנְךָ וְתִירֹשְׁךָ וְיִצְהָרֶךָ וּבְכֹרֹת בְּקָרְךָ וְצֹאנֶךָ וְכָל־נְדָרֶיךָ אֲשֶׁר תִּדֹּר וְנִדְבֹתֶיךָ וּתְרוּמַת יָדֶךָ׃ — Thou mayst not eat within thy gates the tithe of thy corn, or of thy wine, or of thy oil, or the firstlings of thy herds or of thy flock, or any of thy vows which thou vowest, or thy freewill offerings, or offering of thy hand:",
+    "https://www.sefaria.org/Deuteronomy.12.17",
+    "pasuk"
+   ]
+  ],
+  "5a:2:1": [
+   [
+    "Devarim 12:11",
+    "וְהָיָה הַמָּקוֹם אֲשֶׁר־יִבְחַר יְהוָה אֱלֹהֵיכֶם בּוֹ לְשַׁכֵּן שְׁמוֹ שָׁם שָׁמָּה תָבִיאוּ אֵת כָּל־אֲשֶׁר אָנֹכִי מְצַוֶּה אֶתְכֶם עוֹלֹתֵיכֶם וְזִבְחֵיכֶם מַעְשְׂרֹתֵיכֶם וּתְרֻמַת יֶדְכֶם וְכֹל מִבְחַר נִדְרֵיכֶם אֲשֶׁר תִּדְּרוּ לַיהוָה׃ — then there shall be a place which the Lord your God shall choose to cause his name to dwell there; there shall you bring all that I command you; your burnt offerings, and your sacrifices, your tithes, and the offering of your hand, and all your choice vows which you vow to the Lord:",
+    "https://www.sefaria.org/Deuteronomy.12.11",
+    "pasuk"
+   ]
+  ],
+  "13a:1:1": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:3:1": [
+   [
+    "Shmuel",
+    "Shmuel, first-generation Amora of Neharde'a, Rav's colleague; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:4:2": [
+   [
+    "Rav Pappa",
+    "Rav Pappa, student of Abaye and Rava, head of the yeshivah of Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:12:1": [
+   [
+    "Rav Yehudah",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:15:2": [
+   [
+    "Rav Nachman",
+    "Rav Nachman (bar Yaakov), an Amora of Neharde'a; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:16:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:21:3": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:15:1": [
+   [
+    "Vayikra 11:38",
+    "וְכִי יֻתַּן־מַיִם עַל־זֶרַע וְנָפַל מִנִּבְלָתָם עָלָיו טָמֵא הוּא לָכֶם׃ — But if any water be put upon the seed, and any part of their carcass fall on it, it shall be unclean to you.",
+    "https://www.sefaria.org/Leviticus.11.38",
+    "pasuk"
+   ]
+  ],
+  "24a:2:1": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:3:1": [
+   [
+    "Rav Yehuda",
+    "Rav Yehudah (bar Yechezkel), student of Rav and Shmuel, founder of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:5:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:7:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:9:2": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:10:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:13:1": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:16:1": [
+   [
+    "Rav Sheshes",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:9:1": [
+   [
+    "Bamidbar 5:15",
+    "וְהֵבִיא הָאִישׁ אֶת־אִשְׁתּוֹ אֶל־הַכֹּהֵן וְהֵבִיא אֶת־קָרְבָּנָהּ עָלֶיהָ עֲשִׂירִת הָאֵיפָה קֶמַח שְׂעֹרִים לֹא־יִצֹק עָלָיו שֶׁמֶן וְלֹא־יִתֵּן עָלָיו לְבֹנָה כִּי־מִנְחַת קְנָאֹת הוּא מִנְחַת זִכָּרוֹן מַזְכֶּרֶת עָוֺן׃ — then shall the man bring his wife to the priest, and he shall bring her offering for her, the tenth part of an efa of barley meal; he shall pour no oil upon it, nor put frankincense on it; for it is an offering of jealousy, an offering of memorial, bringing iniquity to remembrance.",
+    "https://www.sefaria.org/Numbers.5.15",
+    "pasuk"
+   ]
+  ],
+  "15a:1:4": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:2:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:4:1": [
+   [
+    "Rav Nachman bar Yitzchak",
+    "Rav Nachman bar Yitzchak, student of Rava, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:5:2": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:6:1": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ],
+   [
+    "In the itlis (באיטליז)",
+    "A new Mishnah records Rabbi Akiva's reminiscence: he asked Rabban Gamliel and Rabbi Yehoshua a halachic question in the itlis of Emmaus, where they had traveled to purchase an animal for the wedding feast of Rabban Gamliel's son.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-015.htm"
+   ]
+  ],
+  "15a:6:2": [
+   [
+    "Rabban Gamliel",
+    "Rabban Gamliel, Nasi of the Sanhedrin.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Yehoshua",
+    "Rabbi Yehoshua (ben Chananyah), a Tanna, student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:14:1": [
+   [
+    "Rav Adda bar Ahavah",
+    "Rav Adda bar Ahavah, a student of Rav.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:15:3": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:22:1": [
+   [
+    "Rabbah",
+    "Rabbah (bar Nachmani), head of the yeshivah of Pumbedisa, teacher of Abaye.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:22:3": [
+   [
+    "Rav Yosef",
+    "Rav Yosef (bar Chiya), head of the yeshivah of Pumbedisa, called 'Sinai' for his breadth.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:23:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:1:1": [
+   [
+    "Vayikra 22:28",
+    "וְשׁוֹר אוֹ־שֶׂה אֹתוֹ וְאֶת־בְּנוֹ לֹא תִשְׁחֲטוּ בְּיוֹם אֶחָד׃ — And whether it be cow or ewe, you shall not kill it and its young both in one day.",
+    "https://www.sefaria.org/Leviticus.22.28",
+    "pasuk"
+   ]
+  ],
+  "15a:5:1": [
+   [
+    "Vayikra 18:17",
+    "עֶרְוַת אִשָּׁה וּבִתָּהּ לֹא תְגַלֵּה אֶת־בַּת־בְּנָהּ וְאֶת־בַּת־בִּתָּהּ לֹא תִקַּח לְגַלּוֹת עֶרְוָתָהּ שַׁאֲרָה הֵנָּה זִמָּה הִוא — Thou shalt not uncover the nakedness of a woman and her daughter, neither shalt thou take her son’s daughter, or her daughter’s daughter, to uncover her nakedness; for they are her near kinswomen: it is foulness.",
+    "https://www.sefaria.org/Leviticus.18.17",
+    "pasuk"
+   ]
+  ],
+  "15a:13:1": [
+   [
+    "Vayikra 20:17",
+    "וְאִישׁ אֲשֶׁר־יִקַּח אֶת־אֲחֹתוֹ בַּת־אָבִיו אוֹ בַת־אִמּוֹ וְרָאָה אֶת־עֶרְוָתָהּ וְהִיא־תִרְאֶה אֶת־עֶרְוָתוֹ חֶסֶד הוּא וְנִכְרְתוּ לְעֵינֵי בְּנֵי עַמָּם עֶרְוַת אֲחֹתוֹ גִּלָּה עֲוֺנוֹ יִשָּׂא׃ — And if a man shall take his sister, his father’s daughter, or his mother’s daughter, and see her nakedness, and she see his nakedness; it is a disgraceful deed; and they shall be cut off in the sight of their people: he has uncovered his sister’s nakedness; he shall bear his iniquity.",
+    "https://www.sefaria.org/Leviticus.20.17",
+    "pasuk"
+   ]
+  ],
+  "5b:3:2": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "5b:6:2": [
+   [
+    "Rav Acha bar Yaakov",
+    "Rav Acha bar Yaakov, a Babylonian Amora.",
+    "",
+    "sage"
+   ]
+  ],
+  "5b:11:4": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "5b:18:1": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "5b:24:3": [
+   [
+    "Rav Kahana",
+    "Rav Kahana, a student of Rav.",
+    "",
+    "sage"
+   ]
+  ],
+  "5b:2:1": [
+   [
+    "Shemos 30:31",
+    "וְאֶל־בְּנֵי יִשְׂרָאֵל תְּדַבֵּר לֵאמֹר שֶׁמֶן מִשְׁחַת־קֹדֶשׁ יִהְיֶה זֶה לִי לְדֹרֹתֵיכֶם׃ — And thou shalt speak to the children of Yisra᾽el, saying, This shall be a holy anointing oil to me throughout your generations.",
+    "https://www.sefaria.org/Exodus.30.31",
+    "pasuk"
+   ]
+  ],
+  "5b:3:1": [
+   [
+    "Vayikra 8:10",
+    "וַיִּקַּח מֹשֶׁה אֶת־שֶׁמֶן הַמִּשְׁחָה וַיִּמְשַׁח אֶת־הַמִּשְׁכָּן וְאֶת־כָּל־אֲשֶׁר־בּוֹ וַיְקַדֵּשׁ אֹתָם׃ — And Moshe took the anointing oil, and anointed the tabernacle and all that was in it, and sanctified them.",
+    "https://www.sefaria.org/Leviticus.8.10",
+    "pasuk"
+   ]
+  ],
+  "5b:4:1": [
+   [
+    "Melachim II 11:12",
+    "וַיּוֹצִא אֶת־בֶּן־הַמֶּלֶךְ וַיִּתֵּן עָלָיו אֶת־הַנֵּזֶר וְאֶת־הָעֵדוּת וַיַּמְלִכוּ אֹתוֹ וַיִּמְשָׁחֻהוּ וַיַּכּוּ־כָף וַיֹּאמְרוּ יְחִי הַמֶּלֶךְ׃ — And he brought out the king’s son, and put the crown upon him, and gave him the testimony; and they made him king, and anointed him; and they clapped their hands, and said, Long live the king.",
+    "https://www.sefaria.org/II_Kings.11.12",
+    "pasuk"
+   ]
+  ],
+  "15b:4:1": [
+   [
+    "Shmuel",
+    "Shmuel, first-generation Amora of Neharde'a, Rav's colleague; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "15b:6:1": [
+   [
+    "Rav Yosef",
+    "Rav Yosef (bar Chiya), head of the yeshivah of Pumbedisa, called 'Sinai' for his breadth.",
+    "",
+    "sage"
+   ]
+  ],
+  "15b:9:1": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "15b:10:1": [
+   [
+    "Rabbi Yehoshua",
+    "Rabbi Yehoshua (ben Chananyah), a Tanna, student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "15b:11:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "15b:23:1": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "15b:3:1": [
+   [
+    "Vayikra 11:38",
+    "וְכִי יֻתַּן־מַיִם עַל־זֶרַע וְנָפַל מִנִּבְלָתָם עָלָיו טָמֵא הוּא לָכֶם׃ — But if any water be put upon the seed, and any part of their carcass fall on it, it shall be unclean to you.",
+    "https://www.sefaria.org/Leviticus.11.38",
+    "pasuk"
+   ]
+  ],
+  "21a:7:1": [
+   [
+    "Rabbi Yishmael",
+    "Rabbi Yishmael (ben Elisha), a Tanna, author of the thirteen rules of exegesis.",
+    "",
+    "sage"
+   ]
+  ],
+  "21a:15:3": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "21a:20:2": [
+   [
+    "Beis Shammai",
+    "Beis Shammai, the school of Shammai.",
+    "",
+    "sage"
+   ]
+  ],
+  "21a:20:3": [
+   [
+    "Beis Hillel",
+    "Beis Hillel, the school of Hillel, whose view is the halachah.",
+    "",
+    "sage"
+   ]
+  ],
+  "21a:2:4": [
+   [
+    "Vayikra 7:26",
+    "וְכָל־דָּם לֹא תֹאכְלוּ בְּכֹל מוֹשְׁבֹתֵיכֶם לָעוֹף וְלַבְּהֵמָה׃ — Moreover you shall eat no manner of blood, whether it be of bird or of beast, in any of your dwellings.",
+    "https://www.sefaria.org/Leviticus.7.26",
+    "pasuk"
+   ]
+  ],
+  "21a:3:3": [
+   [
+    "Devarim 22:6",
+    "כִּי יִקָּרֵא קַן־צִפּוֹר לְפָנֶיךָ בַּדֶּרֶךְ בְּכָל־עֵץ אוֹ עַל־הָאָרֶץ אֶפְרֹחִים אוֹ בֵיצִים וְהָאֵם רֹבֶצֶת עַל־הָאֶפְרֹחִים אוֹ עַל־הַבֵּיצִים לֹא־תִקַּח הָאֵם עַל־הַבָּנִים׃ — If a bird’s nest chance to be before thee in the way in any tree, or on the ground, whether they be young ones, or eggs, and the mother bird sitting upon the young, or upon the eggs, thou shalt not take the mother bird together with the young:",
+    "https://www.sefaria.org/Deuteronomy.22.6",
+    "pasuk"
+   ]
+  ],
+  "21a:5:1": [
+   [
+    "Vayikra 7:27",
+    "כָּל־נֶפֶשׁ אֲשֶׁר־תֹּאכַל כָּל־דָּם וְנִכְרְתָה הַנֶּפֶשׁ הַהִוא מֵעַמֶּיהָ׃ — Whoever it be that eats any manner of blood, that soul shall be cut off from his people.",
+    "https://www.sefaria.org/Leviticus.7.27",
+    "pasuk"
+   ]
+  ],
+  "25b:1:2": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:1:5": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:2:2": [
+   [
+    "Rabbah",
+    "Rabbah (bar Nachmani), head of the yeshivah of Pumbedisa, teacher of Abaye.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:6:3": [
+   [
+    "Rav Yosef",
+    "Rav Yosef (bar Chiya), head of the yeshivah of Pumbedisa, called 'Sinai' for his breadth.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:8:1": [
+   [
+    "Ravina",
+    "Ravina, colleague of Rav Ashi in editing the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:10:1": [
+   [
+    "Rabbi Chanina",
+    "Rabbi Chanina (bar Chama), Rebbi's student, head of the yeshivah of Tzippori.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Ami",
+    "Rabbi Ami, an Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Dimi",
+    "Rav Dimi, who carried teachings from Eretz Yisrael to Bavel.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:11:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:14:1": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Yose",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:18:2": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:3:2": [
+   [
+    "Vayikra 4:2",
+    "דַּבֵּר אֶל־בְּנֵי יִשְׂרָאֵל לֵאמֹר נֶפֶשׁ כִּי־תֶחֱטָא בִשְׁגָגָה מִכֹּל מִצְוֺת יְהוָה אֲשֶׁר לֹא תֵעָשֶׂינָה וְעָשָׂה מֵאַחַת מֵהֵנָּה׃ — Speak to the children of Yisra᾽el saying, If a soul shall sin through ignorance against any of the commandments of the Lord concerning things which ought not to be done, and shall do against any of them:",
+    "https://www.sefaria.org/Leviticus.4.2",
+    "pasuk"
+   ],
+   [
+    "Vayikra 5:17",
+    "וְאִם־נֶפֶשׁ כִּי תֶחֱטָא וְעָשְׂתָה אַחַת מִכָּל־מִצְוֺת יְהוָה אֲשֶׁר לֹא תֵעָשֶׂינָה וְלֹא־יָדַע וְאָשֵׁם וְנָשָׂא עֲוֺנוֹ׃ — And if a person sin, and commit any of these things which are forbidden to be done by the commandments of the Lord; though he know it not, yet is he guilty, and shall bear his iniquity.",
+    "https://www.sefaria.org/Leviticus.5.17",
+    "pasuk"
+   ]
+  ],
+  "25b:4:1": [
+   [
+    "Vayikra 4:27",
+    "וְאִם־נֶפֶשׁ אַחַת תֶּחֱטָא בִשְׁגָגָה מֵעַם הָאָרֶץ בַּעֲשֹׂתָהּ אַחַת מִמִּצְוֺת יְהוָה אֲשֶׁר לֹא־תֵעָשֶׂינָה וְאָשֵׁם׃ — And if anyone of the common people sin through ignorance, by doing something against any one of the commandments of the Lord concerning things which ought not to be done, and be guilty;",
+    "https://www.sefaria.org/Leviticus.4.27",
+    "pasuk"
+   ]
+  ],
+  "3a:2:1": [
+   [
+    "Rabbi Yitzchak",
+    "Rabbi Yitzchak (Nafcha), an Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:3:1": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:7:1": [
+   [
+    "Rav Nachman bar Yitzchak",
+    "Rav Nachman bar Yitzchak, student of Rava, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:12:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:12:3": [
+   [
+    "Rabbi Yishmael",
+    "Rabbi Yishmael (ben Elisha), a Tanna, author of the thirteen rules of exegesis.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:13:2": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:17:1": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:32:2": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:3:4": [
+   [
+    "Shemos 30:32",
+    "עַל־בְּשַׂר אָדָם לֹא יִיסָךְ וּבְמַתְכֻּנְתּוֹ לֹא תַעֲשׂוּ כָּמֹהוּ קֹדֶשׁ הוּא קֹדֶשׁ יִהְיֶה לָכֶם׃ — Upon man’s flesh shall it not be poured, neither shall you make any other like it, after the composition of it: it is holy, and holy shall it be for you.",
+    "https://www.sefaria.org/Exodus.30.32",
+    "pasuk"
+   ],
+   [
+    "Shemos 30:33",
+    "אִישׁ אֲשֶׁר יִרְקַח כָּמֹהוּ וַאֲשֶׁר יִתֵּן מִמֶּנּוּ עַל־זָר וְנִכְרַת מֵעַמָּיו׃ — Whoever compounds any like it, or whoever puts any of it upon a stranger, shall even be cut off from his people.",
+    "https://www.sefaria.org/Exodus.30.33",
+    "pasuk"
+   ]
+  ],
+  "3a:4:2": [
+   [
+    "Vayikra 18:29",
+    "כִּי כָּל־אֲשֶׁר יַעֲשֶׂה מִכֹּל הַתּוֹעֵבוֹת הָאֵלֶּה וְנִכְרְתוּ הַנְּפָשׁוֹת הָעֹשֹׂת מִקֶּרֶב עַמָּם׃ — For whoever shall commit any of these abominations, even the persons that commit them shall be cut off from among their people.",
+    "https://www.sefaria.org/Leviticus.18.29",
+    "pasuk"
+   ],
+   [
+    "Kares regarding his sister (כרת באחותו)",
+    "Having learned Rabbi Elazar's rule that separate prohibitions alone suffice to divide chatas offerings, the Gemara questions the earlier claim that the kares of one's sister was written to divide liability.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-003.htm"
+   ]
+  ],
+  "23a:2:5": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "23a:2:6": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ],
+   [
+    "One sin offering (חטאת אחת)",
+    "Still in the case of chelev and chullin where two different people each ate one piece, Rabbi Shimon rules that both of them bring a single sin offering together, while the Tanna Kamma held each brings an asham talui.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-023.htm"
+   ]
+  ],
+  "23a:2:7": [
+   [
+    "Rabbi Yosei",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "23a:8:1": [
+   [
+    "Rav Nachman",
+    "Rav Nachman (bar Yaakov), an Amora of Neharde'a; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ],
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "23a:16:1": [
+   [
+    "Rav Sheshes",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:1:1": [
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:4:9": [
+   [
+    "Rabbi Yose",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:6:3": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:7:2": [
+   [
+    "Rabbi Yaakov",
+    "Rabbi Yaakov, a Tanna.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:16:1": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:15:1": [
+   [
+    "Vayikra 18:17",
+    "עֶרְוַת אִשָּׁה וּבִתָּהּ לֹא תְגַלֵּה אֶת־בַּת־בְּנָהּ וְאֶת־בַּת־בִּתָּהּ לֹא תִקַּח לְגַלּוֹת עֶרְוָתָהּ שַׁאֲרָה הֵנָּה זִמָּה הִוא — Thou shalt not uncover the nakedness of a woman and her daughter, neither shalt thou take her son’s daughter, or her daughter’s daughter, to uncover her nakedness; for they are her near kinswomen: it is foulness.",
+    "https://www.sefaria.org/Leviticus.18.17",
+    "pasuk"
+   ]
+  ],
+  "27b:10:2": [
+   [
+    "Rav Pappa",
+    "Rav Pappa, student of Abaye and Rava, head of the yeshivah of Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "27b:24:1": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Oshaya",
+    "Rabbi Oshaya, an early Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "27b:1:6": [
+   [
+    "Vayikra 4:23",
+    "אוֹ־הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא בָּהּ וְהֵבִיא אֶת־קָרְבָּנוֹ שְׂעִיר עִזִּים זָכָר תָּמִים׃ — or if his sin, wherein he has sinned, come to his knowledge; he shall bring his offering, a kid of the goats, a male without blemish:",
+    "https://www.sefaria.org/Leviticus.4.23",
+    "pasuk"
+   ],
+   [
+    "Vayikra 4:28",
+    "אוֹ הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא וְהֵבִיא קָרְבָּנוֹ שְׂעִירַת עִזִּים תְּמִימָה נְקֵבָה עַל־חַטָּאתוֹ אֲשֶׁר חָטָא׃ — or if his sin, which he has sinned, come to his knowledge: then he shall bring his offering, a kid of the goats, a female without blemish, for his sin which he has sinned.",
+    "https://www.sefaria.org/Leviticus.4.28",
+    "pasuk"
+   ]
+  ],
+  "27b:5:5": [
+   [
+    "Vayikra 4:32",
+    "וְאִם־כֶּבֶשׂ יָבִיא קָרְבָּנוֹ לְחַטָּאת נְקֵבָה תְמִימָה יְבִיאֶנָּה׃ — And if he bring a lamb for a sin offering, he shall bring it a female without blemish.",
+    "https://www.sefaria.org/Leviticus.4.32",
+    "pasuk"
+   ]
+  ],
+  "20b:1:1": [
+   [
+    "Rabbi Yosei",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ],
+   [
+    "Shemos 35:3",
+    "לֹא־תְבַעֲרוּ אֵשׁ בְּכֹל מֹשְׁבֹתֵיכֶם בְּיוֹם הַשַּׁבָּת׃ — You shall kindle no fire throughout your habitations on the sabbath day.",
+    "https://www.sefaria.org/Exodus.35.3",
+    "pasuk"
+   ]
+  ],
+  "20b:2:1": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Tzadok",
+    "Rabbi Tzadok, a Tanna who saw the Churban.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Natan",
+    "Rabbi Natan (HaBavli), a Tanna from Bavel.",
+    "",
+    "sage"
+   ]
+  ],
+  "20b:3:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "20b:4:1": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "20b:4:2": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "20b:4:3": [
+   [
+    "Rabbi Yehuda",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "20b:9:2": [
+   [
+    "Vayikra 7:26",
+    "וְכָל־דָּם לֹא תֹאכְלוּ בְּכֹל מוֹשְׁבֹתֵיכֶם לָעוֹף וְלַבְּהֵמָה׃ — Moreover you shall eat no manner of blood, whether it be of bird or of beast, in any of your dwellings.",
+    "https://www.sefaria.org/Leviticus.7.26",
+    "pasuk"
+   ]
+  ],
+  "16a:1:3": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:2:1": [
+   [
+    "Rabbi Yehoshua",
+    "Rabbi Yehoshua (ben Chananyah), a Tanna, student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:6:2": [
+   [
+    "Shmuel",
+    "Shmuel, first-generation Amora of Neharde'a, Rav's colleague; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:7:1": [
+   [
+    "Chizkiyah",
+    "Chizkiyah, son of Rabbi Chiya, an early Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:7:2": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:7:4": [
+   [
+    "Rabbi Yitzchak",
+    "Rabbi Yitzchak (Nafcha), an Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:7:5": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:8:2": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:16:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:20:1": [
+   [
+    "Rabbah",
+    "Rabbah (bar Nachmani), head of the yeshivah of Pumbedisa, teacher of Abaye.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:1:2": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:2:1": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:15:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:2:2": [
+   [
+    "Vayikra 12:5",
+    "וְאִם־נְקֵבָה תֵלֵד וְטָמְאָה שְׁבֻעַיִם כְּנִדָּתָהּ וְשִׁשִּׁים יוֹם וְשֵׁשֶׁת יָמִים תֵּשֵׁב עַל־דְּמֵי טָהֳרָה׃ — But if she bear a female child, then she shall be unclean two weeks, as in her menstruation: and she shall continue in the blood of her purifying for sixty six days.",
+    "https://www.sefaria.org/Leviticus.12.5",
+    "pasuk"
+   ]
+  ],
+  "10b:7:1": [
+   [
+    "Bamidbar 5:11",
+    "וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה לֵּאמֹר׃ — And the Lord spoke to Moshe, saying,",
+    "https://www.sefaria.org/Numbers.5.11",
+    "pasuk"
+   ]
+  ],
+  "10b:10:2": [
+   [
+    "Vayikra 5:15",
+    "נֶפֶשׁ כִּי־תִמְעֹל מַעַל וְחָטְאָה בִּשְׁגָגָה מִקָּדְשֵׁי יְהוָה וְהֵבִיא אֶת־אֲשָׁמוֹ לַיהוָה אַיִל תָּמִים מִן־הַצֹּאן בְּעֶרְכְּךָ כֶּסֶף־שְׁקָלִים בְּשֶׁקֶל־הַקֹּדֶשׁ לְאָשָׁם׃ — If a person commit a trespass, and sin through ignorance, in the holy things of the Lord; then he shall bring for his guilt to the Lord a ram without blemish out of the flocks, by value (two) silver shekels, after the shekel of the sanctuary, for a guilt offering.",
+    "https://www.sefaria.org/Leviticus.5.15",
+    "pasuk"
+   ]
+  ],
+  "6b:1:3": [
+   [
+    "Rabban Shimon ben Gamliel",
+    "Rabban Shimon ben Gamliel, Nasi, father of Rebbi.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:3:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:6:2": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:7:2": [
+   [
+    "Rav Huna",
+    "Rav Huna, Rav's student and successor as head of the yeshivah of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:12:1": [
+   [
+    "Rabbi Yishmael",
+    "Rabbi Yishmael (ben Elisha), a Tanna, author of the thirteen rules of exegesis.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:17:3": [
+   [
+    "Reish Lakish",
+    "Reish Lakish (Rabbi Shimon ben Lakish), Rabbi Yochanan's brother-in-law and chief disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:18:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:18:3": [
+   [
+    "Abaye",
+    "Abaye, raised by his uncle Rabbah and student of Rav Yosef, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:23:1": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:24:2": [
+   [
+    "Rabbi Yehuda",
+    "Rabbi Yehudah (bar Ila'i), a Tanna, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Meir",
+    "Rabbi Meir, a Tanna, the leading student of Rabbi Akiva; an anonymous Mishnah follows him.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:25:1": [
+   [
+    "Rav Yosef",
+    "Rav Yosef (bar Chiya), head of the yeshivah of Pumbedisa, called 'Sinai' for his breadth.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:1:1": [
+   [
+    "Shemos 30:37",
+    "וְהַקְּטֹרֶת אֲשֶׁר תַּעֲשֶׂה בְּמַתְכֻּנְתָּהּ לֹא תַעֲשׂוּ לָכֶם קֹדֶשׁ תִּהְיֶה לְךָ לַיהוָה׃ — And as for the perfume which thou shalt make, you shall not make it for yourselves according to its prescribed composition: it shall be holy for the Lord.",
+    "https://www.sefaria.org/Exodus.30.37",
+    "pasuk"
+   ]
+  ],
+  "6b:5:3": [
+   [
+    "Vayikra 16:12",
+    "וְלָקַח מְלֹא־הַמַּחְתָּה גַּחֲלֵי־אֵשׁ מֵעַל הַמִּזְבֵּחַ מִלִּפְנֵי יְהוָה וּמְלֹא חָפְנָיו קְטֹרֶת סַמִּים דַּקָּה וְהֵבִיא מִבֵּית לַפָּרֹכֶת׃ — and he shall take a censer full of burning coals of fire from off the altar before the Lord, and his hands full of sweet incense beaten small, and bring it inside the veil:",
+    "https://www.sefaria.org/Leviticus.16.12",
+    "pasuk"
+   ],
+   [
+    "Shemos 30:36",
+    "וְשָׁחַקְתָּ מִמֶּנָּה הָדֵק וְנָתַתָּה מִמֶּנָּה לִפְנֵי הָעֵדֻת בְּאֹהֶל מוֹעֵד אֲשֶׁר אִוָּעֵד לְךָ שָׁמָּה קֹדֶשׁ קָדָשִׁים תִּהְיֶה לָכֶם׃ — and thou shalt beat some of it very small, and put of it before the Testimony in the Tent of Meeting, where I will meet with thee: it shall be to you most holy.",
+    "https://www.sefaria.org/Exodus.30.36",
+    "pasuk"
+   ]
+  ],
+  "24b:4:3": [
+   [
+    "Rabban Shimon ben Gamliel",
+    "Rabban Shimon ben Gamliel, Nasi, father of Rebbi.",
+    "",
+    "sage"
+   ]
+  ],
+  "24b:7:1": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "24b:8:1": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "24b:10:3": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "24b:11:1": [
+   [
+    "Rabbah",
+    "Rabbah (bar Nachmani), head of the yeshivah of Pumbedisa, teacher of Abaye.",
+    "",
+    "sage"
+   ]
+  ],
+  "24b:14:3": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 5:18",
+    "וְהֵבִיא אַיִל תָּמִים מִן־הַצֹּאן בְּעֶרְכְּךָ לְאָשָׁם אֶל־הַכֹּהֵן וְכִפֶּר עָלָיו הַכֹּהֵן עַל שִׁגְגָתוֹ אֲשֶׁר־שָׁגָג וְהוּא לֹא־יָדַע וְנִסְלַח לוֹ׃ — And he shall bring a ram without blemish out of the flock, according to the valuation, for a guilt offering, to the priest: and the priest shall make atonement for him concerning his ignorance wherein he erred and knew it not, and it shall be forgiven him.",
+    "https://www.sefaria.org/Leviticus.5.18",
+    "pasuk"
+   ]
+  ],
+  "24b:15:1": [
+   [
+    "Rabbi Yose",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "24b:15:3": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "24b:17:3": [
+   [
+    "Rav Hamnuna",
+    "Rav Hamnuna, a Babylonian Amora of Rav Chisda's circle.",
+    "",
+    "sage"
+   ]
+  ],
+  "9a:4:1": [
+   [
+    "Rebbi",
+    "Rebbi, Rabbi Yehudah HaNasi, compiler of the Mishnah.",
+    "",
+    "sage"
+   ]
+  ],
+  "9a:10:1": [
+   [
+    "Rav Acha bar Yaakov",
+    "Rav Acha bar Yaakov, a Babylonian Amora.",
+    "",
+    "sage"
+   ]
+  ],
+  "9a:11:1": [
+   [
+    "Rav Adda bar Ahavah",
+    "Rav Adda bar Ahavah, a student of Rav.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon (bar Yochai), a Tanna, student of Rabbi Akiva, who often expounds the Torah's reasons.",
+    "",
+    "sage"
+   ]
+  ],
+  "9a:13:1": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Yose",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "9a:29:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Chanina",
+    "Rabbi Chanina (bar Chama), Rebbi's student, head of the yeshivah of Tzippori.",
+    "",
+    "sage"
+   ]
+  ],
+  "9a:2:1": [
+   [
+    "Bamidbar 15:14",
+    "וְכִי־יָגוּר אִתְּכֶם גֵּר אוֹ אֲשֶׁר־בְּתוֹכְכֶם לְדֹרֹתֵיכֶם וְעָשָׂה אִשֵּׁה רֵיחַ־נִיחֹחַ לַיהוָה כַּאֲשֶׁר תַּעֲשׂוּ כֵּן יַעֲשֶׂה׃ — And if a stranger sojourn with you, or whoever may be among you throughout your generations, and will offer an offering made by fire, of a sweet savour to the Lord; as you do, so he shall do.",
+    "https://www.sefaria.org/Numbers.15.14",
+    "pasuk"
+   ]
+  ],
+  "9a:3:1": [
+   [
+    "Bamidbar 15:15",
+    "הַקָּהָל חֻקָּה אַחַת לָכֶם וְלַגֵּר הַגָּר חֻקַּת עוֹלָם לְדֹרֹתֵיכֶם כָּכֶם כַּגֵּר יִהְיֶה לִפְנֵי יְהוָה׃ — One ordinance shall be both for you of the congregation, and also for the stranger that sojourns with you, an ordinance for ever throughout your generations: as you are, so shall the stranger be before the Lord.",
+    "https://www.sefaria.org/Numbers.15.15",
+    "pasuk"
+   ],
+   [
+    "To you I compared him (לכם הקשתיו)",
+    "At the top of 9a, the Gemara cites a Baraisa asking whether a convert must bring both an olah and a shelamim just like Israel at Sinai, and answering from 'kachem kager yihyeh' (Bamidbar 15:15): I compared him to you, and not to anything else, namely your sacrifices.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-009.htm"
+   ]
+  ],
+  "9a:6:1": [
+   [
+    "Vayikra 1:5",
+    "וְשָׁחַט אֶת־בֶּן הַבָּקָר לִפְנֵי יְהוָה וְהִקְרִיבוּ בְּנֵי אַהֲרֹן הַכֹּהֲנִים אֶת־הַדָּם וְזָרְקוּ אֶת־הַדָּם עַל־הַמִּזְבֵּחַ סָבִיב אֲשֶׁר־פֶּתַח אֹהֶל מוֹעֵד׃ — And he shall kill the bullock before the Lord: and the priests, Aharon’s sons, shall bring the blood, and sprinkle the blood round about upon the altar that is by the door of the Tent of Meeting.",
+    "https://www.sefaria.org/Leviticus.1.5",
+    "pasuk"
+   ]
+  ],
+  "28b:5:3": [
+   [
+    "Rav Yosef",
+    "Rav Yosef (bar Chiya), head of the yeshivah of Pumbedisa, called 'Sinai' for his breadth.",
+    "",
+    "sage"
+   ],
+   [
+    "For his retribution (למטרפסיה)",
+    "After reporting that both of Yissachar's hands were severed, Rav Yosef blesses God for taking retribution against Yissachar of Kefar Barkai, using the Aramaic term lematrapsei.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-028.htm#19"
+   ]
+  ],
+  "28b:6:1": [
+   [
+    "Rav Ashi",
+    "Rav Ashi, head of the yeshivah of Sura, editor of the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "28b:7:1": [
+   [
+    "Ravina",
+    "Ravina, colleague of Rav Ashi in editing the Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "28b:8:1": [
+   [
+    "Rabbi Chanina",
+    "Rabbi Chanina (bar Chama), Rebbi's student, head of the yeshivah of Tzippori.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "28b:6:2": [
+   [
+    "Vayikra 4:32",
+    "וְאִם־כֶּבֶשׂ יָבִיא קָרְבָּנוֹ לְחַטָּאת נְקֵבָה תְמִימָה יְבִיאֶנָּה׃ — And if he bring a lamb for a sin offering, he shall bring it a female without blemish.",
+    "https://www.sefaria.org/Leviticus.4.32",
+    "pasuk"
+   ],
+   [
+    "Vayikra 4:28",
+    "אוֹ הוֹדַע אֵלָיו חַטָּאתוֹ אֲשֶׁר חָטָא וְהֵבִיא קָרְבָּנוֹ שְׂעִירַת עִזִּים תְּמִימָה נְקֵבָה עַל־חַטָּאתוֹ אֲשֶׁר חָטָא׃ — or if his sin, which he has sinned, come to his knowledge: then he shall bring his offering, a kid of the goats, a female without blemish, for his sin which he has sinned.",
+    "https://www.sefaria.org/Leviticus.4.28",
+    "pasuk"
+   ]
+  ],
+  "28b:7:2": [
+   [
+    "Vayikra 3:12",
+    "וְאִם עֵז קָרְבָּנוֹ וְהִקְרִיבוֹ לִפְנֵי יְהוָה׃ — And if his offering be a goat, then he shall offer it before the Lord.",
+    "https://www.sefaria.org/Leviticus.3.12",
+    "pasuk"
+   ]
+  ],
+  "8a:1:1": [
+   [
+    "Shammai",
+    "Shammai, colleague of Hillel at the head of the Sanhedrin.",
+    "",
+    "sage"
+   ],
+   [
+    "Hillel",
+    "Hillel the Elder, Nasi, founder of Beis Hillel.",
+    "",
+    "sage"
+   ],
+   [
+    "Vayikra 12:6",
+    "וּבִמְלֹאת יְמֵי טָהֳרָהּ לְבֵן אוֹ לְבַת תָּבִיא כֶּבֶשׂ בֶּן־שְׁנָתוֹ לְעֹלָה וּבֶן־יוֹנָה אוֹ־תֹר לְחַטָּאת אֶל־פֶּתַח אֹהֶל־מוֹעֵד אֶל־הַכֹּהֵן׃ — And when the days of her purifying are fulfilled, for a son or for a daughter, she shall bring a lamb of the first year for a burnt offering, and a young pigeon, or a turtledove, for a sin offering, to the door of the Tent of Meeting, to the priest:",
+    "https://www.sefaria.org/Leviticus.12.6",
+    "pasuk"
+   ]
+  ],
+  "8a:6:1": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:8:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:8:3": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:9:1": [
+   [
+    "Rav Yosef",
+    "Rav Yosef (bar Chiya), head of the yeshivah of Pumbedisa, called 'Sinai' for his breadth.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:10:1": [
+   [
+    "Rav Sheshet",
+    "Rav Sheshes, a blind Amora famed for his memory of Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:12:1": [
+   [
+    "Chizkiyah",
+    "Chizkiyah, son of Rabbi Chiya, an early Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ],
+   [
+    "Bamidbar 6:10",
+    "וּבַיּוֹם הַשְּׁמִינִי יָבִא שְׁתֵּי תֹרִים אוֹ שְׁנֵי בְּנֵי יוֹנָה אֶל־הַכֹּהֵן אֶל־פֶּתַח אֹהֶל מוֹעֵד׃ — And on the eighth day he shall bring two turtle doves, or two young pigeons, to the priest, to the door of the Tent of Meeting:",
+    "https://www.sefaria.org/Numbers.6.10",
+    "pasuk"
+   ],
+   [
+    "If he became impure (נטמא)",
+    "To challenge Rabbi Yochanan, the Gemara cites Chizkiyah's dispute with Rabbi Yochanan regarding a nazirite who becomes impure again during the daytime of his eighth day.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-008.htm"
+   ]
+  ],
+  "8a:16:2": [
+   [
+    "Rabban Shimon ben Gamliel",
+    "Rabban Shimon ben Gamliel, Nasi, father of Rebbi.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:18:3": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:19:1": [
+   [
+    "Rav Nachman bar Yitzchak",
+    "Rav Nachman bar Yitzchak, student of Rava, head of the yeshivah of Pumbedisa.",
+    "",
+    "sage"
+   ],
+   [
+    "Rav Pappa",
+    "Rav Pappa, student of Abaye and Rava, head of the yeshivah of Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:2:1": [
+   [
+    "Vayikra 15:14",
+    "וּבַיּוֹם הַשְּׁמִינִי יִקַּח־לוֹ שְׁתֵּי תֹרִים אוֹ שְׁנֵי בְּנֵי יוֹנָה וּבָא לִפְנֵי יְהוָה אֶל־פֶּתַח אֹהֶל מוֹעֵד וּנְתָנָם אֶל־הַכֹּהֵן׃ — And on the eighth day he shall take for himself two turtledoves, or two young pigeons, and come before the Lord to the door of the Tent of Meeting, and give them to the priest:",
+    "https://www.sefaria.org/Leviticus.15.14",
+    "pasuk"
+   ]
+  ],
+  "17a:2:1": [
+   [
+    "Rabbi Akiva",
+    "Rabbi Akiva (ben Yosef), the great Tanna and teacher of Rabbi Meir and Rabbi Shimon.",
+    "",
+    "sage"
+   ],
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), head of the yeshivah of Mechoza; his disputes with Abaye are the backbone of the Bavli, and the halachah follows him in all but six.",
+    "",
+    "sage"
+   ]
+  ],
+  "17a:5:2": [
+   [
+    "Rabban Gamliel",
+    "Rabban Gamliel, Nasi of the Sanhedrin.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer (ben Hurkenus), a Tanna, leading student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "17a:10:4": [
+   [
+    "Rabbi Yosei",
+    "Rabbi Yosei (ben Chalafta), a Tanna of Tzippori, student of Rabbi Akiva.",
+    "",
+    "sage"
+   ]
+  ],
+  "17a:13:1": [
+   [
+    "Rav Chisda",
+    "Rav Chisda, student of Rav, an Amora of Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "17a:15:2": [
+   [
+    "Rav Adda bar Ahavah",
+    "Rav Adda bar Ahavah, a student of Rav.",
+    "",
+    "sage"
+   ],
+   [
+    "Shmuel",
+    "Shmuel, first-generation Amora of Neharde'a, Rav's colleague; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "17a:20:1": [
+   [
+    "Rabbi Shimon ben Elazar",
+    "Rabbi Shimon ben Elazar, a Tanna, student of Rabbi Meir.",
+    "",
+    "sage"
+   ]
+  ],
+  "17a:20:2": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar (ben Pedas), an Amora who came from Bavel to Eretz Yisrael, student of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "2a:4:2": [
+   [
+    "Not known (לא הודע)",
+    "This brief Rashi focuses directly on the Mishnah's phrase 'lo hoda', explaining what constitutes a classic halachic doubt requiring an asham talui.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-002.htm#9"
+   ]
+  ],
+  "2a:5:1": [
+   [
+    "Also the blasphemer (אף המגדף)",
+    "At the close of the Mishnah, the Sages add the megadef as a second exception to the rule of bringing an offering, citing Numbers 15:29 to exclude one who performs no physical action.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-002.htm#2"
+   ]
+  ],
+  "2b:19:1": [
+   [
+    "His sister (אחותו)",
+    "Returning to our Mishnah, the Gemara quotes Rabbi Yochanan's statement that the explicit kares penalty for one's sister was singled out by the Torah 'lechalek'—to divide liability into separate sin-offerings.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-002.htm#22"
+   ]
+  ],
+  "2b:3:1": [
+   [
+    "Those lacking atonement (מחוסרי כפרה)",
+    "To parallel its question about the number thirty-six, the Gemara asks why a later Mishnah in Kerisus explicitly specifies that there are four individuals who are 'mechusrei kapparah'.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-002.htm#14"
+   ]
+  ],
+  "5a:3:2": [
+   [
+    "Parched grain (קלי)",
+    "The Gemara continues examining the three forms of new grain listed in the prohibition of chadash: lechem, kali, and karmel.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-005.htm#2b"
+   ]
+  ],
+  "5b:4:7": [
+   [
+    "Yehoyakim (יהויקים)",
+    "The Baraisa states that a king's son is not ordinarily anointed unless there is a succession dispute, citing Yehoachaz who was anointed because of his brother Yehoyakim, who was two years older.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-005.htm#16"
+   ]
+  ],
+  "5b:10:3": [
+   [
+    "With pure balsam oil (באפרסמא דכיא)",
+    "Answering the objection against using sacred oil for Yehu, the Gemara applies Rav Pappa's resolution from elsewhere: it was done with pure balsam oil.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-005.htm#14"
+   ]
+  ],
+  "6a:8:1": [
+   [
+    "Smell (ריח)",
+    "The Gemara answers that smell is exempt from me'ilah only after its column of smoke has risen, and adds that there is no other item whose mitzvah has been completed that remains subject to me'ilah.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-006.htm#12"
+   ]
+  ],
+  "7a:13:1": [
+   [
+    "A guilt offering (אשם)",
+    "The Baraisa refutes the comparison between Yom Kippur and sacrifices by saying that chatas and asham do not atone for willful sins like inadvertent ones, whereas Yom Kippur atones for willful and inadvertent sins alike.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-007.htm#3"
+   ]
+  ],
+  "7b:9:1": [
+   [
+    "A sandal (סנדל)",
+    "The Mishnah lists additional cases where a woman who miscarries brings a childbirth sin offering that is eaten by the priests, beginning with a sandal.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-007.htm#18a"
+   ]
+  ],
+  "8a:4:1": [
+   [
+    "The Babylonian (בבלי)",
+    "Following the dispute regarding whether a woman who miscarries on the night of the eighty-first day brings an offering, Bar Kappara mockingly asks Rabbi Hoshaya what the Babylonian, meaning Rabbi Chiya, rules on this matter.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-008.htm#1"
+   ]
+  ],
+  "8b:12:2": [
+   [
+    "Like a gris (כגריס)",
+    "To show that metzora and metzoraas share the exact same essential impurity, the Gemara observes that for both man and woman the minimum threshold of a tzaraas mark is the size of a gris.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-008.htm#21"
+   ]
+  ],
+  "8b:17:1": [
+   [
+    "A burnt-offering and a peace-offering (עולה ושלמים)",
+    "Immediately after saying a single animal olah fulfills the convert's obligation, the Baraisa adds that bringing an olah and a shelamim also fulfills it, while a minchah and a shelamim does not.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-008.htm#27"
+   ]
+  ],
+  "10a:12:2": [
+   [
+    "Dry (יבישתא)",
+    "Even without childbirth impurity, the Gemara asks why the woman who miscarried on day forty is not impure as a niddah; it answers that the baraita speaks of a dry birth.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-010.htm#7"
+   ]
+  ],
+  "11a:8:4": [
+   [
+    "Groats (הריפות)",
+    "To substantiate his reading of ne'erefet as change, Rabbi Yitzchak cites two verses containing the cognate harifot, including the account of Absalom's messengers hiding in a well covered with groats.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-011.htm#9"
+   ]
+  ],
+  "11b:20:2": [
+   [
+    "It became known to him (הודע אליו)",
+    "The Gemara seeks the biblical source for the rule that if a person does not contradict a witness accusing him of eating forbidden fat, he is obligated by Torah law to bring a sin offering. It cites a baraita expounding the phrase or if his sin becomes known to him in Leviticus.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-011.htm#15"
+   ]
+  ],
+  "12b:21:3": [
+   [
+    "A half-loaf (פרס)",
+    "The Sages respond to Rabbi Meir by stating that the portions combine provided the elapsed time from beginning to end does not exceed the time needed to eat a pras.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-012.htm#12"
+   ]
+  ],
+  "15a:8:3": [
+   [
+    "Names (שמות)",
+    "Continuing on the same Gemara line asking why Rabbi Akiva posed a question when there are distinct names and distinct bodies, Rashi provides a concise lexical definition of the term names.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-015.htm#4a"
+   ]
+  ],
+  "19b:2:1": [
+   [
+    "Purposeful labor (מלאכת מחשבת)",
+    "To challenge the need for an extra verse exempting a misasek on Shabbos, the Gemara invokes the foundational principle that the Torah only prohibited meleches machasheves, purposeful labor, on Shabbos.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-019.htm#6"
+   ]
+  ],
+  "20a:10:2": [
+   [
+    "One who acts destructively in kindling (מקלקל בהבערה)",
+    "Rabbi Elazar and Rabbi Chanina characterize the dispute as whether one who acts destructively in the melachah of kindling is exempt or liable.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-020.htm#5"
+   ]
+  ],
+  "20b:8:1": [
+   [
+    "Blood of eggs (דם ביצים)",
+    "The second half of the Mishnah lists types of blood that do not incur karet, including blood of the spleen, blood of the heart, blood of eggs, blood of grasshoppers, and dam hatamtzis.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-020.htm#14"
+   ]
+  ],
+  "20b:5:2": [
+   [
+    "That is not needed for its own sake (שאינה צריכה לגופה)",
+    "The Gemara reconciles two contradictory braisos about one who stokes coals on Shabbos to warm himself and they ignite on their own: one obligates and one exempts. The Gemara attributes the dispute to melachah she'einah tzrichah legufah.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-020.htm#8"
+   ]
+  ],
+  "22a:9:2": [
+   [
+    "Draws in (שריף)",
+    "Rabbi Zeira uses the rare Aramaic verb sharif to describe how the heart pulls blood inward during the animal's final moments.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-022.htm#3"
+   ]
+  ],
+  "23a:13:1": [
+   [
+    "In a large portion (בגסה)",
+    "Rav Nachman reconciles the two Mishnayos by saying the earlier Mishnah refers to a gassah eating whereas our Mishnah refers to a dakah eating, and also distinguishes between winter and summer.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-023.htm#3a"
+   ]
+  ],
+  "26b:7:1": [
+   [
+    "Because it is not guarded (שאינה משתמרת)",
+    "Before settling on the 'did not give birth' explanation, the Gemara suggests that the doubtful bird sin offering must be buried because it is left unguarded.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-026.htm#11"
+   ]
+  ],
+  "27a:3:2": [
+   [
+    "With an accumulation of added fifths (בכינוס חומשין)",
+    "Having finished analyzing the Mishnah, the Gemara introduces a new inquiry by Rav Menashya bar Gadda: if someone repeatedly commits meilah until his accumulated added fifths reach two sela, may he buy a guilt offering ram with those fifths to achieve atonement?",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-027.htm#1"
+   ]
+  ],
+  "3a:23:3": [
+   [
+    "And intentional awareness of the labors (וזדון מלאכות)",
+    "This completes Rabbi Yochanan's explanation of the single-offering Shabbos scenario in the Mishnah.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-003.htm"
+   ]
+  ],
+  "3b:9:1": [
+   [
+    "In their proper places (בנכייהון)",
+    "The Gemara uses the Aramaic expression bincheihon to say that Shabbos and idolatry were taught explicitly in their own designated places.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-003.htm#amudb"
+   ]
+  ],
+  "3b:10:3": [
+   [
+    "Slaughtering and offering up outside the Temple (שוחט ומעלה)",
+    "Rabbi Zeira guesses that Rabbi Yirmiyah is referring to slaughtering and offering up outside the Temple, and rejects the premise by asserting that those two acts actually possess two separate negative prohibitions.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-003.htm#amudb"
+   ]
+  ],
+  "4a:33:1": [
+   [
+    "And let us establish it (ונוקמה)",
+    "The sages in Eretz Yisrael mocked Rav Sheshes's explanation, asking why he did not instead establish the Baraisa as dealing with forbidden fat of an ox, sheep, and goat according to Rabbi Yishmael, who rules that one incurs three sets of lashes.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-004.htm"
+   ]
+  ],
+  "4b:20:1": [
+   [
+    "For ritual impurity (לטמאה)",
+    "Answering the objection from Leviticus 11:29, the Gemara explains that without the heikesh, one would have restricted the verse vezeh lachem hatamei to tumah only.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-004.htm#amudb"
+   ]
+  ],
+  "4b:31:1": [
+   [
+    "Regarding a positive command (בעשה)",
+    "While establishing why grain, wine, and oil are each listed separately regarding maaser sheini, the Gemara distinguishes between a positive command and a negative prohibition.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-004.htm#amudb"
+   ]
+  ],
+  "6a:4:1": [
+   [
+    "Garbage heaps (קלקי)",
+    "Concluding the chapter's discussion of names and life's true blessings, the Gemara cites Rav's proverb contrasting the humble garbage heaps of Mata Mechasya with the palaces of Pumbedisa.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-006.htm"
+   ]
+  ],
+  "6b:2:2": [
+   [
+    "In its exact proportion (במתכונתה)",
+    "Disputing Rabban Shimon ben Gamliel's half-batch threshold, the Sages state that every day one prepares the incense in its exact proportion and brings it in.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-006.htm#amudb"
+   ]
+  ],
+  "6b:4:1": [
+   [
+    "Scattered (בזורה)",
+    "A Baraisa teaches that the Temple incense was returned to the mortar twice a year for repounding: during the summer it was kept scattered so that it would not grow moldy, and during the winter it was piled together so that its fragrance would not dissipate.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-006.htm#amudb"
+   ]
+  ],
+  "7a:10:2": [
+   [
+    "Regarding one who rebels (במבעט)",
+    "The Gemara asks why the Mishnah did not also exclude a case where a person had a doubtful transgression and Yom Kippur passed without him realizing it, since Yom Kippur atones for doubtful sins. Rabbi Yochanan answers that the Mishnah refers to one who rebels against Yom Kippur.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-007.htm"
+   ]
+  ],
+  "7b:4:4": [
+   [
+    "You scraped clean (גירפת)",
+    "A baraita cites Isi ben Yehuda comparing the blasphemer of Numbers 15:30 to one who tells another that he scraped the bowl clean and diminished its very substance.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-007.htm#amudb"
+   ]
+  ],
+  "9a:8:1": [
+   [
+    "In your blood (בדמיך)",
+    "As an alternative proof that the Exodus generation was circumcised before Sinai, the Gemara quotes Yechezkel 16:6: 'And I passed by you and saw you wallowing in your blood, and I said to you, in your blood live.'",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-009.htm"
+   ]
+  ],
+  "9b:9:1": [
+   [
+    "If he brought the birds (הביא צפרין)",
+    "The Mishnah adds that if a metzora brought the tziporim and then suffered another tzaraas relapse before his sin or guilt offering, they do not count for him.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-009.htm#amudb"
+   ]
+  ],
+  "10a:17:2": [
+   [
+    "Dispersed (מפוזרין)",
+    "The Gemara summarizes the baraita's meaning under the Rabbanan: one might have thought the male twin's impurity pauses the female twin's purity days so she counts sixty-six dispersed days.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-010.htm"
+   ]
+  ],
+  "10b:5:1": [
+   [
+    "Wealth (עשירות)",
+    "The Gemara opens with a baraita categorizing the sliding-scale offerings into those brought in poverty and wealth, poverty alone, and extreme poverty.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-010.htm#amudb"
+   ]
+  ],
+  "10b:8:1": [
+   [
+    "A woman after childbirth (יולדת)",
+    "The Gemara unpacks the baraita by illustrating the first ratio: a yoldes brings one offering in place of one offering.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-010.htm#amudb"
+   ]
+  ],
+  "12a:4:1": [
+   [
+    "Regarding ritual impurity (לטמאה)",
+    "The Gemara asks for the practical halachic difference between the two possible rationales of the Rabbis. It answers that the difference emerges in resolving a case of ritual impurity.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-012.htm"
+   ]
+  ],
+  "12a:7:1": [
+   [
+    "You became impure (נטמאת)",
+    "To resolve the dilemma regarding the Rabbis' rationale, the Gemara cites a baraita discussing a single witness who tells a person, You became impure, and the person responds, I did not become impure.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-012.htm"
+   ]
+  ],
+  "13a:3:2": [
+   [
+    "Regarding forbidden fats and carrion (בחלבים ובנבילה)",
+    "Ravnai reports in the name of Shmuel that for forbidden fats and carrion, two consumptions combine only within kedei achilat pras from beginning to end.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-013.htm"
+   ]
+  ],
+  "13a:14:2": [
+   [
+    "He should become tamei from the milk (איטמי מחלב)",
+    "Having resolved the challenge to Ravnai, the Gemara turns to the Baraisa's statement that a woman who touched a corpse-tamei person may nurse her child and the child remains tahor. It asks why the infant does not contract tumah from the milk he drinks.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-013.htm"
+   ]
+  ],
+  "13b:17:1": [
+   [
+    "Issuing a halachic ruling (ההוראה)",
+    "The Baraita expounds Leviticus 10:10-11, mapping each clause to a category of Torah law. After matching between the impure and the pure to laws of tumah and taharah, it equates and that you may instruct with horah.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-013.htm#amudb"
+   ]
+  ],
+  "14a:4:2": [
+   [
+    "Leftover sacrificial meat (נותר)",
+    "Continuing the sequence, the Gemara notes that consecrated cheilev was still permitted to the altar. When it becomes notar, since it is now forbidden even to the altar, that prohibition also applies to an ordinary person.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-014.htm"
+   ]
+  ],
+  "14a:1:3": [
+   [
+    "Although a simple prohibition (נהי דאיסור)",
+    "The Gemara opens by asking whether our Mishnah proves Rabbi Meir accepts issur chal al issur, that one prohibition takes effect upon another. It responds that even though he rejects a simple overlapping prohibition, he accepts issur kolel and issur mosif.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-014.htm"
+   ]
+  ],
+  "14b:4:6": [
+   [
+    "And his wife's sister (ואחות אשתו)",
+    "Continuing its enumeration of the seven prohibitions converging on the man's daughter's daughter, the Mishnah includes the prohibition against his wife's sister. Without explanation, it is not obvious how a man's own granddaughter could simultaneously be his wife's sister.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-014.htm#amudb"
+   ]
+  ],
+  "14b:9:2": [
+   [
+    "Two death penalties (שתי מיתות)",
+    "The Gemara challenges Rabbi Yosei's position by citing a Mishnah in Sanhedrin: if one commits a transgression liable to two death penalties, the Sages rule he receives the harsher execution, while Rabbi Yosei says he is sentenced according to the first obligation that applied to him.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-014.htm#amudb"
+   ]
+  ],
+  "15b:1:3": [
+   [
+    "and he cuts it (וחותכו)",
+    "The Mishnah states that on Erev Pesach the person afflicted with boils goes to the doctor, and he cuts the dangling limb until leaving only a hairsbreadth attached.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-015.htm#amudb"
+   ]
+  ],
+  "15b:3:3": [
+   [
+    "the liquids that are inside it (משקין שבתוכו)",
+    "The Mishnah in Machshirin rules that the liquids still remaining inside the leek, hair, or garment are not under the category of ki yutan.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-015.htm#amudb"
+   ]
+  ],
+  "16a:7:3": [
+   [
+    "In the shoulder (בכתף)",
+    "After Chizkiyah says five meilah offerings apply when eating from five different limbs of one offering, Reish Lakish goes further and says it can even occur from a single limb, namely the shoulder.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-016.htm"
+   ]
+  ],
+  "16a:9:2": [
+   [
+    "Many derivative categories (תוצאות הרבה)",
+    "Rabbi Eliezer answers Rabbi Akiva that the person owes a chatas for each labor by a kal vachomer from niddah, contrasting niddah—which lacks many totza'os and many chatas offerings—with Shabbat, which has many totza'os and many death penalties.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-016.htm"
+   ]
+  ],
+  "17a:15:1": [
+   [
+    "Teach it as niddot in the plural (תני נדות)",
+    "To answer the objection against his approach, the Gemara states that Rava would instruct the reader to teach the Mishnah with the plural term niddot rather than the singular niddah.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-017.htm"
+   ]
+  ],
+  "17a:19:2": [
+   [
+    "Minor girls in general (קטנות דעלמא)",
+    "Having addressed Rava's reading of the singular term, the Gemara flips the question onto Rav Chisda: why did Rabbi Eliezer use the plural term ktanot, meaning minor girls, if the case involved only one niddah woman?",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-017.htm"
+   ]
+  ],
+  "17b:19:1": [
+   [
+    "Otyom (אותיום)",
+    "Continuing the Mishnah from Niddah, the text rules that if blood is found on her cloth otyom, they are ritually impure and obligated in a definite sacrifice.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-017.htm#amudb"
+   ]
+  ],
+  "18a:11:3": [
+   [
+    "And the Sages exempt (וחכמים פוטרין)",
+    "In the same baraisa regarding one who slaughters a designated asham taluy outside the Temple, the Sages dispute Rabbi Meir and rule him exempt.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-018.htm"
+   ]
+  ],
+  "18b:11:2": [
+   [
+    "Foolish one (תרדא)",
+    "Abaye tried to defend his position by suggesting that Yom Kippur only atones as a single unit from the evening onward, not at every individual hour of the day. Rabba bar bar Chana rebuked him sharply with this Aramaic epithet and cited the Mishnah later in the tractate proving that the entire day continuously atones for uncertain sins.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-018.htm#amudb"
+   ]
+  ],
+  "18b:16:1": [
+   [
+    "He derived benefit (נהנה)",
+    "The baraita lists four combinations of misappropriation across consecutive days: eating and eating, deriving benefit and deriving benefit, eating and deriving benefit, and deriving benefit and eating.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-018.htm#amudb"
+   ]
+  ],
+  "20a:9:1": [
+   [
+    "One who stokes or scoops (החותה)",
+    "The Gemara introduces a braisa teaching that one who stokes coals on Shabbos is liable to one chatas according to the Tanna Kamma, and to two according to Rabbi Shimon ben Elazar citing Rabbi Eliezer bar Tzadok. Rashi defines the action of choteh.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-020.htm"
+   ]
+  ],
+  "21a:13:1": [
+   [
+    "Its impurity (טומאתו)",
+    "Continuing its analysis of the koy, the Gemara asks from where we know the laws of its tumah and its shechitah. It answers that by logical inference, since the Torah extended all other laws of a behemah to it, its tumah and shechitah follow the same pattern.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-021.htm"
+   ]
+  ],
+  "21a:1:1": [
+   [
+    "That it is entirely permitted (שכלו התר)",
+    "The braisa excludes the blood of fish and grasshoppers from the blood prohibition because they are entirely permitted.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-021.htm"
+   ]
+  ],
+  "21b:1:1": [
+   [
+    "To the exclusion of a human corpse (לאפוקי מת)",
+    "Having explained how less than a kezayis of neveilah combines with other food to reach a kebeitzah for food impurity, the Gemara states that this excludes a human corpse, which does not convey food impurity even if one completes the egg-bulk measure.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-021.htm#amudb"
+   ]
+  ],
+  "21b:2:1": [
+   [
+    "That he coated it with dough (שחפהו בבצק)",
+    "Rav Chananya offers an alternative explanation of the Mishnah in Uktzin: even if the piece of neveilah is a full kezayis, the Mishnah speaks of a case where one coated it in dough.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-021.htm#amudb"
+   ]
+  ],
+  "22b:6:2": [
+   [
+    "With death (במיתה)",
+    "The Gemara explains why the Rabbis exclude meilah from asham talui via the gezeirah shavah of mitzvos from chatas chelev: intentional meilah does not carry kares. It cites a Baraisa where Rebbi rules that intentional meilah is punished with death, whereas the Chachamim say merely a prohibition.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-022.htm#amudb"
+   ]
+  ],
+  "22b:10:1": [
+   [
+    "Marginal gloss (גליון)",
+    "After the Gemara noted that the Rabbis reject a half-way gezeirah shavah, it shifts to the true scriptural basis for Rabbi Akiva's ruling on safek meilah. Rabbi Akiva points to the extra vav in ve'im nefesh, which connects the asham talui passage back to the preceding asham meilos passage.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-022.htm#amudb"
+   ]
+  ],
+  "23b:14:1": [
+   [
+    "It shall be poured out (ישפך)",
+    "The Mishnah states that if the owner discovered he did not sin after the asham talui was slaughtered, the blood shall be poured out and the meat taken to the place of burning.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-023.htm#amudb"
+   ]
+  ],
+  "23b:4:3": [
+   [
+    "A prohibition punishable by death (איסור מיתה)",
+    "The Gemara asserts that the prohibition of meilah is relatively lenient, carrying the death penalty at the hands of Heaven, while cheilev of sacrifices carries kares, yet meilah takes effect upon it.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-023.htm#amudb"
+   ]
+  ],
+  "24a:1:1": [
+   [
+    "For guarantee (לאחריות)",
+    "At the top of 24a, the Gemara cites a baraita stating that one who designates two rams as an asham talui for achrayut may offer whichever one he wishes, and the second grazes until blemished and its proceeds go to freewill offerings.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-024.htm"
+   ]
+  ],
+  "24a:10:3": [
+   [
+    "To clarify iniquity (לברר עון)",
+    "Rabbi Yochanan rejects the analogy between an asham talui and a minchat kenaot, arguing that a minchat kenaot is brought solely to clarify iniquity, unlike an asham talui.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-024.htm"
+   ]
+  ],
+  "24b:14:4": [
+   [
+    "Forgiveness (סליחה)",
+    "Rava answered the challenge by citing the verse 'and he did not know, and it shall be forgiven him,' proving that the owner only needed to lack knowledge at the moment of forgiveness.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-024.htm#amudb"
+   ]
+  ],
+  "24b:2:1": [
+   [
+    "One who says to his fellow (האומר לחבירו)",
+    "The Gemara cites another baraita as an objection: one who says to his fellow, 'I have no claim or dispute regarding this field, I have no business with it, and my hands are removed from it,' has said nothing.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-024.htm#amudb"
+   ]
+  ],
+  "25a:5:1": [
+   [
+    "That which is valid in the heifer (הכשר בפרה)",
+    "To refute the claim that slaughter validates an eglah arufah, the Gemara cites the Mishnah contrasting what is valid in the parah with what is valid in the eglah arufah.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-025.htm"
+   ]
+  ],
+  "25b:6:1": [
+   [
+    "Five guilt offerings (חמשה אשמות)",
+    "A baraita states that five guilt offerings atone while a provisional guilt offering does not provide complete atonement.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-025.htm#amudb"
+   ]
+  ],
+  "25b:12:2": [
+   [
+    "And he shall confess over it (והתודה עליו)",
+    "Having refuted Rav Dimi's proof from the inner goat, Abaye supplies a stronger verse from Leviticus 16:21 containing the same juxtaposition.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-025.htm#amudb"
+   ]
+  ],
+  "26a:6:2": [
+   [
+    "They warned him (אתרו ביה)",
+    "The Gemara resolves a contradiction between Rav Tachlifa's ruling that Yom Kippur does not exempt one from lashes and a Mishnah implying Yom Kippur does atone for negative commandments.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-026.htm"
+   ]
+  ],
+  "26b:13:1": [
+   [
+    "And it is forbidden for benefit (ואסורה בהנאה)",
+    "A baraisa is cited against Rav and Rabbi Yochanan, ruling that if it became known after melikah that she gave birth, the bird is forbidden even for benefit.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-026.htm#amudb"
+   ]
+  ],
+  "27a:12:3": [
+   [
+    "A ram (איל)",
+    "The Gemara exposes an internal contradiction in reading the beraisa as denying atonement via shevach hekdesh: if one cannot achieve atonement through appreciation, how does paying an extra dinar to the treasury fix the problem?",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-027.htm"
+   ]
+  ],
+  "27b:23:1": [
+   [
+    "And in poverty (ובדלות)",
+    "The Gemara concludes the summary of the three key scriptural phrases across the wealthy, poor, and destitute tiers of the sliding-scale offering.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-027.htm#amudb"
+   ]
+  ],
+  "27b:11:1": [
+   [
+    "However, money (אבל מעות)",
+    "Having explained why an animal cannot be repurposed, the Gemara notes why a verse was still required to forbid redirecting designated chatas money to another sin.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-027.htm#amudb"
+   ]
+  ],
+  "28a:1:1": [
+   [
+    "For his female lamb (לכבשתו)",
+    "Continuing Rabbi Oshaya's statement from the bottom of 27b, the Gemara specifies that the wealthy person designated the pair of birds le'chivsaso, and then became impoverished.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-028.htm"
+   ]
+  ],
+  "28b:1:1": [
+   [
+    "As dessert for the meal (בקינוח סעודה)",
+    "Opening the Gemara on our Mishnah, a Baraisa recounts four cries issued by the Temple courtyard. The second cry praised Yochanan ben Nedavai, of whom it was said that he would eat four se'ah of birds as dessert.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-028.htm#amudb"
+   ]
+  ],
+  "19a:12:1": [
+   [
+    "Forbidden fat and notar before him (חלב ונותר לפניו)",
+    "A new Mishnah opens, presenting a dispute between Rabbi Eliezer and Rabbi Yehoshua concerning someone who had pieces of forbidden fat and notar before him, ate one, and does not know which one he ate.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-019.htm"
+   ]
+  ],
+  "19a:16:3": [
+   [
+    "To exclude one who is misasek (פרט למתעסק)",
+    "Answering his own challenge in the Mishnah, Rabbi Yehudah states that the limiting word bah serves to exclude a misasek from a chatas offering.",
+    "https://www.dafyomi.co.il/kerisus/backgrnd/kr-in-019.htm"
+   ]
+  ]
+ }
+}
