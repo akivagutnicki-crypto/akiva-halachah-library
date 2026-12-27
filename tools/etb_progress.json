@@ -189,7 +189,9 @@
    "11a",
    "11b",
    "12a",
-   "12b"
+   "12b",
+   "13a",
+   "13b"
   ]
  },
  "log": [
@@ -287,18 +289,12 @@
   "2026-12-27 shabbat 9a-9b all steps (live)",
   "2026-12-27 shabbat 10a-10b all steps (live); claim 11a-13b",
   "2026-12-27 shabbat 11a-11b all steps (live)",
-  "2026-12-27 shabbat 12a-12b all steps (live)"
+  "2026-12-27 shabbat 12a-12b all steps (live)",
+  "2026-12-27 shabbat 13a-13b all steps (live); released claims"
  ],
  "claimed": {
   "berakhot": [],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them",
-  "shabbat": [
-   "11a",
-   "11b",
-   "12a",
-   "12b",
-   "13a",
-   "13b"
-  ]
+  "shabbat": []
  }
 }
