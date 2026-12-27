@@ -4455,7 +4455,8 @@
   "2026-12-27 Yoma ALL 173: 4b ruling linked to Aruch HaShulchan OC 156:15",
   "2026-12-27 Nedarim to the Kiddushin standard - ALL 180 (252 titled rulings; 3 OC/YD mis-sections fixed)",
   "2026-12-27 Zevachim 42a-61b imported and vetted (120 amudim done)",
-  "2026-12-27 Zevachim 44a-45b: 7 rulings given Rambam sources; Zevachim 120 done"
+  "2026-12-27 Zevachim 44a-45b: 7 rulings given Rambam sources; Zevachim 120 done",
+  "2026-12-27 scheduled run: built zevachim 22a-22b, but Akiva's import of 22a-41b landed first, so the run's version was discarded (the import stands). Run stopped on Zevachim because the docx imports are in progress. Note for Akiva: 22a line 15 translation says the 'bamayim' Baraisa is on 'the metzora's water (Leviticus 14:5)', but Rashi (Toras Kohanim on washing the innards) and Tosafos (Vayikra 1:9) place it on the olah's innards."
  ],
  "claimed": {
   "berakhot": [],
