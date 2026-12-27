@@ -536,6 +536,122 @@
      ]
     ]
    ]
+  },
+  "7a": {
+   "cx": [
+    [
+     "Continues",
+     "The valley (6b) is completed; karmelis, the pillars, the brick and its height follow and continue on 7b.",
+     [
+      [
+       "Daf 6b",
+       "#/elucidated/shabbat/6b"
+      ],
+      [
+       "Daf 7b",
+       "#/elucidated/shabbat/7b"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Karmelis: pillars and bench",
+     "[Shulchan Aruch OC 345:14]",
+     "A sea, valley, colonnade, bench and the like are karmelis.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 345:14",
+       "#/read/oc/sa/345/s14"
+      ],
+      [
+       "Mishnah Berurah 345",
+       "#/read/oc/mb/345"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 345",
+       "#/read/oc/ah/345"
+      ]
+     ]
+    ],
+    [
+     "Limits of karmelis",
+     "[Shulchan Aruch OC 345:18]",
+     "A karmelis is at least four by four and extends only up to ten tefachim; above it is an exempt place.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 345:18",
+       "#/read/oc/sa/345/s18"
+      ],
+      [
+       "Mishnah Berurah 345",
+       "#/read/oc/mb/345"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 345",
+       "#/read/oc/ah/345"
+      ]
+     ]
+    ]
+   ]
+  },
+  "7b": {
+   "cx": [
+    [
+     "Continues",
+     "Karmelis' height (7a) is completed; the low house, holes of domains and the pole follow and continue on 8a.",
+     [
+      [
+       "Daf 7a",
+       "#/elucidated/shabbat/7a"
+      ],
+      [
+       "Daf 8a",
+       "#/elucidated/shabbat/8a"
+      ]
+     ]
+    ]
+   ],
+   "hl": [
+    [
+     "Private domain to the sky",
+     "[Shulchan Aruch OC 345:2]",
+     "A private domain is enclosed by ten-tefach partitions with four by four, and rises to the sky.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 345:2",
+       "#/read/oc/sa/345/s2"
+      ],
+      [
+       "Mishnah Berurah 345",
+       "#/read/oc/mb/345"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 345",
+       "#/read/oc/ah/345"
+      ]
+     ]
+    ],
+    [
+     "Two leniencies of karmelis",
+     "[Shulchan Aruch OC 345:18]",
+     "Under four tefachim it is an exempt place; above ten likewise.",
+     [
+      [
+       "Shulchan Aruch Orach Chaim 345:18",
+       "#/read/oc/sa/345/s18"
+      ],
+      [
+       "Mishnah Berurah 345",
+       "#/read/oc/mb/345"
+      ],
+      [
+       "Aruch HaShulchan Orach Chaim 345",
+       "#/read/oc/ah/345"
+      ]
+     ]
+    ]
+   ]
   }
  }
 }
