@@ -215,7 +215,7 @@ def halachah(a, entry, drop):
     daf = int(re.match(r'\d+', a)[0]); links, kept = [], []
     ctx = {'work': None, 'sec': None, 'si': None, 'rambam': None, 'hsec': None}
     toks = []
-    for t in [t.strip() for t in re.split(r'[;,]\s*', src) if t.strip()]:
+    for t in [t.split(' / ')[0].strip() for t in re.split(r'[;,]\s*', src) if t.strip()]:
         mm = re.match(r'(.*?)\s*\((AH|MB|KH|HaRav|BH)\)$', t)
         if mm and re.search(r'(\d+):(\d+)$', mm[1]) and mm[2] != 'BH':   # "OC 340:15 (AH)": the se'if is the AH's
             n2 = re.search(r'(\d+):(\d+)$', mm[1]); toks += [mm[1][:n2.start()] + n2[1], f'{mm[2]} {n2[1]}:{n2[2]}']
@@ -227,7 +227,10 @@ def halachah(a, entry, drop):
         m = re.match(r"(?:(Shulchan Aruch|SA|Aruch HaShulchan|AH|Mishnah Berurah|MB|Kaf HaChaim|KH|Shulchan Aruch HaRav|HaRav)\s+)?(OC|YD|EH|CM)?\s*(\d+)(?::(\d+)(?:[–-]\d+)?|[–-]\d+)?$", tok)
         r = re.match(r"Rambam\s+(.+?)\s+(\d+):(\d+)", tok) or (re.match(r"()(\d+):(\d+)$", tok) if ctx['work'] == 'rambam' else None)
         if r:
-            book = r[1] or ctx['rambam']; ctx.update(work='rambam', rambam=book)
+            book = r[1] or ctx['rambam']
+            book = re.sub(r"^(?:Hil\.|Hilchos|Hilchot|Hil)\s+", '', book.strip())
+            book = {'Shabbat': 'Shabbos', 'Eivel': 'Avel', 'Mikvaot': 'Mikvaos', 'Berachot': 'Berachos', 'Tefillin uMezuzah': 'Tefillin'}.get(book, book)
+            ctx.update(work='rambam', rambam=book)
             en = RN.get(book)
             if not en: issue(a, f'"{title}": unknown Rambam book "{book}"'); continue
             if rambam_ok(en, r[2], r[3]) is False: issue(a, f'"{title}": no such halachah, Rambam {book} {r[2]}:{r[3]}'); continue
