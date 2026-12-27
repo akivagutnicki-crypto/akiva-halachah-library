@@ -1,0 +1,4332 @@
+{
+ "niddah": {
+  "2a:1:6": [
+   [
+    "Dayyan She'atan vs. Mipekidah Lipekidah",
+    "Shammai's rule of dayyan she'atan limits a woman's tumah strictly to the moment she discovers blood, preserving her prior chazakah of taharah. Hillel's mipekidah lipekidah extends doubtful tumah retroactively back to her last clean internal examination (bedikah).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm"
+   ]
+  ],
+  "2a:1:2": [
+   [
+    "Shammai",
+    "Shammai HaZaken, leading pair (zug) scholar of the late Second Temple era alongside Hillel and founder of Beis Shammai.",
+    "",
+    "sage"
+   ]
+  ],
+  "2a:1:5": [
+   [
+    "Hillel",
+    "Hillel HaZaken, Nasi of the Sanhedrin in the late Second Temple era and founder of Beis Hillel; the halachah generally follows his school.",
+    "",
+    "sage"
+   ]
+  ],
+  "2a:2:4": [
+   [
+    "Me'es Le'es (Twenty-Four-Hour Period)",
+    "Literally 'from time to time,' a full twenty-four-hour span serving as the upper cap of the Chachamim's retroactive tumah rule for Temple-era tohoros and terumah when a woman has no fixed veses.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm"
+   ],
+   [
+    "Me'es Le'es",
+    "Hebrew idiom meaning 'from [this] time to [the same] time'—i.e., a full 24-hour cycle.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm"
+   ]
+  ],
+  "2a:3:1": [
+   [
+    "Veses (Fixed Cycle)",
+    "A regular menstrual interval established through three consecutive occurrences at the same appointed time; from the Hebrew/Aramaic root meaning 'order' or 'habit.'",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm"
+   ]
+  ],
+  "2a:3:3": [
+   [
+    "Edim (Testing Cloths)",
+    "Clean white linen swatches inspected before and after marital relations; from the Hebrew word for 'witnesses,' as they attest to a woman's clean status.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm"
+   ]
+  ],
+  "2a:5:4": [
+   [
+    "Vayikra 15:19 — Seven-Day Niddah Count",
+    "וְאִשָּׁה כִּי־תִהְיֶה זָבָה דָּם יִהְיֶה זֹבָהּ בִּבְשָׂרָהּ שִׁבְעַת יָמִים תִּהְיֶה בְנִדָּתָהּ וְכָל־הַנֹּגֵעַ בָּהּ יִטְמָא עַד־הָעָרֶב׃ — And if a woman have an issue, and her issue in her flesh be blood, she shall be seven days in her menstrual separation: and whoever touches her shall be unclean until evening. (Biblical source for a woman's seven-day niddah separation triggered by uterine blood flow; she counts seven days strictly from her actual sighting, never twenty-four hours earlier.)",
+    "https://www.sefaria.org/Leviticus.15.19",
+    "pasuk"
+   ]
+  ],
+  "2a:6:8": [
+   [
+    "Chazakah and Rei'usa Migufah",
+    "Chazakah maintains an established status until disproved. Hillel argues chazakah applies only without rei'usa migufah—an intrinsic vulnerability arising from the person or object's own nature.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm"
+   ]
+  ],
+  "2b:16:1": [
+   [
+    "Rabbi Chanina of Sura",
+    "Fifth-generation Babylonian Amora active in the academy of Sura, known for resolving Tannaitic contradictions via okimta.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:4:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon bar Yochai, fourth-generation Tanna and disciple of Rabbi Akiva; here he rules a deficient mikveh pure in a public domain and suspended in a private domain.",
+    "",
+    "sage"
+   ]
+  ],
+  "2b:8:1": [
+   [
+    "Mikveh She'nimdad V'nimtza Chaser",
+    "A ritual bath holding at least forty se'ah that was later measured and found deficient. Because both the immersed person's prior tumah and the pool's visible shortage point against purity, prior immersions are retroactively invalidated (tartei l'rei'usa).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm#amudb"
+   ],
+   [
+    "Tartei L'Rei'usa",
+    "Literally 'two for detriment'—two independent factors converging against a presumption of validity (here: prior tumah/tevel plus a visible shortage or souring), as opposed to a single factor in niddah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm#amudb"
+   ]
+  ],
+  "2b:18:3": [
+   [
+    "Reshus HaRabim vs. Reshus HaYachid",
+    "In Temple-era tumah law, a public domain (reshus harabim) is judged leniently in cases of doubt, whereas a private domain (reshus hayachid) is judged stringently, modeled on sotah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm#amudb"
+   ]
+  ],
+  "2b:7:7": [
+   [
+    "Hagas Hagas",
+    "Rare Aramaic-Mishnaic idiom denoting abundant buildup or incremental accumulation (compare Shevi'is 4:2), used here for tiny drops of blood overflowing gradually into the outer chamber.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm#amudb"
+   ]
+  ],
+  "2b:11:2": [
+   [
+    "Tevel and Terumah",
+    "Tevel is untithed produce forbidden to be eaten until terumah (the Kohen's priestly portion) and tithes are separated; terumah may be designated mentally from a reserved barrel.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-002.htm#amudb"
+   ]
+  ],
+  "3a:12:1": [
+   [
+    "Mavoi (Alleyway)",
+    "A semi-enclosed alleyway opening into residences; in the Mishnah, finding a dead sheretz there conveys retroactive tumah back to the last inspection or sweeping.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-003.htm"
+   ]
+  ],
+  "3a:14:4": [
+   [
+    "Hargashah (Physical Sensation)",
+    "Shammai's empirical rationale for dayyan she'atan: a woman physically senses uterine blood exiting, distinguishing her from an inanimate alleyway or barrel.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-003.htm"
+   ]
+  ],
+  "3a:17:2": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer ben Hyrcanus, second-generation Tanna and disciple of Rabban Yochanan ben Zakkai; on daf 7a he restricts dayyah she'atah to four specific categories of women.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:18:4": [
+   [
+    "Abaye",
+    "Fourth-generation Babylonian Amora, head of the yeshivah of Pumbedisa and primary debate partner of Rava.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:1:3": [
+   [
+    "Sotah Derivation (Bamidbar 5:13)",
+    "Both the Rabbanan and Rabbi Shimon derive the rules of a deficient mikveh from the Torah's passage of sotah, drawing opposite emphases: treating a doubt as certainty versus leniency in a public domain.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-003.htm"
+   ],
+   [
+    "Bamidbar 5:13 — V'nitm'ah",
+    "וְשָׁכַב אִישׁ אֹתָהּ שִׁכְבַת־זֶרַע וְנֶעְלַם מֵעֵינֵי אִישָׁהּ וְנִסְתְּרָה וְהִיא נִטְמָאָה וְעֵד אֵין בָּהּ וְהִוא לֹא נִתְפָּשָׂה׃ — and a man lie with her carnally, and it be hid from the eyes of her husband, and she be undetected, and she be defiled, and there is no witness against her, nor is she taken in the act; (Verse describing a suspected sotah who secludes herself after warning; its phrase 'and she was defiled' anchors the hekesh for safek tumah in private versus public domains.)",
+    "https://www.sefaria.org/Numbers.5.13",
+    "pasuk"
+   ]
+  ],
+  "3a:20:1": [
+   [
+    "Moch (Absorbent Wadding)",
+    "Soft cloth or wool wadding placed internally (in Talmudic usage, to absorb seed and prevent conception), testing whether Shammai's free-flow rationale holds when the canal is blocked.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-003.htm"
+   ]
+  ],
+  "3a:21:1": [
+   [
+    "Rava",
+    "Rava (bar Yosef bar Chama), fourth-generation Babylonian Amora, head of the yeshivah of Mechoza; the halachah follows him in all but six disputes with Abaye.",
+    "",
+    "sage"
+   ]
+  ],
+  "3a:8:3": [
+   [
+    "Raglayim LaDavar",
+    "Hebrew idiom meaning literally 'legs to the matter'—concrete, corroborated grounds for suspicion (in sotah: warning and seclusion).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-003.htm"
+   ]
+  ],
+  "3b:13:5": [
+   [
+    "Chizkiyah",
+    "First-generation Amora of Eretz Yisrael, son of Rabbi Chiya and teacher of Rabbi Yochanan; here he rules earlier tohoros in a bottomless box tahor.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:13:6": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan bar Nafcha, leading second-generation Amora of Eretz Yisrael and head of the Tiberias academy; here he disagrees with Chizkiyah over a bottomless box with rims.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:15:4": [
+   [
+    "Oganim (Inward-Curving Rims)",
+    "Small inward-curving lips or ledges on a container's staves that can trap a dead sheretz during casual pouring.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-003.htm#amudb"
+   ]
+  ],
+  "3b:16:7": [
+   [
+    "Reish Lakish",
+    "Rabbi Shimon ben Lakish, second-generation Amora of Eretz Yisrael and colleague/brother-in-law of Rabbi Yochanan; cites Rabbi Yannai restricting the ten-bucket leniency to rimless buckets.",
+    "",
+    "sage"
+   ]
+  ],
+  "3b:4:10": [
+   [
+    "Aval (Affirmative Usage)",
+    "In Mishnaic Hebrew, aval frequently means 'indeed' or 'truly so' (rather than its modern Hebrew sense 'but').",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-003.htm#amudb"
+   ]
+  ],
+  "3b:4:6": [
+   [
+    "Kupah (Storage Box)",
+    "A large wooden storage box or basket (often square, per Shabbos 8a) used for holding tohoros; its solid bottom (shulayim) distinguishes it from a woman's anatomical canal.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-003.htm#amudb"
+   ]
+  ],
+  "3b:4:1": [
+   [
+    "Bereishis 1:28 — Piryah U'Reviyah",
+    "וַיְבָרֶךְ אֹתָם אֱלֹהִים וַיֹּאמֶר לָהֶם אֱלֹהִים פְּרוּ וּרְבוּ וּמִלְאוּ אֶת־הָאָרֶץ וְכִבְשֻׁהָ וּרְדוּ בִּדְגַת הַיָּם וּבְעוֹף הַשָּׁמַיִם וּבְכָל־חַיָּה הָרֹמֶשֶׂת עַל־הָאָרֶץ׃ — And God blessed them, and God said to them, Be fruitful, and multiply, replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the birds of the air, and over every living thing that moves on the earth. (The Torah's inaugural commandment to be fruitful and multiply; Rava cites preserving this mitzvah as Shammai's core rationale for avoiding excessive retroactive tumah.)",
+    "https://www.sefaria.org/Genesis.1.28",
+    "pasuk"
+   ]
+  ],
+  "3b:6:3": [
+   [
+    "Bittul Piryah U'Reviyah",
+    "Rava's fourth rationale for Shammai's dayyan she'atan: excessive retroactive tumah would cause conscientious husbands to hesitate and abstain from intimacy (libo nokfo u'foresh).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-003.htm#amudb"
+   ]
+  ],
+  "4a:11:2": [
+   [
+    "Chaludah",
+    "Rust or corrosion on metal (glossed by Rashi via Old French roille). A thoroughly rusted needle loses its status as a usable utensil.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-004.htm"
+   ]
+  ],
+  "4a:14:2": [
+   [
+    "Daf (Wall Shelf)",
+    "A wooden board mounted on pegs driven into a wall, creating a raised shelf above the floor.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-004.htm"
+   ]
+  ],
+  "4a:1:1": [
+   [
+    "Chizkiyah",
+    "First-generation Amora in Eretz Yisrael, son of Rabbi Chiya and teacher of Rabbi Yochanan, known for preserving Baraisos.",
+    "",
+    "sage"
+   ],
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan bar Nafcha, leading second-generation Amora of Eretz Yisrael who headed the yeshivah in Teverya.",
+    "",
+    "sage"
+   ]
+  ],
+  "4a:1:2": [
+   [
+    "Kupah Bedukah",
+    "An inspected storage box (kupah bedukah) that was checked and found free of any dead sheretz before taharos were handled inside it.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-004.htm"
+   ]
+  ],
+  "4a:1:5": [
+   [
+    "Sheretz",
+    "One of the eight creeping creatures (Vayikra 11:29–30) whose carcass is an av ha-tumah and conveys impurity by contact.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-004.htm"
+   ]
+  ],
+  "4a:2:2": [
+   [
+    "Bedikah",
+    "An internal examination performed with a clean cloth to verify the absence of menstrual blood; women handling taharos checked morning and evening.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-004.htm"
+   ]
+  ],
+  "4b:10:1": [
+   [
+    "Rabbah",
+    "Rabbah bar Nachmani, leading third-generation Babylonian Amora, head of the yeshivah in Pumbedisa and teacher of Abaye.",
+    "",
+    "sage"
+   ]
+  ],
+  "4b:10:4": [
+   [
+    "Abaye",
+    "Fourth-generation Babylonian Amora, nephew and prime disciple of Rabbah, famous for his debates with Rava.",
+    "",
+    "sage"
+   ]
+  ],
+  "4b:12:2": [
+   [
+    "Onah",
+    "A half-day time segment (either daytime or nighttime); a full twenty-four-hour me-eis le-eis period contains two onos.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-004.htm#amudb"
+   ]
+  ],
+  "4b:16:2": [
+   [
+    "Rabbi Dosa",
+    "Rabbi Dosa ben Harkinas, second-generation Tanna, noted here for ruling dayah she'asah for a woman with a fixed veses.",
+    "",
+    "sage"
+   ]
+  ],
+  "4b:16:5": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer ben Hyrcanus, prominent second-generation Tanna, student of Rabban Yochanan ben Zakkai.",
+    "",
+    "sage"
+   ]
+  ],
+  "4b:3:2": [
+   [
+    "Safek Tumah bi-Reshus ha-Yachid",
+    "Doubtful impurity in a private domain is ruled tamei, learned from the Torah's law of sotah—but only for an entity with intellect to be questioned (da'as lish'ael).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-004.htm#amudb"
+   ]
+  ],
+  "4b:4:4": [
+   [
+    "Aleh Nidaf (Vayikra 26:36)",
+    "וְהַנִּשְׁאָרִים בָּכֶם וְהֵבֵאתִי מֹרֶךְ בִּלְבָבָם בְּאַרְצֹת אֹיְבֵיהֶם וְרָדַף אֹתָם קוֹל עָלֶה נִדָּף וְנָסוּ מְנֻסַת־חֶרֶב וְנָפְלוּ וְאֵין רֹדֵף׃ — And upon those who are left alive of you I will send a faintness into their hearts in the lands of their enemies; and the sound of a shaken leaf shall chase them; and they shall flee, as fleeing from a sword; and they shall fall when none pursues. ('Kol aleh nidaf' — 'the sound of a driven leaf.' The Gemara links the word madaf to nidaf to indicate light, rabbinic impurity.)",
+    "https://www.sefaria.org/Leviticus.26.36",
+    "pasuk"
+   ]
+  ],
+  "4b:4:3": [
+   [
+    "Madaf",
+    "A rabbinic level of light impurity, connected linguistically to nidaf (driven/blown).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-004.htm#amudb"
+   ]
+  ],
+  "4b:5:9": [
+   [
+    "Hifriz",
+    "From the root p-r-z (spread out without walls/bounds): to expand a measure excessively beyond its proper limit.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-004.htm#amudb"
+   ]
+  ],
+  "5a:11:2": [
+   [
+    "Rav Katina",
+    "Second-generation Babylonian Amora, disciple of Rav.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:11:3": [
+   [
+    "Mehumah le-Veisah",
+    "Literally 'hurried for her household'; a modest Talmudic idiom describing a woman's eagerness for marital relations.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-005.htm"
+   ]
+  ],
+  "5a:4:1": [
+   [
+    "Katani",
+    "An introductory Talmudic term functioning like amar mar, signaling that the Gemara is quoting back a clause from a prior Baraisa to analyze it.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-005.htm"
+   ]
+  ],
+  "5a:6:2": [
+   [
+    "Rabbi Chanina ben Antignos",
+    "A third-generation Tanna of priestly lineage, frequently cited in matters of kodashim and taharos.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:6:8": [
+   [
+    "Tinokes she-lo Higi'a Zemanah",
+    "A young girl who has not yet reached puberty (na'arus); her bloodstains do not convey even rabbinic kesem impurity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-005.htm"
+   ]
+  ],
+  "5a:8:4": [
+   [
+    "Rabbi Meir",
+    "Leading fourth-generation Tanna, prime disciple of Rabbi Akiva; the anonymous Mishnah generally reflects his view.",
+    "",
+    "sage"
+   ]
+  ],
+  "5a:9:9": [
+   [
+    "Na'arus",
+    "The brief stage of legal puberty in a girl (beginning at age twelve with two physical signs), lasting six months.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-005.htm"
+   ]
+  ],
+  "5b:13:2": [
+   [
+    "Bei Chozai",
+    "A region in southern Babylonia/Persia (Khuzestan), known for scholars such as Avimi who brought Baraisos from there.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-005.htm#amudb"
+   ]
+  ],
+  "5b:14:4": [
+   [
+    "Tzamid Pasil",
+    "A tightly sealed cover bound over an earthenware vessel, protecting its interior from corpse impurity in an ohel ha-meis (Bamidbar 19:15).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-005.htm#amudb"
+   ],
+   [
+    "Bamidbar 19:15",
+    "וְכֹל כְּלִי פָתוּחַ אֲשֶׁר אֵין־צָמִיד פָּתִיל עָלָיו טָמֵא הוּא׃ — And every open vessel, which has no covering bound upon it, is unclean. ('Ve-chol kli pasuach asher ein tzamid pasil alav tamei hu' — teaching by implication that a tightly sealed earthenware vessel remains pure in a corpse tent.)",
+    "https://www.sefaria.org/Numbers.19.15",
+    "pasuk"
+   ]
+  ],
+  "5b:4:5": [
+   [
+    "Ze'iri",
+    "Second-generation Amora who studied in both Babylonia and Eretz Yisrael, noted for his rulings in taharos and kodashim.",
+    "",
+    "sage"
+   ]
+  ],
+  "5b:4:8": [
+   [
+    "Mishkav u-Moshav",
+    "Couch and seat impurity generated by a niddah or zav resting on an object; it becomes an av ha-tumah conveying impurity to a person and his garments.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-005.htm#amudb"
+   ]
+  ],
+  "5b:9:1": [
+   [
+    "Rabban Shimon ben Gamliel",
+    "Nasi of the Sanhedrin in the fourth generation of Tannaim, father of Rabbi Yehudah HaNasi.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:11:3": [
+   [
+    "K’shiur Veses",
+    "Literally “within the measure of a veses”—defined in Niddah 14b as the minimal span of time it takes a woman to wipe herself immediately after contact. Finding blood within that brief span demonstrates definite present tumah rather than retroactive doubt.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-006.htm"
+   ]
+  ],
+  "6a:2:10": [
+   [
+    "Rabbi Akiva",
+    "A leading third-generation Tanna (late first–early second century CE), student of Rabbi Eliezer and Rabbi Yehoshua, and foundational figure in Mishnah redaction. Here he disagrees with the Tanna Kamma, holding that a woman who sees blood conveys retroactive tumah to her husband and counts seven days only from her sighting.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:2:7": [
+   [
+    "Tzamid Pasil (Sealed Earthenware Vessel)",
+    "Under Torah law, an earthenware vessel (kli cheres) normally contracts tumah only through its open airspace (avir). If tightly sealed with a fitted lid and clay (tzamid pasil), external tumah cannot enter—except via heses (moving/shifting it) by a zav or niddah, which defiles the vessel directly without entering its interior.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-006.htm"
+   ]
+  ],
+  "6a:3:1": [
+   [
+    "Kesem (Bloodstain)",
+    "A menstrual-type bloodstain found on a garment or skin without the woman sensing a physical flow. Unlike actual blood (ro’ah dam), which triggers a fixed twenty-four-hour me’eis l’eis window, a kesem under Temple-era law conveyed retroactive tumah all the way back to the last time the garment was laundered.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-006.htm"
+   ]
+  ],
+  "6a:7:1": [
+   [
+    "Rav Huna",
+    "Prominent second-generation Babylonian Amora, senior disciple of Rav and head of the academy at Sura. Here he proposes that me’eis l’eis applies only to kodesh (sacrificial food) and not to terumah.",
+    "",
+    "sage"
+   ]
+  ],
+  "6a:7:5": [
+   [
+    "Derara d’Tumah",
+    "Aramaic idiom meaning an underlying thread, root, or tangible basis of impurity. Chagigah 20b lists stringencies of kodesh over terumah only when a derara d’tumah already exists at the moment of contact—unlike me’eis l’eis, which is a purely retroactive precaution.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-006.htm"
+   ]
+  ],
+  "6b:14:3": [
+   [
+    "Eretz Yisrael",
+    "The Land of Israel, where agricultural priestly gifts (terumah and challah) apply by Torah law. Ordinary chullin in Eretz Yisrael may legally be rendered tamei before challah obligation sets in at rolling (gilgul).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-006.htm#amudb"
+   ]
+  ],
+  "6b:1:1": [
+   [
+    "B’sha’as Ha’dechak (Time of Pressing Need)",
+    "A halachic principle permitting reliance on a minority or non-standard view (when not formally rejected by a binding halachic decision) under exigent circumstances. Rashi explains Rebbi’s pressing need as drought and famine; Tosafos rejects this from 9b and suggests either a large volume of taharos already handled or the burden of recalling the questioner.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-006.htm#amudb"
+   ]
+  ],
+  "6b:4:3": [
+   [
+    "Galila (Galilee)",
+    "Northern region of Eretz Yisrael where the Sanhedrin and major Tannaitic academies relocated after the Bar Kochba revolt (e.g., Usha, Beis Shearim, Tzippori). Even over a century after the Churban, scholars (chaverim) in the Galilee maintained kodesh-level purity standards.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-006.htm#amudb"
+   ]
+  ],
+  "6b:5:2": [
+   [
+    "Rabban Gamliel",
+    "Nasi (president) of the Sanhedrin. Tosafos notes Rashbam identifies him here as Rabban Gamliel the Elder (Temple era, Shabbos 15a), though Tosafos suggests he may instead be Rabban Gamliel of Yavneh (post-Churban), colleague of Rabbi Eliezer.",
+    "",
+    "sage"
+   ]
+  ],
+  "6b:8:3": [
+   [
+    "Vayikra 7:14 — “Echad”",
+    "וְהִקְרִיב מִמֶּנּוּ אֶחָד מִכָּל־קָרְבָּן תְּרוּמָה לַיהוָה לַכֹּהֵן הַזֹּרֵק אֶת־דַּם הַשְּׁלָמִים לוֹ יִהְיֶה׃ — And of it he shall offer one out of each offering for a heave offering to the Lord, and it shall be the priest’s that sprinkles the blood of the peace offering. (“And he shall offer from it one (echad) out of each offering as a gift to Hashem” (וְהִקְרִיב מִמֶּנּוּ אֶחָד מִכָּל קָרְבָּן). The Gemara cites “one” to teach that terumas lachmei todah must be a whole loaf, never a broken slice (prusah).)",
+    "https://www.sefaria.org/Leviticus.7.14",
+    "pasuk"
+   ]
+  ],
+  "6b:9:3": [
+   [
+    "Gafah (Sealing with Clay)",
+    "Mishnaic Hebrew verb meaning to stop up or seal earthenware wine barrels using clay or mud applied by hand. The maidservant rinsed her hands clean of clay before performing each examination between barrels.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-006.htm#amudb"
+   ]
+  ],
+  "7a:2:1": [
+   [
+    "Abaye and Rava",
+    "The towering fourth-generation Babylonian Amoraim who led the academies of Pumbedisa and Mechoza. Here they jointly explain that “sfek challah” excludes substantiated doubts like two paths and includes unproven doubts such as leaning on a zav.",
+    "",
+    "sage"
+   ]
+  ],
+  "7a:2:4": [
+   [
+    "Shnei Shvilin (Two Paths)",
+    "Classic Talmudic paradigm of a substantiated doubt (hochachah): two paths stand before a person, one definitely tamei and one definitely tahor, and the person certainly walked down one without knowing which. In a private domain (reshus ha’yachid), even ordinary chullin is ruled tamei.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-007.htm"
+   ]
+  ],
+  "7a:3:11": [
+   [
+    "Bnei Ha’kenesses (Members of the Assembly)",
+    "Literally “members of the assembly”—identified by Rashi as ordinary Jews (as opposed to Kohanim eating terumah) who voluntarily ate their non-sacred chullin food in a state of ritual purity. For them, doubtful leaning on a zav remained tahor.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-007.htm"
+   ]
+  ],
+  "7a:4:4": [
+   [
+    "Tevulat Yom",
+    "A woman who immersed in a mikveh during the day for a biblical impurity and awaits nightfall (ha’arev shemesh) to complete her purification. Her status drops to a third-degree impurity (shlishi), which disqualifies terumah and kodesh but does not defile ordinary chullin.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-007.htm"
+   ]
+  ],
+  "7a:9:2": [
+   [
+    "Peticha (Mixed In)",
+    "Aramaic participle translated by Rashi as “me’oreves”—physically blended in. Used to distinguish ordinary chullin kept on terumah purity (no real terumah inside) from rolled dough obligated in challah (actual unseparated challah is mixed throughout).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-007.htm"
+   ]
+  ],
+  "7b:6:7": [
+   [
+    "Tishpeh (Pause / Rest)",
+    "Mishnaic verb defined by Rashi as standing still and resting from labor pains (after the initial three days of kishui bleeding). If a woman pauses for a full twenty-four-hour cycle (me’eis l’eis), the bleeding is no longer attributed to labor.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-007.htm#amudb"
+   ]
+  ],
+  "7b:13:2": [
+   [
+    "Achorei Keilim (Backs/Exteriors of Vessels)",
+    "A unique rabbinic purity structure (Keilim 25:1, 6). When liquids made rishon by a sheretz touch only the outside of a vessel, the exterior becomes rabbinically tamei while the interior, handle, and rim remain pure. Rabbi Eliezer holds that such an exterior defiles liquids but does not disqualify food.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-007.htm#amudb"
+   ]
+  ],
+  "7b:16:2": [
+   [
+    "Vayikra 15:8 — Fluids of a Zav",
+    "וְכִי־יָרֹק הַזָּב בַּטָּהוֹר וְכִבֶּס בְּגָדָיו וְרָחַץ בַּמַּיִם וְטָמֵא עַד־הָעָרֶב׃ — And if he that has the issue spit upon him that is clean; then he shall wash his clothes, and bathe himself in water, and be unclean until evening. (Basis for the rabbinic decree that liquids defile vessels: a zav’s saliva (roko) and urine (meimei raglav) are avos ha’tumah under Torah law (Vayikra 15:8), prompting the Sages to enact a protective decree on ordinary liquids.)",
+    "https://www.sefaria.org/Leviticus.15.8",
+    "pasuk"
+   ]
+  ],
+  "7b:1:1": [
+   [
+    "Rabbi Eliezer (ben Hyrcanus)",
+    "Major second-generation Tanna, senior disciple of Rabban Yochanan ben Zakkai and brother-in-law of Rabban Gamliel of Yavneh. Renowned for preserving received traditions faithfully (“a plastered cistern that loses not a drop”), he is the focal figure of Shmuel’s four halachic rulings on this amud.",
+    "",
+    "sage"
+   ]
+  ],
+  "7b:2:12": [
+   [
+    "Shammuti (Rashi vs. Rabbeinu Tam)",
+    "Epithet applied to Rabbi Eliezer in the Gemara. Rashi connects it to shamta (excommunication), referencing the ban imposed on Rabbi Eliezer during the Oven of Achnai dispute (Bava Metzia 59b). Tosafos, citing Rabbeinu Tam and Rashbam, rejects this and translates shammuti as a disciple of Shammai.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-007.htm#amudb"
+   ]
+  ],
+  "7b:9:1": [
+   [
+    "Shmuel (Mar Shmuel)",
+    "First-generation Babylonian Amora and head of the academy at Nehardea, colleague and disputant of Rav. Here Rav Yehudah transmits Shmuel’s list of four rulings where the halachah follows Rabbi Eliezer—teaching that one does not decide halachah from theoretical talmud alone.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:11:9": [
+   [
+    "Kataf (Balsam Sap)",
+    "Aromatic resin of the balsam tree (opobalsamum) discussed in Sheviis 7:6; the Gemara debates whether this sap counts as the tree's legal fruit for Sabbatical sanctity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-008.htm"
+   ]
+  ],
+  "8a:12:1": [
+   [
+    "Rabbi Zeira",
+    "A third-generation Amora who immigrated from Babylonia to Eretz Yisrael and studied under Rabbi Yochanan and Rabbi Elazar ben Pedas.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:1:3": [
+   [
+    "Rav Yehudah & Shmuel",
+    "Rav Yehudah (bar Yechezkel), founder of the Pumbedisa academy and premier disciple of Shmuel, transmits Shmuel's rulings in Nehardea.",
+    "",
+    "sage"
+   ]
+  ],
+  "8a:1:6": [
+   [
+    "Four Cases of Rabbi Eliezer",
+    "Shmuel and Rabbi Elazar ben Pedas both state that the halachah follows Rabbi Eliezer in only four cases. Niddah 8a tests whether that cap is restricted strictly to Seder Taharos or extends to Nashim and Zeraim as well.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-008.htm"
+   ]
+  ],
+  "8a:2:4": [
+   [
+    "Harodeh (Detaching Bread)",
+    "From the Mishnaic Hebrew root r-d-h (רדה), describing scraping or detaching baked loaves from the vertical wall of a beehive oven.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-008.htm"
+   ]
+  ],
+  "8a:7:3": [
+   [
+    "Yerushalayim",
+    "Site of the Beis HaMikdash and Great Sanhedrin, where Rabbi Yehudah ben Bava testified a lethal rooster was stoned.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-008.htm"
+   ],
+   [
+    "Shemos 21:28 (Ox That Kills)",
+    "וְכִי־יִגַּח שׁוֹר אֶת־אִישׁ אוֹ אֶת־אִשָּׁה וָמֵת סָקוֹל יִסָּקֵל הַשּׁוֹר וְלֹא יֵאָכֵל אֶת־בְּשָׂרוֹ וּבַעַל הַשּׁוֹר נָקִי׃ — If an ox gore a man or a woman, that they die: then the ox shall be surely stoned, and his flesh shall not be eaten; but the owner of the ox shall be acquitted. (The Torah's law requiring stoning for a lethal ox ('sakol yisakeil hashor') is extended to other lethal animals such as a rooster via a gezeirah shavah of 'shor shor.')",
+    "https://www.sefaria.org/Exodus.21.28",
+    "pasuk"
+   ]
+  ],
+  "8b:16:3": [
+   [
+    "Reshushin (Hard Clods / Pebbles)",
+    "Mishnaic Hebrew term explained by Rashi either via an Old French gloss as small hard pebbles or as compacted clods found in undisturbed, unplowed soil.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-008.htm#amudb"
+   ]
+  ],
+  "8b:17:8": [
+   [
+    "Bereishis 38:24",
+    "וַיְהִי כְּמִשְׁלֹשׁ חֳדָשִׁים וַיֻּגַּד לִיהוּדָה לֵאמֹר זָנְתָה תָּמָר כַּלָּתֶךָ וְגַם הִנֵּה הָרָה לִזְנוּנִים וַיֹּאמֶר יְהוּדָה הוֹצִיאוּהָ וְתִשָּׂרֵף׃ — And it came to pass about three months after, that it was told Yehuda, saying, Tamar thy daughter in law has played the harlot; and also, behold, she is with child by harlotry. And Yehuda said, Bring her out and let her be burnt. ('And it was after about three months...' — cited as a scriptural hint (zecher) that a pregnancy becomes recognizable around three months into gestation.)",
+    "https://www.sefaria.org/Genesis.38.24",
+    "pasuk"
+   ]
+  ],
+  "8b:4:3": [
+   [
+    "Generational Chronology & Balsam Sap",
+    "Niddah 8b resolves the Havdalah attribution via Rabbi Chanina ben Gamliel's ancestors, completes the balsam-sap analysis in Orlah and Sheviis, and opens the Mishnah's definitions of besulah and me'uberes.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-008.htm#amudb"
+   ]
+  ],
+  "8b:1:1": [
+   [
+    "Rabbi Chanina ben Gamliel",
+    "Son of Rabban Gamliel of Yavneh and a generation younger than Rabbi Eliezer ben Hyrcanus, making chronological dependency impossible.",
+    "",
+    "sage"
+   ]
+  ],
+  "8b:20:3": [
+   [
+    "Yeshayahu 26:18",
+    "הָרִינוּ חַלְנוּ כְּמוֹ יָלַדְנוּ רוּחַ יְשׁוּעֹת בַּל־נַעֲשֶׂה אֶרֶץ וּבַל־יִפְּלוּ יֹשְׁבֵי תֵבֵל׃ — We have been with child, we have been in pain, we have as it were brought forth wind; we have not wrought any deliverance in the earth; and the inhabitants of the world have not fallen. ('We have conceived, we have been in labor, as though we had given birth to wind' — cited as a hint linking carrying wind to pregnancy language.)",
+    "https://www.sefaria.org/Isaiah.26.18",
+    "pasuk"
+   ]
+  ],
+  "8b:9:1": [
+   [
+    "Besulah (Virgin of Blood)",
+    "In Mishnaic Hebrew (בתולה), here defined by the Sages specifically as a woman who has never seen menstrual blood (dam niddah), distinct from hymenal status.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-008.htm#amudb"
+   ]
+  ],
+  "9a:10:7": [
+   [
+    "Nafshah (Her Life-Force)",
+    "Hebrew נַפְשָׁהּ ('her soul/life-force'), understood by Rashi in this physiological context to denote menstrual blood.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-009.htm"
+   ]
+  ],
+  "9a:13:10": [
+   [
+    "Iyyov 14:4",
+    "'Who can bring a pure thing out of an impure one? Is it not the One?' — expounded by Rabbi Meir for milk from blood, by Rabbi Yochanan for a person from semen, and by Rabbi Elazar for mei chatas.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-009.htm"
+   ]
+  ],
+  "9a:15:6": [
+   [
+    "Bamidbar 19:21 (Parah Adumah)",
+    "וְהָיְתָה לָּהֶם לְחֻקַּת עוֹלָם וּמַזֵּה מֵי־הַנִּדָּה יְכַבֵּס בְּגָדָיו וְהַנֹּגֵעַ בְּמֵי הַנִּדָּה יִטְמָא עַד־הָעָרֶב׃ — And it shall be a perpetual statute to them, that he that sprinkles the water of sprinkling shall wash his clothes; and he that touches the water of sprinkling shall be unclean until the evening. (The Torah's statute of the Red Heifer waters: 'And the one who sprinkles the waters of purification shall wash his garments,' understood by the Gemara as referring to one who carries a sprinkling measure.)",
+    "https://www.sefaria.org/Numbers.19.21",
+    "pasuk"
+   ]
+  ],
+  "9a:19:1": [
+   [
+    "Koheles 7:23",
+    "כָּל־זֹה נִסִּיתִי בַחָכְמָה אָמַרְתִּי אֶחְכָּמָה וְהִיא רְחוֹקָה מִמֶּנִּי׃ — All this have I proved by wisdom: I said, I will be wise; but it was far from me. ('I said I will become wise, yet it remains far from me' — applied to King Solomon's inability to grasp the supra-rational paradox of the Red Heifer.)",
+    "https://www.sefaria.org/Ecclesiastes.7.23",
+    "pasuk"
+   ]
+  ],
+  "9a:5:4": [
+   [
+    "Pregnancy, Nursing & Red Heifer",
+    "Niddah 9a completes the wind-sac contradiction, examines whether a pregnant woman must check at her fixed cycle (veses), contrasts Rabbi Meir's and Rabbi Yosei's models of nursing mothers, and discusses the paradox of mei chatas.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-009.htm"
+   ]
+  ],
+  "9a:2:1": [
+   [
+    "Rav Pappa",
+    "A fifth-generation Babylonian Amora, colleague of Rav Huna brei d'Rav Yehoshua and disciple of Rava and Abaye, known for heading the academy at Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "9b:10:2": [
+   [
+    "Rebbi (Rabbi Yehudah HaNasi)",
+    "Compiler of the Mishnah and Nasi in Eretz Yisrael (late second century CE), who ruled like Rabbi Eliezer and declared him worthy to be relied upon in pressing need.",
+    "",
+    "sage"
+   ]
+  ],
+  "9b:9:2": [
+   [
+    "She'as HaDechak",
+    "Halachic principle ('time of pressing need') permitting reliance on a minority opinion not explicitly overturned when facing drought, famine, or severe loss.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-009.htm#amudb"
+   ]
+  ],
+  "9b:8:5": [
+   [
+    "Old Age, Onah Length & Haitalo",
+    "Niddah 9b defines the elderly woman (zekeinah), reconciles the 30-day vs. 20-day length of an onah, analyzes repeating three-onah gaps, records the Haitalo precedent and Rebbi's ruling, and opens the young girl's Beraisa.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-009.htm#amudb"
+   ],
+   [
+    "Haitalo",
+    "A proper place name identified by Rashi (in Eretz Yisrael) where a young woman missed three onos and the Sages permitted dayah sha'ah during a pressing need.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-009.htm#amudb"
+   ]
+  ],
+  "9b:2:1": [
+   [
+    "Onah (Standard Interval)",
+    "Hebrew עוֹנָה, denoting a standard menstrual cycle interval — either 30 days (including impurity days) or 20 days (excluding them).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-009.htm#amudb"
+   ]
+  ],
+  "10a:1:3": [
+   [
+    "Rav Gidel",
+    "A second-generation Babylonian Amora and prominent disciple of Rav, famous for transmitting Rav's rulings verbatim.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:1:2": [
+   [
+    "Dayah Shaatah",
+    "The leniency granting certain categories of women (minor, pregnant, nursing, elderly) impurity only from the moment of sighting onward, without retroactive twenty-four-hour tumah for taharos.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-010.htm"
+   ]
+  ],
+  "10a:1:8": [
+   [
+    "Me'eis l'Eis",
+    "Literally 'from time to time'—a full twenty-four-hour retroactive span during which taharos touched by a woman who saw blood become tamei (Temple-era law).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-010.htm"
+   ]
+  ],
+  "10a:4:2": [
+   [
+    "Rebbi (Rabbi Yehudah HaNasi)",
+    "Redactor of the Mishnah and leading Tanna of the fifth generation; he holds that two occurrences suffice to establish a halachic chazakah.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:5:5": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer ben Hurkanos, a leading second-generation Tanna (disciple of Rabban Yochanan ben Zakkai), who grants a mature girl dayah shaatah after a three-onah pause.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:7:1": [
+   [
+    "Kesem (Blood Stain)",
+    "A blood stain found on a garment or bed without a direct sighting of uterine bleeding. Its impurity is a rabbinic decree that depends on whether the woman is established in blood.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-010.htm"
+   ]
+  ],
+  "10a:7:4": [
+   [
+    "Chizkiyah",
+    "First-generation Amora in Eretz Yisrael, son of Rabbi Chiya and a teacher of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "10a:7:5": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan bar Nafcha, the foremost second-generation Amora in Eretz Yisrael and head of the academy in Teveriah.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:17:1": [
+   [
+    "Shmuel",
+    "First-generation Babylonian Amora, colleague and disputant of Rav, and head of the academy in Nehardea.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:1:5": [
+   [
+    "Siraf",
+    "Aramaic/Hebrew term for the fluid or discharge emerging from a hymenal wound—distinct from uterine menstrual blood—which explains away a stain for a newlywed virgin.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-010.htm#amudb"
+   ]
+  ],
+  "10b:1:3": [
+   [
+    "Besulah she'Dameha Tehorin",
+    "A newlywed virgin during the period in which bleeding caused by cohabitation is attributed to the hymenal wound rather than menstruation (Talmudic law; see YD 193).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-010.htm#amudb"
+   ]
+  ],
+  "10b:2:1": [
+   [
+    "Ulla",
+    "A third-generation Amora who traveled frequently between Eretz Yisrael and Bavel, serving as a key conduit for Rabbi Yochanan's teachings.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:2:5": [
+   [
+    "Midras",
+    "A severe category of tumah conveyed by a niddah, zav, or zavah leaning, sitting, or treading on an object meant for lying or sitting (Temple-era law).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-010.htm#amudb"
+   ]
+  ],
+  "10b:4:1": [
+   [
+    "Ravin (and Nachotei Yama)",
+    "A fourth-generation Amora among the 'seafarers' (nachotei yama) who regularly carried halachic traditions from Eretz Yisrael to Babylonia.",
+    "",
+    "sage"
+   ]
+  ],
+  "10b:7:2": [
+   [
+    "Medalefes",
+    "From the root d-l-f (to drip): blood emerging drop after drop rather than in a continuous stream. The Gemara concludes it counts as a single continuous sighting (shofaas).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-010.htm#amudb"
+   ]
+  ],
+  "11a:12:3": [
+   [
+    "Ma'ayan Sasum / Ma'ayan Pasuach",
+    "Literally 'sealed source' vs. 'open source': whether blood appears after clean days (capable of establishing a veses) or while already actively bleeding in niddah days.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-011.htm"
+   ]
+  ],
+  "11a:1:4": [
+   [
+    "Rabbi Meir",
+    "Fourth-generation Tanna, foremost disciple of Rabbi Akiva, whose anonymous rulings form the backbone of the Mishnah.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:2:2": [
+   [
+    "Rav Huna",
+    "Second-generation Babylonian Amora, leading disciple of Rav and head of the academy in Sura.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:2:6": [
+   [
+    "Veses (Fixed Period)",
+    "A predictable pattern of menstrual onset established through repeated occurrences—either by calendar days, by a physical trigger (ones) combined with days, or by intervals.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-011.htm"
+   ]
+  ],
+  "11a:3:3": [
+   [
+    "Ones (External Strain)",
+    "In hilchos niddah, an external physical trigger such as jumping or heavy lifting that brings on bleeding; alone it cannot establish a standard day-only veses.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-011.htm"
+   ]
+  ],
+  "11a:4:7": [
+   [
+    "Rav Ashi",
+    "Sixth-generation Babylonian Amora, head of Sura (Mata Mechasya), and principal redactor of the Babylonian Talmud.",
+    "",
+    "sage"
+   ]
+  ],
+  "11a:7:5": [
+   [
+    "Dam Tohar",
+    "Pure post-partum blood: by Torah law (Vayikra 12:4–5), days 8–40 after a boy and days 15–80 after a girl are pure even if bleeding occurs (not practiced today).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-011.htm"
+   ]
+  ],
+  "11a:13:3": [
+   [
+    "Vayikra 12:4",
+    "וּשְׁלֹשִׁים יוֹם וּשְׁלֹשֶׁת יָמִים תֵּשֵׁב בִּדְמֵי טָהֳרָה בְּכָל־קֹדֶשׁ לֹא־תִגָּע וְאֶל־הַמִּקְדָּשׁ לֹא תָבֹא עַד־מְלֹאת יְמֵי טָהֳרָהּ׃ — And she shall then continue in the blood of her purifying for thirty three days: she shall touch no hallowed thing, nor come in to the sanctuary, until the days of her purifying are fulfilled. (וּשְׁלֹשִׁים יוֹם וּשְׁלֹשֶׁת יָמִים תֵּשֵׁב בִּדְמֵי טָהֳרָה — 'For thirty-three days she shall remain in the blood of purity' (source for the dam tohar period after a male birth).)",
+    "https://www.sefaria.org/Leviticus.12.4",
+    "pasuk"
+   ]
+  ],
+  "11b:11:2": [
+   [
+    "Rav Yehudah",
+    "Rav Yehudah bar Yechezkel, second-generation Babylonian Amora, disciple of Rav and Shmuel, and founder of the academy in Pumbedisa.",
+    "",
+    "sage"
+   ]
+  ],
+  "11b:13:3": [
+   [
+    "Chezkas Taharah",
+    "The legal presumption that a woman who is not known to have seen blood remains tahor for her husband without requiring constant pre-coital examinations.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-011.htm#amudb"
+   ]
+  ],
+  "11b:1:1": [
+   [
+    "Beis Shammai",
+    "The school of Shammai, whose rulings in the Mishnah are generally more stringent than Beis Hillel, though here they hold post-partum blood comes from a single source.",
+    "",
+    "sage"
+   ]
+  ],
+  "11b:1:3": [
+   [
+    "Stam v'Achar Kach Machlokes",
+    "A Talmudic principle of adjudication: when an anonymous Mishnah is followed later by a formal dispute on the same issue, the halachah does not automatically follow the anonymous view.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-011.htm#amudb"
+   ]
+  ],
+  "11b:6:5": [
+   [
+    "Rabbi Yonah",
+    "Fourth-generation Amora in Eretz Yisrael, colleague of Rabbi Yose and a leading voice in the Talmud Yerushalmi.",
+    "",
+    "sage"
+   ]
+  ],
+  "11b:7:1": [
+   [
+    "Rava",
+    "Fourth-generation Babylonian Amora, colleague and disputant of Abaye, and head of the academy in Mechoza.",
+    "",
+    "sage"
+   ]
+  ],
+  "11b:8:2": [
+   [
+    "Shamash",
+    "A Talmudic euphemism for the male organ/act of cohabitation; friction during relations can darken or discolor blood ('shamash acharan').",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-011.htm#amudb"
+   ]
+  ],
+  "12a:11:1": [
+   [
+    "Chamarin (Donkey Drivers)",
+    "Hebrew/Aramaic plural for caravan drivers who transport goods by donkey and are frequently away from home on multi-day journeys.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm"
+   ]
+  ],
+  "12a:13:1": [
+   [
+    "L'Olam b'Sheyesh Lah Veses",
+    "The Gemara's reconciliation limits the Baraisa about returning travelers to a woman with a fixed cycle, where her husband's affectionate solicitation (teviyah) substitutes for a formal check.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm"
+   ]
+  ],
+  "12a:1:1": [
+   [
+    "Rabbi Zeira",
+    "A major third-generation Amora who immigrated from Babylonia to Eretz Yisrael and studied under Rav Yehudah and Rav Huna before becoming a leading disciple of Rabbi Yochanan's academy.",
+    "",
+    "sage"
+   ]
+  ],
+  "12a:10:3": [
+   [
+    "Checking Solely for Her Husband",
+    "A woman who is not engaged in handling Temple-era pure foods (taharos) is exempted by Rabbinic law from routine pre-relations checks; voluntariness is discouraged here because it can breed anxiety.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm"
+   ]
+  ],
+  "12a:3:3": [
+   [
+    "Shiur Veses (Immediate Post-Relations Window)",
+    "The minimal interval right after marital relations during which discovered blood is attributed to the act of intimacy itself rather than to a later onset.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm"
+   ],
+   [
+    "Asham Talui (Suspensive Guilt Offering)",
+    "A Temple-era ram offering brought when someone is uncertain whether they accidentally committed a sin carrying kares (Vayikra 5:17–19); it offers temporary atonement until the doubt is resolved.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm"
+   ]
+  ],
+  "12a:3:4": [
+   [
+    "Mashkof (Lintel / Threshold)",
+    "Literally the doorway lintel, used euphemistically by the Baraisa for the anatomical opening where the shamash (organ) exits and the ed (witness cloth) immediately enters.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm"
+   ]
+  ],
+  "12a:4:1": [
+   [
+    "Kinuach vs. Bedikah",
+    "Kinuach is a quick external wipe performed with a cloth already at hand, whereas bedikah is a full internal examination into the folds and crevices, which requires extra time.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm"
+   ]
+  ],
+  "12a:6:2": [
+   [
+    "Edan shel Tzenuos",
+    "Read either as 'the checking cloth of modest women' (from ed, witness cloth) or, in the Aruch's variant idan, 'the checking time of modest women'.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm"
+   ]
+  ],
+  "12a:7:1": [
+   [
+    "Rava",
+    "A leading fourth-generation Babylonian Amora, colleague and disputant of Abaye, whose academy stood in Mechoza; his rulings generally serve as authoritative halachah in debates with Abaye.",
+    "",
+    "sage"
+   ]
+  ],
+  "12a:9:2": [
+   [
+    "Erah (Awake)",
+    "Hebrew/Aramaic adjective meaning awake and alert, contrasted here with yeshenah (asleep) in defining when a woman with a fixed cycle must check for taharos.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm"
+   ]
+  ],
+  "12b:1:1": [
+   [
+    "Rava and the Returning Scholars (12b)",
+    "Dafyomi background opening amud 12b: Rava refuses to impose a bedikah that makes a wife unappealing to her husband (meganya b'apeih), followed by Rav Kahana's inquiry of leading scholars' households.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm#amudb"
+   ]
+  ],
+  "12b:1:2": [
+   [
+    "Meganya b'Apeih",
+    "Aramaic phrase meaning 'she becomes unappealing/repulsive in his eyes', explaining why imposing an intrusive check right before intimacy undermines marital harmony.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm#amudb"
+   ]
+  ],
+  "12b:2:4": [
+   [
+    "Peiros (Melug Usufruct)",
+    "The produce or income generated by a wife's melug property, which the husband enjoys during marriage in exchange for her ransom obligation; Rabbi Meir frees him from reimbursing consumed produce.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm#amudb"
+   ]
+  ],
+  "12b:2:5": [
+   [
+    "Mezonos (Sustenance)",
+    "A husband's statutory obligation to support his wife, enforced by beis din from his estate even if he travels overseas; forfeited under Rabbi Meir's ruling for a wife lacking a fixed cycle.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm#amudb"
+   ]
+  ],
+  "12b:2:6": [
+   [
+    "Bela'os (Worn-Out Garments)",
+    "Hebrew plural denoting remnants of dowry clothing assessed in the kesubah; normally returned upon divorce, but forfeited under Rabbi Meir's ruling.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm#amudb"
+   ]
+  ],
+  "12b:2:7": [
+   [
+    "Rabbi Meir",
+    "Prominent fourth-generation Tanna, foremost disciple of Rabbi Akiva, whose anonymous rulings form the backbone of the Mishnah.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:3:1": [
+   [
+    "Rabbi Chanina ben Antigonos",
+    "Fourth-generation Tanna known for priestly halachah and balanced rulings; here he permits a woman without a fixed cycle to remain married using two witness cloths.",
+    "",
+    "sage"
+   ]
+  ],
+  "12b:3:3": [
+   [
+    "Hen Ivtuhah, Hen Tiknuhah",
+    "Aphorism meaning 'the very same cloths that disqualify her (if blood is found) are the ones that rectify and permit her (if clean)'.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-012.htm#amudb"
+   ]
+  ],
+  "12b:3:4": [
+   [
+    "Abba Chanan",
+    "A Tanna frequently transmitting teachings in the name of Rabbi Eliezer; his brief exclamation 'Woe to her husband!' receives two competing readings below.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:12:6": [
+   [
+    "Kerus Shafchah",
+    "Halachic term (cf. Devarim 23:2) for a man with a severed or mutilated urinary duct whose stream drops straight downward, rendering him unable to father children.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:14:3": [
+   [
+    "Afar Ticho'ach (Loose Earth)",
+    "Soft, dry soil recommended by Rabbi Eliezer to absorb urine immediately and prevent droplets from splashing onto the legs.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:17:6": [
+   [
+    "Genesis 38:10 (Onan)",
+    "וַיֵּרַע בְּעֵינֵי ה׳ אֲשֶׁר עָשָׂה וַיָּמֶת גַּם אֹתוֹ — 'And what he did was evil in the eyes of Hashem, and He put him to death as well.' Rabbi Yochanan cites this verse regarding Onan's wasted seed.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:18:3": [
+   [
+    "Isaiah 57:5 (Inflaming Among Terebinths)",
+    "הַנֵּחָמִים בָּאֵלִים תַּחַת כָּל עֵץ רַעֲנָן שֹׁחֲטֵי הַיְלָדִים — Read homiletically as sochatei ('who squeeze out'), linking wasted seed to bloodshed.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:18:4": [
+   [
+    "Deuteronomy 12:2 (Under Every Leafy Tree)",
+    "עַל הֶהָרִים הָרָמִים וְעַל הַגְּבָעוֹת וְתַחַת כָּל עֵץ רַעֲנָן — Rav Assi pairs this verse on idolatry with Isaiah 57:5 to emphasize the gravity of wasted seed.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:1:6": [
+   [
+    "Tikatzeitz (Should Be Severed)",
+    "Strong Rabbinic expression condemning a man's hand that checks unnecessarily, debated on 13b as either a literal judicial penalty or a sharp curse and warning.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:20:2": [
+   [
+    "Shaf VeYateiv in Nehardea",
+    "A renowned ancient synagogue in Nehardea (Babylonia), traditionally linked with bricks and earth brought by exiled Judeans from Jerusalem.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:7:6": [
+   [
+    "Boleshes (Raiding Party)",
+    "An armed troop searching and plundering a city; Abaye compares Rav Yehudah's awe on the roof to wartime soldiers who have no composure to pour libation wine.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:24:2": [
+   [
+    "Rav Nachman",
+    "Leading third-generation Babylonian Amora, son-in-law of the Exilarch and head of the court in Nehardea; authoritative in monetary and many practical rulings.",
+    "",
+    "sage"
+   ]
+  ],
+  "13a:2:3": [
+   [
+    "Hargashah (Male Sensation)",
+    "In this sugya, hargashah refers to the physical stimulation and trembling accompanying male emission, distinct from uterine sensation discussed elsewhere in Niddah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:6:1": [
+   [
+    "Matlis (Cloth)",
+    "Mishnaic Hebrew noun for a rag or cloth; Abaye specifies that a man may check himself only with a thick, stiff cloth (matlis avah) that does not warm or stimulate.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:7:3": [
+   [
+    "Terumah (Heave Offering)",
+    "The sacred portion separated from crops for Kohanim, which may be eaten only in a state of ritual purity (Vayikra 22:9); this Temple-era law does not apply in practice today.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm"
+   ]
+  ],
+  "13a:8:2": [
+   [
+    "Rabbi Eliezer (ben Hyrcanus)",
+    "Major second-generation Tanna, senior disciple of Rabban Yochanan ben Zakkai, known for his strict preservation of received traditions.",
+    "",
+    "sage"
+   ]
+  ],
+  "13b:1:1": [
+   [
+    "Corona Boundary and Intentional Arousal (13b)",
+    "Dafyomi background opening amud 13b: above the corona toward the torso is forbidden, followed by Rav's ban on intentional self-arousal and Rabbi Ami's warning on the yetzer hara.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:21:2": [
+   [
+    "Giv'olin of Ezov (Hyssop Stalks)",
+    "The slender stalks of the hyssop plant used to sprinkle mei chatas (purification waters); Rabbi Yehudah compares them to copper because they do not absorb liquid.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:22:3": [
+   [
+    "Exodus 28:42 (Priestly Linen Trousers)",
+    "וַעֲשֵׂה לָהֶם מִכְנְסֵי בָד לְכַסּוֹת בְּשַׂר עֶרְוָה — Cited to challenge Rav Pappa's inference that tight trousers are forbidden; resolved by showing they hung loose.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:23:3": [
+   [
+    "Pemalanya (Broad Apron-Garment)",
+    "Loanword (glossed by Rashi in Hebrew and Old French) describing a loose garment worn by horsemen or modest ascetics, open below and lacking tight recesses.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:2:1": [
+   [
+    "Rav (Abba Arikha)",
+    "Founder of the Sura academy and foremost first-generation Babylonian Amora, colleague and disputant of Shmuel.",
+    "",
+    "sage"
+   ]
+  ],
+  "13b:3:5": [
+   [
+    "Psalms 5:5 (Evil Shall Not Dwell With You)",
+    "כִּי לֹא אֵל חָפֵץ רֶשַׁע אָתָּה לֹא יְגֻרְךָ רָע — Rabbi Ami pairs 'evil' here with Genesis 38:10 to teach that improper thought bars entry to God's inner enclosure.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:4:2": [
+   [
+    "Isaiah 1:15 (Hands Full of Blood)",
+    "יְדֵיכֶם דָּמִים מָלֵאוּ — Rabbi Elazar reads this prophetic rebuke homiletically as condemning improper emission by hand.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:4:5": [
+   [
+    "Exodus 20:13 (You Shall Not Commit Adultery)",
+    "לֹא תִנְאָף — The academy of Rabbi Yishmael extends this prohibition to include acts of improper arousal with the hand or foot.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:5:6": [
+   [
+    "Sapachat (Skin Affliction)",
+    "Biblical Hebrew term from Vayikra 13:2 for a bright scab or skin eruption; Rabbi Chelbo puns on Isaiah 14:1 (v'nisp'chu) to describe the communal strain of improper converts.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:7:4": [
+   [
+    "The Guf (Celestial Treasury of Souls)",
+    "Proper noun in Rabbinic aggadah denoting the heavenly chamber containing all souls destined to be born before Mashiach arrives.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:7:5": [
+   [
+    "Isaiah 57:16 (The Souls I Have Made)",
+    "כִּי רוּחַ מִלְּפָנַי יַעֲטוֹף וּנְשָׁמוֹת אֲנִי עָשִׂיתִי — Rabbi Yosei cites this verse to support his teaching about exhausting the souls in the Guf.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:8:3": [
+   [
+    "Latusa (A Curse)",
+    "Aramaic noun meaning a curse or imprecation, contrasted with dina (a formal judicial penalty enforced by beis din).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-013.htm#amudb"
+   ]
+  ],
+  "13b:9:2": [
+   [
+    "Rabbi Tarfon",
+    "Leading third-generation Tanna associated with Lod, known for sharp legal reasoning and rigorous ethical warnings.",
+    "",
+    "sage"
+   ]
+  ],
+  "14a:13:3": [
+   [
+    "Kufsa",
+    "A small closed box or container used to store clean checking cloths. Storing a cloth in a box leaves room to doubt whether blood was already on it prior to use.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm"
+   ]
+  ],
+  "14a:16:3": [
+   [
+    "Rebbi",
+    "Rabbi Yehudah HaNasi, redactor of the Mishnah and Nasi of the Sanhedrin in the late 2nd century CE.",
+    "",
+    "sage"
+   ]
+  ],
+  "14a:1:1": [
+   [
+    "Rochvei Gemalim",
+    "Camel riders sit on a soft pad over the camel's broad back, causing friction and heating that can trigger an unintentional seminal emission (keri), disqualifying a Kohen from eating terumah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm"
+   ],
+   [
+    "Terumah",
+    "The priestly tithe separated from produce in Eretz Yisrael. It may be eaten only by a Kohen who is ritually pure (tahor). Temple-era terumah laws are not practiced today.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm"
+   ]
+  ],
+  "14a:3:1": [
+   [
+    "Afrakid",
+    "Lying flat on one's back with the face upward (supine). The Gemara restricts this posture for sleep and Keri'as Shema due to concerns of physical arousal and immodesty.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm"
+   ],
+   [
+    "Rabbi Yehoshua ben Levi",
+    "First-generation Amora in Eretz Yisrael (Lod), student of Bar Kappara and prominent aggadist and halachic authority.",
+    "",
+    "sage"
+   ]
+  ],
+  "14a:5:2": [
+   [
+    "Shnei Edim",
+    "Two checking cloths—one for the husband and one for the wife—used after marital relations to verify whether any uterine blood was present.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm"
+   ]
+  ],
+  "14a:6:1": [
+   [
+    "Osyom",
+    "An Aramaic-Greek loanword meaning 'immediately'—specifically, the briefest interval right after marital relations without delay.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm"
+   ]
+  ],
+  "14a:7:5": [
+   [
+    "Rabbi Akiva",
+    "Foremost Tanna of the third generation (early 2nd century CE), who holds consistently that retroactive me'es le'es renders the husband impure as a boel niddah.",
+    "",
+    "sage"
+   ]
+  ],
+  "14a:9:1": [
+   [
+    "Ma'acholes",
+    "A louse. Because crushed louse blood does not convey niddah impurity, the Gemara investigates why post-coital blood on a cloth is not attributed to a louse.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm"
+   ]
+  ],
+  "14b:10:1": [
+   [
+    "Rabbi Meir",
+    "Leading Tanna of the fourth generation and student of Rabbi Akiva; anonymous Mishnayos generally reflect his view.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:14:3": [
+   [
+    "Veses / Mashkof",
+    "The 'threshold' analogy compares the exit of the organ and entry of the checking cloth to define the instantaneous window for definite chatas liability.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm#amudb"
+   ]
+  ],
+  "14b:14:2": [
+   [
+    "Asham Talui",
+    "Guilt-offering of doubt brought in Temple times when unsure whether one transgressed a kares-level prohibition unintentionally (Vayikra 5:17–19). No practical offering applies today.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm#amudb"
+   ]
+  ],
+  "14b:17:1": [
+   [
+    "Chatichah Mishtei Chatichos",
+    "The classic 'one piece out of two pieces' requirement for an asham talui—one forbidden piece and one permitted piece—derived from the plural vocalization 'mitzvos' (Vayikra 5:17).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm#amudb"
+   ]
+  ],
+  "14b:1:1": [
+   [
+    "K'gris Ve'od",
+    "The size of a split bean (gris) plus a slight surplus—the minimum size required for a bloodstain (ketem) to convey rabbinic impurity, designed to exclude louse blood.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-014.htm#amudb"
+   ]
+  ],
+  "14b:13:1": [
+   [
+    "Rav Ashi",
+    "Sixth-generation Babylonian Amora, head of the Sura academy (at Mata Mechasia) and chief compiler of the Talmud Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "14b:4:1": [
+   [
+    "Rabbi Yishmael bar Yose",
+    "Tanna of the fifth generation, son of Rabbi Yose ben Chalafta and a close colleague of Rebbi.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:14:2": [
+   [
+    "Shor Shachut Lefanecha",
+    "A Talmudic idiom meaning 'a slaughtered ox lies before you'—concrete, tangible evidence of a stain right in front of you, unlike a purely precautionary fence.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-015.htm"
+   ]
+  ],
+  "15a:16:2": [
+   [
+    "Chezkas Taharah",
+    "The baseline legal presumption that a woman remains in her prior state of ritual purity for her husband without needing an internal examination before every act of relations.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-015.htm"
+   ]
+  ],
+  "15a:19:1": [
+   [
+    "Rav Huna",
+    "Second-generation Babylonian Amora, leading student of Rav and head of the academy at Sura for forty years.",
+    "",
+    "sage"
+   ]
+  ],
+  "15a:2:2": [
+   [
+    "Yavneh",
+    "Coastal city in Judea where Rabban Yochanan ben Zakai re-established the Sanhedrin and academy after the destruction of the Second Temple in 70 CE.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-015.htm"
+   ]
+  ],
+  "15a:4:9": [
+   [
+    "Ketores",
+    "The sacred incense burned daily on the Golden Altar inside the Heichal (Sanctuary) by a ritually pure Kohen—a Temple-era service not practiced today.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-015.htm"
+   ]
+  ],
+  "15a:9:1": [
+   [
+    "Shammai",
+    "Leading sage of the final zug (pair), founder of Beis Shammai, who holds dayah sha'atah—women become impure only from the moment of sighting.",
+    "",
+    "sage"
+   ]
+  ],
+  "15b:11:3": [
+   [
+    "Rimon",
+    "A town in Judea/Eretz Yisrael where the incident of the olive-harvester's maidservant and the miscarried fetus took place.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-015.htm#amudb"
+   ]
+  ],
+  "15b:12:3": [
+   [
+    "Chuldah u'Bardelas",
+    "Weasels and martens—small predatory animals common around pits and cisterns that might drag away a discarded fetus.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-015.htm#amudb"
+   ]
+  ],
+  "15b:1:2": [
+   [
+    "Veses L'yamim u'L'kefitzos",
+    "A hybrid menstrual cycle triggered jointly by a calendar interval and a physical exertion (such as jumping). Because the physical act is uncertain, Rav Huna permits her without checking.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-015.htm#amudb"
+   ]
+  ],
+  "15b:5:3": [
+   [
+    "B'ziza",
+    "An Aramaic term defined by Rashi as bashful or modest—referring to a young woman hesitant to go to the mikveh on her own initiative.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-015.htm#amudb"
+   ]
+  ],
+  "15b:7:4": [
+   [
+    "Ein Safeik Motzi Midei Vadai",
+    "A foundational Talmudic principle: a mere doubt (safeik) cannot displace or overturn an established legal certainty (vadai).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-015.htm#amudb"
+   ]
+  ],
+  "15b:8:3": [
+   [
+    "Chaver",
+    "A scholar who strictly observes all laws of tithes (ma'asros) and ritual purity (taharah), creating a legal presumption that produce left in his storeroom is tithed.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-015.htm#amudb"
+   ]
+  ],
+  "16a:12:2": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer ben Hyrkanos, prominent second-generation Tanna known for preserving earlier traditions and debating Rabbi Yehoshua.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:14:1": [
+   [
+    "Abaye",
+    "Fourth-generation Babylonian Amora, head of the academy at Pumbedita and chief disputant of Rava.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:14:3": [
+   [
+    "Machavei (hiding place)",
+    "From the Hebrew root ח-ב-א (to hide). Here it refers to a woman concealing herself from bandits or searching troops, whose acute fear (charadah) is assumed to suppress the onset of menstruation.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-016.htm"
+   ]
+  ],
+  "16a:18:3": [
+   [
+    "Makor mekomo tamei",
+    "A halachic principle meaning 'the place of the uterus is impure': any blood exiting via the uterus contracts impurity simply from its location, even if it originated from an internal wound rather than normal menstruation.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-016.htm"
+   ]
+  ],
+  "16a:1:1": [
+   [
+    "K'min nefel (something resembling a fetus)",
+    "When a woman casts an uncertain object into a pit, treating it as merely resembling a miscarried fetus turns the Kohen's status into a double doubt (whether it was a true fetus and whether it remained there), keeping him pure from corpse impurity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-016.htm"
+   ]
+  ],
+  "16a:5:2": [
+   [
+    "Vesasos d'Oraisa or d'Rabbanan",
+    "A veses is a woman's established menstrual cycle pattern. The Gemara investigates whether the legal presumption that menstruation occurs at its fixed time carries biblical weight (rendering her automatically impure if she skips her check) or only rabbinic weight.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-016.htm"
+   ]
+  ],
+  "16a:6:2": [
+   [
+    "Rav Huna",
+    "Second-generation Babylonian Amora, senior disciple of Rav and head of the Sura academy after him; frequently transmits Rav's rulings.",
+    "",
+    "sage"
+   ]
+  ],
+  "16a:8:7": [
+   [
+    "Orach bizmano ba",
+    "Literally 'a traveler arrives at its appointed time.' A Talmudic idiom expressing Shmuel's presumption that a woman's menstrual flow arrives on schedule at her fixed period even without a direct sighting.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-016.htm"
+   ]
+  ],
+  "16b:11:2": [
+   [
+    "Job 3:3",
+    "\"יֹאבַד יוֹם אִוָּלֶד בּוֹ וְהַלַּיְלָה אָמַר הוֹרָה גָבֶר\" — Perish the day on which I was born, and the night that said: A man has been conceived. Cited to link conception specifically to night.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-016.htm#amudb"
+   ]
+  ],
+  "16b:11:4": [
+   [
+    "Proverbs 19:16",
+    "\"בּוֹזֵה דְרָכָיו יָמוּת\" — One who despises his ways shall die. Reish Lakish derives from this that daytime relations risk causing revulsion and diminishing marital affection.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-016.htm#amudb"
+   ]
+  ],
+  "16b:13:5": [
+   [
+    "Devarim 10:12",
+    "וְעַתָּה יִשְׂרָאֵל מָה יְהוָה אֱלֹהֶיךָ שֹׁאֵל מֵעִמָּךְ כִּי אִם־לְיִרְאָה אֶת־יְהוָה אֱלֹהֶיךָ לָלֶכֶת בְּכָל־דְּרָכָיו וּלְאַהֲבָה אֹתוֹ וְלַעֲבֹד אֶת־יְהוָה אֱלֹהֶיךָ בְּכָל־לְבָבְךָ וּבְכָל־נַפְשֶׁךָ׃ — And now, Yisra᾽el, what does the Lord thy God require of thee, but to fear the Lord thy God, to walk in all his ways, and to love him, and to serve the Lord thy God with all thy heart and with all thy soul, (\"וְעַתָּה יִשְׂרָאֵל מָה ה' אֱלֹהֶיךָ שֹׁאֵל מֵעִמָּךְ כִּי אִם לְיִרְאָה\" — And now, Israel, what does God ask of you, except to fear Him. Proof that fear of Heaven alone rests on human free choice.)",
+    "https://www.sefaria.org/Deuteronomy.10.12",
+    "pasuk"
+   ]
+  ],
+  "16b:7:2": [
+   [
+    "Edim (testing cloths)",
+    "Small, soft white cloths used to check for traces of blood before and after marital relations. In Temple times they protected both marital purity and taharos (consecrated foods).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-016.htm#amudb"
+   ]
+  ],
+  "16b:3:2": [
+   [
+    "Ad she'harok b'toch ha'peh",
+    "A Talmudic euphemism ('while the spittle is still in the mouth') denoting blood or moisture still inside the vaginal canal, used by Beis Hillel in their reductio against Beis Shammai.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-016.htm#amudb"
+   ]
+  ],
+  "16b:6:2": [
+   [
+    "Ba'al nefesh",
+    "Literally 'a master of one's soul'—a conscientious, pious individual who voluntarily adopts stringencies beyond baseline halachic obligation.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-016.htm#amudb"
+   ]
+  ],
+  "16b:6:3": [
+   [
+    "Rava",
+    "Fourth-generation Babylonian Amora, head of the academy at Mechoza and chief disputant of Abaye.",
+    "",
+    "sage"
+   ]
+  ],
+  "17a:11:4": [
+   [
+    "Vayikra 19:18",
+    "לֹא־תִקֹּם וְלֹא־תִטֹּר אֶת־בְּנֵי עַמֶּךָ וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ אֲנִי יְהוָה׃ — Thou shalt not avenge, nor bear any grudge against the children of thy people, but thou shalt love thy neighbour as thyself: I am the Lord. (\"וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ\" — And you shall love your neighbor as yourself. Cited by Rav Chisda as a basis for safeguarding mutual dignity and affection in marital life.)",
+    "https://www.sefaria.org/Leviticus.19.18",
+    "pasuk"
+   ]
+  ],
+  "17a:15:2": [
+   [
+    "Monbaz ha'Melech",
+    "King Monbaz II of Adiabene (1st century CE), a royal convert to Judaism renowned for his generosity and scrupulous observance of Torah and purity laws.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-017.htm"
+   ]
+  ],
+  "17a:6:6": [
+   [
+    "Pakolin (soft white lint/cotton)",
+    "Mishnaic and Talmudic term for soft, clean white cotton or flax fluff ideal for detecting even minute traces of blood during a bedikah examination.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-017.htm"
+   ]
+  ],
+  "17a:17:8": [
+   [
+    "Eretz Yisrael",
+    "Rav recalls hearing vendors in the Land of Israel ('there') hawking pakolin on Friday afternoons ahead of Shabbas night.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-017.htm"
+   ]
+  ],
+  "17a:2:2": [
+   [
+    "Bereishis 22:5",
+    "וַיֹּאמֶר אַבְרָהָם אֶל־נְעָרָיו שְׁבוּ־לָכֶם פֹּה עִם־הַחֲמוֹר וַאֲנִי וְהַנַּעַר נֵלְכָה עַד־כֹּה וְנִשְׁתַּחֲוֶה וְנָשׁוּבָה אֲלֵיכֶם׃ — And Avraham said to his young men, stay here with the ass; and I and the lad will go yonder and prostrate ourselves, and come again to you. (\"שְׁבוּ לָכֶם פֹּה עִם הַחֲמוֹר\" — Stay here with the donkey. Avraham's instruction to his attendants, distorted by immodest households to treat servants as lacking human sensitivity.)",
+    "https://www.sefaria.org/Genesis.22.5",
+    "pasuk"
+   ]
+  ],
+  "17a:4:1": [
+   [
+    "Rabbi Shimon bar Yochai",
+    "Prominent fourth-generation Tanna, senior disciple of Rabbi Akiva, frequently cited in halachah and aggadah.",
+    "",
+    "sage"
+   ]
+  ],
+  "17a:5:2": [
+   [
+    "Silta (basket)",
+    "Aramaic noun (סִילְּתָא) meaning a woven basket (Hebrew: sal). Even sealing peeled garlic, onions, or eggs inside a basket overnight does not remove the concern noted by the Gemara.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-017.htm"
+   ]
+  ],
+  "17a:8:5": [
+   [
+    "Genusterei (scissors)",
+    "Rare Talmudic loanword (גְּנוּסְטְרֵי) translated by Rashi as scissors (misparayim), used for trimming nails.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-017.htm"
+   ]
+  ],
+  "17b:10:1": [
+   [
+    "Rabbi Chiya",
+    "Prominent late-Tannaitic / early-Amoraic sage (Rabbi Chiya the Great), disciple of Rabbi Yehudah HaNasi and compiler of authoritative Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "17b:10:6": [
+   [
+    "Rav Katina",
+    "Second-generation Babylonian Amora who frequently transmits rulings of Rav and Shmuel and debates the status of doubtful impurity here.",
+    "",
+    "sage"
+   ]
+  ],
+  "17b:2:4": [
+   [
+    "Cheder, Prozdor, and Aliyah",
+    "The Sages' three-room anatomical metaphor: the cheder (inner chamber / uterus / makor), the prozdor (corridor / vaginal canal), and the aliyah (upper chamber / urinary tract). Only blood originating from the cheder causes niddah impurity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-017.htm#amudb"
+   ],
+   [
+    "Prozdor (corridor / vestibule)",
+    "Loanword from Greek prothyron (front vestibule/anteroom). Tosafos offers a compound etymology connecting it to an antechamber standing before the main room.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-017.htm#amudb"
+   ]
+  ],
+  "17b:4:10": [
+   [
+    "Lul (duct / aperture)",
+    "In Talmudic architecture, a small trapdoor or opening between an upper story and the room below. Here it models the opening where upper-chamber blood meets the corridor, splitting it into inner and outer zones.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-017.htm#amudb"
+   ]
+  ],
+  "17b:8:7": [
+   [
+    "Izdakra (leaned backward)",
+    "Aramaic verb (אִזְדְּקַרָה) meaning to tilt backward or lie supine, raised by Abaye as the symmetrical counterpart to bending forward when analyzing how blood could move inside the corridor.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-017.htm#amudb"
+   ]
+  ],
+  "18a:10:7": [
+   [
+    "Kavu'a vs. Kol d'Parish",
+    "From Devarim 19:11 ('ve'arav lo'), a doubt arising in a fixed location (kavu'a) is treated as a 50-50 split even against a majority; once an item separates from its fixed place, we follow the majority (kol d'parish me-ruba parish).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-018.htm"
+   ]
+  ],
+  "18a:1:2": [
+   [
+    "Rav Katina",
+    "Second-generation Babylonian Amora and disciple of Rav, known for succinct halachic rulings in family purity and sacrifices.",
+    "",
+    "sage"
+   ]
+  ],
+  "18a:4:1": [
+   [
+    "The Lul & Prozdor Boundaries",
+    "In the anatomical model of our sugya, the opening (lul) divides the vestibule (prozdor) into an inner zone closer to the uterus and an outer zone. Rav Huna assigns definite impurity inward of the lul and doubtful impurity outward.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-018.htm"
+   ]
+  ],
+  "18a:6:1": [
+   [
+    "Rabbi Yochanan",
+    "Leading second-generation Amora in the Land of Israel, head of the Tiberias yeshivah, whose principled rulings form the backbone of both the Bavli and Yerushalmi.",
+    "",
+    "sage"
+   ]
+  ],
+  "18a:6:6": [
+   [
+    "Shilya (Afterbirth)",
+    "The amniotic sac and placenta that accompany a fetus. Although the shilya itself does not convey corpse impurity, its presence in a house establishes legal certainty that a fetus was present, defiling the house via tent overshadowing (ohel).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-018.htm"
+   ]
+  ],
+  "18b:13:4": [
+   [
+    "Chatichah (Unformed Tissue)",
+    "Unlike the articulated limb on 18a, a chatichah here is a shapeless mass of tissue without human anatomical contour. It does not trigger childbirth impurity; its status depends on whether it contains impure blood.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-018.htm#amudb"
+   ]
+  ],
+  "18b:1:3": [
+   [
+    "Doubtful Bird Sin-Offering",
+    "Ordinarily, a bird sin-offering (chatas ha'of) brought out of doubt may not be eaten because melikah (pinching the neck) renders a non-sacred bird forbidden neveilah. Rabbi Yehoshua ben Levi permits eating it here because the majority of women deliver viable fetuses.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-018.htm#amudb"
+   ]
+  ],
+  "18b:4:2": [
+   [
+    "Rabbi Yose bar Rabbi Chanina",
+    "Second-generation Amora of the Land of Israel, student of Rabbi Yochanan and frequent halachic counterpart in Caesarea and Tiberias.",
+    "",
+    "sage"
+   ]
+  ],
+  "18b:9:6": [
+   [
+    "Letapeach (Handling/Patting)",
+    "Rabbinic Hebrew verb meaning to pat, handle, or rummage. Rashi applies it to toddlers rummaging in sheratzim; Rabbeinu Tam in Tosafos reads it as patting the dough itself.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-018.htm#amudb"
+   ]
+  ],
+  "19a:19:2": [
+   [
+    "Vayikra 20:18 & 12:7 — Dameiha",
+    "וְאִישׁ אֲשֶׁר־יִשְׁכַּב אֶת־אִשָּׁה דָּוָה וְגִלָּה אֶת־עֶרְוָתָהּ אֶת־מְקֹרָהּ הֶעֱרָה וְהִיא גִּלְּתָה אֶת־מְקוֹר דָּמֶיהָ וְנִכְרְתוּ שְׁנֵיהֶם מִקֶּרֶב עַמָּם׃ וְהִקְרִיבוֹ לִפְנֵי יְהוָה וְכִפֶּר עָלֶיהָ וְטָהֲרָה מִמְּקֹר דָּמֶיהָ זֹאת תּוֹרַת הַיֹּלֶדֶת לַזָּכָר אוֹ לַנְּקֵבָה׃ — And if a man shall lie with a woman during her menstrual sickness, and shall uncover her nakedness; he has made naked her fountain, and she has uncovered the fountain of her blood: and both of them shall be cut off from among their people. who shall offer it before the Lord, and make atonement for her; and she shall be cleansed from the issue of her blood. This is the Tora for her that has born a male or a female. (The Torah twice uses the plural 'dameiha' (her bloods), teaching four distinct impure shades of red blood; black is counted within these four as red blood that darkened upon detachment.)",
+    "https://www.sefaria.org/Leviticus.20.18",
+    "pasuk"
+   ]
+  ],
+  "19a:2:7": [
+   [
+    "Five Impure Blood Shades",
+    "The Mishnah establishes five objective color benchmarks for impure uterine blood: red, black (cheret), saffron (keren karkom), earthy water (Beit Kerem), and diluted Sharon wine (two parts water to one part wine). Non-standard hues are pure.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-019.htm"
+   ]
+  ],
+  "19a:5:2": [
+   [
+    "Beit Kerem",
+    "A valley in the Land of Israel famed for its distinctly reddish soil, used by the Mishnah to establish an objective color standard for earthy water (meimei adamah).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-019.htm"
+   ]
+  ],
+  "19a:5:7": [
+   [
+    "Sharon",
+    "The coastal plain region of the Land of Israel known for its strong red wine; two parts water to one part Sharon wine sets the Mishnah's benchmark for mazug.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-019.htm"
+   ]
+  ],
+  "19a:7:3": [
+   [
+    "Devarim 17:8 — Bein Dam l'Dam",
+    "כִּי יִפָּלֵא מִמְּךָ דָבָר לַמִּשְׁפָּט בֵּין־דָּם לְדָם בֵּין־דִּין לְדִין וּבֵין נֶגַע לָנֶגַע דִּבְרֵי רִיבֹת בִּשְׁעָרֶיךָ וְקַמְתָּ וְעָלִיתָ אֶל־הַמָּקוֹם אֲשֶׁר יִבְחַר יְהוָה אֱלֹהֶיךָ בּוֹ׃ — If there arise a matter too hard for thee in judgment, between blood and blood, between plea and plea, and between plague and plague, matters of controversy within thy gates: then shalt thou arise, and go up to the place which the Lord thy God shall choose; (Instructs the High Court to judge 'between blood and blood'—the scriptural anchor from which Rabbi Oshaya derives that pure uterine blood exists alongside impure blood.)",
+    "https://www.sefaria.org/Deuteronomy.17.8",
+    "pasuk"
+   ]
+  ],
+  "19b:11:3": [
+   [
+    "Shir HaShirim 4:13 — Shelachayich",
+    "שְׁלָחַיִךְ פַּרְדֵּס רִמּוֹנִים עִם פְּרִי מְגָדִים כְּפָרִים עִם־נְרָדִים׃ — Thy shoots are an orchard of pomegranates, with pleasant fruits, henna and nard. ('Your shoots are an orchard of pomegranates.' Rabbi Meir attempts to link 'shelachayich' with 'sholeach mayim' (Iyov 5:10) to establish a gezeirah shavah for hechsher zeraim.)",
+    "https://www.sefaria.org/Song_of_Songs.4.13",
+    "pasuk"
+   ]
+  ],
+  "19b:11:5": [
+   [
+    "Iyov 5:10 — Sholeach Mayim",
+    "הַנֹּתֵן מָטָר עַל־פְּנֵי־אָרֶץ וְשֹׁלֵחַ מַיִם עַל־פְּנֵי חוּצוֹת׃ — who gives rain upon the earth, and sends water upon the fields: ('Who sends forth water upon the streets.' Proposed as the matching verse in Rabbi Meir's gezeirah shavah, rejected because a gezeirah shavah requires an unbroken tradition from Sinai.)",
+    "https://www.sefaria.org/Job.5.10",
+    "pasuk"
+   ]
+  ],
+  "19b:16:1": [
+   [
+    "Ulla",
+    "Prominent third-generation Amora from the Land of Israel who traveled frequently between Israel and Babylonia, transmitting rulings of Rabbi Yochanan and Reish Lakish.",
+    "",
+    "sage"
+   ]
+  ],
+  "19b:18:1": [
+   [
+    "Ammi Vardinah",
+    "Amora of the Land of Israel who transmitted Rabbi Abbahu's teaching. Rashi explains 'Vardinah' as either 'handsome like a rose' or a native of the town of Vardina.",
+    "",
+    "sage"
+   ]
+  ],
+  "19b:1:1": [
+   [
+    "Litlot (Suspending Terumah)",
+    "When a status is neither definitively pure nor definitively impure, consecrated terumah touched by that person is held in suspense—neither eaten by a kohen nor burned—until a definitive ruling or expiration resolves it.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-019.htm#amudb"
+   ]
+  ],
+  "20a:17:1": [
+   [
+    "Keren Karkom",
+    "Literally 'horn of saffron'—the fresh, moist petals of the crocus flower, specifically the middle petal of the middle tier, used as the Mishnah's third impure blood-color benchmark.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm"
+   ]
+  ],
+  "20a:1:1": [
+   [
+    "Kilor",
+    "A reddish medicinal eye salve or plaster mentioned in the Mishnah and Gemara. Because of its reddish tint, handling it could serve as a non-uterine explanation (teliyah) for a stain.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm"
+   ],
+   [
+    "kilor (קִילוֹר)",
+    "From Greek kollyrion, a soothing eye salve or medicinal plaster prepared with reddish mineral pigments.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm"
+   ]
+  ],
+  "20a:22:4": [
+   [
+    "Bik'as Beis Kerem",
+    "The Valley of Beis Kerem, a fertile region in Eretz Yisrael prized for its rich, reddish soil used to prepare the meimei adamah color benchmark.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm"
+   ]
+  ],
+  "20a:26:3": [
+   [
+    "Gargishta",
+    "A type of reddish clay/soil. Rabbi Chanina would cleave open a dry clod and inspect blood against its fresh interior without dissolving it in water.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm"
+   ]
+  ],
+  "20a:3:1": [
+   [
+    "Amemar",
+    "A leading fifth-generation Babylonian Amora and head of the Nehardea academy, a close colleague of Mar Zutra and Rav Ashi.",
+    "",
+    "sage"
+   ]
+  ],
+  "20a:4:1": [
+   [
+    "Cheret",
+    "Deep black sediment blended specifically into ink (dyo). The Mishnah specifies cheret rather than plain ink to indicate intense, concentrated blackness rather than pale upper liquid.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm"
+   ]
+  ],
+  "20a:7:3": [
+   [
+    "Pumbedisa",
+    "A major Babylonian Torah center situated on the Euphrates near the canal of Pumbedisa, home to the celebrated academy led by Rav Yehudah, Rabbah, Abaye, and later Amoraim.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm"
+   ]
+  ],
+  "20b:22:7": [
+   [
+    "Mefachach",
+    "Gradually fading or losing saturation over time. The continued fading of a stain proved to Rabbi that it had originally been a deeper, impure shade.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm#amudb"
+   ]
+  ],
+  "20b:2:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan bar Nappacha, the foremost second-generation Amora in Eretz Yisrael and head of the academy in Tiberias.",
+    "",
+    "sage"
+   ]
+  ],
+  "20b:6:5": [
+   [
+    "Dam Chimud",
+    "Blood of desire—uterine bleeding triggered by intense marital longing (for example, while a husband is away on a journey). Rabbi Elazar identified it by scent.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm#amudb"
+   ]
+  ],
+  "20b:6:8": [
+   [
+    "Tehillim 25:14",
+    "סוֹד יְהוָה לִירֵאָיו וּבְרִיתוֹ לְהוֹדִיעָם׃ — The counsel of the Lord is with them that fear him; and he will reveal to them his covenant. (סוֹד ה׳ לִירֵאָיו — 'The secret of Hashem is to those who fear Him.' Rabbi Ammi applied this verse to Rabbi Elazar's extraordinary discernment.)",
+    "https://www.sefaria.org/Psalms.25.14",
+    "pasuk"
+   ]
+  ],
+  "20b:7:1": [
+   [
+    "Ifra Hormiz",
+    "The mother of the Sassanian Persian King Shapur II, known in the Bavli for respecting Torah scholars and testing their wisdom.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm#amudb"
+   ]
+  ],
+  "20b:8:4": [
+   [
+    "Kalmei",
+    "Aramaic for 'lice,' matching Targum Onkelos's rendering of Hebrew kinim (Exodus 8:12). Rava inadvertently sent a fine-toothed lice-killing comb (serikusa).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-020.htm#amudb"
+   ]
+  ],
+  "21a:12:2": [
+   [
+    "Nehardea",
+    "One of the oldest and most prominent Babylonian Torah academies, situated on the Euphrates and closely associated with Shmuel and Rav Hoshaya.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-021.htm"
+   ]
+  ],
+  "21a:2:3": [
+   [
+    "Kos Teveryah Pashut",
+    "A plain glass cup manufactured in Tiberias, made from half the usual weight of glass per volume so its thin walls allowed accurate visual inspection of wine hues.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-021.htm"
+   ]
+  ],
+  "21a:3:1": [
+   [
+    "Chatichah",
+    "An unformed piece of tissue expelled by a woman. Because it lacks human form, it does not trigger childbirth impurity; the Tannaim debate when it causes niddah impurity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-021.htm"
+   ]
+  ],
+  "21a:5:4": [
+   [
+    "Yavchushin",
+    "Tiny gnats or mosquitoes. In the Mishnah, specks resembling red yavchushin are soaked in water: dissolving proves they are coagulated blood.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-021.htm"
+   ]
+  ],
+  "21a:8:3": [
+   [
+    "Rabbi Meir",
+    "A premier fourth-generation Tanna, foremost disciple of Rabbi Akiva, whose anonymous rulings form the backbone of the Mishnah.",
+    "",
+    "sage"
+   ]
+  ],
+  "21b:10:3": [
+   [
+    "Sumchos",
+    "Sumchos ben Yosef, a prominent disciple of Rabbi Meir known for his mastery of logical analysis and his dictum on dividing property of uncertain ownership.",
+    "",
+    "sage"
+   ]
+  ],
+  "21b:14:6": [
+   [
+    "Chadyav",
+    "Adiabene, a historic region in northern Mesopotamia whose scholars maintained active ties with the Babylonian and Galilean academies.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-021.htm#amudb"
+   ]
+  ],
+  "21b:16:2": [
+   [
+    "Shfoferes",
+    "A hollow reed or tube inserted into the body. Because blood passing entirely inside it never touches her flesh, Abaye states all Tannaim agree she remains pure.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-021.htm#amudb"
+   ]
+  ],
+  "21b:16:3": [
+   [
+    "Vayikra 15:19",
+    "וְאִשָּׁה כִּי־תִהְיֶה זָבָה דָּם יִהְיֶה זֹבָהּ בִּבְשָׂרָהּ שִׁבְעַת יָמִים תִּהְיֶה בְנִדָּתָהּ וְכָל־הַנֹּגֵעַ בָּהּ יִטְמָא עַד־הָעָרֶב׃ — And if a woman have an issue, and her issue in her flesh be blood, she shall be seven days in her menstrual separation: and whoever touches her shall be unclean until evening. (דָּם יִהְיֶה זֹבָהּ בִּבְשָׂרָהּ — 'her discharge in her flesh shall be blood.' The word 'bivsarah' grounds both internal impurity and the exclusion of a hollow tube.)",
+    "https://www.sefaria.org/Leviticus.15.19",
+    "pasuk"
+   ]
+  ],
+  "21b:1:2": [
+   [
+    "Chatas Ha'of",
+    "A bird sin-offering brought in the Temple era for childbirth or major zivah. When a woman's obligation is in doubt, the offering is brought conditionally and may not be eaten by the kohanim.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-021.htm#amudb"
+   ]
+  ],
+  "21b:22:4": [
+   [
+    "Pali Paluyei",
+    "Aramaic for 'fissured with cracks'—a tissue piece whose surface is split open, exposing internal blood so that it contacts the vaginal walls.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-021.htm#amudb"
+   ]
+  ],
+  "22a:12:3": [
+   [
+    "Vayikra 15:25",
+    "וְאִשָּׁה כִּי־יָזוּב זוֹב דָּמָהּ יָמִים רַבִּים בְּלֹא עֶת־נִדָּתָהּ אוֹ כִי־תָזוּב עַל־נִדָּתָהּ כָּל־יְמֵי זוֹב טֻמְאָתָהּ כִּימֵי נִדָּתָהּ תִּהְיֶה טְמֵאָה הִוא׃ — And if a woman have an issue of her blood many days not in the time of her menstruation, or if it run beyond the time of her menstruation; all the days of the issue of her uncleanness shall be as the days of her menstruation: she shall be unclean. (וְאִשָּׁה כִּי יָזוּב זוֹב דָּמָהּ — 'And a woman when a flow of her blood flows'; the verse raising whether uterine blood must exit as a liquid flow.)",
+    "https://www.sefaria.org/Leviticus.15.25",
+    "pasuk"
+   ]
+  ],
+  "22a:1:2": [
+   [
+    "Chatichah (Piece of Tissue)",
+    "In Perek HaMapeles Chatichah, this refers to a discharged lump of flesh or congealed tissue whose interior may contain blood, testing the Biblical phrase 'in her flesh' (Vayikra 15:19).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-022.htm"
+   ]
+  ],
+  "22a:3:1": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer ben Hurcanus, a leading second-generation Tanna and colleague of Rabbi Yehoshua; known for preserving early traditions.",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:4:1": [
+   [
+    "Rabbah",
+    "Rabbah bar Nachmani, a major third-generation Babylonian Amora and head of the academy at Pumbedisa, celebrated for his sharp analytical method (oker harim).",
+    "",
+    "sage"
+   ]
+  ],
+  "22a:4:3": [
+   [
+    "Vayikra 15:16",
+    "וְאִישׁ כִּי־תֵצֵא מִמֶּנּוּ שִׁכְבַת־זָרַע וְרָחַץ בַּמַּיִם אֶת־כָּל־בְּשָׂרוֹ וְטָמֵא עַד־הָעָרֶב׃ — And if the semen goes out from a man, then he shall bathe all his flesh in water, and be unclean until evening. (וְאִישׁ כִּי תֵצֵא מִמֶּנּוּ שִׁכְבַת זָרַע — 'And a man from whom semen goes out'; the source verse for keri impurity and the exegetical hinge of 'from him' (mimenu).)",
+    "https://www.sefaria.org/Leviticus.15.16",
+    "pasuk"
+   ]
+  ],
+  "22a:5:4": [
+   [
+    "Chasimas Pi Ha'amah",
+    "Literally 'sealing the opening of the organ,' the minimum volume of semen discussed by Rav Huna for rendering a ba'al keri impure.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-022.htm"
+   ]
+  ],
+  "22a:7:3": [
+   [
+    "Vayikra 15:32",
+    "זֹאת תּוֹרַת הַזָּב וַאֲשֶׁר תֵּצֵא מִמֶּנּוּ שִׁכְבַת־זֶרַע לְטָמְאָה־בָהּ׃ — This is the Tora of him that has an issue, and of him whose semen goes from him, and he is defiled with it; (זֹאת תּוֹרַת הַזָּב וַאֲשֶׁר תֵּצֵא מִמֶּנּוּ שִׁכְבַת זָרַע — 'This is the law of the zav and of him from whom semen goes out'; the hekesh linking semen to a zav's clean-day forfeiture.)",
+    "https://www.sefaria.org/Leviticus.15.32",
+    "pasuk"
+   ]
+  ],
+  "22a:8:3": [
+   [
+    "Tzichtzuchei Zivah",
+    "Minute residual traces of zivah discharge mixed with a zav's seminal emission, explaining why his emission forfeits one clean day even though pure semen does not.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-022.htm"
+   ]
+  ],
+  "22b:14:5": [
+   [
+    "Bereishis 1:21",
+    "וַיִּבְרָא אֱלֹהִים אֶת־הַתַּנִּינִם הַגְּדֹלִים וְאֵת כָּל־נֶפֶשׁ הַחַיָּה הָרֹמֶשֶׂת אֲשֶׁר שָׁרְצוּ הַמַּיִם לְמִינֵהֶם וְאֵת כָּל־עוֹף כָּנָף לְמִינֵהוּ וַיַּרְא אֱלֹהִים כִּי־טוֹב׃ — And God created the great crocodiles, and every living creature that moves, which the waters brought forth abundantly, after their kind, and every winged bird after its kind: and God saw that it was good. (וַיִּבְרָא אֱלֹהִים אֶת הַתַּנִּינִם הַגְּדֹלִים — 'And God created the great sea monsters'; cited to test whether 'created' (vayivra) could anchor a gezeirah shavah for sea-monster-shaped miscarriages.)",
+    "https://www.sefaria.org/Genesis.1.21",
+    "pasuk"
+   ]
+  ],
+  "22b:20:2": [
+   [
+    "Mufneh (Exegetically Free Word)",
+    "A word in a gezeirah shavah that is superfluous for the verse's plain narrative meaning, leaving it available to anchor a verbal analogy; categorized as unfree, free on one side, or free on both sides.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-022.htm#amudb"
+   ]
+  ],
+  "22b:2:5": [
+   [
+    "Tivin & Yavneh",
+    "Tivin was a town in the Galilee from which Rabbi Tzadok elevated two unusual medical inquiries to the central academy of the Sanhedrin in Yavneh.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-022.htm#amudb"
+   ]
+  ],
+  "22b:5:1": [
+   [
+    "Reish Lakish",
+    "Rabbi Shimon ben Lakish, a towering second-generation Amora in Eretz Yisrael and the constant study partner and disputant of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "22b:5:5": [
+   [
+    "Testing in Lukewarm Water / Saliva",
+    "A dried red discharge is soaked in lukewarm water (Reish Lakish and Tanna Kamma) or crushed with saliva on a fingernail (Rabban Shimon ben Gamliel) to determine whether it is soluble blood or an insoluble organic entity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-022.htm#amudb"
+   ]
+  ],
+  "22b:7:1": [
+   [
+    "Da'akoshei",
+    "Aramaic term translated by Rashi as kashim—hard or rigid—describing dried animal flesh (sheretz or neveilah) in contrast to softer dried blood.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-022.htm#amudb"
+   ]
+  ],
+  "23a:13:3": [
+   [
+    "Ukama and Tzirya",
+    "Aramaic anatomical terms: ukama refers to the dark center of the eye (iris/pupil), which is normally round in animals, while tzirya refers to the outer eye socket cavity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-023.htm"
+   ]
+  ],
+  "23a:14:4": [
+   [
+    "Karya and Kipofa",
+    "Nocturnal owl species with cat-like, forward-facing eyes and upright jaws resembling a human's; Tosafos catalogues three uses of kipuf across Talmudic and Targumic literature.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-023.htm"
+   ]
+  ],
+  "23a:1:1": [
+   [
+    "Mufneh Mishnei Tzedadim",
+    "A two-sided free gezeirah shavah—superfluous in both compared verses—which all Tannaim agree allows derivation without logical refutation (l'medin v'ein meshivin).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-023.htm"
+   ]
+  ],
+  "23a:23:1": [
+   [
+    "Rabbi Yirmeyah",
+    "Fourth-generation Amora in Eretz Yisrael, famous for pushing halachic principles to their extreme boundary cases to clarify their exact scope.",
+    "",
+    "sage"
+   ]
+  ],
+  "23a:7:1": [
+   [
+    "Rabbi Ami",
+    "Third-generation Amora in Eretz Yisrael and colleague of Rabbi Assi; led the academy of Tiberias after Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "23a:7:3": [
+   [
+    "Amos 4:13",
+    "כִּי הִנֵּה יוֹצֵר הָרִים וּבֹרֵא רוּחַ וּמַגִּיד לְאָדָם מַה־שֵּׂחוֹ עֹשֵׂה שַׁחַר עֵיפָה וְדֹרֵךְ עַל־בָּמֳתֵי אָרֶץ יְהוָה אֱלֹהֵי־צְבָאוֹת שְׁמוֹ׃ — For, lo, he that forms the mountains, and creates the wind, and declares to man what is his thought, that makes the morning darkness, and treads upon the high places of the earth, The Lord, the God of hosts, is his name. (כִּי הִנֵּה יוֹצֵר הָרִים וּבוֹרֵא רוּחַ — 'For behold, He who forms mountains and creates wind'; cited by Rabbi Ami to test the limits of the yetzirah analogy before the Gemara excludes divrei kabbalah.)",
+    "https://www.sefaria.org/Amos.4.13",
+    "pasuk"
+   ]
+  ],
+  "23b:10:2": [
+   [
+    "Gevinim and Gabos HaZakan",
+    "Facial features in the five-part definition of tzuras adam; Rashi glosses gevinim as eyebrows (Old French: sourcil) and gabos hazakan as chin (menton).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-023.htm#amudb"
+   ]
+  ],
+  "23b:2:1": [
+   [
+    "Sandal (Flattened Twin Fetus)",
+    "A flattened, deformed twin fetus pressed against its sibling in the womb whose facial features are unrecognizable; its emergence opens the womb to exempt a later son from pidyon haben.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-023.htm#amudb"
+   ]
+  ],
+  "23b:2:3": [
+   [
+    "Shafir Merukam",
+    "A formed amniotic sac whose fetal limbs are already somewhat recognizable within the membrane (merukam), distinguishing it from an unformed mass.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-023.htm#amudb"
+   ]
+  ],
+  "23b:3:2": [
+   [
+    "Devarim 21:17",
+    "כִּי אֶת־הַבְּכֹר בֶּן־הַשְּׂנוּאָה יַכִּיר לָתֶת לוֹ פִּי שְׁנַיִם בְּכֹל אֲשֶׁר־יִמָּצֵא לוֹ כִּי־הוּא רֵאשִׁית אֹנוֹ לוֹ מִשְׁפַּט הַבְּכֹרָה׃ — but he shall acknowledge the son of the hated for the firstborn, by giving him a double portion of all that he has: for he is the beginning of his strength; the right of the firstborn is his. (כִּי הוּא רֵאשִׁית אוֹנוֹ לוֹ מִשְׁפַּט הַבְּכֹרָה — 'For he is the beginning of his strength; to him belongs the right of the firstborn'; Rava reads ono as grief/mourning (aninut).)",
+    "https://www.sefaria.org/Deuteronomy.21.17",
+    "pasuk"
+   ]
+  ],
+  "23b:4:1": [
+   [
+    "Rav Adda bar Ahavah",
+    "Prominent Babylonian Amora (student of Rav) known for his piety and incisive halachic inquiries; here questioning Abaye about a human-shaped fetus inside a kosher animal.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:10:1": [
+   [
+    "Rabbi Chiyya",
+    "A leading sage at the transition between the Tannaim and Amoraim, close colleague of Rabbi Yehudah HaNasi and compiler of the Tosefta.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:11:6": [
+   [
+    "Chumra d'Atei Lidei Kula",
+    "A stringency that paradoxically produces a leniency: declaring an invalid miscarriage a valid birth imposes childbirth impurity but automatically grants pure days (demei tohar), permitting actual niddah blood.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm"
+   ]
+  ],
+  "24a:13:4": [
+   [
+    "Shesu'ah",
+    "The biblical creature forbidden in Devarim 14:7 ('these you shall not eat... the shesu'ah'), identified by Rav Chanin bar Abba as having two backs and two spines.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm"
+   ],
+   [
+    "Devarim 14:7",
+    "אַךְ אֶת־זֶה לֹא תֹאכְלוּ מִמַּעֲלֵי הַגֵּרָה וּמִמַּפְרִיסֵי הַפַּרְסָה הַשְּׁסוּעָה אֶת־הַגָּמָל וְאֶת־הָאַרְנֶבֶת וְאֶת־הַשָּׁפָן כִּי־מַעֲלֵה גֵרָה הֵמָּה וּפַרְסָה לֹא הִפְרִיסוּ טְמֵאִים הֵם לָכֶם׃ — Nevertheless these you shall not eat of those which chew the cud, or of those which divide the cloven hoof; the camel, and the hare, and the coney: for they chew the cud, but do not divide the hoof; therefore they are unclean to you. (Lists the prohibited non-kosher species including the shesu'ah, which Rav reads as forbidding a double-spined fetus inside its mother's womb and Shmuel reads as a standalone wild species.)",
+    "https://www.sefaria.org/Deuteronomy.14.7",
+    "pasuk"
+   ]
+  ],
+  "24a:15:2": [
+   [
+    "Rabbi Chanina ben Antigonus",
+    "A Tanna of the fourth generation, descendant of priests, frequently cited in Mishnah Bechoros on physical blemishes of firstborn animals.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:1:1": [
+   [
+    "Arkubah (Knee-Joint)",
+    "The hock or knee-joint of the lower limb. Missing a leg from the knee upward renders a creature a tereifah, which under Rabbi Zakkai's view disqualifies a miscarried fetus from childbirth impurity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm"
+   ]
+  ],
+  "24a:1:2": [
+   [
+    "Rabbi Yannai",
+    "A prominent first-generation Amora in Eretz Yisrael, teacher of Rabbi Yochanan, known for practical rulings in ritual purity and agricultural law.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:1:3": [
+   [
+    "Nekavim (Lower Orifices)",
+    "The bodily orifices at the lower torso. Rabbi Yannai holds a tereifah can live, so he disqualifies a fetus only when missing up to its lower orifices, where the loss becomes immediate neveilah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm"
+   ],
+   [
+    "Neveilah",
+    "An animal or creature treated legally as dead (carcass) without valid slaughter; here used via Rabbi Elazar's rule that removing a thigh and its cavity immediately classifies it as neveilah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm"
+   ]
+  ],
+  "24a:4:1": [
+   [
+    "Rav Pappa",
+    "A fifth-generation Babylonian Amora, disciple of Abaye and Rava, head of the academy in Naresh, famed for reconciling earlier disputes.",
+    "",
+    "sage"
+   ]
+  ],
+  "24a:4:7": [
+   [
+    "Atumah",
+    "Normally 'sealed' or 'blocked,' but here Rashi glosses atumah as 'missing' or 'lacking' (chaserah) in the context of the skull.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm"
+   ]
+  ],
+  "24a:5:3": [
+   [
+    "Apakuta de-Dikla",
+    "Aramaic botanical term for the crown of a date palm—a straight trunk branching outward at the top—used to describe a severely malformed fetus with limbs branching from the upper torso.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm"
+   ]
+  ],
+  "24a:6:2": [
+   [
+    "Musmasim (Slightly Crushed)",
+    "A facial deformity in which features are compressed or crushed yet still faintly recognizable, contrasted with panav tuchot (completely plastered smooth).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm"
+   ]
+  ],
+  "24b:10:2": [
+   [
+    "Lilit",
+    "In Talmudic terminology, a winged creature possessing a human face. Because human facial form governs childbirth impurity, a fetus resembling a lilit renders its mother impure.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm#amudb"
+   ]
+  ],
+  "24b:10:7": [
+   [
+    "Simonya",
+    "A village in the Lower Galilee (near Sepphoris) where the Sages ruled on the case of a woman who miscarried a fetus resembling a lilit.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm#amudb"
+   ]
+  ],
+  "24b:14:5": [
+   [
+    "Shafir (Gestational Sac)",
+    "The outer amniotic membrane enclosing a developing fetus. If filled only with water, blood, or multicolored matter it confers no childbirth impurity; if formed (merukam), it carries dual male and female strictures.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm#amudb"
+   ],
+   [
+    "Geninim (Multicolored Matter)",
+    "Mishnaic term (also spelled genunim) glossed by Rashi as gevanim—varied colors or thick multicolored substances inside a gestational sac.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm#amudb"
+   ]
+  ],
+  "24b:14:9": [
+   [
+    "Sandal",
+    "Not footwear, but a twin fetus compressed flat in utero (named after a flat marine fish). It never occurs without a normal twin, triggering dual male and female strictures.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm#amudb"
+   ]
+  ],
+  "24b:17:2": [
+   [
+    "Abba Shaul",
+    "A fourth-generation Tanna who also worked as a burier of the dead, cited extensively in Mishnah and in aggadic teachings on human anatomy and stature.",
+    "",
+    "sage"
+   ]
+  ],
+  "24b:18:5": [
+   [
+    "Kulis",
+    "Anatomical term for the femur (thigh bone, etzem hayerech), mentioned in Abba Shaul's aggadic account of Og king of Bashan.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm#amudb"
+   ]
+  ],
+  "24b:2:2": [
+   [
+    "Guf She'eino Chatuch",
+    "A solid, undivided mass lacking sculpted limbs or distinct anatomical contours, excluded from childbirth impurity because it is not fit for eighth-day circumcision.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-024.htm#amudb"
+   ]
+  ],
+  "24b:2:6": [
+   [
+    "Vayikra 12:2–3",
+    "דַּבֵּר אֶל־בְּנֵי יִשְׂרָאֵל לֵאמֹר אִשָּׁה כִּי תַזְרִיעַ וְיָלְדָה זָכָר וְטָמְאָה שִׁבְעַת יָמִים כִּימֵי נִדַּת דְּוֺתָהּ תִּטְמָא׃ — Speak to the children of Yisra᾽el, saying, If a woman have conceived seed, and born a man child: then she shall be unclean seven days; as in the days of her menstrual sickness shall she be unclean. ('A woman who conceives and gives birth to a male... and on the eighth day he shall be circumcised'—juxtaposed (semuchin) to teach that childbirth impurity applies only to an infant viable until day eight.)",
+    "https://www.sefaria.org/Leviticus.12.2",
+    "pasuk"
+   ]
+  ],
+  "24b:4:4": [
+   [
+    "Rav Huna",
+    "A major second-generation Babylonian Amora, senior disciple of Rav and head of the academy at Sura for forty years.",
+    "",
+    "sage"
+   ]
+  ],
+  "25a:13:3": [
+   [
+    "Tinuf (Foul Discharge)",
+    "In Bechoros 19b, a foul discharge representing a liquefied early embryo in small livestock, sufficient to exempt the next offspring from firstborn sanctity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm"
+   ]
+  ],
+  "25a:1:2": [
+   [
+    "Pumbedita",
+    "A major center of Babylonian Torah scholarship founded by Rav Yehudah, located at the junction of the Euphrates and a major canal.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm"
+   ]
+  ],
+  "25a:23:11": [
+   [
+    "Zig (Transparent)",
+    "Aramaic adjective glossed by Rashi as tzalul—completely clear and transparent like glass.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm"
+   ]
+  ],
+  "25a:23:6": [
+   [
+    "Nehardea",
+    "A premier Babylonian city and Torah academy, home and seat of halachic authority of Shmuel.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm"
+   ]
+  ],
+  "25a:24:5": [
+   [
+    "Tippin shel Zevuv",
+    "Idiom referring not to liquid droplets, but to the two tiny dark dots forming the eyes of a fly, marking the earliest recognizable embryonic contours in a shafir merukam.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm"
+   ]
+  ],
+  "25a:26:3": [
+   [
+    "Iyov 10:10–12",
+    "הֲלֹא כֶחָלָב תַּתִּיכֵנִי וְכַגְּבִנָּה תַּקְפִּיאֵנִי׃ — Hast Thou not poured me out like milk, and curdled me like cheese? ('Did You not pour me out like milk and curdle me like cheese...'—cited as a poetic description of staged embryonic formation from fluid semen to solid contours.)",
+    "https://www.sefaria.org/Job.10.10",
+    "pasuk"
+   ]
+  ],
+  "25a:5:3": [
+   [
+    "Sumchos",
+    "A fifth-generation Tanna and leading disciple of Rabbi Meir, known for transmitting Rabbi Meir's positions and for his principle that doubtful money is divided.",
+    "",
+    "sage"
+   ]
+  ],
+  "25a:7:2": [
+   [
+    "Achur vs. Tzalul",
+    "Turbid (achur, cloudy fluid suggesting a fetus may have dissolved) versus clear (tzalul, transparent water leaving no empirical trace of a fetus); central to the dispute over Rabbi Yehoshua's ruling on an unformed shafir.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm"
+   ]
+  ],
+  "25a:9:3": [
+   [
+    "Bereishis 3:21",
+    "וַיַּעַשׂ יְהוָה אֱלֹהִים לְאָדָם וּלְאִשְׁתּוֹ כָּתְנוֹת עוֹר וַיַּלְבִּשֵׁם׃ — For the man also and for his wife did the Lord God make coats of skins, and clothed them. ('And God made for Adam and his wife garments of skin, and clothed them'—expounded by Rabbi Yehoshua ben Chananya to show God forms human skin only when a fetus lies beneath it.)",
+    "https://www.sefaria.org/Genesis.3.21",
+    "pasuk"
+   ]
+  ],
+  "25b:11:1": [
+   [
+    "Sandal (Flatfish Analogy)",
+    "A twin fetus compressed flat inside the womb, named after a flat marine fish (not footwear). Rabban Shimon ben Gamliel compares it to a large ox's tongue.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm#amudb"
+   ]
+  ],
+  "25b:14:4": [
+   [
+    "Rabbi Nechunya",
+    "A Tanna whose solitary testimony underlies the Baraisa requiring a sandal to possess recognizable facial form (tzuras panim).",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:14:5": [
+   [
+    "Rabbi Zeira",
+    "A leading third-generation Amora who immigrated from Babylonia to Eretz Yisrael and studied under Rabbi Yochanan, known for humility and precision.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:1:1": [
+   [
+    "Tordin",
+    "Rabbinic/Aramaic verb defined by Rashi as wiping away or dislodging—explaining why harsh water ruins the faint contours of a forty-day embryo.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm#amudb"
+   ]
+  ],
+  "25b:1:4": [
+   [
+    "Oil and Sunlight Inspection",
+    "Because water is harsh and destroys delicate embryonic outlines, a gestational sac is rinsed gently in oil and examined strictly in direct sunlight.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm#amudb"
+   ]
+  ],
+  "25b:3:5": [
+   [
+    "Mesachsech",
+    "Catches or snags on an obstructing protrusion; in Abba Shaul's vertical splinter probe, catching indicates a male organ while smooth passage indicates a female.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm#amudb"
+   ]
+  ],
+  "25b:6:1": [
+   [
+    "Rabbi Amram",
+    "A third-generation Babylonian Amora, disciple of Rav Nachman, cited here transmitting a Baraisa on embryonic limb proportions.",
+    "",
+    "sage"
+   ]
+  ],
+  "25b:6:3": [
+   [
+    "Erev vs. Sheti (Woof and Warp)",
+    "Textile analogy for early embryonic proportions: the thicker woof threads (erev) resemble the thighs, while the thinner warp threads (sheti) resemble the arms.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm#amudb"
+   ]
+  ],
+  "25b:7:2": [
+   [
+    "Shinana",
+    "Aramaic honorific meaning 'sharp one' (or 'long-toothed'), Shmuel's affectionate nickname for his disciple Rav Yehudah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-025.htm#amudb"
+   ]
+  ],
+  "26a:10:5": [
+   [
+    "Shilya (Placenta / Afterbirth)",
+    "The membranous organ supplying nourishment to a developing fetus. Under Temple-era tumas ohel laws, finding a shilya in a house renders the house impure because no placenta exists without a fetus having been inside it.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm"
+   ]
+  ],
+  "26a:12:4": [
+   [
+    "Turmos (Lupine Bean)",
+    "Aramaic/Mishnaic תורמוס (from Greek thermós), a flat, bitter bean soaked repeatedly to become edible; used here to describe the widening end of a placenta.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm"
+   ]
+  ],
+  "26a:16:2": [
+   [
+    "Kfar Tamarta",
+    "A village in Eretz Yisrael (Galilee region) known as the hometown of the scholar Shila who classified the five one-tefach measures.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm"
+   ]
+  ],
+  "26a:4:1": [
+   [
+    "Tumas Ohel (Cubic Tefach)",
+    "A hollow space measuring 1×1×1 handbreadth (tefach) is the minimum halachic tent under corpse-impurity law: it conveys tumah horizontally beneath its overhang and blocks compressed impurity (tumah retzutzah) vertically.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm"
+   ]
+  ],
+  "26a:1:1": [
+   [
+    "Sandal (Flattened Fetus) in Bechoros",
+    "A sandal is a flattened, non-viable fetus shaped like a flatfish that always forms alongside a viable twin. In Bechoros 46a, if it exits first, it opens the womb (peter rechem) to exempt the twin from five-sela redemption while leaving the twin a firstborn for inheritance.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm"
+   ]
+  ],
+  "26a:4:2": [
+   [
+    "Yotzei Dofen (Caesarean Delivery)",
+    "A child delivered surgically through the abdominal wall rather than the natural birth canal. Because Vayikra 12:2 connects birth to conception, the majority Sages rule a Caesarean delivery does not trigger childbirth offerings or peter rechem redemption.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm"
+   ]
+  ],
+  "26a:5:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon bar Yochai, fourth-generation Tanna and leading disciple of Rabbi Akiva; frequently disagrees with Rabbi Meir and Rabbi Yehudah on laws of taharos and Niddah.",
+    "",
+    "sage"
+   ]
+  ],
+  "26a:6:1": [
+   [
+    "Rabbi Yirmeyah",
+    "Fourth-generation Eretz Yisrael Amora, disciple of Rabbi Zeira, famed in the Talmud for his probing theoretical questions.",
+    "",
+    "sage"
+   ]
+  ],
+  "26a:7:5": [
+   [
+    "Keruchin (Intertwined)",
+    "From the Hebrew/Aramaic root כ-ר-ך (to wrap or bind). Denotes that the sandal and twin emerge bundled closely together, though not physically fused into a single body.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm"
+   ]
+  ],
+  "26a:7:1": [
+   [
+    "Rav Pappa",
+    "Fifth-generation Babylonian Amora, senior disciple of Abaye and Rava and head of the academy at Naresh; frequently synthesizes conflicting Tannaitic sources.",
+    "",
+    "sage"
+   ]
+  ],
+  "26b:10:2": [
+   [
+    "Devil (Babylonian Town)",
+    "A town in Babylonia (דוויל), identified by Rashi as the hometown of Rav Yosef ben Rav Menashya.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm#amudb"
+   ]
+  ],
+  "26b:10:5": [
+   [
+    "Gila d'Chitata (Stalk of Wheat)",
+    "Aramaic idiom גילא דחיטתא, meaning a thin straw or stalk of wheat; used metaphorically by Shmuel for knocking someone down easily with simple questions.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm#amudb"
+   ]
+  ],
+  "26b:12:1": [
+   [
+    "Rebbi (Rabbi Yehudah HaNasi)",
+    "Fifth-generation Tanna, Nasi of the Sanhedrin in Eretz Yisrael and redactor of the Mishnah.",
+    "",
+    "sage"
+   ]
+  ],
+  "26b:1:1": [
+   [
+    "Tanurei Banos (Girls' Miniature Ovens)",
+    "Small clay toy ovens shaped and fired by young girls. Under Kelim 5:1, once completed as a finished miniature vessel, the Sages treat even a one-tefach oven as susceptible to Temple-era vessel impurity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm#amudb"
+   ]
+  ],
+  "26b:1:5": [
+   [
+    "Rabbi Meir",
+    "Fourth-generation Tanna, foremost disciple of Rabbi Akiva; the majority of anonymous Mishnayos (stam Mishnah) follow his teachings.",
+    "",
+    "sage"
+   ]
+  ],
+  "26b:3:2": [
+   [
+    "Rabbi Yannai",
+    "First-generation Eretz Yisrael Amora, teacher of Rabbi Yochanan, known for establishing foundational measurements in halachah.",
+    "",
+    "sage"
+   ]
+  ],
+  "26b:6:1": [
+   [
+    "Korah (Mavoi Crossbeam)",
+    "A wooden beam at least one handbreadth wide placed across the open entrance of a three-walled alleyway (mavoi) as a rabbinic symbolic partition (heker) permitting carrying on Shabbos.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-026.htm#amudb"
+   ]
+  ],
+  "26b:7:1": [
+   [
+    "Rav Kahana",
+    "Prominent Babylonian Amora, disciple of Rav who studied closely under him and transmitted his exact formulations (note multiple Amoraim bore this name across generations).",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:14:5": [
+   [
+    "Mishlei 30:32 — Im Navalta",
+    "אִם־נָבַלְתָּ בְהִתְנַשֵּׂא וְאִם־זַמּוֹתָ יָד לְפֶה׃ — If thou hast done foolishly in lifting thyself up, or if thou hast thought evil, lay thy hand upon thy mouth. (אִם נָבַלְתָּ בְהִתְנַשֵּׂא וְאִם זַמּוֹתָ יָד לְפֶה — 'If you have acted foolishly in lifting yourself up, and if you have silenced yourself, hand to mouth.' Cited by Rav Pappa to encourage students to speak up before their teacher rather than stay quiet out of embarrassment.)",
+    "https://www.sefaria.org/Proverbs.30.32",
+    "pasuk"
+   ]
+  ],
+  "27a:15:1": [
+   [
+    "Melo Tarvad Rakav (Corpse Mold)",
+    "A full ladleful (tarvad) of pure, decomposed human corpse dust (rakav). Under a Halachah l'Moshe MiSinai, this minimum volume conveys corpse-tent impurity (tumas ohel) — a Temple-era law.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-027.htm"
+   ]
+  ],
+  "27a:1:3": [
+   [
+    "Shafir (Embryonic Sac)",
+    "Mishnaic Hebrew/Aramaic שפיר referring to the amniotic sac or the fetus enclosed inside it; used in the Baraisa's double-doubt explanation for an unattached placenta.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-027.htm"
+   ]
+  ],
+  "27a:2:1": [
+   [
+    "Shmuel",
+    "First-generation Babylonian Amora, head of the Nehardea academy and Rav's primary disputant across the Talmud.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:3:3": [
+   [
+    "Rav Yosef",
+    "Third-generation Babylonian Amora, head of the Pumbedisa academy, famed as 'Sinai' for his exhaustive, exact recall of Tannaitic and Amoraic traditions.",
+    "",
+    "sage"
+   ]
+  ],
+  "27a:6:2": [
+   [
+    "Delayed Placenta & Incomplete Months",
+    "The Gemara evaluates how a 33-day gap between twins fits gestation rules: a 7-month pregnancy can end in an incomplete month, whereas Amoraim debate whether a 9-month pregnancy must complete nine full months (Niddah 38b).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-027.htm"
+   ]
+  ],
+  "27a:7:1": [
+   [
+    "Kefar She'arim / Beis She'arim",
+    "A town in Lower Galilee (Eretz Yisrael), famous as a major seat of the Sanhedrin and home to Rebbi and Rav Menachem.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-027.htm"
+   ]
+  ],
+  "27b:14:3": [
+   [
+    "Vayikra 12:2 — Ishah Ki Sazria",
+    "דַּבֵּר אֶל־בְּנֵי יִשְׂרָאֵל לֵאמֹר אִשָּׁה כִּי תַזְרִיעַ וְיָלְדָה זָכָר וְטָמְאָה שִׁבְעַת יָמִים כִּימֵי נִדַּת דְּוֺתָהּ תִּטְמָא׃ — Speak to the children of Yisra᾽el, saying, If a woman have conceived seed, and born a man child: then she shall be unclean seven days; as in the days of her menstrual sickness shall she be unclean. (אִשָּׁה כִּי תַזְרִיעַ וְיָלְדָה זָכָר — 'When a woman conceives (emits seed) and gives birth to a male.' Cited by an elder to explain Rabbi Yochanan's view that even a dissolved, seed-like discharge triggers childbirth impurity.)",
+    "https://www.sefaria.org/Leviticus.12.2",
+    "pasuk"
+   ]
+  ],
+  "27b:15:1": [
+   [
+    "Reish Lakish (Rabbi Shimon ben Lakish)",
+    "Second-generation Eretz Yisrael Amora, colleague and primary disputant of Rabbi Yochanan in Tiberias.",
+    "",
+    "sage"
+   ]
+  ],
+  "27b:1:1": [
+   [
+    "Peridah (Particle / Grain)",
+    "From the root פ-ר-ד (to separate). Denotes a single isolated grain or speck of earth or corpse mold.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-027.htm#amudb"
+   ]
+  ],
+  "27b:2:3": [
+   [
+    "Gangilon / Gilgulon (Foreign Disqualifier)",
+    "A rare Talmudic term denoting a foreign substance that mixes with decomposing human remains and prevents or ruins halachic rakav (corpse mold). Rashi explains it as a nullifying/spoiling agent; Tosafos cites the Aruch.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-027.htm#amudb"
+   ]
+  ],
+  "27b:3:3": [
+   [
+    "Aron shel Shayish (Marble Coffin)",
+    "A non-porous stone burial chest (marble or dressed stone floor) that neither rots nor crumbles into dust, allowing pure human decomposition to acquire the Temple-era status of halachic rakav.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-027.htm#amudb"
+   ]
+  ],
+  "27b:9:3": [
+   [
+    "Rabbi Yochanan",
+    "Second-generation Eretz Yisrael Amora, head of the Tiberias academy and Reish Lakish's primary study partner and disputant.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:12:2": [
+   [
+    "Tumtum & Androgynos",
+    "Tumtum denotes an individual whose sex is concealed beneath a membrane; androgynos denotes one possessing both male and female physical traits. In childbirth impurity they trigger combined stringencies of both genders.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-028.htm"
+   ]
+  ],
+  "28a:14:2": [
+   [
+    "Mesoras",
+    "Hebrew/Aramaic term denoting 'reversed' or 'inverted'—a breech presentation where a fetus emerges feet-first rather than head-first.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-028.htm"
+   ]
+  ],
+  "28a:18:4": [
+   [
+    "Bamidbar 5:3",
+    "מִזָּכָר עַד־נְקֵבָה תְּשַׁלֵּחוּ אֶל־מִחוּץ לַמַּחֲנֶה תְּשַׁלְּחוּם וְלֹא יְטַמְּאוּ אֶת־מַחֲנֵיהֶם אֲשֶׁר אֲנִי שֹׁכֵן בְּתוֹכָם׃ — both male and female shall you put out, outside the camp shall you put them; that they defile not their camps, in the midst of which I dwell. (Torah command to expel impure persons from the Temple camp: 'From male to female you shall send out'—used by Rav to exclude a tumtum and androgynos from Temple-entry chatas liability.)",
+    "https://www.sefaria.org/Numbers.5.3",
+    "pasuk"
+   ]
+  ],
+  "28a:1:3": [
+   [
+    "Shildo Kayemes (Intact Skeletal Frame)",
+    "In Oholos 3:6, a burned corpse whose skeletal structure still remains intact keeps its human form for tumas ohel rules; large doorways (4+ handbreadths) therefore shield smaller closed doorways from becoming tamei.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-028.htm"
+   ]
+  ],
+  "28a:3:1": [
+   [
+    "Ravina",
+    "Leading late-generation Babylonian Amora who collaborated with Rav Ashi in compiling and editing the Talmud Bavli.",
+    "",
+    "sage"
+   ]
+  ],
+  "28a:3:7": [
+   [
+    "Rova HaKav",
+    "A quarter-kav volume measure (equal to the volume of six eggs), the minimum quantity of loose bones or burned corpse ashes (per Rabbi Eliezer) that conveys tent impurity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-028.htm"
+   ]
+  ],
+  "28a:4:3": [
+   [
+    "Katavlya",
+    "From Greek/Aramaic designating a boiled, hardened leather hide or mat that resists fire and preserves the human contour of a burned corpse.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-028.htm"
+   ]
+  ],
+  "28a:4:5": [
+   [
+    "Apudrim",
+    "A marble slab or tray with raised walls/rims that prevents the ashes of a burned corpse from scattering outward.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-028.htm"
+   ]
+  ],
+  "28a:9:4": [
+   [
+    "Bereishis 38:28",
+    "וַיְהִי בְלִדְתָּהּ וַיִּתֶּן־יָד וַתִּקַּח הַמְיַלֶּדֶת וַתִּקְשֹׁר עַל־יָדוֹ שָׁנִי לֵאמֹר זֶה יָצָא רִאשֹׁנָה׃ — And it came to pass, when she travailed, that the one put out his hand: and the midwife took and bound upon his hand a scarlet thread, saying, This came out first. (Verse from the birth of Tamar's twins (Peretz and Zerach): 'And it came to pass when she gave birth, that one put out a hand'—cited as an asmachta that a hand's emergence is called birth.)",
+    "https://www.sefaria.org/Genesis.38.28",
+    "pasuk"
+   ]
+  ],
+  "28b:10:3": [
+   [
+    "Vayikra 15:33",
+    "וְהַדָּוָה בְּנִדָּתָהּ וְהַזָּב אֶת־זוֹבוֹ לַזָּכָר וְלַנְּקֵבָה וּלְאִישׁ אֲשֶׁר יִשְׁכַּב עִם־טְמֵאָה׃ — and of her that is sick in her menstrual flow, and of him that has an issue, of the man, and of the woman, and of him that lies with her that is unclean. (Summary verse of the laws of zivah: 'And for one who has a discharge, for the male and for the female'—occupied by Rabbi Yitzchak to include a metzora's bodily secretions.)",
+    "https://www.sefaria.org/Leviticus.15.33",
+    "pasuk"
+   ]
+  ],
+  "28b:12:3": [
+   [
+    "Keli Cheres (Earthenware Vessel)",
+    "Unlike metal, wood, or garment vessels, an earthenware vessel cannot be purified in a mikveh and can only become non-susceptible through breakage.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-028.htm#amudb"
+   ]
+  ],
+  "28b:17:3": [
+   [
+    "Vayikra 27:3",
+    "וְהָיָה עֶרְכְּךָ הַזָּכָר מִבֶּן עֶשְׂרִים שָׁנָה וְעַד בֶּן־שִׁשִּׁים שָׁנָה וְהָיָה עֶרְכְּךָ חֲמִשִּׁים שֶׁקֶל כֶּסֶף בְּשֶׁקֶל הַקֹּדֶשׁ׃ — then the estimation shall be of the male from twenty years old even to sixty years old, the estimation shall be fifty shekels of silver, according to the shekel of the sanctuary. (Erechin valuation verse ('and your valuation shall be of the male')—its definite article 'ha-' and the word 'im' in 've-im nekeivah' exclude a tumtum and androgynos from fixed valuation vows.)",
+    "https://www.sefaria.org/Leviticus.27.3",
+    "pasuk"
+   ]
+  ],
+  "28b:1:1": [
+   [
+    "Shiluach Temeim (Expulsion from the Camp)",
+    "The biblical command in Bamidbar 5:2–3 requiring impure individuals to exit the Temple camp (machaneh Shechinah); Rav reads 'from male to female' as limiting this mandate for discharge-impurities to definite genders.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-028.htm#amudb"
+   ]
+  ],
+  "28b:3:4": [
+   [
+    "Ulla",
+    "Prominent third-generation Amora from Eretz Yisrael who frequently traveled to Babylonia transmitting rulings of Rabbi Yochanan and Rabbi Eliezer.",
+    "",
+    "sage"
+   ]
+  ],
+  "28b:4:2": [
+   [
+    "Vayikra 5:2",
+    "אוֹ נֶפֶשׁ אֲשֶׁר תִּגַּע בְּכָל־דָּבָר טָמֵא אוֹ בְנִבְלַת חַיָּה טְמֵאָה אוֹ בְּנִבְלַת בְּהֵמָה טְמֵאָה אוֹ בְּנִבְלַת שֶׁרֶץ טָמֵא וְנֶעְלַם מִמֶּנּוּ וְהוּא טָמֵא וְאָשֵׁם׃ — Or if a person touch any unclean thing, whether it be a carcass of an unclean beast, or a carcass of unclean cattle, or the carcass of unclean creeping things, and if it be hidden from him, so that he be unclean, and guilty: (Verse regarding forgetting impurity contracted from a sheretz before entering the Temple—Rabbi Eliezer derives from 'the sheretz... and it was hidden' that one must know the exact contaminant to be liable for a chatas.)",
+    "https://www.sefaria.org/Leviticus.5.2",
+    "pasuk"
+   ]
+  ],
+  "28b:6:2": [
+   [
+    "Chizkiyah",
+    "First-generation Amora of Eretz Yisrael, son of Rabbi Chiya, famed for his exact preservation of Tannaitic Baraisos.",
+    "",
+    "sage"
+   ]
+  ],
+  "29a:16:4": [
+   [
+    "Tzeda'av (Temples)",
+    "Anatomical term (Old French gloss in Rashi: 'tenples') referring to the temples on the sides of an infant's head, Rabbi Yose's landmark for majority of the head emerging.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-029.htm"
+   ]
+  ],
+  "29a:17:2": [
+   [
+    "Yemei Tohar (Days of Purity)",
+    "Biblical period following initial childbirth impurity (days 8–40 for a male, 15–80 for a female) during which uterine bleeding did not render the woman tamei; no longer practiced today.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-029.htm"
+   ]
+  ],
+  "29a:23:4": [
+   [
+    "Metanefot",
+    "Mishnaic Hebrew term (Rashi's Old French gloss: 'glaira') describing the thick, mucous egg-white discharge emitted by most birthing animals the day before delivery.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-029.htm"
+   ]
+  ],
+  "29a:23:6": [
+   [
+    "Isra'a Leih Ruba",
+    "Aramaic halachic idiom meaning 'its majority is weakened'—when an expected accompanying indicator is absent, a statistical majority can no longer settle a doubt.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-029.htm"
+   ]
+  ],
+  "29a:2:3": [
+   [
+    "Rabbi Elazar",
+    "Rabbi Elazar ben Pedat, leading third-generation Amora in Eretz Yisrael, chief disciple and colleague of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "29a:4:2": [
+   [
+    "Shmuel",
+    "Shmuel of Nehardea, towering first-generation Babylonian Amora, colleague and disputant of Rav; his rule here is that a stillborn's head does not exempt a twin from bechorah.",
+    "",
+    "sage"
+   ]
+  ],
+  "29b:10:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon bar Yochai, prominent fourth-generation Tanna, disciple of Rabbi Akiva; cited here from Toras Kohanim as forbidding cohabitation on the seventh clean day itself.",
+    "",
+    "sage"
+   ]
+  ],
+  "29b:10:2": [
+   [
+    "Soter (Retroactive Invalidation)",
+    "Halachic term for undoing/forfeiting the seven clean days (shivah neki'im) if bleeding occurs on the seventh day before it concludes.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-029.htm#amudb"
+   ]
+  ],
+  "29b:14:4": [
+   [
+    "Tevulat Yom Aroch",
+    "Literally 'one who immersed for an extended day'—Beis Shammai's doctrine that a woman in yemei tohar (after initial birth immersion) requires a fresh immersion once the pure-blood period ends to eat terumah or kodashim.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-029.htm#amudb"
+   ]
+  ],
+  "29b:1:2": [
+   [
+    "To'ah (Confused Woman)",
+    "A woman who left visibly pregnant and returned empty after an extended absence, unable to determine her exact delivery date, triggering a 13-week stringency calendar.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-029.htm#amudb"
+   ]
+  ],
+  "29b:2:4": [
+   [
+    "Tevilah Bizmanah Mitzvah",
+    "The principle disputed between Beis Shammai/Beis Hillel and Rabbi Yose bar Yehudah: whether immersion at its earliest valid moment is an immediate positive mitzvah that cannot be deferred.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-029.htm#amudb"
+   ]
+  ],
+  "29b:2:5": [
+   [
+    "Rabbi Yose bar Yehudah",
+    "Fourth-generation Tanna, son of Rabbi Yehudah bar Ilai; here he rejects the premise that timely immersion (tevilah bizmanah) is an immediate obligation.",
+    "",
+    "sage"
+   ]
+  ],
+  "29b:6:2": [
+   [
+    "Hirchikah Leidasah",
+    "Literally 'she distanced/pushed back her childbirth'—the temporal possibility that delivery occurred days earlier than the woman's return.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-029.htm#amudb"
+   ]
+  ],
+  "30a:12:2": [
+   [
+    "Rabbi Akiva",
+    "A leading third-generation Tanna (circa 50–135 CE) whose ruling in the final chapter of Niddah (69a) requires a zavah's seven clean days to be counted definitively before us.",
+    "",
+    "sage"
+   ]
+  ],
+  "30a:18:1": [
+   [
+    "HaMapeles (Forty-Day Formation)",
+    "Dafyomi Background explains the new Mishnah's threshold: an amniotic sac expelled on or before day 40 is not yet halachically a fetus and triggers no childbirth impurity; starting on day 41, childbirth stringencies apply.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-030.htm"
+   ]
+  ],
+  "30a:19:1": [
+   [
+    "Rabbi Yishmael",
+    "A major third-generation Tanna and peer of Rabbi Akiva, known for his thirteen hermeneutic rules. Here he disputes the Sages on female embryonic formation, placing it at day 81 based on Vayikra 12:5.",
+    "",
+    "sage"
+   ]
+  ],
+  "30a:1:1": [
+   [
+    "Days of Purity (Yemei Taharah)",
+    "After childbirth, the Torah grants a span of pure blood (dam tohar): 33 days for a male (days 8–40) and 66 days for a female (days 15–80). Dafyomi Background frames the mathematical puzzle of reconciling Beis Shammai's 95 and Beis Hillel's 35 immersions across this span.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-030.htm"
+   ]
+  ],
+  "30a:3:2": [
+   [
+    "Tevulas Yom Aroch",
+    "Literally 'immersion of a long day': when a woman is uncertain whether a given day ends her impurity, Beis Shammai require repeat nightly immersions during the third week of doubt, whereas Beis Hillel do not.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-030.htm"
+   ]
+  ],
+  "30a:2:1": [
+   [
+    "Rav Yirmiyah of Difti",
+    "A fifth-generation Babylonian Amora from Difti (in southern Babylonia), known for resolving quantitative and structural difficulties in earlier sugyos.",
+    "",
+    "sage"
+   ]
+  ],
+  "30a:2:2": [
+   [
+    "Bein HaShmashos",
+    "Twilight between sunset and nightfall, whose halachic status is doubtful (either the end of the outgoing day or the start of the incoming night). Because of this doubt, she immerses immediately that night while her 80-day count runs from the next day.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-030.htm"
+   ]
+  ],
+  "30b:10:1": [
+   [
+    "Sama d'Naftza",
+    "Aramaic expression denoting a dispersing or abortifacient potion administered to clear the womb of any prior conception before isolating the women for the test.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-030.htm#amudb"
+   ]
+  ],
+  "30b:18:1": [
+   [
+    "Rabbi Simlai",
+    "A second-generation Amora active in Eretz Yisrael and Babylonia, celebrated for his aggadic and ethical homilies (including the enumeration of 613 mitzvos on Makkos 23b). Here he describes prenatal life, Torah study, and the birth oath.",
+    "",
+    "sage"
+   ]
+  ],
+  "30b:18:2": [
+   [
+    "Pinkas",
+    "From the Greek pinax, a hinged wooden or wax writing tablet folded shut—Rabbi Simlai's image for the folded posture of a fetus in the womb.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-030.htm#amudb"
+   ]
+  ],
+  "30b:19:3": [
+   [
+    "Iyov 29:3 (His Lamp Above My Head)",
+    "בְּהִלּוֹ נֵרוֹ עֲלֵי רֹאשִׁי לְאוֹרוֹ אֵלֶךְ חֹשֶׁךְ׃ — when his candle shone upon my head, and when by his light I walked through darkness; (בְּהִלּוֹ נֵרוֹ עֲלֵי רֹאשִׁי לְאוֹרוֹ אֵלֶךְ חֹשֶׁךְ — 'When His lamp shone above my head, by His light I walked through darkness.' Used by Rabbi Simlai to depict the fetus seeing from one end of the world to the other.)",
+    "https://www.sefaria.org/Job.29.3",
+    "pasuk"
+   ]
+  ],
+  "30b:19:4": [
+   [
+    "Aspamya (Spain)",
+    "Talmudic name for Hispania (Spain), representing the farthest western edge of the known world—analogous to seeing a distant land in a dream.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-030.htm#amudb"
+   ]
+  ],
+  "30b:2:3": [
+   [
+    "Kilkul (Count-Disruption)",
+    "When a woman faces competing hypotheses (e.g., pure blood of a male birth vs. niddah), an earlier sighting treated as pure forces a later sighting on day 41 to begin a full seven-day niddah until day 48. Dafyomi Background highlights this subtle stringency for both male (34/41/48) and female (74/81/88) spans.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-030.htm#amudb"
+   ]
+  ],
+  "30b:6:2": [
+   [
+    "Alexandria (Aleksandros)",
+    "A major Hellenistic metropolis in Egypt ruled by the Ptolemaic dynasty, here cited as the seat of Queen Cleopatra in the Sages' anatomical report on embryonic formation.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-030.htm#amudb"
+   ]
+  ],
+  "30b:8:1": [
+   [
+    "Vayikra 12:5 (Teiled)",
+    "וְאִם־נְקֵבָה תֵלֵד וְטָמְאָה שְׁבֻעַיִם כְּנִדָּתָהּ וְשִׁשִּׁים יוֹם וְשֵׁשֶׁת יָמִים תֵּשֵׁב עַל־דְּמֵי טָהֳרָה׃ — But if she bear a female child, then she shall be unclean two weeks, as in her menstruation: and she shall continue in the blood of her purifying for sixty six days. (וְאִם נְקֵבָה תֵלֵד וְטָמְאָה שְׁבֻעַיִם כְּנִדָּתָהּ — 'And if she bears a female, she shall be impure two weeks as in her separation.' Rabbi Yishmael reads the repeated verb 'teiled' as adding a separate formation period for a female.)",
+    "https://www.sefaria.org/Leviticus.12.5",
+    "pasuk"
+   ]
+  ],
+  "31a:13:1": [
+   [
+    "Rabbi Yosei HaGelili",
+    "A prominent third-generation Tanna from the Galilee, contemporary of Rabbi Akiva and Rabbi Yishmael. Here he expounds Tehillim 139:14 on the unified formation of the fetus.",
+    "",
+    "sage"
+   ]
+  ],
+  "31a:15:1": [
+   [
+    "Rav Yosef",
+    "A third-generation Babylonian Amora, head of the Pumbedisa academy ('Sinai' in breadth of knowledge). He illustrates Yeshayah 12:1 through the parable of the merchant delayed by a thorn.",
+    "",
+    "sage"
+   ]
+  ],
+  "31a:1:2": [
+   [
+    "Tehillim 71:6 (Gozi)",
+    "עָלֶיךָ נִסְמַכְתִּי מִבֶּטֶן מִמְּעֵי אִמִּי אַתָּה גוֹזִי בְּךָ תְהִלָּתִי תָמִיד׃ — By Thee have I been sustained from the womb: Thou art he who took me out of my mother’s bowels: my praise is continually of Thee. (מִמְּעֵי אִמִּי אַתָּה גוֹזִי — 'From my mother's womb You are my gozi.' Linked to Yirmiyah 7:29 ('gozi nizreich') as the scriptural anchor for the prenatal oath at birth.)",
+    "https://www.sefaria.org/Psalms.71.6",
+    "pasuk"
+   ]
+  ],
+  "31a:20:1": [
+   [
+    "Bamidbar 23:10 (Rova of Israel)",
+    "מִי מָנָה עֲפַר יַעֲקֹב וּמִסְפָּר אֶת־רֹבַע יִשְׂרָאֵל תָּמֹת נַפְשִׁי מוֹת יְשָׁרִים וּתְהִי אַחֲרִיתִי כָּמֹהוּ׃ — Who can count the dust of Ya῾aqov, and the number of the fourth part of Yisra᾽el? Let me die the death of the righteous, and let my last end be like his! (מִי מָנָה עֲפַר יַעֲקֹב וּמִסְפָּר אֶת רֹבַע יִשְׂרָאֵל — 'Who can count the dust of Jacob and the number of the rova of Israel?' Expounded by Rabbi Abbahu as God counting Israel's marital unions in anticipation of the righteous.)",
+    "https://www.sefaria.org/Numbers.23.10",
+    "pasuk"
+   ]
+  ],
+  "31a:21:3": [
+   [
+    "Bereishis 46:15 (Paddan Aram)",
+    "אֵלֶּה בְּנֵי לֵאָה אֲשֶׁר יָלְדָה לְיַעֲקֹב בְּפַדַּן אֲרָם וְאֵת דִּינָה בִתּוֹ — Paddan Aram is the region in northern Mesopotamia (around Charan) where Jacob married Leah and Rachel; Rabbi Tzadok derives gender determination from the verse's possessive phrasing.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-031.htm"
+   ]
+  ],
+  "31a:5:2": [
+   [
+    "Tehillim 139:15 (Rukamti)",
+    "לֹא־נִכְחַד עָצְמִי מִמֶּךָּ אֲשֶׁר־עֻשֵּׂיתִי בַסֵּתֶר רֻקַּמְתִּי בְּתַחְתִּיּוֹת אָרֶץ׃ — My frame was not hidden from Thee, when I was made in secret, and curiously wrought in the lowest parts of the earth. (אֲשֶׁר עֻשֵּׂיתִי בַסֵּתֶר רֻקַּמְתִּי בְּתַחְתִּיּוֹת אָרֶץ — 'When I was made in secret, I was embroidered in the lowest parts of the earth.' Cited by Rabbi Elazar to locate initial fetal formation in the lower uterine chamber.)",
+    "https://www.sefaria.org/Psalms.139.15",
+    "pasuk"
+   ]
+  ],
+  "31a:9:1": [
+   [
+    "Three Partners in a Person",
+    "Dafyomi Background highlights this central baraisa: father (white elements), mother (red elements), and God (spirit, soul, radiance, and all living faculties) collaborate in forming every human being, grounding reverence for parents and the dignity of family life.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-031.htm"
+   ]
+  ],
+  "31a:9:4": [
+   [
+    "Kelaster Panim",
+    "From Greek/Aramaic usage denoting the distinct form, contour, or radiance (ziv) of the human face, bestowed as part of God's contribution.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-031.htm"
+   ]
+  ],
+  "31b:12:1": [
+   [
+    "Rabbi Meir",
+    "A foremost fourth-generation Tanna and primary disciple of Rabbi Akiva, whose teachings form the backbone of the anonymous Mishnah. Here he articulates the classic rationale for the seven-day niddah cycle.",
+    "",
+    "sage"
+   ]
+  ],
+  "31b:16:3": [
+   [
+    "Shir HaShirim 2:14 (Your Voice Is Sweet)",
+    "יוֹנָתִי בְּחַגְוֵי הַסֶּלַע בְּסֵתֶר הַמַּדְרֵגָה הַרְאִינִי אֶתּ־מַרְאַיִךְ הַשְׁמִיעִינִי אֶת־קוֹלֵךְ כִּי־קוֹלֵךְ עָרֵב וּמַרְאֵיךְ נָאוֶה׃ — O my dove, who art in the clefts of the rock, in the secret places of the cliff, let me see thy countenance, let me hear thy voice; for sweet is thy voice, and thy countenance is comely. (כִּי קוֹלֵךְ עָרֵב וּמַרְאֵךְ נָאוֶה — 'For your voice is sweet and your appearance is comely.' Cited by Rabbi Dostai to conclude his quartet on creation from earth and bone.)",
+    "https://www.sefaria.org/Song_of_Songs.2.14",
+    "pasuk"
+   ]
+  ],
+  "31b:18:1": [
+   [
+    "Bnos Kusim (Cutheans / Samaritans)",
+    "Dafyomi Background explains the opening of Perek 4: Cuthean (Samaritan) girls are presumed niddos from the cradle, and adult Cuthean women treat every shade of blood as impure—ironically causing miscounted days and premature immersion.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-031.htm#amudb"
+   ]
+  ],
+  "31b:18:2": [
+   [
+    "Elyono shel Zav",
+    "A lighter derived impurity conveyed by a garment or covering resting above a zav (affecting foods and liquids, unlike severe midras impurity of bedding beneath a zav). Tosafos defines it as resting partially on the zav and partially on the ground.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-031.htm#amudb"
+   ]
+  ],
+  "31b:1:4": [
+   [
+    "Rava",
+    "A leading fourth-generation Babylonian Amora (circa 280–352 CE), colleague of Abaye and head of the academy in Mechoza. Here he advises repeating the marital act to increase the likelihood of conceiving a son.",
+    "",
+    "sage"
+   ]
+  ],
+  "31b:22:1": [
+   [
+    "Rav Sheshet",
+    "A prominent third-generation Babylonian Amora, renowned for his extraordinary mastery of baraisos. He attributes the Mishnah's cradle-impurity rule to concern for the minority of infants who bleed (chayish l'miuta).",
+    "",
+    "sage"
+   ]
+  ],
+  "31b:2:3": [
+   [
+    "Tehillim 51:7 (U-ve-chet)",
+    "הֵן־בְּעָווֹן חוֹלָלְתִּי וּבְחֵטְא יֶחֱמַתְנִי אִמִּי׃ — Behold, I was shaped in iniquity; and in sin did my mother conceive me. (הֵן בְּעָווֹן חוֹלָלְתִּי וּבְחֵטְא יֶחֱמַתְנִי אִמִּי — 'Behold, in iniquity I was brought forth, and in chet my mother conceived me.' Rabbi Yochanan reads 'chet' in its purifying sense (as in Vayikra 14:52 and Tehillim 51:9).)",
+    "https://www.sefaria.org/Psalms.51.7",
+    "pasuk"
+   ]
+  ],
+  "32a:14:1": [
+   [
+    "Rava",
+    "A leading fourth-generation Babylonian Amora in Mechoza, paired throughout the Talmud with Abaye; here he resolves conflicting age thresholds by distinguishing Halachah l'Moshe miSinai from scriptural drashos.",
+    "",
+    "sage"
+   ]
+  ],
+  "32a:1:1": [
+   [
+    "Rabbi Meir",
+    "A major fourth-generation Tanna and primary disciple of Rabbi Akiva, known for factoring in minority possibilities (chashash l'miuta) and for holding that Cutheans are genuine converts.",
+    "",
+    "sage"
+   ]
+  ],
+  "32a:2:3": [
+   [
+    "Devarim 25:7",
+    "וְאִם־לֹא יַחְפֹּץ הָאִישׁ לָקַחַת אֶת־יְבִמְתּוֹ וְעָלְתָה יְבִמְתּוֹ הַשַּׁעְרָה אֶל־הַזְּקֵנִים וְאָמְרָה מֵאֵין יְבָמִי לְהָקִים לְאָחִיו שֵׁם בְּיִשְׂרָאֵל לֹא אָבָה יַבְּמִי׃ — And if the man like not to take his brother’s wife, then let his brother’s wife go up to the gate to the elders, and say, My husband’s brother refuses to raise up to his brother a name in Yisra᾽el, he will not perform the duty of a husband’s brother. (The verse 'And if the man does not wish to take his brother's wife' establishes that chalitzah requires an adult man ('ish')—and by hekesh an adult woman—excluding minors.)",
+    "https://www.sefaria.org/Deuteronomy.25.7",
+    "pasuk"
+   ]
+  ],
+  "32a:6:10": [
+   [
+    "Pumbedita",
+    "A major Babylonian academy city outside the Land of Israel, whose precedent raises the question of Diaspora terumah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-032.htm"
+   ]
+  ],
+  "32a:6:4": [
+   [
+    "Ein Bul",
+    "A town in the Land of Israel cited by Rabbi Yosi as the site of a historical precedent where a newborn girl experienced bleeding and was immersed before her mother.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-032.htm"
+   ]
+  ],
+  "32a:6:7": [
+   [
+    "Beit Shearim",
+    "A prominent Galilee town in the Land of Israel, later the seat of Rabbi Yehudah HaNasi (Rebbi), where a similar precedent of a newborn girl's immersion occurred.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-032.htm"
+   ]
+  ],
+  "32a:7:5": [
+   [
+    "Terumas Chutz la'Aretz",
+    "In Diaspora regions, terumah is forbidden only to someone with an intrinsic bodily-discharge impurity (such as zav, zavah, or niddah) and only regarding eating or equivalent use, not mere touching.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-032.htm"
+   ]
+  ],
+  "32a:8:4": [
+   [
+    "Sichah k'Achilah",
+    "The halachic principle that anointing the body with oil is treated like eating or drinking it for prohibitions such as impure consumption of terumah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-032.htm"
+   ]
+  ],
+  "32a:8:5": [
+   [
+    "Vayikra 22:15",
+    "וְלֹא יְחַלְּלוּ אֶת־קָדְשֵׁי בְּנֵי יִשְׂרָאֵל אֵת אֲשֶׁר־יָרִימוּ לַיהוָה׃ — And they shall not profane the holy things of the children of Yisra᾽el, which they offer to the Lord; (Warning not to profane the sacred offerings of Israel, expounded here as a support to include anointing with terumah oil under the prohibition against eating in impurity.)",
+    "https://www.sefaria.org/Leviticus.22.15",
+    "pasuk"
+   ]
+  ],
+  "32a:9:6": [
+   [
+    "Tehillim 109:18",
+    "וַיִּלְבַּשׁ קְלָלָה כְּמַדּוֹ וַתָּבֹא כַמַּיִם בְּקִרְבּוֹ וְכַשֶּׁמֶן בְּעַצְמוֹתָיו׃ — And he clothed himself with cursing like his garment, and it came into his bowels like water, and like oil into his bones. (Poetic parallel 'like water into his innards and like oil into his bones,' cited as an asmakhta illustrating that oil absorbed by the body resembles liquid consumed.)",
+    "https://www.sefaria.org/Psalms.109.18",
+    "pasuk"
+   ]
+  ],
+  "32b:13:2": [
+   [
+    "Ones",
+    "An external or involuntary physical trigger (Hebrew/Aramaic); a male zav is excluded from impurity caused by ones ('mi'besaro'), whereas a female is not.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-032.htm#amudb"
+   ]
+  ],
+  "32b:15:3": [
+   [
+    "Elyono shel Zav",
+    "Anything placed above a zav (under whose weight he lies), which carries light impurity affecting only foods and liquids rather than the severe midras impurity of what lies beneath him.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-032.htm#amudb"
+   ]
+  ],
+  "32b:1:1": [
+   [
+    "L'Mi'utei Ish me'Odem",
+    "The exegetical exclusion derived from the extra conjunction in Vayikra 15:18–19 teaching that a man does not contract niddah/zivah impurity through red-colored semen or red blood.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-032.htm#amudb"
+   ]
+  ],
+  "32b:3:7": [
+   [
+    "Shomeres Yom k'Neged Yom",
+    "A minor zavah who experiences blood on one or two days during the eleven days of zivah and must observe one clean day corresponding to each day of bleeding.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-032.htm#amudb"
+   ]
+  ],
+  "32b:6:3": [
+   [
+    "Vayikra 15:2",
+    "דַּבְּרוּ אֶל־בְּנֵי יִשְׂרָאֵל וַאֲמַרְתֶּם אֲלֵהֶם אִישׁ אִישׁ כִּי יִהְיֶה זָב מִבְּשָׂרוֹ זוֹבוֹ טָמֵא הוּא׃ — Speak to the children of Yisra᾽el, and say to them, When any man has a running issue out of his flesh, because of his issue he is unclean. (Opening verse of the zav passage ('ish ish ki yihyeh zav mi'besaro'), whose doubled wording 'a man, a man' is expounded by Rabbi Yehudah to include a one-day-old boy in zivah.)",
+    "https://www.sefaria.org/Leviticus.15.2",
+    "pasuk"
+   ]
+  ],
+  "32b:6:7": [
+   [
+    "Rabbi Yehudah",
+    "Rabbi Yehudah bar Ilai, a prominent fourth-generation Tanna and disciple of Rabbi Akiva, who derives a one-day-old boy's zivah status from 'ish ish.'",
+    "",
+    "sage"
+   ]
+  ],
+  "32b:7:3": [
+   [
+    "Vayikra 15:33",
+    "וְהַדָּוָה בְּנִדָּתָהּ וְהַזָּב אֶת־זוֹבוֹ לַזָּכָר וְלַנְּקֵבָה וּלְאִישׁ אֲשֶׁר יִשְׁכַּב עִם־טְמֵאָה׃ — and of her that is sick in her menstrual flow, and of him that has an issue, of the man, and of the woman, and of him that lies with her that is unclean. (Concluding verse of the discharge laws ('for the male and for the female'), expounded by Rabbi Yishmael ben Rabbi Yochanan ben Berokah to encompass both adults and minors.)",
+    "https://www.sefaria.org/Leviticus.15.33",
+    "pasuk"
+   ]
+  ],
+  "33a:12:1": [
+   [
+    "Abaye",
+    "A leading fourth-generation Babylonian Amora, head of the Pumbedita academy and frequent disputant of Rava; here he resolves a klal u'prat objection by noting the intervening clause.",
+    "",
+    "sage"
+   ]
+  ],
+  "33a:16:3": [
+   [
+    "Rabbi Yitzchak Magdelaah",
+    "An Amora (from the locality of Magdala) who narrows the Mishnah's presumption of Cuthean men as boalei niddos specifically to married men.",
+    "",
+    "sage"
+   ]
+  ],
+  "33a:1:2": [
+   [
+    "Vayikra 15:5",
+    "וְאִישׁ אֲשֶׁר יִגַּע בְּמִשְׁכָּבוֹ יְכַבֵּס בְּגָדָיו וְרָחַץ בַּמַּיִם וְטָמֵא עַד־הָעָרֶב׃ — And whoever touches his bed shall wash his clothes, and bathe himself in water, and be unclean until evening. (Establishes severe midras impurity for one who touches the couch beneath a zav, freeing Vayikra 15:10 ('anything under him') to teach the lighter elyono shel zav.)",
+    "https://www.sefaria.org/Leviticus.15.5",
+    "pasuk"
+   ]
+  ],
+  "33a:20:3": [
+   [
+    "Miktzas ha'Yom k'Kulo",
+    "The halachic principle that a fraction of a day counts as an entire day, invoked by Rami bar Chama regarding the day a zavah ceases bleeding.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-033.htm"
+   ]
+  ],
+  "33a:24:2": [
+   [
+    "Poletes Shichvas Zera",
+    "A woman who discharges residual semen after cohabitation during her seven clean days; Rami bar Chama asks whether this disrupts her zivah count.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-033.htm"
+   ]
+  ],
+  "33a:3:1": [
+   [
+    "Nitko ha'Kasuv",
+    "Exegetical principle meaning Scripture deliberately detached a case (here the zav's elyon or boel niddah's couch) from severe impurity and downgraded it to light impurity affecting only foods and liquids.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-033.htm"
+   ]
+  ],
+  "33a:5:2": [
+   [
+    "Vayikra 15:24",
+    "וְאִם שָׁכֹב יִשְׁכַּב אִישׁ אֹתָהּ וּתְהִי נִדָּתָהּ עָלָיו וְטָמֵא שִׁבְעַת יָמִים וְכָל־הַמִּשְׁכָּב אֲשֶׁר־יִשְׁכַּב עָלָיו יִטְמָא׃ — And if any man lie with her at all, and her menstrual flow be upon him, he shall be unclean seven days: and all the bed on which he lies shall be unclean. (Governs a man who cohabits with a niddah ('and her niddah impurity shall be upon him'), assigning him an independent seven-day count and severe contact/heset impurity while downgrading his couch.)",
+    "https://www.sefaria.org/Leviticus.15.24",
+    "pasuk"
+   ]
+  ],
+  "33b:13:3": [
+   [
+    "Sfek Sfeika",
+    "A double doubt (here: whether the Cuthean cohabited recently, and if so whether his wife improperly combined red and green blood); terumah is never burned on account of a double doubt.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-033.htm#amudb"
+   ]
+  ],
+  "33b:15:4": [
+   [
+    "Rabbi Yosi",
+    "Rabbi Yosi ben Chalafta, a leading fourth-generation Tanna who holds that daughters of Sadducees retain the default presumption of Israelite women unless they actively separate to their fathers' ways.",
+    "",
+    "sage"
+   ]
+  ],
+  "33b:21:1": [
+   [
+    "Tzinnora",
+    "Aramaic term for a drop or spray of saliva; moist spittle of a zav or boel niddah is a primary vector of ritual impurity.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-033.htm#amudb"
+   ]
+  ],
+  "33b:2:1": [
+   [
+    "L'Fum Churpa Shabeshta",
+    "Rava's Aramaic expression meaning 'according to the sharpness of the mind, so is the error,' critiquing an overly subtle question that overlooks a basic halachic limit.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-033.htm#amudb"
+   ]
+  ],
+  "33b:3:2": [
+   [
+    "Vayikra 15:28",
+    "וְאִם־טָהֲרָה מִזּוֹבָהּ וְסָפְרָה לָּהּ שִׁבְעַת יָמִים וְאַחַר תִּטְהָר׃ — But if she be cleansed of her issue, then she shall number to herself seven days, and after that she shall be clean. (States 'and afterward she shall be pure' after seven clean days of a zavah, requiring an unbroken count free from interrupting zivah impurity.)",
+    "https://www.sefaria.org/Leviticus.15.28",
+    "pasuk"
+   ]
+  ],
+  "33b:4:2": [
+   [
+    "Vayikra 15:13",
+    "וְכִי־יִטְהַר הַזָּב מִזּוֹבוֹ וְסָפַר לוֹ שִׁבְעַת יָמִים לְטָהֳרָתוֹ וְכִבֶּס בְּגָדָיו וְרָחַץ בְּשָׂרוֹ בְּמַיִם חַיִּים וְטָהֵר׃ — And when he that has an issue is cleansed of his issue; then he shall number to himself seven days for his cleansing, and wash his clothes, and bathe his flesh in running water, and he shall be clean. (States 'seven days for his purification' (l'tohoraso) for a male zav, parallel to the zavah's continuity requirement.)",
+    "https://www.sefaria.org/Leviticus.15.13",
+    "pasuk"
+   ]
+  ],
+  "33b:6:2": [
+   [
+    "Tevach",
+    "A town visited by Rav Pappa where the scholar Rav Shmuel hosted him and posed the contradiction regarding burning terumah over Cuthean garments.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-033.htm#amudb"
+   ],
+   [
+    "Rav Pappa",
+    "A prominent fifth-generation Babylonian Amora and disciple of Abaye and Rava, who founded the academy in Naresh.",
+    "",
+    "sage"
+   ]
+  ],
+  "34a:1:1": [
+   [
+    "Am Ha'aretz on a Festival",
+    "During the three pilgrimage festivals, the Sages temporarily suspended the ordinary rabbinic impurity of an am ha'aretz, treating all Israelites gathered in Jerusalem as chaverim. This leniency was designed to foster unity and shared hospitality during the festival, without affecting biblical-level impurities.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-034.htm"
+   ]
+  ],
+  "34a:1:3": [
+   [
+    "Shoftim 20:11",
+    "וַיֵּאָסֵף כָּל־אִישׁ יִשְׂרָאֵל אֶל־הָעִיר כְּאִישׁ אֶחָד חֲבֵרִים׃ — So all the men of Yisra᾽el were gathered against the city, as one united company. (The verse 'And all the men of Israel gathered to the city as one man, fellows (chaverim)' appears in the concubine at Gibeah narrative; the Gemara borrows its wording to express how national gathering on a pilgrimage festival elevates everyone to chaver status.)",
+    "https://www.sefaria.org/Judges.20.11",
+    "pasuk"
+   ]
+  ],
+  "34a:2:3": [
+   [
+    "Beis Shammai",
+    "The academy founded by Shammai HaZaken (late Second Temple era, zug with Hillel). In most halachic disputes, the law follows Beis Hillel, though the Mishnah preserves Beis Shammai's rigorous conceptual reasoning.",
+    "",
+    "sage"
+   ]
+  ],
+  "34a:5:1": [
+   [
+    "Vayikra 15:2",
+    "דַּבְּרוּ אֶל־בְּנֵי יִשְׂרָאֵל וַאֲמַרְתֶּם אֲלֵהֶם אִישׁ אִישׁ כִּי יִהְיֶה זָב מִבְּשָׂרוֹ זוֹבוֹ טָמֵא הוּא׃ — Speak to the children of Yisra᾽el, and say to them, When any man has a running issue out of his flesh, because of his issue he is unclean. ('Speak to the Children of Israel and say to them: Any man who has a zov discharge' — the opening verse of the laws of zivah, from which the Sages derive that biblical zivah applies specifically to Bnei Yisrael and not to non-Jews.)",
+    "https://www.sefaria.org/Leviticus.15.2",
+    "pasuk"
+   ]
+  ],
+  "34a:7:2": [
+   [
+    "Hekera (Distinguishing Sign)",
+    "When the Sages impose a rabbinic impurity that resembles a biblical one, they sometimes create a visible distinction (hekera)—such as exempting a specific fluid—so the public will not mistake the decree for Torah law and burn terumah or kodashim unnecessarily.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-034.htm"
+   ]
+  ],
+  "34a:9:1": [
+   [
+    "Rava",
+    "Major fourth-generation Babylonian Amora (died 352 CE), student of Rav Nachman and colleague/debater of Abaye, famed for his penetrating conceptual synthesis and leading the yeshiva of Mechoza.",
+    "",
+    "sage"
+   ]
+  ],
+  "34a:9:3": [
+   [
+    "Keri",
+    "Hebrew קֶרִי — a seminal emission; in biblical law (Vayikra 15:16), a Jewish man who experiences keri contracts light impurity until evening, unlike a non-Jew whose semen is pure even rabbinically.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-034.htm"
+   ]
+  ],
+  "34b:10:1": [
+   [
+    "Im Eino Inyan",
+    "A classical Talmudic hermeneutical principle: if a scriptural phrase serves no necessary purpose in its immediate subject ('if it has no application to X'), redirect it to teach a law in an adjacent or related domain.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-034.htm#amudb"
+   ]
+  ],
+  "34b:14:1": [
+   [
+    "Reish Lakish",
+    "Rabbi Shimon ben Lakish, leading second-generation Amora in Eretz Yisrael and lifelong study partner (chevrusa) of Rabbi Yochanan in Tiberias.",
+    "",
+    "sage"
+   ]
+  ],
+  "34b:13:3": [
+   [
+    "Vayikra 15:32",
+    "זֹאת תּוֹרַת הַזָּב וַאֲשֶׁר תֵּצֵא מִמֶּנּוּ שִׁכְבַת־זֶרַע לְטָמְאָה־בָהּ׃ — This is the Tora of him that has an issue, and of him whose semen goes from him, and he is defiled with it; ('This is the law of the zav, and of one from whom semen goes forth' — juxtaposing zivah with semen, which underpins both the minor zav ruling and the first-sighting contact impurity rules.)",
+    "https://www.sefaria.org/Leviticus.15.32",
+    "pasuk"
+   ]
+  ],
+  "34b:3:1": [
+   [
+    "Three-Day Semen Spoilage Window",
+    "In Talmudic physiology (Shabbos 86b), semen retained inside a woman's body is presumed to spoil and lose its capacity to convey impurity after seventy-two hours (three full days). Rav Pappa leaves unresolved whether this same timeline applies inside a non-Jewish woman.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-034.htm#amudb"
+   ]
+  ],
+  "34b:3:2": [
+   [
+    "Rav Pappa",
+    "Fifth-generation Babylonian Amora (c. 300–375 CE), student of Abaye and Rava and head of the academy at Nares near Sura, known for resolving debates and recording unresolved inquiries (teiku).",
+    "",
+    "sage"
+   ]
+  ],
+  "34b:5:1": [
+   [
+    "Chavil (חֲבִיל)",
+    "Aramaic term glossed by Rashi as 'cham' (hot). In Rav Pappa's inquiry, internal bodily heat caused by emotional anxiety or diet accelerates the decomposition of retained semen.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-034.htm#amudb"
+   ]
+  ],
+  "34b:6:2": [
+   [
+    "Rabbi Yitzchak",
+    "Third-generation Amora from Eretz Yisrael (Rabbi Yitzchak Nafcha), frequently cited in both Bavli and Yerushalmi for scriptural exegesis and aggadic teachings.",
+    "",
+    "sage"
+   ]
+  ],
+  "35a:4:7": [
+   [
+    "Vayikra 15:33",
+    "וְהַדָּוָה בְּנִדָּתָהּ וְהַזָּב אֶת־זוֹבוֹ לַזָּכָר וְלַנְּקֵבָה וּלְאִישׁ אֲשֶׁר יִשְׁכַּב עִם־טְמֵאָה׃ — and of her that is sick in her menstrual flow, and of him that has an issue, of the man, and of the woman, and of him that lies with her that is unclean. ('And one who discharges his flow, for a male and for a female' — the accusative particle 'es' (אֶת) in this verse generates the dispute between the Rabbis and Rabbi Eliezer over whether a male zav is equated to a female regarding ones on his third or fourth sighting.)",
+    "https://www.sefaria.org/Leviticus.15.33",
+    "pasuk"
+   ]
+  ],
+  "35a:10:4": [
+   [
+    "Rabbi Yitzchak (Tanna)",
+    "A Tanna of the late Mishnah/Baraita era who frequently uses the classic exegetical pattern 'Was X not included in the general rule? Why was it singled out? To be lenient and stringent.'",
+    "",
+    "sage"
+   ]
+  ],
+  "35a:3:1": [
+   [
+    "Diskarta",
+    "A town in Babylonia (Daskara), northeast of Baghdad near the Tigris; home to the Amora Rav Yehudah of Diskarta, who appears in several sharp logical challenges to Rava.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-035.htm"
+   ]
+  ],
+  "35a:3:5": [
+   [
+    "Sa'ir ha-Mishtale'ach (Scapegoat)",
+    "On Yom Kippur, the scapegoat sent to Azazel (Vayikra 16:26) renders the person who dispatches it ritually impure—requiring him to wash his garments and bathe—even though the living goat itself cannot contract or hold tumah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-035.htm"
+   ]
+  ],
+  "35a:4:1": [
+   [
+    "Abaye",
+    "Fourth-generation Babylonian Amora (died 338 CE), raised by his uncle Rabbah bar Nachmani and head of the Pumbedisa academy, famous for his debates with Rava.",
+    "",
+    "sage"
+   ]
+  ],
+  "35a:6:1": [
+   [
+    "Rav Huna",
+    "Leading second-generation Babylonian Amora (died 297 CE), prime disciple of Rav and head of the academy at Sura for forty years.",
+    "",
+    "sage"
+   ]
+  ],
+  "35a:7:2": [
+   [
+    "Shiv'ah Derachim (Seven Examinations)",
+    "When a man experiences a zivah sighting, Mishnah Zavim 2:2 mandates checking seven possible external triggers (ones): food, drink, carrying loads, jumping, illness, frightening sights, and aroused thoughts.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-035.htm"
+   ]
+  ],
+  "35b:2:5": [
+   [
+    "Rav",
+    "Abba Arikha (c. 175–247 CE), foremost first-generation Babylonian Amora, disciple of Rabbi Yehudah HaNasi, and founder of the academy at Sura. In ritual matters, the halachah usually follows Rav against Shmuel.",
+    "",
+    "sage"
+   ]
+  ],
+  "35b:13:3": [
+   [
+    "Ma'ayan Echad vs. Shenei Ma'ayonos",
+    "The foundational debate between Rav and Levi over post-childbirth blood: Rav holds there is one single source whose status shifts purely by calendar boundary (day 7/14 and 40/80); Levi holds there are two alternating sources that require a physical pause in bleeding to switch.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-035.htm#amudb"
+   ]
+  ],
+  "35b:14:1": [
+   [
+    "Levi",
+    "Levi bar Sisi, a transitional scholar between Tannaim and Amoraim, disciple of Rabbi Yehudah HaNasi and contemporary of Rav and Shmuel.",
+    "",
+    "sage"
+   ]
+  ],
+  "35b:1:1": [
+   [
+    "Mishkav u-Moshav",
+    "A severe form of impurity transmitted by a zav, zavah, niddah, or yoledes to anything they lie upon (mishkav) or sit upon (moshav), turning the object into a primary source of impurity (av ha-tumah) even without direct skin contact.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-035.htm#amudb"
+   ]
+  ],
+  "35b:15:3": [
+   [
+    "Shofa'as (שׁוֹפַעַת)",
+    "Participial Hebrew term denoting continuous, uninterrupted uterine bleeding without any clean interval—the key diagnostic case distinguishing Rav's single-source model from Levi's two-source model.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-035.htm#amudb"
+   ]
+  ],
+  "35b:7:3": [
+   [
+    "Vayikra 12:2",
+    "דַּבֵּר אֶל־בְּנֵי יִשְׂרָאֵל לֵאמֹר אִשָּׁה כִּי תַזְרִיעַ וְיָלְדָה זָכָר וְטָמְאָה שִׁבְעַת יָמִים כִּימֵי נִדַּת דְּוֺתָהּ תִּטְמָא׃ — Speak to the children of Yisra᾽el, saying, If a woman have conceived seed, and born a man child: then she shall be unclean seven days; as in the days of her menstrual sickness shall she be unclean. ('Like the days of her niddah infirmity (dovasah) she shall be impure (titma)' — the Torah's verse governing childbirth impurity, whose seemingly extra phrasing teaches cohabitor impurity, inclusion of nights, and the seven clean days required of a yoledes b'zov.)",
+    "https://www.sefaria.org/Leviticus.12.2",
+    "pasuk"
+   ]
+  ],
+  "35b:5:5": [
+   [
+    "Deheh (דֵּיהֶה)",
+    "Rare Mishnaic/Aramaic adjective glossed by Rashi as watery, broken down, separated, and lacking cohesion—contrasted with healthy semen, which is cohesive and bound together.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-035.htm#amudb"
+   ]
+  ],
+  "36a:10:1": [
+   [
+    "Mipkidah Lifkidah",
+    "Rabbinic retroactive impurity extending back to a woman's previous clean internal examination, capped at twenty-four hours (me'es le'es). Where me'es le'es cannot apply, the Sages waived mipkidah lifkidah.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-036.htm"
+   ]
+  ],
+  "36a:16:1": [
+   [
+    "Ravina & Rav Ashi",
+    "Leading sixth-generation Babylonian Amoraim in Sura who edited the Babylonian Talmud and regularly reviewed and decided earlier Amoraic disputes.",
+    "",
+    "sage"
+   ]
+  ],
+  "36a:16:2": [
+   [
+    "Sikra",
+    "A town in Babylonia (along the Tigris near Mechoza), home of Rav Shemen of Sikra and cited several times in the Bavli.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-036.htm"
+   ]
+  ],
+  "36a:1:1": [
+   [
+    "Levi",
+    "First-generation Babylonian Amora (student of Rebbi and contemporary of Rav) known for his mastery of baraisos (Tosefta) and frequent legal debates with Rav.",
+    "",
+    "sage"
+   ]
+  ],
+  "36a:1:2": [
+   [
+    "Two Sources (Shenei Ma'ayanos)",
+    "Levi's position that impure childbirth blood and pure blood (dam tohar) originate from two distinct physiological sources, whereas Rav holds there is only one single source whose halachic status shifts at day eight (boy) or fifteen (girl).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-036.htm"
+   ]
+  ],
+  "36a:8:3": [
+   [
+    "Mesulekes Damim (Suppressed Blood)",
+    "A pregnant or nursing woman whose menstrual flow is naturally suppressed. Once three average intervals (onos) pass without bleeding, she is granted dayah sha'atah—no retroactive twenty-four-hour tumah upon her next sighting.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-036.htm"
+   ]
+  ],
+  "36b:12:3": [
+   [
+    "Vayikra 15:25",
+    "וְאִשָּׁה כִּי־יָזוּב זוֹב דָּמָהּ יָמִים רַבִּים בְּלֹא עֶת־נִדָּתָהּ אוֹ כִי־תָזוּב עַל־נִדָּתָהּ כָּל־יְמֵי זוֹב טֻמְאָתָהּ כִּימֵי נִדָּתָהּ תִּהְיֶה טְמֵאָה הִוא׃ — And if a woman have an issue of her blood many days not in the time of her menstruation, or if it run beyond the time of her menstruation; all the days of the issue of her uncleanness shall be as the days of her menstruation: she shall be unclean. (וְאִשָּׁה כִּי יָזוּב זוֹב דָּמָהּ — 'And a woman, when she shall flow a flow of her blood.' The possessive 'damah' excludes blood caused by a fetus (labor), while 'yazuv zov' includes external trauma (ones).)",
+    "https://www.sefaria.org/Leviticus.15.25",
+    "pasuk"
+   ]
+  ],
+  "36b:17:2": [
+   [
+    "Vayikra 15:19",
+    "וְאִשָּׁה כִּי־תִהְיֶה זָבָה דָּם יִהְיֶה זֹבָהּ בִּבְשָׂרָהּ שִׁבְעַת יָמִים תִּהְיֶה בְנִדָּתָהּ וְכָל־הַנֹּגֵעַ בָּהּ יִטְמָא עַד־הָעָרֶב׃ — And if a woman have an issue, and her issue in her flesh be blood, she shall be seven days in her menstrual separation: and whoever touches her shall be unclean until evening. (וְאִשָּׁה כִּי תִהְיֶה זָבָה דָּם יִהְיֶה זֹבָהּ בִּבְשָׂרָהּ — 'And a woman, when she shall have a flow.' Cited to ask why 'zovah' does not similarly exclude labor blood from niddah impurity.)",
+    "https://www.sefaria.org/Leviticus.15.19",
+    "pasuk"
+   ]
+  ],
+  "36b:8:2": [
+   [
+    "Kishui (Hard Labor Bleeding)",
+    "Blood seen during difficult, fetal-induced labor pains prior to delivery. Within the eleven zivah days, such blood does not trigger zivah status unless followed by a painless respite (shofei) adjacent to birth.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-036.htm#amudb"
+   ]
+  ],
+  "36b:21:5": [
+   [
+    "Shofei (Respite from Labor)",
+    "A pause specifically from labor pain—not necessarily from bleeding. Rabbi Eliezer requires a twenty-four-hour span (me'es le'es), while Rabbi Yehoshua requires a full calendar night and its following day.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-036.htm#amudb"
+   ]
+  ],
+  "36b:1:8": [
+   [
+    "Rabbi Eliezer",
+    "Rabbi Eliezer ben Hyrcanus, a leading second-generation Tanna (student of Rabban Yochanan ben Zakkai), frequently paired in halachic disputes with Rabbi Yehoshua.",
+    "",
+    "sage"
+   ]
+  ],
+  "36b:20:2": [
+   [
+    "Vayikra 12:5",
+    "וְאִם־נְקֵבָה תֵלֵד וְטָמְאָה שְׁבֻעַיִם כְּנִדָּתָהּ וְשִׁשִּׁים יוֹם וְשֵׁשֶׁת יָמִים תֵּשֵׁב עַל־דְּמֵי טָהֳרָה׃ — But if she bear a female child, then she shall be unclean two weeks, as in her menstruation: and she shall continue in the blood of her purifying for sixty six days. (וְטָמְאָה שְׁבֻעַיִם כְּנִדָּתָהּ — 'And she shall be impure two weeks like her niddah.' Contrasts niddah (where labor is impure) with zivah (where labor is pure).)",
+    "https://www.sefaria.org/Leviticus.12.5",
+    "pasuk"
+   ]
+  ],
+  "36b:24:5": [
+   [
+    "Asisa (Mortar)",
+    "Aramaic noun meaning a sturdy bronze mortar; used by Rav Assi as a homiletic pun on his own name (Assi/Isi) to assert his resilience against decay.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-036.htm#amudb"
+   ]
+  ],
+  "37a:14:1": [
+   [
+    "Rabbi Marinus",
+    "A Tanna cited in baraisos (also in Nazir and Yevamos) who taught here that childbirth does not cancel the clean-day count of a zavah.",
+    "",
+    "sage"
+   ]
+  ],
+  "37a:15:2": [
+   [
+    "Vayikra 15:28",
+    "וְאִם־טָהֲרָה מִזּוֹבָהּ וְסָפְרָה לָּהּ שִׁבְעַת יָמִים וְאַחַר תִּטְהָר׃ — But if she be cleansed of her issue, then she shall number to herself seven days, and after that she shall be clean. (וְאַחַר תִּטְהָר — 'And afterward she shall become pure.' Rava derives that all seven clean days must pass consecutively without an intervening impurity.)",
+    "https://www.sefaria.org/Leviticus.15.28",
+    "pasuk"
+   ]
+  ],
+  "37a:18:6": [
+   [
+    "Vayikra 15:13",
+    "וְכִי־יִטְהַר הַזָּב מִזּוֹבוֹ וְסָפַר לוֹ שִׁבְעַת יָמִים לְטָהֳרָתוֹ וְכִבֶּס בְּגָדָיו וְרָחַץ בְּשָׂרוֹ בְּמַיִם חַיִּים וְטָהֵר׃ — And when he that has an issue is cleansed of his issue; then he shall number to himself seven days for his cleansing, and wash his clothes, and bathe his flesh in running water, and he shall be clean. (וְכִי יִטְהַר הַזָּב מִזּוֹבוֹ — 'And when the zav becomes pure from his zivah.' Teaching that a male zav counts his clean days even while afflicted with tzaraas.)",
+    "https://www.sefaria.org/Leviticus.15.13",
+    "pasuk"
+   ]
+  ],
+  "37a:1:3": [
+   [
+    "Zevadta",
+    "Aramaic for 'travel provisions'; used euphemistically by Shila bar Avina to instruct his wife to prepare his burial shrouds for the journey to the Next World.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-037.htm"
+   ]
+  ],
+  "37a:3:3": [
+   [
+    "Davar Ha'Gorem vs. Davar Ha'Metamei",
+    "Rava's central conceptual distinction: does ANY discharge that conveys impurity cancel a zavah's seven clean days (davar ha'metamei), or only one capable of causing zivah status (davar ha'gorem)?",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-037.htm"
+   ]
+  ],
+  "37b:11:3": [
+   [
+    "Rav Chisda",
+    "Third-generation Babylonian Amora, senior colleague of Rav Huna and head of the academy of Sura, known for sharp analytical reasoning and debates with Rabbi Chanina and Rabbah.",
+    "",
+    "sage"
+   ]
+  ],
+  "37b:11:4": [
+   [
+    "Rabbi Chanina",
+    "Rabbi Chanina bar Chama, prominent first-generation Eretz Yisrael Amora in Tzippori (Sepphoris), disciple of Rebbi, who argues here with Rav Chisda using the royal-troops parable.",
+    "",
+    "sage"
+   ]
+  ],
+  "37b:15:7": [
+   [
+    "Tunba",
+    "Aramaic for a passing stupor, numbness, or dizziness (rendered by Rashi in Old French as estordison) caused by exhaustion during labor, which can temporarily mask pain.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-037.htm#amudb"
+   ]
+  ],
+  "37b:3:2": [
+   [
+    "Vayikra 12:2",
+    "דַּבֵּר אֶל־בְּנֵי יִשְׂרָאֵל לֵאמֹר אִשָּׁה כִּי תַזְרִיעַ וְיָלְדָה זָכָר וְטָמְאָה שִׁבְעַת יָמִים כִּימֵי נִדַּת דְּוֺתָהּ תִּטְמָא׃ — Speak to the children of Yisra᾽el, saying, If a woman have conceived seed, and born a man child: then she shall be unclean seven days; as in the days of her menstrual sickness shall she be unclean. (כִּימֵי נִדַּת דְּו‍ֹתָהּ תִּטְמָא — 'As the days of her menstrual infirmity she shall be impure.' Expounded for three laws: impurity of one who cohabits with her, nights alongside days, and requiring seven clean days for a yoledes b'zov.)",
+    "https://www.sefaria.org/Leviticus.12.2",
+    "pasuk"
+   ]
+  ],
+  "37b:8:1": [
+   [
+    "Danin Efshar Mi'she'i Efshar",
+    "A Talmudic hermeneutic principle debating whether a law in a 'possible' scenario (childbirth during zivah counting) can be derived from an 'impossible' scenario (niddah during zivah counting). Rabbi Eliezer permits it; Rabbi Akiva rejects it except via a direct hekesh.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-037.htm#amudb"
+   ]
+  ],
+  "38a:12:3": [
+   [
+    "Nefel (Non-Viable Fetus)",
+    "Hebrew term meaning a miscarried or non-viable fetus (from the root נ-פ-ל, 'to fall'). Rabbi Meir rules that a nefel carries no labor-bleeding exemption ('ein koshi linefalim').",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-038.htm"
+   ]
+  ],
+  "38a:15:1": [
+   [
+    "Rabbi Yehudah (bar Ilai) & Rabbi Tarfon",
+    "Rabbi Yehudah bar Ilai (4th-generation Tanna, student of Rabbi Akiva) transmits the rule 'dayah chodsah' in the name of Rabbi Tarfon (3rd-generation Tanna, of the generation between the Temple's destruction and Bar Kochba).",
+    "",
+    "sage"
+   ]
+  ],
+  "38a:18:2": [
+   [
+    "Shipura (Rosh Chodesh Shofar)",
+    "Aramaic noun referring to the shofar blown by Beit Din when sanctifying the new lunar month (Rosh Chodesh). 'Shipura garim' means the court-declared lunar calendar determines the start of the ninth month, contrasting with Shmuel's fixed 271–273 day gestation count.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-038.htm"
+   ]
+  ],
+  "38a:18:3": [
+   [
+    "Shmuel (Mar Shmuel)",
+    "First-generation Babylonian Amora, head of the Nehardea academy and renowned physician and astronomer. Shmuel fixes full-term human gestation at 271, 272, or 273 days (nine complete 30-day months plus up to a three-day implantation window).",
+    "",
+    "sage"
+   ]
+  ],
+  "38a:1:2": [
+   [
+    "Kishui (Protracted Labor Bleeding)",
+    "Labor bleeding (kishui) accompanied by pains during the eleven days of zivah is attributed to the fetus rather than the mother's ordinary cycle, shielding her from zavah impurity. The Gemara debates whether this shield extends indefinitely once begun in zivah (Rav) or only within the eleven-day window (Levi).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-038.htm"
+   ]
+  ],
+  "38a:6:5": [
+   [
+    "Vayikra 15:25 — 'Yemei vekhol yemei'",
+    "וְאִשָּׁה כִּי־יָזוּב זוֹב דָּמָהּ יָמִים רַבִּים בְּלֹא עֶת־נִדָּתָהּ אוֹ כִי־תָזוּב עַל־נִדָּתָהּ כָּל־יְמֵי זוֹב טֻמְאָתָהּ כִּימֵי נִדָּתָהּ תִּהְיֶה טְמֵאָה הִוא׃ — And if a woman have an issue of her blood many days not in the time of her menstruation, or if it run beyond the time of her menstruation; all the days of the issue of her uncleanness shall be as the days of her menstruation: she shall be unclean. (Abba Shaul cites Vayikra 15:25 ('many days... or all the days of her flow') to include minor zavah days within the fetal labor-bleeding exemption, mirroring the exclusion derived from 'damah' (her blood).)",
+    "https://www.sefaria.org/Leviticus.15.25",
+    "pasuk"
+   ]
+  ],
+  "38b:11:5": [
+   [
+    "Dayo (Principle of Kal v'Chomer)",
+    "Abbreviation of 'dayo laba min hadin lihiyos kaniddon' — literally, 'it is sufficient for that which is derived by inference to be like the source case.' A kal v'chomer may not produce a result more lenient or more stringent than its premise.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-038.htm#amudb"
+   ]
+  ],
+  "38b:17:4": [
+   [
+    "Vayikra 12:7 — 'Ve'taherah mimekor dameha'",
+    "וְהִקְרִיבוֹ לִפְנֵי יְהוָה וְכִפֶּר עָלֶיהָ וְטָהֲרָה מִמְּקֹר דָּמֶיהָ זֹאת תּוֹרַת הַיֹּלֶדֶת לַזָּכָר אוֹ לַנְּקֵבָה׃ — who shall offer it before the Lord, and make atonement for her; and she shall be cleansed from the issue of her blood. This is the Tora for her that has born a male or a female. (Rava uses this verse ('and she shall be pure from the source of her blood') to highlight Rabbi Eliezer's winning rebuttal: if 'her blood' excludes fetal blood from zivah, it should likewise exclude fetal blood from dam tohar.)",
+    "https://www.sefaria.org/Leviticus.12.7",
+    "pasuk"
+   ]
+  ],
+  "38b:2:2": [
+   [
+    "Gestation of 271–273 Days & Herayon",
+    "Full-term nine-month gestation is anchored at 271 days (nine 30-day months plus the day of birth), extending up to 273 days if implantation occurs on day two or three. The word 'herayon' (pregnancy) in Ruth 4:13 has the numerical value 271, reflecting why the early pious ones scheduled relations from Wednesday onward (since 273 = 39 exact weeks) to avoid Shabbat deliveries.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-038.htm#amudb"
+   ]
+  ],
+  "38b:2:3": [
+   [
+    "Ruth 4:13 — 'Va'yiten Hashem lah herayon'",
+    "Scriptural allusion (asmachta) cited by Mar Zutra: the gematria of הֵרָיוֹן (5+200+10+6+50) equals 271 days, supporting the early pious ones' baseline gestation count.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-038.htm#amudb"
+   ]
+  ],
+  "38b:3:3": [
+   [
+    "I Samuel 1:20 — 'Litekufos hayamim'",
+    "Cited by Mar Zutra to show that a viable seven-month child can be born in an incomplete seventh month: the minimum of plural 'tekufos' (seasons) is two (six months) and minimum of plural 'yamim' (days) is two.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-038.htm#amudb"
+   ]
+  ],
+  "38b:4:4": [
+   [
+    "Vayikra 12:5 — 'Vetam'ah shavuayim keniddasah'",
+    "וְאִם־נְקֵבָה תֵלֵד וְטָמְאָה שְׁבֻעַיִם כְּנִדָּתָהּ וְשִׁשִּׁים יוֹם וְשֵׁשֶׁת יָמִים תֵּשֵׁב עַל־דְּמֵי טָהֳרָה׃ — But if she bear a female child, then she shall be unclean two weeks, as in her menstruation: and she shall continue in the blood of her purifying for sixty six days. (Shmuel derives both the exemption of labor bleeding from zivah ('like her niddah, not like her zivah') and Rabbi Yose and Rabbi Shimon's two-week labor cap ('shavuayim', fourteen days) from this verse.)",
+    "https://www.sefaria.org/Leviticus.12.5",
+    "pasuk"
+   ]
+  ],
+  "38b:9:5": [
+   [
+    "Rabbi Eliezer (ben Hyrcanus)",
+    "Leading second-generation Tanna (disciple of Rabban Yochanan ben Zakkai), who invokes the principle of dayo against the Sages to rule that labor blood within the eighty pure days after a daughter's birth is impure.",
+    "",
+    "sage"
+   ]
+  ],
+  "39a:13:3": [
+   [
+    "Rav Yosef & Abaye",
+    "Rav Yosef (third-generation Babylonian Amora, head of Pumbedisa) suffered an illness that erased his memory of prior studies; his devoted disciple Abaye (fourth-generation Amora) regularly restored forgotten traditions to him.",
+    "",
+    "sage"
+   ]
+  ],
+  "39a:16:2": [
+   [
+    "Diskarta",
+    "A town in Babylonia (near Baghdad), home of Rav Yehudah of Diskarta, before whom Rav Pappa posed his inquiry about zivah-period veses concern.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-039.htm"
+   ]
+  ],
+  "39a:5:3": [
+   [
+    "Chezkas Taharah & Orach biZmano Ba",
+    "After the seven-day niddah window, all eleven zivah days stand in a presumption of purity (chezkas taharah) because menstrual blood is presumed to have subsided. By contrast, when a woman's established fixed cycle (veses kavua) arrives, the opposing presumption 'orach bizmano ba' (a regular flow arrives at its appointed time) renders her impure if she fails to examine.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-039.htm"
+   ]
+  ],
+  "39a:2:5": [
+   [
+    "Machabei (Hiding Place)",
+    "Hebrew noun meaning a shelter or hiding place (root ח-ב-א, 'to hide'). Rashi explains this refers to fleeing bandits or a besieging army (karkom), where acute anxiety suppresses menstrual bleeding according to Rabbi Meir.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-039.htm"
+   ]
+  ],
+  "39a:4:3": [
+   [
+    "Rav Yehudah (bar Yechezkel)",
+    "Second-generation Babylonian Amora, disciple of Rav and Shmuel and founder of the academy of Pumbedisa. He interprets the eleven days' presumption of purity as exempting a woman from routine morning and evening examinations.",
+    "",
+    "sage"
+   ]
+  ],
+  "39b:10:5": [
+   [
+    "Damei Yesiri (Excess Blood)",
+    "Aramaic phrase meaning 'additional/excess blood.' Rav Huna explains Rabbi Yochanan's case as a woman whose early sighting on the 25th is treated as supplemental blood while the 1st remains her true menstrual anchor.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-039.htm#amudb"
+   ]
+  ],
+  "39b:11:2": [
+   [
+    "Eretz Yisrael (Ravin & Nechosei Yama)",
+    "The Land of Israel, whence Ravin and the traveling scholars ('nechosei yama', those who descend to the sea) brought authoritative Amoraic traditions back to the academies of Babylonia.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-039.htm#amudb"
+   ]
+  ],
+  "39b:3:3": [
+   [
+    "Pischah ('Its Opening')",
+    "Aramaic/Hebrew term denoting the physiological opening of the niddah-and-zivah count (7 niddah days + 11 zivah days) triggered by an actual sighting of blood. Rav Pappa's two-clock assumption separates this count from the skipped cycle date, which Rav Huna brei d'Rav Yehoshua refutes via the hen parable.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-039.htm#amudb"
+   ]
+  ],
+  "39b:4:1": [
+   [
+    "Rav Huna brei d'Rav Yehoshua",
+    "Fifth-generation Babylonian Amora, close colleague of Rav Pappa, who refuted Rav Pappa's skipped-date proof with the parable of the laying hen and whose reading of Rabbi Yochanan was confirmed by Ravin.",
+    "",
+    "sage"
+   ]
+  ],
+  "39b:5:3": [
+   [
+    "Tarnegolta (Laying Hen)",
+    "Aramaic for hen. Rav Huna uses the everyday rhythm of a hen that lays every other day, pauses two days, and resumes laying forward ('kidlakameih') rather than catching up ('kidmeikara') to prove biological cycles reset from actual sightings.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-039.htm#amudb"
+   ]
+  ],
+  "40a:12:2": [
+   [
+    "Leidah Shelifnei Melos",
+    "A second birth occurring before the completion (melos) of the mother's purity days from the first birth (40 days for a boy, 80 for a girl), allowing one korban yoledes to cover both.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm"
+   ]
+  ],
+  "40a:14:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan bar Nappacha, leading second-generation Amora of the Land of Israel and head of the academy in Teveriah.",
+    "",
+    "sage"
+   ]
+  ],
+  "40a:19:4": [
+   [
+    "Vayikra 6:2",
+    "צַו אֶת־אַהֲרֹן וְאֶת־בָּנָיו לֵאמֹר זֹאת תּוֹרַת הָעֹלָה הִוא הָעֹלָה עַל מוֹקְדָה עַל־הַמִּזְבֵּחַ כָּל־הַלַּיְלָה עַד־הַבֹּקֶר וְאֵשׁ הַמִּזְבֵּחַ תּוּקַד בּוֹ׃ — Command Aharon and his sons, saying, This is the Tora of the burnt offering: It is the burnt offering, which shall be burning upon the altar all night until the morning, and the fire of the altar shall be kept burning in it. (\"This is the law of the burnt offering, it is the burnt offering\" (זֹאת תּוֹרַת הָעוֹלָה הִיא הָעוֹלָה) — source of both the unifying rule 'im alu lo yeirdu' and its exclusionary clauses.)",
+    "https://www.sefaria.org/Leviticus.6.2",
+    "pasuk"
+   ]
+  ],
+  "40a:1:2": [
+   [
+    "Yotzei Dofen (Cesarean Delivery)",
+    "A child extracted through an incision in the abdominal wall rather than through the natural birth canal. The Mishnah disputes whether this triggers childbirth tumah, taharah, and a korban yoledes.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm"
+   ]
+  ],
+  "40a:4:3": [
+   [
+    "Dofen",
+    "Hebrew noun meaning 'wall' or 'side'; in Talmudic anatomy it refers to the abdominal wall incised in a Cesarean extraction.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm"
+   ]
+  ],
+  "40a:1:6": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon bar Yochai, prominent fourth-generation Tanna and disciple of Rabbi Akiva; known for seeking the underlying rationale (ta'ama d'kra) of Biblical laws.",
+    "",
+    "sage"
+   ]
+  ],
+  "40a:2:2": [
+   [
+    "Bayis HaChitzon (Outer Chamber)",
+    "The internal vaginal canal beyond the uterine opening where female menstrual and zivah blood already conveys tumah, even before emerging outside the body.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm"
+   ]
+  ],
+  "40a:2:3": [
+   [
+    "Vayikra 15:19",
+    "וְאִשָּׁה כִּי־תִהְיֶה זָבָה דָּם יִהְיֶה זֹבָהּ בִּבְשָׂרָהּ שִׁבְעַת יָמִים תִּהְיֶה בְנִדָּתָהּ וְכָל־הַנֹּגֵעַ בָּהּ יִטְמָא עַד־הָעָרֶב׃ — And if a woman have an issue, and her issue in her flesh be blood, she shall be seven days in her menstrual separation: and whoever touches her shall be unclean until evening. (\"Blood shall be her flow in her flesh\" (דָּם יִהְיֶה זֹבָהּ בִּבְשָׂרָהּ) — the preposition 'in' grounds internal tumah for niddah and zavah discharges.)",
+    "https://www.sefaria.org/Leviticus.15.19",
+    "pasuk"
+   ]
+  ],
+  "40a:3:1": [
+   [
+    "Terumah",
+    "The priestly heave-offering separated from produce in the Land of Israel, which Kohanim may eat only while in a state of ritual purity (taharah).",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm"
+   ]
+  ],
+  "40a:4:2": [
+   [
+    "Rabbi Mani bar Pattish",
+    "Amora of the Land of Israel who cites the scriptural source ('ki tazria') for the Rabbanan's exclusion of yotzei dofen from childbirth tumah.",
+    "",
+    "sage"
+   ],
+   [
+    "Tumtum and Androginos",
+    "A tumtum has concealed, indeterminate anatomy; an androginos possesses both male and female anatomical features. Both trigger childbirth tumah stringently like a female.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm"
+   ]
+  ],
+  "40a:4:4": [
+   [
+    "Vayikra 12:2",
+    "דַּבֵּר אֶל־בְּנֵי יִשְׂרָאֵל לֵאמֹר אִשָּׁה כִּי תַזְרִיעַ וְיָלְדָה זָכָר וְטָמְאָה שִׁבְעַת יָמִים כִּימֵי נִדַּת דְּוֺתָהּ תִּטְמָא׃ — Speak to the children of Yisra᾽el, saying, If a woman have conceived seed, and born a man child: then she shall be unclean seven days; as in the days of her menstrual sickness shall she be unclean. (\"When a woman conceives and gives birth to a male\" (אִשָּׁה כִּי תַזְרִיעַ וְיָלְדָה זָכָר) — linked by the Rabbanan to require birth through the natural place of conception.)",
+    "https://www.sefaria.org/Leviticus.12.2",
+    "pasuk"
+   ]
+  ],
+  "40a:6:2": [
+   [
+    "Reish Lakish",
+    "Rabbi Shimon ben Lakish, second-generation Amora in the Land of Israel and frequent disputant and study partner of Rabbi Yochanan.",
+    "",
+    "sage"
+   ]
+  ],
+  "40b:1:1": [
+   [
+    "Nishchetah BaLailah",
+    "A sacrifice slaughtered at night, which Rabbi Yehudah excludes from remaining on the altar because sacrificial slaughter is restricted to daytime hours.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm#amudb"
+   ]
+  ],
+  "40b:1:3": [
+   [
+    "Kela'im",
+    "Hebrew noun meaning 'curtains' or 'hangings', referring to the perimeter enclosures of the Mishkan/Temple courtyard beyond which sacrificial blood becomes disqualified.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm#amudb"
+   ]
+  ],
+  "40b:2:1": [
+   [
+    "Rabbi Shimon",
+    "Rabbi Shimon bar Yochai, who here interprets 'toras ha'olah' broadly so that all procedural Temple disqualifications remain on the altar once placed there.",
+    "",
+    "sage"
+   ]
+  ],
+  "40b:2:10": [
+   [
+    "Notar",
+    "From the Hebrew root יתר ('to remain over') — sacrificial portions left unconsumed or unburned past their permitted deadline.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm#amudb"
+   ]
+  ],
+  "40b:2:7": [
+   [
+    "HaLan (Overnight Blood)",
+    "Sacrificial blood left overnight past sunset on the day of slaughter, rendering it disqualified for sprinkling—yet remaining on the altar once ascended according to Rabbi Shimon.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm#amudb"
+   ]
+  ],
+  "40b:4:1": [
+   [
+    "Vayikra 6:2",
+    "צַו אֶת־אַהֲרֹן וְאֶת־בָּנָיו לֵאמֹר זֹאת תּוֹרַת הָעֹלָה הִוא הָעֹלָה עַל מוֹקְדָה עַל־הַמִּזְבֵּחַ כָּל־הַלַּיְלָה עַד־הַבֹּקֶר וְאֵשׁ הַמִּזְבֵּחַ תּוּקַד בּוֹ׃ — Command Aharon and his sons, saying, This is the Tora of the burnt offering: It is the burnt offering, which shall be burning upon the altar all night until the morning, and the fire of the altar shall be kept burning in it. (\"This is the law of the burnt offering\" (זֹאת תּוֹרַת הָעוֹלָה) — Rabbi Shimon reads 'toras' as a single inclusive rule ('im alu lo yeirdu') for offerings disqualified inside the Sanctuary.)",
+    "https://www.sefaria.org/Leviticus.6.2",
+    "pasuk"
+   ]
+  ],
+  "40b:5:3": [
+   [
+    "Muktzeh (Idolatry)",
+    "In sacrificial law, an animal explicitly set aside to be offered for idolatrous worship—distinct from the Shabbat law category of muktzeh.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-040.htm#amudb"
+   ]
+  ],
+  "41a:12:6": [
+   [
+    "Ravina",
+    "Leading late Babylonian Amora who initially interprets the baraisa's latter clause as referring to labor blood exiting through the womb prior to Cesarean delivery.",
+    "",
+    "sage"
+   ]
+  ],
+  "41a:1:5": [
+   [
+    "Pesulan BaKodesh",
+    "A disqualification arising within the Temple Courtyard (Azarah), after an offering entered intrinsically fit—defining which disqualified offerings remain on the altar once placed there.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-041.htm"
+   ],
+   [
+    "Azarah (Temple Courtyard)",
+    "The sacred courtyard surrounding the Temple and outer altar in Yerushalayim; entry into the Azarah while fit marks the threshold for 'im alu lo yeirdu'.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-041.htm"
+   ]
+  ],
+  "41a:2:5": [
+   [
+    "Rav Huna brei d'Rav Nassan",
+    "Fifth/sixth-generation Babylonian Amora who attempts to restrict the baraisa's exclusion of yotzei dofen to a bechor rather than general kodashim.",
+    "",
+    "sage"
+   ]
+  ],
+  "41a:6:3": [
+   [
+    "Valdos Kodashim B'Havayasan",
+    "The principle (debated in Temurah) that offspring born to consecrated animals acquire sanctity only upon emerging at birth, rather than in the womb.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-041.htm"
+   ]
+  ],
+  "41a:8:2": [
+   [
+    "Vayikra 1:2",
+    "דַּבֵּר אֶל־בְּנֵי יִשְׂרָאֵל וְאָמַרְתָּ אֲלֵהֶם אָדָם כִּי־יַקְרִיב מִכֶּם קָרְבָּן לַיהוָה מִן־הַבְּהֵמָה מִן־הַבָּקָר וּמִן־הַצֹּאן תַּקְרִיבוּ אֶת־קָרְבַּנְכֶם׃ — Speak to the children of Yisra᾽el, and say to them, If any man of you bring an offering to the Lord, of the cattle shall you bring your offering, of the herd, and of the flock. (\"From the livestock, from the cattle, and from the flock\" (מִן הַבְּהֵמָה מִן הַבָּקָר וּמִן הַצֹּאן) — the partitive preposition 'from' excludes animals involved in bestiality, idolatry, or killing a person.)",
+    "https://www.sefaria.org/Leviticus.1.2",
+    "pasuk"
+   ]
+  ],
+  "41a:9:3": [
+   [
+    "Vayikra 22:27",
+    "שׁוֹר אוֹ־כֶשֶׂב אוֹ־עֵז כִּי יִוָּלֵד וְהָיָה שִׁבְעַת יָמִים תַּחַת אִמּוֹ וּמִיּוֹם הַשְּׁמִינִי וָהָלְאָה יֵרָצֶה לְקָרְבַּן אִשֶּׁה לַיהוָה׃ — When a bullock, or a sheep, or a goat, is brought forth, then it shall be seven days under its dam; and from the eighth day and thenceforth it shall be accepted for an offering made by fire to the Lord. (\"An ox or a sheep or a goat\" (שׁוֹר אוֹ כֶשֶׂב אוֹ עֵז) — cited to exclude a hybrid (kilayim) and a look-alike animal (nidmeh) from sacrificial fitness.)",
+    "https://www.sefaria.org/Leviticus.22.27",
+    "pasuk"
+   ]
+  ],
+  "41a:9:6": [
+   [
+    "Nidmeh",
+    "From the root דמה ('to resemble') — an animal born to two goats that anomalously resembles a sheep, barred from the altar.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-041.htm"
+   ]
+  ],
+  "41b:11:3": [
+   [
+    "Galuy Hu Etzel Sheretz",
+    "A concealed internal area (beis hasesarim) normally does not convey contact tumah; Rabbi Yochanan argues Reish Lakish's boundary is too shallow because even a dead sheretz would convey tumah there.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-041.htm#amudb"
+   ]
+  ],
+  "41b:16:4": [
+   [
+    "Vayikra 15:18",
+    "וְאִשָּׁה אֲשֶׁר יִשְׁכַּב אִישׁ אֹתָהּ שִׁכְבַת־זָרַע וְרָחֲצוּ בַמַּיִם וְטָמְאוּ עַד־הָעָרֶב׃ — The woman also with whom a man shall lie with emission of semen, they shall both bathe themselves in water, and be unclean until evening. (\"And they shall bathe in water and be impure until the evening\" (וְרָחֲצוּ בַמַּיִם וְטָמְאוּ עַד הָעָרֶב) — expounded by Rabbi Shimon as a scriptural decree overriding tum'as beis hasesarim during cohabitation.)",
+    "https://www.sefaria.org/Leviticus.15.18",
+    "pasuk"
+   ]
+  ],
+  "41b:20:3": [
+   [
+    "Rava",
+    "Leading fourth-generation Babylonian Amora of Mechoza, whose three-day rule for terumah after cohabitation challenges Rabbi Shimon's case of immediate immersion.",
+    "",
+    "sage"
+   ]
+  ],
+  "41b:2:1": [
+   [
+    "Rav Yosef",
+    "Third-generation Babylonian Amora, head of the Pumbedisa academy, who rejects Ravina's reading and reinterprets the baraisa as disputing makor mekomo tamei.",
+    "",
+    "sage"
+   ]
+  ],
+  "41b:4:1": [
+   [
+    "Makor Mekomo Tamei",
+    "The principle (held by the Rabbanan and disputed by Rabbi Shimon) that the uterus itself intrinsically conveys contact tumah to any blood or fluid touching it, even outside a normal sighting.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-041.htm#amudb"
+   ]
+  ],
+  "41b:6:7": [
+   [
+    "Vayikra 20:18",
+    "וְאִישׁ אֲשֶׁר־יִשְׁכַּב אֶת־אִשָּׁה דָּוָה וְגִלָּה אֶת־עֶרְוָתָהּ אֶת־מְקֹרָהּ הֶעֱרָה וְהִיא גִּלְּתָה אֶת־מְקוֹר דָּמֶיהָ וְנִכְרְתוּ שְׁנֵיהֶם מִקֶּרֶב עַמָּם׃ — And if a man shall lie with a woman during her menstrual sickness, and shall uncover her nakedness; he has made naked her fountain, and she has uncovered the fountain of her blood: and both of them shall be cut off from among their people. (\"And a man who lies with a menstruating woman and uncovers her nakedness, he has exposed her source\" — cited by Rabbi Shimon ben Yochai to require menstrual flow to exit via the normal passage.)",
+    "https://www.sefaria.org/Leviticus.20.18",
+    "pasuk"
+   ]
+  ],
+  "41b:7:2": [
+   [
+    "Rabbi Yehudah Nesiah",
+    "First/second-generation Amora in the Land of Israel, grandson of Rabbi Yehudah HaNasi and Nasi of the Sanhedrin.",
+    "",
+    "sage"
+   ]
+  ],
+  "41b:7:7": [
+   [
+    "Nechushsech",
+    "From Yechezkel 16:36; literally 'your brass', used metaphorically for the bottom cavity of a vessel and hence the uterus.",
+    "https://www.dafyomi.co.il/nidah/backgrnd/ni-in-041.htm#amudb"
+   ]
+  ],
+  "15b:4:1": [
+   [
+    "Rabbi Yochanan",
+    "Rabbi Yochanan (bar Nafcha), head of the yeshivah of Teverya, the leading Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ],
+   [
+    "Shmuel",
+    "Shmuel, first-generation Amora of Neharde'a, Rav's colleague; the halachah follows him in monetary law.",
+    "",
+    "sage"
+   ]
+  ],
+  "15b:5:1": [
+   [
+    "Rabbi Abba",
+    "Rabbi Abba, an Amora who went from Bavel to Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ],
+  "15b:10:3": [
+   [
+    "Rabbi Oshaya",
+    "Rabbi Oshaya, an early Amora of Eretz Yisrael.",
+    "",
+    "sage"
+   ]
+  ]
+ }
+}
