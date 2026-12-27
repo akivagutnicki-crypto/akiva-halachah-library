@@ -151,6 +151,16 @@ def find_hebrew(A, names):
                     r = ratio(k, text[st:st + len(k)])
                     if r >= .88 and (not best or r > best[0]): best = (r, i + 1, at(st))
     return (best[1], best[2], 'phrase') if best else None
+def best_phrase(A, i, names, text):
+    """within line i: the phrase that names the term (English or Hebrew consonants), else the one sharing most words with its explanation"""
+    ph = A['d'][i - 1]['ph']
+    for j, p in enumerate(ph, 1):
+        if any(len(fold(n)) >= 3 and re.search(r'\b' + re.escape(fold(n)) + r'\b', fold(p[1])) for n in names): return j
+        if any(len(k := lskel(re.sub(r'\(.*?\)', '', n))) >= 4 and k in hskel(p[0]) for n in names): return j
+    w = set(x for x in fold(' '.join(names) + ' ' + text).split() if len(x) > 3)
+    sc = [(len(w & set(fold(p[1]).split())), -j, j) for j, p in enumerate(ph, 1)]
+    best = max(sc)
+    return best[2] if best[0] > 0 else 1
 def find_by_meaning(A, text, linebox):
     """last resort: the line whose boxes share the most words with the term's explanation"""
     w = set(x for x in fold(text).split() if len(x) > 4)
@@ -303,6 +313,7 @@ for a in order:
             daf = int(re.match(r'\d+', a)[0])
             chip = [name, expl, '', 'sage'] if kind == 'Sage' else [name, expl, f'https://www.dafyomi.co.il/{DYF}/backgrnd/{DYP}-in-{daf:03d}.htm' + ('#amudb' if a.endswith('b') else '')] + ([] if kind == 'Background' else [] )
         if not pos: placed['none'] += 1; issue(a, f'{kind.lower()} "{name}" appears in no line; not placed'); continue
+        if pos[2] in ('line', 'meaning'): pos = (pos[0], best_phrase(A, pos[0], alts if kind != 'Pasuk' else needles, expl), pos[2])
         placed[pos[2]] += 1
         if pos[2] == 'meaning': issue(a, f'{kind.lower()} "{name}": not named in the text; placed at line {pos[0]}, which discusses it')
         old.setdefault(f'{a}:{pos[0]}:{pos[1]}', []).append(chip); have.add(name)
