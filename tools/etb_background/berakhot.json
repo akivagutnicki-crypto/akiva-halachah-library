@@ -7896,6 +7896,48 @@
     "",
     "sage"
    ]
+  ],
+  "39b:1:2": [
+   [
+    "Botze'a",
+    "Breaks the bread.",
+    "https://dafyomi.co.il/berachos/backgrnd/br-in-039.htm"
+   ]
+  ],
+  "39b:3:2": [
+   [
+    "Pesisin / Shleimin",
+    "Pieces; whole loaves.",
+    "https://dafyomi.co.il/berachos/backgrnd/br-in-039.htm"
+   ]
+  ],
+  "39b:9:2": [
+   [
+    "Lechem Mishneh",
+    "Two loaves on Shabbos.",
+    "https://dafyomi.co.il/berachos/backgrnd/br-in-039.htm"
+   ],
+   [
+    "Shemos 16:22",
+    "\"On the sixth day they gathered double bread.\"",
+    "https://www.sefaria.org/Exodus.16.22",
+    "pasuk"
+   ]
+  ],
+  "39b:11:1": [
+   [
+    "Rifta d'Eruva",
+    "The bread used for eruv chatzeiros.",
+    "https://dafyomi.co.il/berachos/backgrnd/br-in-039.htm"
+   ]
+  ],
+  "39b:8:3": [
+   [
+    "Devarim 16:3",
+    "\"Bread of affliction.\"",
+    "https://www.sefaria.org/Deuteronomy.16.3",
+    "pasuk"
+   ]
   ]
  }
 }
