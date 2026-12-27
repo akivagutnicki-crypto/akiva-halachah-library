@@ -60,7 +60,8 @@
    "10a",
    "10b",
    "11a",
-   "11b"
+   "11b",
+   "12a"
   ]
  },
  "log": [
@@ -81,7 +82,8 @@
   "2026-12-27 berakhot 10a all steps (live)",
   "2026-12-27 berakhot 10b all steps (live); claim released",
   "2026-12-27 berakhot 11a all steps (live)",
-  "2026-12-27 berakhot 11b all steps (live)"
+  "2026-12-27 berakhot 11b all steps (live)",
+  "2026-12-27 berakhot 12a all steps (live)"
  ],
  "claimed": {
   "berakhot": [
