@@ -119,7 +119,10 @@
    "39b",
    "40a",
    "40b",
-   "41a"
+   "41a",
+   "41b",
+   "42a",
+   "42b"
   ]
  },
  "log": [
@@ -184,15 +187,11 @@
   "2026-12-27 berakhot 39b all steps (live)",
   "2026-12-27 berakhot 40a all steps (live)",
   "2026-12-27 berakhot 40b all steps (live); claim released",
-  "2026-12-27 berakhot 41a all steps (live)"
+  "2026-12-27 berakhot 41a all steps (live)",
+  "2026-12-27 berakhot 41b-42b all steps (live); claim released"
  ],
  "claimed": {
-  "berakhot": [
-   "41a",
-   "41b",
-   "42a",
-   "42b"
-  ],
+  "berakhot": [],
   "note": "amudim being done in Akiva's live chat session; scheduled runs skip them"
  }
 }
