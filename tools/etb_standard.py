@@ -26,6 +26,57 @@ def dh(route):
     if not d or not d.get('h'): return ''
     w = translit(d['h']).split()
     return ' '.join(w[:5]) + ('…' if len(w) > 5 else '')
+SEC = {k: v['short'] for k, v in json.loads((ROOT / 'data/catalog.json').read_text())['sections'].items()}
+WN = {'sa': 'Shulchan Aruch', 'mb': 'Mishnah Berurah', 'ah': 'Aruch HaShulchan', 'kh': 'Kaf HaChaim', 'harav': 'Shulchan Aruch HaRav', 'heatid': 'Aruch HaShulchan HeAtid'}
+_inv = None
+def sa_of(book, a, i):
+    """The se'ifim of the Shulchan Aruch in this app whose sources (the app's own index of them) name this line of the Gemara."""
+    global _inv
+    if _inv is None:
+        _inv = {}
+        for f in (ROOT / 'data/srcs').glob('*.json.gz'):
+            sec, si = f.name[:-8].rsplit('-', 1)
+            for se, refs in json.load(gzip.open(f)).items():
+                for r in refs:
+                    m = re.fullmatch(r'(.+) (\d+[ab]):(\d+)(?:-(?:(\d+[ab]):)?(\d+))?', r)
+                    if not m: continue
+                    pts = [(m[2], k) for k in range(int(m[3]), int(m[5] or m[3]) + 1)] if not m[4] or m[4] == m[2] else [(m[2], int(m[3])), (m[4], int(m[5]))]
+                    for am, k in pts: _inv.setdefault((m[1], am, k), []).append((sec, si, se))
+    return _inv.get((book, a, i), [])
+def anc(w, sec, si, x):
+    n = x[1:]
+    if w == 'mb': return f"{WN[w]} {si}" + (f", s.k. {n}" if x[0] == 'k' else '')
+    if w == 'kh': return f"{WN[w]} {si}" + (f", os {n}" if x[0] == 'o' else f":{n}" if n else '')
+    if w == 'heatid': return f"{WN[w]}, {SEC.get(sec, sec)} {si}" + (f":{n}" if n else '')
+    return f"{WN[w]} {SEC.get(sec, sec)} {si}" + (f":{n}" if n else '')
+def hlink(w, sec, si, x): return [anc(w, sec, si, x), f'#/read/{sec}/{w}/{si}' + (f'/{x}' if x else '')]
+def halachah_row(book, a, i):
+    out, seen = [], set()
+    for sec, si, se in sa_of(book, a, i):
+        cand = [('sa', se)]
+        cf = ROOT / f'data/conn/{sec}-{si}.json.gz'
+        g = json.load(gzip.open(cf)).get('groups', {}).get(se, {}) if cf.exists() else {}
+        for w in ('mb', 'ah', 'kh'):
+            xs = g.get(w) or []
+            x = next((y for y in xs if y[0] in 'ko'), None) if w in ('mb', 'kh') else None
+            x = x or (xs[0] if xs else None)
+            if x: cand.append((w, x))
+        for w, x in cand:
+            if (w, sec, si, x) not in seen: seen.add((w, sec, si, x)); out.append(hlink(w, sec, si, x))
+    return out
+_maf = {}
+def library_entry(book, a):
+    f = ROOT / f"data/mafteach/bavli/{book.replace(' ', '_')}.json.gz"
+    if f not in _maf: _maf[f] = json.load(gzip.open(f)) if f.exists() else {}
+    L = _maf[f].get(a) or []
+    order = ['sa', 'mb', 'ah', 'kh', 'harav', 'heatid']; links, seen = [], set()
+    for w in order:
+        for e in sorted([e for e in L if e[0] == w], key=lambda e: e[4]):
+            k = (w, e[1], e[2])
+            if k in seen or not e[3]: continue
+            seen.add(k); links.append(hlink(w, e[1], e[2], e[3]))
+    return links[:30]
+LIB = 'In the Halachah Library'
 def apply(pack, amudim):
     book = TOC.get(pack, ''); yer = pack.startswith('jerusalem'); BX = _load('boxes', pack); BG = _load('background', pack)
     for a, A in amudim.items():
@@ -60,6 +111,11 @@ def apply(pack, amudim):
                 if lab not in ('Rashi', 'Tosafos', 'Rashbam', 'Rosh', 'Ran', 'Mefaresh'): continue
                 for b in L:
                     if re.fullmatch(rf'{lab} (\w+:)?\d+', b[0]) and (t := dh(b[1])): b[0] = f'{b[0]} ({t})'
+            # 2b. the halachah works in this app that cite this line, each opening at its se'if
+            if book and not yer:
+                hr = halachah_row(book, a, i)
+                if hr:
+                    s['m'] = [r for r in (s.get('m') or []) if r[0] != LIB] + [[LIB, hr]]
             # 3. the footnote's sources
             fn = s.get('fn')
             if fn and fn in A['notes'] and '[Sources:' not in A['notes'][fn] and book and not yer and not s.get('y'):
@@ -72,6 +128,13 @@ def apply(pack, amudim):
                 bg = next((u for t, u in A.get('x', []) if t == 'Dafyomi Background'), None)
                 if bg: links.append(f'<a class="s-out" href="{bg}" target="_blank" rel="noopener">Dafyomi Background</a>')
                 A['notes'][fn] = A['notes'][fn].rstrip() + '  [Sources: ' + ' | '.join(links) + ']'
+        # 4. the amud's box of halachah: where the works in this app cite the daf, by work
+        if book and not yer:
+            lk = library_entry(book, a)
+            if lk:
+                ent = [LIB, '', f'Where the Shulchan Aruch, Mishnah Berurah, Aruch HaShulchan, Kaf HaChaim, Shulchan Aruch HaRav and Aruch HaShulchan HeAtid in this app cite Daf {a}.', lk]
+                if not A.get('hl'): A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh", []]
+                A['hl'][1] = [e for e in A['hl'][1] if e[0] != LIB] + [ent]
     return amudim
 if __name__ == '__main__':
     for pack in sys.argv[1:]:
