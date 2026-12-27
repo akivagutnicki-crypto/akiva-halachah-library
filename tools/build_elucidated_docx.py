@@ -636,6 +636,14 @@ def roadmap():
         if m:
             if 'mk' not in A or 'hl' in A or [r[1] for r in rs[:2]] != ['b', ''] or any(r[0].strip(' ·') and not r[2] or r[3] for r in rs[2:]): bad(i, 'the halachah')
             A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh ({m.group(1).title().replace('Hamikdash', 'HaMikdash')})", [['', '', EM(rs[1][0].strip()), (i, [r for r in rs[2:] if r[2]])]]]; continue   # its links: below, once the text is corrected
+        if t.startswith(f'DAF {a} — SUMMARY\n'):   # Yoma: the amud's summary is its maskana
+            if rs[0][1] != 'b' or any(r[2] or r[3] for r in rs) or 'mk' in A: bad(i, 'the summary')
+            A['mk'] = [f'Daf {a} — Bottom-Line Maskana', ['Maskana', EM(t.split('\n', 1)[1].strip())], []]; cur = None; continue
+        if t.startswith(f'DAF {a} — HALACHAH AND SOURCES\n'):   # Yoma: the halachah in a paragraph, its sources linked after it
+            if 'mk' not in A or 'hl' in A or any(r[3] for r in rs): bad(i, 'the halachah')
+            body = ''.join(r[0] for r in rs if not r[2]).split('\n', 1)[1]
+            body = re.sub(r'[\s·]+$', '', body).strip()
+            A['hl'] = [f"Daf {a} — Halachah l'Ma'aseh", [['', '', '<br>'.join(EM(x) for x in body.split('\n')), links_of([r for r in rs if r[2]])]]]; continue
         if t.startswith(f'DAF {a} — QUICK SUMMARY RECAP'):
             b = pts(i, text(rs[1:])); ms = [re.match(rf'•\s+\[{a}:(\d+)\] ', x) for x in b]
             if rs[0][1] != 'b' or any(r[1] or r[2] or r[3] for r in rs[1:]) or 'mk' in A or not all(ms) or [int(m.group(1)) for m in ms] != list(range(1, len(A['d']) + 1)): bad(i, 'the recap')
@@ -1135,6 +1143,8 @@ def at_words(a, A):
                 for l in p[2]:
                     k, am, n = dib_of(l[0]) or sys.exit(f'{a}:{ln}: a mark that is no dibbur: {l}')
                     if k != kind: continue
+                    if am != a and PACK == 'yoma' and 1 <= n <= len(dibburim(kind, am)):   # Yoma: a comment of the amud before, marked where its words run on (13b): it keeps its place on its own amud
+                        p[2].remove(l); stats[f'{kind} mark of another amud left out'] += 1; log.append(f'{a}:{ln}: {kind} {am}/{n} is marked here; left out (it stands on {am})'); continue
                     if am != a or not 1 <= n <= len(D): sys.exit(f'{a}:{ln}: no such dibbur: {l}')
                     lab = l[1]
                     if n in used: spare.append((ln, j, n))
@@ -1223,6 +1233,9 @@ for a, A in amudim.items() if not YER else ():
                 m = re.match(r'r:([^|]*\d[ab])\|', l[1]); to = m and LINES.get(f'{a}:{ln}', {}).get(m.group(1))
                 if to: l[1] = f'r:{m.group(1)}:{to}|{l[1].split("|", 1)[1]}.{to}'; stats['whole-daf source under a line: opens its line'] += 1
         if ROADMAP:   # its marks are the numbers of the app's own dibburim
+            for p in s['ph']:   # Yoma: a comment of the amud before, marked where its words run on, keeps its place on its own amud
+                for l in [l for l in p[2] if PACK == 'yoma' and dib_of(l[0]) and dib_of(l[0])[1] != a]:
+                    p[2].remove(l); stats['mark of another amud left out'] += 1; log.append(f'{a}:{ln}: {l[1]} is marked here; left out (it stands on its own amud)')
             for l in (l for p in s['ph'] for l in p[2]):
                 if l[0].startswith('Rashi on '): l[:] = [0, a, l[0], l[1]]; continue
                 k, am, n = dib_of(l[0]) or sys.exit(f'{a}:{ln}: a mark that is no dibbur: {l}'); D = dibburim(k, am)
@@ -1279,7 +1292,7 @@ elif BANDED:
     ft = [x for x in ft if x]; h, e = ft.index('Perek'), next(k for k, x in enumerate(ft) if x.startswith('MESECHTA '))
     edition = {'title': ' '.join(w.capitalize() for w in f'{ft[e - 1]}: {ft[e]}'.split()), 'he': ' — '.join(x for x in ft[:e] if HEB.match(x) and x[0] in 'תמ'), 'sub': next(x for x in ft if x.startswith('Daf ')),
                'about': [ft[e + 1]] + [x[1:].strip() if x[0] == '•' else x for x in ft[:h] if x[0] == '•' or x.startswith(('Note: ', 'Complete Rashi', 'Complete Mefaresh'))]}
-    if ft[h:h + 4] != ['Perek', 'English Title', 'Hebrew Title', 'Daf Range']: sys.exit('contents table: ' + str(ft[h:h + 4]))
+    if [x.title() for x in ft[h:h + 4]] not in (['Perek', 'English Title', 'Hebrew Title', 'Daf Range'], ['Perek', 'Perek Name', 'Hebrew Title', 'Daf Range']): sys.exit('contents table: ' + str(ft[h:h + 4]))   # Yoma: 'Perek name'
     edition['perakim'] = [[f'{ft[k]} — {ft[k + 1]}', ft[k + 2], 'Daf ' + ft[k + 3]] for k in range(h + 4, len(ft) - 3, 4) if ft[k].startswith('Perek ')]
     edition['sections'] = [list(m.groups()) for m in (re.fullmatch(r'(Section \w+) — (Daf .*?\)): (.*)', x) for x in ft) if m] \
         or [[f'{m[1]} — {m[2]}', m[3], m[4]] for m in (re.fullmatch(r'(Part \w+) — (.*?) \((Daf [^()]*)\): (.*)', x) for x in ft) if m]   # Tamid is set out in two parts
@@ -1287,6 +1300,8 @@ else:
     edition['perakim'] = rows(['Perek', 'פֶּרֶק', 'Daf Range', 'Amudim / Segs', 'Library'])
     edition['sections'] = rows(['Section', 'Daf Range', 'Perakim Covered', 'Segs / Phrases / Links', 'Start Link'])
 
+if PACK == 'yoma' and edition.get('sub') == 'Daf range':   # Yoma: the contents table's heading was taken for the subtitle
+    edition['sub'] = f"Daf {next(iter(amudim))}–{list(amudim)[-1]} · All {len(edition['perakim'])} Perakim ({len(amudim)} Amudim)"
 if PACK == 'horayot':   # the file's note on its "Rashi", which stands before the first amud: also at the head of 2a, where the reader begins
     _n = next(x for x in edition['about'] if x.startswith('In this edition, "Rashi"'))
     amudim['2a']['bg'][1] = '<b>Note on this edition:</b> ' + EM(_n) + '<br>' + amudim['2a']['bg'][1]
