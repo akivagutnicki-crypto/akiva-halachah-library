@@ -1,0 +1,45 @@
+/* Match the library's green, gold, and paper palette in both themes. */
+kid-audio {display:block;direction:ltr;text-align:left;color:var(--ink2);font:14px/1.45 var(--sans)}
+kid-audio:empty {display:none}
+.ka-over,.ka-tracks,.ka-access form {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ka-over {background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--gold);padding:12px 16px;border-radius:10px;gap:12px;margin:0 0 18px}
+.ka-over div {margin-right:auto}
+.ka-over b {color:var(--green)}
+.ka-over small {display:block;font-size:13px}
+.ka-lock {border:0;background:none;color:var(--ink2);font-size:12px;cursor:pointer;text-decoration:underline}
+.ka-tracks {margin:0 0 14px;font-size:13px}
+.ka-tracks .chip {color:var(--green);background:var(--chip);padding:7px 11px;border-color:transparent;font-size:13px}
+.ka-tracks .chip[aria-pressed=true],.ka-start,.ka-tracks .chip:hover {background:var(--green);color:var(--surface)}
+.ka-tracks .chip span {margin-right:3px;font-size:11px}
+.ka-empty {display:block;margin:0 0 12px}
+.ka-access {margin:8px 0 18px}
+.ka-access summary {cursor:pointer;font-size:13px}
+.ka-access input {max-width:100%;margin:6px 0;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:var(--surface);color:var(--ink);font-size:16px}
+#ka-player {position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:65;width:min(650px,calc(100% - 16px));border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:16px;background:var(--surface);padding:5px 12px 10px;color:var(--ink);box-shadow:var(--shadow);font:14px/1.35 var(--sans);direction:ltr}
+.ka-top,.ka-row {display:flex;gap:6px;align-items:center}
+.ka-top {justify-content:space-between;padding:0 4px 4px;gap:10px}
+.ka-top a {text-decoration:none;font-size:13px;font-weight:600;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ka-top a:hover {text-decoration:underline}
+#ka-player button,#ka-player select {background:var(--chip);border:none;color:var(--green);border-radius:10px;cursor:pointer;font:inherit;min-height:36px;min-width:34px}
+#ka-player button:disabled {opacity:.4;cursor:default}
+#ka-player .ka-top button {min-height:30px;min-width:30px;background:none}
+#ka-player .ka-row button {font-size:24px;line-height:1}
+#ka-player audio {flex:1 1 270px;width:100%;min-width:0;height:42px;display:block}
+#ka-player select {font-weight:600;padding:0 5px}
+.ka-status {text-align:center;color:var(--ink2);font-size:13px}
+.ka-status:not(:empty) {margin-top:6px}
+.ka-status button {padding:0 10px;text-decoration:underline}
+body.ka-open .main,body.ka-open #panelBody {padding-bottom:calc(195px + env(safe-area-inset-bottom))}
+body.ka-open #tosDock {bottom:calc(152px + env(safe-area-inset-bottom))}
+@media (max-width:490px) {
+  #ka-player {padding:4px 8px 8px;bottom:calc(6px + env(safe-area-inset-bottom))}
+  .ka-row {gap:4px;flex-wrap:wrap;justify-content:center}
+  #ka-player audio {order:-1;flex-basis:100%;height:36px}
+  #ka-player .ka-row button,#ka-player select {min-width:58px;min-height:32px}
+  .ka-top a {font-size:12px}
+  body.ka-open #tosDock {bottom:calc(160px + env(safe-area-inset-bottom))}
+  body.ka-open .main,body.ka-open #panelBody {padding-bottom:calc(226px + env(safe-area-inset-bottom))}
+}
+@media (max-height:500px) {body.ka-open #tosDock {display:none}}
+@media print {kid-audio,#ka-player {display:none}}
+.ka-alert {flex-basis:100%;color:var(--ink2);font-size:13px}
