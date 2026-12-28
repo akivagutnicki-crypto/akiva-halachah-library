@@ -572,3 +572,21 @@ window.addEventListener('online', offlineStatus); window.addEventListener('offli
     else if (acc < -12) tb.classList.remove('tuck');
   }, { passive: true });
 })();
+
+/* On a phone, a tap that lands just beside a footnote number still opens it: look a few pixels around the touch for the nearest footnote marker */
+(() => {
+  const FN = 'sup.n,sup.tn,sup.etb-fn,sup.yn,sup.yn-s'; let touch = false;
+  document.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch' || e.pointerType === 'pen'; }, true);
+  document.addEventListener('click', e => {
+    if (!touch || e.__fnNear || e.target.closest(FN + ',a,button,input,select,textarea,label,[data-ref],[data-related],.etb-bgk')) return;
+    const sel = window.getSelection && String(window.getSelection()); if (sel && sel.trim()) return;
+    const x = e.clientX, y = e.clientY; let best = null, bd = 1e9;
+    for (const [dx, dy] of [[0, -14], [0, 14], [-14, 0], [14, 0], [-12, -12], [12, -12], [-12, 12], [12, 12], [0, -24], [0, 24], [-24, 0], [24, 0]]) {
+      const el = document.elementFromPoint(x + dx, y + dy), s = el && el.closest && el.closest(FN);
+      if (s) { const r = s.getBoundingClientRect(), d = Math.hypot((r.left + r.right) / 2 - x, (r.top + r.bottom) / 2 - y); if (d < bd) { bd = d; best = s; } }
+    }
+    if (!best || bd > 34) return;
+    e.preventDefault(); e.stopPropagation();
+    const ev = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y }); ev.__fnNear = 1; best.dispatchEvent(ev);
+  }, true);
+})();

@@ -514,3 +514,7 @@ sup.yn,sup.yn-s{position:relative}sup.yn::after{content:"";position:absolute;ins
 .shs-list li a{color:var(--link);text-decoration:none;font-weight:500}
 .shs-by{font-size:13px;color:var(--ink2);margin-top:2px}
 .shl-feat{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 10px;font-size:13px;margin:0 6px 0 0}
+/* footnote numbers: easy to tap on a phone — no text selection (no "tap to search"), a wide invisible hit area, no double-tap zoom delay */
+sup.n,sup.tn,sup.etb-fn,sup.yn,sup.yn-s{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);position:relative;cursor:pointer}
+sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn-s::after{content:"";position:absolute;inset:-12px -9px}
+@media (pointer:coarse){sup.n,sup.tn,sup.etb-fn{font-size:.68em;padding:2px 7px;margin:0 3px}sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn::after,sup.yn-s::after{inset:-16px -12px}}
