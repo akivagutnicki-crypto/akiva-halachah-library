@@ -336,6 +336,16 @@ function shlCtx() {
   const bk = pk => (typeof bookOf === 'function' && bookOf(pk)) || null;
   if (p[0] === 'elucidated' && p[1] && p[2]) { if (etbYer(p[1])) return /^\d+[ab]$/.test(p[2]) ? daf('Shekalim', p[2], true) : null; const b = bk(p[1]); return b ? daf(b.t, p[2]) : null; }
   if (p[0] === 't' && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const b = bk(p[1]); return b && b.k === 'bavli' ? daf(b.t, p[2]) : null; }
+  if (p[0] === 't' && p[1] && /^\d+$/.test(p[2] || '')) { const b = bk(p[1]); if (!b || b.k !== 'rambam') return null; const n = p[2];
+    const nm = b.n.replace(/^Hilchos\s+/i, ''), heN = b.he.replace(/^הלכות\s+/, '');
+    const w1 = nm.split(/\s+/).find(w => w.replace(/[^a-z]/gi, '').length >= 4) || nm.split(/\s+/)[0];
+    const wl = w1.toLowerCase().replace(/[^a-z]/g, ''), wre = new RegExp(wl.split('').map((c, i) => /[aeiouy]/.test(c) ? '' : (c === 's' && i === wl.length - 1 ? '[st]' : c === 'h' && i === wl.length - 1 ? 'h?' : c) + "[aeiouy'’]*").join(''), 'i');
+    const heW = heN.split(/\s+/)[0], he = typeof gem === 'function' ? gem(+n) : '';
+    const perek = t => new RegExp(`(chapter|perek|ch\\.|פרק)\\s*#?\\s*${n}(?!\\d)|(^|[^\\d:])${n}:\\d`, 'i').test(t) || new RegExp(w1.replace(/[^a-z]/gi, '').slice(0, 4) + `[a-z'’]*\\s*${n}(?!\\d|:)`, 'i').test(t)
+      || (he && new RegExp(`(פרק\\s*${he}(?![\\u05D0-\\u05EA])|(^|[^\\u05D0-\\u05EA])${he}:[\\u05D0-\\u05EA])`).test(t.replace(/["'׳״]/g, '')));
+    return { label: `${b.n} ${n}`, what: 'this perek',
+      urls: [SHL + 'q=' + encodeURIComponent(`Rambam ${nm} chapter ${n}`), SHL + 'q=' + encodeURIComponent(`Rambam ${nm} perek ${n}`), SHL + 'q=' + encodeURIComponent(`רמב"ם ${b.he} פרק ${he}`)],
+      ok: x => /rambam|רמב|mishneh torah|hilch|הלכות|maimon|yad ha/i.test(x.title + ' ' + x.series) && (wre.test(x.title) || x.title.replace(/["'׳״]/g, '').includes(heW)) && perek(x.title) }; }
   if ((p[0] === 'tosafos' || p[0] === 'rashi') && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const e = typeof tosEd === 'function' && tosEd(p[1]); const b = e && bk(e.p); return b ? daf(b.t, p[2]) : null; }
   if (p[0] === 'read' && SHL_SEC[p[1]] && /^\d+$/.test(p[3] || '')) { const C = SHL_SEC[p[1]], n = p[3], nm = { oc: 'Orach Chaim', yd: "Yoreh De'ah", eh: 'Even HaEzer', cm: 'Choshen Mishpat' }[p[1]];
     return { label: `${nm} ${n}`, urls: C.q.map(q => SHL + q.replace('{n}', n).replace(/ /g, '+')), what: 'this siman',
@@ -367,7 +377,7 @@ document.addEventListener('click', e => { if (e.target.closest('#etbShiur')) { e
 function shlButton() {
   if (document.getElementById('etbShiur') || !shlCtx()) return;
   const host = document.querySelector('#view .toolbar .controls') || document.querySelector('#view .toolbar'); if (!host) return;
-  const what = /#\/read\//.test(location.hash) ? 'siman' : 'amud';
+  const what = /#\/read\//.test(location.hash) ? 'siman' : /#\/t\/mishneh-torah/.test(location.hash) ? 'perek' : 'amud';
   host.insertAdjacentHTML('afterbegin', `<button class="chip" id="etbShiur" type="button">🎧 Shiurim on this ${what}</button>`);
 }
 new MutationObserver(() => shlButton()).observe(document.getElementById('view') || document.body, { childList: true, subtree: false });
