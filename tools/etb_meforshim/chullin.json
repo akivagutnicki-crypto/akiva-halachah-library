@@ -689,17 +689,6 @@
      ]
     },
     {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Chatam Sofer",
-       "ref": "Chidushei Chatam Sofer on Chullin 2b:4",
-       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Chullin_2b:4",
-       "text": "The Chasam Sofer elaborates on why a long knife is disallowed l'chatchilah for actual kodashim: even a slight slip during the struggle of the animal could render sacred meat tamei and cause a Biblical loss of the offering."
-      }
-     ]
-    },
-    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -927,6 +916,12 @@
        "ref": "Dor Revi'i on Chullin 2b:3:1",
        "url": "https://www.sefaria.org/Dor_Revi'i_on_Chullin_2b:3:1",
        "text": "The Dor Revi'i analyzes the editorial logic of Rebbi's Mishnah when repeating rulings across tractates, distinguishing systematic chapters from incidental enumerations."
+      },
+      {
+       "author": "Chatam Sofer",
+       "ref": "Chidushei Chatam Sofer on Chullin 2b:4",
+       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Chullin_2b:4",
+       "text": "The Chasam Sofer elaborates on why a long knife is disallowed l'chatchilah for actual kodashim: even a slight slip during the struggle of the animal could render sacred meat tamei and cause a Biblical loss of the offering."
       }
      ]
     },
@@ -1401,17 +1396,12 @@
        "ref": "Tosafot on Chullin 3a:10:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_3a:10:1",
        "text": "Tosafos lays out Rava's Proposal #3 clearly: a Kusi with intermittent supervision ('yotzei v'nichnas') may slaughter l'chatchilah; only if a Jew finds him having already slaughtered completely alone do we fall back on the b'di'eved k'zayis test."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
+      },
       {
-       "author": "Chatam Sofer",
-       "ref": "Chidushei Chatam Sofer on Chullin 3a:4",
-       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Chullin_3a:4",
-       "text": "The Chasam Sofer examines the practical kashrus implications of Rava's 'yotzei v'nichnas' standard across both wine and shechitah."
+       "author": "Ritva",
+       "ref": "Ritva on Chullin 3a:9",
+       "url": "https://www.sefaria.org/Ritva_on_Chullin_3a:9",
+       "text": "The Ritva compares Abaye and Rava side by side: Rava shifts the boundary between l'chatchilah and b'di'eved exactly one step outward, relaxing continuous watch into intermittent watch."
       }
      ]
     },
@@ -1474,17 +1464,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 3a:6",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_3a:6",
-       "text": "The Ritva notes that both Abaye and Rava stand or fall together on the wording of 'vechulan,' which sets the stage for Rav Ashi's bold shift away from Kusim altogether."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -1527,12 +1506,6 @@
        "ref": "Shulchan Arukh, Yoreh De'ah 2:2",
        "url": "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah_2:2",
        "text": "Shulchan Arukh codifies the halachah of a mumar l'teiyavon in Yoreh De'ah 2:2 directly from this sugya, requiring prior inspection of the knife l'chatchilah."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 3a:9",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_3a:9",
-       "text": "The Ritva compares Abaye and Rava side by side: Rava shifts the boundary between l'chatchilah and b'di'eved exactly one step outward, relaxing continuous watch into intermittent watch."
       },
       {
        "author": "Rabbeinu Gershom",
@@ -1839,6 +1812,12 @@
        "ref": "Rashash on Chullin 3b:4",
        "url": "https://www.sefaria.org/Rashash_on_Chullin_3b:4",
        "text": "The Rashash reinforces how cleanly Ravina's 'vechulan' answer parallels Rabbah bar Ulla's on 2b:11."
+      },
+      {
+       "author": "Maharam",
+       "ref": "Maharam on Chullin 3b:4",
+       "url": "https://www.sefaria.org/Maharam_on_Chullin_3b:4",
+       "text": "Maharam points out the elegant symmetry linking the two winners of the 'vechulan' test — Rabbah bar Ulla and Ravina — both of whom rely on 'the slaughterer left before we could ask him.'"
       }
      ]
     },
@@ -1944,17 +1923,6 @@
        "ref": "Sha'arei Torat Bavel on Chullin 3b:1",
        "url": "https://www.sefaria.org/Sha'arei_Torat_Bavel_on_Chullin_3b:1",
        "text": "Sha'arei Torat Bavel emphasizes the parallel structure across both versions of Ravina."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharam",
-       "ref": "Maharam on Chullin 3b:4",
-       "url": "https://www.sefaria.org/Maharam_on_Chullin_3b:4",
-       "text": "Maharam points out the elegant symmetry linking the two winners of the 'vechulan' test — Rabbah bar Ulla and Ravina — both of whom rely on 'the slaughterer left before we could ask him.'"
       }
      ]
     },
@@ -5065,6 +5033,12 @@
        "ref": "Steinsaltz on Chullin 5b:7",
        "url": "https://www.sefaria.org/Steinsaltz_on_Chullin_5b:7",
        "text": "Rabbi Adin Steinsaltz notes that 'Niklaf' stands for the opening letters of key names or phrases in the ensuing sugya—specifically guiding oral reciters through the transition from the mumar discussion to Rabban Gamliel's decree regarding the Kusim."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 5b:2",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_5b:2",
+       "text": "The Rashba emphasizes the procedural significance of 'nimnu ve'gamru' (voted and concluded): a formal enactment by a senior beis din carries binding institutional weight, raising the sharp question the Gemara immediately asks—why later Amoraim such as Rabbi Yochanan and Rabbi Asi appear to have acted otherwise."
       }
      ]
     },
@@ -5100,12 +5074,6 @@
        "ref": "Tosafot on Chullin 5b:8:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_5b:8:1",
        "text": "Tosafot examine the historical timeline of decrees against the Kusim and reconcile Rabban Gamliel's vote with the earlier Tannaitic permission. They distinguish between the status of Samaritans when they were considered honest converts (geirei emes) versus later periods when doubts arose over idolatrous practices and laxity in mitzvos."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 5b:2",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_5b:2",
-       "text": "The Rashba emphasizes the procedural significance of 'nimnu ve'gamru' (voted and concluded): a formal enactment by a senior beis din carries binding institutional weight, raising the sharp question the Gemara immediately asks—why later Amoraim such as Rabbi Yochanan and Rabbi Asi appear to have acted otherwise."
       }
      ]
     },
@@ -5963,6 +5931,12 @@
        "ref": "Meiri on Chullin 6a:4",
        "url": "https://www.sefaria.org/Meiri_on_Chullin_6a:4",
        "text": "The Meiri clarifies that giving one's own ingredients eliminates any immediate suspicion of swapping for untithed goods—though the Gemara will shortly challenge this assumption from the case of a mother-in-law and an innkeeper."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 6a:3",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_6a:3",
+       "text": "The Rashba emphasizes the direct clash with Rabbi Zeira's conclusion on 6a:15: if already-mixed demai is exempt, why must the owner tithe the yeast and spices that are thoroughly absorbed into the baked loaf or cooked pot?"
       }
      ]
     },
@@ -6003,12 +5977,6 @@
        "ref": "Rashi on Chullin 6a:17:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_6a:17:1",
        "text": "Rashi explains the contrasting second clause of the Baraita: if the observant man tells the am ha'aretz's wife, 'Make it for me using your own yeast and spices,' he must indeed be concerned for Shemitah and ma'asros—even though those ingredients are now completely blended inside the finished bread or stew!"
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 6a:3",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_6a:3",
-       "text": "The Rashba emphasizes the direct clash with Rabbi Zeira's conclusion on 6a:15: if already-mixed demai is exempt, why must the owner tithe the yeast and spices that are thoroughly absorbed into the baked loaf or cooked pot?"
       }
      ]
     },
@@ -12777,6 +12745,12 @@
        "ref": "Rosh on Chullin 1:17:1",
        "url": "https://www.sefaria.org/Rosh_on_Chullin_1:17:1",
        "text": "The Rosh links this line forward to Chullin 31a, where the Gemara revisits whether accidental cutting qualifies as valid “shechitah”."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 12b:1",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_12b:1",
+       "text": "The Rashba synthesizes Rabbi Natan's dispute with the Sages and clarifies how later “poskim” reconcile our Mishnah's rule on “cheresh/shoteh/katan” with the “halachah”."
       }
      ]
     },
@@ -12812,12 +12786,6 @@
        "ref": "Tosafot on Chullin 12b:4:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_12b:4:1",
        "text": "Tosafos notes the vividness of the thrown-knife case: the thrower had “zero” intent to touch the animal at all, not even “kavana l'chatoch”—establishing Rabbi Natan as the purest proponent of non-intentional “shechitah”."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 12b:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_12b:1",
-       "text": "The Rashba synthesizes Rabbi Natan's dispute with the Sages and clarifies how later “poskim” reconcile our Mishnah's rule on “cheresh/shoteh/katan” with the “halachah”."
       }
      ]
     },
@@ -14912,6 +14880,12 @@
        "ref": "Rabbeinu Gershom on Chullin 14b:2",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_14b:2",
        "text": "Rabbeinu Gershom concisely paraphrases Abaye’s point: slaughter does not create a new entity out of a non-food; the food simply transitioned from a whole living form to separated meat."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 14b:5",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_14b:5",
+       "text": "Rashba explains how Abaye uses this Mishnah to demonstrate that Rabbi Yehudah explicitly permits “ochla d’ifrat” when the item was originally designated as food, as codified in “Shulchan Aruch” (“Orach Chayim” 320:1)."
       }
      ]
     },
@@ -14941,12 +14915,6 @@
        "ref": "Rashi on Chullin 14b:10:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_14b:10:1",
        "text": "Rashi explains the Mishnah proof from “Shabbos” 143b: “ein sochtin es ha’peiros” — one may not squeeze fruits on “Shabbos” to extract juice, and even if juice oozed out “on its own” (“ma’aleihem”), the anonymous first Tanna forbids it lest one come to squeeze deliberately."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 14b:5",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_14b:5",
-       "text": "Rashba explains how Abaye uses this Mishnah to demonstrate that Rabbi Yehudah explicitly permits “ochla d’ifrat” when the item was originally designated as food, as codified in “Shulchan Aruch” (“Orach Chayim” 320:1)."
       },
       {
        "author": "Rabbeinu Gershom",
@@ -15064,12 +15032,6 @@
        "ref": "Rashi on Chullin 14b:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_14b:13:1",
        "text": "Rashi spells out the tentative analogy: “keivan d’l’sechitah kaimi, itz’lich da’ateih” — since olives and grapes stand for pressing, the owner puts his mind to extracting their juice; similarly, since an animal stands for “shechitah”, perhaps the owner puts his mind to slaughtering it on “Shabbos”, justifying Rabbi Yehudah’s prohibition."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 14b:6",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_14b:6",
-       "text": "Rashba analyzes the subtle tension inside “da’ateih alav”: in “Shabbos” pressing, the Rabbinic decree targets an act people are “likely” to perform casually; the Gemara tests whether the same logic applies to Rav’s understanding of “shechitah” on “Shabbos”."
       },
       {
        "author": "Steinsaltz",
@@ -15630,6 +15592,12 @@
        "ref": "Rashi on Chullin 15a:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_15a:9:1",
        "text": "Rashi explains why the Mishnah cannot be attributed to Rabbi Yochanan HaSandlar either: although Rabbi Yochanan HaSandlar forbids eating on “Shabbos” day whether “shogeg” or “meizid”, after “Shabbos” he permits it “only to others” and “not to the slaughterer”. Our Mishnah says unqualifiedly “shechitaso keshairah” — implying no distinction between him and others."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 15a:6",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_15a:6",
+       "text": "Rashba underscores the deductive rigor: eliminating both Rabbi Meir (requires “shogeg/meizid” distinction) and Rabbi Yochanan HaSandlar (requires “lo/l’acherim” distinction after “Shabbos”) leaves Rabbi Yehudah as the sole Tannaitic fit for Rav’s reading of our Mishnah."
       }
      ]
     },
@@ -15839,12 +15807,6 @@
        "ref": "Rosh on Chullin 1:18:2",
        "url": "https://www.sefaria.org/Rosh_on_Chullin_1:18:2",
        "text": "Rosh notes how “ra’ui l’chos” unifies the entire “ma’aseh Shabbos” section, forming the practical dividing line between cooking and slaughtering that leads straight into the 15b halachic ruling for a sick person (“choleh”)."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 15a:6",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_15a:6",
-       "text": "Rashba underscores the deductive rigor: eliminating both Rabbi Meir (requires “shogeg/meizid” distinction) and Rabbi Yochanan HaSandlar (requires “lo/l’acherim” distinction after “Shabbos”) leaves Rabbi Yehudah as the sole Tannaitic fit for Rav’s reading of our Mishnah."
       }
      ]
     },
@@ -16736,6 +16698,12 @@
        "ref": "Rabbeinu Gershom on Chullin 16a:3",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_16a:3",
        "text": "Rabbeinu Gershom contrasts the potter's wheel with “sarna demaya”, a millstone or wheel propelled by flowing water, noting that even if a person holds the bird's throat against the blade, the cutting stroke itself lacks “koach gavra”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 16a:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_16a:4",
+       "text": "Rabbeinu Gershom notes that the difference between “koach rishon” and “koach sheni” measures immediacy of causation: once the initial impulse of releasing the water is spent, the ongoing flow ceases to count as the person's direct act."
       }
      ]
     },
@@ -16782,12 +16750,6 @@
        "ref": "Rashi on Chullin 16a:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_16a:3:1",
        "text": "Rashi explains the second resolution: both Baraisos speak of a waterwheel where a person pulls up the sluice-board blocking the stream. During the initial surge (“koach rishon”), the blade's motion is directly caused by the human release; subsequent rotations (“koach sheni”) are driven by the stream alone."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 16a:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_16a:4",
-       "text": "Rabbeinu Gershom notes that the difference between “koach rishon” and “koach sheni” measures immediacy of causation: once the initial impulse of releasing the water is spent, the ongoing flow ceases to count as the person's direct act."
       }
      ]
     },
@@ -17340,17 +17302,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.16b.3",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 16b:2",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_16b:2",
-       "text": "The deflection parallels Rav Pappa's answer on 16a:10: the Baraisa speaks of a natural cave wall (“kosel me'arah”), confirmed by its pairing with a naturally growing reed (“kaneh ha'oleh me'eilav”)."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -17908,12 +17859,6 @@
        "ref": "Rashi on Chullin 16b:15:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_16b:15:1",
        "text": "Rashi outlines the two historical stages in Rabbi Yishmael's Baraisa: during the forty years in the wilderness (after the Mishkan was erected), ordinary meat was forbidden unless consecrated as a “shelamim” (peace offering); once Israel entered the Land and dispersed far from the Altar, “basar ta'avah” became permitted."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 16b:6",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_16b:6",
-       "text": "The Rashba highlights the symmetry between the two halves of the Baraisa, noting that the wilderness ban functioned only while the camp surrounded the Mishkan directly."
       },
       {
        "author": "Rabbeinu Gershom",
@@ -18855,6 +18800,12 @@
        "ref": "Rosh on Chullin 1:24:1",
        "url": "https://www.sefaria.org/Rosh_on_Chullin_1:24:1",
        "text": "The Rosh codifies the Baraisa's sharp distinction between “ogeres” and “mesuchseches”: an “ogeres” nick projects sharp corners on both sides and catches the fingernail in both forward and backward strokes, disqualifying the “shechitah” as “ikur” (tearing). A “mesuchseches” nick, smoothed on one shoulder, catches in only one direction and therefore remains valid “b'dieved” when properly positioned."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 17b:2",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_17b:2",
+       "text": "Rabbeinu Gershom clarifies that the blade's “reisha” refers specifically to the extreme tip or base of the cutting edge, where the “shochet” can complete or initiate the cut without dragging the “simanim” across both a weakening edge and a catching protrusion in sequence."
       }
      ]
     },
@@ -18884,12 +18835,6 @@
        "ref": "Rashba on Chullin 17b:1",
        "url": "https://www.sefaria.org/Rashba_on_Chullin_17b:1",
        "text": "The Rashba addresses the Gemara's piercing objection: if the reason an “ogeres” tears the “simanim” is that its first sharp shoulder weakens the tissue and its second tears it, why doesn't the smooth straight edge before a “mesuchseches” nick perform the same weakening? The answer is that when the nick sits at the very end (“reisha”) of the blade—at the tip or heel—the smooth edge does not pass first to weaken the “veshet” before the snag arrives."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 17b:2",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_17b:2",
-       "text": "Rabbeinu Gershom clarifies that the blade's “reisha” refers specifically to the extreme tip or base of the cutting edge, where the “shochet” can complete or initiate the cut without dragging the “simanim” across both a weakening edge and a catching protrusion in sequence."
       }
      ]
     },
@@ -21441,6 +21386,12 @@
        "ref": "HaMaor HaKatan on Chullin 5a:2",
        "url": "https://www.sefaria.org/HaMaor_HaKatan_on_Chullin_5a:2",
        "text": "The “Ba'al HaMaor” analyzes the underlying “halachic” mechanics of “shachat shlish, higrim shlish, shachat shlish”, setting up the explanation awaiting on “19b”."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Chullin 19a:6",
+       "url": "https://www.sefaria.org/Ritva_on_Chullin_19a:6",
+       "text": "The Ritva highlights Rav Chisda's collegial encouragement: even when challenged by an authority as towering as Rav Yehudah, a scholar should hold firm to a well-reasoned tradition rather than retract prematurely."
       }
      ]
     },
@@ -21492,12 +21443,6 @@
        "ref": "Rashi on Chullin 19a:19:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_19a:19:1",
        "text": "Rashi sets up this exact transition from Rav Huna's defense of his consistency into “19b”, where Rav Chisda validates Rav Huna's approach by analyzing the moment of “yetzias neshamah” and the validity of “shechitah”."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 19a:6",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_19a:6",
-       "text": "The Ritva highlights Rav Chisda's collegial encouragement: even when challenged by an authority as towering as Rav Yehudah, a scholar should hold firm to a well-reasoned tradition rather than retract prematurely."
       }
      ]
     },
@@ -21585,12 +21530,6 @@
        "ref": "Rashba on Chullin 19b:1",
        "url": "https://www.sefaria.org/Rashba_on_Chullin_19b:1",
        "text": "Analyzes how “k'masrek” combines discontinuous valid incisions across the “siman”. As long as two valid thirds together form a majority (“rov”), the intervening “hagramah” does not taint the valid segments into rendering the animal a “neveilah”."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 19b:2",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_19b:2",
-       "text": "Notes that Rav Nachman's comparison treats the deflected middle third as a mere gap (“hefsek” in validity, not in continuity of action), allowing the two valid thirds to join (“mitztarfim”) to satisfy the Torah's requirement of “shechitah”."
       }
      ]
     },
@@ -22734,12 +22673,6 @@
        "ref": "Rashi on Chullin 20b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_20b:2:1",
        "text": "Rav Ashi flips Rav Acha's argument upside down (“ipcha mistabra”): if bird “shechitah” is “min haTorah”, it can carry its own independent Sinaitic specification (“kach libdah lo HaKadosh Baruch Hu l'Moshe”—thus God taught it to Moses: there is no “ikkur” in a bird!)."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 20b:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_20b:1",
-       "text": "Highlights the beauty of “ipcha mistabra”—an independent biblical institution does not need to copy every clause of “beheimah” (“animal”) law verbatim."
       }
      ]
     },
@@ -22879,12 +22812,6 @@
        "ref": "Rashba on Chullin 20b:2",
        "url": "https://www.sefaria.org/Rashba_on_Chullin_20b:2",
        "text": "Examines whether Ze'eiri speaks specifically of “tumah” (ritual impurity of a carcass) or also of prohibiting subsequent “shechitah”, laying the foundation for Rava's explosive objection on 20b:9."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 20b:5",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_20b:5",
-       "text": "Clarifies the definition of “mifrekes” (the spinal neck bone) and why combining a broken spine with severed surrounding flesh crosses the halachic boundary between “treifah” (dying) and “neveilah” (legally dead)."
       }
      ]
     },
@@ -24371,12 +24298,6 @@
     {
      "cat": "Acharonim",
      "entries": [
-      {
-       "author": "Chokhmat Shlomo (Maharshal)",
-       "ref": "Chokhmat Shlomo on Chullin 22a:1",
-       "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Chullin_22a:1",
-       "text": "Maharshal highlights that the Gemara's rephrasing “mai ka'amar? hachi ka'amar” resolves an apparent contradiction regarding how the “kohen” physically holds a small bird with one hand while pressing its blood onto the “mizbeiach”: the attachment of head to body allows unified control."
-      },
       {
        "author": "Steinsaltz",
        "ref": "Steinsaltz on Chullin 22a:2",
@@ -25912,6 +25833,12 @@
        "ref": "Rabbeinu Gershom on Chullin 23b:2",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_23b:2",
        "text": "Rabbeinu Gershom confirms the clean symmetry with 23b:4: just as Rabbi Meir's “si'ur” is pure “matzah” for Rabbi Yehudah, Rabbi Yehudah's “si'ur” is pure “chametz” for Rabbi Meir."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 23b:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_23b:3",
+       "text": "Rabbeinu Gershom notes concisely that “mid'laki aleih” ('since he is lashed for it') is an airtight halachic proof of “vadai chametz”."
       }
      ]
     },
@@ -25958,12 +25885,6 @@
        "ref": "Tosafot on Chullin 23b:6:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_23b:6:1",
        "text": "Tosafot probe why “malkos” proves “chametz” status: in Torah law, lashes are never administered for a “safek” (“safek hatra'ah”). Since Rabbi Meir punishes his “si'ur” with “malkos”, it is definitively “chametz”!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 23b:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_23b:3",
-       "text": "Rabbeinu Gershom notes concisely that “mid'laki aleih” ('since he is lashed for it') is an airtight halachic proof of “vadai chametz”."
       }
      ]
     },
@@ -29091,6 +29012,12 @@
        "ref": "Mishneh Torah, Immersion Pools 7:10",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Immersion_Pools_7:10",
        "text": "Rambam codifies Mishnah Mikvaos 7:5 in Hilchos Mikvaos 7:10-11, carefully distinguishing the Sages' dual requirement from Rabbi Yochanan ben Nuri's appearance-driven standard."
+      },
+      {
+       "author": "Ramban",
+       "ref": "Chiddushei Ramban on Chullin 26a:2",
+       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_26a:2",
+       "text": "The Ramban explores why the Sages adopt this lenient dual-threshold specifically for the Rabbinic disqualification of three luggin of drawn water."
       }
      ]
     },
@@ -29137,12 +29064,6 @@
        "ref": "Meiri on Chullin 26a:4",
        "url": "https://www.sefaria.org/Meiri_on_Chullin_26a:4",
        "text": "The Meiri summarizes the clean symmetry of the Sages' position: lacking either full water-volume (milk case) OR watery appearance (wine case) saves the mikveh from disqualification."
-      },
-      {
-       "author": "Ramban",
-       "ref": "Chiddushei Ramban on Chullin 26a:2",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_26a:2",
-       "text": "The Ramban explores why the Sages adopt this lenient dual-threshold specifically for the Rabbinic disqualification of three luggin of drawn water."
       }
      ]
     },
@@ -29246,12 +29167,6 @@
        "ref": "Maharam on Chullin 26a:2",
        "url": "https://www.sefaria.org/Maharam_on_Chullin_26a:2",
        "text": "The Maharam elucidates Tosafos's point about white wine, noting how taste serves as an independent sensory confirmation alongside visual appearance."
-      },
-      {
-       "author": "Chiddushei Ramban",
-       "ref": "Chiddushei Ramban on Chullin 26a:2",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_26a:2",
-       "text": "The Ramban concludes that under Rava's reading, the baraita's disqualification of unfermented temed is fully consistent with Rabbi Yochanan ben Nuri's sensory-appearance standard."
       }
      ]
     },
@@ -33218,6 +33133,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 28b:5",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_28b:5",
+       "text": "Rashba cites Challenge 1 directly from our own Mishnah: 'half of one in a bird, and one and a half in a beast, is invalid (“pesulah”).' How could Rav say 50/50 suffices when the Mishnah itself says “half” is invalid?"
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -33249,12 +33175,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 28b:5",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_28b:5",
-       "text": "Rashba cites Challenge 1 directly from our own Mishnah: 'half of one in a bird, and one and a half in a beast, is invalid (“pesulah”).' How could Rav say 50/50 suffices when the Mishnah itself says “half” is invalid?"
-      },
       {
        "author": "Rashi",
        "ref": "Rashi on Chullin 28b:15:1",
@@ -33301,17 +33221,6 @@
        "ref": "Rash MiShantz on Mishnah Kelim 5:7:6",
        "url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Kelim_5:7:6",
        "text": "Rash MiShantz on “Mishnah Kelim” 5:7 clarifies the exact geometric calculation of a broken oven's remaining wall height."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Gilyon HaShas",
-       "ref": "Gilyon HaShas on Chullin 28b:1",
-       "url": "https://www.sefaria.org/Gilyon_HaShas_on_Chullin_28b:1",
-       "text": "See the parallel cross-references highlighted in the classic margin notes on 28b:16–17 linking “Kelim” to “Bechoros”."
       }
      ]
     },
@@ -37043,6 +36952,12 @@
        "ref": "Chidushei Chatam Sofer on Chullin 31a:1",
        "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Chullin_31a:1",
        "text": "The Chatam Sofer explores why throwing a knife to lodge in a wall counts as “ve'zavachta” under Rabbi Natan's view, analyzing the causal link between the thrower's initial impulse and the knife's subsequent cutting of the “simanim”."
+      },
+      {
+       "author": "Chatam Sofer",
+       "ref": "Chidushei Chatam Sofer on Chullin 31a:3",
+       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Chullin_31a:3",
+       "text": "The Chatam Sofer elaborates on Rava's dual statements in 12b and 31a, demonstrating that each “Mishnah” isolates a distinct component of human agency in “hilchos shechitah”."
       }
      ]
     }
@@ -37073,17 +36988,6 @@
        "ref": "Chiddushei Ramban on Chullin 31a:2",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_31a:2",
        "text": "The Ramban compares the conceptual defect of a minor's slaughter (lacking “da'as” for “mitzvah” intent) with that of a competent adult who drops a knife (lacking even cutting intent)."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Chatam Sofer",
-       "ref": "Chidushei Chatam Sofer on Chullin 31a:3",
-       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Chullin_31a:3",
-       "text": "The Chatam Sofer elaborates on Rava's dual statements in 12b and 31a, demonstrating that each “Mishnah” isolates a distinct component of human agency in “hilchos shechitah”."
       }
      ]
     }
@@ -39021,6 +38925,12 @@
        "ref": "Chiddushei Ramban on Chullin 32b:1",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_32b:1",
        "text": "The Ramban explores the precise case of the Baraita, explaining why cutting the “kaneh” beforehand—unlike other “treifos”—still leaves Rabbi Yeshevav and Rabbi Akiva categorizing the animal as a “neveilah”, thereby forcing the Gemara to seek a deeper resolution."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 32b:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_32b:1",
+       "text": "Under Rava's forced emendation (“kesheshachat kevar”), the Baraita no longer discusses a “kaneh” severed before “shechitah”, preserving his dichotomy between our Mishnah (“neveilah”) and Eilu Tereifos (“treifah”)."
       }
      ]
     },
@@ -39054,17 +38964,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 32b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_32b:1",
-       "text": "Under Rava's forced emendation (“kesheshachat kevar”), the Baraita no longer discusses a “kaneh” severed before “shechitah”, preserving his dichotomy between our Mishnah (“neveilah”) and Eilu Tereifos (“treifah”)."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -39093,17 +38992,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.32b.5",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 32b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_32b:1",
-       "text": "Rabbeinu Gershom highlights the logical elegance of Rav Acha bar Huna's twin refutation: Rava's reading both creates a pointless tautology (repeating the first clause) and violates the plain chronological phrase “ve'achar kach” ('and afterward')."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -40179,6 +40067,12 @@
        "ref": "Steinsaltz on Chullin 33b:1",
        "url": "https://www.sefaria.org/Steinsaltz_on_Chullin_33b:1",
        "text": "Rabbi Steinsaltz clarifies why Rabbi Meir treats rabbinic “tumah” more leniently with respect to “Ma'aser Sheni”: because the “tumah” itself is only “d'rabbanan” and “Ma'aser Sheni” is less sacred than “terumah”, Rabbi Meir does not extend the decree to it."
+      },
+      {
+       "author": "Maharshal",
+       "ref": "Chokhmat Shlomo on Chullin 33b:2",
+       "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Chullin_33b:2",
+       "text": "The Maharshal examines the textual variants between “osrin b'ma'aser” and parallel quotes in Yevamos 73a, sharpening the contrast between Rabbi Meir and the Sages."
       }
      ]
     }
@@ -40203,17 +40097,6 @@
        "ref": "Chiddushei Ramban on Chullin 33b:1",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_33b:1",
        "text": "The Ramban explores the precise degree of the Sages' prohibition on “Ma'aser Sheni”, setting the stage for Rav Shimi bar Ashi's challenge on the very next line: is it a prohibition on “eating” or also on “touching”?"
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharshal",
-       "ref": "Chokhmat Shlomo on Chullin 33b:2",
-       "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Chullin_33b:2",
-       "text": "The Maharshal examines the textual variants between “osrin b'ma'aser” and parallel quotes in Yevamos 73a, sharpening the contrast between Rabbi Meir and the Sages."
       }
      ]
     }
@@ -41276,6 +41159,12 @@
        "ref": "Tosafot on Chullin 34a:10:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_34a:10:1",
        "text": "Tosafos explains why a “tevul yom” (one who immersed in a “mikveh” on the same day and awaits nightfall) is uniquely excluded: his “tum'ah” is already weakened and strictly Scripturally bounded to “terumah” disqualification, so people naturally distinguish it and the Sages did not extend the “mashkin l'techillah” decree to it."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 34a:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_34a:11",
+       "text": "Rabbeinu Gershom explains Rabbi Eliezer's final, most pointed objection: even if one grants “sheni” producing “sheni”, how on earth could eating a mere “third-degree” item (“shelishi”) elevate the human eater “upward” to become “second-degree” (“sheni”) for “kodesh”?"
       }
      ]
     },
@@ -41311,12 +41200,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 34a:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_34a:11",
-       "text": "Rabbeinu Gershom explains Rabbi Eliezer's final, most pointed objection: even if one grants “sheni” producing “sheni”, how on earth could eating a mere “third-degree” item (“shelishi”) elevate the human eater “upward” to become “second-degree” (“sheni”) for “kodesh”?"
-      },
       {
        "author": "Rabbeinu Gershom",
        "ref": "Rabbeinu Gershom on Chullin 34a:12",
@@ -41374,17 +41257,6 @@
        "ref": "Rashba on Chullin 34a:2",
        "url": "https://www.sefaria.org/Rashba_on_Chullin_34a:2",
        "text": "The Rashba synthesizes the end of 34a with the start of 34b, explaining why Rabbi Yehoshua's answer here fuels the exact contradiction that the Gemara will raise on 34b:5 between Rabbah bar bar Chanah and Rabbi Assi regarding Rabbi Yochanan's tradition."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Tziyyun LeNefesh Chayyah",
-       "ref": "Tziyyun LeNefesh Chayyah on Chullin 34a:1",
-       "url": "https://www.sefaria.org/Tziyyun_LeNefesh_Chayyah_on_Chullin_34a:1",
-       "text": "The Tzla'ch resolves the tension between this ruling of Rabbi Yannai (via Rabbi Assi) and the earlier statement of Rabbi Yochanan (via Rabbah bar bar Chanah), showing how each Amora understood the reach of “chullin” prepared under “kodesh” purity."
       }
      ]
     },
@@ -41471,6 +41343,12 @@
        "ref": "Noam Yerushalmi on Chagigah 3:2:7:1",
        "url": "https://www.sefaria.org/Noam_Yerushalmi_on_Chagigah_3:2:7:1",
        "text": "Comparing our sugya with “Yerushalmi Chagigah” 3:2, the Noam Yerushalmi notes that the Galilean academy preserved a robust tradition recognizing “shelishi” effects in “kodesh”-purity “chullin”."
+      },
+      {
+       "author": "Tziyyun LeNefesh Chayyah",
+       "ref": "Tziyyun LeNefesh Chayyah on Chullin 34a:1",
+       "url": "https://www.sefaria.org/Tziyyun_LeNefesh_Chayyah_on_Chullin_34a:1",
+       "text": "The Tzla'ch resolves the tension between this ruling of Rabbi Yannai (via Rabbi Assi) and the earlier statement of Rabbi Yochanan (via Rabbah bar bar Chanah), showing how each Amora understood the reach of “chullin” prepared under “kodesh” purity."
       }
      ]
     },
@@ -41719,12 +41597,6 @@
        "ref": "Steinsaltz on Chullin 34b:8",
        "url": "https://www.sefaria.org/Steinsaltz_on_Chullin_34b:8",
        "text": "Rav Steinsaltz highlights this recurring Talmudic awareness of rhetorical parallelism (“aydei d'tana”): because Mishnaic teachers often balanced phrasing for memorization, one cannot always assume a negative clause affirms its adjacent rung without Amoraic confirmation."
-      },
-      {
-       "author": "Tziyyun LeNefesh Chayyah",
-       "ref": "Tziyyun LeNefesh Chayyah on Chullin 34b:1",
-       "url": "https://www.sefaria.org/Tziyyun_LeNefesh_Chayyah_on_Chullin_34b:1",
-       "text": "The Tzla'ch examines how Rava's sharp rebuttal at the bottom of 35a undermines Rav Yitzchak's reliance on “Chagigah” 18b for produce, setting up the continuation on 35b:1."
       }
      ]
     },
@@ -42201,6 +42073,17 @@
        "ref": "Chiddushei Ramban on Niddah 33b:3",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Niddah_33b:3",
        "text": "The Ramban connects Rava's distinction between “midras” garments and produce (“peiros”) to the broader Rabbinic decrees surrounding “niddah” and “am ha'aretz” trustworthiness."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Tziyyun LeNefesh Chayyah",
+       "ref": "Tziyyun LeNefesh Chayyah on Chullin 34b:1",
+       "url": "https://www.sefaria.org/Tziyyun_LeNefesh_Chayyah_on_Chullin_34b:1",
+       "text": "The Tzla'ch examines how Rava's sharp rebuttal at the bottom of 35a undermines Rav Yitzchak's reliance on “Chagigah” 18b for produce, setting up the continuation on 35b:1."
       }
      ]
     },
@@ -44764,6 +44647,12 @@
        "ref": "Rashi on Chullin 37b:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_37b:5:1",
        "text": "Rashi explains the fifth—and most memorable—proof, shifting from legal exegesis to “aggadah” and “Tanach”: the Prophet “Yechezkel” (“Ezekiel” 4:14) protests, 'Alas, O Lord God! Behold, my soul has not been defiled, and “neveilah” and “treifah” have I not eaten from my youth until now, nor has “piggul” flesh entered my mouth.'"
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 37b:1",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_37b:1",
+       "text": "The Rashba notes the profound rhetorical shift: the Gemara confirms the halachah of “mesukenes” from the lived piety of a prophet, because “Yechezkel”'s boast makes sense only if “mesukenes” was technically permitted."
       }
      ]
     },
@@ -44810,12 +44699,6 @@
        "ref": "Tosafot on Chullin 37b:6:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_37b:6:1",
        "text": "Tosafot investigates the exact boundary of “lo hirharti b'yom” and the “shulchan aruch” implications regarding “mesukenes” (“Yoreh De'ah” 17:3) and guarding one's thoughts (“Even HaEzer” 23:3)."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 37b:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_37b:1",
-       "text": "The Rashba notes the profound rhetorical shift: the Gemara confirms the halachah of “mesukenes” from the lived piety of a prophet, because “Yechezkel”'s boast makes sense only if “mesukenes” was technically permitted."
       },
       {
        "author": "Rabbeinu Gershom",
@@ -46073,12 +45956,6 @@
        "ref": "Tosafot on Chullin 38b:7:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_38b:7:1",
        "text": "Tosafot examines whether Rabbi Eliezer's concern applies only when the non-Jew owns the animal or even when a Jew slaughters his own animal intending to sell it to a non-Jew."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Chullin 38b:5",
-       "url": "https://www.sefaria.org/Meiri_on_Chullin_38b:5",
-       "text": "The Meiri distinguishes between explicit idolatrous worship and ordinary commercial meat preparation, framing the Mishnah's concern around historical pagan sacrificial intent."
       }
      ]
     }
@@ -46109,6 +45986,12 @@
        "ref": "Mishneh Torah, Sacrifices Rendered Unfit 14:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrifices_Rendered_Unfit_14:1",
        "text": "The Rambam codifies the foundational premise in Hilchos Pesulei HaMukdashin 14:1: in sacrificial service, disqualifying intent is determined exclusively by the Kohen performing the “avodah”."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Chullin 38b:5",
+       "url": "https://www.sefaria.org/Meiri_on_Chullin_38b:5",
+       "text": "The Meiri distinguishes between explicit idolatrous worship and ordinary commercial meat preparation, framing the Mishnah's concern around historical pagan sacrificial intent."
       }
      ]
     },
@@ -49922,12 +49805,6 @@
        "ref": "Tosafot on Chullin 42b:3:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_42b:3:1",
        "text": "Tosafos explores the famous cross-tractate bridge between “tumas ohel” (purity law in “Seder Toharos”) and “treifah” (“kashrus” in “Seder Kodashim”), clarifying why the structural integrity of the spine (“chulya”) is governed by a unified anatomical measure in both areas."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 42b:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_42b:1",
-       "text": "The Rashba records this ruling in his “Toras HaBayis”, connecting it to “Shulchan Arukh, Yoreh De'ah” 54:4 where a missing vertebra is codified as a disqualifying “treifah”."
       }
      ]
     },
@@ -50346,12 +50223,6 @@
        "text": "Connects the negative commandment against consuming a “treifah” to the eight foundational categories enumerated here, explaining that Torah forbids animals whose fatal structural damage compromises their biological integrity, even when slaughtered with a valid “shechitah”."
       },
       {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 43a:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_43a:1",
-       "text": "Confirms that Chiya bar Rava's Baraisa counts precisely eight “nekuvos” while omitting the gallbladder, setting the stage for the dramatic reversal immediately below when Rebbi Yochanan rules in favor of Rebbi Yose bar Rebbi Yehudah."
-      },
-      {
        "author": "Rashi",
        "ref": "Rashi on Chullin 43a:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_43a:3:1",
@@ -50397,6 +50268,12 @@
        "ref": "Ohr Zarua, Volume I 413:1",
        "url": "https://www.sefaria.org/Ohr_Zarua,_Volume_I_413:1",
        "text": "Synthesizes the enumeration of the eight internal perforations alongside the Sifra's derivation of “treifah” from the Torah's prohibition, stressing the necessity of checking each vital organ during post-“shechitah” inspection."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 43a:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_43a:1",
+       "text": "Confirms that Chiya bar Rava's Baraisa counts precisely eight “nekuvos” while omitting the gallbladder, setting the stage for the dramatic reversal immediately below when Rebbi Yochanan rules in favor of Rebbi Yose bar Rebbi Yehudah."
       }
      ]
     },
@@ -53751,12 +53628,6 @@
        "ref": "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 32:5:1",
        "url": "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Yoreh_De'ah_32:5:1",
        "text": "Records how later “poskim” reconcile Rav Huna's dismissal of the inner marrow with the subsequent ruling disqualifying softened or liquefied marrow (“nismarech” / “nismasmes”)."
-      },
-      {
-       "author": "Chatam Sofer",
-       "ref": "Chidushei Chatam Sofer on Chullin 45b:2",
-       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Chullin_45b:2",
-       "text": "Distinguishes between localized mechanical severing of the marrow (where an intact outer sheath suffices to keep it kosher) and systemic degeneration/liquefaction (which signals irreversible internal death)."
       }
      ]
     }
@@ -56175,17 +56046,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.48a.12",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 48a:6",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_48a:6",
-       "text": "Explains the Gemara's counter-challenge: by Rav Ukva bar Chama's own logic, since Rabbi Yochanan rules that a liver sealing a punctured gallbladder (“marah she'nikvah v'chaved sostmah”) keeps the animal kosher, shouldn't the Mishnah also list \"a punctured liver\" (“kaved she'nikav”)?"
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -59720,12 +59580,6 @@
      "entries": [
       {
        "author": "Maharam Schiff",
-       "ref": "Maharam Schiff on Chullin 50b:5",
-       "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_50b:5",
-       "text": "The “Maharam Schiff” and “Chidushei Halachot” probe the exact arithmetic of how a “tefach” plus a “mashehu” functions as a classic Talmudic “chiddush” defending Rabbi Elazar from redundancy."
-      },
-      {
-       "author": "Maharam Schiff",
        "ref": "Maharam Schiff on Chullin 50b:4",
        "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_50b:4",
        "text": "The “Maharam Schiff” carefully parses the syntax of Rabbi Binyamin bar Yefes's report, showing why a species-based reading would create absurd anomalies in young calves versus mature sheep."
@@ -59770,6 +59624,17 @@
        "ref": "Chiddushei Ramban on Chullin 50b:1",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_50b:1",
        "text": "The Ramban clarifies the borderline geometry of 'a “tefach” plus a “mashehu”,' noting that tearing just over half of it leaves nearly half intact—still below a “tefach”, yet already crossing the threshold of structural collapse."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharam Schiff",
+       "ref": "Maharam Schiff on Chullin 50b:5",
+       "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_50b:5",
+       "text": "The “Maharam Schiff” and “Chidushei Halachot” probe the exact arithmetic of how a “tefach” plus a “mashehu” functions as a classic Talmudic “chiddush” defending Rabbi Elazar from redundancy."
       }
      ]
     },
@@ -61913,6 +61778,12 @@
        "ref": "Maharam Schiff on Chullin 52a:7",
        "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_52a:7",
        "text": "The “Maharam Schiff” and “Chidushei Halachot” sharpen the logical payoff matrix, preparing the symmetry objection immediately raised on 52a:17."
+      },
+      {
+       "author": "Maharam Schiff (amud context)",
+       "ref": "Maharam Schiff on Chullin 52a:8",
+       "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_52a:8",
+       "text": "The “Maharam Schiff” notes that a binary question can never compress three ordered outcomes (`all kosher`, `1 kosher / 2 treifah`, `all treifah`) into one bit of output—setting up the brilliant non-verbal solution on 52a:18."
       }
      ]
     },
@@ -61942,12 +61813,6 @@
        "ref": "Steinsaltz on Chullin 52a:17",
        "url": "https://www.sefaria.org/Steinsaltz_on_Chullin_52a:17",
        "text": "Rabbi Steinsaltz highlights the crisp mathematical symmetry of this objection: in pure binary yes/no logic (`kosher`/`treifah`), asking about `n=1` or `n=2` carries identical ambiguity—unless there is a “third” information channel!"
-      },
-      {
-       "author": "Maharam Schiff (amud context)",
-       "ref": "Maharam Schiff on Chullin 52a:8",
-       "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_52a:8",
-       "text": "The “Maharam Schiff” notes that a binary question can never compress three ordered outcomes (`all kosher`, `1 kosher / 2 treifah`, `all treifah`) into one bit of output—setting up the brilliant non-verbal solution on 52a:18."
       }
      ]
     },
@@ -62987,17 +62852,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 52b:6",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_52b:6",
-       "text": "Confirms that the identical resolution applies in both versions: the hen slamming the door behind itself constitutes “hatzalas atzmah” (self-rescue), placing the incident squarely inside the 'with rescuers' category where a cat “does” release venomous fluid."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -63110,12 +62964,6 @@
        "ref": "Rashi on Chullin 53a:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_53a:3:1",
        "text": "Records the third exchange, which splits the difference: when Rav Kahana asked together about a cat and a weasel, Rav answered that a cat “has” “derusah”, whereas a weasel does “not”—providing the middle tier of the matrix resolved immediately on the next line."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 53a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_53a:1",
-       "text": "Connects this third ruling directly to Rav Chisda's earlier statement on 52b:13, demonstrating how the intermediate prey category (young kids and lambs) separates the cat's stronger venom from the weasel's weaker venom."
       }
      ]
     },
@@ -63553,17 +63401,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.53a.11",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 53a:5",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_53a:5",
-       "text": "Notes how cleanly the Gemara pits one conditional majority against another, neutralizing both statistical inferences into a genuine halachic stalemate (“safek”)."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -65971,6 +65808,12 @@
        "ref": "Rabbeinu Gershom on Chullin 55a:5",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_55a:5",
        "text": "Rabbeinu Gershom observes that all three tiers—“log”, “se'ah”, and “se'asayim”—mirror one another in structure, so whatever rule governs one boundary endpoint logically governs all three."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 55a:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_55a:6",
+       "text": "Rabbeinu Gershom explains that this explicit Baraita proves “ad” is NOT uniformly exclusive—forcing the Gemara to uncover a deeper principle governing when an exact measure goes up and when it goes down."
       }
      ]
     },
@@ -66011,12 +65854,6 @@
        "ref": "Rashi on Chullin 55a:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_55a:4:1",
        "text": "Rashi points to the decisive Tannaitic Baraita that explicitly states: '“log” is treated like below, “se'ah” is treated like below, and “se'asayim” is treated like below!' This flatly overturns the Gemara's previous assumption that exact endpoints always move upward."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 55a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_55a:6",
-       "text": "Rabbeinu Gershom explains that this explicit Baraita proves “ad” is NOT uniformly exclusive—forcing the Gemara to uncover a deeper principle governing when an exact measure goes up and when it goes down."
       }
      ]
     },
@@ -66265,12 +66102,6 @@
        "ref": "Rashi on Chullin 55a:10:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_55a:10:1",
        "text": "Rashi explains the parallel paradox for the kidneys (“kelayos”): although the Mishnah permits an animal whose kidneys were completely removed, Rachish bar Pappa rules in the name of Rav that if the animal is diseased (“laktah”, e.g., filled with pus) in even “one” kidney, it is a “treifah”! The Gemara adds the Western qualification: only if the disease reaches the crevice—elaborated directly on 55b:1."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 55a:3",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_55a:3",
-       "text": "The Rashba highlights the precision of Rabbi Yosei bar Avin's inference (“diyyuk”): stating that only the severed piece is forbidden (“asur b'achilah”) naturally suggests the mother is kosher, creating an apparent contradiction with Rav Avira."
       },
       {
        "author": "Rashba",
@@ -66526,12 +66357,6 @@
        "ref": "Chiddushei Ramban on Chullin 55b:2",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_55b:2",
        "text": "The Ramban clarifies why this does not contradict the Mishnah's rule permitting complete removal of the kidneys: natural “atrophy” from internal illness (“hiktinah”) signals systemic disease, unlike external loss (“netulah”)."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 55b:2",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_55b:2",
-       "text": "The Rashba highlights the species-proportional standard (“k'pol” for “dakah”, “k'enavah beinonis” for “gasah”), ensuring fair diagnostic sizing across animals."
       }
      ]
     },
@@ -69182,12 +69007,6 @@
        "ref": "Steinsaltz on Chullin 57b:3",
        "url": "https://www.sefaria.org/Steinsaltz_on_Chullin_57b:3",
        "text": "Rabbi Steinsaltz emphasizes that R’ Abba faithfully transmits both R’ Yirmiyah’s silence and his sharp confirmation (“b’feirush itmar”) so R’ Zeira can weigh the exact evidence."
-      },
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Chullin 57a:3",
-       "url": "https://www.sefaria.org/Rashash_on_Chullin_57a:3",
-       "text": "The Rashash notes the consistency between the two versions of the dialogue on 57a:9 and 57b:3, underscoring the fidelity of the “sugya”’s transmission."
       }
      ]
     },
@@ -69533,17 +69352,6 @@
      ]
     },
     {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha (Chidushei Agadot)",
-       "ref": "Chidushei Agadot on Chullin 57b:2",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Chullin_57b:2",
-       "text": "The Maharsha notes the moral subtext of the experiment: the ants’ swift intolerance of perceived falsehood highlights how fiercely even tiny creatures prize trustworthiness in communal life."
-      }
-     ]
-    },
-    {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
       {
@@ -69631,6 +69439,12 @@
        "ref": "Maharam Schiff on Chullin 57b:2",
        "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_57b:2",
        "text": "The Maharam Schiff analyzes the logic of R’ Shimon ben Chalafta’s deduction, setting up Rav Acha bar Rava’s sharp counter-hypotheses in the very next line."
+      },
+      {
+       "author": "Maharsha (Chidushei Agadot)",
+       "ref": "Chidushei Agadot on Chullin 57b:2",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Chullin_57b:2",
+       "text": "The Maharsha notes the moral subtext of the experiment: the ants’ swift intolerance of perceived falsehood highlights how fiercely even tiny creatures prize trustworthiness in communal life."
       }
      ]
     },
@@ -80090,12 +79904,6 @@
        "ref": "Chiddushei Ramban on Chullin 67b:1",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_67b:1",
        "text": "Synthesizes the linguistic proof (\"dayka nami\") with Shmuel's earlier dictum, showing why the Amoraim treated the exact wording of Tannaitic Baraisos as carrying decisive halachic weight."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 67b:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_67b:1",
-       "text": "Demonstrates that the Baraisa deliberately chose \"ikarei\" (roots/trunks) rather than \"peiros\" (fruits) to draw the bright line between forbidden earth-bound organisms and permitted fruit-bound ones."
       }
      ]
     },
@@ -80206,6 +80014,12 @@
        "ref": "Tosafot on Chullin 67b:8:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_67b:8:1",
        "text": "Highlights the crucial distinction between external parasites (which retain their independent status as non-kosher sheratzim swallowed by the fish) and worms that originate internally from the fish's own flesh."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 67b:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_67b:9",
+       "text": "Notes that Rav Ashi tests the halachic ruling directly against observable physical anatomy: a theory about how parasites enter a fish must match where they are actually located upon dissection."
       }
      ]
     },
@@ -80235,12 +80049,6 @@
        "ref": "Rashi on Chullin 67b:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_67b:9:1",
        "text": "Explains Rav Ashi's sharp anatomical objection: if kukianei truly entered from the outside world through the fish's mouth, they should be found along the digestive tract (beis ha're'i)! Finding them outside the gut seems to contradict Rav Sheshes' premise."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 67b:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_67b:9",
-       "text": "Notes that Rav Ashi tests the halachic ruling directly against observable physical anatomy: a theory about how parasites enter a fish must match where they are actually located upon dissection."
       }
      ]
     },
@@ -82887,12 +82695,6 @@
        "text": "Rashi reveals why Rabbi Yirmiyah phrased his question using the term 'its offspring': a cow only produces milk after giving birth! So his real question is: may one drink the “milk” of a female “ben pekua” that had protruded a leg before her mother's “shechitah” and was rescued alive?"
       },
       {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 69a:2",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_69a:2",
-       "text": "The Rashba analyzes why milk poses a sharper problem than offspring: milk is derived directly from the mother's living body, paralleling the unresolved tension around the forbidden limb within her."
-      },
-      {
        "author": "Rabbeinu Gershom",
        "ref": "Rabbeinu Gershom on Chullin 69a:10",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_69a:10",
@@ -83549,12 +83351,6 @@
        "text": "Rashi explains the terse rebuttal closing the “Temurah” digression: no, Rabbi Yose may simply be stating his own independent reasoning (“le'davarav ka'amar”) rather than appealing to a premise shared by the “Tanna Kamma”. Thus the first Tanna could still be Rabbi Meir or Rabbi Yehudah."
       },
       {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 69b:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_69b:5",
-       "text": "Rabbeinu Gershom notes how cleanly this rebuttal reopens the attribution of “Mishnah Temurah” without requiring Rabbi Shimon."
-      },
-      {
        "author": "Rashba",
        "ref": "Rashba on Chullin 39a:1",
        "url": "https://www.sefaria.org/Rashba_on_Chullin_39a:1",
@@ -84166,6 +83962,12 @@
        "ref": "Rashba on Chullin 70a:1",
        "url": "https://www.sefaria.org/Rashba_on_Chullin_70a:1",
        "text": "The Rashba connects Rava's dilemma here to parallel Talmudic discussions in “Sukkah” 15a and “Kerisos” 14a regarding nested majorities (“rov” of a sub-unit versus “rov” of the whole entity)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 70a:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_70a:3",
+       "text": "Rabbeinu Gershom explains the arithmetic tension: if we throw the protruding “mi'ut” back inside to join the “rov” of its limb, the fetus as a whole might drop below the majority threshold."
       }
      ]
     },
@@ -84206,12 +84008,6 @@
        "ref": "Chiddushei Ramban on Chullin 70a:1",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_70a:1",
        "text": "The Ramban analyzes this first hypothetical scenario: more than half of the “ubar” has emerged, including a minority portion of one particular limb (“mi'ut eiver”). Does that small protruding piece get pulled back conceptually to follow the majority of its limb still inside (“rov d'eiver”), or does it follow the majority of the entire fetus (“ruba d'ubar”) already outside?"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 70a:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_70a:3",
-       "text": "Rabbeinu Gershom explains the arithmetic tension: if we throw the protruding “mi'ut” back inside to join the “rov” of its limb, the fetus as a whole might drop below the majority threshold."
       }
      ]
     },
@@ -85930,6 +85726,12 @@
        "ref": "Ritva on Shevuot 7a:3",
        "url": "https://www.sefaria.org/Ritva_on_Shevuot_7a:3",
        "text": "The Ritva on the parallel sugya in “Shevuos” 7a analyzes why Rabbi frames the question around “beheimah” as the superfluous term rather than “chayah”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 71a:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_71a:4",
+       "text": "Rabbeinu Gershom clarifies that without this “gezeirah shavah”, one might have mistakenly thought “Vayikra” 5:2 mandates a sacrifice for merely touching a carcass (“tumah” alone) without any connection to the Temple or sacrifices."
       }
      ]
     },
@@ -85970,12 +85772,6 @@
        "ref": "Rashi on Chullin 71a:8:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_71a:8:1",
        "text": "Rashi completes Rabbi's “gezeirah shavah” between “Vayikra” 5:2 and “Vayikra” 7:21 (“beheimah teme'ah” / “beheimah teme'ah”): just as “Vayikra” 7:21 explicitly deals with eating sacrificial meat (“kodesh”) while impure, so too “Vayikra” 5:2's “korban oleh v'yored” is incurred only when one becomes impure and enters the Temple or eats “kodshim”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 71a:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_71a:4",
-       "text": "Rabbeinu Gershom clarifies that without this “gezeirah shavah”, one might have mistakenly thought “Vayikra” 5:2 mandates a sacrifice for merely touching a carcass (“tumah” alone) without any connection to the Temple or sacrifices."
       }
      ]
     },
@@ -87103,6 +86899,12 @@
        "ref": "Haggahot Ya'avetz on Chullin 71b:4",
        "url": "https://www.sefaria.org/Haggahot_Ya'avetz_on_Chullin_71b:4",
        "text": "The Ya'avetz cross-references the parallel sugyah in “Sukkah” 5b–6a and “Berachos” 41a, verifying the precise Tannaitic formulation of “kidei achilas pras” and the liability of carried vessels."
+      },
+      {
+       "author": "Maharam",
+       "ref": "Maharam on Chullin 71b:3",
+       "url": "https://www.sefaria.org/Maharam_on_Chullin_71b:3",
+       "text": "The Maharam harmonizes our quotation of “Nega'im” 13:9 with the version appearing in “Eruvin” 4a and “Berachos” 41a regarding the exact wording of “pas chittim v'lo pas se'orim”."
       }
      ]
     }
@@ -87144,17 +86946,6 @@
        "ref": "Sifra, Metzora, Chapter 5 8",
        "url": "https://www.sefaria.org/Sifra,_Metzora,_Chapter_5_8",
        "text": "The “Sifra” derives from Vayikra 14:47 that “shehiyah” in an afflicted house is defined by the minimal act of eating—“kidei achilas pras”—establishing the standard measure for both “tumas negaim” and many other halachic areas (such as “Yom Kippur” and “chametz”)."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharam",
-       "ref": "Maharam on Chullin 71b:3",
-       "url": "https://www.sefaria.org/Maharam_on_Chullin_71b:3",
-       "text": "The Maharam harmonizes our quotation of “Nega'im” 13:9 with the version appearing in “Eruvin” 4a and “Berachos” 41a regarding the exact wording of “pas chittim v'lo pas se'orim”."
       }
      ]
     }
@@ -88396,17 +88187,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 73a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_73a:1",
-       "text": "The Rashba notes that the Sages in “Mikvaos” 10:5 reject treating an uncut utensil handle as already severed: “ad sheyatbil es kulo”—the entire handle must be immersed in the “mikveh” because while physically attached, it remains legally connected (“chibbur”)."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -89232,12 +89012,6 @@
        "ref": "Rashi on Chullin 73b:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_73b:7:1",
        "text": "Rashi explains the Mishnah (Chullin 9:7) quoted here: when an animal dies naturally, dangling flesh requires hechsher (contact with liquid) to become susceptible to food impurity, while a dangling limb conveys impurity as eiver min hachai (limb from a living animal) rather than as eiver min haneveilah (limb from a carcass)—proving that death causes nipul."
-      },
-      {
-       "author": "Ramban",
-       "ref": "Chiddushei Ramban on Chullin 73b:2",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_73b:2",
-       "text": "Ramban explains the distinction between eiver min hachai and eiver min haneveilah: although both convey severe impurity, the legal classification differs sharply because death detaches the dangling limb as though it fell while the animal was alive, leaving only the attached flesh as part of the carcass."
       }
      ]
     },
@@ -89517,6 +89291,12 @@
        "ref": "Tosafot on Chullin 74a:1:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_74a:1:1",
        "text": "Tosafot clarifies what 'mitzvas perosh' denotes halachically: it distinguishes a prohibition against eating derived from a positive/general mandate of separation from a formal negative commandment punishable by malkus, examining whether it is biblical or rabbinic."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 93a:6",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_93a:6",
+       "text": "The Rashba connects this phrase 'mitzvas perosh' to the parallel usage in Chullin 93a regarding dangling flesh, clarifying the exact boundaries of prohibited consumption after shechitah."
       }
      ]
     },
@@ -91103,12 +90883,6 @@
        "ref": "Rashi on Chullin 75a:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_75a:3:1",
        "text": "Rashi comments on R. Yochanan's methodological principle (“le'ta'amei”): R. Yochanan consistently links R. Yosi HaGlili's ruling on a living “ben pekua” to Beis Shammai's ruling concerning live fish in “Maseches Oktzin”. Both authorities accept that a creature which requires no further “shechitah” can immediately assume the status of “ochel” despite remaining alive."
-      },
-      {
-       "author": "HaMaor HaKatan",
-       "ref": "HaMaor HaKatan on Chullin 25a:3",
-       "url": "https://www.sefaria.org/HaMaor_HaKatan_on_Chullin_25a:3",
-       "text": "The Baal HaMaor highlights how R. Yochanan's conceptual unification illuminates both sugyos: the underlying variable is not aquatic versus terrestrial biology, but whether an act of “shechitah” stands as a remaining barrier between the living creature and the legal category of food."
       }
      ]
     },
@@ -92236,6 +92010,12 @@
        "ref": "Rashba on Chullin 75b:5",
        "url": "https://www.sefaria.org/Rashba_on_Chullin_75b:5",
        "text": "The Rashba highlights the psychological mechanism underpinning Abaye's leniency: Rabbinic decrees founded on public forgetfulness or confusion (“mar'is ayin”) do not apply to unmistakable anomalies."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 75b:6",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_75b:6",
+       "text": "The Rashba compares Zeiri's report of R. Chanina (that the halachah follows R. Shimon Shezuri even for endless generations of “ben pekua” offspring, “ad sof kol ha'doros”) with R. Yochanan's more restrained view that only the “ben pekua” itself—not its descendants—is permitted without “shechitah”."
       }
      ]
     },
@@ -92271,12 +92051,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 75b:6",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_75b:6",
-       "text": "The Rashba compares Zeiri's report of R. Chanina (that the halachah follows R. Shimon Shezuri even for endless generations of “ben pekua” offspring, “ad sof kol ha'doros”) with R. Yochanan's more restrained view that only the “ben pekua” itself—not its descendants—is permitted without “shechitah”."
-      },
       {
        "author": "Rabbeinu Gershom",
        "ref": "Rabbeinu Gershom on Chullin 75b:8",
@@ -98020,23 +97794,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 80a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_80a:1",
-       "text": "Rashba underscores the Gemara's sharp insight: neither the Rabbis nor Rabbi Eliezer definitively resolve the classical question of ein chosheshin l'zera ha'av versus chosheshin l'zera ha'av. Both operate inside an acknowledged safek (legal uncertainty), which is precisely why Rav Pappa cannot explain their dispute as a direct disagreement over biology or paternal transmission."
-      },
-      {
-       "author": "Maharam of Lublin",
-       "ref": "Maharam on Chullin 80a:1",
-       "url": "https://www.sefaria.org/Maharam_on_Chullin_80a:1",
-       "text": "Maharam explains how this shared uncertainty protects Rav Pappa's reading from colliding with other sugyos in Chullin where Tannaim appear to take firm stances on zera ha'av: here, specifically in the context of the koy/hybrid rulings, both sides treat paternal lineage as unresolved."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -98071,17 +97828,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.80a.4",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 80a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_80a:1",
-       "text": "Rashba reiterates that this concluding clause seals Rav Pappa's reading of the entire dispute: there is no secondary argument hidden beneath the surface—the sole point of divergence is the hermeneutic scope of the word 'seh'."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -98218,12 +97964,6 @@
        "ref": "Rashi on Chullin 80a:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_80a:7:1",
        "text": "Rashi contrasts Rabbi Eliezer sharply with the Rabbis: for a male goat that mated with a female deer, Rabbi Eliezer permits slaughtering mother and offspring even l'hatchilah! Even under the assumption that paternal lineage counts (chosheshin l'zera ha'av), the offspring is at most a half-seh, and Rabbi Eliezer rejects miktzas seh—so under “both” possibilities of zera ha'av, no biblical prohibition exists."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 80a:2",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_80a:2",
-       "text": "Rashba highlights this as a classic logical 'mima nafshach' (either-way deduction): if we disregard the father's seed, the offspring is a pure deer; if we count the father's seed, it is only a partial seh, which Rabbi Eliezer excludes from the term 'seh'. Either way, oso v'es beno does not apply."
       }
      ]
     },
@@ -98835,12 +98575,6 @@
        "ref": "Rashi on Chullin 80b:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_80b:1:1",
        "text": "Rashi finishes the proof from the first case of the Mishnah (kodashim slaughtered outside the Courtyard): according to Rabbi Shimon, slaughtering the first consecrated animal outside is a shechitah she'einah re'uyah, equivalent to merely stabbing it. Therefore, the second animal is not blocked by oso v'es beno from being offered inside the Courtyard (ra'ui l'hiskabel b'fnim)—so why doesn't the Mishnah impose karet for slaughtering the second one outside too?"
-      },
-      {
-       "author": "Ramban",
-       "ref": "Chiddushei Ramban on Chullin 80b:1",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_80b:1",
-       "text": "Ramban notes the direct link between liability for shochtei chutz (slaughtering sacrifices outside) and eligibility inside: karet attaches exclusively to an animal that is 'ra'ui l'hiskabel b'fnim'. Because the Mishnah exempts the second animal from karet, it proves that the first slaughter “did” take legal effect as a shechitah—disqualifying the second as an oso v'es beno animal."
       }
      ]
     },
@@ -98969,12 +98703,6 @@
        "ref": "Rashba on Chullin 80b:1",
        "url": "https://www.sefaria.org/Rashba_on_Chullin_80b:1",
        "text": "Rashba emphasizes how radically Rabbi Shimon defines 'shechitah re'uyah': it is not enough that the meat will become permitted shortly via another avodah (zerikah); the slaughter itself must independently carry the legal power to permit consumption."
-      },
-      {
-       "author": "Ramban",
-       "ref": "Chiddushei Ramban on Chullin 80b:2",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_80b:2",
-       "text": "Ramban aligns this insight with Rabbi Shimon's parallel stance in monetary and penalty laws (e.g., Bava Kamma 76b regarding theft followed by sacrificial slaughter), proving the coherence of Rabbi Shimon's system across Nashim, Nezikin, and Kodashim."
       }
      ]
     },
@@ -99153,17 +98881,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.80b.8",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 80b:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_80b:3",
-       "text": "Rabbeinu Gershom understands this answer as an attempt to defend the Mishnah's brevity rather than deny the prohibition: the second animal “may” indeed violate lo yeratzeh, yet the Tanna declines to count outside prohibitions."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -99793,12 +99510,6 @@
        "ref": "Rashi on Chullin 81a:10:2",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_81a:10:2",
        "text": "Consistent with Rashi's reading on 81a:10, this concluding rhetorical question drives home Rava's refutation of Rav Hamnuna: if you still imagined that oso v'es beno “never” applies to kodashim for Rabbi Shimon, why would the second animal in Case 3 incur merely a negative prohibition? Without oso v'es beno, it would be fully fit for the Altar today and should incur full *“karet”*!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 81a:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_81a:10",
-       "text": "Rabbeinu Gershom underscores the unavoidable verdict: the Baraisa's assignment of 'b'lo ta'aseh' rather than karet proves beyond doubt that oso v'es beno “does” apply to kodashim even for Rabbi Shimon."
       }
      ]
     },
@@ -106455,18 +106166,6 @@
        "ref": "Rashi on Chullin 85b:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_85b:5:1",
        "text": "Rashi unpacks the resolution: Rabbi Abba's teaching is actually needed for “Rebbi”'s composite system! Rebbi rules like Rabbi Meir that “shechitah she'einah re'uyah shemah shechitah” (as in “oso v'es beno”), AND he rules like the Sages that a kosher mother's “shechitah” permits her “ben pekua”."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 85b:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_85b:1",
-       "text": "The Rashba emphasizes that combining these two rules creates the genuine “hava amina” that a “treifah” mother's slaughter “would” permit her healthy “ben pekua”—making Rabbi Abba's limitation genuinely novel."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 85b:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_85b:1",
-       "text": "The Ritva shows how this line confirms the structural flexibility of halachic codification: Rebbi synthesizes positions from “different” Tannaim when their underlying scriptural premises do not contradict each other."
       }
      ]
     },
@@ -111996,6 +111695,12 @@
        "ref": "Chidushei Halachot on Chullin 90a:1",
        "url": "https://www.sefaria.org/Chidushei_Halachot_on_Chullin_90a:1",
        "text": "Explores the structural boundaries of adopting one half of a Tanna's legal framework while discarding the other."
+      },
+      {
+       "author": "Maharam Schiff",
+       "ref": "Maharam Schiff on Chullin 90a:2",
+       "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_90a:2",
+       "text": "Notes how this partial agreement solution immediately invites the next, far sharper legal objection regarding severity of punishment."
       }
      ]
     }
@@ -112037,12 +111742,6 @@
        "ref": "Dor Revi'i on Chullin 90a:2:1",
        "url": "https://www.sefaria.org/Dor_Revi'i_on_Chullin_90a:2:1",
        "text": "Probes whether the Bnei Noach status of gid hanasheh gives it a qualitative universality or merely adds a quantitative prohibition."
-      },
-      {
-       "author": "Maharam Schiff",
-       "ref": "Maharam Schiff on Chullin 90a:2",
-       "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_90a:2",
-       "text": "Notes how this partial agreement solution immediately invites the next, far sharper legal objection regarding severity of punishment."
       }
      ]
     }
@@ -112684,6 +112383,12 @@
        "ref": "Rashi on Chullin 90b:4:2",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_90b:4:2",
        "text": "Explains Rav Chisda's sharp exclamation ('Mari deichi!'): 'Did the Torah write: Therefore the altar shall not eat? It wrote: Therefore the Children of Israel shall not eat!' Hence, Rav Chisda argues the gid hanasheh may be burned on the olah altar."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Chullin 90b:2",
+       "url": "https://www.sefaria.org/Ritva_on_Chullin_90b:2",
+       "text": "Clarifies that Rav Huna's position is anchored directly in the Rabbis' exegesis of Yechezkel 45:15 ('mimashkeh Yisrael'), rejecting Rav Chisda's literalist reading of Bereishis 32:33."
       }
      ]
     },
@@ -112705,17 +112410,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.90b.5",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 90b:2",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_90b:2",
-       "text": "Clarifies that Rav Huna's position is anchored directly in the Rabbis' exegesis of Yechezkel 45:15 ('mimashkeh Yisrael'), rejecting Rav Chisda's literalist reading of Bereishis 32:33."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -116191,6 +115885,12 @@
        "ref": "Ben Yehoyada on Chullin 92a:6",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Chullin_92a:6",
        "text": "Connects the root “kirah” to “mechira” (mercantile transaction) to emphasize the immense value HaShem assigns to “tzaddikim”—literally the 'currency' through which Israel's redemption is purchased."
+      },
+      {
+       "author": "Maharsha (Chidushei Aggados)",
+       "ref": "Chidushei Agadot on Chullin 92a:4",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Chullin_92a:4",
+       "text": "The Maharsha connects the fifteenth of Nisan with the image of “tzror hakesef”—the righteous are gathered together like a prized bundle that accompanies Israel through the darkness of exile until the full day of redemption (“l'yom hakeseh”)."
       }
      ]
     },
@@ -116231,17 +115931,6 @@
        "ref": "Rashi on Chullin 92a:18:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_92a:18:1",
        "text": "Rashi explains the analogy of “kesef” (silver) to “tzaddikim” via Proverbs 7:20 (“tzror hakesef lakach b'yado”, 'He took a bundle of silver in his hand'): just as silver is pure, refined, and valuable, the righteous constitute the spiritual treasury that sustains the world."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha (Chidushei Aggados)",
-       "ref": "Chidushei Agadot on Chullin 92a:4",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Chullin_92a:4",
-       "text": "The Maharsha connects the fifteenth of Nisan with the image of “tzror hakesef”—the righteous are gathered together like a prized bundle that accompanies Israel through the darkness of exile until the full day of redemption (“l'yom hakeseh”)."
       }
      ]
     },
@@ -117570,12 +117259,6 @@
        "ref": "Ritva on Chullin 93a:8",
        "url": "https://www.sefaria.org/Ritva_on_Chullin_93a:8",
        "text": "Compares the “machlokes” of Rav Ami and Rav Assi with parallel rules concerning “treifos” and “ever min hachai”."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 93a:6",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_93a:6",
-       "text": "The Rashba connects this phrase 'mitzvas perosh' to the parallel usage in Chullin 93a regarding dangling flesh, clarifying the exact boundaries of prohibited consumption after shechitah."
       },
       {
        "author": "Meiri",
@@ -119512,12 +119195,6 @@
        "ref": "Rashi on Chullin 94b:8:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_94b:8:1",
        "text": "Rashi explains Rava's unified model: the “entire” Baraisa speaks of a town that practices public announcements! Clauses 1 and 3 occur on a day when they “did” announce “treifah” (so sending a cut thigh is safe, and sending a non-Jew to buy meat risks getting that “treifah”). Clause 2 occurs when an oversight prevented the announcement."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 94b:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_94b:1",
-       "text": "The Ritva praises the elegance of Rava's solution: instead of jumping across two different cities as Abaye does, Rava keeps every clause inside one single announcing community and varies only whether today's warning went out."
       }
      ]
     },
@@ -119884,6 +119561,12 @@
        "ref": "Tosafot on Chullin 95a:3:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_95a:3:1",
        "text": "Tosafos discuss the scope of Rabbi's principle regarding “rov” and “basar b'yad goy”: the lenient ruling rests on the assumption that the meat was separated (“parish”) from the majority kosher supply before reaching the non-Jew's hand."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Chullin 95a:4",
+       "url": "https://www.sefaria.org/Ritva_on_Chullin_95a:4",
+       "text": "The Ritva notes the sharp halachic implication of this second version: by attributing the ruling to the butcher's spiteful intent, the Gemara implies that had his admission been genuine and unmotivated by rivalry, Rabbi might indeed have forbidden the remaining markets!"
       }
      ]
     },
@@ -119913,12 +119596,6 @@
        "ref": "Rashi on Chullin 95a:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_95a:4:1",
        "text": "Rashi explains the alternate version (“ikka d'amri”) of Rabbi's ruling: rather than assuming the butcher actually sold “treifah”, Rabbi diagnosed his claim as pure malice—he merely 'intended to distress his fellow' (“d'ikavein l'tza'oreih l'chavreih”)."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 95a:4",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_95a:4",
-       "text": "The Ritva notes the sharp halachic implication of this second version: by attributing the ruling to the butcher's spiteful intent, the Gemara implies that had his admission been genuine and unmotivated by rivalry, Rabbi might indeed have forbidden the remaining markets!"
       },
       {
        "author": "Steinsaltz",
@@ -122243,6 +121920,12 @@
        "ref": "Rashba on Chullin 97b:1",
        "url": "https://www.sefaria.org/Rashba_on_Chullin_97b:1",
        "text": "Clarifies that “b'nosein ta'am” (imparting flavor) is the true legal threshold in “min b'she'eino mino”, and therefore sensory tasting by either a qualified Jew or a reliable “kapila” takes conceptual priority over “shishim” when available."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Chullin 97b:1",
+       "url": "https://www.sefaria.org/Ritva_on_Chullin_97b:1",
+       "text": "Analyzes both cases that trigger “shishim”: (a) “min b'mino” where taste testing is inherently impossible, and (b) “min b'she'eino mino” involving an “issur” where no “kapila” is available."
       }
      ]
     },
@@ -122283,12 +121966,6 @@
        "ref": "Rashi on Chullin 97b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_97b:2:1",
        "text": "Explains why “min b'mino” (same species mixed with same species) cannot be evaluated by taste: the permitted and forbidden components have identical flavor profiles, so human senses cannot detect the prohibited element—necessitating the objective 1:60 ratio (“shishim”)."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 97b:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_97b:1",
-       "text": "Analyzes both cases that trigger “shishim”: (a) “min b'mino” where taste testing is inherently impossible, and (b) “min b'she'eino mino” involving an “issur” where no “kapila” is available."
       },
       {
        "author": "Rashba",
@@ -123465,12 +123142,6 @@
        "ref": "Steinsaltz on Chullin 98a:14",
        "url": "https://www.sefaria.org/Steinsaltz_on_Chullin_98a:14",
        "text": "Explains the parallel case before Rabbi Shimon bar Rabbi Yehudah HaNasi: invoking his father's threshold of forty-five, Rabbi Shimon permitted a mixture even at forty-three—continuing the descending numerical sequence (47 -> 45 -> 43)."
-      },
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Chullin 98a:2",
-       "url": "https://www.sefaria.org/Rashash_on_Chullin_98a:2",
-       "text": "Notes the rhetorical and chronological continuity between the rulings of Rabban Gamliel bar Rebbi (98a:13) and his brother Rabbi Shimon bar Rebbi (98a:14)."
       }
      ]
     },
@@ -124653,12 +124324,6 @@
        "ref": "Mishneh Torah, Forbidden Foods 16:2",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Foods_16:2",
        "text": "Rambam codifies the distinction between “se'or” of “terumah” (forbidden as “min b'mino” if it leavens) and other forbidden mixtures, reflecting the potency of sourdough in transmitting its prohibited status."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 99b:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_99b:1",
-       "text": "The Ritva traces Abaye's parallel structure: because the Tanna explicitly contrasts “l'hachmir” in the “reisha” with “l'hakeil” in the “seifa”, assigning the same 100:1 ratio to both clauses would flatten the Mishnah's contrast."
       }
      ]
     },
@@ -124775,12 +124440,6 @@
        "ref": "Rashi on Chullin 99b:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_99b:5:1",
        "text": "Rashi explains why Rav Dimi fell silent (“ishtik”): according to Rav Dimi's own standard that 100 parts nullify all Torah prohibitions (including their flavor), once the “reisha” has 101 permitted parts, why would the “terumah” “se'or”'s leavening still forbid the dough?!"
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 99b:3",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_99b:3",
-       "text": "The Ritva notes that Rav Dimi's silence underscores the intellectual honesty of the Amoraim: when pressed on an apparent contradiction in his transmitted rule, he did not invent an ungrounded answer."
       }
      ]
     },
@@ -125156,6 +124815,12 @@
        "ref": "Chiddushei Ramban on Chullin 99b:3",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_99b:3",
        "text": "The Ramban explores the precise criteria of a “beriyah”: it must be whole (not severed or crushed), prohibited from its creation (“mi'techilas briyaso”), and retain its independent name and identity."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Chullin 100a:1",
+       "url": "https://www.sefaria.org/Ritva_on_Chullin_100a:1",
+       "text": "The Ritva explains the Gemara's sharp question: granting that a whole “gid hanasheh” is a “beriyah”, a cut piece of “neveilah” meat (“chatichah shel neveilah”) is certainly “not” a whole creature. Why then does our Mishnah rule that it is not nullified by a simple majority of kosher pieces?"
       }
      ]
     },
@@ -125188,17 +124853,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.100a.2",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 100a:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_100a:1",
-       "text": "The Ritva explains the Gemara's sharp question: granting that a whole “gid hanasheh” is a “beriyah”, a cut piece of “neveilah” meat (“chatichah shel neveilah”) is certainly “not” a whole creature. Why then does our Mishnah rule that it is not nullified by a simple majority of kosher pieces?"
-      }
-     ]
-    },
     {
      "cat": "TorahLM",
      "entries": [
@@ -125531,6 +125185,12 @@
        "ref": "Tosafot on Chullin 100b:1:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_100b:1:1",
        "text": "Tosafos explain why Rava does not need “kadam v'silko”: under Rabbi Yehudah's rule, the mere presence of a third distinct substance (“davar acher”) alters the nullification calculus, allowing the “davar acher” to overcome the “neveilah”."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 100b:1",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_100b:1",
+       "text": "The Rashba stresses that “saleik es mino” operates bidirectionally: the permitted “mino” neither helps nullify the “issur” nor combines with the “issur” to reinforce it against the “davar acher”."
       }
      ]
     },
@@ -125577,12 +125237,6 @@
        "ref": "Tosafot on Chullin 100b:2:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_100b:2:1",
        "text": "Tosafos explain why the “davar acher” can nullify even though “mino” cannot: because Rabbi Yehudah excludes same-species nullification (“min b'mino lo bateil”), once we mentally remove the permitted “mino”, we are left with a clean “min b'she'eino mino” mixture."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 100b:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_100b:1",
-       "text": "The Rashba stresses that “saleik es mino” operates bidirectionally: the permitted “mino” neither helps nullify the “issur” nor combines with the “issur” to reinforce it against the “davar acher”."
       }
      ]
     },
@@ -133234,12 +132888,6 @@
        "ref": "Tosafot on Chullin 106b:2:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_106b:2:1",
        "text": "Tosafos reconcile the conflicting visual demonstrations preserved by oral tradition, clarifying how later Rishonim adopted the wrist boundary as a universal safeguard against doubt."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 106a:6",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_106a:6",
-       "text": "Rashba notes that because “ad kan” was originally accompanied by a hand gesture lost on the printed page, “halachah” favors the broader, unambiguous boundary so that every valid interpretation is fulfilled."
       }
      ]
     },
@@ -133924,12 +133572,6 @@
        "ref": "Rashi on Chullin 107b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_107b:2:1",
        "text": "Recounts Rabbi Zeira's surprise upon ascending to Eretz Yisrael when he saw Rabbi Ami and Rabbi Asi eating bread wrapped in worn-out leather pouches (“kilefoni”) without washing—and his sharp rebuke: could two such great scholars violate a basic halachah?"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 107b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_107b:1",
-       "text": "Explains why Rabbi Zeira felt compelled to speak up immediately: in Bavel, eating with a cloth had been discouraged, so witnessing the leading sages of Eretz Yisrael doing so appeared deeply troubling."
       }
      ]
     },
@@ -135262,6 +134904,12 @@
        "ref": "Tosafot on Chullin 108b:1:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_108b:1:1",
        "text": "Examines why “min b'mino lo bateil” would condemn an entire cauldron of boiling milk from a single “kezayis” of meat, highlighting the urgent need for Rav's resolution."
+      },
+      {
+       "author": "Ramban",
+       "ref": "Chiddushei Ramban on Chullin 108b:1",
+       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_108b:1",
+       "text": "Notes the radical nature of this reading of Exodus 23:19: if milk were excluded from “basar b'chalav” prohibition, the entire architecture of “chalav” “neveilah” would disappear—setting up an immediate refutation on 108b:3."
       }
      ]
     },
@@ -135302,12 +134950,6 @@
        "ref": "Rashi on Chullin 108b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_108b:2:1",
        "text": "Offers the first attempted defense of Rav: the verse says “lo tevashel gedi b'chalav imo”—'Do not cook a *“kid”“ in its mother's milk'—implying the Torah forbade only the ”meat“ (”gedi“), not the ”milk“ (”chalav*)!"
-      },
-      {
-       "author": "Ramban",
-       "ref": "Chiddushei Ramban on Chullin 108b:1",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_108b:1",
-       "text": "Notes the radical nature of this reading of Exodus 23:19: if milk were excluded from “basar b'chalav” prohibition, the entire architecture of “chalav” “neveilah” would disappear—setting up an immediate refutation on 108b:3."
       }
      ]
     },
@@ -135991,12 +135633,6 @@
        "text": "Clarifies the mirror inference regarding the Sages: just as Rebbi limited his praise of Rabbi Yehudah to no-initial-stirring, his praise of the Sages for continuous stirring implies that the Sages themselves permit the pot even when the cook stirred or covered only at the end."
       },
       {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 109a:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_109a:1",
-       "text": "Points out that on this reading, the Sages maintain their permissive stance even after the milk drop has already sat on the first piece before stirring begins—meaning the absorbed “ta'am” (flavor) is subsequently expelled and nullified."
-      },
-      {
        "author": "Rif",
        "ref": "Rif Chullin 38a:7",
        "url": "https://www.sefaria.org/Rif_Chullin_38a:7",
@@ -136176,12 +135812,6 @@
        "ref": "Tosafot on Chullin 109a:8:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_109a:8:1",
        "text": "Weighs the finality of “v'su lo midi” here, confirming that the Gemara indeed concludes the dispute between Rabbi Yehudah and the Sages turns on “efshar l'sochto”, not “min b'mino”."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 109a:3",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_109a:3",
-       "text": "Highlights the rhetorical precision of Tannaitic language as a primary diagnostic tool in Amoraic debate."
       }
      ]
     }
@@ -136584,12 +136214,6 @@
        "ref": "Rashi on Chullin 109b:10:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_109b:10:1",
        "text": "Supplies the exact conceptual distinction between “keivah” and “k'chal”: the milk inside a “keivah” is “kanus b'me'eha” (already gathered/stored inside its digestive innards, having exited the mother's udder during life, making it true “chalav”), whereas the milk in a “k'chal” is “lo kanus b'me'eha” (still ungathered inside the organ's tissue)."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 109b:3",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_109b:3",
-       "text": "Explores why the halachic category of “chalav” attaches precisely when milk leaves the udder tissue and pools in a separate cavity (“kanus b'me'eha”)."
       }
      ]
     },
@@ -137666,12 +137290,6 @@
        "text": "Frames the entire liver debate as a “machlokes Tannaim”: Rabbi Eliezer says “kaved oseres v'eina ne'eseres mipnei she-paltah v'eina bol'as” (liver forbids and is not forbidden, because it expels and does not absorb), while Rabbi Yishmael son of Rabbi Yochanan ben Berokah says: “metubelet” (seasoned liver) or “shelukah” (thoroughly boiled liver) both forbids AND is forbidden!"
       },
       {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 111a:3",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_111a:3",
-       "text": "Explains why seasoning (“metubelet”) or overcooking (“shelukah”) reverses the liver's normal behavior: spices soften and open its pores, and prolonged boiling exhausts its outward expulsion so it begins absorbing liquid back in."
-      },
-      {
        "author": "Ritva",
        "ref": "Ritva on Chullin 111a:3",
        "url": "https://www.sefaria.org/Ritva_on_Chullin_111a:3",
@@ -138270,6 +137888,12 @@
        "ref": "Beit Yosef, Yoreh De'ah 89:1:1",
        "url": "https://www.sefaria.org/Beit_Yosef,_Yoreh_De'ah_89:1:1",
        "text": "The “Beit Yosef” cites this passage in “Yoreh De'ah” 89 to explain the foundational rules of “nat bar nat” (secondary flavor transfer) and “heiter” that later encounters “basar b'chalav”."
+      },
+      {
+       "author": "Maharam Schiff",
+       "ref": "Ritva on Chullin 111b:5",
+       "url": "https://www.sefaria.org/Ritva_on_Chullin_111b:5",
+       "text": "The Ritva highlights the conceptual subtlety of Abaye's logic, preparing the reader for Rava's sharp challenge in the very next line."
       }
      ]
     },
@@ -138311,17 +137935,6 @@
        "ref": "Maharam Schiff on Chullin 111b:3",
        "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_111b:3",
        "text": "The Maharam Schiff notes that Abaye's formulation became a major building block in “Acharonim” literature (such as “Shiurei Berachah” and “Sha'arei Yosher”) regarding the ontological difference between absorbing a forbidden essence versus a permitted one."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharam Schiff",
-       "ref": "Ritva on Chullin 111b:5",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_111b:5",
-       "text": "The Ritva highlights the conceptual subtlety of Abaye's logic, preparing the reader for Rava's sharp challenge in the very next line."
       }
      ]
     },
@@ -139707,12 +139320,6 @@
        "text": "Rashi explains the proof from “seifa d'seifa” (the concluding clause): \"But if the non-kosher fish was salted and the kosher fish was unsalted, it is forbidden.\" By implication, when “both” are salted together, it should be permitted—since both are busy expelling!"
       },
       {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 113a:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_113a:1",
-       "text": "The Ritva points out how sharp this objection is against Rava's ruling forbidding Rav Mari bar Rachel's salted kosher meat."
-      },
-      {
        "author": "Ramban",
        "ref": "Chiddushei Ramban on Avodah Zarah 39b:2",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Avodah_Zarah_39b:2",
@@ -140970,12 +140577,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 114a:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_114a:1",
-       "text": "Analyzes the alternate version (ikka d'amri), which flips the consensus: everyone agrees cooking incurs lashes (no prior cooking prohibition exists!), and they dispute eating—one view enforces ein issur chal al issur, while the other leverages the cooking idiom to extend lashes from cooking to eating."
-      },
       {
        "author": "Rambam",
        "ref": "Sefer HaMitzvot, Negative Commandments 187:1",
@@ -142540,12 +142141,6 @@
        "ref": "Tosafot on Chullin 115a:2:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_115a:2:1",
        "text": "Tosafos clarifies the exposition of “ki kodesh hi lachem” (Shemos 31:14): the emphasis on “hi” (\"it\"—the Shabbos day itself) teaches that the day carries sanctity and prohibition, while “ma'aseha” (\"its products\") do not absorb a status of “kodesh” or “issur”. Consequently, food cooked on Shabbos remains “d'oraisa” permitted after Shabbos, with any restriction arising solely from Rabbinic decree."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 115a:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_115a:1",
-       "text": "Ritva emphasizes that because the Torah specifically isolates Shabbos's holiness to the temporal dimension (“hi”), it breaks the analogy to “basar b'chalav”. This also reconciles the debate in Ketubos 34a over whether “ma'aseh Shabbos” carries a biblical or Rabbinic penalty."
       }
      ]
     },
@@ -143187,6 +142782,12 @@
        "ref": "Rashi on Chullin 115b:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_115b:5:1",
        "text": "Rashi explains the juxtaposition in Devarim 14:21: “Lo sochlu kol neveilah, l'ger asher b'she'arecha titnenah v'achalah o machor l'nochri... lo s'vashel g'di b'chalev imo”. The school of R. Eliezer reads the opening permission to sell “neveilah” together with the closing warning: \"When you sell it to a non-Jew, do “not” cook it in milk and sell it\"—establishing an explicit “issur hana'ah” (since selling is a form of commercial benefit)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Chullin 115b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Chullin_115b:1",
+       "text": "Meiri presents the famous threefold teaching of the school of R. Yishmael as the foundational blueprint of “kashrus” law (“Yoreh De'ah” 87): because “lo s'vashel g'di b'chalev imo” appears three times in the Torah (Shemos 23:19, Shemos 34:26, Devarim 14:21), the three clauses independently forbid (1) “achilah” (eating), (2) “hana'ah” (benefit), and (3) “bishul” (the very act of cooking, even with no intent to eat)."
       }
      ]
     },
@@ -143219,17 +142820,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.115b.6",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Chullin 115b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Chullin_115b:1",
-       "text": "Meiri presents the famous threefold teaching of the school of R. Yishmael as the foundational blueprint of “kashrus” law (“Yoreh De'ah” 87): because “lo s'vashel g'di b'chalev imo” appears three times in the Torah (Shemos 23:19, Shemos 34:26, Devarim 14:21), the three clauses independently forbid (1) “achilah” (eating), (2) “hana'ah” (benefit), and (3) “bishul” (the very act of cooking, even with no intent to eat)."
-      }
-     ]
-    },
     {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
@@ -143352,6 +142942,12 @@
        "ref": "Chidushei Halachot on Chullin 115b:3",
        "url": "https://www.sefaria.org/Chidushei_Halachot_on_Chullin_115b:3",
        "text": "Maharsha analyzes why Isi ben Yehudah treats “sin-involved” status as a valid stringency (“chumra”) here despite the earlier counter-examples of plowing and muzzling on 115a—preparing the ground for the multi-stage refutation that follows."
+      },
+      {
+       "author": "Maharam",
+       "ref": "Maharam on Chullin 115b:3",
+       "url": "https://www.sefaria.org/Maharam_on_Chullin_115b:3",
+       "text": "Maharam notes that “lo haysah lah she'as hakosher” is a recurring structural refutation throughout Seder Kodashim and Chullin: an innate prohibition that begins at creation (“orlah”) is often treated more severely than an acquired prohibition formed later from permitted components."
       }
      ]
     },
@@ -143381,17 +142977,6 @@
        "ref": "Rashi on Chullin 115b:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_115b:9:1",
        "text": "Rashi explains the classic refutation (“pirchah”) against “orlah”: “orlah” is fundamentally more stringent than “basar b'chalav” because it “never had a moment of permissibility” (“lo haysah lah she'as hakosher”). From the instant the fruit blossoms, it is forbidden. By contrast, meat and milk were each completely permitted before being cooked together!"
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharam",
-       "ref": "Maharam on Chullin 115b:3",
-       "url": "https://www.sefaria.org/Maharam_on_Chullin_115b:3",
-       "text": "Maharam notes that “lo haysah lah she'as hakosher” is a recurring structural refutation throughout Seder Kodashim and Chullin: an innate prohibition that begins at creation (“orlah”) is often treated more severely than an acquired prohibition formed later from permitted components."
       }
      ]
     },
@@ -145489,6 +145074,12 @@
        "ref": "Maharam Schiff on Chullin 117a:1",
        "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin_117a:1",
        "text": "Maharam Schiff analyzes the scope of the “hekesh”, clarifying whether “me'ilah” takes effect on “kodashim kalim” fats immediately upon consecration or only after “zerikas hadam” (blood sprinkling) separates them for the altar."
+      },
+      {
+       "author": "Maharam",
+       "ref": "Maharam on Chullin 117a:3",
+       "url": "https://www.sefaria.org/Maharam_on_Chullin_117a:3",
+       "text": "The Maharam harmonizes the wording of the “sugya” with the parallel discussion in Zevachim 44b, tracing how the “hekesh” operates without violating standard hermeneutical rules."
       }
      ]
     },
@@ -145844,12 +145435,6 @@
     {
      "cat": "Acharonim",
      "entries": [
-      {
-       "author": "Maharam",
-       "ref": "Maharam on Chullin 117a:3",
-       "url": "https://www.sefaria.org/Maharam_on_Chullin_117a:3",
-       "text": "The Maharam harmonizes the wording of the “sugya” with the parallel discussion in Zevachim 44b, tracing how the “hekesh” operates without violating standard hermeneutical rules."
-      },
       {
        "author": "Maharam Schiff",
        "ref": "Maharam Schiff on Chullin 117a:9",
@@ -146922,6 +146507,12 @@
        "ref": "Rabbeinu Gershom on Chullin 118a:9",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_118a:9",
        "text": "Rabbeinu Gershom clarifies that the carcass “lachem” expands “tzorech” to carcass handles, establishing bidirectional transmission (“l'hachnis u'l'hotzi”)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Chullin 118a:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_118a:10",
+       "text": "Rabbeinu Gershom highlights the consequence: since “shomer”'s transmission functions are already covered by “kal vachomer”, no verse is needed for “hachnasah” or “hotza'ah” of a “shomer”."
       }
      ]
     },
@@ -146962,12 +146553,6 @@
        "ref": "Rashi on Chullin 118a:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_118a:9:1",
        "text": "Rashi articulates the “kal vachomer” (a fortiori) from “yad” to “shomer”: if a “yad”, which does NOT physically shield the food (“she'einah meginah”), still brings impurity in and takes it out, then a “shomer”, which DOES protect the food, certainly does so!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 118a:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_118a:10",
-       "text": "Rabbeinu Gershom highlights the consequence: since “shomer”'s transmission functions are already covered by “kal vachomer”, no verse is needed for “hachnasah” or “hotza'ah” of a “shomer”."
       }
      ]
     },
@@ -148617,6 +148202,17 @@
        "text": "Notes that the arithmetic of “shiurim” is decisive here: a half-olive falls short of Rav's “k'zayis” minimum for a handle."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha (Chidushei Halachot)",
+       "ref": "Chidushei Halachot on Chullin 119a:2",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Chullin_119a:2",
+       "text": "Observes that the Gemara deliberately traps Rav on both horns of the dilemma to force him to align with only one of the two Tannaim in the Baraisa."
+      }
+     ]
     }
    ]
   },
@@ -148641,17 +148237,6 @@
        "text": "Confirms the size hierarchy: “k'pol < chatzi zayis < k'zayis”. Therefore, interpreting the Baraisa as “shomer” validates the “reisha” for Rav but conflicts with the “seifa”."
       }
      ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha (Chidushei Halachot)",
-       "ref": "Chidushei Halachot on Chullin 119a:2",
-       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Chullin_119a:2",
-       "text": "Observes that the Gemara deliberately traps Rav on both horns of the dilemma to force him to align with only one of the two Tannaim in the Baraisa."
-      }
-     ]
     }
    ]
   },
@@ -148660,17 +148245,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.119a.3",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Chullin 119a:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Chullin_119a:3",
-       "text": "Anticipates the Gemara's answer: Rav is not forced to reconcile both Tannaim simultaneously; he may simply interpret the entire dispute as either “shomer” or “yad” and align with whichever Tanna matches his ruling."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -149593,12 +149167,6 @@
     {
      "cat": "Acharonim",
      "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Chullin 119b:1",
-       "url": "https://www.sefaria.org/Rashash_on_Chullin_119b:1",
-       "text": "Highlights the logic behind Side A (“lo mitztarfi”): because the first covering does not protect the portion of food shielded by the second, each “shomer” is isolated in function and cannot pool its volume with the other."
-      },
       {
        "author": "Rabbi Adin Steinsaltz",
        "ref": "Steinsaltz on Chullin 119b:5",
@@ -151252,6 +150820,17 @@
        "text": "Traces the precise logical architecture of the three-way “tzrichusa”—a model of Talmudic hermeneutic economy showing no word in the Torah is superfluous."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Chatam Sofer",
+       "ref": "Chidushei Chatam Sofer on Chullin 120a:10",
+       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Chullin_120a:10",
+       "text": "Examines why “yesh lo sh'as ha'kosher” (having a permitted window all year) constitutes a distinct stringency blocking derivation from “chelev”."
+      }
+     ]
     }
    ]
   },
@@ -151285,12 +150864,6 @@
        "ref": "Dor Revi'i on Chullin 120a:4:1",
        "url": "https://www.sefaria.org/Dor_Revi'i_on_Chullin_120a:4:1",
        "text": "Probes the exact scope of “hutar mik'lalo” in “chelev”—setting up the final test of the “tzrichusa” on lines 29–32."
-      },
-      {
-       "author": "Chatam Sofer",
-       "ref": "Chidushei Chatam Sofer on Chullin 120a:10",
-       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Chullin_120a:10",
-       "text": "Examines why “yesh lo sh'as ha'kosher” (having a permitted window all year) constitutes a distinct stringency blocking derivation from “chelev”."
       }
      ]
     }
@@ -159840,17 +159413,6 @@
      ]
     },
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Ramban",
-       "ref": "Chiddushei Ramban on Chullin 124b:3",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_124b:3",
-       "text": "Notes that the query leaves both sides theoretically viable, anticipating the famous human moment in the very next line where Rabbah bar Rav Huna declines to resolve it due to fatigue."
-      }
-     ]
-    },
-    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -163897,12 +163459,6 @@
        "ref": "Chokhmat Shlomo on Chullin 127a:1",
        "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Chullin_127a:1",
        "text": "The Maharshal (“Chokhmat Shlomo”) emends and clarifies the phrasing of the scholar's question to Rava, making crystal clear how the three Scriptural clauses (“ba'sheretz”, “ha'shoretz”, “al ha'aretz”) were reassigned."
-      },
-      {
-       "author": "Maharam",
-       "ref": "Maharam on Chullin 127a:1",
-       "url": "https://www.sefaria.org/Maharam_on_Chullin_127a:1",
-       "text": "The Maharam links the scholar's proposal back to Tosafot on line 4, demonstrating how tightly knit the three Scriptural terms are in the “sugya”'s internal logic."
       }
      ]
     },
@@ -165817,12 +165373,6 @@
        "ref": "Steinsaltz on Chullin 128a:5",
        "url": "https://www.sefaria.org/Steinsaltz_on_Chullin_128a:5",
        "text": "Steinsaltz notes that the Gemara here enforces rigorous Tannaitic independence: a Sage's general rule cannot be retrojected onto his predecessor without explicit proof."
-      },
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Chullin 128a:2",
-       "url": "https://www.sefaria.org/Rashash_on_Chullin_128a:2",
-       "text": "As the Rashash highlights, this pushback leaves room for Rabbi Yochanan's statement to be qualified rather than discarded."
       }
      ]
     },
@@ -168459,6 +168009,12 @@
        "ref": "Dor Revi'i on Chullin 129b:1:1",
        "url": "https://www.sefaria.org/Dor_Revi'i_on_Chullin_129b:1:1",
        "text": "The Dor Revi'i explains why the animal's blood qualifies as one of the seven liquids conferring hechsher after shechitah, and why the Tannaim dispute its reach to a dangling limb."
+      },
+      {
+       "author": "Chokhmat Shlomo",
+       "ref": "Chokhmat Shlomo on Chullin 129b:1",
+       "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Chullin_129b:1",
+       "text": "The Maharshal notes the textual precision of shifting the debate from 'while alive' to 'after shechitah,' where living attachment (ho'il u'me'oreh) can no longer explain Rabbi Shimon's ruling."
       }
      ]
     },
@@ -168516,12 +168072,6 @@
        "ref": "Shoel uMeshiv Mahadura V 86:8",
        "url": "https://www.sefaria.org/Shoel_uMeshiv_Mahadura_V_86:8",
        "text": "The Shoel uMeshiv analyzes why Rabbi Asi feels compelled to reapply Rabbi Yochanan's scriptural reason to the shechitah clause before Rabbi Zeira introduces the alternative explanations."
-      },
-      {
-       "author": "Chokhmat Shlomo",
-       "ref": "Chokhmat Shlomo on Chullin 129b:1",
-       "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Chullin_129b:1",
-       "text": "The Maharshal notes the textual precision of shifting the debate from 'while alive' to 'after shechitah,' where living attachment (ho'il u'me'oreh) can no longer explain Rabbi Shimon's ruling."
       }
      ]
     },
@@ -169420,6 +168970,12 @@
        "ref": "Arukh HaShulchan, Yoreh De'ah 333:3",
        "url": "https://www.sefaria.org/Arukh_HaShulchan,_Yoreh_De'ah_333:3",
        "text": "Summarizes the distinction between mum kavu'a and mum over prior to consecration and its practical effect on bechorah and matnos kehunah."
+      },
+      {
+       "author": "Chidushei Halachot",
+       "ref": "Chidushei Halachot on Chullin 130a:2",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Chullin_130a:2",
+       "text": "Elaborates on why burial is mandatory when kedushas ha'guf dies prior to redemption—preventing any desecration or canine consumption of what had been designated for Hashem's altar."
       }
      ]
     },
@@ -169466,12 +169022,6 @@
        "ref": "Rashash on Chullin 130a:3",
        "url": "https://www.sefaria.org/Rashash_on_Chullin_130a:3",
        "text": "Sharpens the exact boundary between offspring conceived before versus after redemption and reconciles the Tannaitic formulations across Chullin and Bechoros."
-      },
-      {
-       "author": "Chidushei Halachot",
-       "ref": "Chidushei Halachot on Chullin 130a:2",
-       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Chullin_130a:2",
-       "text": "Elaborates on why burial is mandatory when kedushas ha'guf dies prior to redemption—preventing any desecration or canine consumption of what had been designated for Hashem's altar."
       }
      ]
     },
@@ -170558,6 +170108,18 @@
        "ref": "Mishneh Torah, Tithes 1:5",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Tithes_1:5",
        "text": "Codifies that eating tevel before terumah is separated does not trigger monetary restitution for the unseparated priestly portion."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Chullin 130b:5",
+       "url": "https://www.sefaria.org/Rashba_on_Chullin_130b:5",
+       "text": "Articulates the precise inference bridging 130b to 131a: if you are exempt from paying “before” separation, that implies that “from the time of separation onward”, you DO pay—even though no individual kohen has yet taken it!"
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Chullin 130b:5",
+       "url": "https://www.sefaria.org/Ritva_on_Chullin_130b:5",
+       "text": "Clarifies why this creates a sharp challenge to Rav Chisda: separated terumah not yet given to a specific kohen still looks like “mamon she'ein lo tov'im”."
       }
      ]
     },
@@ -170590,23 +170152,6 @@
    "gemara_url": "https://www.sefaria.org/Chullin.130b.14",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 130b:5",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_130b:5",
-       "text": "Articulates the precise inference bridging 130b to 131a: if you are exempt from paying “before” separation, that implies that “from the time of separation onward”, you DO pay—even though no individual kohen has yet taken it!"
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 130b:5",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_130b:5",
-       "text": "Clarifies why this creates a sharp challenge to Rav Chisda: separated terumah not yet given to a specific kohen still looks like “mamon she'ein lo tov'im”."
-      }
-     ]
-    },
     {
      "cat": "TorahLM",
      "entries": [
@@ -172911,12 +172456,6 @@
        "ref": "Kaf HaChayim on Shulchan Arukh, Yoreh De'ah 61:125:1",
        "url": "https://www.sefaria.org/Kaf_HaChayim_on_Shulchan_Arukh,_Yoreh_De'ah_61:125:1",
        "text": "The Kaf HaChaim discusses the practical application of 'ha'din im ha'tabach' in communal butcher shops, noting how responsibility falls on the slaughterer or seller."
-      },
-      {
-       "author": "Chidushei Chasam Sofer",
-       "ref": "Chidushei Chatam Sofer on Chullin 132a:7",
-       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Chullin_132a:7",
-       "text": "The Chasam Sofer clarifies how this principle ties directly into the upcoming Mishnah's rule on slaughtering for a kohen or a non-Jew on 132b."
       }
      ]
     },
@@ -177609,17 +177148,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Chullin 135a:1",
-       "url": "https://www.sefaria.org/Ritva_on_Chullin_135a:1",
-       "text": "Ritva explains the Gemara's sharp objection: Deuteronomy 15:19 explicitly forbids shearing consecrated animals ('lo sagoz bechor tzonecha'). Since altar offerings may not legally be shorn in the first place, why would Scripture need the extra word 'tzoncha' to exempt their fleece from reishis hagez?"
-      }
-     ]
-    },
-    {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
       {
@@ -177782,12 +177310,6 @@
        "ref": "Rashi on Chullin 135a:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_135a:13:1",
        "text": "Rashi explains the complication of ha'amadah v'ha'arachah ('standing and appraisal,' Leviticus 27:11–12): consecrated animals subject to this requirement can only be redeemed while standing alive before a Kohen. Detached shorn wool cannot stand before a Kohen! Thus, the redemption proposal works only for the opinion that kodshei bedek habayis do not require standing and appraisal—but not for the opinion that they do."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 135a:2",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_135a:2",
-       "text": "Rashba and Tosafot explore the Tannaitic debate over whether ha'amadah v'ha'arachah applies to Temple-upkeep consecrations, linking Chullin directly to Tractates Temurah and Bekhoros."
       }
      ]
     },
@@ -186622,6 +186144,12 @@
        "ref": "Tosafot on Chullin 140a:7:1",
        "url": "https://www.sefaria.org/Tosafot_on_Chullin_140a:7:1",
        "text": "Tosafos reconciles this debate with the well-known talmudic dispute on Chullin 42a regarding whether a treifah can survive, explaining why the Gemara prefers an argument valid under all views."
+      },
+      {
+       "author": "Ramban",
+       "ref": "Chiddushei Ramban on Chullin 140a:1",
+       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_140a:1",
+       "text": "Ramban elucidates the exact conceptual distinction between 'machshir' (enabling a person to return to the camp or consume kodashim) and 'mechaper' (atoning for sin), showing why both operate under parallel standards."
       }
      ]
     },
@@ -186651,12 +186179,6 @@
        "ref": "Rashi on Chullin 140a:8:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_140a:8:1",
        "text": "Rashi maps out the four-part matrix of Rabbi Yishmael's school: inside the Temple, there is a qualifier (machshir—such as the metzora's asham or a zav's chatas) and an atoner (mechaper—standard chatas/asham); outside the Temple, there is a qualifier (the metzora's birds) and an atoner (the Yom Kippur scapegoat)."
-      },
-      {
-       "author": "Ramban",
-       "ref": "Chiddushei Ramban on Chullin 140a:1",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin_140a:1",
-       "text": "Ramban elucidates the exact conceptual distinction between 'machshir' (enabling a person to return to the camp or consume kodashim) and 'mechaper' (atoning for sin), showing why both operate under parallel standards."
       },
       {
        "author": "Ritva",
@@ -186698,12 +186220,6 @@
        "ref": "Rashi on Chullin 140a:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Chullin_140a:9:1",
        "text": "Rashi completes the analogy: just as inside the Temple a machshir is held to the exact validity standards of a mechaper, so outside the Temple the metzora's birds must match the Yom Kippur scapegoat—which cannot be a treifah because it must be fit to be chosen by lot for Hashem's altar."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Chullin 140a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Chullin_140a:1",
-       "text": "Rashba notes that equating the metzora's birds to the scapegoat excludes not only treifos, but also other intrinsic disqualifications that would bar an animal from being designated for Hashem."
       }
      ]
     },

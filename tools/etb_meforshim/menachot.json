@@ -6304,12 +6304,6 @@
        "ref": "Rashi on Menachot 6b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_6b.3.1",
        "text": "Rashi observes that once a Mishnah uses the blanket term “kol” ('all') without adding “chutz” ('except for'), the reader automatically includes every “korban”—both “minchas chotei” and “chatas” alike—rendering explicit mention seemingly redundant."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 6b:1",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_6b.1",
-       "text": "The Rashba adds that the distinction between “kol” with an explicit exception and “kol” without one reflects a foundational Tannaic drafting convention throughout Seder Kodashim."
       }
      ]
     },
@@ -15389,17 +15383,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 13a:2",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_13a.2",
-       "text": "Rashba underscores how the juxtaposition of the opening concession with the closing dissent isolates the exact legal mechanism distinguishing kometz intent from levonah intent."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -15624,12 +15607,6 @@
        "ref": "Rashi on Menachot 13b:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_13b.6.1",
        "text": "The Gemara immediately challenges Reish Lakish from R' Yose's own words in the Mishnah (13a:8): didn't R' Yose explicitly answer the Chachamim that 'levonah is not from the minchah'—sounding precisely like a species argument rather than a matir argument?"
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 13b:3",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_13b.3",
-       "text": "Rashba frames this objection as the pivotal test of whether Reish Lakish's Amoraic principle faithfully captures the Tannaitic dialogue."
       }
      ]
     },
@@ -16202,12 +16179,6 @@
        "ref": "Rashi on Menachot 14a:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_14a.1.1",
        "text": "On \"But if you say\" (ve'i amart): Rashi sharpens the a fortiori refutation against Rav Huna. If the physical unity of a single animal's carcass cannot cause piggul intent on the right thigh to spread to the left thigh, how could a Kohen's mere mental intention fuse portions of two physically separate Shtei HaLechem loaves into one kezayis?"
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 14a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_14a.1",
-       "text": "In framing the sugya's transition to Rebbi's Baraisa, Rashba distinguishes between physical attachment (mechubarim b'guf) and halachic unity of the offering's matir, showing why mere thought (machshavah) cannot outstrip organic bodily connection in spreading piggul."
       }
      ]
     },
@@ -16395,12 +16366,6 @@
        "ref": "Rashi on Menachot 14a:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_14a.6.1",
        "text": "On \"And to exclude the view of Rabbi Meir\": Rashi resolves two classic kashas. First, intent during kemitzah works even though levonah remains because kemitzah itself is a complete avodah—there is no kemitzah of levonah. Second, unlike burning the kometz (half an avodah), slaughtering one lamb is only half the permitting service for the bread."
-      },
-      {
-       "author": "Rashba (context)",
-       "ref": "Rashba on Menachot 14a:4",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_14a.4",
-       "text": "In weighing the Rabbanan against Rabbi Meir, Rashba distinguishes between the object of the Kohen's thought (half a matir) and the completeness of the avodah during which that thought is formed."
       }
      ]
     },
@@ -18855,12 +18820,6 @@
        "ref": "Rashi on Menachot 16a:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_16a.5.1",
        "text": "Rashi clarifies Rav's dramatic narrowing of the Tannaitic dispute: the debate between R' Meir and the “Chachamim” occurs “only” when the Kohen placed the “kometz” upon the “mizbe'ach” in silence (“b'shesikah”) and subsequently placed the “levonah” with “piggul” intent."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 16a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_16a.1",
-       "text": "In his analysis of the ensuing Baraisa, Rashba explains the conceptual foundation of Rav's restriction: a silent act following an intentional act inherits its predecessor's mindset, whereas an intentional act following silence leaves the first half unaffected."
       }
      ]
     },
@@ -20103,17 +20062,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 16b:2",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_16b.2",
-       "text": "Rashba explains the fatal grammatical catch: the Baraisa explicitly writes “\"nasan hakometz b'shesikah\"” ('he placed the “kometz” in silence'). One does not say “\"nasan\"” for “holachah”—it should have said “\"holich\"” ('he conveyed')!"
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -20510,17 +20458,6 @@
    "gemara_url": "https://www.sefaria.org/Menachot.17a.4",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 17a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_17a.1",
-       "text": "Rashba (Rashba on Menachot 17a:1) examines the underlying “halachah” of “Rejection of Rava's Proof”: The rebuttal isolates a key asymmetry: pre-burning acts govern the entire offering, whereas kometz burning occurs after one matir is already functioning independently."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -34210,12 +34147,6 @@
        "ref": "Steinsaltz on Menachot 27b:8",
        "url": "https://www.sefaria.org/Steinsaltz_on_Menachot_27b.8",
        "text": "Rav Steinsaltz summarizes R' Yehudah's parsing of Vayikra 16:2: both “el hakodesh” (entering the “Heichal”) and “mibeis laparoches” (crossing behind the “Paroches”) fall under the negative prohibition punishable by lashes (“malkus”)."
-      },
-      {
-       "author": "Rashba (Context)",
-       "ref": "Rashba on Menachot 27b:2",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_27b.2",
-       "text": "The Rashba notes that under R' Yehudah's reading, the death penalty (“misah bidei Shamayim”) is reserved strictly for the innermost transgression: advancing directly “el pnei hakapores”, in front of the Ark cover."
       }
      ]
     },
@@ -39288,6 +39219,12 @@
        "ref": "Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll 5:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll_5.1",
        "text": "Rambam (Mishneh Torah) (Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll 5:1) codifies the practical “halachah” emerging from Menachot 32a:9 regarding attempted support from repurposing worn sifrei torah, integrating this ruling into the broader framework of “hilchos sefer Torah”, “tefillin”, and “mezuzah” (or the corresponding “din” in the sugya). To corroborate Rav Nachman, the Gemara cites a Baraisa noting that worn tefillin cannot be downgraded into a mezuzah (since sanctity may only be raised, not lowered)."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Menachot 32a:1",
+       "url": "https://www.sefaria.org/Rashba_on_Menachot_32a.1",
+       "text": "Rashba (Rashba on Menachot 32a:1) analyzes the legal rationale of Menachot 32a:10 (questioning how tefillin match mezuzah paragraph format) and records the operative “psak” for practical observance alongside the parallel “sugyos” in Shas."
       }
      ]
     },
@@ -39334,12 +39271,6 @@
        "ref": "Tosafot on Menachot 32a:10:1",
        "url": "https://www.sefaria.org/Tosafot_on_Menachot_32a.10.1",
        "text": "In addressing Questioning How Tefillin Match Mezuzah Paragraph Format (Menachot 32a:10), Tosafos compares parallel Talmudic passages and sharpens the halachic distinction underlying the Gemara's ruling. Tosafos gives two examples of what could be done if lowering sanctity were allowed. One might sew in a missing line or use a passage already at the edge of a column and write the other in the blank margin."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 32a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_32a.1",
-       "text": "Rashba (Rashba on Menachot 32a:1) analyzes the legal rationale of Menachot 32a:10 (questioning how tefillin match mezuzah paragraph format) and records the operative “psak” for practical observance alongside the parallel “sugyos” in Shas."
       }
      ]
     },
@@ -41431,12 +41362,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 35a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_35a.1",
-       "text": "Analyzing Rava's sharp refutation of Abaye, the Rashba explains that the air-exposure concern applies symmetrically: a scroll belonging on the right side of the head encounters the air meant for the left side if swapped, disqualifying any departure from the exact order."
-      },
-      {
        "author": "Rif",
        "ref": "Rif Halakhot Ketanot (Menachot) 7a:6",
        "url": "https://www.sefaria.org/Rif_Halakhot_Ketanot_(Menachot)_7a.6",
@@ -41717,12 +41642,6 @@
        "ref": "Rashi on Menachot 35a:10:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_35a.10.1",
        "text": "Rashi explains the simple physical concern behind banning red even on the hidden underside: a flexible leather strap easily twists or flips over during wear, exposing the red underside to onlookers and recreating the very embarrassment and suspicion the Sages sought to avoid."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 35a:2",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_35a.2",
-       "text": "The Rashba highlights the dignity of the wearer ('kavod habriyos') behind this prophylactic ban: because straps twist unexpectedly, halachah closes the door to any misleading impression of bloodstains."
       }
      ]
     },
@@ -45650,6 +45569,12 @@
        "ref": "Rashba on Menachot 39b:6",
        "url": "https://www.sefaria.org/Rashba_on_Menachot_39b.6",
        "text": "Rashba (Rashba on Menachot 39b:6) records the halachic synthesis of 'Support for Rabbinic Obligation' for practical decision-making, highlighting the distinction between the preferred form of the mitzvah (l'chatchilah) and post facto validity (b'dieved). The Gemara suggests support for a Rabbinic obligation. If silk were obligated by Torah law, one might have expected only wool or linen strings to suffice."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Menachot 39b:7",
+       "url": "https://www.sefaria.org/Rashba_on_Menachot_39b.7",
+       "text": "Rashba (Rashba on Menachot 39b:7) records the halachic synthesis of 'Rava's Harmonization' for practical decision-making, highlighting the distinction between the preferred form of the mitzvah (l'chatchilah) and post facto validity (b'dieved). Rava's reading allows silk threads on silk even under Torah law. Thus a rule permitting threads of the garment's own material does not prove the obligation is Rabbinic."
       }
      ]
     },
@@ -45693,17 +45618,6 @@
    "gemara_url": "https://www.sefaria.org/Menachot.39b.11",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 39b:7",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_39b.7",
-       "text": "Rashba (Rashba on Menachot 39b:7) records the halachic synthesis of 'Rava's Harmonization' for practical decision-making, highlighting the distinction between the preferred form of the mitzvah (l'chatchilah) and post facto validity (b'dieved). Rava's reading allows silk threads on silk even under Torah law. Thus a rule permitting threads of the garment's own material does not prove the obligation is Rabbinic."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -49299,6 +49213,12 @@
        "ref": "Rif Halakhot Ketanot (Menachot) 13a:3",
        "url": "https://www.sefaria.org/Rif_Halakhot_Ketanot_(Menachot)_13a.3",
        "text": "The “Rif” preserves all three lessons drawn by the Gemara, highlighting how a single empirical description of a dye-house yields foundational rules of “halachic” intent and disqualification."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 42b:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_42b.11",
+       "text": "Rabbeinu Gershom clarifies that without Rav Ashi's “mah ta'am” reading, one might mistakenly think “te'imah” is invalid for a technical physical reason (insufficient dye absorption) rather than a lack of “lishmah” intent."
       }
      ]
     }
@@ -49323,12 +49243,6 @@
        "ref": "Rashba on Menachot 42b:2",
        "url": "https://www.sefaria.org/Rashba_on_Menachot_42b.2",
        "text": "The “Rashba” elucidates how “mah ta'am” removes redundancy from the Amoraic summary, while also distinguishing between wool dipped strictly for testing and dye whose potency was spent on the test tuft."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 42b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_42b.11",
-       "text": "Rabbeinu Gershom clarifies that without Rav Ashi's “mah ta'am” reading, one might mistakenly think “te'imah” is invalid for a technical physical reason (insufficient dye absorption) rather than a lack of “lishmah” intent."
       }
      ]
     },
@@ -53410,6 +53324,12 @@
        "ref": "Tosafot on Yoma 3a:4:1",
        "url": "https://www.sefaria.org/Tosafot_on_Yoma_3a.4.1",
        "text": "Tosafos (Tosafot on Yoma 3a:4:1) analyzes the conceptual tension raised in 'Bamidbar vs. Vayikra in the Wilderness' on Menachos 45b:6. Rashi on “For everything stated in Parshas Pinchas”: Rashi identifies the portion in Bamidbar referred to as Chumash HaPekudim: it is Parshas Pinchas, which details the standard holiday mussafin. Those baseline mussaf offerings functioned independently of the Land and were brought continuously during the desert years. In standard Tosafistic fashion, this harmonizes parallel sugyos across Kodashim and clarifies the exact parameters of “ikuv” (indispensability) and scriptural derivation."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 45b:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_45b.4",
+       "text": "Rabbeinu Gershom (Rabbeinu Gershom on Menachot 45b:4) provides a concise, authoritative gloss on 'Rabbi Shimon's True Reason' (Menachos 45b:7), focusing on the immediate legal flow of the sugya. R' Shimon distinguishes what permits each item to be eaten. Sprinkling the lambs' blood permits their meat to the Kohanim. Without the lambs, nothing permits the loaves to be eaten."
       }
      ]
     },
@@ -53439,12 +53359,6 @@
        "ref": "Rashi on Pesachim 78a:10:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_78a.10.1",
        "text": "Rashi (Rashi on Pesachim 78a:10:1) clarifies the plain sense (“pshat”) of 'Rabbi Shimon's True Reason' on Menachos 45b:7. Rashi on “And what is stated in Toras Kohanim”): Rabbi Shimon finishes his rule by stating that whatever is enumerated in Toras Kohanim (Vayikra) was not offered in the wilderness, and only once Israel entered the Land were both sets of Shavuos sacrifices offered together."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 45b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_45b.4",
-       "text": "Rabbeinu Gershom (Rabbeinu Gershom on Menachot 45b:4) provides a concise, authoritative gloss on 'Rabbi Shimon's True Reason' (Menachos 45b:7), focusing on the immediate legal flow of the sugya. R' Shimon distinguishes what permits each item to be eaten. Sprinkling the lambs' blood permits their meat to the Kohanim. Without the lambs, nothing permits the loaves to be eaten."
       }
      ]
     },
@@ -55107,17 +55021,6 @@
        "ref": "Steinsaltz on Menachot 46b:9",
        "url": "https://www.sefaria.org/Steinsaltz_on_Menachot_46b.9",
        "text": "Articulates the counter-objection against the “todah” analogy: unlike Shavuos—where “musaf” offerings accompany the festive “shelamim”—a “todah” comes with no other sacrifices alongside it, so one cannot simply assume the “todah” rule governs a multi-offering festival service."
-      }
-     ]
-    },
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 46b:2",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_46b.2",
-       "text": "Frames the dialectic cleanly: establishing that “shelamim” sanctify bread requires a prototype that stands alongside other “korbanos” such as “olah” and “chatas”."
       }
      ]
     }
@@ -56843,6 +56746,12 @@
        "ref": "Tosafot on Menachot 79a:12:1",
        "url": "https://www.sefaria.org/Tosafot_on_Menachot_79a.12.1",
        "text": "Cross-references Rav Giddel's statement in the context of “todah” and “shelamim” offerings whose blood is dashed with “piggul” intent."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 47b:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_47b.6",
+       "text": "Confirms that “zerikas piggul” lacks the legal force to transfer “emurin” from non-“me'ilah” to “me'ilah” status."
       }
      ]
     },
@@ -56883,12 +56792,6 @@
        "ref": "Rashi on Menachot 47b:10:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_47b.10.1",
        "text": "Identifies “emurin” of “kodashim kalim” as the exact subject of 'does not bring into “me'ilah”' because prior to “zerikah” they are not yet allotted to the Altar."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 47b:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_47b.6",
-       "text": "Confirms that “zerikas piggul” lacks the legal force to transfer “emurin” from non-“me'ilah” to “me'ilah” status."
       }
      ]
     }
@@ -62687,12 +62590,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 51a:2",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_51a.2",
-       "text": "The Rashba confirms that matching by flour volume (one issaron to one issaron) provides a clean structural basis for preferring the lamb's three-log ratio over the two-log ratio of bulls and rams."
-      },
-      {
        "author": "Rashi",
        "ref": "Rashi on Menachot 51a:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_51a.12.1",
@@ -63047,12 +62944,6 @@
        "ref": "Rashi on Menachot 51a:22:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_51a.22.1",
        "text": "As Rashi explains in the preceding comment, this transition introduces R' Shimon's final rebuttal of the bulls-and-rams ratio—matching the chavitin's one issaron to the lamb's one issaron."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 51a:4",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_51a.4",
-       "text": "The Rashba notes that this closing clause ties together Rabbah's entire reading of the Baraisa across the turn of the page onto 51b."
       }
      ]
     }
@@ -65166,24 +65057,6 @@
     }
    ]
   },
-  "52b:11": {
-   "gemara_ref": "Menachot 52b:11",
-   "gemara_url": "https://www.sefaria.org/Menachot.52b.11",
-   "is_aggadata": true,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 52b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_52b.1",
-       "text": "Rabbeinu Gershom (Rabbeinu Gershom on Menachot 52b:1) provides a crisp, early-Ashkenazi gloss on \"Rava's Proof from 'Eighth Is Chavitin'\", distilling the dialectic to its halachic core. Tracing the flow from the Gemara's premise — Rashi on “The eighth in the chavitin”: Rashi supplies the exact Tannaitic source behind the cryptic phrase cited by Rava, clarifying that the Mishnah in Tamid enumerates thirteen Kohanim appointed through the daily lottery for the tamid service. — Rabbeinu Gershom underscores how each Tannaitic statement aligns with either private hereditary obligation or communal funding in the Beis HaMikdash."
-      }
-     ]
-    }
-   ]
-  },
   "52b:12": {
    "gemara_ref": "Menachot 52b:12",
    "gemara_url": "https://www.sefaria.org/Menachot.52b.12",
@@ -67194,12 +67067,6 @@
        "ref": "Steinsaltz on Menachot 54a:13",
        "url": "https://www.sefaria.org/Steinsaltz_on_Menachot_54a.13",
        "text": "Highlights the Talmudic principle that the Sages generally avoid “gezeirah l'gezeirah”, making explicit announcement necessary when they do apply it."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 54a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_54a.1",
-       "text": "Elaborates on why Temple-related stringencies (“pigul” and “nosar”) justify exceptional consistency."
       }
      ]
     }
@@ -69525,6 +69392,12 @@
        "ref": "Rabbeinu Gershom on Menachot 56a:9",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_56a.9",
        "text": "Rabbeinu Gershom confirms that this closes the “oso” inquiry neatly by distinguishing the roles of “shechitah” and “kabbalah”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 56a:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_56a.10",
+       "text": "Rabbeinu Gershom summarizes the Scriptural proof for the “mekabel” standing in the north (“Vayikra” 4:34): the verse requires the “Kohen” to take the blood (“v'lakach”), linking the receiver personally to the northern site."
       }
      ]
     },
@@ -69546,17 +69419,6 @@
    "gemara_url": "https://www.sefaria.org/Menachot.56a.16",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 56a:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_56a.10",
-       "text": "Rabbeinu Gershom summarizes the Scriptural proof for the “mekabel” standing in the north (“Vayikra” 4:34): the verse requires the “Kohen” to take the blood (“v'lakach”), linking the receiver personally to the northern site."
-      }
-     ]
-    },
     {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
@@ -71353,12 +71215,6 @@
        "ref": "Rashi on Menachot 57b:19:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_57b.19.1",
        "text": "Rashi sums up Rabbi Elazar's reading: 'osam' teaches that “only” for sourdough and honey is the ramp equated to the Mizbe'ach; for leftover sacrificial meat or minchah remnants, one is liable only upon reaching the Altar top itself, not the ramp."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 57b:15",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_57b.15",
-       "text": "Rabbeinu Gershom clarifies that the practical distinction manifests only on the ramp (kevesh); atop the Mizbe'ach proper, both Rabbi Yochanan and Rabbi Elazar agree all these items are forbidden."
       }
      ]
     },
@@ -72008,12 +71864,6 @@
        "ref": "Rashi on Menachot 58b:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_58b.1.1",
        "text": "Rashi clarifies Abaye's position from the previous amud: a “kometz” may halachically be smaller than two “kezaytim”. Since the “Mishnah” in “Perek HaKometz Rabbah” validates burning a “kometz” in two separate installments (“haktarah”), splitting a sub-two-“kezayis” “kometz” yields a valid “haktarah” of less than a “kezayis”. This establishes liability for burning even less than a “kezayis” of “se'or” (sourdough) or “devash” (honey) upon the altar."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 58b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_58b.1",
-       "text": "Rabbeinu Gershom connects Abaye's framework to Rava's contrasting rule immediately following: the dispute over whether a “kometz” requires at least two “kezaytim” governs whether the Torah's inclusion of “kol” in the prohibition of “se'or” and “devash” descends below a single “kezayis”."
       }
      ]
     },
@@ -72055,6 +71905,12 @@
        "ref": "Mishneh Torah, Things Forbidden on the Altar 5:2",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar_5.2",
        "text": "In “Hilchos Isurei Mizbeach”, the Rambam rules that one who burns “se'or” or “devash” upon the altar incurs “malkus” (lashes) only upon offering a “kezayis”, and clarifies the distinction between offering them “leshaim korban” (as a sacrifice) versus bringing them merely as wood-fuel (“etzim”), where there is no liability."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 58b:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_58b.1",
+       "text": "Rabbeinu Gershom connects Abaye's framework to Rava's contrasting rule immediately following: the dispute over whether a “kometz” requires at least two “kezaytim” governs whether the Torah's inclusion of “kol” in the prohibition of “se'or” and “devash” descends below a single “kezayis”."
       }
      ]
     },
@@ -72739,6 +72595,24 @@
        "ref": "Rabbeinu Gershom on Menachot 59a:12",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_59a.12",
        "text": "Rabbeinu Gershom traces the symmetry of these comparisons, preparing the reader for the communal counter-argument favoring “minchas nesachim” immediately afterward."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 59a:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_59a.11",
+       "text": "Rabbeinu Gershom summarizes the reversal of momentum: if communal status is the decisive criterion, “lechem hapanim” would be included for oil and “minchas Kohanim” excluded instead."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 59a:13",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_59a.13",
+       "text": "Rabbeinu Gershom outlines the counter-weight of “tzibbur”, noting how the Talmud weighs communal obligation against individual ritual form before turning to the scriptural resolution."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 59a:14",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_59a.14",
+       "text": "Rabbeinu Gershom introduces the final comparative test of “59a–59b”, noting that “shtei halechem” differs sharply from ordinary “menachos” because it is “chametz” (leavened) and baked outside a “kli shareis”."
       }
      ]
     }
@@ -72827,12 +72701,6 @@
        "ref": "Rashi on Menachot 59a:16:2",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_59a.16.2",
        "text": "Rashi unpacks the corollary trait of “tumah”: because they are communal offerings fixed for a set time, both the “omer” and the “lechem hapanim” override ritual impurity (“tumah”) when necessary—whereas a private “minchas Kohanim” can never be offered “b'tumah”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 59a:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_59a.11",
-       "text": "Rabbeinu Gershom summarizes the reversal of momentum: if communal status is the decisive criterion, “lechem hapanim” would be included for oil and “minchas Kohanim” excluded instead."
       }
      ]
     },
@@ -73050,12 +72918,6 @@
        "ref": "Rashi on Menachot 59a:22:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_59a.22.1",
        "text": "Rashi explains why “minchas nesachim” qualifies as a communal offering (“tzibbur”): it accompanies the daily public “tamid” offerings brought on behalf of all Israel. It therefore mirrors the “omer” as a communal, obligatory offering that overrides both “Shabbos” and “tumah”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 59a:13",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_59a.13",
-       "text": "Rabbeinu Gershom outlines the counter-weight of “tzibbur”, noting how the Talmud weighs communal obligation against individual ritual form before turning to the scriptural resolution."
       }
      ]
     },
@@ -73206,17 +73068,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 59a:14",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_59a.14",
-       "text": "Rabbeinu Gershom introduces the final comparative test of “59a–59b”, noting that “shtei halechem” differs sharply from ordinary “menachos” because it is “chametz” (leavened) and baked outside a “kli shareis”."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -73300,12 +73151,6 @@
        "ref": "Rashi on Menachot 59b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_59b.2.1",
        "text": "Rashi elaborates on the functional kinship between the “omer” and “shtei halechem”: despite being baked differently (“matzah” vs. “chametz”), they form the twin pillars of the annual agricultural-sacrificial calendar."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 59b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_59b.1",
-       "text": "Rabbeinu Gershom frames the opening of 59b as the culmination of the “Beraisa”'s three-part defense, weighing communal festival “menachos” against the individual “minchas Kohanim”."
       }
      ]
     },
@@ -73347,6 +73192,12 @@
        "ref": "Rashi on Menachot 59b:2:3",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_59b.2.3",
        "text": "Rashi emphasizes that this dual permission of “chadash” links the two offerings as a unique covenantal pair—no other “minchah” in the entire “Torah” shares this permitting function."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 59b:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_59b.1",
+       "text": "Rabbeinu Gershom frames the opening of 59b as the culmination of the “Beraisa”'s three-part defense, weighing communal festival “menachos” against the individual “minchas Kohanim”."
       }
      ]
     }
@@ -77482,12 +77333,6 @@
        "ref": "Rabbeinu Gershom on Menachot 62b:5",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_62b.5",
        "text": "Notes that Rabbi Shimon constructs a perfectly balanced 3×3 matrix of rites: each offering possesses two of the three rituals (live waving, post-slaughter waving, and “semichah”) and lacks the third."
-      },
-      {
-       "author": "Rabbeinu Gershom (cross-ref)",
-       "ref": "Rabbeinu Gershom on Menachot 62b:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_62b.6",
-       "text": "Prepares for the upcoming scriptural exclusions (“osam”, tradition, “oso”) that act as halachic guardrails preventing the three cells from collapsing into one another."
       }
      ]
     },
@@ -77587,12 +77432,6 @@
        "ref": "Rabbeinu Gershom on Menachot 62b:6",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_62b.6",
        "text": "Explains how the single limiting word “osam” ('them,' Vayikra 23:20) halts the “kal v'chomer” in its tracks: only “these” two communal lambs are waved while alive—not individual “shelamim”."
-      },
-      {
-       "author": "Rabbeinu Gershom (cross-ref)",
-       "ref": "Rabbeinu Gershom on Menachot 62b:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_62b.8",
-       "text": "Points out the striking structural parallel between “osam” blocking the first “kal v'chomer” here and “oso” blocking the third “kal v'chomer” three lines later."
       }
      ]
     },
@@ -81843,6 +81682,12 @@
        "ref": "Rashi on Menachot 66b:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_66b.7.1",
        "text": "Rashi explains the alternative derivation from “D'vei Rabbi Yishmael”: “karmel” reads as “kar malei”—a 'full pillow' or plump, swollen ear of barley filled with mature starch, emphasizing abundance rather than mere tenderness."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 66b:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_66b.5",
+       "text": "Rabbeinu Gershom explains that “meiruach” (smoothing the winnowed grain pile) is the halachic act that normally triggers “ma'aser” liability; Rav Kahana thinks Rabbi Akiva refuses to let “hekdesh” ownership shield the grain from that trigger."
       }
      ]
     }
@@ -81867,12 +81712,6 @@
        "ref": "Tosafot on Menachot 66b:8:1",
        "url": "https://www.sefaria.org/Tosafot_on_Menachot_66b.8.1",
        "text": "Tosafot challenges Rav Kahana's premise from parallel laws of “hekdesh” in “Yerushalmi Challah” and “Shabbos”, scrutinizing whether “meiruach” creates an immediate “tevel” obligation that survives redemption."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 66b:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_66b.5",
-       "text": "Rabbeinu Gershom explains that “meiruach” (smoothing the winnowed grain pile) is the halachic act that normally triggers “ma'aser” liability; Rav Kahana thinks Rabbi Akiva refuses to let “hekdesh” ownership shield the grain from that trigger."
       }
      ]
     },
@@ -82195,6 +82034,12 @@
        "ref": "Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary 8:9",
        "url": "https://www.sefaria.org/Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary_8.9",
        "text": "Rambam rules unequivocally (Hilchos Bikkurim 6:15) that dough owned by a non-Jew at kneading is exempt from “challah” even if a Jew later acquires it and bakes it."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 67a:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_67a.3",
+       "text": "Rabbeinu Gershom frames Rava's question as a structural comparison between the agricultural laws of “terumah” and “challah”: do both follow a unified rule regarding non-Jewish ownership?"
       }
      ]
     }
@@ -82213,12 +82058,6 @@
        "ref": "Rashi on Menachot 67a:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_67a.3.1",
        "text": "Rashi clarifies what Rava was truly asking: Rava obviously knew Mishnah Challah 3:6! His deep inquiry concerned “authorship”—could that exemption represent even Rabbi Meir and Rabbi Yehudah (who hold “meiruach hagoy” does “not” exempt from “terumah”), or does it reflect solely Rabbi Yose and Rabbi Shimon?"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 67a:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_67a.3",
-       "text": "Rabbeinu Gershom frames Rava's question as a structural comparison between the agricultural laws of “terumah” and “challah”: do both follow a unified rule regarding non-Jewish ownership?"
       }
      ]
     },
@@ -83241,12 +83080,6 @@
        "ref": "Rashi on Menachot 68a:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_68a.9.1",
        "text": "Rashi explains the Gemara's final verdict: “ela hada d'Rav Ashi beduta hi”—even if Rav Ashi tries to borrow Rabbah's hand-plucking answer for the pre-parching stage, he runs straight into the irrigated valley field objection! Therefore, Rav Ashi's statement is decisively dismissed as “beduta” (unfounded)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 68a:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_68a.8",
-       "text": "Rabbeinu Gershom notes the rarity and bluntness of the Talmudic term “beduta”—signaling that the “sugya” stands firmly on Abaye's and Rava's resolution."
       }
      ]
     },
@@ -83548,17 +83381,6 @@
        "ref": "Rashi on Menachot 68a:17:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_68a.17.1",
        "text": "Rashi explains the Gemara's challenge from our Mishnah: it explicitly says 'Once the “omer” was offered, “chadash” became permitted “immediately”'—implying it was forbidden until then! Rabbi Yochanan and Reish Lakish reply: “l'mitzvah”—it was permitted “optimally” (as the ideal fulfillment of the “mitzvah”) only after the “omer” ascended."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Tziyyun LeNefesh Chayyah",
-       "ref": "Tziyyun LeNefesh Chayyah on Menachot 72a:4",
-       "url": "https://www.sefaria.org/Tziyyun_LeNefesh_Chayyah_on_Menachot_72a.4",
-       "text": "The “Tzelach” notes how frequently the Talmud uses the answer “l'mitzvah” to harmonize strict Tannaitic formulations with a more lenient underlying “de'oraisa” law."
       }
      ]
     },
@@ -84254,6 +84076,12 @@
        "ref": "Rabbeinu Gershom on Menachot 68b:11",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_68b.11",
        "text": "Rabbeinu Gershom connects Rav Nachman bar Yitzchak's ruling directly back to Yehudah bar Nechemyah's principle: since new wine is permitted to laypeople immediately, it is valid for libations even before the omer."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 68b:12",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_68b.12",
+       "text": "Rabbeinu Gershom summarizes the a fortiori logic (kal vachomer): if grain that began in a forbidden state becomes valid b'dieved once permitted to laypeople, certainly wine that was never prohibited is acceptable."
       }
      ]
     },
@@ -84289,12 +84117,6 @@
        "ref": "Rashi on Menachot 68b:16:2",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_68b.16.2",
        "text": "Rashi explains the Gemara's 'mahu d'teima': one might have assumed that validity requires an actual legal transition from forbidden to permitted (as grain undergoes at the omer). Rav Nachman bar Yitzchak teaches that wine—which was never forbidden to Israel at all—has an even stronger claim to validity."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 68b:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_68b.12",
-       "text": "Rabbeinu Gershom summarizes the a fortiori logic (kal vachomer): if grain that began in a forbidden state becomes valid b'dieved once permitted to laypeople, certainly wine that was never prohibited is acceptable."
       }
      ]
     },
@@ -84603,12 +84425,6 @@
        "ref": "Rashi on Menachot 68b:24:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_68b.24.1",
        "text": "Rashi completes Rabbah's syllogism: since this year's shtei halechem could be brought from grain rooted before this year's omer (specifically, grain planted in Tammuz after last Shavuos), Rabbi Akiva's objection would collapse if permits functioned out of order."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 68b:17",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_68b.17",
-       "text": "Rabbeinu Gershom notes that Rabbah infers from Rabbi Akiva's categorical dismissal that out-of-order permitting must be impossible ('lo matirin shelo k'sidran')."
       }
      ]
     },
@@ -85619,12 +85435,6 @@
        "ref": "Rashi on Menachot 70a:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_70a.1.1",
        "text": "Rashi frames the scenario of harvested stalks that were tithed by estimate (“umdenah”) prior to threshing and subsequently replanted, putting forth additional growth. Even assuming the newly added growth requires fresh tithing, the question arises whether the original, already-tithed kernel reverts to “tevel” status and must be tithed a second time because the untithed increment drags the entire stalk with it."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 70a:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_70a.1",
-       "text": "Rabbeinu Gershom underscores the practical agricultural context: because the stalks were only estimated rather than threshed and smoothed into a pile, the original core retains its physical identity when replanted, raising the halachic ambiguity between continuity of the prior “ma'aser” exemption and a renewed tithing obligation."
       }
      ]
     },
@@ -85660,6 +85470,12 @@
        "ref": "Rabbeinu Gershom on Menachot 70a:2",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_70a.2",
        "text": "Rabbeinu Gershom highlights the sharpness of Abaye's analogy: if the Torah imposes fresh “ma'aser” obligations whenever tithed grain is planted, then the surviving stalks should seemingly be subject to the exact same principle unless a fundamental botanical distinction separates them."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 70a:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_70a.1",
+       "text": "Rabbeinu Gershom underscores the practical agricultural context: because the stalks were only estimated rather than threshed and smoothed into a pile, the original core retains its physical identity when replanted, raising the halachic ambiguity between continuity of the prior “ma'aser” exemption and a renewed tithing obligation."
       }
      ]
     },
@@ -87008,12 +86824,6 @@
        "ref": "Rashi on Menachot 71a:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_71a.3.1",
        "text": "Rashi explains why the proof from “aviv” collapses: “aviv” denotes fully ripened grain. Consequently, inferring permission for 'non-“aviv”' grain only demonstrates that the “omer” releases grain at the “shlish” (one-third maturity) milestone—it offers no proof that barely rooted grain (“hashrashah”) is already permitted."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 71a:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_71a.3",
-       "text": "Because an intermediate milestone (“shlish”) stands between “aviv” and “hashrashah”, the negative inference from “aviv” stops short of the Mishnah's lenient rule."
       }
      ]
     },
@@ -87049,6 +86859,12 @@
        "ref": "Rabbeinu Gershom on Menachot 71a:4",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_71a.4",
        "text": "Rabbeinu Gershom confirms that “shachas” (early green shoots used as fodder) occupies the space between “shlish” and “hashrashah”, blocking Shmuel's derivation."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 71a:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_71a.3",
+       "text": "Because an intermediate milestone (“shlish”) stands between “aviv” and “hashrashah”, the negative inference from “aviv” stops short of the Mishnah's lenient rule."
       }
      ]
     },
@@ -93342,6 +93158,12 @@
        "ref": "Steinsaltz on Menachot 75b:3",
        "url": "https://www.sefaria.org/Steinsaltz_on_Menachot_75b.3",
        "text": "Rabbi Adin Steinsaltz (Steinsaltz on Menachot 75b:3) maps the dialectic of Gemara: Not Breaking Into Fine Crumbs in clear historical and halachic terms. A Baraisa proves from the plural 'pissim' (pieces) that 'pasos' requires more than merely snapping a loaf in half, mandating at least four fragments. His commentary bridges the Tannaitic vocabulary of the “menachos” vessels and procedures with the conceptual thrust of the Amoraim."
+      },
+      {
+       "author": "Haggahos Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Menachot 75b:1",
+       "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Menachot_75b.1",
+       "text": "In Haggahot Ya'avetz on Menachot 75b:1, Haggahos Ya'avetz probes the halachic implications of Gemara: Not Breaking Into Fine Crumbs and resolves potential tensions with parallel rulings in “Seder Kodashim” and “Mishneh Torah”. A Baraisa proves from the plural 'pissim' (pieces) that 'pasos' requires more than merely snapping a loaf in half, mandating at least four fragments. This analysis sharpens the conceptual boundary governing “menachos” and priestly “avodah”."
       }
      ]
     }
@@ -93475,12 +93297,6 @@
        "ref": "Steinsaltz on Menachot 75b:6",
        "url": "https://www.sefaria.org/Steinsaltz_on_Menachot_75b.6",
        "text": "Rabbi Adin Steinsaltz (Steinsaltz on Menachot 75b:6) maps the dialectic of Rav Yosef's Proof From Our Mishnah in clear historical and halachic terms. The person who eats the remnants is a Kohen. Tosafos connects Shehecheyanu to the return of his family's scheduled turn to serve in the Mikdash, which also explains the blessing for animal offerings. Rav Yosef draws his proof from the second blessing, HaMotzi, on the olive-sized pieces. His commentary bridges the Tannaitic vocabulary of the “menachos” vessels and procedures with the conceptual thrust of the Amoraim."
-      },
-      {
-       "author": "Haggahos Ya'avetz",
-       "ref": "Haggahot Ya'avetz on Menachot 75b:1",
-       "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Menachot_75b.1",
-       "text": "In Haggahot Ya'avetz on Menachot 75b:1, Haggahos Ya'avetz probes the halachic implications of Gemara: Not Breaking Into Fine Crumbs and resolves potential tensions with parallel rulings in “Seder Kodashim” and “Mishneh Torah”. A Baraisa proves from the plural 'pissim' (pieces) that 'pasos' requires more than merely snapping a loaf in half, mandating at least four fragments. This analysis sharpens the conceptual boundary governing “menachos” and priestly “avodah”."
       }
      ]
     },
@@ -96973,12 +96789,6 @@
        "ref": "Rashi on Menachot 78b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_78b.3.1",
        "text": "Rashi clarifies Reish Lakish's exegetical anchor: the word “al” ('upon') in “Vayikra” 7:12–13 ('upon the sacrifice of thanksgiving') requires “al b'samuch”—physical proximity inside the very same “Azarah” Courtyard where slaughter takes place."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 78b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_78b.1",
-       "text": "Rabbeinu Gershom emphasizes that under Reish Lakish's literal reading of “al”, the bread standing outside the “Azarah” lacks legal accompaniment to the slaughter even though it remains within Jerusalem's city wall."
       }
      ]
     },
@@ -99851,12 +99661,6 @@
        "ref": "Mishneh Torah, Sacrifices Rendered Unfit 12:12",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrifices_Rendered_Unfit_12.12",
        "text": "The Rambam codifies this directional rule: “mosar ma'os todah” flows downward to “lechem”, while “mosar ma'os lechem” cannot ascend to purchase the animal."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 80b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_80b.1",
-       "text": "Rabbeinu Gershom emphasizes that this directional flow prompts the Gemara's immediate question on 80b:2—why shouldn't the reverse also be true?"
       }
      ]
     },
@@ -100074,12 +99878,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 80b:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_80b.6",
-       "text": "Completing the “chatas” matrix: if “kapparah” is gained via the “3rd”, the “2nd” must die and the “1st” grazes; if via the “middle (2nd)”, both the 1st and 3rd must die. Abaye disputes this here just as in “todah”, ruling that “kapparah” via any one condemns the other two to death."
-      },
-      {
        "author": "Rashi",
        "ref": "Rashi on Menachot 80b:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_80b.4.1",
@@ -100291,17 +100089,6 @@
    "gemara_url": "https://www.sefaria.org/Menachot.80b.11",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 80b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_80b.11",
-       "text": "Rabbeinu Gershom tracks the “siman” as a pedagogical safeguard preserving the exact sequence of Amoraic proposals in the “beis midrash”."
-      }
-     ]
-    },
     {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
@@ -108944,6 +108731,12 @@
        "ref": "Haggahot Ya'avetz on Menachot 87a:1",
        "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Menachot_87a.1",
        "text": "Rabbi Yaakov Emden examines the textual structure of the Mishnah's two clauses concerning sweet wine and “heliston”, clarifying the precise terminology and how Tannaitic rulings distinguish between naturally sweet and sun-treated varieties."
+      },
+      {
+       "author": "Haggahot Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Menachot 87a:2",
+       "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Menachot_87a.2",
+       "text": "Further refines the reading of the Mishnah's “reisha” and “seifa” so that the dispute between “l'chatchilah” (ideally) and “b'di'avad” (after the fact) is sharply framed."
       }
      ]
     },
@@ -109338,12 +109131,6 @@
        "ref": "Ben Yehoyada on Menachot 87a:1",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Menachot_87a.1",
        "text": "The Ben Ish Chai offers a profound homiletical reading: “besamim” (spices) represent Torah and “mitzvos” amplified through verbal study and prayer, whereas “yayin” (wine) symbolizes hidden secrets (“sod”)—whose sanctity and delicacy are preserved through silence."
-      },
-      {
-       "author": "Haggahot Ya'avetz",
-       "ref": "Haggahot Ya'avetz on Menachot 87a:2",
-       "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Menachot_87a.2",
-       "text": "Further refines the reading of the Mishnah's “reisha” and “seifa” so that the dispute between “l'chatchilah” (ideally) and “b'di'avad” (after the fact) is sharply framed."
       }
      ]
     },
@@ -113429,12 +113216,6 @@
        "ref": "Even Ha'azel on Mishneh Torah, Daily Offerings and Additional Offerings 10:16:1",
        "url": "https://www.sefaria.org/Even_Ha%27azel_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings_10.16.1",
        "text": "The “Even Ha'azel” connects the prohibition of mixing “cheilavim” to the requirement of individual atonement and service for each “korban”, noting how the Gemara tests this against our Mishnah's language."
-      },
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Menachot 89b:1",
-       "url": "https://www.sefaria.org/Rashash_on_Menachot_89b.1",
-       "text": "The Rashash cross-references the earlier discussion on 89b concerning communal “minchah” calculations on Sukkos, confirming the exact “issaron” totals for bulls, rams, and lambs."
       }
      ]
     }
@@ -114313,12 +114094,6 @@
        "ref": "Rashi on Menachot 90a:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_90a.9.1",
        "text": "Rashi explains the Tanna Kamma's view: liquid measures were anointed both inside and outside (“m'bifnim u'm'bachutz”), so even liquid running down the exterior remains “kodesh”. Dry measures were anointed solely inside, so flour spilling over the unanointed outside rim remains “chullin”."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 90a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_90a.1",
-       "text": "The Rashba analyzes why the Tanna Kamma differentiates between internal and external anointing of liquid versus dry vessels."
       }
      ]
     },
@@ -115167,12 +114942,6 @@
        "ref": "Tosafot on Menachot 90b:11:1",
        "url": "https://www.sefaria.org/Tosafot_on_Menachot_90b.11.1",
        "text": "Tosafos explain why this “hekeish” smoothly keeps “olos re'iyah” and “shalmei chagigah” inside (they are of the “neder/nedavah” type) while excluding “chatas” and “asham”."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Menachot 90b:3",
-       "url": "https://www.sefaria.org/Rashba_on_Menachot_90b.3",
-       "text": "The Rashba analyzes why Rabbi Yoshiyah needed “min habakar o min hatzon” specifically rather than relying on the word “zevach” as Rabbi Yonasan does next."
       }
      ]
     },
@@ -115202,6 +114971,12 @@
        "ref": "Rashi on Menachot 90b:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_90b.12.1",
        "text": "Rashi explains Rabbi Yoshiyah's reading of Bamidbar 15:3: because the verse wrote “olah” generically, one might have thought even an “olas ha'of” (bird burnt-offering) requires “nesachim”. Therefore the verse specifies “min habakar o min hatzon” ('from the cattle or from the flock') — strictly excluding birds."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Menachot 90b:3",
+       "url": "https://www.sefaria.org/Rashba_on_Menachot_90b.3",
+       "text": "The Rashba analyzes why Rabbi Yoshiyah needed “min habakar o min hatzon” specifically rather than relying on the word “zevach” as Rabbi Yonasan does next."
       }
      ]
     },
@@ -118927,6 +118702,12 @@
        "ref": "Ktav Yad Rashi on Menachot 92b:8:1",
        "url": "https://www.sefaria.org/Ktav_Yad_Rashi_on_Menachot_92b.8.1",
        "text": "The manuscript Rashi reinforces that calling the phrase a “siman” shields it from objections demanding absolute scriptural precision, though the Gemara in line 9 immediately tests whether even a mnemonic rule sweeps too broadly."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 92b:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_92b.5",
+       "text": "Rabbeinu Gershom highlights the precision of “cheit yadu'a” (a known sin): communal idolatry arises from a conscious ruling regarding a clear prohibition, whereas the inner Yom Kippur goat addresses an awareness-gap impurity offense."
       }
      ]
     },
@@ -118956,12 +118737,6 @@
        "ref": "Rashi on Menachot 92b:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_92b.9.1",
        "text": "Rashi explains the challenge: the Yom Kippur inner he-goat also brings its blood inside the Sanctuary, seemingly matching R' Shimon's “siman”. The Gemara resolves the test by adding a second criterion modeled on the “nasi”'s goat: it must atone for a transgression of a “known commandment” (“mitzvah yedu'ah”), which excludes the inner goat because it atones for “tumas mikdash v'kodashav” where there was awareness at the beginning but not at the end."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 92b:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_92b.5",
-       "text": "Rabbeinu Gershom highlights the precision of “cheit yadu'a” (a known sin): communal idolatry arises from a conscious ruling regarding a clear prohibition, whereas the inner Yom Kippur goat addresses an awareness-gap impurity offense."
       },
       {
        "author": "Ktav Yad Rashi",
@@ -119083,12 +118858,6 @@
        "ref": "Rashi on Menachot 92b:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_92b.12.1",
        "text": "Rashi explains the exact “kal vachomer” (from Menachos 62b) that would have expanded communal “semichah” beyond two without the oral tradition: if private “shelamim” require “semichah” even though they lack waving both alive and slaughtered, surely communal Shavuos peace lambs (“shalmei tzibbur”)—which require both!—should demand “semichah”. The oral tradition blocks that expansion."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 92b:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_92b.6",
-       "text": "Rabbeinu Gershom highlights the irony of the “kal vachomer”: the extra stringency of “tenufah” (waving) on the “shalmei tzibbur” would naturally invite “semichah” as well, making the oral cap of two essential."
       }
      ]
     },
@@ -119689,6 +119458,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 93a:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_93a.5",
+       "text": "Rabbeinu Gershom stresses that zero redundancy remains in the “Chachamim”'s reading of Leviticus 3; every occurrence of “korbano” carries an independent, active halachic mandate."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -119725,12 +119505,6 @@
        "ref": "Tosafot on Menachot 93a:7:1",
        "url": "https://www.sefaria.org/Tosafot_on_Menachot_93a.7.1",
        "text": "Tosafos verifies the accounting of the three “korbano” verses under the “Chachamim”: because they do “not” need a verse to exclude an heir, all three instances remain cleanly occupied—excluding a fellow Jew's offering, excluding a non-Jew's offering, and including all co-owners of a jointly owned sacrifice."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 93a:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_93a.5",
-       "text": "Rabbeinu Gershom stresses that zero redundancy remains in the “Chachamim”'s reading of Leviticus 3; every occurrence of “korbano” carries an independent, active halachic mandate."
       }
      ]
     },
@@ -122478,6 +122252,12 @@
        "ref": "Steinsaltz on Menachot 95b:4",
        "url": "https://www.sefaria.org/Steinsaltz_on_Menachot_95b.4",
        "text": "Rabbi Steinsaltz explains that this transitional line alerts the student to the classic Talmudic challenge: before resolving external contradictions, the Gemara first tests whether the Mishnah is internally consistent."
+      },
+      {
+       "author": "Haggahot Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Menachot 95b:1",
+       "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Menachot_95b.1",
+       "text": "Rabbi Yaakov Emden examines the terse opening formula “ha gufa kashya” and clarifies how Rav Sheshes's formulation exposes a structural tension within the anonymous Tanna Kamma's statement."
       }
      ]
     },
@@ -122628,12 +122408,6 @@
        "ref": "Reshimot Shiurim on Sanhedrin 22b:2",
        "url": "https://www.sefaria.org/Reshimot_Shiurim_on_Sanhedrin_22b.2",
        "text": "Rav Yosef Dov Soloveitchik's “Reshimot Shiurim” discusses this classic tension in Kodashim between “avodah” timing, “linah”, and the “kli shareis” sanctification of communal “menachos”."
-      },
-      {
-       "author": "Haggahot Ya'avetz",
-       "ref": "Haggahot Ya'avetz on Menachot 95b:1",
-       "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Menachot_95b.1",
-       "text": "Rabbi Yaakov Emden examines the terse opening formula “ha gufa kashya” and clarifies how Rav Sheshes's formulation exposes a structural tension within the anonymous Tanna Kamma's statement."
       }
      ]
     },
@@ -129039,12 +128813,6 @@
        "ref": "Ben Yehoyada on Menachot 99b:1",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Menachot_99b.1",
        "text": "The Ben Yehoyada notes the exquisite psychological aptness of “dror” (freedom): Torah study grants true inner liberty (“ein lecha ben chorin”), and losing it forfeits the soul's own flight."
-      },
-      {
-       "author": "Haggahot Ya'avetz",
-       "ref": "Haggahot Ya'avetz on Menachot 99b:1",
-       "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Menachot_99b.1",
-       "text": "R' Yaakov Emden examines the exact phrasing of R' Yose's “baraisa” and its parallel in “Megillah” 21a regarding what constitutes unbroken “tamid”."
       }
      ]
     },
@@ -129403,6 +129171,17 @@
        "ref": "Rabbeinu Gershom on Menachot 99b:7",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_99b.7",
        "text": "Rabbeinu Gershom explains that removing old bread in the morning and placing new bread in the evening still fulfills “tamid” under R' Yose, because bread appeared on the “shulchan” during both the morning and evening cycles."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Haggahot Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Menachot 99b:1",
+       "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Menachot_99b.1",
+       "text": "R' Yaakov Emden examines the exact phrasing of R' Yose's “baraisa” and its parallel in “Megillah” 21a regarding what constitutes unbroken “tamid”."
       }
      ]
     },
@@ -131872,6 +131651,12 @@
        "ref": "Rashi on Menachot 101a:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_101a.13.1",
        "text": "Rashi clarifies why completely unblemished animals are surprisingly scarce: disqualifying blemishes are extraordinarily common in livestock—even a tiny cataract or membrane (“duk”) in the eye disqualifies an animal for the Altar! Therefore, just like worm-free firewood, unblemished animals are “lo shechichi” and may not be redeemed away from the Altar."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 101a:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_101a.11",
+       "text": "Rabbeinu Gershom maps the amoraic lineup clearly: Rav Kahana disagrees with Shmuel and rules that “only” tamei minchos may be redeemed, while pure ones may not. Rebbi Oshaya has two reported traditions—one agreeing with Rav Kahana (only tamei), and one agreeing with Shmuel (even tahor!)."
       }
      ]
     },
@@ -131896,12 +131681,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 101a:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_101a.11",
-       "text": "Rabbeinu Gershom maps the amoraic lineup clearly: Rav Kahana disagrees with Shmuel and rules that “only” tamei minchos may be redeemed, while pure ones may not. Rebbi Oshaya has two reported traditions—one agreeing with Rav Kahana (only tamei), and one agreeing with Shmuel (even tahor!)."
-      },
       {
        "author": "Steinsaltz",
        "ref": "Steinsaltz on Menachot 101a:14",
@@ -132087,6 +131866,12 @@
        "ref": "Mishneh Torah, Defilement of Foods 1:25",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Defilement_of_Foods_1.25",
        "text": "Rambam codifies that items forbidden for benefit—such as the stoned ox after sentence, the “eglah arufah” after descent to the valley, and the slaughtered “tzippor metzora”—convey “tum'as ochalin” according to the Sages."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 101b:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_101b.4",
+       "text": "Rabbeinu Gershom notes that R' Shimon excludes every other item in the list from “tum'as ochalin” precisely because they lacked such a prior permitted state as food."
       }
      ]
     },
@@ -132116,12 +131901,6 @@
        "ref": "Rashi on Menachot 101b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_101b.2.1",
        "text": "Rashi explains R' Shimon's concession regarding meat cooked in milk (“basar bechalav”): since both the meat and the milk enjoyed a prior window of permissibility (“sha'as hakosher”) before being cooked together, R' Shimon agrees it contracts “tum'as ochalin”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 101b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_101b.4",
-       "text": "Rabbeinu Gershom notes that R' Shimon excludes every other item in the list from “tum'as ochalin” precisely because they lacked such a prior permitted state as food."
       },
       {
        "author": "Rash MiShantz",
@@ -132220,12 +131999,6 @@
        "ref": "Rashi on Menachot 101b:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_101b.4.1",
        "text": "Rashi applies R' Yochanan's criterion directly to “piggul” in a “minchah”: since “piggul” is forbidden for benefit and cannot be fed to others, R' Oshaya's report that R' Shimon exempts “piggul minchah” from “tum'as ochalin” appears fully vindicated."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 101b:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_101b.10",
-       "text": "Rabbeinu Gershom underscores that feeding one's own dog counts as permitted benefit (“hana'ah”), proving the analogy holds."
       }
      ]
     },
@@ -132324,6 +132097,12 @@
        "ref": "Tosafot on Menachot 101b:6:1",
        "url": "https://www.sefaria.org/Tosafot_on_Menachot_101b.6.1",
        "text": "Tosafos examine the mechanics of R' Shimon's “gezeirah shavah” and explain why it overrides the Sages' prohibition of “hana'ah” from “basar bechalav”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 101b:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_101b.10",
+       "text": "Rabbeinu Gershom underscores that feeding one's own dog counts as permitted benefit (“hana'ah”), proving the analogy holds."
       }
      ]
     },
@@ -135385,17 +135164,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 103a:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_103a.7",
-       "text": "Rabbeinu Gershom records Rava's explanation for why Chizkiyah retracted his “Beis Shammai” attribution: a close reading of our Mishnah troubled him! If “tefos lashon rishon” were truly the Mishnah's principle, why did the Tanna choose the mild case of 'a “minchah” of barley' instead of the far more dramatic case of 'a “minchah” of lentils'?"
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -136001,6 +135769,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Menachot 89b:1",
+       "url": "https://www.sefaria.org/Rashash_on_Menachot_89b.1",
+       "text": "The Rashash cross-references the earlier discussion on 89b concerning communal “minchah” calculations on Sukkos, confirming the exact “issaron” totals for bulls, rams, and lambs."
+      }
+     ]
+    },
+    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -136078,17 +135857,6 @@
        "ref": "Rashi on Menachot 103b:10:3",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_103b.10.3",
        "text": "Rashi clarifies why the ratio matters: bulls and rams receive a thicker dough-like mixture, whereas lambs receive a looser ratio—making a single unified blend physically inapplicable to the communal Sukkos offerings."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Menachot 89b:1",
-       "url": "https://www.sefaria.org/Rashash_on_Menachot_89b.1",
-       "text": "The Rashash points out how Rabbi Shimon tests the internal logic of a “kal v'chomer” or analogy: you cannot limit a single-vessel individual “minchah” by comparing it to sixty-one separate communal “menachos” that never share a bowl."
       }
      ]
     },
@@ -139556,12 +139324,6 @@
        "ref": "Rashi on Menachot 106a:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_106a.6.1",
        "text": "Rashi decodes the first sign of the mnemonic—“yachid” (individual): the donor remembers that he vowed a “minchah” brought exclusively by individuals, never by the community (“tzibbur”). This encompasses the five voluntary “menachos” introduced in Scripture with “nefesh” ('a soul'), excluding “minchas nesachim”, which is also brought communally."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 106a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_106a.6",
-       "text": "Rabbeinu Gershom explains how the five-term mnemonic (“yachid, biglal, levonah, log, kometz”) functions as a compact memory aid anchoring five independent distinctions that rule out “minchas nesachim”."
       }
      ]
     },
@@ -139594,6 +139356,17 @@
    "gemara_url": "https://www.sefaria.org/Menachot.106a.7",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Menachot 106a:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_106a.6",
+       "text": "Rabbeinu Gershom explains how the five-term mnemonic (“yachid, biglal, levonah, log, kometz”) functions as a compact memory aid anchoring five independent distinctions that rule out “minchas nesachim”."
+      }
+     ]
+    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -144076,12 +143849,6 @@
        "ref": "Rashi on Menachot 108b:4:2",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_108b.4.2",
        "text": "Rashi adds that the prohibition against substituting “katan” for “gadol” applies as an initial restriction (“l'chatchilah”), preserving the principle that once a person verbally commits a greater stature to Heaven, one should strive to maintain that standard."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 108b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_108b.4",
-       "text": "Rabbeinu Gershom confirms that Rebbi's concern applies equally to altering the structure of the offering: substituting one ox for two is viewed as falling short of the full pledged dedication."
       }
      ]
     },
@@ -144122,12 +143889,6 @@
        "ref": "Rashi on Menachot 108b:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Menachot_108b.5.1",
        "text": "Rashi clarifies the Gemara's logical question: if Rebbi objects to substituting one ox for two on the grounds of downgrading a pledge (“gadol” to “katan”), then he should have objected already in the opening clause—where one ox (“gadol”) is replaced with two smaller ones (“katan”)!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Menachot 108b:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Menachot_108b.5",
-       "text": "Rabbeinu Gershom connects this question to standard Mishnaic style: normally a Tanna states his dissent at the very first clause where his principle applies, unless he is waiting for a broader statement to conclude."
       }
      ]
     },
@@ -146448,12 +146209,6 @@
        "ref": "Tosefta Kifshutah on Sotah 13:8:3",
        "url": "https://www.sefaria.org/Tosefta_Kifshutah_on_Sotah_13.8.3",
        "text": "Rabbi Saul Lieberman surveys the textual and historical parallels between Menachot 109b, Yoma 39b, and the Tosefta regarding the final year of Shimon HaTzaddik."
-      },
-      {
-       "author": "Maharsha",
-       "ref": "Chidushei Agadot on Menachot 109b:1",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Menachot_109b.1",
-       "text": "The Maharsha interprets the garments of white and black conceptually: white represents the prevailing attribute of chesed and merit that shielded the generation throughout Shimon HaTzaddik's tenure, whereas black signifies the arrival of din and the withdrawal of that protective merit."
       }
      ]
     },
@@ -146489,6 +146244,17 @@
        "ref": "Tosafot on Menachot 109b:11:1",
        "url": "https://www.sefaria.org/Tosafot_on_Menachot_109b.11.1",
        "text": "Tosafot examines the nature of the angelic figure accompanying the Kohen Gadol into the Kodesh HaKodashim, reconciling this vision with the biblical prohibition against any other person being present in the Ohel Moed during the Yom Kippur avodah."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Agadot on Menachot 109b:1",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Menachot_109b.1",
+       "text": "The Maharsha interprets the garments of white and black conceptually: white represents the prevailing attribute of chesed and merit that shielded the generation throughout Shimon HaTzaddik's tenure, whereas black signifies the arrival of din and the withdrawal of that protective merit."
       }
      ]
     },

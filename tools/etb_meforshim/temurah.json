@@ -971,17 +971,6 @@
        "text": "Compares the parallel sugya in Shevuos 21a, analyzing why Rabbi Avahu rejects both future-tense permutations before pivoting to past-tense oaths as the true subject of the extra 'lashav.'"
       }
      ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Temurah 3b:4",
-       "url": "https://www.sefaria.org/Rashash_on_Temurah.3b.4",
-       "text": "Points out a textual nuance in Rashi's comment on 'mai shna': Rashi seems to mention excluding 'I will eat' from a korban, whereas the Gemara's explicit intent is excluding it from malkos (as confirmed in the parallel sugya in Shevuos). Notes this requires further study (tzarich iyun)."
-      }
-     ]
     }
    ]
   },
@@ -1051,17 +1040,6 @@
        "ref": "Rabbeinu Gershom on Temurah 3b:5",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.3b.5",
        "text": "Underscores the verbal symmetry: because shevuas sheker is included solely through the doubling of 'lashav,' its legal profile must mirror shevuas shav—false at the very instant the oath is pronounced."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Temurah 3b:4",
-       "url": "https://www.sefaria.org/Rashash_on_Temurah.3b.4",
-       "text": "Points out a textual nuance in Rashi's comment on 'mai shna': Rashi seems to mention excluding 'I will eat' from a korban, whereas the Gemara's explicit intent is excluding it from malkos (as confirmed in the parallel sugya in Shevuos). Notes this requires further study (tzarich iyun)."
       }
      ]
     }
@@ -1156,17 +1134,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 3b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.3b.11",
-       "text": "Concurs that future-tense context naturally excludes future-tense omission, preserving Rabbi Avahu's ruling that past-tense false oaths incur malkos."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -1228,6 +1195,17 @@
        "ref": "Rabbeinu Gershom on Temurah 3b:11",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.3b.11",
        "text": "Concurs that future-tense context naturally excludes future-tense omission, preserving Rabbi Avahu's ruling that past-tense false oaths incur malkos."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Temurah 3b:4",
+       "url": "https://www.sefaria.org/Rashash_on_Temurah.3b.4",
+       "text": "Points out a textual nuance in Rashi's comment on 'mai shna': Rashi seems to mention excluding 'I will eat' from a korban, whereas the Gemara's explicit intent is excluding it from malkos (as confirmed in the parallel sugya in Shevuos). Notes this requires further study (tzarich iyun)."
       }
      ]
     }
@@ -1294,6 +1272,12 @@
        "ref": "Rashi on Temurah 3b:16 (Afilu Shevuas Emes)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.3b.16",
        "text": "Clarifies the Gemara's hypothesis: could 'to fear the glorious and awesome Name' forbid even a true oath in God's Name, imposing malkos for invoking it? Shemos 22:10 explicitly refutes this by mandating a judicial oath between litigants."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 3b:14",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.3b.14",
+       "text": "Concurs that the difficulty centers on sufficiency of kaparah (atonement): a single penalty of lashes might atone for a single verbal offense, not for a compound offense combining Heaven and humanity."
       }
      ]
     }
@@ -1372,12 +1356,6 @@
        "ref": "Rashi on Temurah 3b:20 (Lo Tisgi Leih B'Malkos)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.3b.20",
        "text": "Clarifies the sharp pivot closing amud 3b: the Gemara never suggested that cursing a fellow escapes punishment. Rather, since he commits two sins simultaneously (misusing the Name and paining his fellow), perhaps malkos alone would not suffice to grant him full atonement."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 3b:14",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.3b.14",
-       "text": "Concurs that the difficulty centers on sufficiency of kaparah (atonement): a single penalty of lashes might atone for a single verbal offense, not for a compound offense combining Heaven and humanity."
       }
      ]
     }
@@ -1552,19 +1530,7 @@
        "ref": "Tosafot on Temurah 4a:7 (V'Isamar Alah Rabbi Elazar)",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.4a.7",
        "text": "Cites the Yerushalmi distinguishing between the two cases of the Mishnah: one violates a positive command (aseh) and the other violates a negative prohibition (lav). Explains how Shemos 22:28 extends beyond bikkurim and terumah to maaser rishon and maaser sheni because all share the category of 'dim'ah' / 'reishis.'"
-      }
-     ]
-    }
-   ]
-  },
-  "4a:8": {
-   "gemara_ref": "Temurah 4a:8",
-   "gemara_url": "https://www.sefaria.org/Temurah.4a.8",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
+      },
       {
        "author": "Rabbeinu Gershom",
        "ref": "Rabbeinu Gershom on Temurah 4a:8",
@@ -1979,12 +1945,6 @@
        "ref": "Rashi on Temurah 5a:2",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.5a.2",
        "text": "Rashi clarifies Rava's answer: the phrase “kol yamav” ('all his days,' Devarim 22:29) is not merely descriptive of the duration of the prohibition, but transforms the “lav” into a “lav ha-nitak la-aseh”—throughout all his days he stands under the positive duty of “kum achzir” ('arise and remarry her'). Consequently, once he remarries her, he has not transgressed the command."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 5a:2",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5a.2",
-       "text": "Rabbeinu Gershom emphasizes that “kol yamav” functions as a permanent remedial clause attached to “lo yuchal l'shalchah”: as long as the husband fulfills the obligation to take her back, he neutralizes liability for “malkos”."
       }
      ]
     }
@@ -2003,24 +1963,6 @@
        "ref": "Rashi on Temurah 5a:3",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.5a.3",
        "text": "Rashi explains Abaye's counter-derivation: without “kol yamav”, one would assume that by issuing a divorce the “ones” merely transgressed a prohibition whose legal result stands, leaving remarriage entirely optional (“i ba'i mehader, i ba'i lo mehader”). The Torah writes “kol yamav” to mandate that he is actively obligated to take her back."
-      }
-     ]
-    }
-   ]
-  },
-  "5a:5": {
-   "gemara_ref": "Temurah 5a:5",
-   "gemara_url": "https://www.sefaria.org/Temurah.5a.5",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 5a:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5a.5",
-       "text": "Rabbeinu Gershom notes that the phrase “kol yamav” overrides the default rule of Abaye solely in the context of “ones”, leaving the rest of Torah law governed by “iy avid mehani”."
       }
      ]
     }
@@ -2060,9 +2002,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 5a:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5a.8",
-       "text": "Rabbeinu Gershom explains that “chelbo ein, ra lo” restricts “lechatchilah” separation strictly to the best, making the Mishnah's validation of “bedi'avad” inferior “terumah” a direct objection to Rava."
+       "ref": "Rabbeinu Gershom on Temurah 5a:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5a.5",
+       "text": "Rabbeinu Gershom notes that the phrase “kol yamav” overrides the default rule of Abaye solely in the context of “ones”, leaving the rest of Torah law governed by “iy avid mehani”."
       }
      ]
     }
@@ -2113,9 +2055,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 5a:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5a.10",
-       "text": "Rabbeinu Gershom concisely summarizes that Abaye uses “v'lo sis'u alav chet” to elevate separating from “chelev” from a desirable preference to a strict obligation."
+       "ref": "Rabbeinu Gershom on Temurah 5a:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5a.8",
+       "text": "Rabbeinu Gershom explains that “chelbo ein, ra lo” restricts “lechatchilah” separation strictly to the best, making the Mishnah's validation of “bedi'avad” inferior “terumah” a direct objection to Rava."
       }
      ]
     }
@@ -2253,6 +2195,12 @@
        "ref": "Rashi on Temurah 5a:17",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.5a.17",
        "text": "Rashi explains Abaye's resolution closing 5a: Vayikra 27:28 concludes “kodesh kodashim hu” ('it is most holy'). The word “hu” teaches “bahavayaso yehei”—it must remain permanently in its current consecrated state, blocking any attempted redemption from taking effect."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 5a:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5a.10",
+       "text": "Rabbeinu Gershom concisely summarizes that Abaye uses “v'lo sis'u alav chet” to elevate separating from “chelev” from a desirable preference to a strict obligation."
       }
      ]
     },
@@ -2342,12 +2290,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 5b:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.3",
-       "text": "Rabbeinu Gershom observes that “temurah” is the clearest “gzeiras ha-kasuv” exception to Rava's rule: the Torah states “lo yamir” and in the very same breath validates the result (“yihyeh kodesh”)."
-      },
-      {
        "author": "Rambam",
        "ref": "Mishneh Torah, Hilchot Temurah 1:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Substitution.1.1",
@@ -2370,6 +2312,12 @@
        "ref": "Rashi on Temurah 5b:4",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.5b.4",
        "text": "Rashi explains Abaye's need for “v'hayah hu u'temuraso”: even though “iy avid mehani” already makes the substitute holy, without this clause I would have thought the original animal exits its sanctity (“yetzah zo mi-kedushasah”) while the new animal enters in its place. The verse teaches that both remain holy."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 5b:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.3",
+       "text": "Rabbeinu Gershom observes that “temurah” is the clearest “gzeiras ha-kasuv” exception to Rava's rule: the Torah states “lo yamir” and in the very same breath validates the result (“yihyeh kodesh”)."
       }
      ]
     }
@@ -2388,6 +2336,12 @@
        "ref": "Rashi on Temurah 5b:5",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.5b.5",
        "text": "Rashi explains the next objection against Abaye from Mishnah Temurah 21a: although ordinary blemished “kodashim” and their substitutes can be redeemed, a “bechor” (firstborn animal) cannot be redeemed (“lo sipadeh”, Bamidbar 18:17)—indicating that a prohibited redemption does not take effect, challenging Abaye."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 5b:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.6",
+       "text": "Rabbeinu Gershom explains that “kodesh hem” fixes the holiness of the firstborn animal so that redemption cannot remove it, carving out an explicit exception to Abaye's rule “iy avid mehani”."
       }
      ]
     }
@@ -2406,30 +2360,6 @@
        "ref": "Rashi on Temurah 5b:6",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.5b.6",
        "text": "Rashi explains Abaye's defense: echoing his answer on “charamim” (5a:17), Bamidbar 18:17 adds “kodesh hem” ('they are holy'). The word “hem” decrees “bahavayasan yehei”—a “bechor” remains permanently in its current state, locking out any attempt at redemption."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 5b:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.6",
-       "text": "Rabbeinu Gershom explains that “kodesh hem” fixes the holiness of the firstborn animal so that redemption cannot remove it, carving out an explicit exception to Abaye's rule “iy avid mehani”."
-      }
-     ]
-    }
-   ]
-  },
-  "5b:8": {
-   "gemara_ref": "Temurah 5b:8",
-   "gemara_url": "https://www.sefaria.org/Temurah.5b.8",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 5b:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.8",
-       "text": "Rabbeinu Gershom concisely confirms that “l'Hashem hu” reserves sacrifice exclusively for the original “bechor”, not its “temurah”."
       }
      ]
     }
@@ -2448,6 +2378,12 @@
        "ref": "Rashi on Temurah 5b:9",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.5b.9",
        "text": "Rashi explains Rava's revised derivation: conceding that Vayikra 27:26 excludes the substitute, Rava assigns “hem” ('they are,' Bamidbar 18:17) to a rule from “hilchos ta'aroves damim” (Zevachim 78a). If the blood of a “bechor” or “ma'aser” gets mixed with the blood of other offerings brought on the altar, the mixture is still valid and applied to the altar."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 5b:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.8",
+       "text": "Rabbeinu Gershom concisely confirms that “l'Hashem hu” reserves sacrifice exclusively for the original “bechor”, not its “temurah”."
       }
      ]
     }
@@ -2484,12 +2420,6 @@
        "ref": "Rashi on Temurah 5b:11",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.5b.11",
        "text": "Rashi explains why Rava cannot derive mixed blood from Yom Kippur: Rava follows Rabbi Yonatan, who holds that the High Priest applies the blood of the bull alone and the blood of the goat alone—never mixing them (“me'ehad b'atzmo u'mi-zeh b'atzmo”). Thus Rava still needs “hem” in Bamidbar 18:17 for mixed sacrificial blood."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 5b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.11",
-       "text": "Rabbeinu Gershom summarizes cleanly: the disagreement over “hem” resolves along the Tannaitic axis of Rabbi Yoshiya (Abaye) versus Rabbi Yonatan (Rava)."
       }
      ]
     }
@@ -2511,9 +2441,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 5b:13",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.13",
-       "text": "Rabbeinu Gershom notes that the “gezeirah shavah” of “avara”–“avara” binds “ma'aser behemah” and “bechor” across multiple laws in Seder Kodashim."
+       "ref": "Rabbeinu Gershom on Temurah 5b:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.11",
+       "text": "Rabbeinu Gershom summarizes cleanly: the disagreement over “hem” resolves along the Tannaitic axis of Rabbi Yoshiya (Abaye) versus Rabbi Yonatan (Rava)."
       }
      ]
     }
@@ -2532,24 +2462,6 @@
        "ref": "Mishneh Torah, Hilchot Terumot 3:23",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Heave_Offerings.3.23",
        "text": "Rambam rules that one who separates “terumah” before “bikkurim” or “ma'aser” before “terumah” violates a negative command, yet ex post facto the separation stands."
-      }
-     ]
-    }
-   ]
-  },
-  "5b:15": {
-   "gemara_ref": "Temurah 5b:15",
-   "gemara_url": "https://www.sefaria.org/Temurah.5b.15",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 5b:15",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.15",
-       "text": "Rabbeinu Gershom clarifies that “mikol matnoseichem” validates “terumah” separated out of sequence as an explicit scriptural carve-out from Rava's rule."
       }
      ]
     }
@@ -2633,6 +2545,12 @@
        "ref": "Rashi on Temurah 5b:19",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.5b.19",
        "text": "Rashi explains the new objection against Rava from priestly marriage law: Vayikra 21:14 forbids a “Kohen Gadol” from marrying a widow (“almanah”), yet Mishnah Kiddushin 66b rules that “kiddushin” take effect despite the transgression (the child is a “chalal”, following the flawed lineage)—appearing to refute Rava's rule “iy avid lo mehani”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 5b:13",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.13",
+       "text": "Rabbeinu Gershom notes that the “gezeirah shavah” of “avara”–“avara” binds “ma'aser behemah” and “bechor” across multiple laws in Seder Kodashim."
       }
      ]
     }
@@ -2693,6 +2611,12 @@
        "ref": "Rashi on Temurah 5b:22",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.5b.22",
        "text": "Rashi explains the next objection against Rava from “hekdesh”: Vayikra 22:20 forbids offering a blemished animal on the altar (“kol asher bo mum lo sakrivu”), yet a baraita rules that one who consecrates blemished animals for the altar—even though he transgresses a negative command—“mah she-asah asuy” (his consecration takes effect for their monetary value), refuting Rava."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 5b:15",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5b.15",
+       "text": "Rabbeinu Gershom clarifies that “mikol matnoseichem” validates “terumah” separated out of sequence as an explicit scriptural carve-out from Rava's rule."
       }
      ]
     },
@@ -2918,12 +2842,6 @@
        "ref": "Tosafos on Temurah 6a:7",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.6a.7",
        "text": "Reconciles this Gemara with Bava Metzia 31b ('hashev tashiv... shelo b'rshus minayin') and resolves why Abaye told someone in Bava Metzia 116a to return a slaughterer's knife (“sakina d'ashchavta”) despite holding “i avid mehani”: that case involved an unintentional violation (“shelo niskaven la'avor”), whereas deliberate violation invokes “i avid mehani” (and also explains why taking millstones incurs “malkos” rather than being a “lav hanitak l'aseh”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 6a:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6a.7",
-       "text": "Explains that the repetitive expression 'hashev tashiv' is read by Rava as teaching cyclical restitution (“machzir u'notel”), proving that the creditor's seizure is not completely voided."
       }
      ]
     }
@@ -2942,6 +2860,12 @@
        "ref": "Rashi on Temurah 6a:7 (explaining Abaye)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.6a.7",
        "text": "Notes that for Abaye, the double phrase 'hashev tashiv' is not needed to prove the seizure took effect—since he holds “i avid mehani” as a general rule. Rather, without 'hashev tashiv,' one would think that once the lender broke the law by entering the house, he has merely committed a sin (“isura avad”) and may return or retain the pledge at his discretion. The verse therefore compels him to return it."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 6a:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6a.7",
+       "text": "Explains that the repetitive expression 'hashev tashiv' is read by Rava as teaching cyclical restitution (“machzir u'notel”), proving that the creditor's seizure is not completely voided."
       }
      ]
     }
@@ -3097,12 +3021,6 @@
        "ref": "Mishneh Torah, Hil. Malveh v'Loveh 4:3",
        "url": "https://www.sefaria.org/Mishneh_Torah%2C_Creditor_and_Debtor.4.3",
        "text": "Codifies the halachah in accordance with R' Elazar: biblical fixed interest (“ribbis ketzutzah”) is recoverable through court action (“yotzei b'dayanin”) during the lender's lifetime, whereas rabbinic indirect interest (“avak ribbis”) is not recoverable by “beis din”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 6a:14–15",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6a.14",
-       "text": "Explains Rav Ashi's suggestion: according to Abaye (“i avid mehani”), the lender does not return “ribbis ketzutzah” because the payment took effect; according to Rava (“i avid lo mehani”), the lender must return it via “beis din”."
       }
      ]
     }
@@ -3180,12 +3098,6 @@
        "ref": "Tosafos on Bava Metzia 61b (s.v. 'Mah Shofchei Damim')",
        "url": "https://www.sefaria.org/Tosafot_on_Bava_Metzia.61b",
        "text": "Clarifies that the analogy is not claiming “ribbis” is literally murder with respect to capital punishment, but rather that “as a scriptural warning” it is placed outside the ordinary framework of simple monetary reversal."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 6b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.4",
-       "text": "Notes that the “hekesh” between “malvei ribbis” and “shofchei damim” powerfully explains why R' Yochanan denies judicial return even if the court had otherwise wished to undo the act."
       }
      ]
     }
@@ -3228,12 +3140,6 @@
        "ref": "Rashi on Temurah 6b:6 (on lishna acharina)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.6b.6",
        "text": "Notes the alternative version (“lishna acharina”) preserved in the Gemara text: after all the earlier reconciliations, Rav Ashi still asserts that Abaye and Rava actually dispute “ribbis ketzutzah”—Abaye holds the lender need not return fixed interest (“lo mehadar ribbis”), while Rava holds he must return it (“mehadar ribbis”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 6b:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.7",
-       "text": "Explains that the “lishna acharina” reflects a tradition that did not accept the earlier dismissal linking “ribbis” purely to R' Elazar and R' Yochanan's verses, keeping “ribbis ketzutzah” as the live practical dispute between Abaye and Rava."
       }
      ]
     }
@@ -3270,6 +3176,12 @@
        "ref": "Rashi on Temurah 6b:6 (final conclusion)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.6b.6",
        "text": "Reiterates the final conclusion rejecting the “lishna acharina”: Abaye and Rava's debate in “Temurah” is strictly centered on “shinui koneh” / “i avid mehani” as a foundational principle—not on “ribbis ketzutzah”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 6b:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.4",
+       "text": "Notes that the “hekesh” between “malvei ribbis” and “shofchei damim” powerfully explains why R' Yochanan denies judicial return even if the court had otherwise wished to undo the act."
       }
      ]
     }
@@ -3291,9 +3203,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 6b:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.10",
-       "text": "Notes that the baraita lays the biblical foundation for counting multiple sets of “malkos” when a person carries a blemished animal through every stage of the sacrificial process."
+       "ref": "Rabbeinu Gershom on Temurah 6b:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.7",
+       "text": "Explains that the “lishna acharina” reflects a tradition that did not accept the earlier dismissal linking “ribbis” purely to R' Elazar and R' Yochanan's verses, keeping “ribbis ketzutzah” as the live practical dispute between Abaye and Rava."
       }
      ]
     },
@@ -3361,9 +3273,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 6b:13",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.13",
-       "text": "Highlights how the partitive preposition 'mehem' closes any loophole: one cannot circumvent the prohibition by offering only the choice portions (“eimurin”) of a “baal mum”."
+       "ref": "Rabbeinu Gershom on Temurah 6b:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.10",
+       "text": "Notes that the baraita lays the biblical foundation for counting multiple sets of “malkos” when a person carries a blemished animal through every stage of the sacrificial process."
       }
      ]
     }
@@ -3471,6 +3383,12 @@
        "ref": "Tosafos on Temurah 6b:17",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.6b.17",
        "text": "Notes that in Yoma 63b Rashi actually “deletes” the words 'parah adumah' from this baraita, because in Zevachim 112a the Gemara asks this question only about the “sair hamishtaleach” and not the “parah adumah” (whose resolution—before vs. after the lottery/confession—applies only to the goat). Tosafos also reconciles Zevachim 113a with Yoma 62b regarding whether slaughtering the goat “before” the lottery incurs “kares”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 6b:13",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.13",
+       "text": "Highlights how the partitive preposition 'mehem' closes any loophole: one cannot circumvent the prohibition by offering only the choice portions (“eimurin”) of a “baal mum”."
       }
      ]
     }
@@ -3489,12 +3407,6 @@
        "ref": "Rashi on Temurah 6b:18",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.6b.18",
        "text": "Explains Rava's contextual rule (“me'inyana dikra”): in “shochatei chutz”, 'v'el pesach Ohel Moed' “included” all unblemished animals—so 'laHashem' must serve to “exclude” exceptions (the scapegoat). Here in “baalei mumin”, 'v'isheh lo sitnu mehem' “excluded” animals not burned on the altar—so 'laHashem' must serve to “include” the scapegoat."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 6b:18",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.18",
-       "text": "Summarizes the elegant hermeneutic principle: an ambiguous particle like 'laHashem' never has a fixed valence of “ribbui” or “miut”; it always pushes against the immediately preceding clause to avoid redundancy."
       }
      ]
     }
@@ -3519,12 +3431,6 @@
        "ref": "Mishneh Torah, Hil. Avodas Yom HaKippurim 4:2",
        "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.4.2",
        "text": "Affirms the lottery requirement: the two goats stand before the “kohen gadol” for the “goral” to determine which is “laHashem” and which is “l'Azazel”, meaning both must be fit to enter the altar lottery."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 6b:19",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.19",
-       "text": "Notes that the question focuses specifically on “why” a Torah prohibition (“lo sakdishu”) is needed for the scapegoat when the procedural law of the “goral” already forces it to be “tamim”."
       }
      ]
     }
@@ -3543,6 +3449,18 @@
        "ref": "Rabbeinu Gershom on Temurah 6b:16 (6b:20)",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.16",
        "text": "Explains Rav Yosef's answer citing Chanan HaMitzri (Yoma 63b): if the “sair hamishtaleach” died or became disqualified even “after” the “sair laHashem” was already slaughtered and its blood sits in the cup (“dam bakos”), the slaughtered goat is “not” deferred (“dichui”). Instead, one brings a replacement goat and pairs it with the slaughtered goat without a lottery—so 'laHashem' is needed to forbid picking a blemished replacement!"
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 6b:18",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.18",
+       "text": "Summarizes the elegant hermeneutic principle: an ambiguous particle like 'laHashem' never has a fixed valence of “ribbui” or “miut”; it always pushes against the immediately preceding clause to avoid redundancy."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 6b:19",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.19",
+       "text": "Notes that the question focuses specifically on “why” a Torah prohibition (“lo sakdishu”) is needed for the scapegoat when the procedural law of the “goral” already forces it to be “tamim”."
       }
      ]
     }
@@ -3603,12 +3521,6 @@
        "ref": "Rashi on Temurah 7a:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.7a.1",
        "text": "Rashi explains the havah amina: before the lottery (goral) is cast on Yom Kippur, neither goat has been designated, so consecrating a baal mum creates an indeterminate sanctity that might fall to the goat for Hashem (la'Shem). Once the lottery has already been drawn and the goat for Hashem is clearly distinguished, one might assume that designating a blemished replacement for the se'ir hamishtaleach (scapegoat sent to Azazel) incurs no malkus (lashes)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7a:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.1",
-       "text": "Rabbeinu Gershom clarifies that the phrase 'de'inkar shem' means the designation of 'for Hashem' has already been recognized on the first goat. Even though the new blemished goat is intended solely to replace the Azazel scapegoat, Scripture still forbids consecrating it as a baal mum because it remains part of the paired Yom Kippur avodah."
       }
      ]
     },
@@ -3631,6 +3543,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 7a:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.1",
+       "text": "Rabbeinu Gershom clarifies that the phrase 'de'inkar shem' means the designation of 'for Hashem' has already been recognized on the first goat. Even though the new blemished goat is intended solely to replace the Azazel scapegoat, Scripture still forbids consecrating it as a baal mum because it remains part of the paired Yom Kippur avodah."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -3648,17 +3571,6 @@
    "gemara_url": "https://www.sefaria.org/Temurah.7a.3",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7a:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.3",
-       "text": "Rabbeinu Gershom clarifies that in Leviticus 22:22, 'al hamizbeach' modifies 'v'isheh lo sitnu mehem'—it describes where burning normally takes place, rather than establishing a separate prohibition for casting the blood upon the altar wall."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -3688,9 +3600,9 @@
      "entries": [
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7a:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.4",
-       "text": "Rabbeinu Gershom observes that 'kabbalas hadam' is conceptually linked to 'from the hand of a foreigner' because both involve taking or receiving an offering (or its lifeblood) into the sacred domain."
+       "ref": "Rabbeinu Gershom on Temurah 7a:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.3",
+       "text": "Rabbeinu Gershom clarifies that in Leviticus 22:22, 'al hamizbeach' modifies 'v'isheh lo sitnu mehem'—it describes where burning normally takes place, rather than establishing a separate prohibition for casting the blood upon the altar wall."
       }
      ]
     },
@@ -3720,6 +3632,12 @@
        "ref": "Rashi on Temurah 7a:5 (D\"H Bnei Noach Nitztavu)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.7a.5",
        "text": "Rashi cites the principle from Avodah Zarah 5b: Bnei Noach (descendants of Noah) are prohibited from offering an animal missing a limb (mechusar eiver) on their own private altars (bamah d'leihon), as derived from 'mikol hachai mishnayim mikol' (Genesis 6:19). However, they are permitted to offer animals with minor blemishes on their own altars."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 7a:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.4",
+       "text": "Rabbeinu Gershom observes that 'kabbalas hadam' is conceptually linked to 'from the hand of a foreigner' because both involve taking or receiving an offering (or its lifeblood) into the sacred domain."
       }
      ]
     },
@@ -3747,17 +3665,6 @@
    "gemara_url": "https://www.sefaria.org/Temurah.7a.6",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.6",
-       "text": "Rabbeinu Gershom points out that reading 'al hamizbeach' as the source for zerikah is structurally more direct because the blood is literally dashed against the walls of the altar."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -3787,9 +3694,9 @@
      "entries": [
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7a:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.7",
-       "text": "Rabbeinu Gershom clarifies that the prohibition on a bamas yachid applies only to a Jew's private altar during permitted eras; a gentile's bamah (as discussed on 7a:5 and 7a:9) forbids only mechusar eiver."
+       "ref": "Rabbeinu Gershom on Temurah 7a:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.6",
+       "text": "Rabbeinu Gershom points out that reading 'al hamizbeach' as the source for zerikah is structurally more direct because the blood is literally dashed against the walls of the altar."
       }
      ]
     },
@@ -3811,17 +3718,6 @@
    "gemara_url": "https://www.sefaria.org/Temurah.7a.8",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7a:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.8",
-       "text": "Rabbeinu Gershom explains that Rabbi Yosei bar Rabbi Yehuda never disputes the prohibition of offering a baal mum on a bamas yachid; he merely differs over how the remaining phrase in Leviticus 22:25 is assigned."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -3851,9 +3747,15 @@
      "entries": [
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7a:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.9",
-       "text": "Rabbeinu Gershom explains that 'mikol eileh' refers back to the entire catalogue of blemishes enumerated in the preceding verses (Leviticus 22:22–24)—closing off any argument that only major missing limbs (mechusar eiver) are excluded from gentile offerings."
+       "ref": "Rabbeinu Gershom on Temurah 7a:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.7",
+       "text": "Rabbeinu Gershom clarifies that the prohibition on a bamas yachid applies only to a Jew's private altar during permitted eras; a gentile's bamah (as discussed on 7a:5 and 7a:9) forbids only mechusar eiver."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 7a:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.8",
+       "text": "Rabbeinu Gershom explains that Rabbi Yosei bar Rabbi Yehuda never disputes the prohibition of offering a baal mum on a bamas yachid; he merely differs over how the remaining phrase in Leviticus 22:25 is assigned."
       }
      ]
     },
@@ -3883,6 +3785,12 @@
        "ref": "Rashi on Temurah 7a:10 (D\"H Kesuvin b'Parashah)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.7a.10",
        "text": "Rashi points out that Rabbi Chiyya bar Yosef refutes Reish Lakish directly from Leviticus 22:23: because the Torah itself includes saru'a and kalut inside the passage forbidding blemished offerings, it is undeniable that the prohibition encompasses animals blemished from birth."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 7a:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.9",
+       "text": "Rabbeinu Gershom explains that 'mikol eileh' refers back to the entire catalogue of blemishes enumerated in the preceding verses (Leviticus 22:22–24)—closing off any argument that only major missing limbs (mechusar eiver) are excluded from gentile offerings."
       }
      ]
     },
@@ -4209,17 +4117,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7b:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.3",
-       "text": "Rabbeinu Gershom notes that Rabbi's phrase 'lo yeratzeh' functions as a limitation (mi'ut): only where 'acceptance' of the animal itself is sought is the donor flogged."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -4251,12 +4148,6 @@
        "ref": "Mishneh Torah, Hil. Arachin V'Charamim 5:6",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Appraisals_and_Devoted_Property.5.6",
        "text": "The Rambam rules accordingly: one who consecrates an unblemished animal suitable for the altar to bedek habayis violates a positive commandment (aseh). Nonetheless, after the fact (b'dieved), the consecration takes effect as bedek habayis (though it is sold for the altar—see Temurah 33b)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.4",
-       "text": "Rabbeinu Gershom notes the neat reversal between 7a and 7b: just as it is forbidden to bring a baal mum to the mizbeach, it is forbidden to demote a tam to bedek habayis."
       }
      ]
     },
@@ -4284,17 +4175,6 @@
    "gemara_url": "https://www.sefaria.org/Temurah.7b.5",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7b:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.5",
-       "text": "Rabbeinu Gershom notes that Rabbi Yehuda treats the opening 'lemor' of the entire Emor passage as coloring every implied restriction within the section with the force of a lo sa'aseh."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -4327,12 +4207,6 @@
        "ref": "Rashi on Temurah 7b:15 (D\"H Lo Emor)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.7b.6",
        "text": "Rashi explains the parallel reading from the school of Rabbi (Bei Rabbi): split 'lemor' (לֵאמֹר) into two words—'lo emor' (לֹא אֱמוֹר), meaning 'Tell them a negative prohibition (lav)!'"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7b:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.6",
-       "text": "Rabbeinu Gershom highlights the homiletical precision of both readings: Rabbi Yehuda HaNasi asked Bar Kappara to explain the linguistic basis of Rabbi Yehuda's ruling, and both Bar Kappara and Rabbi's own academy point to the alef-lamed core of 'lemor' as echoing 'lo.'"
       }
      ]
     },
@@ -4403,12 +4277,6 @@
        "ref": "Rashi on Temurah 7b:18 (D\"H Mishum Chamesh Shemos)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.7b.8",
        "text": "Rashi enumerates the five prohibitions (chamesh shemos) in the baraita: (1) bal takdish (consecrating), (2) bal tishchat (slaughtering), (3) bal tizrok (sprinkling the blood), (4) bal taktiru kulo (burning all of it), and (5) bal taktiru miktzaso (burning part of it). Counting both 4 and 5 separately directly refutes Abaye!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7b:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.8",
-       "text": "Rabbeinu Gershom notes that without counting both 'all' and 'part,' the Tanna Kamma (who omits kabbalas hadam) could only reach four prohibitions, not five."
       }
      ]
     },
@@ -4447,9 +4315,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7b:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.9",
-       "text": "Rabbeinu Gershom notes how cleanly the Gemara destroys this defense purely on grammar: the baraita says 'over' ('he violates') in the singular, not 'ovrin' ('they violate') in the plural—proving it describes one person incurring all five penalties."
+       "ref": "Rabbeinu Gershom on Temurah 7b:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.3",
+       "text": "Rabbeinu Gershom notes that Rabbi's phrase 'lo yeratzeh' functions as a limitation (mi'ut): only where 'acceptance' of the animal itself is sought is the donor flogged."
       }
      ]
     },
@@ -4491,12 +4359,6 @@
        "ref": "Rashi on Temurah 7b:21 (D\"H Kabbalas HaDam l'Tanna Kamma Leis Leih)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.7b.10",
        "text": "Rashi explains why the Gemara rejects this emendation with 'kashya': only Rabbi Yosei bar Rabbi Yehuda counts kabbalas hadam! The Tanna Kamma does not hold one liable for blood collection, so removing 'burning part' leaves the Tanna Kamma with only four prohibitions."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 7b:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.10",
-       "text": "Rabbeinu Gershom highlights the irony: Abaye tries to borrow Rabbi Yosei bar Rabbi Yehuda's extra prohibition to pad the count of the very Tanna Kamma who disputes him."
       }
      ]
     },
@@ -4579,6 +4441,18 @@
        "ref": "Mishneh Torah, Hil. Temurah 1:9",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Substitution.1.9",
        "text": "The Rambam codifies the Mishnah cleanly: kohanim cannot effect temurah on a chatas, asham, or bechor that came to them from a Yisrael, because they are not the original owners of those animals."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 7b:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.4",
+       "text": "Rabbeinu Gershom notes the neat reversal between 7a and 7b: just as it is forbidden to bring a baal mum to the mizbeach, it is forbidden to demote a tam to bedek habayis."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 7b:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.5",
+       "text": "Rabbeinu Gershom notes that Rabbi Yehuda treats the opening 'lemor' of the entire Emor passage as coloring every implied restriction within the section with the force of a lo sa'aseh."
       }
      ]
     },
@@ -4614,6 +4488,12 @@
        "ref": "Rashi on Temurah 7b:29 (D\"H Hu u'Temuraso)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.7b.13",
        "text": "Rashi explains Rabbi Akiva's decisive Scriptural shift from Leviticus 27:10 ('v'hayah hu u'temuraso yihyeh kodesh'—'and it and its substitute shall be holy'): Scripture ties the “substitute” directly to the original “offering” ('hu'). Where did the initial sanctity take effect? In the house of the owner (the Yisrael)—so too, temurah can only be performed in the domain of the owner!"
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 7b:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.6",
+       "text": "Rabbeinu Gershom highlights the homiletical precision of both readings: Rabbi Yehuda HaNasi asked Bar Kappara to explain the linguistic basis of Rabbi Yehuda's ruling, and both Bar Kappara and Rabbi's own academy point to the alef-lamed core of 'lemor' as echoing 'lo.'"
       }
      ]
     },
@@ -4649,6 +4529,12 @@
        "ref": "Rashi on Temurah 7b:32-35 (D\"H Lo Shanu Ela bi'Zman HaZeh)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.7b.14",
        "text": "Rashi explains Rav Nachman's famous distinction in the name of Rabbah bar Avuh: the Mishnah permits selling a live unblemished bechor “only” in the post-Temple era ('bi'zman hazeh'), when it cannot be sacrificed anyway and simply waits until it develops a blemish to be eaten. When the Beis HaMikdash stood, an unblemished bechor stood for sacrifice, so the kohen lacked private sale-ownership and could not sell it alive."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 7b:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.8",
+       "text": "Rabbeinu Gershom notes that without counting both 'all' and 'part,' the Tanna Kamma (who omits kabbalas hadam) could only reach four prohibitions, not five."
       }
      ]
     },
@@ -4684,6 +4570,12 @@
        "ref": "Rashi on Temurah 7b:36 (D\"H Mi Ika Tam Shachut)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.7b.15",
        "text": "Rashi explains Rava's devastating logical challenge to Rav Nachman: Ma'aser Sheni 1:2 specifies that one may sell an unblemished bechor “'chai'” ('while alive'). By implication (diyuk): alive—yes; slaughtered—no! Rava asks: when does a “slaughtered unblemished bechor” ever exist? Certainly not today (when slaughtering it without a Temple violates shechutei chutz)! Therefore, the Mishnah MUST be speaking of the Temple era—yet it permits selling it unblemished while alive!"
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 7b:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.9",
+       "text": "Rabbeinu Gershom notes how cleanly the Gemara destroys this defense purely on grammar: the baraita says 'over' ('he violates') in the singular, not 'ovrin' ('they violate') in the plural—proving it describes one person incurring all five penalties."
       }
      ]
     },
@@ -4725,6 +4617,12 @@
        "ref": "Rashi on Temurah 7b:38 (D\"H Ha Gufa Ka Mashma Lan)",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.7b.16",
        "text": "Rashi explains the positive chiddush ('ha gufa'): the Mishnah speaks strictly of the post-Temple era ('bi'zman hazeh'), and it specifies 'tamim chai' simply to teach us that “even today”, when an unblemished bechor cannot be slaughtered or offered, a kohen is still permitted to sell it while alive."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 7b:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7b.10",
+       "text": "Rabbeinu Gershom highlights the irony: Abaye tries to borrow Rabbi Yosei bar Rabbi Yehuda's extra prohibition to pad the count of the very Tanna Kamma who disputes him."
       }
      ]
     },
@@ -9762,12 +9660,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 13b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.13b.1",
-       "text": "Rabbeinu Gershom cites the source in the final chapter of “Bechoros” (“'yihyeh l'cha v'lo shel shutfus'”) demonstrating that “maaser beheimah” cannot be brought in partnership, completing R' Shimon's four-part “hekkesh” from 13a:17."
-      },
-      {
        "author": "Rashi",
        "ref": "Rashi on Temurah 13a:17",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.13a.17",
@@ -9807,6 +9699,12 @@
        "ref": "Tosafot on Temurah 13b:2",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.13b.2",
        "text": "Tosafos adds two points: (1) on “olas mosaros”, Rebbi could alternatively agree with R' Eliezer that it goes to “nidvas yachid” and “does” effect “temurah”; (2) “temuras shemo” even encompasses calling the 9th 'tenth', the 10th 'ninth', and the 11th 'tenth'—all three become sanctified (“Bechoros” 60a)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 13b:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.13b.1",
+       "text": "Rabbeinu Gershom cites the source in the final chapter of “Bechoros” (“'yihyeh l'cha v'lo shel shutfus'”) demonstrating that “maaser beheimah” cannot be brought in partnership, completing R' Shimon's four-part “hekkesh” from 13a:17."
       }
      ]
     },
@@ -10022,12 +9920,6 @@
        "ref": "Rashi on Temurah 13b:9",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.13b.9",
        "text": "Rashi explains that “'l'nidvas tzibbur azli'” refers to dropping the surplus funds into the Temple “shofaros” (trumpet-shaped donation boxes) to purchase communal “olos” during slow periods (“kayitz ha'mizbeiach”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 13b:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.13b.10",
-       "text": "Rabbeinu Gershom notes the obvious consequence: if the Rabbanan hold “mosaros” go to “nidvas tzibbur”, then an “olas mosaros” is already a communal offering—making it redundant to derive its exclusion from “maaser beheimah” since “ein temurah b'tzibbur”!"
       }
      ]
     },
@@ -10243,6 +10135,12 @@
        "ref": "Rashi on Temurah 13b:16",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.13b.16",
        "text": "Rashi explains both the case and the closing term: “'shtei kedushos v'guf echad'” is where the owner achieved atonement with another “asham” and then found the original lost animal, which is now consigned to be an “olah” (same body, new sanctity). And “'tiba'ei'” is the “Yerushalmi” Aramaic equivalent of the Babylonian “'teiku'” ('let it stand unresolved')."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 13b:15",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.13b.15",
+       "text": "Rabbeinu Gershom seals the first chapter with the traditional “Hadran” formula: “'Hadran Alach HaKol Memirin'”—'We shall return to you, Chapter “HaKol Memirin”,' marking the completion of the foundational laws of who effects “temurah” and which offerings are eligible."
       }
      ]
     },
@@ -10254,24 +10152,6 @@
        "ref": "Steinsaltz on Temurah 13b:16",
        "url": "https://www.sefaria.org/Steinsaltz_on_Temurah.13b.16",
        "text": "Rav Steinsaltz unpacks the “im timtza lomar”: even if “'one sanctity'” blocks a second “temurah” across two bodies, perhaps “'two sanctities'”—shifting from “asham” to “olah” on the same animal—creates a brand-new legal entity eligible for “temurah”. The Gemara leaves the question “tiba'ei” (unresolved)."
-      }
-     ]
-    }
-   ]
-  },
-  "13b:17": {
-   "gemara_ref": "Temurah 13b:17",
-   "gemara_url": "https://www.sefaria.org/Temurah.13b.17",
-   "is_aggadata": true,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 13b:15",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.13b.15",
-       "text": "Rabbeinu Gershom seals the first chapter with the traditional “Hadran” formula: “'Hadran Alach HaKol Memirin'”—'We shall return to you, Chapter “HaKol Memirin”,' marking the completion of the foundational laws of who effects “temurah” and which offerings are eligible."
       }
      ]
     }
@@ -13023,12 +12903,6 @@
        "ref": "Rashi on Temurah 17a:12",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.17a.13",
        "text": "Rav Pappa proposes that R' Elazar models all five anomalies on “beheimah temeiah” (a non-kosher domesticated animal): just as a “beheimah temeiah” is neither offered on the “mizbe'ach” nor able to receive “kedushas haguf”, so too these five animals neither go up on the altar nor receive “kedushas haguf”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 17a:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17a.12",
-       "text": "Rabbeinu Gershom defines “sarua” as having one thigh elongated (“shenishtarvevah yereicho”) and “kalut” as having uncloven hooves like a donkey (“parsosav kelutos k'shel chamor”), both lacking any “chisaron” yet capable of receiving “kedushas haguf” via “temurah”."
       }
      ]
     },
@@ -13140,17 +13014,6 @@
        "ref": "Rabbeinu Gershom on Temurah 17a:12",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17a.12",
        "text": "Rabbeinu Gershom defines “sarua” as having one thigh elongated (“shenishtarvevah yereicho”) and “kalut” as having uncloven hooves like a donkey (“parsosav kelutos k'shel chamor”), both lacking any “chisaron” yet capable of receiving “kedushas haguf” via “temurah”."
-      }
-     ]
-    },
-    {
-     "cat": "Meforshei Pesukim & Midrashim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Temurah 17a:3",
-       "url": "https://www.sefaria.org/Rashash_on_Temurah.17a.3",
-       "text": "The “Rashash” explains why Rav Adda's objection works under his own reading as well: since “sarua” and “kalut” exist from the animal's very creation (“mi'techilas beriyaso”), they function as structural bodily defects rather than mere accidental losses, undermining Rava's “pesul haguf” distinction."
       }
      ]
     },
@@ -13643,18 +13506,6 @@
        "ref": "Rashi on Temurah 17b:9",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.17b.9",
        "text": "Rashi explains Rav Safra's question to Abaye: why not reverse the two “im” clauses (“eifoch ana”), expounding “im zachar” for “temuras ba'alei mumin” and “im nekeivah” for “vlad ba'alei mumin”? Abaye replies that it is logical (“mistabra”) for each “im” to extend the very category taught by the word adjacent to it: “temurah” from “nekeivah” → “im nekeivah”; “vlad” from “zachar” → “im zachar”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 17b:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17b.10",
-       "text": "Rabbeinu Gershom paraphrases Abaye's hermeneutical rule: from the exact place where the unblemished case is included, its blemished counterpart is naturally included by the adjacent “im”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 17b:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17b.9",
-       "text": "Rabbeinu Gershom clarifies the parallel between Shmuel's case and R' Elazar's “mafrish nekeivah l'olah”: in both cases, an unblemished offspring derives sacrificial eligibility from a mother that cannot itself ascend the “mizbe'ach”."
       }
      ]
     },
@@ -13696,12 +13547,6 @@
        "ref": "Rabbeinu Gershom on Temurah 17b",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17b",
        "text": "Abaye's final answer establishes that even in “drash”, the Torah's grammatical gender (“zachar/nekeivah”) preserves a natural correspondence with the halachic nouns it encodes."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 17b:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17b.10",
-       "text": "Rabbeinu Gershom paraphrases Abaye's hermeneutical rule: from the exact place where the unblemished case is included, its blemished counterpart is naturally included by the adjacent “im”."
       }
      ]
     },
@@ -14064,24 +13909,6 @@
        "ref": "Chazon Ish, Kodashim, Temurah 17b",
        "url": "https://www.sefaria.org/Temurah.17b.21",
        "text": "Closing amud 17b, the “Chazon Ish” notes how methodically the Gemara eliminates “olah”, “chattaos”, and “asham” to set up the final identification on 18a."
-      }
-     ]
-    }
-   ]
-  },
-  "18a:1": {
-   "gemara_ref": "Temurah 18a:1",
-   "gemara_url": "https://www.sefaria.org/Temurah.18a.1",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Temurah 18a:1",
-       "url": "https://www.sefaria.org/Rashash_on_Temurah.18a.1",
-       "text": "The “Rashash” notes the textual precision of the sugya's distinction between “hakravah” (active sacrificial invalidity) and “misah” (passive sequestration), preparing the ground for the objection in line 2."
       }
      ]
     }
@@ -18016,6 +17843,12 @@
        "ref": "Rashi on Temurah 22b:3:2",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.3.2",
        "text": "Rashi clarifies “ikkar avudah”: the moment the animal originally left the owner's possession determines its status. Since that inception occurred at night when it could not be offered, even subsequent daytime absence during “kapparah” does not retroactively transform it into a “chatas she'avdah”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 22b:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.4",
+       "text": "Rabbeinu Gershom observes that even though the owner personally cannot access a stolen or robbed “korban”, it remains under someone's active control and awareness, removing it from the category of “avudah”."
       }
      ]
     }
@@ -18043,9 +17876,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.4",
-       "text": "Rabbeinu Gershom observes that even though the owner personally cannot access a stolen or robbed “korban”, it remains under someone's active control and awareness, removing it from the category of “avudah”."
+       "ref": "Rabbeinu Gershom on Temurah 22b:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.7",
+       "text": "Rabbeinu Gershom explains why the second case is an “a fortiori”: the owner's own knowledge of his “korban” is even stronger than that of his hired shepherd, who merely keeps watch over the flock."
       }
      ]
     }
@@ -18070,6 +17903,12 @@
        "ref": "Rashi on Temurah 22b:5:2",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.5.2",
        "text": "Rashi explains 'even one with one' (“achas b'achas”): even if only a single “chullin” animal is confused with the “chatas” so that the owner cannot tell them apart, the “chatas” is treated as lost. R' Yochanan then offers a separate example: an animal standing unseen behind a door (“achorei hadeles”)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 22b:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.8",
+       "text": "Rabbeinu Gershom notes the precise timing: “kabbalah” in the “kos” places the offering at the penultimate stage of “avodah”, just one step shy of “zerikah” and “kapparah”."
       }
      ]
     }
@@ -18100,6 +17939,18 @@
        "ref": "Rashi on Temurah 22b:6:3",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.6.3",
        "text": "Rashi preserves an alternative reading (“lishna acharina: aval ba'eder”): comparing behind the door to being mixed in the flock, and explicitly noting (“u'pligi”) that on this reading R' Yochanan and R' Oshaya disagree."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 22b:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.10",
+       "text": "Rabbeinu Gershom explains that “kapparah” is the defining requirement of the “Rabbanan”: until “zerikah” physically takes place, the blood in the cup could still spill or become “tamei” and fail to atone."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 22b:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.11",
+       "text": "Rabbeinu Gershom highlights the structural shift: instead of two animals where one atones for the owner, there is only one “korban” whose lifeblood was split between two vessels."
       }
      ]
     }
@@ -18121,9 +17972,15 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.7",
-       "text": "Rabbeinu Gershom explains why the second case is an “a fortiori”: the owner's own knowledge of his “korban” is even stronger than that of his hired shepherd, who merely keeps watch over the flock."
+       "ref": "Rabbeinu Gershom on Temurah 22b:13",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.13",
+       "text": "Rabbeinu Gershom explains that if presence of both cups is required, a lost cup is not merely leftover “shirayim”—it is rejected (“dachui”) because it was never available to be chosen for “zerikah”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 22b:14",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.14",
+       "text": "Rabbeinu Gershom notes that the Mishnah's phrase 'and he designated another in its stead' implies he “offered” it as well, as the Gemara immediately infers on line 22b:22."
       }
      ]
     }
@@ -18148,12 +18005,6 @@
        "ref": "Rashi on Temurah 22b:8:2",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.8.2",
        "text": "Rashi clarifies why Rav Pappa cannot be asking according to Rebbi: Rebbi already condemns a “chatas” to death if it was lost merely at the time of designation (“avudah bish'as hafrashah”), long before slaughter and “kabbalas hadam”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.8",
-       "text": "Rabbeinu Gershom notes the precise timing: “kabbalah” in the “kos” places the offering at the penultimate stage of “avodah”, just one step shy of “zerikah” and “kapparah”."
       }
      ]
     }
@@ -18183,24 +18034,6 @@
     }
    ]
   },
-  "22b:10": {
-   "gemara_ref": "Temurah 22b:10",
-   "gemara_url": "https://www.sefaria.org/Temurah.22b.10",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.10",
-       "text": "Rabbeinu Gershom explains that “kapparah” is the defining requirement of the “Rabbanan”: until “zerikah” physically takes place, the blood in the cup could still spill or become “tamei” and fail to atone."
-      }
-     ]
-    }
-   ]
-  },
   "22b:11": {
    "gemara_ref": "Temurah 22b:11",
    "gemara_url": "https://www.sefaria.org/Temurah.22b.11",
@@ -18223,9 +18056,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.11",
-       "text": "Rabbeinu Gershom highlights the structural shift: instead of two animals where one atones for the owner, there is only one “korban” whose lifeblood was split between two vessels."
+       "ref": "Rabbeinu Gershom on Temurah 22b:16",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.16",
+       "text": "Rabbeinu Gershom notes that the Gemara below (22b:23) infers a major consequence from this clause: had the owner used only one pile of money, the unused pile would have to be cast into the Dead Sea."
       }
      ]
     }
@@ -18250,6 +18083,18 @@
        "ref": "Rashi on Temurah 22b:12:2",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.12.2",
        "text": "Rashi defines “shirayim” ('remainder blood'): according to the authority who holds “kos oseh chaveiro shirayim”, sprinkling from one cup merely turns the second cup's blood into leftover “shirayim” that is poured onto the altar's base (“yesod”), leaving the offering valid."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 22b:17",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.17",
+       "text": "Rabbeinu Gershom underscores the symmetry: “kedushas damim” (monetary sanctity) of the original coins and the newly redeemed proceeds of the blemished animal are fungible and combine into a single “korban”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 22b:18",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.18",
+       "text": "Rabbeinu Gershom points out that whether the original designation was coins (line 17) or an animal (line 18), as long as the animal is blemished it is redeemed into money and merged “me'eilu u'me'eilu”."
       }
      ]
     }
@@ -18268,12 +18113,6 @@
        "ref": "Rashi on Temurah 22b:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.13.1",
        "text": "Rashi clarifies the two sides of the “teiku”: perhaps “kos oseh chaveiro shirayim” holds only when both cups are physically present (“isnahu l'tarvaihu”) so the priest could sprinkle from whichever he chooses; or perhaps there is no difference (“lo shna”) even when one cup is missing."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:13",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.13",
-       "text": "Rabbeinu Gershom explains that if presence of both cups is required, a lost cup is not merely leftover “shirayim”—it is rejected (“dachui”) because it was never available to be chosen for “zerikah”."
       }
      ]
     }
@@ -18295,9 +18134,15 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:14",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.14",
-       "text": "Rabbeinu Gershom notes that the Mishnah's phrase 'and he designated another in its stead' implies he “offered” it as well, as the Gemara immediately infers on line 22b:22."
+       "ref": "Rabbeinu Gershom on Temurah 22b:19",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.19",
+       "text": "Rabbeinu Gershom observes that this completes the set of “ba'al mum” cases: two sets of coins (line 16), coins + blemished animal (17), blemished animal + coins (18), and two blemished animals (19)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 22b:20",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.20",
+       "text": "Rabbeinu Gershom clearly contrasts Rebbi and the “Rabbanan”: Rebbi holds “avudah bish'as hafrashah mesah” (lost at designation triggers death even if found pre-“kapparah”), whereas the “Rabbanan” require “avudah bish'as kapparah”."
       }
      ]
     }
@@ -18349,9 +18194,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:16",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.16",
-       "text": "Rabbeinu Gershom notes that the Gemara below (22b:23) infers a major consequence from this clause: had the owner used only one pile of money, the unused pile would have to be cast into the Dead Sea."
+       "ref": "Rabbeinu Gershom on Temurah 22b:22",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.22",
+       "text": "Rabbeinu Gershom notes that the Gemara is launching a textual contradiction analysis (“reisha vs. seifa”) to uncover which Tanna authored the anonymous clauses of our Mishnah."
       }
      ]
     }
@@ -18370,12 +18215,6 @@
        "ref": "Rashi on Temurah 22b:17:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.17.1",
        "text": "Rashi explains that when the original coins were recovered before the replacement “chatas” was offered, and that replacement animal happened to be blemished (“ba'al mum”), it is sold—since a blemished animal cannot be offered anyway—its proceeds are combined with the found coins (“me'eilu u'me'eilu”) to buy a new unblemished “chatas”, and the surplus falls to “nedavah”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:17",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.17",
-       "text": "Rabbeinu Gershom underscores the symmetry: “kedushas damim” (monetary sanctity) of the original coins and the newly redeemed proceeds of the blemished animal are fungible and combine into a single “korban”."
       }
      ]
     }
@@ -18391,27 +18230,9 @@
      "entries": [
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:18",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.18",
-       "text": "Rabbeinu Gershom points out that whether the original designation was coins (line 17) or an animal (line 18), as long as the animal is blemished it is redeemed into money and merged “me'eilu u'me'eilu”."
-      }
-     ]
-    }
-   ]
-  },
-  "22b:19": {
-   "gemara_ref": "Temurah 22b:19",
-   "gemara_url": "https://www.sefaria.org/Temurah.22b.19",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:19",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.19",
-       "text": "Rabbeinu Gershom observes that this completes the set of “ba'al mum” cases: two sets of coins (line 16), coins + blemished animal (17), blemished animal + coins (18), and two blemished animals (19)."
+       "ref": "Rabbeinu Gershom on Temurah 22b:23",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.23",
+       "text": "Rabbeinu Gershom notes that both clauses of the Mishnah are anonymous (“stam”), creating an apparent contradiction between the “reisha” (“Rabbanan”) and the “seifa” (Rebbi)."
       }
      ]
     }
@@ -18430,12 +18251,6 @@
        "ref": "Rashi on Temurah 22b:20:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.20.1",
        "text": "Rashi explains the “Rabbanan”'s closing principle: neither a “chatas” is put to death nor “ma'os” are cast into the Dead Sea unless found “after” the owner achieved atonement (“me'achar shekippru habe'alim”). If found beforehand, the unoffered animal grazes (“ro'eh”) and the unused money goes to “nedavah”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:20",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.20",
-       "text": "Rabbeinu Gershom clearly contrasts Rebbi and the “Rabbanan”: Rebbi holds “avudah bish'as hafrashah mesah” (lost at designation triggers death even if found pre-“kapparah”), whereas the “Rabbanan” require “avudah bish'as kapparah”."
       }
      ]
     }
@@ -18454,6 +18269,12 @@
        "ref": "Rashi on Temurah 22b:21:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.21.1",
        "text": "Rashi explains R' Elazar b'R' Shimon's stringency: even after a blemished “chatas” has been sold and redeemed into “chullin”, if the replacement “chatas” is sacrificed “before” the redeemed animal is slaughtered for ordinary consumption, the first animal must still be put to death as “shekippru be'aleha”—since its inherent “chatas” link is not fully severed until “shechitah”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 22b:24",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.24",
+       "text": "Rabbeinu Gershom observes that Talmudic methodology prefers attributing an entire anonymous Mishnah to one consistent Tanna rather than splitting “reisha” and “seifa” between disputants."
       }
      ]
     }
@@ -18472,12 +18293,6 @@
        "ref": "Rashi on Temurah 22b:22:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.22.1",
        "text": "Rashi explains the Gemara's inference from the “reisha” (first clause) of the Mishnah: 'the reason it dies is that he “offered” another in its stead; had he not offered it, it would graze (“ro'eh”).' This matches the “Rabbanan”, who hold “avudah bish'as hafrashah ro'eh”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:22",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.22",
-       "text": "Rabbeinu Gershom notes that the Gemara is launching a textual contradiction analysis (“reisha vs. seifa”) to uncover which Tanna authored the anonymous clauses of our Mishnah."
       }
      ]
     }
@@ -18502,12 +18317,6 @@
        "ref": "Rashi on Temurah 22b:23:2",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.23.2",
        "text": "Rashi clarifies “ha heivi”: had he brought a “chatas” from only “one” of the two piles of coins, the remaining pile would have to be cast into the Dead Sea! That matches Rebbi, who decrees death even for “avudah bish'as hafrashah”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:23",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.23",
-       "text": "Rabbeinu Gershom notes that both clauses of the Mishnah are anonymous (“stam”), creating an apparent contradiction between the “reisha” (“Rabbanan”) and the “seifa” (Rebbi)."
       }
      ]
     }
@@ -18526,12 +18335,6 @@
        "ref": "Rashi on Temurah 22b:24:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.22b.24.1",
        "text": "Rashi explains the Gemara's startled question: 'Is the “reisha” the “Rabbanan” and the “seifa” Rebbi?!' It then introduces Rav Huna in the name of Rav as a way to harmonize the two clauses—continued seamlessly at the top of 23a."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 22b:24",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.22b.24",
-       "text": "Rabbeinu Gershom observes that Talmudic methodology prefers attributing an entire anonymous Mishnah to one consistent Tanna rather than splitting “reisha” and “seifa” between disputants."
       }
      ]
     }
@@ -18603,24 +18406,6 @@
     }
    ]
   },
-  "23a:3": {
-   "gemara_ref": "Temurah 23a:3",
-   "gemara_url": "https://www.sefaria.org/Temurah.23a.3",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23a:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23a.3",
-       "text": "Rabbeinu Gershom explains the Gemara's conclusion under R' Abba: since R' Abba cannot harmonize the “seifa” with the “Rabbanan” via “mashach”, he is forced to concede that the Tanna taught the “reisha” anonymously following the “Rabbanan” and the “seifa” anonymously following Rebbi."
-      }
-     ]
-    }
-   ]
-  },
   "23a:4": {
    "gemara_ref": "Temurah 23a:4",
    "gemara_url": "https://www.sefaria.org/Temurah.23a.4",
@@ -18630,16 +18415,16 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23a:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23a.4",
-       "text": "Rabbeinu Gershom clarifies the Gemara's question: if the Tanna meant to signal a dispute between Rebbi and the “Rabbanan” by slipping opposing “stam” clauses into the “reisha” and “seifa”, why bother when the “seifa” explicitly quotes their dispute verbatim?"
-      },
-      {
        "author": "Rambam",
        "ref": "Commentary on the Mishnah, Temurah 4:2",
        "url": "https://www.sefaria.org/Rambam_on_Mishnah_Temurah.4.2",
        "text": "In his Mishnah commentary, the Rambam summarizes this explicit dispute between Rebbi and the “Chachamim” and explains that “halachah” is decided strictly like the “Chachamim”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23a:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23a.3",
+       "text": "Rabbeinu Gershom explains the Gemara's conclusion under R' Abba: since R' Abba cannot harmonize the “seifa” with the “Rabbanan” via “mashach”, he is forced to concede that the Tanna taught the “reisha” anonymously following the “Rabbanan” and the “seifa” anonymously following Rebbi."
       }
      ]
     }
@@ -18700,6 +18485,12 @@
        "ref": "Tosafot on Temurah 23a:6:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.23a.6.1",
        "text": "Tosafos cites the sharp question of “HaRaMaR” (R' Meir of Rothenburg): how can Rebbi actively advise destroying a consecrated animal when we could preserve both by instructing him to atone with the “avudah”? “HaRaMaR” answers that Rebbi refers to a case offering a sacrificial gain—such as selecting a fatter animal over a lean one."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23a:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23a.4",
+       "text": "Rabbeinu Gershom clarifies the Gemara's question: if the Tanna meant to signal a dispute between Rebbi and the “Rabbanan” by slipping opposing “stam” clauses into the “reisha” and “seifa”, why bother when the “seifa” explicitly quotes their dispute verbatim?"
       }
      ]
     }
@@ -18766,12 +18557,6 @@
        "ref": "Rashi on Temurah 23a:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.23a.9.1",
        "text": "Rashi explains the Gemara's concise deflection of Rav Mesharshiyya's challenge: 'What, is it not even according to Rebbi? No—it follows the “Rabbanan”!' Rebbi disagrees with the “baraisa” and maintains “lo asu takanah b'kodashim”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23a:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23a.9",
-       "text": "Rabbeinu Gershom points out that since the “baraisa” is anonymous (“stam”), it can readily be attributed solely to the “Rabbanan”, leaving Rav Huna's portrait of Rebbi intact."
       }
      ]
     }
@@ -18838,30 +18623,6 @@
        "ref": "Rashi on Temurah 23b:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.23b.1.1",
        "text": "Rashi explains the Gemara's resolution of the “Yoma” challenge against R' Abba: 'What, does this not follow the “Rabbanan”? No, it is Rebbi!' By assigning “Yoma” 62a solely to Rebbi, R' Abba preserves his view that the “Rabbanan” hold “mafrish l'ibud lo k'ibud dami”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.1",
-       "text": "Rabbeinu Gershom observes that this “teirutz” matches the pattern of 23a:9—whenever an anonymous Mishnah or “baraisa” contradicts an Amoraic theory, the Gemara may narrow its authorship to a single Tanna."
-      }
-     ]
-    }
-   ]
-  },
-  "23b:2": {
-   "gemara_ref": "Temurah 23b:2",
-   "gemara_url": "https://www.sefaria.org/Temurah.23b.2",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:2",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.2",
-       "text": "Rabbeinu Gershom explains that the Gemara now returns to our own Mishnah (22b:14) to launch a sweeping objection against “both” Rav Huna and R' Abba simultaneously."
       }
      ]
     }
@@ -18880,6 +18641,24 @@
        "ref": "Rabbeinu Gershom on Temurah 23b:3",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.3",
        "text": "Rabbeinu Gershom spells out the four-part inference: because the Mishnah says it dies specifically when “he offered” the replacement, it implies that if he did “not” offer it, it grazes—regardless of whether he later atones with the lost or non-lost animal, and regardless of whether he took one unilaterally (“mashach”) or consulted “beis din”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23b:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.1",
+       "text": "Rabbeinu Gershom observes that this “teirutz” matches the pattern of 23a:9—whenever an anonymous Mishnah or “baraisa” contradicts an Amoraic theory, the Gemara may narrow its authorship to a single Tanna."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23b:2",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.2",
+       "text": "Rabbeinu Gershom explains that the Gemara now returns to our own Mishnah (22b:14) to launch a sweeping objection against “both” Rav Huna and R' Abba simultaneously."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23b:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.4",
+       "text": "Rabbeinu Gershom notes that a double “tiyuvta” in the Gemara signals that the plain wording of the Mishnah leaves no room for either Amora's added qualifier unless the Mishnah is understood as speaking only in absolute terms."
       }
      ]
     }
@@ -18898,12 +18677,6 @@
        "ref": "Rashi on Temurah 23b:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.23b.4.1",
        "text": "Rashi explains “tiyuvta d'tarvaihu” ('a refutation of both of them'): it refutes Rav Huna (who holds that if he “mashach” unilaterally it dies even if found before “kapparah”) and R' Abba (who holds that even according to the “Rabbanan”, if he atones with the non-lost animal the lost one dies)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.4",
-       "text": "Rabbeinu Gershom notes that a double “tiyuvta” in the Gemara signals that the plain wording of the Mishnah leaves no room for either Amora's added qualifier unless the Mishnah is understood as speaking only in absolute terms."
       }
      ]
     }
@@ -18934,6 +18707,18 @@
        "ref": "Rashi on Temurah 23b:5:3",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.23b.5.3",
        "text": "Rashi explains the answer: the pre-“kapparah” case is “not” absolute (“lo psika lei”), because its outcome hinges on variable factors—either “mashach” vs. “ba limalech” (for Rav Huna) or which animal is offered (for R' Abba)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23b:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.6",
+       "text": "Rabbeinu Gershom notes that having challenged Rav Huna and R' Abba from the “animal” clause, the Gemara systematically checks the “coins” clause as well."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23b:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.7",
+       "text": "Rabbeinu Gershom notes that the phrasing “ha me'chad yolichem l'Yam HaMelach” mirrors line 22b:23 verbatim, now aimed at “both” Amoraic positions simultaneously."
       }
      ]
     }
@@ -18955,9 +18740,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.6",
-       "text": "Rabbeinu Gershom notes that having challenged Rav Huna and R' Abba from the “animal” clause, the Gemara systematically checks the “coins” clause as well."
+       "ref": "Rabbeinu Gershom on Temurah 23b:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.8",
+       "text": "Rabbeinu Gershom notes that with this parallel “teirutz”, both the animal clause and the coins clause of our Mishnah stand fully harmonized with Rav Huna and R' Abba."
       }
      ]
     }
@@ -18982,12 +18767,6 @@
        "ref": "Tosafot on Temurah 23b:7:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.23b.7.1",
        "text": "Tosafos asks why the Gemara presents this Mishnah as a refutation of “both” Rav Huna and R' Abba here, when earlier on 23a it harmonized it smoothly with Rav Huna and assigned it to Rebbi for R' Abba! Tosafos answers that the questioner here rejects those earlier forced readings, reflecting the dialectic freedom of the Talmud."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.7",
-       "text": "Rabbeinu Gershom notes that the phrasing “ha me'chad yolichem l'Yam HaMelach” mirrors line 22b:23 verbatim, now aimed at “both” Amoraic positions simultaneously."
       }
      ]
     }
@@ -19009,9 +18788,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.8",
-       "text": "Rabbeinu Gershom notes that with this parallel “teirutz”, both the animal clause and the coins clause of our Mishnah stand fully harmonized with Rav Huna and R' Abba."
+       "ref": "Rabbeinu Gershom on Temurah 23b:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.10",
+       "text": "Rabbeinu Gershom explains why R' Ami's rule is obvious (“peshita”) according to Rebbi: Rebbi decrees death/Dead Sea only when an offering replaces something “lost” (“mafrish l'ibud”), never when two piles are designated simultaneously for security (“l'acharayus”)."
       }
      ]
     }
@@ -19036,6 +18815,12 @@
        "ref": "Tosafot on Temurah 23b:9:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.23b.9.1",
        "text": "Tosafos asks why the Gemara responds 'If according to Rebbi, that is obvious!' for two piles of coins, yet on 24a establishes two “chatas” animals for security as Rebbi without saying it is obvious. Tosafos distinguishes them: coins (“ma'os”) are more lenient than live animals, since even R' Shimon sends surplus coins to “nedavah”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23b:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.11",
+       "text": "Rabbeinu Gershom spells out the “kal vachomer” (a fortiori) showing R' Ami's rule is even more obvious under the “Rabbanan”: if “even” money set aside to replace lost money (“mafrish l'ibud”) is not treated as lost by the “Rabbanan”, certainly proactive backup money (“l'acharayus”) goes to “nedavah”!"
       }
      ]
     }
@@ -19050,34 +18835,10 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.10",
-       "text": "Rabbeinu Gershom explains why R' Ami's rule is obvious (“peshita”) according to Rebbi: Rebbi decrees death/Dead Sea only when an offering replaces something “lost” (“mafrish l'ibud”), never when two piles are designated simultaneously for security (“l'acharayus”)."
-      },
-      {
        "author": "Tosafos",
        "ref": "Tosafot on Temurah 23b:9:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.23b.9.1",
        "text": "Tosafos underscores that “ma'os” designated “l'acharayus” lack the status of “avudah” entirely, making Rebbi concede their proceeds go to “nedavah”."
-      }
-     ]
-    }
-   ]
-  },
-  "23b:11": {
-   "gemara_ref": "Temurah 23b:11",
-   "gemara_url": "https://www.sefaria.org/Temurah.23b.11",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.11",
-       "text": "Rabbeinu Gershom spells out the “kal vachomer” (a fortiori) showing R' Ami's rule is even more obvious under the “Rabbanan”: if “even” money set aside to replace lost money (“mafrish l'ibud”) is not treated as lost by the “Rabbanan”, certainly proactive backup money (“l'acharayus”) goes to “nedavah”!"
       }
      ]
     }
@@ -19108,6 +18869,12 @@
        "ref": "Tosafot on Temurah 23b:9:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.23b.9.1",
        "text": "Tosafos reinforces Rashi: R' Shimon holds the stringent view “chamesh chataos meisos” without allowing “re'iyah” for a spare animal, yet still distinguishes live animals from “ma'os”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23b:14",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.14",
+       "text": "Rabbeinu Gershom notes that R' Yehudah withholds the hide from the “Kohanim” to prevent any appearance of priests benefiting from surplus sin-offering funds (“mosar chataos”)."
       }
      ]
     }
@@ -19144,6 +18911,18 @@
        "ref": "Tosafot on Temurah 23b:13:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.23b.13.1",
        "text": "Tosafos cites the Amoraic dispute in “Menachos” 107b explaining why there were specifically “six” “nedavah” chests: Chizkiyah says one for each of the six weekday priestly clans (“batei avos”) to preserve harmony (“shalom”), while Ze'iri says one for each of the six sacrificial animal species so every surplus buys the exact same species."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23b:15",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.15",
+       "text": "Rabbeinu Gershom explains the textual tension Yehoyada resolved in Leviticus 5:19: “asham hu” ('it is a guilt offering', eaten by “Kohanim”) versus “ashom asham laHashem” ('he is guilty “before God”', wholly consumed). Hence “mosar” yields “olos”—flesh to “Hashem”, hides to “Kohanim”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23b:16",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.16",
+       "text": "Rabbeinu Gershom notes that “b'chad sidra” resolves the final question of the “amud”, confirming that R' Ami's ruling carries genuine novelty even for R' Shimon."
       }
      ]
     }
@@ -19162,12 +18941,6 @@
        "ref": "Rashi on Temurah 23b:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.23b.14.1",
        "text": "Rashi explains R' Yehudah's ruling on the six “nedavah” chests: they buy burnt offerings (“olah”) from surplus “chatas” and “asham” funds—known as “kayitz hamizbe'ach” ('the altar's dessert') so the altar never stands idle—and uniquely, “their hides do not go to the Kohanim” (“she'ein orah l'Kohanim”). Instead, the hides are sold and the proceeds buy additional communal “olos”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:14",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.14",
-       "text": "Rabbeinu Gershom notes that R' Yehudah withholds the hide from the “Kohanim” to prevent any appearance of priests benefiting from surplus sin-offering funds (“mosar chataos”)."
       }
      ]
     }
@@ -19178,17 +18951,6 @@
    "gemara_url": "https://www.sefaria.org/Temurah.23b.15",
    "is_aggadata": true,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:15",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.15",
-       "text": "Rabbeinu Gershom explains the textual tension Yehoyada resolved in Leviticus 5:19: “asham hu” ('it is a guilt offering', eaten by “Kohanim”) versus “ashom asham laHashem” ('he is guilty “before God”', wholly consumed). Hence “mosar” yields “olos”—flesh to “Hashem”, hides to “Kohanim”."
-      }
-     ]
-    },
     {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
@@ -19215,12 +18977,6 @@
        "ref": "Rashi on Temurah 23b:16:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.23b.16.1",
        "text": "Rashi explains “b'chad sidra” ('in one series / one pile'): since Yehoyada's exposition proves R' Shimon accepts “nedavah”, why was R' Ami needed? One might have thought R' Shimon accepts “nedavah” only for surplus from “one” pile of coins (e.g., sheep prices dropped, leaving change). R' Ami teaches that even with “two” piles set aside “l'acharayus”, the unused pile goes to “nedavah”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 23b:16",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23b.16",
-       "text": "Rabbeinu Gershom notes that “b'chad sidra” resolves the final question of the “amud”, confirming that R' Ami's ruling carries genuine novelty even for R' Shimon."
       }
      ]
     }
@@ -19245,19 +19001,7 @@
        "ref": "Rabbeinu Gershom on Temurah 24a:1",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.1",
        "text": "Rabbeinu Gershom clarifies that the novelty of “trei sidrei” applies where the owner initially earmarked separate piles of money for a “chatas” so that if one proved insufficient or was lost, the other could serve; once atonement is achieved with one set, the remaining money retains no fatal “chatas” taint and falls into the Temple's “shofar” chest for communal “olos”."
-      }
-     ]
-    }
-   ]
-  },
-  "24a:2": {
-   "gemara_ref": "Temurah 24a:2",
-   "gemara_url": "https://www.sefaria.org/Temurah.24a.2",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
+      },
       {
        "author": "Rabbeinu Gershom",
        "ref": "Rabbeinu Gershom on Temurah 24a:2",
@@ -19308,9 +19052,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24a:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.7",
-       "text": "Rabbeinu Gershom notes that Rabbi Elazar bar Rabbi Shimon and Rebbi were contemporaries and colleagues who often shared similar frameworks, making the initial assumption “d'R' Elazar bar R' Shimon k'Rebbi s'vira lei” entirely natural."
+       "ref": "Rabbeinu Gershom on Temurah 24a:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.11",
+       "text": "Rabbeinu Gershom clarifies that the distinction rests on initial designation intent: “achrayus” intends full equality of choice, whereas the Yom Kippur second pair was brought solely out of necessity to replace a missing partner."
       }
      ]
     }
@@ -19329,6 +19073,12 @@
        "ref": "Rashi on Temurah 24a:8",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.24a.8",
        "text": "Rashi explains the resolution: Rabbi Elazar bar Rabbi Shimon does “not” follow Rebbi; rather, he follows his father, Rabbi Shimon (“k'avuh s'vira lei”), who holds unconditionally that all five “chatasos”—even in cases without loss—are condemned to die (“meisos”). Thus, Rabbi Hoshaya's attribution of “achrayus” grazing to Rebbi remains intact."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 24a:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.9",
+       "text": "Rabbeinu Gershom highlights the precise inference (“diyuk”) from the Mishnah's wording: “lefichach” / “lefishe'ein chatas tzibbur meisah” proves that the distinction rests on communal vs. individual status rather than the absence of loss."
       }
      ]
     }
@@ -19347,12 +19097,6 @@
        "ref": "Rashi on Temurah 24a:9",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.24a.9",
        "text": "Rashi explains the challenge from “Yoma” 62a: if the Yom Kippur scapegoat (“sa'ir ha'mishtale'ach”) dies after lots are cast, a fresh pair of goats is brought and lots are cast again. Of the two goats designated for Hashem (“la'Shem”), one is offered and the second grazes “'because a communal sin-offering does not die'” (“ein chatas tzibbur meisah”)—implying that in the exact parallel case for an “individual”, the unused “chatas” “does” die!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24a:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.9",
-       "text": "Rabbeinu Gershom highlights the precise inference (“diyuk”) from the Mishnah's wording: “lefichach” / “lefishe'ein chatas tzibbur meisah” proves that the distinction rests on communal vs. individual status rather than the absence of loss."
       }
      ]
     }
@@ -19395,48 +19139,6 @@
        "ref": "Rashi on Temurah 24a:11",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.24a.11",
        "text": "Rashi explains Rav's self-consistent resolution (“Rav l'ta'amei”): because Rav holds “mitzvah b'rishon” (it is a “mitzvah” to offer the “first” designated animal), the two goats are not equal “ab initio”. The first takes legal priority, so the second goat is effectively relegated to leftover status from the start—unlike true “achrayus”, where both animals are completely interchangeable."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24a:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.11",
-       "text": "Rabbeinu Gershom clarifies that the distinction rests on initial designation intent: “achrayus” intends full equality of choice, whereas the Yom Kippur second pair was brought solely out of necessity to replace a missing partner."
-      }
-     ]
-    }
-   ]
-  },
-  "24a:12": {
-   "gemara_ref": "Temurah 24a:12",
-   "gemara_url": "https://www.sefaria.org/Temurah.24a.12",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24a:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.12",
-       "text": "Rabbeinu Gershom emphasizes that “avudah b'shas hafrashah” means the animal was lost when the replacement was set aside, and recovered before atonement; “b'shas kapparah” means it remained lost until “after” the owner achieved atonement via the replacement."
-      }
-     ]
-    }
-   ]
-  },
-  "24a:14": {
-   "gemara_ref": "Temurah 24a:14",
-   "gemara_url": "https://www.sefaria.org/Temurah.24a.14",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24a:14",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.14",
-       "text": "Rabbeinu Gershom points out that Rabbi Shimon—though omitted from this concise comparison of Rebbi and the “Rabbanan”—also agrees that “b'shas kapparah” dies (and indeed even more broadly, all five “chatasos” die)."
       }
      ]
     }
@@ -19458,9 +19160,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24a:16",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.16",
-       "text": "Rabbeinu Gershom explains the linguistic root of “margilin” as connected to “regel” (foot)—starting the skinning from the hind legs upward so no belly incision ruins the hide for use as a liquid container."
+       "ref": "Rabbeinu Gershom on Temurah 24a:12",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.12",
+       "text": "Rabbeinu Gershom emphasizes that “avudah b'shas hafrashah” means the animal was lost when the replacement was set aside, and recovered before atonement; “b'shas kapparah” means it remained lost until “after” the owner achieved atonement via the replacement."
       }
      ]
     }
@@ -19479,12 +19181,6 @@
        "ref": "Rashi on Temurah 24a:18",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.24a.18",
        "text": "Rashi explains Rav Chisda's attribution to Beis Shammai: in “Bechoros” 32b, Beis Shammai forbid an Israelite from joining a Kohen's meal on a blemished “bechor” (“lo yimaneh Yisrael im ha'Kohen al ha'bechor”). This proves Beis Shammai hold “bechor b'kedushasei ka'ei”—its “kedushah” persists even after becoming blemished, warranting the “margilin” restriction."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24a:18",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.18",
-       "text": "Rabbeinu Gershom explains that because Beis Shammai regard a blemished “bechor” as retaining a form of priestly sanctity, treating its carcass in a degrading or overly utilitarian manner like “margilin” is improper."
       }
      ]
     }
@@ -19521,12 +19217,6 @@
        "ref": "Rashi on Temurah 24a:20",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.24a.20",
        "text": "Rashi explains the Sages' (“Tanna Kamma”) ruling in the “baraisa”: if the redeemed blemished “chatas” was slaughtered “before” the unblemished animal's blood was sprinkled on the altar (“ad shelo nizrak damah”), its meat is permitted for benefit and eating. If slaughtered “after” the blood was sprinkled (“mish'nizrak damah”), it is forbidden (“asurah”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24a:20",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.20",
-       "text": "Rabbeinu Gershom explains that “zerikas hadam” (sprinkling the blood) is the moment atonement occurs (“kapparah”). Once “kapparah” takes effect, a still-living unslaughtered blemished “chatas” becomes a “chatas she'kipru be'aleha” and is forbidden."
       }
      ]
     }
@@ -19569,6 +19259,12 @@
        "ref": "Rashi on Temurah 24a:22",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.24a.22",
        "text": "Rashi explains the Gemara's structural question to Rav Chisda: why did he need to split the “baraisa” between two distinct authorities—Beis Shammai for “bechor” and Rabbi Elazar bar Rabbi Shimon for “pesulei hamukdashin”? Let him establish both rulings uniformly according to Beis Shammai (“okmah idei v'idei k'Beis Shammai”)!"
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 24a:14",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.14",
+       "text": "Rabbeinu Gershom points out that Rabbi Shimon—though omitted from this concise comparison of Rebbi and the “Rabbanan”—also agrees that “b'shas kapparah” dies (and indeed even more broadly, all five “chatasos” die)."
       }
      ]
     }
@@ -19587,6 +19283,12 @@
        "ref": "Rashi on Temurah 24a:25",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.24a.25",
        "text": "Rashi explains the unique strength of “pesulei hamukdashin”: their sanctity is potent enough to capture and sanctify redemption money (“d'alimi l'mitfas pidyonan”). A “bechor”, however, cannot be redeemed at all—so once it becomes blemished, Rabbi Elazar bar Rabbi Shimon might agree it lacks that particular potency and thus permits “margilin”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 24a:16",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.16",
+       "text": "Rabbeinu Gershom explains the linguistic root of “margilin” as connected to “regel” (foot)—starting the skinning from the hind legs upward so no belly incision ruins the hide for use as a liquid container."
       }
      ]
     }
@@ -19641,6 +19343,12 @@
        "ref": "Rashi on Temurah 24a:28",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.24a.28",
        "text": "Rashi explains the rationale reported from Eretz Yisrael (“b'Ma'arava”) in the name of Rabbi Avin: “margilin” is forbidden because pulling the hide whole from the carcass “appears like performing labor with consecrated animals” (“nir'eh k'oved avodah b'kodashim”)—violating the appearance (“mar'is ayin”) of the Biblical ban against working with “kodashim”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 24a:18",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.18",
+       "text": "Rabbeinu Gershom explains that because Beis Shammai regard a blemished “bechor” as retaining a form of priestly sanctity, treating its carcass in a degrading or overly utilitarian manner like “margilin” is improper."
       }
      ]
     }
@@ -19725,6 +19433,12 @@
        "ref": "Tosafot on Temurah 24b:4",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.24b.4",
        "text": "Tosafos highlights the exact logical tension: “olah” preserves and elevates “kedushah”, whereas inflicting a “mum” totally nullifies the animal's sacrificial fitness (“mafka'at lei mi'kedushasei”)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 24b:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24b.5",
+       "text": "Rabbeinu Gershom stresses that without the “Beis HaMikdash”, an unblemished “bechor” can neither be offered nor slaughtered—leaving it trapped in limbo until a natural blemish happens to occur."
       }
      ]
     }
@@ -19740,9 +19454,9 @@
      "entries": [
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24b:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24b.5",
-       "text": "Rabbeinu Gershom stresses that without the “Beis HaMikdash”, an unblemished “bechor” can neither be offered nor slaughtered—leaving it trapped in limbo until a natural blemish happens to occur."
+       "ref": "Rabbeinu Gershom on Temurah 24b:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24b.7",
+       "text": "Rabbeinu Gershom underscores the exact risk assessment: a momentary safeguard before birth eliminates a years-long daily trap of “gizah” and “avodah”."
       }
      ]
     },
@@ -19793,9 +19507,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24b:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24b.7",
-       "text": "Rabbeinu Gershom underscores the exact risk assessment: a momentary safeguard before birth eliminates a years-long daily trap of “gizah” and “avodah”."
+       "ref": "Rabbeinu Gershom on Temurah 24b:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24b.9",
+       "text": "Rabbeinu Gershom confirms that “v'damav chullin” is decisive proof that the mother is “chullin”; no offspring of a “hekdesh” mother could ever lose sanctity and revert to plain “chullin” money."
       }
      ]
     }
@@ -19832,12 +19546,6 @@
        "ref": "Rashi on Temurah 24b:9",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.24b.9",
        "text": "Rashi explains the Gemara's question on the twin-males clause: if the mother is already consecrated (“beheimah d'hekdesh”), then even though the designated twin becomes an “olah”, the “other” twin should revert to its “mother's sanctity” (“b'kedushasei d'imeih”) rather than being sold with non-sacred proceeds (“v'damav chullin”)! Answer: in that final clause, the Mishnah shifts back to a “non-sacred mother” (“beheimas chullin”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 24b:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24b.9",
-       "text": "Rabbeinu Gershom confirms that “v'damav chullin” is decisive proof that the mother is “chullin”; no offspring of a “hekdesh” mother could ever lose sanctity and revert to plain “chullin” money."
       }
      ]
     }
@@ -20055,6 +19763,12 @@
        "ref": "Shitah Mekubetzes on Temurah 25a",
        "url": "https://www.sefaria.org/Temurah.25a.7",
        "text": "Shitah Mekubetzes emphasizes the gradual phrase '“kol purta v'purta d'k'nafik”' (each and every bit that emerges), examining whether emergence is retroactive upon “rubo” or progressive from the start."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 25a:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.25a.8",
+       "text": "Rabbeinu Gershom highlights the phrase '“she'ken kedushas bechor b'rechem”' as the defining distinction in the second formulation."
       }
      ]
     },
@@ -20090,12 +19804,6 @@
        "ref": "Rashi on Temurah 25a:6",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.25a.6",
        "text": "This alternate formulation (“lishna acharina”) sharpens the contrast: “olah” derives from a humanly activated, stringent sanctity, while “bechor” is decreed intrinsically by Heaven upon exiting the womb."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 25a:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.25a.8",
-       "text": "Rabbeinu Gershom highlights the phrase '“she'ken kedushas bechor b'rechem”' as the defining distinction in the second formulation."
       }
      ]
     },
@@ -20355,12 +20063,6 @@
        "ref": "Rashi on Temurah 25a:17",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.25a.17",
        "text": "Rabbi Elazar objects from the wording of our Mishnah (25a:12), which calls the fetus '“harei zeh vlad shelamim”' ('behold, this is the offspring of a “shelamim”') rather than '“harei zeh shelamim”' ('behold, this is a “shelamim”'). The word “vlad” implies derivative sanctity acquired through the mother, contradicting Rabbi Yochanan."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 25a:17",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.25a.17",
-       "text": "Rabbeinu Gershom stresses that if Rabbi Yochanan were correct that the fetus is an independent offering, the Mishnah would have phrased its status directly as “shelamim”."
       }
      ]
     },
@@ -20408,6 +20110,12 @@
        "ref": "Shitah Mekubetzes on Temurah 25a",
        "url": "https://www.sefaria.org/Temurah.25a.18",
        "text": "Shitah Mekubetzes highlights Rav's authoritative textual emendation (“tani: harei zo shelamim”), illustrating how early Amoraim preserved exact legal terminology in oral Mishnah transmission."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 25a:17",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.25a.17",
+       "text": "Rabbeinu Gershom stresses that if Rabbi Yochanan were correct that the fetus is an independent offering, the Mishnah would have phrased its status directly as “shelamim”."
       }
      ]
     },
@@ -20678,12 +20386,6 @@
        "ref": "Rashi on Temurah 25b:6",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.25b.6",
        "text": "Rashi clarifies Rabbi Yochanan's deflection: “gezeiras ha'kasuv hu gabei shifchah”—because Rabbi Yose HaGelili explicitly cites Exodus 21:4, his ruling is a special scriptural decree unique to a Canaanite maidservant. Conceptually, all Tannaim may agree that “im shiyero meshuyar”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 25b:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.25b.6",
-       "text": "Rabbeinu Gershom maps the two Tannaic camps onto the exact conceptual divide over whether a fetus can be consecrated or reserved independently."
       }
      ]
     }
@@ -20778,12 +20480,6 @@
        "ref": "Tosafot on Temurah 25b:9",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.25b.9",
        "text": "Tosafos vigorously defends Rashi's reading against alternate manuscripts (“yesh sefarim d'garsi ipcha”), proving from Temurah 10a (the dispute between Bar Padda and Rabbi Yochanan) that the Baraisa restricting consumption must align with “im shiyero meshuyar”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 25b:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.25b.6",
-       "text": "Rabbeinu Gershom notes both possible manuscript versions (“v'ika d'amri ipcha”), demonstrating the classical textual fluidity preserved among early commentators."
       }
      ]
     },
@@ -23932,6 +23628,12 @@
        "ref": "Rashi on Temurah 29a:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.29a.1",
        "text": "Rashi explains that the phrase “u'cheli shareis” (and sacred service vessels) refers to the Baraisa concluding from 28b that Gideon's offering did not utilize a consecrated “k'li shareis”, just as it used wood of an “asheirah” tree. This stands in contrast to normal “kodashim” laws, where an “avodah zarah”-associated item—such as “muktzeh” (designated for idolatry) or “ne'evad” (worshipped)—disqualifies the “korban” from the “mizbeach”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 29a:2",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29a.2",
+       "text": "Rabbeinu Gershom observes that R' Yoshiyah's school (“d'vei R' Yishmael”) frequently derives broad “pesulei mizbeach” from the positive phrasing of sacrificial commands in “Parshas Pinchas” (Bamidbar 28), treating every positive specification as an implicit exclusion (“lav ha'ba mik'lal asei”)."
       }
      ]
     }
@@ -23956,12 +23658,6 @@
        "ref": "Tosafot on Temurah 29a:2:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.29a.2.1",
        "text": "Tosafos notes the parallel “derashah” in “Avodah Zarah” 46b and “Menachos” 49b, explaining that the Gemara deliberately presents R' Yoshiyah's formulation in terse, ambiguous language—“kol she'osin lo shimur”—to set up Abaye's sharp challenge and reveal the true thrust of the word “li” ('to Me')."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 29a:2",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29a.2",
-       "text": "Rabbeinu Gershom observes that R' Yoshiyah's school (“d'vei R' Yishmael”) frequently derives broad “pesulei mizbeach” from the positive phrasing of sacrificial commands in “Parshas Pinchas” (Bamidbar 28), treating every positive specification as an implicit exclusion (“lav ha'ba mik'lal asei”)."
       }
      ]
     }
@@ -24241,6 +23937,12 @@
        "ref": "Rashi on Temurah 29a:14",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.29a.14",
        "text": "Rashi explains how all three verses divide the cases cleanly: (1) “miMashkeh Yisrael” covers an animal disqualified before consecration; (2) “tachas hashavet” excludes one born “terefah” from the womb (“noladah terefah mi'mei imah”), which never had a moment of fitness (“lo haysah lah she'as hakosher”); and (3) “min habakar” excludes one that was healthy at birth (“yatza la'avir ha'olam”) and became “terefah” later—even after consecration."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 29a:16",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29a.16",
+       "text": "Rabbeinu Gershom emphasizes the Mishnah's economy of expression: the Tanna never states a tautology merely to illustrate a large number unless a distinct “chiddush” (novelty) is concealed in the wording."
       }
      ]
     }
@@ -24286,9 +23988,9 @@
      "entries": [
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 29a:16",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29a.16",
-       "text": "Rabbeinu Gershom emphasizes the Mishnah's economy of expression: the Tanna never states a tautology merely to illustrate a large number unless a distinct “chiddush” (novelty) is concealed in the wording."
+       "ref": "Rabbeinu Gershom on Temurah 29a:18",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29a.18",
+       "text": "Rabbeinu Gershom explains that Tannaitic Baraisos occasionally compress sequential clauses into elliptical shorthand, forcing the Amoraim to expose the literal absurdity first before restoring the intended text."
       }
      ]
     }
@@ -24307,24 +24009,6 @@
        "ref": "Rashi on Temurah 29a:17",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.29a.17",
        "text": "Rashi explains the resolution: she stipulated a fee of only one lamb (“d'shaklah agra chada”), yet the client gave her a hundred (“v'yahiv lah me'ah”). One might have assumed that only the contracted lamb is “esnan” and the extra ninety-nine are mere gifts (“matanah b'alma”); the Mishnah teaches that all hundred are forbidden because they all arrived by force of the hire (“mi'ko'ach esnan ka'asu”)."
-      }
-     ]
-    }
-   ]
-  },
-  "29a:18": {
-   "gemara_ref": "Temurah 29a:18",
-   "gemara_url": "https://www.sefaria.org/Temurah.29a.18",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 29a:18",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29a.18",
-       "text": "Rabbeinu Gershom explains that Tannaitic Baraisos occasionally compress sequential clauses into elliptical shorthand, forcing the Amoraim to expose the literal absurdity first before restoring the intended text."
       }
      ]
     }
@@ -24379,24 +24063,6 @@
        "ref": "Rashi on Temurah 29b:3",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.29b.3",
        "text": "Rashi explains the conditional stipulation (“tenai”): the client told her, 'Let it not be acquired by you until “bi'ah”, “v'i mitztarich lach niknei lach me'achshav”—but if you need it earlier, let it be acquired by you from now.' Thus, when she chooses to offer it before “bi'ah”, ownership activates retroactively from the moment of delivery, satisfying “b'reshuso” while keeping it free of “esnan”."
-      }
-     ]
-    }
-   ]
-  },
-  "29b:4": {
-   "gemara_ref": "Temurah 29b:4",
-   "gemara_url": "https://www.sefaria.org/Temurah.29b.4",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 29b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29b.4",
-       "text": "Rabbeinu Gershom points out the stark difference between the two cases: after “hakravah”, the lamb no longer exists at “bi'ah”, whereas after mere “hekdesh”, the animal is still standing alive when “bi'ah” occurs."
       }
      ]
     }
@@ -24462,12 +24128,6 @@
        "ref": "Rashi on Temurah 29b:8",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.29b.8",
        "text": "Rashi explains Rav Chanan bar Rav Chisda's reconciliation: the Baraisa forbidding payment even twelve months later speaks of “b'taleh zeh” ('cohabit with me for “this specific” lamb'), fixing “esnan” onto that particular animal immediately. The Baraisa permitting payment afterward speaks of “b'taleh stam” ('for “a” lamb,' unspecified), where the lamb later delivered is treated as fulfilling a debt/gift rather than “esnan”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 29b:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29b.8",
-       "text": "Rabbeinu Gershom observes that when he says “b'taleh stam”, no specific animal is designated at the moment of “bi'ah”; thus the later delivery merely discharges a monetary obligation (“per'on chov”)."
       }
      ]
     },
@@ -24497,6 +24157,18 @@
        "ref": "Tosafot on Temurah 29b:9:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.29b.9.1",
        "text": "Tosafos notes the Gemara's sharp objection: even when he says 'this lamb,' it lacks physical pulling (“meshichah”) to transfer ownership! The Gemara gives two answers: either it speaks of a “zonah goyah” (non-Jewish harlot), who does not acquire via “meshichah”, or even a Jewish harlot when the lamb is already standing in her courtyard (“kinyan chatzer”)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 29b:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29b.8",
+       "text": "Rabbeinu Gershom observes that when he says “b'taleh stam”, no specific animal is designated at the moment of “bi'ah”; thus the later delivery merely discharges a monetary obligation (“per'on chov”)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 29b:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29b.10",
+       "text": "Rabbeinu Gershom explains the Greek loanword “apotiki” (literally 'po tehei ka'ei'—'on this you shall stand for collection'), noting that it bridges the gap between immediate designation and delayed delivery."
       }
      ]
     }
@@ -24515,12 +24187,6 @@
        "ref": "Rashi on Temurah 29b:10",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.29b.10",
        "text": "Rashi explains the refinement of the “chatzer” case: if the lamb was already standing in her courtyard and she acquired it outright, then he already gave it to her from the start (“ha yahveis nihalah me'ikara”). Rather, he designated it as an “apotiki” (security pledge): 'If I pay you coins by day X, fine; if not, the lamb is yours as your “esnan”.'"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 29b:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29b.10",
-       "text": "Rabbeinu Gershom explains the Greek loanword “apotiki” (literally 'po tehei ka'ei'—'on this you shall stand for collection'), noting that it bridges the gap between immediate designation and delayed delivery."
       }
      ]
     }
@@ -24604,12 +24270,6 @@
        "ref": "Rashi on Temurah 29b:15",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.29b.15",
        "text": "Rashi explains the Baraisa of Rebbi (Yehudah HaNasi) that supports Rav: only forbidden relations that come to him through transgression generate “esnan”—explicitly excluding three items: (1) payment to one's wife in “niddah”, (2) “sechar hafka'asah” (payment solely to compensate her for idle time away from her regular work), and (3) what she gave him as his hire."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 29b:15",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29b.15",
-       "text": "Rabbeinu Gershom clarifies “sechar hafka'asah”: she is paid for her lost wages as a laborer or weaver (“d'batlah mi'melachtah”), separating economic opportunity cost from “esnan zonah”."
       }
      ]
     }
@@ -24628,6 +24288,12 @@
        "ref": "Rashi on Temurah 29b:16",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.29b.16",
        "text": "Rashi explains the standard rabbinic formula “af al pi she'ein re'ayah la'davar, zecher la'davar”: because “Divrei Nevi'im” (Ezekiel) cannot furnish a binding “halachic” proof for a Torah law, Rebbi cites Yechezkel 16:34 ('and in your giving hire, when hire is not given to you, you have become the opposite') purely as a homiletical reminder that a woman paying a man is the opposite of standard “esnan”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 29b:15",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29b.15",
+       "text": "Rabbeinu Gershom clarifies “sechar hafka'asah”: she is paid for her lost wages as a laborer or weaver (“d'batlah mi'melachtah”), separating economic opportunity cost from “esnan zonah”."
       }
      ]
     }
@@ -24675,24 +24341,6 @@
        "ref": "Minchas Chinuch 266",
        "url": "https://www.sefaria.org/Minchat_Chinukh.266",
        "text": "The Minchas Chinuch points out the parallel in “kehunah” disqualifications: “chillul” (profanation of priestly lineage) can conceptually occur only where a child inherits the father's priestly line."
-      }
-     ]
-    }
-   ]
-  },
-  "29b:20": {
-   "gemara_ref": "Temurah 29b:20",
-   "gemara_url": "https://www.sefaria.org/Temurah.29b.20",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 29b:20",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29b.20",
-       "text": "Rabbeinu Gershom lays out Abaye's crisp 2×2 matrix: non-Jewish “zonah” = forbidden “esnan”, no “malkos” for “zonah”; Jewish “zonah” = permitted “esnan”, “malkos” for “zonah”."
       }
      ]
     }
@@ -24746,6 +24394,12 @@
        "ref": "Tosafot on Temurah 29b:22:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.29b.22.1",
        "text": "Tosafos examines the Baraisa that seems to refute Abaye (“t'yuvta d'Abaye”): 'Both a non-Jewish harlot and a Jewish harlot—her hire is forbidden.' Abaye deflects it by attributing the Baraisa to R' Akiva, who holds that “kiddushin” does “not” take effect even in “chayavei lavin” (negative-commandment unions, “Yevamos” 49a)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 29b:20",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29b.20",
+       "text": "Rabbeinu Gershom lays out Abaye's crisp 2×2 matrix: non-Jewish “zonah” = forbidden “esnan”, no “malkos” for “zonah”; Jewish “zonah” = permitted “esnan”, “malkos” for “zonah”."
       }
      ]
     }
@@ -24782,6 +24436,12 @@
        "ref": "Rashi on Temurah 30a:1",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.30a.1",
        "text": "Rashi explains that according to Rabbi Elazar (Yevamos 61b), any act of “be'ilas zenus”—even between an unmarried man (“panuy”) and an unmarried woman (“penuyah”) without intent for marriage (“ishus”)—renders her a halachic “zonah”. Consequently, any payment she receives is disqualified as “esnan zonah”, whereas Abaye rules like the Rabbanan who restrict “zonah” to forbidden unions."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 30a:2",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30a.2",
+       "text": "Rabbeinu Gershom underscores the exegetical force of “binyan av”: without explicitly naming “almanah”, one could argue that Scripture's paradigmatic “zonah” excludes specialized priestly prohibitions."
       }
      ]
     },
@@ -24817,12 +24477,6 @@
        "ref": "Rashi on Temurah 30a:2",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.30a.2",
        "text": "Rashi presents two explanations of why “almanah l'Kohen Gadol” had to be taught. First, had the baraisa cited only a “penuyah”, one might have thought “penuyah” is a “binyan av” teaching that “esnan” applies “only” where there is no Torah prohibition, excluding forbidden unions like a widow to a Kohen Gadol. In a “lishna acharina”, Rashi attributes the baraisa to Rabbi Akiva, who holds “ein kiddushin tofsin b'chayavei lavin”, treating them like “arayos”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 30a:2",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30a.2",
-       "text": "Rabbeinu Gershom underscores the exegetical force of “binyan av”: without explicitly naming “almanah”, one could argue that Scripture's paradigmatic “zonah” excludes specialized priestly prohibitions."
       }
      ]
     },
@@ -24858,6 +24512,12 @@
        "ref": "Rabbeinu Gershom on Temurah 30a:8",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30a.8",
        "text": "Rabbeinu Gershom glosses Rav Huna's interpretation similarly: the speaker refrains from saying explicitly 'she shall lodge with me,' substituting 'my slave' out of verbal modesty (“lishna ma'alya”), while the underlying act is an illicit union with a Jew."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 30a:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30a.9",
+       "text": "Rabbeinu Gershom explains that Rabbi Yehuda HaNasi cannot hold that a Jewish owner cohabiting with a “shifchah” avoids “esnan”; thus Shmuel bar Rav Yitzchak shifts the case from euphemism to a literal “eved ivri”."
       }
      ]
     },
@@ -24869,24 +24529,6 @@
        "ref": "Chok Nasan on Temurah 30a:3",
        "url": "https://www.sefaria.org/Temurah.30a.3",
        "text": "Chok Nasan notes the Talmudic parallel to euphemistic speech (“lishna ma'alya”) elsewhere in Shas (e.g., Pesachim 3a), pointing out how the Mishnah preserves refined diction even when formulating a hypothetical case of “esnan zonah”."
-      }
-     ]
-    }
-   ]
-  },
-  "30a:4": {
-   "gemara_ref": "Temurah 30a:4",
-   "gemara_url": "https://www.sefaria.org/Temurah.30a.4",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 30a:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30a.9",
-       "text": "Rabbeinu Gershom explains that Rabbi Yehuda HaNasi cannot hold that a Jewish owner cohabiting with a “shifchah” avoids “esnan”; thus Shmuel bar Rav Yitzchak shifts the case from euphemism to a literal “eved ivri”."
       }
      ]
     }
@@ -25371,6 +25013,12 @@
        "ref": "Rabbeinu Gershom on Temurah 30b:8",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30b.8",
        "text": "Rabbeinu Gershom explains the “ika d'amri” succinctly: the fetus benefits from and shares in the mother's state, rendering it likewise forbidden."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 30b:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30b.9",
+       "text": "Rabbeinu Gershom echoes Rashi: satisfaction with the animal's swollen appearance (“nifcheih”) draws the internal waste into the prohibition of “avodah zarah”."
       }
      ]
     }
@@ -25408,12 +25056,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 30b:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30b.9",
-       "text": "Rabbeinu Gershom echoes Rashi: satisfaction with the animal's swollen appearance (“nifcheih”) draws the internal waste into the prohibition of “avodah zarah”."
-      },
       {
        "author": "Rabbeinu Gershom",
        "ref": "Rabbeinu Gershom on Temurah 30b:11",
@@ -28569,6 +28211,12 @@
        "ref": "Rabbeinu Gershom on Temurah 33b:3",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.3",
        "text": "Rabbeinu Gershom highlights how this Baraita proves that “b'she'avar u'shchatan” is a genuine, recognized Tannaitic case: Rabbi Meir applies the requirement of “v'he'emid v'he'erich” strictly, forbidding redemption even when the meat is kosher for humans."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 33b:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.5",
+       "text": "Rabbeinu Gershom elaborates on the practical mechanism: the Temple treasurer (“gizbar”) sells the unblemished animal to a buyer who dedicates it as an altar offering, while the purchase money funds Temple repairs. Because the animal cannot be redeemed for ordinary “chullin” use, if it dies first it must be buried."
       }
      ]
     }
@@ -28603,17 +28251,6 @@
    "gemara_url": "https://www.sefaria.org/Temurah.33b.5",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 33b:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.5",
-       "text": "Rabbeinu Gershom elaborates on the practical mechanism: the Temple treasurer (“gizbar”) sells the unblemished animal to a buyer who dedicates it as an altar offering, while the purchase money funds Temple repairs. Because the animal cannot be redeemed for ordinary “chullin” use, if it dies first it must be buried."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -28651,12 +28288,6 @@
        "ref": "Rashi on Temurah 33b:6",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.33b.6",
        "text": "Rashi explains Rav Pappa's (or Rava's) question to Abaye: according to Rabbi Yochanan, who established the Baraita on 33a as dealing with an animal blemished from the outset (“ba'al mum me'ikaro”), everyone agrees that an originally blemished animal is excluded from “ha'amadah v'ha'arachah”. Rav Pappa asks: “v'la?!”—is it truly true that “no” Tanna includes it?"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 33b:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.6",
-       "text": "Rabbeinu Gershom notes the uncertainty in the Gemara's transmission—whether the questioner was Rav Pappa or Rava—a classic Babylonian editing marker indicating that the “sugya” circulated in both academies."
       }
      ]
     }
@@ -28724,12 +28355,6 @@
        "text": "Rashi explains Rav Yehudah's citation of Rav: 'This Mishnah [in “Bekhorot” 14a] reflects the words of Rabbi Shimon,' who holds in our Mishnah that “kodshei mizbe'ach” were included in “ha'amadah v'ha'arachah”, while “kodshei bedek habayis” were excluded—as taught in “Temurah” 32a: 'Rabbi Shimon says: items consecrated for Temple upkeep, if they died, may be redeemed.'"
       },
       {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 33b:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.9",
-       "text": "Rabbeinu Gershom notes that Rav links “Bekhorot” 14a directly to Rabbi Shimon's framework in “Temurah”, setting up the dramatic clash in the very next line where Rav quotes 'the Sages' as disagreeing on originally blemished animals."
-      },
-      {
        "author": "Rambam",
        "ref": "Commentary on the Mishnah, Bekhorot 2:2",
        "url": "https://www.sefaria.org/Rambam_on_Mishnah_Bekhorot.2.2",
@@ -28752,12 +28377,6 @@
        "ref": "Rashi on Temurah 33b:11",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.33b.11",
        "text": "Rashi explains Abaye's resolution: 'Who are “the Sages” mentioned by Rav? “Tanna d'bei Levi”—the Tanna of the school of Levi!' They are not the Sages of our Mishnah. Rav Pappa promptly objects: if the Sages of our Mishnah agree with Rabbi Shimon that originally blemished animals are redeemed, Rav should have said “zo divrei Rabbi Shimon u'machlukto” ('this is the view of Rabbi Shimon and his disputants'), not “zo divrei Rabbi Shimon” alone!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 33b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.11",
-       "text": "Rabbeinu Gershom highlights the precision of Rav Pappa's follow-up: Talmudic style demands mentioning both disputing camps whenever a Mishnah's ruling reflects their consensus."
       }
      ]
     }
@@ -28773,9 +28392,9 @@
      "entries": [
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 33b:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.12",
-       "text": "Rabbeinu Gershom clarifies that according to Reish Lakish, the Sages exempt “all” altar offerings—whether blemished from the outset or blemished after consecration—from burial upon death."
+       "ref": "Rabbeinu Gershom on Temurah 33b:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.9",
+       "text": "Rabbeinu Gershom notes that Rav links “Bekhorot” 14a directly to Rabbi Shimon's framework in “Temurah”, setting up the dramatic clash in the very next line where Rav quotes 'the Sages' as disagreeing on originally blemished animals."
       }
      ]
     },
@@ -28823,6 +28442,12 @@
        "ref": "Rashi on Temurah 33b:15",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.33b.15",
        "text": "Rashi introduces the final Mishnah of Mesechta Temurah, “Eileh Hen HaNikbarim” ('And these are the items that must be buried'): miscarried fetuses of consecrated animals (“kodashim she'hipilu”) and miscarried placentas (“shilya”), which have no living form to offer; “shor haniskal” (an ox sentenced to stoning for killing a person); “eglah arufah” (the decapitated calf); the slaughtered bird of a “metzora”'s purification (“tziporei metzora”); and the shaved hair of a “nazir” who became impure (“se'ar nazir”)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 33b:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.11",
+       "text": "Rabbeinu Gershom highlights the precision of Rav Pappa's follow-up: Talmudic style demands mentioning both disputing camps whenever a Mishnah's ruling reflects their consensus."
       }
      ]
     }
@@ -28841,6 +28466,12 @@
        "ref": "Rashi on Temurah 33b:16",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.33b.16",
        "text": "Rashi explains the final items in the list of “hanikbarim”: an unredeemed firstborn donkey (“peter chamor”) that died or was decapitated; a forbidden mixture of meat cooked in milk (“basar b'chalav”); and non-sacred animals slaughtered inside the Temple Courtyard (“chullin she'nishchetu ba'azarah”). Rabbi Shimon disagrees on the last item, ruling that “chullin”—and even a wild beast (“chayah”)—slaughtered in the Courtyard must be burned like disqualified sacrifices."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 33b:12",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.12",
+       "text": "Rabbeinu Gershom clarifies that according to Reish Lakish, the Sages exempt “all” altar offerings—whether blemished from the outset or blemished after consecration—from burial upon death."
       }
      ]
     },
@@ -28929,12 +28560,6 @@
        "ref": "Rashi on Temurah 34a:2",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.34a.2",
        "text": "Rashi explains the Mishnah's closing universal principle: “kol hanikbarim lo yisrafu, v'chol hanisrafim lo yikaveru”—one may not interchange burial and burning. Items meant for burning may not be buried lest someone dig them up and consume them. And although Rabbi Yehudah considers burning an optional stringency for items meant for burial, the Sages reject changing the prescribed method—because, as the Gemara will explain on 34a:13, the ashes of buried items remain forbidden!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 34a:2",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.2",
-       "text": "Rabbeinu Gershom underscores the Sages' crisp rejoinder: “eino mutar l'shanos”—even pious stringency (“l'hachmir al atzmo”) cannot override the formal halachic boundary separating burial from burning."
       }
      ]
     }
@@ -28959,24 +28584,6 @@
        "ref": "Commentary on the Mishnah, Orlah 3:3",
        "url": "https://www.sefaria.org/Rambam_on_Mishnah_Orlah.3.3",
        "text": "Rambam defines the measurement “melo hasit” (a full “sit”) and confirms that the entire textile is disqualified because the forbidden fiber is woven into its structural fabric."
-      }
-     ]
-    }
-   ]
-  },
-  "34a:4": {
-   "gemara_ref": "Temurah 34a:4",
-   "gemara_url": "https://www.sefaria.org/Temurah.34a.4",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 34a:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.4",
-       "text": "Rabbeinu Gershom notes that because a pure “nazir”'s hair is “mitzvah”-bound to fire, weaving it into a sackcloth naturally mandates burning the entire sackcloth."
       }
      ]
     }
@@ -29013,12 +28620,6 @@
        "ref": "Rashi on Temurah 34a:6",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.34a.6",
        "text": "Rashi explains the parallel Amoraic report from Eretz Yisrael: Rabbi Yosei bar Rabbi Chanina echoes Rav Sheshes (“kan b'sak, kan b'se'ar”), while Rabbi Elazar echoes Rav Nachman (“kan b'nazir tahor, kan b'nazir tamei”). As Rashi notes, Rabbi Elazar will rely on the Gemara's later answer attributing “Orlah” 3:3 to Rabbi Yehudah to resolve the remaining “peter chamor” difficulty."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 34a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.6",
-       "text": "Rabbeinu Gershom notes the classic pattern “itmar nami”—confirming that the Babylonian debate between Rav Nachman and Rav Sheshes independently mirrored the Eretz Yisrael debate between Rabbi Elazar and Rabbi Yosei bar Rabbi Chanina."
       }
      ]
     }
@@ -29037,6 +28638,12 @@
        "ref": "Rashi on Temurah 34a:7",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.34a.7",
        "text": "Rashi explains the Gemara's challenge to “Orlah” 3:3: “livtel sak b'ruba!”—why doesn't a single “sit”-width of forbidden hair become nullified in the overwhelming majority of permitted sackcloth threads (“bitul b'rov”)? Rav Pappa answers: “b'tzippurta”—the forbidden hair was woven into a decorative bird shape that beautifies the entire sack and prevents nullification. The Gemara immediately pushes back: “tzippurta? lishalufinhu!”—if it is a distinct bird pattern, simply pull out those threads and save the sack!"
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 34a:2",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.2",
+       "text": "Rabbeinu Gershom underscores the Sages' crisp rejoinder: “eino mutar l'shanos”—even pious stringency (“l'hachmir al atzmo”) cannot override the formal halachic boundary separating burial from burning."
       }
      ]
     },
@@ -29069,9 +28676,9 @@
       },
       {
        "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 34a:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.8",
-       "text": "Rabbeinu Gershom underscores the common-sense halachic principle embedded in the protest: stringency (“chumrah”) applies only where destruction is unavoidable, never where simple removal preserves permitted property (“ba'al tashchis”)."
+       "ref": "Rabbeinu Gershom on Temurah 34a:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.4",
+       "text": "Rabbeinu Gershom notes that because a pure “nazir”'s hair is “mitzvah”-bound to fire, weaving it into a sackcloth naturally mandates burning the entire sackcloth."
       }
      ]
     }
@@ -29090,12 +28697,6 @@
        "ref": "Tosafot on Temurah 34a:9:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.34a.9.1",
        "text": "Tosafos praises how this clarification wraps up “all” three layers of the “Orlah”–“Temurah” contradiction: (1) pure vs. impure “nazir”; (2) woven sackcloth vs. loose hair; and (3) Rabbi Yehudah's optional stringency of burning when extraction is impossible."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 34a:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.9",
-       "text": "Rabbeinu Gershom confirms that “im efshar l'shalufinhu mutav” is agreed upon universally—no Tanna requires burning a whole garment when removing the forbidden motif rescues it."
       }
      ]
     }
@@ -29119,24 +28720,6 @@
     }
    ]
   },
-  "34a:11": {
-   "gemara_ref": "Temurah 34a:11",
-   "gemara_url": "https://www.sefaria.org/Temurah.34a.11",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 34a:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.11",
-       "text": "Rabbeinu Gershom notes that 'burial' of liquids simply means pouring them out so they soak irretrievably into the soil—preventing any possible consumption or benefit."
-      }
-     ]
-    }
-   ]
-  },
   "34a:12": {
    "gemara_ref": "Temurah 34a:12",
    "gemara_url": "https://www.sefaria.org/Temurah.34a.12",
@@ -29150,6 +28733,30 @@
        "ref": "Mishneh Torah, Hil. Pesulei HaMukdashin 19:10",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrifices_Rendered_Unfit.19.10",
        "text": "Rambam cites the Baraita's detail while ruling against Rabbi Yehudah in favor of the Tanna Kamma, who requires burning the doubtful bird “chatas” just like other disqualified offerings."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 34a:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.6",
+       "text": "Rabbeinu Gershom notes the classic pattern “itmar nami”—confirming that the Babylonian debate between Rav Nachman and Rav Sheshes independently mirrored the Eretz Yisrael debate between Rabbi Elazar and Rabbi Yosei bar Rabbi Chanina."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 34a:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.8",
+       "text": "Rabbeinu Gershom underscores the common-sense halachic principle embedded in the protest: stringency (“chumrah”) applies only where destruction is unavoidable, never where simple removal preserves permitted property (“ba'al tashchis”)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 34a:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.9",
+       "text": "Rabbeinu Gershom confirms that “im efshar l'shalufinhu mutav” is agreed upon universally—no Tanna requires burning a whole garment when removing the forbidden motif rescues it."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 34a:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.11",
+       "text": "Rabbeinu Gershom notes that 'burial' of liquids simply means pouring them out so they soak irretrievably into the soil—preventing any possible consumption or benefit."
       }
      ]
     }
@@ -29203,6 +28810,12 @@
        "ref": "Rashi on Temurah 34a:14",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.34a.14",
        "text": "Rashi explains the Gemara's challenge to “nikbarim efran asur”: a Baraita (“Niddah” 54b) teaches that “dam haniddah” (menstrual blood) and “b'sar hameis” (corpse flesh) that dried and crumbled into dust are “tehorin” (ritually pure). Doesn't that mean they are also permitted for benefit? The Gemara rejects the inference: “lo, tehorin v'asurin”—they lose their capacity to transmit ritual impurity (“tumah”), yet remain forbidden for benefit!"
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 34a:17",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.17",
+       "text": "Rabbeinu Gershom clarifies that the Tanna's stylistic separation underscores an ontological asymmetry: idolatry can be stripped of its status by human repudiation (“bitul”), whereas true sanctity (“hekdesh”) can exit only through valid redemption or authorized destruction."
       }
      ]
     }
@@ -29256,24 +28869,6 @@
        "ref": "Rashi on Temurah 34a:16",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.34a.16",
        "text": "Rashi explains the shift to the “second” half of the rule (“nisrafim efran mutar”): are the ashes of burned consecrated items (“hekdesh”) truly permitted? A Baraita teaches that all burned prohibitions yield permitted ashes (usable for laundering garments), “except” for the ash of an idolatrous tree (“efer asheirah”), and “efer hekdesh”—the ash of consecrated property—is forbidden forever (“l'olam asur”)!"
-      }
-     ]
-    }
-   ]
-  },
-  "34a:17": {
-   "gemara_ref": "Temurah 34a:17",
-   "gemara_url": "https://www.sefaria.org/Temurah.34a.17",
-   "is_aggadata": false,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Temurah 34a:17",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.34a.17",
-       "text": "Rabbeinu Gershom clarifies that the Tanna's stylistic separation underscores an ontological asymmetry: idolatry can be stripped of its status by human repudiation (“bitul”), whereas true sanctity (“hekdesh”) can exit only through valid redemption or authorized destruction."
       }
      ]
     }
@@ -29343,6 +28938,91 @@
      ]
     }
    ]
+  },
+  "5a:4": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 5a:2",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.5a.2",
+       "text": "Rabbeinu Gershom emphasizes that “kol yamav” functions as a permanent remedial clause attached to “lo yuchal l'shalchah”: as long as the husband fulfills the obligation to take her back, he neutralizes liability for “malkos”."
+      }
+     ]
+    }
+   ],
+   "gemara_ref": "Temurah 5a:4",
+   "gemara_url": "https://www.sefaria.org/Temurah.5a.4"
+  },
+  "23a:10": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 23a:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.23a.9",
+       "text": "Rabbeinu Gershom points out that since the “baraisa” is anonymous (“stam”), it can readily be attributed solely to the “Rabbanan”, leaving Rav Huna's portrait of Rebbi intact."
+      }
+     ]
+    }
+   ],
+   "gemara_ref": "Temurah 23a:10",
+   "gemara_url": "https://www.sefaria.org/Temurah.23a.10"
+  },
+  "24a:5": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 24a:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.24a.7",
+       "text": "Rabbeinu Gershom notes that Rabbi Elazar bar Rabbi Shimon and Rebbi were contemporaries and colleagues who often shared similar frameworks, making the initial assumption “d'R' Elazar bar R' Shimon k'Rebbi s'vira lei” entirely natural."
+      }
+     ]
+    }
+   ],
+   "gemara_ref": "Temurah 24a:5",
+   "gemara_url": "https://www.sefaria.org/Temurah.24a.5"
+  },
+  "29b:2": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 29b:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.29b.4",
+       "text": "Rabbeinu Gershom points out the stark difference between the two cases: after “hakravah”, the lamb no longer exists at “bi'ah”, whereas after mere “hekdesh”, the animal is still standing alive when “bi'ah” occurs."
+      }
+     ]
+    }
+   ],
+   "gemara_ref": "Temurah 29b:2",
+   "gemara_url": "https://www.sefaria.org/Temurah.29b.2"
+  },
+  "33b:10": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 33b:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.33b.6",
+       "text": "Rabbeinu Gershom notes the uncertainty in the Gemara's transmission—whether the questioner was Rav Pappa or Rava—a classic Babylonian editing marker indicating that the “sugya” circulated in both academies."
+      }
+     ]
+    }
+   ],
+   "gemara_ref": "Temurah 33b:10",
+   "gemara_url": "https://www.sefaria.org/Temurah.33b.10"
   }
  }
 }

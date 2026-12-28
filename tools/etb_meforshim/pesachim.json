@@ -1486,12 +1486,6 @@
        "ref": "Ein Yaakov (Glick Edition), Pesakhim 1:1",
        "url": "https://www.sefaria.org/Ein_Yaakov_(Glick_Edition),_Pesakhim_1:1",
        "text": "Preserving this trio as a centerpiece of Talmudic ethics, Ein Yaakov underscores that Chazal reject any double standard separating sacred study from daily speech: “kedushas hadibur” governs the marketplace just as much as the “beis midrash”."
-      },
-      {
-       "author": "Maharsha (Chidushei Aggados)",
-       "ref": "Chidushei Agadot on Pesachim 3a:3",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_3a:3",
-       "text": "The Maharsha appreciates the nuance: “leshon nekiyah” never requires distorting factual reality. Where riding astride is the genuinely normal, safe posture on a towering camel, Scripture speaks plainly and accurately."
       }
      ]
     },
@@ -1521,6 +1515,12 @@
        "ref": "Rashi on Pesachim 3a:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_3a:14:1",
        "text": "Rashi explains the Gemara's reality-check against its own claim: didn't the Torah say Rivkah and her maidens “rode” (“vatirkavnah”) on camels (Bereishis 24:61), and Moshe “mounted” (“vayarkivem”) his wife and sons on a donkey (Shemos 4:20)? For tall camels, riding astride is required out of fear of falling (“bi'asusa d'gamalim”)."
+      },
+      {
+       "author": "Maharsha (Chidushei Aggados)",
+       "ref": "Chidushei Agadot on Pesachim 3a:3",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_3a:3",
+       "text": "The Maharsha appreciates the nuance: “leshon nekiyah” never requires distorting factual reality. Where riding astride is the genuinely normal, safe posture on a towering camel, Scripture speaks plainly and accurately."
       }
      ]
     },
@@ -1813,12 +1813,6 @@
        "ref": "Rashi on Pesachim 3b:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_3b:9:1",
        "text": "Rashi lays out both brilliant resolutions: first, emend “shemetz pesul” (trace of lineage taint) to “shachatz pesul” (arrogant haughtiness)—no lineage probe occurred at all, only a diagnosis of his pride! Second, “ibais eima”, he forfeited the normal protection against investigation because his own coarse words raised suspicion against himself (“ra'o b'nafshihi”)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 3b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_3b:2",
-       "text": "The Meiri highlights the ethical power of “shachatz pesul”: contemptuous speech toward sacred portions springs from arrogance (“ga'avah”), which corrodes a person's standing from within."
       }
      ]
     },
@@ -6005,6 +5999,12 @@
        "ref": "Meiri on Pesachim 6b:1",
        "url": "https://www.sefaria.org/Meiri_on_Pesachim_6b:1",
        "text": "The Meiri explains that bitul chametz bridges physical effort and mental renunciation: even after a diligent search by candlelight, human imperfection leaves room for overlooked chametz, so bitul strips it of halachic ownership before the prohibition takes effect."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 6b:2",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_6b:2",
+       "text": "The Meiri connects the field analogy directly to a house locked on Erev Pesach: if an owner secures his home to protect ordinary valuables, does that incidental protection turn overlooked crumbs inside the house into 'guarded' chametz that still requires explicit bitul?"
       }
      ]
     },
@@ -6034,12 +6034,6 @@
        "ref": "Rashi on Pesachim 6b:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_6b:13:1",
        "text": "Rashi introduces the agricultural analogy brought to test whether incidental guarding confers significance: leftover figs or grapes (sofei te'einim v'sofei anavim) remaining in a field locked to guard other produce. Does the mere fact that they sit inside a locked boundary make them legally valued by the owner?"
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 6b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_6b:2",
-       "text": "The Meiri connects the field analogy directly to a house locked on Erev Pesach: if an owner secures his home to protect ordinary valuables, does that incidental protection turn overlooked crumbs inside the house into 'guarded' chametz that still requires explicit bitul?"
       },
       {
        "author": "Rambam",
@@ -6791,6 +6785,12 @@
        "ref": "Chidushei Halachot on Pesachim 7a:1",
        "url": "https://www.sefaria.org/Chidushei_Halachot_on_Pesachim_7a:1",
        "text": "The Maharsha explains how each Amora eliminates a different reason to follow the last deposit—memory failure (Rav Nachman bar Yitzchak), spatial separation (Rav Zevid), and physical concealment in a hollow (Rav Pappa)."
+      },
+      {
+       "author": "Penei Yehoshua",
+       "ref": "Penei Yehoshua on Pesachim 7a:8",
+       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Pesachim_7a:8",
+       "text": "The Penei Yehoshua notes that the core principle emerges unscathed: basar basra remains valid wherever the latest act truly governs the space, and rov steps in only when that latest link cannot be established."
       }
      ]
     }
@@ -6827,17 +6827,6 @@
        "ref": "Ritva on Pesachim 7a:5",
        "url": "https://www.sefaria.org/Ritva_on_Pesachim_7a:5",
        "text": "The Ritva analyzes why bedikas chametz merits a blessing 'al bi'ur chametz' even though the physical burning happens the next morning: the search itself initiates the single continuous mitzvah of removing chametz from the home."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Penei Yehoshua",
-       "ref": "Penei Yehoshua on Pesachim 7a:8",
-       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Pesachim_7a:8",
-       "text": "The Penei Yehoshua notes that the core principle emerges unscathed: basar basra remains valid wherever the latest act truly governs the space, and rov steps in only when that latest link cannot be established."
       }
      ]
     }
@@ -7110,12 +7099,6 @@
        "ref": "Rif Pesachim 4a:1",
        "url": "https://www.sefaria.org/Rif_Pesachim_4a:1",
        "text": "The Rif highlights over l'asiyasan as one of the most far-reaching practical laws in Hilchos Berachos: one must not begin the mitzvah and then bless afterward, lest the opportunity for the blessing be forfeited."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 7b:12",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_7b:12",
-       "text": "The Meiri observes that the three verses span Torah, Nevi'im, and leadership imagery—runner, patriarch, and king—illustrating that in every register of classical Hebrew, 'over' signifies being out in front."
       }
      ]
     },
@@ -7145,6 +7128,12 @@
        "ref": "Rashi on Pesachim 7b:10:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_7b:10:1",
        "text": "Rashi explains how the Gemara proves from three Tanakh verses that the Hebrew root 'over' means 'ahead / before' rather than 'after': Achimaatz running ahead of the Cushite (II Shmuel 18:23), Yaakov passing ahead of his family (Bereishis 33:3), and Micah's prophecy of the king passing before them (Michah 2:13)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 7b:12",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_7b:12",
+       "text": "The Meiri observes that the three verses span Torah, Nevi'im, and leadership imagery—runner, patriarch, and king—illustrating that in every register of classical Hebrew, 'over' signifies being out in front."
       }
      ]
     },
@@ -8493,6 +8482,17 @@
    "is_aggadata": true,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 8b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_8b:1",
+       "text": "The Meiri observes that the examples—a defenseless cow in an open field and a small hen near a chuldah—dramatically illustrate how complete Divine providence wraps around the household of someone leaving everything behind to fulfill a mitzvah."
+      }
+     ]
+    },
+    {
      "cat": "Mussar & Machshavah",
      "entries": [
       {
@@ -8535,12 +8535,6 @@
        "ref": "Tosafot on Pesachim 8b:7:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_8b:7:1",
        "text": "Tosafos clarifies how Isi ben Yehudah stretches 'no man shall covet' to include animals and pests: once the Torah promises that your unattended property will remain wholly intact during the pilgrimage, that assurance naturally encompasses every source of loss."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 8b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_8b:1",
-       "text": "The Meiri observes that the examples—a defenseless cow in an open field and a small hen near a chuldah—dramatically illustrate how complete Divine providence wraps around the household of someone leaving everything behind to fulfill a mitzvah."
       }
      ]
     },
@@ -9746,6 +9740,12 @@
        "ref": "Tosafot on Pesachim 9b:10:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_9b:10:1",
        "text": "Tosafos clarifies why the mouse dragging directly from the pile activates the rule of 'kol kavu'a k'mechtzeh al mechtzeh dami'—any doubt anchored at a fixed location is legally treated as an even 50/50 chance regardless of the 9-to-1 majority."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 9b:3",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_9b:3",
+       "text": "The Meiri explains that kavu'a applies specifically when the forbidden item is unmistakably present and recognizable in its fixed place—not when it is blended invisibly into a mixture."
       }
      ]
     },
@@ -9775,12 +9775,6 @@
        "ref": "Rashi on Pesachim 9b:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_9b:11:1",
        "text": "Rashi cites the source Mishnah (originally from the laws of kashrus): nine butcher shops sell kosher slaughtered meat and one sells non-kosher neveilah. If a shopper buys from one shop and forgets which one, the meat is forbidden because the doubt arose “at its fixed place” (kavu'a), triggering the biblical rule 'kol kavu'a k'mechtzeh al mechtzeh dami.'"
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 9b:3",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_9b:3",
-       "text": "The Meiri explains that kavu'a applies specifically when the forbidden item is unmistakably present and recognizable in its fixed place—not when it is blended invisibly into a mixture."
       },
       {
        "author": "Rambam",
@@ -11724,12 +11718,6 @@
        "ref": "Rashi on Pesachim 11a:2:2",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_11a:2:2",
        "text": "Rashi explains the Gemara's answer that each subsequent stage also carried a deliberate “shinui”: workers ground with a small hand mill (“rechayim shel yad”) instead of a commercial stone, and sifted awkwardly over the “back” of a sieve (“al gabei nafah”)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 11a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_11a:1",
-       "text": "Meiri notes the cumulative discipline required to sustain a “heker” across an entire supply chain—if even one step reverts to comfortable routine, the protective reminder evaporates."
       }
      ]
     },
@@ -11765,12 +11753,6 @@
        "ref": "Tosafot on Pesachim 11a:3:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_11a:3:1",
        "text": "Tosafot notes that “lo godshin” (not stacking) still leaves the actual harvesting done with a sickle in the ordinary way—so Rava's hand-plucking reminder cannot explain how Rabbi Yehudah permits it without a “gezeirah shema yochal”!"
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 11a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_11a:1",
-       "text": "Meiri observes how this line breaks the “shinui” defense open, forcing the Gemara to uncover a deeper psychological distinction between “chadash” and “chametz”."
       }
      ]
     },
@@ -14578,12 +14560,6 @@
        "ref": "Rif Pesachim 5a:5",
        "url": "https://www.sefaria.org/Rif_Pesachim_5a:5",
        "text": "The Rif records this Baraisa as a cornerstone of the practical “halachah” for Erev Pesach occurring on Shabbos. Leaving precisely two meals reflects Rabbi Yehudah's cutoff at the fourth hour, after which no “chametz” may be consumed."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 13a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_13a:1",
-       "text": "The Meiri summarizes the practical takeaway: since Rabban Gamliel speaks from his own standalone reasoning rather than mediating the dispute, his view is treated as a third minority opinion. Accordingly, we do not automatically decide “halachah” in his favor over the explicit ruling of Rav."
       }
      ]
     },
@@ -14963,12 +14939,6 @@
        "ref": "Rashi on Pesachim 13a:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_13a:14:1",
        "text": "Rashi explains that soup-kitchen collectors (“gabbai tamchui”) holding leftover perishable food must sell it to third parties rather than to themselves, so that no one imagines they bought it cheaply for their own household."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 13a:4",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_13a:4",
-       "text": "The Meiri ties the rule to the elevated moral duty of civic leaders: fulfilling 'and you shall be clean before Hashem and before Israel' (“Bamidbar” 32:22) requires conducting oneself so that neither Heaven nor human society finds cause for reproach."
       }
      ]
     },
@@ -17280,12 +17250,6 @@
        "ref": "Rashi on Pesachim 15a:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_15a:4:1",
        "text": "Rashi explains Rabbi Yehoshua's lenient stance in Mishnah Terumos 8:8: once a barrel of terumah wine has become suspended (teluyah) due to a doubt of tumah, one may move it from a sheltered place to an exposed place and leave it uncovered. Because it can no longer be consumed in purity, Rabbi Yehoshua holds there is no obligation to exert effort guarding it."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 15a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_15a:1",
-       "text": "The Meiri underscores the practical reasonableness of Rabbi Yehoshua's view: Jewish law does not demand active preservation of something whose practical enjoyment in taharah is already lost. Yet he notes the crucial legal distinction between refraining from protection and actively imparting impurity."
       }
      ]
     },
@@ -19323,12 +19287,6 @@
        "ref": "Tosafot on Pesachim 16b:5:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_16b:5:1",
        "text": "Tosafot highlight the explicit listing of \"blood\" (hadam) alongside solid meat and fat, noting the sharp tension with the previous Baraisa regarding shogeg vs. mezid (reconciled in Yoma 7a and Pesachim 80b)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 16b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_16b:2",
-       "text": "The Meiri clarifies that the Tzitz operates as a special instrument of ritzui (ritual acceptance) specifically designed to overcome impurity in offerings—making this Baraisa a direct test of whether blood carries biblical tumah."
       }
      ]
     },
@@ -20494,17 +20452,6 @@
      ]
     },
     {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Pesachim 17b:3",
-       "url": "https://www.sefaria.org/Rashash_on_Pesachim_17b:3",
-       "text": "Rashash clarifies the halachic implications of a “revi'is” pool on the ground and resolves potential conflicts with the broader laws of “mikvaos”."
-      }
-     ]
-    },
-    {
      "cat": "Mussar & Machshavah",
      "entries": [
       {
@@ -20690,6 +20637,17 @@
        "ref": "Tosafot on Pesachim 17b:7:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_17b:7:1",
        "text": "Tosafot elaborates extensively on the “shiur” of a “revi'is” for immersing “mechatim v'tzinoros”, contrasting “mei g'shamim” (rainwater) with “mayim she'uvim” (drawn water) and linking to parallel sugyos in Nazir, Bava Batra, and Yevamot."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Pesachim 17b:3",
+       "url": "https://www.sefaria.org/Rashash_on_Pesachim_17b:3",
+       "text": "Rashash clarifies the halachic implications of a “revi'is” pool on the ground and resolves potential conflicts with the broader laws of “mikvaos”."
       }
      ]
     },
@@ -34110,12 +34068,6 @@
        "ref": "Rashba on Avodah Zarah 73b:6",
        "url": "https://www.sefaria.org/Rashba_on_Avodah_Zarah_73b:6",
        "text": "The Rashba explains Rabbi Yochanan's most lenient position: “during” “Pesach”, both “b'mino” and “shelo b'mino” forbid only when imparting flavor (“noten ta'am”); “after” “Pesach”, both are permitted (following Rabbi Shimon). In Rabbi Yochanan's system, “chametz” carries no special “mashehu” trace-stringency on “Pesach”."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 29b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_29b:2",
-       "text": "Meiri summarizes the full three-way Amoraic spectrum now complete: Rav (strictest: “mashehu” even “shelo b'mino” during “Pesach”), Shmuel (middle: “mashehu” only “b'mino” during “Pesach”), and Rabbi Yochanan (“noten ta'am” across the board)."
       }
      ]
     },
@@ -34347,6 +34299,12 @@
        "ref": "Tosafot on Pesachim 30a:4:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_30a:4:1",
        "text": "Tosafos examines the scope of Rav's decree and asks why it differs from other “issurim” where vessels might simply be set aside. Because “chametz” is used year-round in staple cooking, the risk of accidental reuse after “Pesach”—or even on “Pesach” itself—is acute."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 30a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_30a:1",
+       "text": "The Meiri explains that Shmuel is completely consistent with Rabbi Shimon's leniency regarding “chametz shelo bizmano”. Since absorbed “chametz” taste released after “Pesach” carries no prohibition, there is no justification for forcing families to destroy costly cookware."
       }
      ]
     },
@@ -34387,12 +34345,6 @@
        "ref": "Rosh on Pesachim 2:6:1",
        "url": "https://www.sefaria.org/Rosh_on_Pesachim_2:6:1",
        "text": "The Rosh and Rif record Shmuel's dispute with Rav: earthenware “chametz” pots do not need to be broken before “Pesach”. One simply stores them away out of sight during the festival and may resume normal use afterward, even for “min b'mino”."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 30a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_30a:1",
-       "text": "The Meiri explains that Shmuel is completely consistent with Rabbi Shimon's leniency regarding “chametz shelo bizmano”. Since absorbed “chametz” taste released after “Pesach” carries no prohibition, there is no justification for forcing families to destroy costly cookware."
       }
      ]
     },
@@ -38901,6 +38853,12 @@
        "ref": "Meiri on Pesachim 34b:3",
        "url": "https://www.sefaria.org/Meiri_on_Pesachim_34b:3",
        "text": "Meiri emphasizes the vigilance of the Talmudic editors in cross-checking every Amora's rulings across the entire “perek”—even when two statements appear a full daf apart in completely different contexts."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 34b:4",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_34b:4",
+       "text": "Meiri observes how the second answer introduces the delicate hierarchy of “rishon”, “sheni”, and “shlishi l'tumah”, showing that “tamei” grapes behave very differently depending on how many steps removed they are from the primary source of “tumah”."
       }
      ]
     },
@@ -38947,12 +38905,6 @@
        "ref": "Mishneh Torah, Heave Offerings 12:11",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Heave_Offerings_12:11",
        "text": "Rambam incorporates the distinctions of volume (“pachos mi'kebeitzah”) and degree of “tumah” (“sheni” vs. “shlishi”) into his codified rules for “tamei” “terumah” grapes and oil."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 34b:4",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_34b:4",
-       "text": "Meiri observes how the second answer introduces the delicate hierarchy of “rishon”, “sheni”, and “shlishi l'tumah”, showing that “tamei” grapes behave very differently depending on how many steps removed they are from the primary source of “tumah”."
       }
      ]
     },
@@ -40304,12 +40256,6 @@
        "ref": "Rashi on Pesachim 35b:17:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_35b:17:1",
        "text": "Rashi explains the Gemara's sharp question on the Baraisa's wording: 'I might think a person fulfills his obligation with “tevel” that has not been fixed (“shelo nitkan”).' Surely “every” “tevel” by definition is unfixed! Thus the Baraisa must be referring to “partially” fixed “tevel”."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 35b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_35b:1",
-       "text": "Meiri notes that this Baraisa introduces the biblical scriptural source for disqualifying “tevel” from “matzah”, expanding the discussion beyond our Mishnah to address whether partial tithing changes its status."
       }
      ]
     },
@@ -41515,12 +41461,6 @@
        "ref": "Rashi on Pesachim 36b:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_36b:9:1",
        "text": "Rashi explains the Rabbis' scriptural source in “Devarim” 12:17: the Torah juxtaposes “terumas yadecha” (“bikkurim”) with “ma'aser sheni” in one prohibition against eating outside Yerushalayim. Through this “hekkesh”, the Rabbis extend “ma'aser sheni”'s prohibition for an “onen” directly onto “bikkurim”."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 36b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_36b:1",
-       "text": "Meiri notes that the Rabbis view proximity in the verse (“hekkesh”) as decisive for unifying all restrictions on sanctified consumption. Since both “ma'aser sheni” and “bikkurim” must be consumed inside the holy city, they share the same requirement of joy and purity from “aninuss”."
       }
      ]
     },
@@ -49504,12 +49444,6 @@
      "cat": "Acharonim",
      "entries": [
       {
-       "author": "Penei Yehoshua",
-       "ref": "Penei Yehoshua on Pesachim 43b:6",
-       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Pesachim_43b:6",
-       "text": "The “Penei Yehoshua” analyzes whether the “azharah” without “kares” applies only when one eats less than “k'zayis b'chdei achilas pras” of actual grain, or even when consuming a full “k'zayis” of pure “chametz” dispersed within a liquid mixture. This question dominates the “sugyos” of 43a–44a."
-      },
-      {
        "author": "Rashash",
        "ref": "Rashash on Pesachim 42a:3",
        "url": "https://www.sefaria.org/Rashash_on_Pesachim_42a:3",
@@ -50006,12 +49940,6 @@
     {
      "cat": "Acharonim",
      "entries": [
-      {
-       "author": "Penei Yehoshua",
-       "ref": "Penei Yehoshua on Pesachim 42b:2",
-       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Pesachim_42b:2",
-       "text": "The “Penei Yehoshua” examines the proportion of grain in “zisom” relative to the “k'zayis b'chdei achilas pras” standard, noting that a one-third grain composition easily crosses the halachic threshold when consumed as a drink."
-      },
       {
        "author": "Sefer HeArukh",
        "ref": "Sefer HeArukh, Letter Kof 511",
@@ -55529,6 +55457,12 @@
        "ref": "Tosafot Yom Tov on Mishnah Menachot 11:9:3",
        "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Menachot_11:9:3",
        "text": "The “Tosafot Yom Tov” connects our Gemara directly to “Mishnah Menachos” 11:9, verifying how the baking and arranging phases carry distinct festival status: arranging overrides “Shabbos”, whereas kneading and baking do not."
+      },
+      {
+       "author": "Maharam",
+       "ref": "Maharam on Pesachim 47a:1",
+       "url": "https://www.sefaria.org/Maharam_on_Pesachim_47a:1",
+       "text": "The Maharam clarifies a subtlety in Rav Chisda’s defense: even though the “Lechem HaPanim” is “placed” on the “Shulchan” the next morning, its “eating” occurs nine days later, and “ochel nefesh” is measured by the time of consumption rather than arrangement."
       }
      ]
     },
@@ -55569,12 +55503,6 @@
        "ref": "Machatzit HaShekel on Orach Chayim 527:13:2",
        "url": "https://www.sefaria.org/Machatzit_HaShekel_on_Orach_Chayim_527:13:2",
        "text": "The “Machatzit HaShekel” applies the “shevus kerovah” versus “shevus rechokah” boundary to practical “eruv tavshilin” cases, clarifying that one may only prepare on Friday “Yom Tov” for the immediate “Shabbos”, never for a subsequent day."
-      },
-      {
-       "author": "Maharam",
-       "ref": "Maharam on Pesachim 47a:1",
-       "url": "https://www.sefaria.org/Maharam_on_Pesachim_47a:1",
-       "text": "The Maharam clarifies a subtlety in Rav Chisda’s defense: even though the “Lechem HaPanim” is “placed” on the “Shulchan” the next morning, its “eating” occurs nine days later, and “ochel nefesh” is measured by the time of consumption rather than arrangement."
       }
      ]
     }
@@ -56244,6 +56172,12 @@
        "ref": "Chidushei Halachot on Pesachim 47b:5",
        "url": "https://www.sefaria.org/Chidushei_Halachot_on_Pesachim_47b:5",
        "text": "The Maharsha investigates why Abaye’s quotation continues through all three parts of “Yechezkel” 45:15: the prophetic verse acts as a complete “halachic” checklist showing which animals—and later, which liquids—are disqualified from communal offerings."
+      },
+      {
+       "author": "Chokhmat Shlomo",
+       "ref": "Chokhmat Shlomo on Pesachim 47b:1",
+       "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Pesachim_47b:1",
+       "text": "The “Chokhmat Shlomo” harmonizes the phrasing of the exclusions across “Pesachim” 47b and the parallel Temple “sugyos”, clarifying why “achas” specifically targets “ma’aser beheimah” rather than other vows."
       }
      ]
     }
@@ -56268,17 +56202,6 @@
        "ref": "Meiri on Pesachim 47b:3",
        "url": "https://www.sefaria.org/Meiri_on_Pesachim_47b:3",
        "text": "The Meiri observes the clean symmetry between “bechor” and “ma’aser beheimah”: both carry pre-existing individual sanctity (“kedushah”), disqualifying them from representing the unified communal body of Israel."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Chokhmat Shlomo",
-       "ref": "Chokhmat Shlomo on Pesachim 47b:1",
-       "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Pesachim_47b:1",
-       "text": "The “Chokhmat Shlomo” harmonizes the phrasing of the exclusions across “Pesachim” 47b and the parallel Temple “sugyos”, clarifying why “achas” specifically targets “ma’aser beheimah” rather than other vows."
       }
      ]
     }
@@ -58018,12 +57941,6 @@
        "ref": "Rashi on Pesachim 49a:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_49a:12:1",
        "text": "Rashi explains Rabbi Yochanan's illustration of a meal that is not a seudas mitzvah: a wedding uniting a kohen's daughter with a non-kohen (Yisrael), or a talmid chacham's daughter with an am ha'aretz. Because the partners lack shared spiritual foundation, the Gemara warns that such unions do not readily thrive."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 49a:13",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_49a:13",
-       "text": "The Meiri clarifies that these warnings are not rigid prohibitions invalidating the marriage, but deep social and spiritual counsel emphasizing compatibility of values. When a household's foundational commitments pull in opposite directions, peace and Torah continuity are imperiled."
       }
      ]
     },
@@ -58064,12 +57981,6 @@
        "ref": "Rashi on Pesachim 49a:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_49a:13:1",
        "text": "Rashi connects Rav Chisda's stark triad—widowhood, divorce, or childlessness—directly to the verse in Vayikra 22:13 describing a kohen's daughter who returns to her father's house 'if she is a widow or divorced, and has no seed.' The Baraisa adds that even if the marriage endures, it risks early death or poverty."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 49a:13",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_49a:13",
-       "text": "The Meiri softens the tone of the aggadah by emphasizing that Rav Chisda is offering homiletical deterrence rather than deterministic fate. The Sages used vivid scriptural echoes to impress upon families the gravity of matching spiritual character in marriage."
       }
      ]
     },
@@ -58110,12 +58021,6 @@
        "ref": "Rashi on Pesachim 49a:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_49a:14:1",
        "text": "Rashi highlights the Gemara's sharp self-challenge against Rabbi Yochanan, who elsewhere praised marrying into the lineage of Aaron. The resolution draws the crucial distinction: when a talmid chacham marries a kohen's daughter, Torah and priesthood unite harmoniously and bring blessing; the warning applies only to an am ha'aretz."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 49a:13",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_49a:13",
-       "text": "The Meiri emphasizes that this distinction reframes the entire sugya. The issue is never tribal exclusion of non-kohanim, but spiritual elevation: Torah scholarship grants a person a spiritual stature comparable to—and even crowning—priestly descent."
       }
      ]
     },
@@ -59494,17 +59399,6 @@
      ]
     },
     {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Pesachim 50a:1",
-       "url": "https://www.sefaria.org/Rashash_on_Pesachim_50a:1",
-       "text": "The Rashash clarifies the exact astronomical wording of 'the hour a horse runs and casts shade beneath itself,' emphasizing the half-day expanse symbolizing the boundless spiritual embrace of the future Jerusalem."
-      }
-     ]
-    },
-    {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
       {
@@ -59563,6 +59457,12 @@
        "ref": "Chidushei Chatam Sofer on Pesachim 50a:1",
        "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Pesachim_50a:1",
        "text": "The Chatam Sofer connects Jerusalem's future expansion with the universal sanctification of Eretz Yisrael: the boundary of 'Kodesh la-Hashem' stretches ever outward until the entire inhabited land becomes imbued with Temple sanctity."
+      },
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Pesachim 50a:1",
+       "url": "https://www.sefaria.org/Rashash_on_Pesachim_50a:1",
+       "text": "The Rashash clarifies the exact astronomical wording of 'the hour a horse runs and casts shade beneath itself,' emphasizing the half-day expanse symbolizing the boundless spiritual embrace of the future Jerusalem."
       }
      ]
     }
@@ -60649,12 +60549,6 @@
        "ref": "Tosafot on Pesachim 51a:2:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_51a:2:1",
        "text": "Tosafos asks why Rav Ashi worries people will mistakenly separate challah from rice onto true grain (leaving the grain tevel), when Mishnah Terumos 2:4 already teaches one may not separate from exempt produce onto obligated produce; Tosafos answers that laypeople unfamiliar with that distinction will confuse rice and grain if both look like staple loaves."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 51a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_51a:1",
-       "text": "The Meiri explains Rav Ashi's pragmatic resolution: if most of the town's diet is rice, a non-kohen should not eat the rice challah before them lest they abandon challah altogether and forget the mitzvah on true grain; if most is grain, he should eat it so they stop treating rice as obligated."
       }
      ]
     },
@@ -61133,6 +61027,12 @@
        "ref": "Pesachim 51b:2",
        "url": "https://www.sefaria.org/Pesachim.51b.2",
        "text": "This clash between Rashi and Tosafos is one of the cornerstone disputes in Hilchos Sheviis, shaping whether the prohibition of sefichin functions as a pre-bi'ur safeguard against secret planting or a post-bi'ur restriction."
+      },
+      {
+       "author": "TorahLM Synthesis",
+       "ref": "Meiri on Pesachim 51b:2",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_51b:2",
+       "text": "The Meiri shows that both Rabbi Shimon and the Sages accept Rabbi Akiva's scriptural anchor; their debate on the next line concerns only how far to extend the protective fence around it."
       }
      ]
     }
@@ -61168,17 +61068,6 @@
        "ref": "Torah Temimah on Torah, Leviticus 25:20:2",
        "url": "https://www.sefaria.org/Torah_Temimah_on_Torah,_Leviticus_25:20:2",
        "text": "The Torah Temimah traces Rabbi Akiva's exegesis across the Talmud and Tannaic literature, underscoring how a seemingly redundant rhetorical question ('mah nochal?') anchors an entire legal safeguard of Sheviis."
-      }
-     ]
-    },
-    {
-     "cat": "TorahLM",
-     "entries": [
-      {
-       "author": "TorahLM Synthesis",
-       "ref": "Meiri on Pesachim 51b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_51b:2",
-       "text": "The Meiri shows that both Rabbi Shimon and the Sages accept Rabbi Akiva's scriptural anchor; their debate on the next line concerns only how far to extend the protective fence around it."
       }
      ]
     }
@@ -62199,6 +62088,12 @@
        "ref": "Pesachim 52b:9",
        "url": "https://www.sefaria.org/Pesachim.52b.9",
        "text": "This line raises a practical botanical question that still echoes in modern halachah: when does an emerging blossom legally become protected fruit?"
+      },
+      {
+       "author": "TorahLM Synthesis",
+       "ref": "Meiri on Pesachim 52b:4",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_52b:4",
+       "text": "The Meiri clarifies that whether one follows Rabbi Yose or the Sages determines both the tree-cutting ban in Sheviis and the blessing recited over unripe date buds."
       }
      ]
     }
@@ -62228,17 +62123,6 @@
        "ref": "Rashash on Pesachim 52b:1",
        "url": "https://www.sefaria.org/Rashash_on_Pesachim_52b:1",
        "text": "The Rashash cross-references the parallel sugya in Berachos 36b, verifying the exact point at which date blossoms transition from mere protective buds to legally edible fruit."
-      }
-     ]
-    },
-    {
-     "cat": "TorahLM",
-     "entries": [
-      {
-       "author": "TorahLM Synthesis",
-       "ref": "Meiri on Pesachim 52b:4",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_52b:4",
-       "text": "The Meiri clarifies that whether one follows Rabbi Yose or the Sages determines both the tree-cutting ban in Sheviis and the blessing recited over unripe date buds."
       }
      ]
     }
@@ -62662,12 +62546,6 @@
        "text": "Rashi connects the mountain and valley indicators directly to “Mishnah Bikkurim” 1:3: one may not bring “bikkurim” (first fruits) from dates grown in mountains or ordinary fruits grown in valleys, because “bikkurim” must represent the finest, choice produce of its native terrain. Thus oaks and palms serve as concrete halachic criteria for identifying qualified orchards."
       },
       {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 53a:3",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_53a:3",
-       "text": "Meiri reinforces that the “mitzvah” of “bikkurim” demands “le-chatchilah” quality drawn from the seven species in their optimal habitats; bringing inferior fruit fails to reflect the gratitude owed to Hashem for the Land's bounty."
-      },
-      {
        "author": "Rambam",
        "ref": "Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary 2:2",
        "url": "https://www.sefaria.org/Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary_2:2",
@@ -63002,6 +62880,12 @@
        "ref": "Tosafot Rid on Pesachim 53b:1",
        "url": "https://www.sefaria.org/Tosafot_Rid_on_Pesachim_53b:1",
        "text": "Tosafot Rid sharpens Rav Sheshes's objection: if Rabbi Shimon refuses to hold a speaker accountable for the flawed opening of a barley “minchah” pledge, he surely should not hold someone accountable for the imprecise declaration 'this meat is for “Pesach”'—or worry about appearances created by imperfect phrasing."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 53b:2",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_53b:2",
+       "text": "Meiri clarifies that holding a speaker to his “closing” words does not contradict exempting him for an impossible vow: the former binds a person to a valid ending he articulated, while the latter recognizes when an ending renders the whole pledge nonsensical."
       }
      ]
     },
@@ -63037,12 +62921,6 @@
        "ref": "Tosafot on Pesachim 53b:4:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_53b:4:1",
        "text": "Tosafot (s.v. “Rabbi Shimon b'shitas Rabbi Yose amrah”) resolves the seeming clash between “Menachos” 103a and “Temurah” 25b: in “Temurah”, the speaker mentions two independent valid offerings ('“olah” and “shelamim”'), so both take effect under Rabbi Yose's rule; in “Menachos”, 'of barley' defines and retroactively cancels the impossible '“minchah”' pledge."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 53b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_53b:2",
-       "text": "Meiri clarifies that holding a speaker to his “closing” words does not contradict exempting him for an impossible vow: the former binds a person to a valid ending he articulated, while the latter recognizes when an ending renders the whole pledge nonsensical."
       }
      ]
     },
@@ -64000,12 +63878,6 @@
        "ref": "Arukh HaShulchan, Orach Chaim 298:1",
        "url": "https://www.sefaria.org/Arukh_HaShulchan,_Orach_Chaim_298:1",
        "text": "Aruch HaShulchan (“Orach Chaim” 298:1) links this conclusion directly back to “halachah”: because Adam struck fire from stones on “Motzaei Shabbos”—transforming thought into act—we recite “Borei Me'orei ha-Eish” every Saturday night with a candle!"
-      },
-      {
-       "author": "Maharsha",
-       "ref": "Chidushei Agadot on Pesachim 54a:5",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_54a:5",
-       "text": "The “Maharsha” (“Chidushei Agados”) underscores the deeper moral principle: '“aveirah goreres aveirah”'—distortion of natural boundaries in human relationships breeds further distortion of boundaries across the natural world."
       }
      ]
     },
@@ -64041,6 +63913,17 @@
        "ref": "Tosafot on Pesachim 54a:15:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_54a:15:1",
        "text": "Tosafot (s.v. “Eleh Bnei Seir”) probes the midrashic reading critically: in Scripture, 'son' can mean grandson (as in “Bava Basra” 115b) or stepson! Tosafot concludes that the unique juxtaposition of verses in “Vayishlach” grounds the “derash” precisely to convey the moral lesson connecting tainted origins with forbidden mixing."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Agadot on Pesachim 54a:5",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_54a:5",
+       "text": "The “Maharsha” (“Chidushei Agados”) underscores the deeper moral principle: '“aveirah goreres aveirah”'—distortion of natural boundaries in human relationships breeds further distortion of boundaries across the natural world."
       }
      ]
     }
@@ -65580,6 +65463,12 @@
        "ref": "Meiri on Pesachim 55b:1",
        "url": "https://www.sefaria.org/Meiri_on_Pesachim_55b:1",
        "text": "The Meiri explains that setting brooding hens is allowed on the fourteenth because the actual hatching takes three weeks — it is a light, non-laborious act (“tircha k'tanah”) that prevents the eggs from spoiling."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 55b:3",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_55b:3",
+       "text": "The Meiri observes that “Chol HaMoed” is stricter than “Erev Pesach” morning regarding non-essential work, which is why on “Chol HaMoed” one may only preserve an existing brood rather than start a new one."
       }
      ]
     },
@@ -65615,12 +65504,6 @@
        "ref": "Rif Pesachim 18a:7",
        "url": "https://www.sefaria.org/Rif_Pesachim_18a:7",
        "text": "The Rif incorporates Abaye's distinction directly into his halachic code: initiating a brooding hen is permitted only on the fourteenth of Nisan, whereas returning a fled hen or replacing a dead one is permitted even on “Chol HaMoed”."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 55b:3",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_55b:3",
-       "text": "The Meiri observes that “Chol HaMoed” is stricter than “Erev Pesach” morning regarding non-essential work, which is why on “Chol HaMoed” one may only preserve an existing brood rather than start a new one."
       }
      ]
     },
@@ -65780,12 +65663,6 @@
        "ref": "Rif Pesachim 18a:9",
        "url": "https://www.sefaria.org/Rif_Pesachim_18a:9",
        "text": "The Rif cites this juxtaposition of Pesachim and Moed Katan as the key to codifying the rules of transporting vessels during “Erev Pesach” and “Chol HaMoed”."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 55b:7",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_55b:7",
-       "text": "The Meiri highlights the underlying rationale of the second answer: on “Chol HaMoed”, protecting one's property from an untrustworthy craftsman falls under “davar ha'aveid” (preventing financial loss), which overrides the Rabbinic restriction."
       }
      ]
     },
@@ -66020,12 +65897,6 @@
        "ref": "Rashi on Pesachim 56a:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_56a:3:1",
        "text": "Rashi explains the three deeds for which the Sages did “not” agree with “Chizkiyahu HaMelech”: (1) he stripped the gold-plated doors of the “Heichal” (Sanctuary) to appease Sennacherib, king of Assyria, instead of trusting completely in God's salvation; (2) he sealed the waters of the upper “Gichon” spring to deprive the besieging army of water, though God had promised to defend Jerusalem Himself; and (3) he intercalated Nisan “during” Nisan (adding a second Adar after Nisan had already begun), which the Sages ruled invalid."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 56a:6",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_56a:6",
-       "text": "The Meiri stresses that even a righteous monarch like “Chizkiyahu HaMelech” can err in judgment under existential siege. Stripping Temple doors and bending the fixed rules of the calendar (“ibbur shanah”) exceeded the bounds of halachic authority despite his noble intent to protect Israel."
       }
      ]
     },
@@ -66973,12 +66844,6 @@
        "ref": "Rashi on Pesachim 57a:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_57a:6:1",
        "text": "Rashi describes the astonishing physical result: within a short time, the treasury converted the hides' proceeds into square gold plates—each measuring one amah by one amah with the thickness of a gold dinar—completely lining the walls of the Heichal."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 57a:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_57a:2",
-       "text": "The Meiri explains why the kohanim rolled back and displayed these gleaming gold plates to the Jewish pilgrims every Yom Tov, proclaiming 'Behold your love before God!'—so that the nation would witness how their selfless sacrifice beautified the Sanctuary."
       }
      ]
     },
@@ -67055,17 +66920,6 @@
        "ref": "Steinsaltz on Pesachim 57a:8",
        "url": "https://www.sefaria.org/Steinsaltz_on_Pesachim_57a:8",
        "text": "Steinsaltz points out the biting tragedy of the final line: these dynasties held the offices of High Priest, Temple treasurers (gizbarim), and trustees (amarkalim), while their servants beat the people with staves—turning the sacred hierarchy of the Beis HaMikdash into a system of patronage and coercion."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha",
-       "ref": "Chidushei Agadot on Pesachim 57a:8",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_57a:8",
-       "text": "The Maharsha explains that applying Tehillim 24:7—originally sung by King David at the dedication of the Temple gates—to these High Priests signifies that genuine Torah leaders themselves act as living gateways through which the King of Glory enters the Sanctuary."
       }
      ]
     },
@@ -67147,6 +67001,17 @@
        "ref": "Tosafot Yeshanim on Yoma 9a:2",
        "url": "https://www.sefaria.org/Tosafot_Yeshanim_on_Yoma_9a:2",
        "text": "Commentators harmonize the tension between the earlier critique of the house of Yishmael ben Piachi (57a:8) and the Courtyard's enthusiastic welcome here: either the founder himself was righteous and his descendants later deteriorated, or the family had both praiseworthy and corrupt chapters."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Agadot on Pesachim 57a:8",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_57a:8",
+       "text": "The Maharsha explains that applying Tehillim 24:7—originally sung by King David at the dedication of the Temple gates—to these High Priests signifies that genuine Torah leaders themselves act as living gateways through which the King of Glory enters the Sanctuary."
       }
      ]
     },
@@ -76502,6 +76367,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha (Chidushei Agadot)",
+       "ref": "Chidushei Agadot on Pesachim 66b:4",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_66b:4",
+       "text": "Notes the deep irony of Numbers 31: Moshe's anger was “l'shem Shamayim” (for Heaven's sake, over the Midianite women left alive), yet even righteous anger disrupted the tranquil clarity needed to transmit “chukos haTorah”!"
+      }
+     ]
+    },
+    {
      "cat": "Mussar & Machshavah",
      "entries": [
       {
@@ -76544,17 +76420,6 @@
        "ref": "Eight Chapters 7:5",
        "url": "https://www.sefaria.org/Eight_Chapters_7:5",
        "text": "Analyzes Elisha's episode as definitive proof that prophecy requires emotional equanimity (“simchas hanefesh”): the “Shechinah” rests not amidst grief, indolence, levity, or anger, but solely amidst serene, purposeful joy (“simchah shel mitzvah”)."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha (Chidushei Agadot)",
-       "ref": "Chidushei Agadot on Pesachim 66b:4",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_66b:4",
-       "text": "Notes the deep irony of Numbers 31: Moshe's anger was “l'shem Shamayim” (for Heaven's sake, over the Midianite women left alive), yet even righteous anger disrupted the tranquil clarity needed to transmit “chukos haTorah”!"
       }
      ]
     },
@@ -88286,12 +88151,6 @@
        "ref": "Rashi on Pesachim 76b:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_76b:7:1",
        "text": "Rashi outlines Rav Mari's Tannaic parallel: hot bread placed atop an open barrel of terumah wine absorbs rising wine vapors. Rabbi Meir forbids it to non-Kohanim, Rabbi Yehudah permits it completely, and Rabbi Yosei distinguishes dense wheat bread (permitted) from porous barley bread (forbidden)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 76b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_76b:1",
-       "text": "Meiri notes Rabbi Yosei's keen empirical observation: porous barley bread sponges up airborne vapors far more readily than tightly grained wheat bread."
       }
      ]
     }
@@ -89229,12 +89088,6 @@
        "ref": "Tosafot on Pesachim 77a:18:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_77a:18:1",
        "text": "Tosafot clarifies that even without the physical gap, a kohen could obviously toss the limbs onto the fire; rather, the gap served as a practical structural reminder so that kohanim would fulfill the requirement of throwing instead of casually walking across and laying them down."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 77a:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_77a:2",
-       "text": "Meiri confirms that this architectural detail reinforces Rabbi Eliezer's reading of 'the meat and the blood': just as blood is thrown onto the altar wall, so the olah meat is tossed across the small gap."
       }
      ]
     },
@@ -92103,6 +91956,12 @@
        "ref": "Tosafot Rid on Pesachim 79a:1",
        "url": "https://www.sefaria.org/Tosafot_Rid_on_Pesachim_79a:1",
        "text": "Highlights why Rav Chisda had to restrict the Baraisa to corpse-defiled knives: a lesser source of impurity (like a “sheretz”, 79a:17) would not render the “kohen” himself impure."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 79a:6",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_79a:6",
+       "text": "Explains the logic: once the “kohen” holding the knife inevitably contracts bodily “tumah” carrying “kares”, the offering is already in the state of “tum'as ha'guf”, triggering the communal dispensation for all to offer in “tumah”."
       }
      ]
     }
@@ -92121,12 +91980,6 @@
        "ref": "Tosafot on Pesachim 79a:16:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_79a:16:1",
        "text": "Raises the classic question (“d'h b'tum'as ha'guf”): why couldn't the “kohen” avoid bodily “tumah” by holding a wooden handle or wrapping his hands with a cloth? Tosafos answers that either the Baraisa assumes a metal knife touched directly or no pure handle/replacement is available, so from the very outset the service occurs in “tum'as ha'guf d'kares” (bodily impurity carrying excision)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 79a:6",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_79a:6",
-       "text": "Explains the logic: once the “kohen” holding the knife inevitably contracts bodily “tumah” carrying “kares”, the offering is already in the state of “tum'as ha'guf”, triggering the communal dispensation for all to offer in “tumah”."
       }
      ]
     },
@@ -92162,12 +92015,6 @@
        "ref": "Steinsaltz on Pesachim 79a:17",
        "url": "https://www.sefaria.org/Steinsaltz_on_Pesachim_79a:17",
        "text": "Contrasts the corpse-defiled knife with a knife defiled by a “sheretz” (creeping creature): because a “sheretz” only defiles the meat (“tum'as ha'basar”) and cannot defile the “kohen”'s body (“tum'as ha'guf”), only pure people offer the “Pesach”. It is better that meat be eaten in meat-impurity (a mere “lav”) than in bodily impurity (“kares”)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 79a:6",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_79a:6",
-       "text": "Notes the practical halachic elegance of Rav Chisda's calculus: when forced between two prohibited states, halachic jurisprudence selects the less severe violation."
       }
      ]
     }
@@ -94273,17 +94120,6 @@
    "gemara_url": "https://www.sefaria.org/Pesachim.80b.8",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 80b:3",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_80b:3",
-       "text": "The Meiri summarizes Ravina's resolution cleanly: Ravina splits the case into two stages—*“defilement”“ (”nitma“) versus ”“throwing”“ (”nizrak“). If the blood was defiled intentionally (”meizid“), the ”tzitz“ still effects acceptance ”“provided”“ the ”zerikah“ itself was inadvertent (”shogeg“); an intentional ”zerikah“ of ”tamei“ blood is ”“not”“ accepted by the ”tzitz*."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -99587,18 +99423,6 @@
        "ref": "Rashi on Pesachim 84b:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_84b:9:1",
        "text": "Clarifies that the Baraisa's “ever sheyatza miktzaso” refers to a limb that partially exited Jerusalem (outside the eating boundary of “kodashim kalim” / “korban Pesach”): Rabbi Yishmael ben Rabbi Yochanan ben Berokah rules it carries no “shviras ha'etzem” prohibition."
-      },
-      {
-       "author": "Tosafos",
-       "ref": "Meiri on Pesachim 84b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_84b:2",
-       "text": "Raises a piercing, unresolved question against Rav Pappa: how can the Tanna Kamma possibly deem a protruded limb “'kasher'” when eating meat that exited Jerusalem is explicitly forbidden by biblical law?"
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 84b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_84b:2",
-       "text": "Notes that the Gemara cites this Baraisa specifically to establish that “ever sheyatza miktzaso” is indeed a recognized Tannaitic topic in the laws of “shviras ha'etzem”, paralleling Bava Kamma 81b."
       }
      ]
     }
@@ -99617,12 +99441,6 @@
        "ref": "Steinsaltz on Pesachim 84b:10",
        "url": "https://www.sefaria.org/Steinsaltz_on_Pesachim_84b:10",
        "text": "Explains Rav Sheshes brei d'Rav Idi's suggestion: all agree a protruded limb is already “pasul” and exempt from “shviras ha'etzem”. Instead, the Tanna Kamma and Rabbi dispute breaking a bone while the Pesach meat is still raw or half-roasted (“na”): it is “kasher” according to the Tanna Kamma, yet not yet fit for eating according to Rabbi."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 84b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_84b:2",
-       "text": "Clarifies that eating “na” meat violates the biblical command of Shemos 12:9 (“'al tochlu mimenu na'”), making it temporarily unfit for consumption until fully roasted."
       }
      ]
     }
@@ -101061,12 +100879,6 @@
        "ref": "Tosafos on Yevamos 7b:5:2",
        "url": "https://www.sefaria.org/Tosafot_on_Yevamot_7b:5:2",
        "text": "Tosafos clarifies how the city gates of Yerushalayim were left unconsecrated when the city walls were sanctified: the builders intentionally stopped the consecration short of the gate overhangs so that metzoraim—who were legally barred from entering the camp of Israel—could still find shade from the scorching summer sun and shelter from winter rains."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 85b:6",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_85b:6",
-       "text": "The Meiri highlights the extraordinary compassion built into the very architecture of Yerushalayim: even when executing the biblical exile of the metzora, the Sages designed a dignified shelter under the city's gateways."
       }
      ]
     },
@@ -101465,12 +101277,6 @@
        "ref": "Rashi on Pesachim 86a:10:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_86a:10:1",
        "text": "Rashi describes the two official cubit rods kept in the chamber of Shushan HaBirah (from Mishnah Keilim 17:9): the northeast rod exceeded Moshe's standard cubit by half a fingerbreadth, and the southeast rod exceeded it by a full fingerbreadth."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 86a:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_86a:2",
-       "text": "The Meiri notes that maintaining public, immutable reference measures inside the Temple complex ensured complete transparency and halachic precision in every sacred construction project."
       }
      ]
     },
@@ -101928,6 +101734,17 @@
        "text": "Tosafos identifies Rav Huna brei d'Rav Natan as a prominent scholar and future Exilarch (Reish Galusa) whose humility and sharp wit shine throughout the Talmud, explaining why his hosts scrutinized every gesture of etiquette."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Aggados on Pesachim 86b:2",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_86b:2",
+       "text": "The Maharsha explains that Rav Nachman bar Yitzchak's household asked these probing questions affectionately, testing whether their guest acted out of ignorance of derech eretz or deliberate halachic wisdom."
+      }
+     ]
     }
    ]
   },
@@ -101950,17 +101767,6 @@
        "ref": "Shulchan Aruch, Orach Chayim 170:5",
        "url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim_170:5",
        "text": "The Shulchan Aruch codifies this aggadic principle as practical halachah of dining etiquette: a guest fulfills the wishes of the host immediately, without burdensome false humility."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha",
-       "ref": "Chidushei Aggados on Pesachim 86b:2",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_86b:2",
-       "text": "The Maharsha explains that Rav Nachman bar Yitzchak's household asked these probing questions affectionately, testing whether their guest acted out of ignorance of derech eretz or deliberate halachic wisdom."
       }
      ]
     },
@@ -104522,12 +104328,6 @@
        "ref": "Rashi on Pesachim 88b:12:2",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_88b:12:2",
        "text": "Rashi clarifies 've'rachash'—it stirred/moved. Since a living sheretz does not transmit tumah (only a dead carcass does), proof of life immediately cleared the entire royal feast as tahor."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 88b:6",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_88b:6",
-       "text": "Meiri praises this episode as a model of empirical verification in halachic decision-making: a sage must not rush to declare stringencies without examining physical conditions (here, temperature and vitality) that completely alter the legal status."
       }
      ]
     },
@@ -105460,6 +105260,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharam",
+       "ref": "Maharam on Pesachim 89a:2",
+       "url": "https://www.sefaria.org/Maharam_on_Pesachim_89a:2",
+       "text": "Maharam tracks the Gemara's pivot to the altar service itself (avodas hadam): unlike semichah, blood applications apply equally to men's and women's offerings, making this a potentially universal obstacle."
+      }
+     ]
+    },
+    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -105517,17 +105328,6 @@
    "gemara_url": "https://www.sefaria.org/Pesachim.89a.11",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharam",
-       "ref": "Maharam on Pesachim 89a:2",
-       "url": "https://www.sefaria.org/Maharam_on_Pesachim_89a:2",
-       "text": "Maharam tracks the Gemara's pivot to the altar service itself (avodas hadam): unlike semichah, blood applications apply equally to men's and women's offerings, making this a potentially universal obstacle."
-      }
-     ]
-    },
     {
      "cat": "TorahLM",
      "entries": [
@@ -105594,17 +105394,6 @@
        "ref": "Rashi on Pesachim 89a:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_89a:13:1",
        "text": "Rashi distinguishes the two physical methods of blood application: a korban Pesach requires 'shefichah' (gently pouring the blood directly onto the altar base), whereas a shelamim requires 'zerikah' (throwing/tossing the blood from a distance against the altar wall)."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharam",
-       "ref": "Maharam on Pesachim 89a:2",
-       "url": "https://www.sefaria.org/Maharam_on_Pesachim_89a:2",
-       "text": "Maharam emphasizes the elegance of the Gemara's funneling: every previous objection was patched until we reached the irreducible difference between pouring (shefichah) and throwing (zerikah) the single drop of blood."
       }
      ]
     },
@@ -106511,6 +106300,12 @@
        "ref": "Ben Yehoyada on Taanit 11a:1",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Taanit_11a:1",
        "text": "The “Ben Yehoyada” discusses how great Sages maintained deep humility and good humor in interpersonal matters, resolving even dietary disparities through Torah debate rather than resentment."
+      },
+      {
+       "author": "Chokhmat Shlomo",
+       "ref": "Chokhmat Shlomo on Pesachim 89b:1",
+       "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Pesachim_89b:1",
+       "text": "Maharshal points to Rav Pappa's instant submission to the Baraisa as a model of intellectual honesty (“hoda'ah al ha'emes”), even when it directly cost him three slices of bread at his own table."
       }
      ]
     },
@@ -106546,17 +106341,6 @@
        "ref": "Rashi on Pesachim 89b:12:2",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_89b:12:2",
        "text": "Rashi highlights the turning point: once Rav Huna cited the explicit “siboles” Baraisa, Rav Pappa immediately conceded and divided the bread (“pelag leih”) without a moment's hesitation."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Chokhmat Shlomo",
-       "ref": "Chokhmat Shlomo on Pesachim 89b:1",
-       "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Pesachim_89b:1",
-       "text": "Maharshal points to Rav Pappa's instant submission to the Baraisa as a model of intellectual honesty (“hoda'ah al ha'emes”), even when it directly cost him three slices of bread at his own table."
       }
      ]
     },
@@ -107304,17 +107088,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 90a:4",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_90a:4",
-       "text": "Meiri states Rebbi's sweeping ruling clearly: “af mikdei mikach”—even for purchasing needs! If a person lacks money, he may register another on his “korban Pesach” or “chagigah” and use the resulting “chullin” coins for his needs."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -107518,12 +107291,6 @@
        "ref": "Rashi on Pesachim 90a:18:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_90a:18:1",
        "text": "Rashi gives Abaye's emendation (“eima”): read the Baraisa as saying “she'al menas kein hikdishu Yisrael ma'os pischeihen”—'on this condition Israel consecrated the “money” for their Pesach offerings,' preserving Abaye's view that conditional reservation operates only in “ma'os”."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 90a:5",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_90a:5",
-       "text": "Meiri confirms that this emendation allows Abaye to maintain consistency across the entire sugya without yielding to Rabbi Oshaya's broader reading."
       }
      ]
     },
@@ -109204,6 +108971,12 @@
        "ref": "Tosafot on Pesachim 91a:11:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_91a:11:1",
        "text": "Examines why an explicit negative commandment was needed specifically for the Pesach on a private altar during the era when bamos are forbidden, noting the unique status of korban Pesach as a fixed communal-individual hybrid."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 91a:10",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_91a:10",
+       "text": "Notes the parallel sugya in Zevachim 114b and Sukkah 55b, emphasizing that 'one gate' symbolizes the centralized holiness of Jerusalem."
       }
      ]
     },
@@ -109239,12 +109012,6 @@
        "ref": "Rashi on Pesachim 91a:12:2",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_91a:12:2",
        "text": "Explains why one might otherwise have thought private altars were banned even during periods when bamos were permitted (such as Gilgal, Nov, and Givon): the Pesach is so central to Israel's unity that it needed explicit limitation."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 91a:10",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_91a:10",
-       "text": "Notes the parallel sugya in Zevachim 114b and Sukkah 55b, emphasizing that 'one gate' symbolizes the centralized holiness of Jerusalem."
       }
      ]
     },
@@ -114013,6 +113780,12 @@
        "ref": "Mishneh Torah, Paschal Offering 7:8",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Paschal_Offering_7:8",
        "text": "Rambam codifies this rule in Hilchos Korban Pesach: although zavim, zavos, niddos, and yoldos remain strictly forbidden from eating a Pesach offered in communal corpse impurity, they do not incur kares for doing so because the meat was not reserved exclusively for pure eaters."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 95a:3",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_95a:3",
+       "text": "Meiri underscores that Rebbi Eliezer does NOT permit them to enter the Azarah l'chatchilah; rather, just as they are exempt from kares upon eating the meat, they are shielded from kares if they enter the Courtyard during this unique communal-tumah window."
       }
      ]
     },
@@ -114048,12 +113821,6 @@
        "ref": "Rashi on Pesachim 95b:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_95b:11:1",
        "text": "Rashi explains Rebbi Eliezer's even bolder extension: he exempts bodily impure individuals (zavim, metzoraim, etc.) from kares not only for eating the Pesach meat, but even for entering the Temple Courtyard (bi'as mikdash) while a communal-tumah Pesach is being offered."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 95a:3",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_95a:3",
-       "text": "Meiri underscores that Rebbi Eliezer does NOT permit them to enter the Azarah l'chatchilah; rather, just as they are exempt from kares upon eating the meat, they are shielded from kares if they enter the Courtyard during this unique communal-tumah window."
       }
      ]
     },
@@ -115489,12 +115256,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 96b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_96b:2",
-       "text": "The “Meiri” synthesizes Rebbi Akiva's distinction: once the replacement “korban Pesach” has already been slaughtered (“acharei shechitas haPesach”), the owner has fulfilled his obligation. Therefore, a lost “Pesach” discovered afterward (and its “temurah”) has no active “Pesach” obligation resting on it and is offered directly (“yakriv”) as a “shelamim”."
-      },
-      {
        "author": "Semag (Sefer Mitzvos Gadol)",
        "ref": "Sefer Mitzvot Gadol, Negative Commandments 345:1",
        "url": "https://www.sefaria.org/Sefer_Mitzvot_Gadol,_Negative_Commandments_345:1",
@@ -115930,12 +115691,6 @@
        "ref": "Rashi on Pesachim 96b:17:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_96b:17:1",
        "text": "Rashi introduces the second version (“ish d'masnei la a'reisha”) of Rava's statement: instead of attaching Rava's limitation to the “second” clause of Rebbi Akiva (after slaughter), this tradition attaches it to the “first” clause—where a lost “Pesach” found before slaughter must graze, and likewise its substitute."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 96b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_96b:2",
-       "text": "The “Meiri” notes that presenting a second version (“ish d'masnei”) is a hallmark of Talmudic preservation of Amoraic debates—here reversing the practical outcome for the hybrid case (found before slaughter, substituted after slaughter)."
       }
      ]
     },
@@ -117377,6 +117132,12 @@
        "ref": "Mishneh Torah, Paschal Offering 3:5",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Paschal_Offering_3:5",
        "text": "The Rambam codifies this mirror case verbatim, demonstrating the precise reciprocity of “shelichus” in “Hilchos Korban Pesach”."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 98b:6",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_98b:6",
+       "text": "The “Meiri” underscores the exact parallel with 98b:6: “because” the group didn't authorize him to act for them (only he authorized them to act for him), their own animal is definitely valid for them regardless of timestamp, whereas his status is trapped in “safek”."
       }
      ]
     }
@@ -117395,12 +117156,6 @@
        "ref": "Rashi on Pesachim 98b:8:1",
        "url": "https://www.sefaria.org/Rashi_on_Pesachim_98b:8:1",
        "text": "Rashi explains the mirror-image uncertainty ruling: when the “group” was authorized to act as “his” agent (“'im icharti'”), and the slaughter order is unknown or simultaneous, “they” eat from theirs, “he” may “not” eat with them, “his” goes out to burning, and “he” is exempt from “Pesach Sheni”!"
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 98b:6",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_98b:6",
-       "text": "The “Meiri” underscores the exact parallel with 98b:6: “because” the group didn't authorize him to act for them (only he authorized them to act for him), their own animal is definitely valid for them regardless of timestamp, whereas his status is trapped in “safek”."
       }
      ]
     }
@@ -117982,6 +117737,12 @@
        "ref": "Rif Pesachim 19a:2",
        "url": "https://www.sefaria.org/Rif_Pesachim_19a:2",
        "text": "The Rif records Rav Huna's distinction in his halachic digest, highlighting the qualitative gap between the rabbinic “Oneg Shabbos” meal (or the general “seuda”) and the uniquely explicit night-time obligation of “matzah”."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 99b:13",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_99b:13",
+       "text": "The Meiri summarizes the timeline comparison between Rav Huna and Rav Papa, distinguishing “Minchah Ketanah” (nine and a half hours) from “samuch la'Minchah” (beginning of the tenth hour)."
       }
      ]
     },
@@ -118028,12 +117789,6 @@
        "ref": "Rashbam on Pesachim 99b:4:1",
        "url": "https://www.sefaria.org/Rashbam_on_Pesachim_99b:4:1",
        "text": "Rashbam explains Rav Papa's alternative resolution: our Mishnah can even align with Rabbi Yehudah! On Erev Shabbos and Erev Yom Tov, Rabbi Yehudah forbids eating only from “Minchah” onward (the ninth-and-a-half hour), permitting eating “samuch la'Minchah” (shortly before). On Erev Pesach, however, even “samuch la'Minchah” is forbidden."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 99b:13",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_99b:13",
-       "text": "The Meiri summarizes the timeline comparison between Rav Huna and Rav Papa, distinguishing “Minchah Ketanah” (nine and a half hours) from “samuch la'Minchah” (beginning of the tenth hour)."
       }
      ]
     },
@@ -120471,6 +120226,12 @@
        "ref": "Rosh on Pesachim 10:9:1",
        "url": "https://www.sefaria.org/Rosh_on_Pesachim_10:9:1",
        "text": "Codifies the Talmudic ruling that the “halachah” follows Rava (“Yaknehaz”), which became the universal Pesach Seder and “Yom Tov” rule whenever a festival commences immediately after “Shabbos”."
+      },
+      {
+       "author": "Tosafos Rid",
+       "ref": "Tosafot Rid on Pesachim 103a:3",
+       "url": "https://www.sefaria.org/Tosafot_Rid_on_Pesachim_103a:3",
+       "text": "Notes that the question here specifically concerns ordinary Motza'ei Shabbos (where spices are present), contrasting with “Yaknehaz” on Yom Tov night where “besamim” are omitted altogether."
       }
      ]
     }
@@ -120495,12 +120256,6 @@
        "ref": "Rif Pesachim 21a:1",
        "url": "https://www.sefaria.org/Rif_Pesachim_21a:1",
        "text": "Records this episode to anchor the practical halachic ruling regarding the order of “besamim” and “ner” in “Havdalah”, showing that the Talmudic practice resolves directly into the Beis Hillel order of Rabbi Yehudah."
-      },
-      {
-       "author": "Tosafos Rid",
-       "ref": "Tosafot Rid on Pesachim 103a:3",
-       "url": "https://www.sefaria.org/Tosafot_Rid_on_Pesachim_103a:3",
-       "text": "Notes that the question here specifically concerns ordinary Motza'ei Shabbos (where spices are present), contrasting with “Yaknehaz” on Yom Tov night where “besamim” are omitted altogether."
       }
      ]
     },
@@ -120996,12 +120751,6 @@
        "ref": "Tosafot on Pesachim 104a:2:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_104a:2:1",
        "text": "Explains that on an ordinary Motza'ei Shabbos, both opening and closing already speak of \"sacred and profane,\" so the two rules coincide. Only on “Yom Tov” following “Shabbos” do the opening (\"sacred and profane\") and closing (\"sacred and sacred\") diverge!"
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 104a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_104a:1",
-       "text": "Confirms that the Talmudic focus on “bein kodesh l'kodesh” highlights the unique spiritual architecture of transitioning directly from a higher degree of sanctity to a festival sanctity without descending to the mundane."
       }
      ]
     },
@@ -121599,6 +121348,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Chidushei Chatam Sofer",
+       "ref": "Chidushei Chatam Sofer on Pesachim 105a:1",
+       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Pesachim_105a:1",
+       "text": "Explores the deep conceptual unity between “Shabbos” and “ma'aser”: both transform an ordinary, casual act (“achilas arai”) into a formal, sanctified meal (“achilas keva”) subject to Divine law."
+      }
+     ]
+    },
+    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -121636,17 +121396,6 @@
        "ref": "Tosafot on Pesachim 105a:3:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_105a:3:1",
        "text": "Probes the exact scope of the analogy: does \"fixing\" apply only to bread meals, or to drinking wine as well? And how does it interact with the duty to “porsin mapah u-mekadesh” (cover the challah and recite “Kiddush” mid-meal)?"
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Chidushei Chatam Sofer",
-       "ref": "Chidushei Chatam Sofer on Pesachim 105a:1",
-       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Pesachim_105a:1",
-       "text": "Explores the deep conceptual unity between “Shabbos” and “ma'aser”: both transform an ordinary, casual act (“achilas arai”) into a formal, sanctified meal (“achilas keva”) subject to Divine law."
       }
      ]
     }
@@ -123828,12 +123577,6 @@
        "ref": "Meiri on Pesachim 108a:4",
        "url": "https://www.sefaria.org/Meiri_on_Pesachim_108a:4",
        "text": "Meiri notes that a son’s duty to recline in front of his father stems from “chinuch” in freedom as much as from paternal waiver of honor."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 108a:5",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_108a:5",
-       "text": "Meiri underscores the sharp distinction halachah draws between learning a manual craft and receiving Torah wisdom: only a “talmid” learning Torah owes awe equivalent to the awe of Heaven."
       }
      ]
     },
@@ -123898,6 +123641,12 @@
        "ref": "Rashbam on Pesachim 108a:12:1",
        "url": "https://www.sefaria.org/Rashbam_on_Pesachim_108a:12:1",
        "text": "Rashbam explains the crisp resolution of the Baraisa stating \"even a student beside his teacher reclines\": this refers exclusively to a “shulya d’nagarei”—a carpenter’s apprentice or tradesman’s helper—toward whom the spiritual obligation of “mora rabach k’mora shamayim” does not apply."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 108a:5",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_108a:5",
+       "text": "Meiri underscores the sharp distinction halachah draws between learning a manual craft and receiving Torah wisdom: only a “talmid” learning Torah owes awe equivalent to the awe of Heaven."
       }
      ]
     },
@@ -126825,6 +126574,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 112a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_112a:1",
+       "text": "Meiri resolves the question: without the Mishnah's explicit ruling, one might have applied R' Akiva's famous maxim—'make your Shabbos like a weekday rather than rely on people'—to Pesach night as well. Instead, R' Akiva himself concedes here because of pirsumei nisa (publicizing the miracle of the Exodus)."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -126856,12 +126616,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 112a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_112a:1",
-       "text": "Meiri resolves the question: without the Mishnah's explicit ruling, one might have applied R' Akiva's famous maxim—'make your Shabbos like a weekday rather than rely on people'—to Pesach night as well. Instead, R' Akiva himself concedes here because of pirsumei nisa (publicizing the miracle of the Exodus)."
-      },
       {
        "author": "Rambam",
        "ref": "Mishneh Torah, Sabbath 30:7",
@@ -132504,6 +132258,12 @@
        "ref": "Rif Pesachim 26a:2",
        "url": "https://www.sefaria.org/Rif_Pesachim_26a:2",
        "text": "The Rif codifies Rava's ruling directly into practical halachah, anchoring the universal distinction between thanksgiving blessings (hoda'ah, past tense) and petitionary blessings (bakashah, present/future tense) across the entire siddur."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 117b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_117b:1",
+       "text": "The Meiri unites Rava's and Rabbi Zeira's rules under one coherent liturgical grammar: declarative blessings of praise and sanctification use past tense, while supplicatory blessings within the Amidah employ imperative or present-tense petitions."
       }
      ]
     },
@@ -132544,12 +132304,6 @@
        "ref": "Rashbam on Pesachim 117b:7:1",
        "url": "https://www.sefaria.org/Rashbam_on_Pesachim_117b:7:1",
        "text": "Rashbam explains Rabbi Zeira's parallel tense ruling: in Kiddush we say 'asher kideshanu b'mitzvosav' ('Who sanctified us with His commandments,' past tense), because Kiddush proclaims an already-established sanctity of the day; in the Amidah we say 'kadesheinu b'mitzvosav' ('Sanctify us with Your commandments,' imperative), because the Amidah is a plea for Divine assistance and spiritual renewal."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 117b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_117b:1",
-       "text": "The Meiri unites Rava's and Rabbi Zeira's rules under one coherent liturgical grammar: declarative blessings of praise and sanctification use past tense, while supplicatory blessings within the Amidah employ imperative or present-tense petitions."
       },
       {
        "author": "Rif",
@@ -133056,6 +132810,12 @@
        "ref": "Tosafot on Pesachim 118a:1:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_118a:1:1",
        "text": "Tosafos (“s.v. Mai Birkas HaShir”) harmonize the dispute between Rav Yehudah and Rabbi Yochanan so that our Seder liturgy incorporates both blessings: “Nishmas Kol Chai” is recited after “Hallel HaGadol” as the opening praise of “Birkas HaShir”, and “Yehalelucha” concludes the entire Hallel sequence over the fourth cup."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Pesachim 118a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Pesachim_118a:1",
+       "text": "The Meiri explains that all three opinions end at Psalm 137 (“Al naharos Bavel”), meaning Psalm 136 is universally the core of “Hallel HaGadol”; the dispute centers only on whether preceding psalms of ascent and election (“Shir HaMa'alos” or “Ki Yaakov bachar lo Yah”) are appended as its liturgical prelude."
       }
      ]
     },
@@ -133096,12 +132856,6 @@
        "ref": "Tosafot on Pesachim 118a:2:1",
        "url": "https://www.sefaria.org/Tosafot_on_Pesachim_118a:2:1",
        "text": "Tosafos examine the three opinions on where “Hallel HaGadol” begins—Psalm 136 (“Hodu”), Psalm 134 (“Shir HaMa'alos”), or Psalm 135:4 (“Ki Yaakov bachar lo Yah”)—and connect them to the halachic discussion of reciting “Hallel HaGadol” on public fast days broken by rain (Taanis 26a) as well as at the Pesach Seder."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Pesachim 118a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Pesachim_118a:1",
-       "text": "The Meiri explains that all three opinions end at Psalm 137 (“Al naharos Bavel”), meaning Psalm 136 is universally the core of “Hallel HaGadol”; the dispute centers only on whether preceding psalms of ascent and election (“Shir HaMa'alos” or “Ki Yaakov bachar lo Yah”) are appended as its liturgical prelude."
       }
      ]
     },
@@ -135028,17 +134782,6 @@
        "ref": "Rashbam on Pesachim 119a:14:1",
        "url": "https://www.sefaria.org/Rashbam_on_Pesachim_119a:14:1",
        "text": "Rashbam completes the antiphonal drama of Psalm 118:25–28: the brothers cry “Anah Hashem hoshiah na”, David responds “Anah Hashem hatzlichah na”, Yishai blesses “Baruch haba”, Shmuel responds “Berachnuchem mibeis Hashem”, all unite in “Kel Hashem vaya'er lanu”, Shmuel commands “Isru chag”, David affirms “Keili atah”, and all sing “Elokai aromimeka”!"
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha",
-       "ref": "Chidushei Agadot on Pesachim 119a:8",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_119a:8",
-       "text": "The Maharsha underscores the spiritual harmony achieved by the end of the psalm: initial sibling doubt (“Even ma'asu”) has transformed completely into unified communal blessing (“Kel Hashem vaya'er lanu”)."
       }
      ]
     }

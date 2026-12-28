@@ -69,6 +69,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 2a:4",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_2a:4",
+       "text": "Meiri clarifies that the Mishnah's illustrative format is designed for pedagogical clarity: rather than leaving 'two that are four' abstract, the Tanna immediately walks through concrete gestures across a doorway threshold so a student can track who performs the akirah and who performs the hanachah."
+      }
+     ]
+    },
+    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -91,9 +102,9 @@
      "entries": [
       {
        "author": "Meiri",
-       "ref": "Meiri on Shabbat 2a:4",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_2a:4",
-       "text": "Meiri clarifies that the Mishnah's illustrative format is designed for pedagogical clarity: rather than leaving 'two that are four' abstract, the Tanna immediately walks through concrete gestures across a doorway threshold so a student can track who performs the akirah and who performs the hanachah."
+       "ref": "Meiri on Shabbat 2a:5",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_2a:5",
+       "text": "Meiri notes that listing the homeowner separately confirms that liability in hotza'ah does not depend on which domain is 'primary'—both taking out from reshus hayachid to reshus harabbim and bringing in from reshus harabbim to reshus hayachid carry identical chatas liability when performed completely by one person."
       }
      ]
     },
@@ -123,12 +134,6 @@
        "ref": "Tosafot on Shabbat 2a:4:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_2a:4:1",
        "text": "Tosafos addresses the homeowner's mirror-image case, analyzing why both the transfer outward (placing in the poor man's hand) and the transfer inward (taking from the poor man's hand) constitute complete biblical melachos for the homeowner standing in the reshus hayachid, and why the Mishnah lists these explicitly rather than relying on symmetry alone."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 2a:5",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_2a:5",
-       "text": "Meiri notes that listing the homeowner separately confirms that liability in hotza'ah does not depend on which domain is 'primary'—both taking out from reshus hayachid to reshus harabbim and bringing in from reshus harabbim to reshus hayachid carry identical chatas liability when performed completely by one person."
       },
       {
        "author": "Rif",
@@ -2334,6 +2339,12 @@
        "ref": "Chidushei Chatam Sofer on Shabbat 4a:12",
        "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Shabbat_4a:12",
        "text": "The Chasam Sofer examines the implications of attributing the opening anonymous Mishnah (stam Mishnah) of Maseches Shabbos to R' Akiva rather than the Sages, highlighting the far-reaching halachic stakes of the dispute."
+      },
+      {
+       "author": "Chasam Sofer",
+       "ref": "Chidushei Chatam Sofer on Shabbat 4a:13",
+       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Shabbat_4a:13",
+       "text": "The Chasam Sofer examines the broader reach of kelutah across Talmudic domains—comparing Shabbos airspace to Gittin (divorce documents tossed into a courtyard's airspace)."
       }
      ]
     },
@@ -2380,12 +2391,6 @@
        "ref": "Ohr Sameach on Mishneh Torah, Sabbath 15:1:1",
        "url": "https://www.sefaria.org/Ohr_Sameach_on_Mishneh_Torah,_Sabbath_15:1:1",
        "text": "The Ohr Sameach analyzes the ontological nature of 'kelutah': does airspace create a legal fiction of resting on the ground below, or does it endow the airspace itself with the capacity to accept a hanachah?"
-      },
-      {
-       "author": "Chasam Sofer",
-       "ref": "Chidushei Chatam Sofer on Shabbat 4a:13",
-       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Shabbat_4a:13",
-       "text": "The Chasam Sofer examines the broader reach of kelutah across Talmudic domains—comparing Shabbos airspace to Gittin (divorce documents tossed into a courtyard's airspace)."
       }
      ]
     },
@@ -3156,12 +3161,6 @@
        "ref": "Meiri on Shabbat 5a:3",
        "url": "https://www.sefaria.org/Meiri_on_Shabbat_5a:3",
        "text": "The Meiri explains that R' Yose bar R' Yehudah treats the elevated surface as a self-contained private domain (“reshus hayachid”), in contrast to the Sages who require surrounding walls (“mechitzos”) to form a “reshus hayachid”."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 5a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_5a:1",
-       "text": "The Rashba reconciles the Baraisa here with the parallel “sugyos” in “Eruvin” 33b, “Gittin” 79a, and “Shabbos” 101a, clarifying the exact conditions under which a “traskal” on a pole qualifies as a “reshus hayachid”."
       }
      ]
     },
@@ -4332,6 +4331,12 @@
        "ref": "Mishneh Torah, Sabbath 14:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sabbath_14:1",
        "text": "The Rambam opens Chapter 14 of “Hilchos Shabbos” with this exact four-domain architecture, explaining that all laws of “hotza'ah”, “hachnasah”, and “eruvin” depend on classifying every space into one of these four categories."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 6a:10",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_6a:10",
+       "text": "The Meiri explains that the Baraisa uses the emphatic term “zu hi reshus hayachid” ('this is a private domain') to prepare the exclusion of R' Yehudah's bridging-beam ruling on line 6a:16."
       }
      ]
     },
@@ -4367,12 +4372,6 @@
        "ref": "Mishneh Torah, Sabbath 14:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sabbath_14:1",
        "text": "The Rambam codifies the exact dimensions—ten “tefachim” high (or deep) by four “tefachim” wide—confirming that vertical boundaries of ten “tefachim” create an autonomous private domain."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 6a:10",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_6a:10",
-       "text": "The Meiri explains that the Baraisa uses the emphatic term “zu hi reshus hayachid” ('this is a private domain') to prepare the exclusion of R' Yehudah's bridging-beam ruling on line 6a:16."
       }
      ]
     },
@@ -4975,12 +4974,6 @@
        "ref": "Tosafot on Shabbat 6b:8:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_6b:8:1",
        "text": "Analyzes the mechanics of “he'elem echad” and “shogeg”, comparing the count of “melachos” in Shabbos with the principles of multiple “chatas” liabilities in Kerisus and Makkos."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 6b:3",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_6b:3",
-       "text": "Highlights the sharp clash between a literal reading of Issi's statement ('liable for only one') and R' Yochanan's view that every “melachah” carries independent “chatas” culpability."
       }
      ]
     },
@@ -9075,6 +9068,12 @@
        "ref": "Tosafot on Shabbat 11a:8:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_11a:8:1",
        "text": "Tosafos clarifies why ordinary students and scholars today must pause even for the Amidah, since we do not attain the uninterrupted immersion of Rabbi Shimon bar Yochai and his circle."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 11a:9",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_11a:9",
+       "text": "The Meiri explains that calibrating the lunar-solar calendar carries the weight of a foundational communal obligation (oskim b'tzorchei tzibbur), applying the principle that one engaged in a mitzvah is exempt from another mitzvah."
       }
      ]
     },
@@ -9121,12 +9120,6 @@
        "ref": "Tosafot on Shabbat 11a:9:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_11a:9:1",
        "text": "Tosafos distinguishes between individual Torah study (which pauses for biblical Krias Shema) and the sacred communal act of sanctifying the calendar (which governs all festivals and time-bound mitzvos for all of Yisrael)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 11a:9",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_11a:9",
-       "text": "The Meiri explains that calibrating the lunar-solar calendar carries the weight of a foundational communal obligation (oskim b'tzorchei tzibbur), applying the principle that one engaged in a mitzvah is exempt from another mitzvah."
       }
      ]
     },
@@ -15195,6 +15188,12 @@
        "ref": "Rashi on Shabbat 19a:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_19a:7:1",
        "text": "Rashi defines “bei davar” as a fixed postal station or courier relay in the town. If the town has a regular “bei davar”, one may send a letter even on Friday with a fixed fee because couriers run steadily on their own schedules; without a “bei davar”, sending on Friday without a fixed fee—or under risky deadlines—is forbidden lest the courier appear to act as the Jew's personal “Shabbos” messenger."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 19a:5",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_19a:5",
+       "text": "Meiri notes how strikingly modern the Talmud's postal-office logic is: an institutionalized public carrier operates independently of any individual sender's “Shabbos” instruction."
       }
      ]
     },
@@ -15230,12 +15229,6 @@
        "ref": "Tosafot on Shabbat 19a:8:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_19a:8:1",
        "text": "Tosafos explain why Rabban Shimon ben Gamliel dispenses with stipulating rest on “Shabbos”: when sailing aboard a commercial vessel with a Gentile captain, the stipulation is often futile, and the Sages permitted “dvar mitzvah” travel without imposing unrealistic demands."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 19a:5",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_19a:5",
-       "text": "Meiri notes how strikingly modern the Talmud's postal-office logic is: an institutionalized public carrier operates independently of any individual sender's “Shabbos” instruction."
       }
      ]
     },
@@ -15703,10 +15696,10 @@
        "text": "Identifies ma'achal Ben Derosai as food cooked to the minimal stage eaten by the famed bandit Ben Derosai—one-third cooked—sufficient to remove the temptation to stoke the coals."
       },
       {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 20a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_20a:1",
-       "text": "Notes how Chananya's baraisa harmonizes meat, onions, and eggs under the single functional benchmark of Ben Derosai's cooking threshold."
+       "author": "Rashba",
+       "ref": "Rashba on Shabbat 37b:10",
+       "url": "https://www.sefaria.org/Rashba_on_Shabbat_37b:10",
+       "text": "Rashba introduces the pivotal transition from “erev Shabbos” rules (“shehiyah”) to the post-facto status (“b'dieved”) of food left on an unbanked stove that continued cooking on Shabbos—the question posed to Rabbi Chiya bar Abba."
       }
      ]
     },
@@ -17440,6 +17433,12 @@
        "ref": "Chidushei Agadot on Shabbat 21b:4",
        "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_21b:4",
        "text": "Probes the deep conceptual symmetry between the two rationales: Beis Shammai focus on potential remaining/diminishing external threat, while Beis Hillel focus on realized, accumulating sanctity."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 21b:4",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_21b:4",
+       "text": "Recounts the two elders in Sidon who followed opposing practices—one descending like Beis Shammai (parei hachag) and one ascending like Beis Hillel (ma'alin bakodesh)—reflecting the living pluralism prior to final codification."
       }
      ]
     },
@@ -17520,12 +17519,6 @@
        "ref": "Tosafot on Shabbat 21b:8:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b:8:1",
        "text": "Details the baraisa's placement hierarchy for pirsumei nisa: outside the doorway opening to the public domain, at a street-facing window if living upstairs, and on one's table during times of danger (b'sha'as hasakanah)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 21b:4",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_21b:4",
-       "text": "Recounts the two elders in Sidon who followed opposing practices—one descending like Beis Shammai (parei hachag) and one ascending like Beis Hillel (ma'alin bakodesh)—reflecting the living pluralism prior to final codification."
       }
      ]
     },
@@ -21604,6 +21597,12 @@
        "ref": "Teshuvot Meshiv Davar, Volume I 37:15",
        "url": "https://www.sefaria.org/Teshuvot_Meshiv_Davar,_Volume_I_37:15",
        "text": "Reflects on the intellectual honesty of Amoraim retracting a previously stated distinction when confronted with a clearer Tannaic text."
+      },
+      {
+       "author": "Penei Yehoshua",
+       "ref": "Penei Yehoshua on Shabbat 27a:10",
+       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_27a:10",
+       "text": "Notes the textual nuance of Rav Pappa's suggestion and why the Gemara immediately tests it with an obvious kal va'chomer."
       }
      ]
     },
@@ -21639,17 +21638,6 @@
        "ref": "Mishneh Torah, Diverse Species 10:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Diverse_Species_10:1",
        "text": "Codifies the biblical prohibition of shaatnez as strictly limited to wool and linen, whether worn or draped for warmth."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Penei Yehoshua",
-       "ref": "Penei Yehoshua on Shabbat 27a:10",
-       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_27a:10",
-       "text": "Notes the textual nuance of Rav Pappa's suggestion and why the Gemara immediately tests it with an obvious kal va'chomer."
       }
      ]
     },
@@ -23712,12 +23700,6 @@
        "ref": "Rashi on Shabbat 29b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_29b:3:1",
        "text": "Rashi introduces the new Mishnah (2:4): one may not pierce an eggshell, fill it with oil, and set it atop a lamp to drip continuously—even if the vessel is earthenware—lest one come to draw oil from it on Shabbos. Rabbi Yehudah permits it, and if the potter attached it from the outset, all agree it is permitted."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 29b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_29b:2",
-       "text": "The Meiri explains that when the potter permanently bonds the oil bowl to the lamp body, both function as a single unified lamp, removing the temptation to treat the upper vessel as an independent oil store."
       }
      ]
     },
@@ -23833,12 +23815,6 @@
        "ref": "Rabbeinu Chananel on Shabbat 29b:4",
        "url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Shabbat_29b:4",
        "text": "Rabbeinu Chananel recounts the incident in the attic of Beis Natzah in Lod, where Rabbi Yehudah and his colleagues filled a pierced eggshell with oil on Shabbos and placed it over a lamp—and Rabbi Tarfon and the Elders said nothing."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 29b:4",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_29b:4",
-       "text": "The Meiri notes the pedagogical value of historical precedents ('ma'aseh rav'): Rabbi Yehudah cites the silence of senior Tannaim as silent ratification of his lenient view permitting the eggshell dripper."
       }
      ]
     },
@@ -28349,12 +28325,6 @@
        "ref": "Ben Yehoyada on Shabbat 34a:6",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_34a:6",
        "text": "Elaborates on why Rav Ashi needed no explicit tradition to deduce speaking gently: Erev Shabbos is a moment of heightened pressure, and harsh rebuke causes people to hide omissions out of fear, defeating the entire purpose of the halachic reminder."
-      },
-      {
-       "author": "Maharsha (Chidushei Agadot)",
-       "ref": "Chidushei Agadot on Shabbat 34a:4",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_34a:4",
-       "text": "Comments on the structure of the mnemonic, noting how Talmudic academies utilized concise memory anchors to safeguard oral traditions from inversion across generations."
       }
      ]
     },
@@ -28436,6 +28406,12 @@
        "ref": "Gilyon HaShas on Shabbat 34a:5",
        "url": "https://www.sefaria.org/Gilyon_HaShas_on_Shabbat_34a:5",
        "text": "Cross-references the upcoming statements of Rabbi Abba throughout Maseches Shabbos corresponding to each element of the mnemonic."
+      },
+      {
+       "author": "Maharsha (Chidushei Agadot)",
+       "ref": "Chidushei Agadot on Shabbat 34a:4",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_34a:4",
+       "text": "Comments on the structure of the mnemonic, noting how Talmudic academies utilized concise memory anchors to safeguard oral traditions from inversion across generations."
       }
      ]
     },
@@ -31045,12 +31021,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 37b:10",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_37b:10",
-       "text": "Rashba introduces the pivotal transition from “erev Shabbos” rules (“shehiyah”) to the post-facto status (“b'dieved”) of food left on an unbanked stove that continued cooking on Shabbos—the question posed to Rabbi Chiya bar Abba."
-      },
-      {
        "author": "Ba'al HaMaor",
        "ref": "HaMaor HaKatan on Shabbat 16a:2",
        "url": "https://www.sefaria.org/HaMaor_HaKatan_on_Shabbat_16a:2",
@@ -31101,12 +31071,6 @@
        "ref": "Tosafot on Shabbat 38a:1:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_38a:1:1",
        "text": "Tosafos explains that the forgotten pot contained food less than “ma'achal Ben Derosai” (or raw food) on an unswept, unbanked stove, and distinguishes whether the Rabbinic decree penalizes genuine forgetfulness to prevent deceitful claims."
-      },
-      {
-       "author": "Ba'al HaMaor & Rashba",
-       "ref": "Rashba on Shabbat 37b:10",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_37b:10",
-       "text": "Rashba and the “Ba'al HaMaor” compare the “ma'aseh Shabbos” ruling here with parallel “sugyos” in “Chullin” 15a and “Gittin” 53b regarding benefiting from a Shabbos violation."
       }
      ]
     },
@@ -33615,6 +33579,12 @@
        "ref": "Tosafot on Shabbat 41a:2:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_41a:2:1",
        "text": "Tosafos clarifies the difference between direct gripping (forbidden out of kedushah and guarding against improper arousal) and lightly shielding oneself from onlookers out of tzniyus (modesty)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 41a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_41a:1",
+       "text": "The Meiri generalizes this psychological principle in halachah: genuine fear or preoccupation (bi'asusa) acts as a legal presumption (chazakah) neutralizing certain concerns of improper intent."
       }
      ]
     },
@@ -33644,12 +33614,6 @@
        "ref": "Rashi on Shabbat 41a:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_41a:3:1",
        "text": "Rashi explains Abaye's analogy to an invading troop (boleshes) entering a town in wartime: just as acute fear (bi'asusa) deters soldiers from pausing to pour idolatrous libations, fear of losing footing in a swift river current removes improper thoughts."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 41a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_41a:1",
-       "text": "The Meiri generalizes this psychological principle in halachah: genuine fear or preoccupation (bi'asusa) acts as a legal presumption (chazakah) neutralizing certain concerns of improper intent."
       }
      ]
     },
@@ -35460,12 +35424,6 @@
        "ref": "Tosafot on Shabbat 43b:6:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_43b:6:1",
        "text": "Tosafos discusses why spreading the mat over the living people does not violate the rabbinic prohibition of constructing a temporary tent (ohel arai) when performed in the manner described by the Gemara."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 43b:3",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_43b:3",
-       "text": "The Meiri summarizes the halachic architecture of the two-person shade maneuver, emphasizing that every step has an authentic immediate benefit for the living participants rather than serving as a bare legal fiction."
       }
      ]
     },
@@ -35909,12 +35867,6 @@
        "ref": "Beit Yosef, Orach Chayim 310:2:1",
        "url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim_310:2:1",
        "text": "The Beis Yosef (Orach Chayim 310:2) applies Mar Zutra's small-versus-large distinction to evaluate when human expectation overrides muktzeh status on Shabbos."
-      },
-      {
-       "author": "Penei Yehoshua",
-       "ref": "Penei Yehoshua on Shabbat 44a:12",
-       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_44a:12",
-       "text": "The Penei Yehoshua discusses how Mar Zutra's rejection of Ulla's split reshapes the understanding of Rabbi Shimon's position on extinguished Shabbos lamps."
       }
      ]
     },
@@ -36344,6 +36296,12 @@
        "ref": "Tosafot on Shabbat 45a:3:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_45a:3:1",
        "text": "Tosafos clarifies how the oil in a burning lamp differs from ordinary muktzeh—fusing mitzvah designation with the Shabbos prohibition against extinguishing or tampering with a live flame."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 45a:3",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_45a:3",
+       "text": "The Meiri explains why sukkah decorations function as a classic test of huktzah l'mitzvaso (set aside for the mitzvah of beautifying the sukkah), challenging an overly narrow reading of Rabbi Yochanan's statement."
       }
      ]
     },
@@ -36390,12 +36348,6 @@
        "ref": "Tosafot on Shabbat 45a:4:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_45a:4:1",
        "text": "Tosafos raises Rabbeinu Tam's famous discussion regarding the exact wording of the prior condition (tenai) needed before Sukkos to prevent sukkah decorations from becoming forbidden throughout the festival."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 45a:3",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_45a:3",
-       "text": "The Meiri explains why sukkah decorations function as a classic test of huktzah l'mitzvaso (set aside for the mitzvah of beautifying the sukkah), challenging an overly narrow reading of Rabbi Yochanan's statement."
       }
      ]
     },
@@ -36881,6 +36833,12 @@
        "ref": "Beit Yosef, Orach Chayim 324:7:1",
        "url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim_324:7:1",
        "text": "The Beis Yosef (Orach Chayim 324:7) brings this debate into the practical halachah of feeding a carcass that died on Shabbos to dogs."
+      },
+      {
+       "author": "Penei Yehoshua",
+       "ref": "Penei Yehoshua on Shabbat 45b:7",
+       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_45b:7",
+       "text": "The Penei Yehoshua examines why beitzas efroach uniquely satisfies both versions of Rava while keeping Rabbi Yochanan nominally aligned with Rabbi Shimon."
       }
      ]
     },
@@ -36922,17 +36880,6 @@
        "ref": "Chiddushei Ramban on Shabbat 45b:2",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Shabbat_45b:2",
        "text": "The Ramban analyzes the conceptual bond between muktzeh and nolad, showing why Rav Nachman treats them as two expressions of a single Tannaitic attitude toward Shabbos preparation."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Penei Yehoshua",
-       "ref": "Penei Yehoshua on Shabbat 45b:7",
-       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_45b:7",
-       "text": "The Penei Yehoshua examines why beitzas efroach uniquely satisfies both versions of Rava while keeping Rabbi Yochanan nominally aligned with Rabbi Shimon."
       }
      ]
     },
@@ -42212,12 +42159,6 @@
        "ref": "Tosafot on Shabbat 50b:10:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_50b:10:1",
        "text": "Tosafos adds an influential practical leniency: embarrassment (bushah) at appearing among people with visible dirt or blemishes qualifies as genuine distress (tzar), rendering removal permitted."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 50b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_50b:2",
-       "text": "The Meiri synthesizes the baraisa's test of intent—distress vs. vanity—showing that halachah evaluates the inner purpose of personal grooming."
       }
      ]
     }
@@ -43206,6 +43147,12 @@
        "ref": "Meiri on Shabbat 51b:5",
        "url": "https://www.sefaria.org/Meiri_on_Shabbat_51b:5",
        "text": "The Meiri summarizes the principle governing all of Chapter 5: whatever serves as a necessary safeguard (shmira) for an animal is treated like a garment for a human, whereas anything superfluous is a burden."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 51b:9",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_51b:9",
+       "text": "The Meiri emphasizes that the Mishnah's phrase 'and be pulled by them' confirms that the chain is an active instrument of control, not an ornament or burden."
       }
      ]
     },
@@ -43241,12 +43188,6 @@
        "ref": "Rashi on Shabbat 51b:8:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_51b:8:1",
        "text": "Rashi explains that the neck-chain (shir) carried a fixed ring through which a cord or strap was threaded to lead the animal securely—hence animals that normally wear a shir may go out wearing it and be pulled by it on Shabbos."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 51b:9",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_51b:9",
-       "text": "The Meiri emphasizes that the Mishnah's phrase 'and be pulled by them' confirms that the chain is an active instrument of control, not an ornament or burden."
       }
      ]
     },
@@ -44777,12 +44718,6 @@
        "ref": "Rashi on Shabbat 52b:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_52b:7:1",
        "text": "Explains Kelim 25:9: a utensil enters (becomes susceptible to) tumah through mere mental intent (machshavah) to treat it as finished, yet cannot exit tumah except through an actual physical act (shinui ma'aseh)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 52b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_52b:2",
-       "text": "Highlights the conceptual weight of Kelim 25:9: human intention suffices to “build” halachic status, whereas dismantling it demands tangible physical action."
       },
       {
        "author": "Rambam (Hilchos Kelim)",
@@ -46866,6 +46801,12 @@
        "ref": "Rashi on Shabbat 53b:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_53b:13:1",
        "text": "Rav Yehudah harmonizes the two baraisos practically without invoking a Tannaic dispute: a tightly fastened udder pouch is permitted because it will not fall off, whereas a loosely tied pouch is forbidden lest it slip off and the owner carry it in a public domain."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 53b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_53b:1",
+       "text": "The Meiri compares the interpretive methodologies of Rav Yehudah (harmonizing) and Rav Yosef (attributing baraisos to known Mishnaic Tannaim)."
       }
      ]
     },
@@ -46906,12 +46847,6 @@
        "ref": "Rashi on Shabbat 53b:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_53b:14:1",
        "text": "Rav Yosef challenges Rav Yehudah's unstated distinction, arguing that the two baraisos map cleanly onto the explicit Tannaic dispute in our Mishnah (52b) over tying goats' udders—Rabbi Yose forbidding, and the Tanna Kamma or Rabbi Yehudah permitting."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 53b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_53b:1",
-       "text": "The Meiri compares the interpretive methodologies of Rav Yehudah (harmonizing) and Rav Yosef (attributing baraisos to known Mishnaic Tannaim)."
       }
      ]
     },
@@ -48469,6 +48404,12 @@
        "ref": "Rosh on Shabbat 5:6:2",
        "url": "https://www.sefaria.org/Rosh_on_Shabbat_5:6:2",
        "text": "Synthesizes the Mishnah's four disqualifications for donkeys alongside the Rif and Rambam, establishing which attachments serve genuine guarding (“shemirah”) versus mere convenience or commercial display."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 54b:3",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_54b:3",
+       "text": "Notes that even lightweight items like colored threads tied to a rooster's leg are forbidden on Shabbos when they function merely as ownership markers rather than garments or essential restraints."
       }
      ]
     },
@@ -48509,12 +48450,6 @@
        "ref": "Rashi on Shabbat 54b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_54b:3:1",
        "text": "Clarifies that the Mishnah's rulings on poultry and rams target everyday agricultural attachments: identification threads and anti-hopping straps on roosters, and small wheeled carts tied under the heavy fat tails of male rams."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 54b:3",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_54b:3",
-       "text": "Notes that even lightweight items like colored threads tied to a rooster's leg are forbidden on Shabbos when they function merely as ownership markers rather than garments or essential restraints."
       },
       {
        "author": "Meiri",
@@ -48933,12 +48868,6 @@
        "ref": "Rashi on Shabbat 54b:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_54b:12:1",
        "text": "Explains Rav Pappa bar Shmuel's revised suggestion: when a ewe crouches in labor to give birth, they warm her with two oiled compresses—one on her forehead and one on her womb."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 54b:10",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_54b:10",
-       "text": "Records Rav Nachman's parallel quip comparing this deluxe double-compress care to his famously aristocratic wife Yalta, daughter of the Exilarch, prompting the Gemara to seek a more realistic veterinary explanation."
       }
      ]
     },
@@ -51470,12 +51399,6 @@
        "ref": "Petach Einayim on Shabbat 56a:5",
        "url": "https://www.sefaria.org/Petach_Einayim_on_Shabbat_56a:5",
        "text": "The Chida examines how each Tanna seeks to preserve the moral stature of Shmuel's sons as judges while still accounting honestly for the stern scriptural phrase 'vayetu acharei ha'batza'."
-      },
-      {
-       "author": "Maharsha (Chidushei Agadot)",
-       "ref": "Chidushei Agadot on Shabbat 56a:3",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_56a:3",
-       "text": "The Maharsha probes whether Rav meant I Melachim 15:5 excludes other “deliberate” sins, whereas accepting Tziva's slander was an error of premature trust rather than willful malice."
       }
      ]
     },
@@ -52005,6 +51928,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha (Chidushei Agadot)",
+       "ref": "Chidushei Agadot on Shabbat 56a:3",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_56a:3",
+       "text": "The Maharsha probes whether Rav meant I Melachim 15:5 excludes other “deliberate” sins, whereas accepting Tziva's slander was an error of premature trust rather than willful malice."
+      }
+     ]
+    },
+    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -52030,12 +51964,6 @@
        "ref": "Rashi on Shabbat 56a:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_56a:14:1",
        "text": "Rashi unpacks Rav's critique of Tziva's first report (II Shmuel 9:4): when asked where Mefivoshes lived, Tziva answered 'Lo Devar'—a disparaging pun implying 'no substance, no Torah.' Once Dovid met Mefivoshes and saw his greatness, he should have recognized Tziva as a slanderer and never trusted him again."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 56a:5",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_56a:5",
-       "text": "The Meiri extracts a sharp practical rule from Dovid's mistake: once an informant is caught exaggerating or speaking maliciously about another, a judge or leader loses all justification for trusting his subsequent reports without corroboration."
       }
      ]
     },
@@ -53311,17 +53239,6 @@
        "ref": "Rashba on Shabbat 57a:1",
        "url": "https://www.sefaria.org/Rashba_on_Shabbat_57a:1",
        "text": "The Rashba distinguishes between knots tied strictly for holding hair and ornamental threads, exploring when loosening suffices versus complete removal prior to immersion (cf. Shulchan Aruch Yoreh De'ah 198:2)."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Chatam Sofer",
-       "ref": "Chidushei Chatam Sofer on Shabbat 57a:2",
-       "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Shabbat_57a:2",
-       "text": "The Chatam Sofer unpacks the interplay between Shabbos carrying decrees and hilchos chatzitzah, clarifying the practical criteria for modern hair-ties and braided accessories."
       }
      ]
     },
@@ -55159,12 +55076,6 @@
        "ref": "Rashi on Shabbat 58a:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_58a:13:1",
        "text": "Shows the absurdity if the baraisa spoke of unfired clay/earth seals: saying 'specifically these are pure' would wrongly imply ordinary unfired earth vessels receive “tumah”."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 58a:5",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_58a:5",
-       "text": "Confirms that unfired clay (“klei adamah”) is universally exempt from “tumah”, making a specific exclusion for clay seals legally redundant."
       }
      ]
     },
@@ -56557,12 +56468,6 @@
        "ref": "Rashba on Shabbat 59b:1",
        "url": "https://www.sefaria.org/Rashba_on_Shabbat_59b:1",
        "text": "Explains the core decree of dilma shalfa u'machvya ('lest she remove it and show it to her friend'): the Sages feared a woman might slip off an exquisite ornament in reshus ha'rabim to admire it, inadvertently carrying it four amos. Rabbi Eliezer carves out an exception for a prominent woman (ishah chashuvah) whose dignity prevents her from removing it publicly."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 59b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_59b:2",
-       "text": "Clarifies that Rabbi Meir views a heavy, unusual golden city-crown as lacking the status of standard attire altogether, whereas the Sages accept it as an ornament and merely apply the standard Rabbinic decree against showpiece jewelry."
       }
      ]
     },
@@ -56994,6 +56899,12 @@
        "ref": "Rosh on Shabbat 6:6:1",
        "url": "https://www.sefaria.org/Rosh_on_Shabbat_6:6:1",
        "text": "Notes that structural fastening (mafrachayasa) removes the concern that the headpiece might slip off or be casually removed in reshus ha'rabim."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 59b:6",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_59b:6",
+       "text": "Frames the resoka ruling as a direct application of the broader Shabbos principle distinguishing firmly anchored head-coverings from loose, easily detached ornaments."
       }
      ]
     },
@@ -57225,12 +57136,6 @@
        "ref": "Chiddushei Ramban on Shabbat 59b:2",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Shabbat_59b:2",
        "text": "Clarifies how a ring's seal—when made of a distinct material from the band—illustrates whether the functional centerpiece defines the entire object's legal category."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 59b:6",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_59b:6",
-       "text": "Frames the resoka ruling as a direct application of the broader Shabbos principle distinguishing firmly anchored head-coverings from loose, easily detached ornaments."
       }
      ]
     },
@@ -57544,6 +57449,12 @@
        "ref": "Rashi on Shabbat 60a:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_60a:7:1",
        "text": "Explains the opening items of the second Mishnah of Perek Bameh Ishah: a man may not go out on Shabbos with a nail-studded sandal (sandal hamesumar), a single sandal without a wound on his foot, tefillin, an amulet (kame'a) unless from an expert (mumcheh), a coat of mail (shiryon), a helmet (kasda), or greaves (magafayim)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 60a:9",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_60a:9",
+       "text": "Highlights the puzzle opening the Gemara: unlike loose jewelry that might be removed and displayed, sturdy iron-studded footwear is the textbook example of normal attire—demanding a specific historical explanation for why the Sages banned it."
       }
      ]
     },
@@ -57565,17 +57476,6 @@
    "gemara_url": "https://www.sefaria.org/Shabbat.60a.8",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 60a:9",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_60a:9",
-       "text": "Highlights the puzzle opening the Gemara: unlike loose jewelry that might be removed and displayed, sturdy iron-studded footwear is the textbook example of normal attire—demanding a specific historical explanation for why the Sages banned it."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -57956,12 +57856,6 @@
        "ref": "Rashi on Shabbat 60b:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_60b:5:1",
        "text": "Maps Rabbi Yochanan's explanation to Rav Shemen bar Abba: for five nails, two on each side (toe and heel areas) and one on the straps (tresiyosav); for Rabbi Chanina's seven, three on each side and one on the straps."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 60b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_60b:1",
-       "text": "Notes that the exact geometric distribution—balanced symmetrically along the edges plus a single nail at the strap—prevents the nails from acting as heavy load-bearing cleats."
       },
       {
        "author": "Rif",
@@ -60109,17 +60003,6 @@
      ]
     },
     {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharam",
-       "ref": "Maharam on Shabbat 62a:1",
-       "url": "https://www.sefaria.org/Maharam_on_Shabbat_62a:1",
-       "text": "The Maharam confirms how this leather-covering distinction resolves both the Shabbos carrying risk and the Rabbi Oshaya Baraisa seamlessly."
-      }
-     ]
-    },
-    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -62158,6 +62041,12 @@
        "ref": "Rashi on Shabbat 63a:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_63a:5:1",
        "text": "Explains the Sages' sharp rebuttal from Isaiah 2:4: if weapons were genuine ornaments, they would not be dismantled and beaten into plowshares and pruning hooks in the Messianic era."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 63a:3",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_63a:3",
+       "text": "Distinguishes between the biris, securely fastened as an adornment, and items prone to slipping off and being carried four amos in the public domain."
       }
      ]
     },
@@ -62209,12 +62098,6 @@
        "ref": "Rashi on Shabbat 63a:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_63a:6:1",
        "text": "Explains the biris (leg-garter) worn by women: because it is a mere decorative band lacking independent utility as a garment or utensil, it is incapable of contracting tumah and permitted on Shabbos."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 63a:3",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_63a:3",
-       "text": "Distinguishes between the biris, securely fastened as an adornment, and items prone to slipping off and being carried four amos in the public domain."
       }
      ]
     },
@@ -63040,6 +62923,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Agadot on Shabbat 63a:10",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_63a:10",
+       "text": "Notes the poetic adjacency of verses 13 and 14: the razor-thin margin between drawing God close and driving Him away lies entirely in how scholars treat one another's voices."
+      }
+     ]
+    },
+    {
      "cat": "Mussar & Machshavah",
      "entries": [
       {
@@ -63076,17 +62970,6 @@
        "ref": "Rashi on Shabbat 63a:24:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_63a:24:1",
        "text": "Reads the very next verse, Shir HaShirim 8:14 ('Flee, my Beloved'), as a stark warning: when scholars fail to listen respectfully to one another, they cause the Shechinah to depart from Israel."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha",
-       "ref": "Chidushei Agadot on Shabbat 63a:10",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_63a:10",
-       "text": "Notes the poetic adjacency of verses 13 and 14: the razor-thin margin between drawing God close and driving Him away lies entirely in how scholars treat one another's voices."
       }
      ]
     },
@@ -63853,6 +63736,12 @@
        "ref": "Ben Yehoyada on Shabbat 63b:4",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_63b:4",
        "text": "The Ben Yehoyada reflects on the symbolic placement of the Divine Name on the Kohen Gadol's forehead—elevating human thought and atoning for brazenness."
+      },
+      {
+       "author": "Maharam",
+       "ref": "Maharam on Shabbat 63b:1",
+       "url": "https://www.sefaria.org/Maharam_on_Shabbat_63b:1",
+       "text": "The Maharam addresses the textual discrepancy between the Baraisa's two-line tradition and Rabbi Elazar's eyewitness single-line report, noting how both views remained preserved in Rabbinic memory."
       }
      ]
     },
@@ -63888,12 +63777,6 @@
     {
      "cat": "Acharonim",
      "entries": [
-      {
-       "author": "Maharam",
-       "ref": "Maharam on Shabbat 63b:1",
-       "url": "https://www.sefaria.org/Maharam_on_Shabbat_63b:1",
-       "text": "The Maharam addresses the textual discrepancy between the Baraisa's two-line tradition and Rabbi Elazar's eyewitness single-line report, noting how both views remained preserved in Rabbinic memory."
-      },
       {
        "author": "Torah Temimah",
        "ref": "Torah Temimah on Torah, Exodus 28:36:1",
@@ -69368,12 +69251,6 @@
      "cat": "Acharonim",
      "entries": [
       {
-       "author": "Maharshal (Chochmas Shlomo)",
-       "ref": "Chokhmat Shlomo on Shabbat 67b:1",
-       "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Shabbat_67b:1",
-       "text": "The Maharshal clarifies the exact verb for stirring a vessel before chicks (migus) as an omen—distinct from actually preparing or serving feed to the birds."
-      },
-      {
        "author": "Rabbi Adin Steinsaltz",
        "ref": "Steinsaltz on Shabbat 67b:8",
        "url": "https://www.sefaria.org/Steinsaltz_on_Shabbat_67b:8",
@@ -69545,6 +69422,12 @@
        "ref": "Rashi on Shabbat 67b:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_67b:13:1",
        "text": "Rashi clarifies the practical physics of both lamp preparations: placing a lump of salt (gargir shel melach) in an oil lamp makes the flame burn brighter and clearer, while setting cool clay or earthenware beneath the lamp slows oil consumption."
+      },
+      {
+       "author": "Maharsha (Chidushei Aggados)",
+       "ref": "Chidushei Agadot on Shabbat 67b:3",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_67b:3",
+       "text": "The Maharsha underscores why the Tanna lists these immediately after the pot aids: once a household measure achieves a real, observable physical benefit, it stands entirely outside the shadow of darchei haEmori."
       }
      ]
     },
@@ -69574,6 +69457,12 @@
        "ref": "Rashi on Shabbat 67b:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_67b:14:1",
        "text": "Rashi explains both cases of wasteful fuel loss: covering an oil lamp causes trapped heat to burn the oil faster, while leaving naphtha uncovered allows it to evaporate needlessly—both violating bal tashchis."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 67b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_67b:1",
+       "text": "Meiri frames this joyous toast as the forerunner of 'L'chaim!': far from magical superstition, wishing life and vitality to Torah sages elevates a festive meal with gratitude and kavod haTorah."
       }
      ]
     }
@@ -69592,18 +69481,6 @@
        "ref": "Rashi on Shabbat 67b:15:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_67b:15:1",
        "text": "Rashi notes Rabbi Akiva's beloved toast at his son's wedding feast—'Chamar v'chayin l'fum Rabbanan' ('Wine and life for the mouth of the Rabbis!')—proving that warm expressions of blessing for scholars are praiseworthy, not darchei haEmori."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 67b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_67b:1",
-       "text": "Meiri frames this joyous toast as the forerunner of 'L'chaim!': far from magical superstition, wishing life and vitality to Torah sages elevates a festive meal with gratitude and kavod haTorah."
-      },
-      {
-       "author": "Maharsha (Chidushei Aggados)",
-       "ref": "Chidushei Agadot on Shabbat 67b:3",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_67b:3",
-       "text": "The Maharsha underscores why the Tanna lists these immediately after the pot aids: once a household measure achieves a real, observable physical benefit, it stands entirely outside the shadow of darchei haEmori."
       }
      ]
     },
@@ -70711,6 +70588,12 @@
        "ref": "Tosafot Rid on Shabbat 69a:1",
        "url": "https://www.sefaria.org/Tosafot_Rid_on_Shabbat_69a:1",
        "text": "Compares the “techumim” resolution under Reish Lakish with Rabbi Yochanan's simpler explanation (knowing the “lav” while forgetting “kares”)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 69a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_69a:1",
+       "text": "Clarifies the systematic pairing of Baraisos in this sugya so that each Tannaitic source maps consistently onto either Monbaz or the Sages."
       }
      ]
     },
@@ -70740,12 +70623,6 @@
        "ref": "Rashi on Shabbat 69a:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_69a:7:1",
        "text": "Identifies the Tanna of the Baraisa holding that partial-error cases—even “shigegas karban”—incur a “chatas”: it must be Monbaz, who alone accepts ignorance of the offering as “shegagah”."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 69a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_69a:1",
-       "text": "Clarifies the systematic pairing of Baraisos in this sugya so that each Tannaitic source maps consistently onto either Monbaz or the Sages."
       },
       {
        "author": "Rabbeinu Chananel",
@@ -72032,6 +71909,12 @@
        "ref": "Mishneh Torah, Offerings for Unintentional Transgressions 7:10",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions_7:10",
        "text": "Codifies that two half-measures performed across distinct “he'elem” lapses of opposite types do not combine to create “chatas” liability."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 71a:3",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_71a:3",
+       "text": "Clarifies why distinct forbidden substances cannot combine even when consumed in the same “he'elem”."
       }
      ]
     },
@@ -72078,12 +71961,6 @@
        "ref": "Rashi on Shabbat 71a:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_71a:5:1",
        "text": "Explains the objection from “Mishnah Kerisos” 15a: eating two half-olive portions of “one species” combines to incur liability, whereas “multiple species” (such as “cheilev”, blood, “nosar”, and “piggul”) do not combine even within a single lapse."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 71a:3",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_71a:3",
-       "text": "Clarifies why distinct forbidden substances cannot combine even when consumed in the same “he'elem”."
       }
      ]
     },
@@ -77495,6 +77372,12 @@
        "ref": "Meiri on Shabbat 78b:1",
        "url": "https://www.sefaria.org/Meiri_on_Shabbat_78b:1",
        "text": "Meiri explains why ink's minimum shiur is enough to write two letters: a single letter does not constitute a meaningful written act, matching the standard threshold for the melachah of kosev (writing) on Shabbos."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 78b:7",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_78b:7",
+       "text": "Meiri emphasizes how each shiur reflects the smallest practical industrial, cosmetic, or artisan application recognized in Tannaitic society."
       }
      ]
     },
@@ -77535,12 +77418,6 @@
        "ref": "Rashi on Shabbat 78b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_78b:2:1",
        "text": "Rashi explains the household and craft uses of each material: kechol (eye paint) for one eye; devek (birdlime) for the tip of a hunter's pole (shafshaf); pitch and sulfur for sealing a punctured vessel holding quicksilver; wax for a small hole; charsis (crushed clay) and subin (bran) for a goldsmith's crucible; and sid (lime) as a depilatory."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 78b:7",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_78b:7",
-       "text": "Meiri emphasizes how each shiur reflects the smallest practical industrial, cosmetic, or artisan application recognized in Tannaitic society."
       }
      ]
     },
@@ -79476,6 +79353,12 @@
        "ref": "Tosafot on Menachot 87b:21:1",
        "url": "https://www.sefaria.org/Tosafot_on_Menachot_87b:21:1",
        "text": "Tosafot cross-references the Temple hin calibration marks (bull, ram, lamb) in Menachos 87b, confirming their exact halachic role in measuring libations (nesachim)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 80b:2",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_80b:2",
+       "text": "Meiri summarizes how Mishnah 8:5 transitions from mineral and agricultural substances to writing implements (reed pen) and fuel (crushed reed)."
       }
      ]
     },
@@ -79533,12 +79416,6 @@
        "ref": "Rosh on Shabbat 8:2:2",
        "url": "https://www.sefaria.org/Rosh_on_Shabbat_8:2:2",
        "text": "Rosh notes the recurring dispute between Rabbi Akiva (larger agricultural/commercial shiurim) and the Sages (smaller shiurim) across Mishnah 8:5."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 80b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_80b:2",
-       "text": "Meiri summarizes how Mishnah 8:5 transitions from mineral and agricultural substances to writing implements (reed pen) and fuel (crushed reed)."
       }
      ]
     },
@@ -83750,6 +83627,12 @@
        "ref": "Tosafot on Shabbat 87b:6:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_87b:6:1",
        "text": "Examines how placing 1 Nisan of Year Two on a Sunday tests the lunar intercalations of the entire preceding year, reconciling our Baraisa with Sifra Shemini."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 87b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_87b:1",
+       "text": "Synthesizes the calendrical math of Acherim with parallel sugyos in Sukkah 54b, Arakhin 9b, and Rosh HaShanah 20a, explaining how the ancient court's discretion to declare months deficient (chasar) or full (malei) resolves Rav Chavivi's objection."
       }
      ]
     },
@@ -83801,12 +83684,6 @@
        "ref": "Rashi on Shabbat 87b:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_87b:7:1",
        "text": "Explains Acherim's (Rabbi Meir's) astronomical rule: in a standard lunar year alternating 29- and 30-day months (354 days = 50 weeks + 4 days), holidays shift forward by exactly four days each year — or five days in a leap year — creating the framework to test 1 Nisan Year Two."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 87b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_87b:1",
-       "text": "Synthesizes the calendrical math of Acherim with parallel sugyos in Sukkah 54b, Arakhin 9b, and Rosh HaShanah 20a, explaining how the ancient court's discretion to declare months deficient (chasar) or full (malei) resolves Rav Chavivi's objection."
       }
      ]
     },
@@ -88895,12 +88772,6 @@
        "ref": "Rashi on Shabbat 94a:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_94a:5:1",
        "text": "Returns to the closing clause of Mishnah 10:5—carrying out a corpse on a bed—and introduces Rabbi Yochanan and Reish Lakish's explanation of why Rabbi Shimon exempts the carrier from a biblical chatas."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 94a:3",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_94a:3",
-       "text": "Frames the pivotal doctrinal divide between Rabbi Yehudah and Rabbi Shimon regarding melachah she'einah tzrichah l'gufah (a labor not needed for its primary constructive purpose), bridging directly onto 94b."
       }
      ]
     },
@@ -88930,12 +88801,6 @@
        "ref": "Rashi on Shabbat 94b:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_94b:1:1",
        "text": "Defines Rabbi Shimon's exemption of melachah she'einah tzrichah l'gufah: carrying out a corpse solely to clear the house is not the primary constructive purpose of hotza'ah. The Gemara extends the debate to carrying out a spade to dig or a Torah scroll to read (vs. merely removing them)."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 94a:3",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_94a:3",
-       "text": "Clarifies the boundary between needing the object itself at the destination (tzrichah l'gufah—liable according to all) and merely ridding oneself of an unwanted presence (einah tzrichah l'gufah—exempt according to Rabbi Shimon, liable according to Rabbi Yehudah)."
       }
      ]
     },
@@ -91168,6 +91033,12 @@
        "ref": "Steinsaltz on Shabbat 97a:4",
        "url": "https://www.sefaria.org/Steinsaltz_on_Shabbat_97a:4",
        "text": "Rabbi Adin Steinsaltz presents Reish Lakish's famous dictum: \"Anyone who suspects the innocent (hachoshad b'keshirim) is stricken in his own body.\" The proof comes from Moshe Rabbeinu at the Burning Bush, who said of Israel: \"And behold, they will not believe me\" (Exodus 4:1)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 97a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_97a:1",
+       "text": "The Meiri gathers the three Scriptural anchors sealing Reish Lakish's proof: Israel believed (Exodus 4:31), their forefather Avraham believed (Genesis 15:6), whereas Moshe later faltered at Mei Merivah (\"because you did not believe in Me,\" Numbers 20:12)—and was immediately shown tzara'as on his own hand (Exodus 4:6)."
       }
      ]
     },
@@ -91211,17 +91082,6 @@
    "gemara_url": "https://www.sefaria.org/Shabbat.97a.5",
    "is_aggadata": true,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 97a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_97a:1",
-       "text": "The Meiri gathers the three Scriptural anchors sealing Reish Lakish's proof: Israel believed (Exodus 4:31), their forefather Avraham believed (Genesis 15:6), whereas Moshe later faltered at Mei Merivah (\"because you did not believe in Me,\" Numbers 20:12)—and was immediately shown tzara'as on his own hand (Exodus 4:6)."
-      }
-     ]
-    },
     {
      "cat": "Mussar & Machshavah",
      "entries": [
@@ -91621,6 +91481,12 @@
        "ref": "Rashba on Shabbat 97a:3",
        "url": "https://www.sefaria.org/Rashba_on_Shabbat_97a:3",
        "text": "Rashba contrasts Rav Chilkiyah bar Tovi's vertical zoning with Rabbi Elazar's view, noting how the three-tier model integrates lavud (3 tefachim) seamlessly with the reshus harabbim ceiling (10 tefachim)."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Shabbat 100a:9",
+       "url": "https://www.sefaria.org/Rashba_on_Shabbat_100a:9",
+       "text": "The Rashba traces how Rava's principle interacts with lavud and kelutah: within three tefachim, the Sages require actual contact rather than treating the low airspace as legally absorbed into the earth."
       }
      ]
     },
@@ -94542,12 +94408,6 @@
        "ref": "Rashi on Shabbat 100a:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_100a:11:1",
        "text": "Rashi explains Rava's statement on toch shloshah (within three tefachim of the ground): according to the Sages who reject Rabbi Akiva's kelutah k'mi shehunchah, mere proximity to the ground does not qualify as resting; there must be physical hanachah upon something."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 100a:9",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_100a:9",
-       "text": "The Rashba traces how Rava's principle interacts with lavud and kelutah: within three tefachim, the Sages require actual contact rather than treating the low airspace as legally absorbed into the earth."
       }
      ]
     },
@@ -94588,12 +94448,6 @@
        "ref": "Rashi on Shabbat 100b:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_100b:1:1",
        "text": "Rashi clarifies Mareimar's distinction: an object rolling along the ground (mitgalgel) is NEVER considered 'resting' (k'mi shehunchah) while in motion, even though it touches the earth directly—unlike a stationary pause upon a surface."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 100a:9",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_100a:9",
-       "text": "The Rashba elaborates on why mitgalgel fails hanachah even under Rabbi Akiva's kelutah: continuous kinetic movement along the ground prevents the legal state of rest until momentum stops or it catches on an obstacle."
       }
      ]
     },
@@ -95541,17 +95395,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 101b:3",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_101b:3",
-       "text": "The Rashba explains why the scriptural rule of cherev harei hu k'chalal limits Ohalos 12:1 to metal chains, leaving Shabbos free to rely on ordinary cords like chut hasarbal for anchoring ships together."
-      }
-     ]
-    },
-    {
      "cat": "Chassidus",
      "entries": [
       {
@@ -96105,6 +95948,12 @@
        "ref": "Tosafot on Beitzah 11b:10:1",
        "url": "https://www.sefaria.org/Tosafot_on_Beitzah_11b:10:1",
        "text": "Tosafot on Beitzah 11b compares the threshold for boneh and boring holes on Shabbos with the prohibitions applicable on Yom Tov."
+      },
+      {
+       "author": "Ran",
+       "ref": "Ran on Shabbat 31b:26",
+       "url": "https://www.sefaria.org/Ran_on_Shabbat_31b:26",
+       "text": "The Ran records Rabbi Yochanan's vivid gesture to Rav Nassan bar Oshaya: when asked under which melachah a stone-chiseler is liable, Rabbi Yochanan waved his hand like swinging a hammer—silently ruling Makeh b'Patish, siding with Shmuel against Rav!"
       }
      ]
     },
@@ -96373,12 +96222,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Ran",
-       "ref": "Ran on Shabbat 31b:26",
-       "url": "https://www.sefaria.org/Ran_on_Shabbat_31b:26",
-       "text": "The Ran records Rabbi Yochanan's vivid gesture to Rav Nassan bar Oshaya: when asked under which melachah a stone-chiseler is liable, Rabbi Yochanan waved his hand like swinging a hammer—silently ruling Makeh b'Patish, siding with Shmuel against Rav!"
-      },
       {
        "author": "Sefer Yereim",
        "ref": "Sefer Yereim 274:25",
@@ -96743,12 +96586,6 @@
        "ref": "Rosh on Shabbat 12:2:1",
        "url": "https://www.sefaria.org/Rosh_on_Shabbat_12:2:1",
        "text": "Frames the Mishnah's three Tannaitic views—Tanna Kamma, Rabbi Yose, and Rabbi Yehudah—clarifying the Mishkan origin of marking boards to track their proper sequence."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 103a:8",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_103a:8",
-       "text": "Synthesizes the breadth of HaKoseiv: the prohibition encompasses any lasting signifiers across languages and writing implements, reflecting the universal nature of communication on Shabbos."
       }
      ]
     },
@@ -98306,6 +98143,12 @@
        "ref": "Rashba on Shabbat 104b:1",
        "url": "https://www.sefaria.org/Rashba_on_Shabbat_104b:1",
        "text": "Clarifies the requirement of 'davar hamiskayeim' (something that endures): the Mishkan board markings were intended to remain legible, establishing permanence as essential to Biblical koseiv."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 104b:3",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_104b:3",
+       "text": "Synthesizes the unifying thread behind each exemption: Biblical koseiv requires a normal, enduring, newly created inscription of two legible letters."
       }
      ]
     },
@@ -98346,12 +98189,6 @@
        "ref": "Tosafot on Shabbat 104b:2:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_104b:2:1",
        "text": "Covers the Mishnah's catalog of exemptions: non-enduring liquids (mashkin, fruit juice), unusual writing (backhanded, foot, mouth, elbow), writing one letter beside existing text, tracing over existing ink (magihah), and letters on unjoined surfaces."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 104b:3",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_104b:3",
-       "text": "Synthesizes the unifying thread behind each exemption: Biblical koseiv requires a normal, enduring, newly created inscription of two legible letters."
       }
      ]
     },
@@ -98725,12 +98562,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 104b:8",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_104b:8",
-       "text": "Frames the interplay between mental intent (machshavah) and actual graphic output when a single pen stroke produces two distinct letters."
-      },
-      {
        "author": "Ramban",
        "ref": "Chiddushei Ramban on Shabbat 104b:1",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Shabbat_104b:1",
@@ -98981,12 +98812,6 @@
        "ref": "Chidushei Chatam Sofer on Shabbat 105a:1",
        "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Shabbat_105a:1",
        "text": "The Chatam Sofer examines the five moral virtues encoded in 'nitztadak' and explains why Yehudah consciously disclaimed each of them before Yosef, modeling humility and accountability when pleading on behalf of his brothers."
-      },
-      {
-       "author": "Chidushei Agadot",
-       "ref": "Chidushei Agadot on Shabbat 105a:6",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_105a:6",
-       "text": "The Maharsha engages the transition question concluding daf 105a—how tearing can ever be a constructive act aimed at sewing two stitches—preparing the ground for the answer at the top of 105b."
       }
      ]
     },
@@ -99052,6 +98877,12 @@
        "ref": "Rosh on Shabbat 12:2:4",
        "url": "https://www.sefaria.org/Rosh_on_Shabbat_12:2:4",
        "text": "The Rosh synthesizes the dispute and highlights its far-reaching implications across all thirty-nine melachos whenever a minimum shiur (such as two letters, two stitches, or carrying a dried fig's volume) is split across time."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 105a:18",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_105a:18",
+       "text": "Meiri marks the conclusion of Chapter Twelve (Perek HaBoneh) and introduces the transition to Chapter Thirteen (Perek HaOreig), which moves from building and writing to the textile melachos of weaving, sewing, tearing, and trapping."
       }
      ]
     },
@@ -99117,12 +98948,6 @@
        "ref": "Mishneh Torah, Sabbath 9:18",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sabbath_9:18",
        "text": "The Rambam codifies the halachah in accordance with the Chachamim: whether beginning a new web or adding to an existing one, weaving two threads constitutes Biblical liability for Oreig."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 105a:18",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_105a:18",
-       "text": "Meiri marks the conclusion of Chapter Twelve (Perek HaBoneh) and introduces the transition to Chapter Thirteen (Perek HaOreig), which moves from building and writing to the textile melachos of weaving, sewing, tearing, and trapping."
       }
      ]
     },
@@ -99349,6 +99174,12 @@
        "ref": "Peninei Halakhah, Shabbat 13:2:19",
        "url": "https://www.sefaria.org/Peninei_Halakhah,_Shabbat_13:2:19",
        "text": "Contemporary halachic codification builds directly on this question to delineate when tearing fabric, packaging, or seams on Shabbos constitutes constructive kore'a versus destructive tearing."
+      },
+      {
+       "author": "Chidushei Agadot",
+       "ref": "Chidushei Agadot on Shabbat 105a:6",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_105a:6",
+       "text": "The Maharsha engages the transition question concluding daf 105a—how tearing can ever be a constructive act aimed at sewing two stitches—preparing the ground for the answer at the top of 105b."
       }
      ]
     },
@@ -100258,6 +100089,12 @@
        "ref": "Rashi on Shabbat 106b:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_106b:9:1",
        "text": "Rashi maps the Tannaitic dispute regarding insects and locusts: Rabbi Meir holds one liable for trapping even mosquitoes and wasps, while the Chachamim limit Biblical liability to species normally trapped (b'mino nitzod). He also clarifies why morning dew renders locusts sluggish (exempt) while a heatwave (sharav) makes them agile (liable)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 106b:2",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_106b:2",
+       "text": "Meiri synthesizes the halachic implications of the Chachamim's rule 'kol she'b'mino nitzod,' distinguishing between useful/hunted species and incidental pests."
       }
      ]
     },
@@ -100299,12 +100136,6 @@
        "ref": "Mishneh Torah, Sabbath 10:23",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sabbath_10:23",
        "text": "The Rambam rules in accordance with the Chachamim that two people who jointly perform an act of trapping that neither could accomplish alone are both Biblically liable."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 106b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_106b:2",
-       "text": "Meiri synthesizes the halachic implications of the Chachamim's rule 'kol she'b'mino nitzod,' distinguishing between useful/hunted species and incidental pests."
       }
      ]
     },
@@ -101903,12 +101734,6 @@
        "ref": "Rashi on Shabbat 108b:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_108b:4:1",
        "text": "Shows how the Baraisa decisively supports Rabbah and Rabbi Yochanan: Rabbi Yosei forbids both large and small quantities of salt water lest people say 'a little bit of forbidden labor is permitted on Shabbos.'"
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 108b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_108b:1",
-       "text": "Emphasizes Rabbi Yosei's legislative concern against incremental erosion of Shabbos boundaries—even while the halachah follows the Sages' nuanced distinction."
       }
      ]
     },
@@ -102175,12 +102000,6 @@
        "ref": "Rashi on Shabbat 108b:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_108b:11:1",
        "text": "Traces the Gemara's effort to identify which ruling (wine inside vs. outside the eye, bland saliva on the eye) belongs to Shmuel's father and which to Levi, concluding that attribution cannot be firmly pinned down."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 108b:6",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_108b:6",
-       "text": "Summarizes the settled practical rule drawn from Shmuel's tradition: wine may be used outside the eye as a cleanser/comfort but not placed inside for healing, and bland saliva is barred inside the eye."
       }
      ]
     },
@@ -104062,12 +103881,6 @@
        "ref": "Tosafot on Shabbat 111b:1:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_111b:1:1",
        "text": "Articulates the classic pesik reisha doctrine and explains the Talmudic idiom (\"cut off its head and it will not die?\") as applied to squeezing cloth."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 111a:5",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_111a:5",
-       "text": "Clarifies the distinction between ordinary unintended squeezing and an inevitable outcome, showing why Rav's ruling here is fully consistent with Rabbi Shimon."
       }
      ]
     },
@@ -110945,6 +110758,12 @@
        "ref": "Rashi on Shabbat 119b:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_119b:7:1",
        "text": "Rashi explains Rabbi Avahu's reading of Isaiah 5:11–13: Yerushalayim was destroyed because the people neglected the morning and evening Shema, rising early to chase strong drink and feasting to harp and lyre while disregarding Hashem's handiwork."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 119b:4",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_119b:4",
+       "text": "The Meiri synthesizes the three causes of Yerushalayim's destruction listed here: interrupting schoolchildren's Torah study (Yirmeyahu 6:11), loss of moral shame (Yirmeyahu 6:15), and equating the minor with the great by disrespecting elders."
       }
      ]
     },
@@ -110978,17 +110797,6 @@
    "is_aggadata": true,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 119b:4",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_119b:4",
-       "text": "The Meiri synthesizes the three causes of Yerushalayim's destruction listed here: interrupting schoolchildren's Torah study (Yirmeyahu 6:11), loss of moral shame (Yirmeyahu 6:15), and equating the minor with the great by disrespecting elders."
-      }
-     ]
-    },
-    {
      "cat": "Kabbalah & Meforshei Zohar",
      "entries": [
       {
@@ -111006,6 +110814,17 @@
    "gemara_url": "https://www.sefaria.org/Shabbat.119b.9",
    "is_aggadata": true,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Agadot on Shabbat 119b:20",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_119b:20",
+       "text": "The Maharsha unpacks Rav Amram's vivid image of 'stags' (Eichah 1:6): in summer heat, stags bury their heads under one another's tails to avoid the sun. So too, the leaders of Yerushalayim averted their gaze and refused to rebuke one another for visible wrongdoing."
+      }
+     ]
+    },
     {
      "cat": "Mussar & Machshavah",
      "entries": [
@@ -111094,12 +110913,6 @@
        "ref": "Rashi on Shabbat 119b:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_119b:11:1",
        "text": "Rashi records Rava's stark claim that Yerushalayim fell only because trustworthy people (anshei emunah) vanished from it (Yirmeyahu 5:1), and the Gemara's sharp challenge from Rav Katina's reading of Isaiah 3:6, which implies honest individuals did survive even during the collapse."
-      },
-      {
-       "author": "Maharsha",
-       "ref": "Chidushei Agadot on Shabbat 119b:20",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_119b:20",
-       "text": "The Maharsha unpacks Rav Amram's vivid image of 'stags' (Eichah 1:6): in summer heat, stags bury their heads under one another's tails to avoid the sun. So too, the leaders of Yerushalayim averted their gaze and refused to rebuke one another for visible wrongdoing."
       }
      ]
     },
@@ -111651,12 +111464,6 @@
        "ref": "Rashi on Shabbat 120b:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_120b:9:1",
        "text": "Rashi presents the astonishing parallel Baraisa: if someone has Hashem's Name written on his skin and must perform an obligatory immersion (tevilah shel mitzvah), the Rabbis require wrapping a reed (gemi) over the Name so water does not erase it, whereas Rabbi Yose allows him to immerse normally—seemingly reversing their positions on grama!"
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 120b:3",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_120b:3",
-       "text": "The Meiri explains the Gemara's sharp psychological distinction: although Shabbos also says 'lo sa'aseh' (direct action, Shemos 20:10), Rabbi Yose forbids gram kibuy during a fire because 'adam bahul al mamono'—a person is panicked over his financial loss! If indirect extinguishing were allowed, he might forget himself and extinguish directly."
       }
      ]
     },
@@ -111696,6 +111503,17 @@
    "gemara_url": "https://www.sefaria.org/Shabbat.120b.11",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 120b:3",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_120b:3",
+       "text": "The Meiri explains the Gemara's sharp psychological distinction: although Shabbos also says 'lo sa'aseh' (direct action, Shemos 20:10), Rabbi Yose forbids gram kibuy during a fire because 'adam bahul al mamono'—a person is panicked over his financial loss! If indirect extinguishing were allowed, he might forget himself and extinguish directly."
+      }
+     ]
+    },
     {
      "cat": "TorahLM",
      "entries": [
@@ -113024,6 +112842,12 @@
        "ref": "Rashba on Shabbat 122a:4",
        "url": "https://www.sefaria.org/Rashba_on_Shabbat_122a:4",
        "text": "Clarifies how “ner l'echad ner l'meah” distinguishes between a single non-incremental act (permitted) and an act whose very performance was triggered by the Jew's presence."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 122a:9",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_122a:9",
+       "text": "Notes that the Gemara weighs Rabban Gamliel's phrasing carefully to determine whether “shelo b'fanav” was a strict halachic prerequisite or merely a reassuring observation of extra piety."
       }
      ]
     },
@@ -113053,12 +112877,6 @@
        "ref": "Rashi on Shabbat 122a:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_122a:9:1",
        "text": "Explains the challenge from the Baraisa quoting Rabban Gamliel: when the non-Jew built the gangplank, Rabban Gamliel remarked, 'Since he made it not in our presence (“shelo b'fanav”), let us descend!'—seemingly proving Abaye's position against Rava."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 122a:9",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_122a:9",
-       "text": "Notes that the Gemara weighs Rabban Gamliel's phrasing carefully to determine whether “shelo b'fanav” was a strict halachic prerequisite or merely a reassuring observation of extra piety."
       }
      ]
     },
@@ -119685,12 +119503,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 126b:5",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_126b:5",
-       "text": "Introduces Shmuel's alternative reading spanning the turn from 126b to 127a: 'four and five' is colloquial speech (lashon bnei adam) rather than a strict numerical ceiling."
-      },
-      {
        "author": "Rif",
        "ref": "Rif Shabbat 50a:2",
        "url": "https://www.sefaria.org/Rif_Shabbat_50a:2",
@@ -119730,12 +119542,6 @@
        "ref": "Rosh on Shabbat 18:1:2",
        "url": "https://www.sefaria.org/Rosh_on_Shabbat_18:1:2",
        "text": "Adopts Shmuel's explanation, noting that clearing down to the floor creates a concrete risk of Boneh / leveling uneven earth on Shabbos."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 126b:5",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_126b:5",
-       "text": "Highlights the elegance of Shmuel's reading: by grounding 'not the storehouse' in hashvaas gomos rather than muktzeh, the Mishnah harmonizes cleanly with Rabbi Shimon, the standard halachic authority on Shabbos."
       }
      ]
     },
@@ -120402,12 +120208,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 127b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_127b:1",
-       "text": "Describes the employer's post-Sukkos journey to the worker's home with full wages plus three laden donkeys — food, drink, and delicacies — demonstrating that true integrity seeks not only to pay what is owed but to restore dignity and warmth."
-      },
-      {
        "author": "Rif",
        "ref": "Rif Shabbat 50b:5",
        "url": "https://www.sefaria.org/Rif_Shabbat_50b:5",
@@ -120447,6 +120247,12 @@
        "ref": "Rif Shabbat 50b:5",
        "url": "https://www.sefaria.org/Rif_Shabbat_50b:5",
        "text": "Records the exact progression of the worker's reasoning, culminating in his hypothesis that the employer had dedicated his assets (hekdesh)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 127b:2",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_127b:2",
+       "text": "Records the employer's oath ('Ha'Avodah!'): everything happened exactly as the worker surmised! He had vowed away all his property because his son Hyrcanus refused to study Torah, until his colleagues in the South annulled his vows."
       }
      ]
     },
@@ -120477,12 +120283,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 127b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_127b:2",
-       "text": "Records the employer's oath ('Ha'Avodah!'): everything happened exactly as the worker surmised! He had vowed away all his property because his son Hyrcanus refused to study Torah, until his colleagues in the South annulled his vows."
-      },
       {
        "author": "Tosafos Rid",
        "ref": "Tosafot Rid on Shabbat 127b:1",
@@ -120523,12 +120323,6 @@
        "ref": "Rashi on Shabbat 127b:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_127b:6:1",
        "text": "Relates the second baraisa: a pious man (chasid) redeemed a captive Jewish girl, lodged her at the foot of his bed at the inn, and immersed in a mikveh the next morning before teaching his disciples."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 127b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_127b:2",
-       "text": "Notes how this story escalates the test of dan l'chaf zechus from financial disputes (Story 1) to matters of personal modesty and purity."
       }
      ]
     },
@@ -121248,6 +121042,12 @@
        "ref": "Tosafot on Shabbat 128a:3:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_128a:3:1",
        "text": "Clarifies the technical difference between invalid redemption of ma'aser sheni and hekdesh, noting the Sages' concern that one might assume the produce was already deconsecrated and handle it on Shabbos."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 128a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_128a:1",
+       "text": "Notes that the dispute centers on whether rare household pets expand the category of 'utensil/food fit for use' on Shabbos for the entire community."
       }
      ]
     },
@@ -121294,12 +121094,6 @@
        "ref": "Tosafot on Shabbat 128a:4:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_128a:4:1",
        "text": "Discusses the scope of animal food preparation on Shabbos, weighing how common an animal must be for an otherwise inedible object to lose its muktzeh status."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 128a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_128a:1",
-       "text": "Notes that the dispute centers on whether rare household pets expand the category of 'utensil/food fit for use' on Shabbos for the entire community."
       }
      ]
     },
@@ -122840,12 +122634,6 @@
        "ref": "Maggid Mishneh on Mishneh Torah, Rest on a Holiday 4:16:2",
        "url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Rest_on_a_Holiday_4:16:2",
        "text": "Explains that the leniency applies specifically to kosher animals (behemah tehorah) where these bonding techniques are effective."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 128b:11",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_128b:11",
-       "text": "Explains that during this acute phase the medical danger is presumed objectively; we do not wait for the mother to recognize or articulate her own need."
       }
      ]
     },
@@ -123170,6 +122958,12 @@
        "ref": "Lechem Mishneh on Mishneh Torah, Sabbath 2:13:1",
        "url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Sabbath_2:13:1",
        "text": "Correlates Shmuel's framework with Rambam's famous 3-day / 7-day / 30-day postpartum tiers in Hilchos Shabbos."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 128b:11",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_128b:11",
+       "text": "Explains that during this acute phase the medical danger is presumed objectively; we do not wait for the mother to recognize or articulate her own need."
       }
      ]
     },
@@ -125469,6 +125263,12 @@
        "ref": "Rashi on Shabbat 130a:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_130a:14:1",
        "text": "Explains Rabbi Shimon ben Elazar's key term 'merupah' (loosely held): mitzvos for which Israel gave up their lives during persecution—such as refusing idolatry and upholding bris milah—remain firmly entrenched in communal practice, whereas mitzvos lacking that history of outright martyrdom, like tefillin, are more weakly held."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Shabbat 130a:3",
+       "url": "https://www.sefaria.org/Rashba_on_Shabbat_130a:3",
+       "text": "Harmonizes Abaye's and Rava's definitions of guf naki and discusses the halachic distinction between wearing tefillin briefly during prayer versus continuously throughout the day."
       }
      ]
     },
@@ -125520,12 +125320,6 @@
        "ref": "Rashi on Shabbat 130a:15:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_130a:15:1",
        "text": "Explains Rabbi Yannai's requirement of a 'guf naki' (clean body) for wearing tefillin, like Elisha Ba'al Kenafayim. Abaye defines this as not passing wind while wearing them, and Rava as not sleeping in them; because maintaining such vigilance all day was demanding, many refrained from continuous wearing."
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 130a:3",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_130a:3",
-       "text": "Harmonizes Abaye's and Rava's definitions of guf naki and discusses the halachic distinction between wearing tefillin briefly during prayer versus continuously throughout the day."
       }
      ]
     },
@@ -130989,12 +130783,6 @@
        "ref": "Rashi on Shabbat 134a:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_134a:4:1",
        "text": "Rashi captures the ethical force of Rabbi Meir's refusal: even though he himself permitted beating wine and oil on Shabbos for a sick person, when he fell ill he declined to let his students do so, saying 'my heart has never allowed me to transgress the words of my colleagues.'"
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 134a:2",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_134a:2",
-       "text": "The Meiri highlights the Gemara's legal conclusion from the story: Rabbi Meir was merely accepting a personal stringency out of respect for the majority ('machmir a'nafshei'), whereas according to his ruling it remains permitted for others."
       }
      ]
     },
@@ -133100,6 +132888,12 @@
        "ref": "Meiri on Shabbat 135b:1",
        "url": "https://www.sefaria.org/Meiri_on_Shabbat_135b:1",
        "text": "The Meiri explains the link between the two cases—yotzei dofen and double foreskin—showing how each probes the exact boundaries of Rabbi Assi's equation between tum'as leidah and eighth-day Shabbos-override."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 135b:3",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_135b:3",
+       "text": "The Meiri explains that the Gemara shifts to slave law precisely because a non-Jewish maidservant who has not immersed is exempt from tum'as leidah—providing an ideal laboratory to test Rabbi Assi's principle."
       }
      ]
     },
@@ -133152,12 +132946,6 @@
        "ref": "Tosafot on Shabbat 135b:3:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_135b:3:1",
        "text": "Tosafos clarifies how the four categories in the Baraisa map onto the Torah's phrasing in Bereishis 17:12–13 ('yelid bayis' and 'miknas kesef'), setting the stage for the debate over whether maternal immersion triggers day-eight timing."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 135b:3",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_135b:3",
-       "text": "The Meiri explains that the Gemara shifts to slave law precisely because a non-Jewish maidservant who has not immersed is exempt from tum'as leidah—providing an ideal laboratory to test Rabbi Assi's principle."
       }
      ]
     },
@@ -133424,12 +133212,6 @@
        "ref": "Rashi on Shabbat 135b:9:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_135b:9:1",
        "text": "Rashi explains Rava's sharp challenge to the Tanna Kamma: if immersion timing makes no difference, three cases work, but how can there ever be a houseborn slave (yelid bayis) who is circumcised on the very first day?"
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 135b:4",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_135b:4",
-       "text": "The Meiri explains that for the Tanna Kamma, any child born in the master's house automatically falls under day-eight timing—leaving the Baraisa's 'houseborn day-one' category seemingly empty without a creative scenario."
       },
       {
        "author": "Rif",
@@ -135501,6 +135283,12 @@
        "ref": "Rashi on Shabbat 137a:18:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_137a:18:1",
        "text": "Rashi explains the celebrated answer of Rabbi Yannai's academy: in the first clause, the mohel had already mistakenly circumcised the Shabbos infant on Friday, so on Shabbos itself there was no live Shabbos-overriding mitzvah ('lo nitnah Shabbos lidachos'). In the latter clause, the Shabbos infant was still uncircumcised, so Shabbos stood released to be overridden."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 137a:5",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_137a:5",
+       "text": "Meiri emphasizes that 'nitnah Shabbos lidachos' is a prerequisite for Rabbi Yehoshua's exemption: without an active, pending Shabbos bris milah before him, the mohel cannot claim the shield of preoccupation with a mitzvah."
       }
      ]
     },
@@ -135576,12 +135364,6 @@
        "ref": "Meiri on Shabbat 137a:4",
        "url": "https://www.sefaria.org/Meiri_on_Shabbat_137a:4",
        "text": "Meiri frames the five-day window as the complete calendar map of a healthy newborn's bris milah when twilight doubts collide with Shabbos, Yom Tov, or Rosh Hashanah."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 137a:5",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_137a:5",
-       "text": "Meiri emphasizes that 'nitnah Shabbos lidachos' is a prerequisite for Rabbi Yehoshua's exemption: without an active, pending Shabbos bris milah before him, the mohel cannot claim the shield of preoccupation with a mitzvah."
       }
      ]
     },
@@ -136968,12 +136750,6 @@
        "ref": "Rashi on Shabbat 138a:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_138a:6:1",
        "text": "Rashi explains the three-tiered Baraisa of Ir shel Zahav: Rabbi Meir rules a woman wearing it into the public domain is liable to a chatas (treating it as a burden, not jewelry); the Sages rule it is Rabbinically forbidden (exempt, lest she remove it to show friends); and Rabbi Eliezer permits it l'chatchilah."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 138a:3",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_138a:3",
-       "text": "Meiri clarifies that this three-way spectrum appears in Shabbos 59b and 62a, illuminating how Rabbinic precautions mediate between strict Biblical prohibition and unencumbered permission."
       }
      ]
     },
@@ -141851,12 +141627,6 @@
        "ref": "Rashi on Shabbat 140b:17:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_140b:17:1",
        "text": "Rashi explains Rav Chisda's linguistic instruction on answering a knock at the door: say 'mani?' ('who is she?'—feminine) rather than 'manu?' ('who is he?'—masculine)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 140b:4",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_140b:4",
-       "text": "The Meiri explains that using the feminine pronoun maintains modesty and signals appropriate boundaries toward unfamiliar callers."
       }
      ]
     },
@@ -143691,6 +143461,12 @@
        "ref": "Chiddushei Ramban on Shabbat 141b:2",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Shabbat_141b:2",
        "text": "Frames the inverted question against Rava: if a kli shemelachto l'issur may be moved for its space (l'tzorech mekomo), why should a shoe need to be loose on its last to be removed on Shabbos?"
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 141b:7",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_141b:7",
+       "text": "Concludes the chapter's analysis by affirming that the practical halachah follows the broader rules of finished utensils and Rava's view of kli shemelachto l'issur."
       }
      ]
     },
@@ -143737,12 +143513,6 @@
        "ref": "Tosafot on Shabbat 141b:17:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_141b:17:1",
        "text": "Consolidates the entire cobbler's-last sugya, explaining how attributing Rabbi Yehudah's statement to Rabbi Eliezer harmonizes both Abaye and Rava with all Tannaitic sources."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 141b:7",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_141b:7",
-       "text": "Concludes the chapter's analysis by affirming that the practical halachah follows the broader rules of finished utensils and Rava's view of kli shemelachto l'issur."
       }
      ]
     },
@@ -144346,12 +144116,6 @@
        "ref": "Rabbeinu Chananel on Shabbat 142a:2",
        "url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Shabbat_142a:2",
        "text": "Rabbeinu Chananel emphasizes the halachic parallel to Rava's teaching in Perek Notel: just as clothing and jewelry lose independent carrying status when worn by a living person, so too a permitted primary object carries along minor attached items without converting the act into a forbidden transfer."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 142a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_142a:1",
-       "text": "The Meiri notes that the Baraisa serves as a decisive proof for the principle that secondary attachments follow the legal status of the living body carrying them. Without this subordination, carrying any dressed individual would trigger biblical liability for every garment and ring."
       }
      ]
     },
@@ -145340,12 +145104,6 @@
        "ref": "Mishneh Torah, Rest on a Holiday 3:15",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday_3:15",
        "text": "The Rambam in Hilchos Yom Tov codifies the Beitzah dispute over sorting legumes, highlighting how the halachah weighs physical effort (tircha) against directly handling the unwanted/forbidden component."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 142b:6",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_142b:6",
-       "text": "The Meiri observes that this resolution enriches the principle of handling permitted versus forbidden: halachah measures not merely weight or quantity, but practical access and obstacle function."
       }
      ]
     },
@@ -145436,17 +145194,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 142b:9",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_142b:9",
-       "text": "The Meiri explains the Gemara's sharp objection: in the case of the wine barrel, the delicious wine vastly outnumbers the single small stone sitting on top! That directly mirrors food outnumbering refuse—so according to Rabban Shimon ben Gamliel, one should be permitted to remove the small stone directly rather than hoist the entire heavy barrel."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -145489,6 +145236,12 @@
        "ref": "Tosafot Rid on Shabbat 142b:2",
        "url": "https://www.sefaria.org/Tosafot_Rid_on_Shabbat_142b:2",
        "text": "Tosafos Rid underscores the conceptual shift from volume to blockage: an immovable bottleneck renders the entire volume of wine inaccessible, inverting the ratio test of Rabban Shimon ben Gamliel."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 142b:6",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_142b:6",
+       "text": "The Meiri observes that this resolution enriches the principle of handling permitted versus forbidden: halachah measures not merely weight or quantity, but practical access and obstacle function."
       }
      ]
     },
@@ -145884,12 +145637,6 @@
        "ref": "Rashi on Shabbat 142b:20:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_142b:20:1",
        "text": "Rashi explains the closing challenge of 142b: if Rava follows Rabbi Yehudah, how could he instruct his attendant to roast a young goose and toss its raw entrails (me'av) to the cat? Tossing raw entrails on Yom Tov/Shabbos sounds like a lenient disregard of muktzeh, aligning with Rabbi Shimon rather than Rabbi Yehudah!"
-      },
-      {
-       "author": "Rashba",
-       "ref": "Rashba on Shabbat 29a:1",
-       "url": "https://www.sefaria.org/Rashba_on_Shabbat_29a:1",
-       "text": "The Rashba notes that this question brings the reader seamlessly to the opening resolution of 143a, where the Gemara explains how pre-Shabbos intent governs rapidly spoiling food scraps."
       }
      ]
     },
@@ -147432,6 +147179,12 @@
        "ref": "Rashi on Shabbat 144b:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_144b:11:1",
        "text": "Identifies the exact practical difference (“nafka minah”) between Rabbi Yaakov and Rabbi Shimon: pure, oil-free “mochal” emerging after the final pressing (“acharei she'atzaz”). Rava then explains the “Mikvaos” ruling via discoloration rather than beverage status."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 144b:4",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_144b:4",
+       "text": "Clarifies how Rava's discoloration framework resolves the tension between “Mikvaos” and “Toharos” without needing to classify “mochal” as a full-fledged beverage."
       }
      ]
     },
@@ -147478,12 +147231,6 @@
        "ref": "Shulchan Arukh, Orach Chayim 320:4",
        "url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim_320:4",
        "text": "Codifies this cornerstone leniency for Shabbos and Yom Tov (e.g., squeezing lemon or grapes directly onto solid food to flavor it), distinguishing squeezing onto food from squeezing into an empty bowl or liquid."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 144b:4",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_144b:4",
-       "text": "Clarifies how Rava's discoloration framework resolves the tension between “Mikvaos” and “Toharos” without needing to classify “mochal” as a full-fledged beverage."
       }
      ]
     },
@@ -149055,6 +148802,12 @@
        "ref": "Tosafot on Shabbat 146a:3:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_146a:3:1",
        "text": "Tosafos examines why breaking a barrel on Shabbos does not violate “soser”, distinguishing between destructive dismantling of a vessel purely for access to food versus constructive preparation. Tosafos also notes the prohibition of plugging a leak with wax due to “memareach” (smoothing)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 146a:4",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_146a:4",
+       "text": "Meiri (Beis HaBechirah) notes that Rabbi Oshaya reads the Mishnah narrowly so that breaking the barrel is permitted only out of genuine Shabbos necessity—when the food is physically inaccessible otherwise—not merely for convenience."
       }
      ]
     },
@@ -149084,12 +148837,6 @@
        "ref": "Rashi on Shabbat 146a:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_146a:4:1",
        "text": "Rashi explains Rabbi Oshaya's qualification: “derusos” are pressed dried figs fused together in a solid mass that cannot be extracted from the barrel's mouth without shattering the “chavis”. Loose produce (“meforados”), which can simply be poured out, would not justify breaking the vessel."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 146a:4",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_146a:4",
-       "text": "Meiri (Beis HaBechirah) notes that Rabbi Oshaya reads the Mishnah narrowly so that breaking the barrel is permitted only out of genuine Shabbos necessity—when the food is physically inaccessible otherwise—not merely for convenience."
       }
      ]
     },
@@ -150072,12 +149819,6 @@
        "ref": "Tosafot on Shabbat 147a:5:1",
        "url": "https://www.sefaria.org/Tosafot_on_Shabbat_147a:5:1",
        "text": "Tosafos explains why the scarf of runners counts as “derech malbush” (normal attire) rather than a carried item: it is worn loosely in a recognized manner rather than bundled as cargo."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 147a:5",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_147a:5",
-       "text": "Meiri notes the remarkable humility of Rebbi (Rabbi Yehudah HaNasi): upon hearing a tradition in Rabbi Meir's name, even as “Nasi”, he immediately altered his practice without defensiveness."
       }
      ]
     },
@@ -156288,6 +156029,17 @@
        "text": "Defines 'the almond tree blossoms' as the protruding coccyx (bone at the base of the spine), 'the grasshopper is a burden' as sagging hips, and 'aviyonah' (caperberry) as waning bodily desire."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha (Chidushei Aggados)",
+       "ref": "Chidushei Agadot on Shabbat 152a:12",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_152a:12",
+       "text": "Shows how the progression from fear of inclines to loss of desire marks the final stage of bodily decline immediately before Koheles speaks of 'man going to his eternal home.'"
+      }
+     ]
     }
    ]
   },
@@ -156385,17 +156137,6 @@
        "ref": "Rashi on Shabbat 152a:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_152a:14:1",
        "text": "Explains Rabbi Yitzchak's exposition of Koheles 11:10 ('for childhood and youth are vanity'): the misdeeds of youth (shacharus—black hair) come back to blacken a person's face and reputation in old age."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha (Chidushei Aggados)",
-       "ref": "Chidushei Agadot on Shabbat 152a:12",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_152a:12",
-       "text": "Shows how the progression from fear of inclines to loss of desire marks the final stage of bodily decline immediately before Koheles speaks of 'man going to his eternal home.'"
       }
      ]
     },
@@ -156890,6 +156631,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha (Chidushei Aggados)",
+       "ref": "Chidushei Agadot on Shabbat 152b:9",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_152b:9",
+       "text": "Shows how Rav Achai's teaching turns a theological question into a piercing ethical lesson: jealousy corrodes not only the living heart, but even the physical bones after death."
+      }
+     ]
+    },
+    {
      "cat": "Mussar & Machshavah",
      "entries": [
       {
@@ -156937,12 +156689,6 @@
        "ref": "Ben Yehoyada on Shabbat 152b:6",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_152b:6",
        "text": "Highlights Rav Achai's humility and fidelity to Divine timing: he would not bypass the ordained order of redemption even when invited by a great Amora."
-      },
-      {
-       "author": "Maharsha (Chidushei Aggados)",
-       "ref": "Chidushei Agadot on Shabbat 152b:9",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_152b:9",
-       "text": "Shows how Rav Achai's teaching turns a theological question into a piercing ethical lesson: jealousy corrodes not only the living heart, but even the physical bones after death."
       }
      ]
     }
@@ -157135,6 +156881,12 @@
        "ref": "Rashi on Shabbat 153a:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_153a:4:1",
        "text": "Explains the poetic saying 'Do good deeds before the road is cut off'—prepare for Olam HaBa while life's path remains open."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 153a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_153a:1",
+       "text": "Shows how Koheles 9:8 ('At all times let your garments be white, and let oil not be lacking on your head') encapsulates continuous readiness and spiritual cleanliness."
       }
      ]
     },
@@ -157170,12 +156922,6 @@
        "ref": "Mishneh Torah, Repentance 7:2",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_7:2",
        "text": "Codifies this exact principle in Hilchos Teshuvah: a person should always see himself as possibly departing today, so that all his days are spent in sincere teshuvah."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 153a:1",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_153a:1",
-       "text": "Shows how Koheles 9:8 ('At all times let your garments be white, and let oil not be lacking on your head') encapsulates continuous readiness and spiritual cleanliness."
       }
      ]
     },
@@ -157418,12 +157164,6 @@
        "ref": "Rif Shabbat 65b:17",
        "url": "https://www.sefaria.org/Rif_Shabbat_65b:17",
        "text": "Records the Mishnah's tiered solution as the foundational halachic framework for emergencies involving property at Shabbos onset."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 153a:6",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_153a:6",
-       "text": "Summarizes Rava's rule: the rabbinic leniency tracks the exact threshold of human anxiety that prompted the decree."
       }
      ]
     },
@@ -157500,6 +157240,12 @@
        "ref": "Chiddushei Ramban on Shabbat 153a:2",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Shabbat_153a:2",
        "text": "Clarifies the psychological and halachic boundary between defending existing wealth (kiso) and pursuing potential gain (metzi'ah)."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Shabbat 153a:6",
+       "url": "https://www.sefaria.org/Meiri_on_Shabbat_153a:6",
+       "text": "Summarizes Rava's rule: the rabbinic leniency tracks the exact threshold of human anxiety that prompted the decree."
       }
      ]
     }
@@ -158764,12 +158510,6 @@
        "ref": "Rashi on Shabbat 154b:8:2",
        "url": "https://www.sefaria.org/Rashi_on_Shabbat_154b:8:2",
        "text": "Rashi clarifies that spoiled honey was useful solely as a medicinal salve for camel saddle sores (kesisa), rendering it unfit for human consumption and therefore strictly muktzeh on Shabbos."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Shabbat 154b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Shabbat_154b:2",
-       "text": "The Meiri frames this tragic story as a classic halachic-ethical tension: Rabban Gamliel's scrupulous fidelity to Shabbos law collided with the suffering of a living creature, which the Gemara probes further on the very next line."
       }
      ]
     },
@@ -161292,6 +161032,12 @@
        "ref": "Chiddushei Ramban on Shabbat 156b:3",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Shabbat_156b:3",
        "text": "Examines the methodological rule of “halachah k'stam mishnah” and why an Amora may still side with Rabbi Shimon when another anonymous Mishnah supports him."
+      },
+      {
+       "author": "Rashba",
+       "ref": "Rashba on Shabbat 126b:5",
+       "url": "https://www.sefaria.org/Rashba_on_Shabbat_126b:5",
+       "text": "Introduces Shmuel's alternative reading spanning the turn from 126b to 127a: 'four and five' is colloquial speech (lashon bnei adam) rather than a strict numerical ceiling."
       }
      ]
     },

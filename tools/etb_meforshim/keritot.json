@@ -288,6 +288,12 @@
        "ref": "Rashi on Keritot 2b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_2b.3.1",
        "text": "Defines “mechussarei kapparah” as those who have already completed immersion (“tevilah”) and await only their atonement offerings before being permitted to eat “kodshim”. Lists the four from the Mishnah on 8b: “zav”, “zavah”, “yoledes”, and “metzora”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 2b:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_2b.6",
+       "text": "Clarifies that until their “kapparah” offerings are brought, these four are barred from eating “kodshim” (and “terumah” only where applicable before “he'erev shemesh”), and points ahead to the dispute in the second “perek” regarding the “ger”."
       }
      ]
     }
@@ -347,12 +353,6 @@
        "ref": "Rashi on Keritot 2b:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_2b.5.1",
        "text": "Points ahead to the Mishnah in the second “perek” (8b), which enumerates the four exceptions who bring a “korban” even for intentional sin (“meizid”): “shifchah charufah”, “nazir tamei”, “shevuas ha'edus”, and “shevuas ha'pikadon”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 2b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_2b.1",
-       "text": "Lists all four cases where the Torah uniquely grants sacrificial atonement even for “zadon” (deliberate transgression), noting that the second “perek” supplies the individual scriptural source for each one."
       }
      ]
     }
@@ -363,17 +363,6 @@
    "gemara_url": "https://www.sefaria.org/Keritot.2b.6",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 2b:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_2b.6",
-       "text": "Clarifies that until their “kapparah” offerings are brought, these four are barred from eating “kodshim” (and “terumah” only where applicable before “he'erev shemesh”), and points ahead to the dispute in the second “perek” regarding the “ger”."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -441,12 +430,6 @@
        "ref": "Rabbeinu Gershom on Keritot 2b:9",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_2b.9",
        "text": "Notes that the phrase “tumos harbeh” ('many impurities') implies at least three instances, which is why the Gemara says 'he became “tamei” on day seven and again became “tamei” on day seven'—giving one initial “tumah” plus two renewed “tumos” before ever reaching day eight."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 2b:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_2b.8",
-       "text": "Identifies the Mishnah from “perek” 2 (9a) enumerating five categories where a single “korban” covers multiple violations: repeated relations with “shifchah charufah”, a “nazir” who contracts “tumah” repeatedly, a husband warning his wife regarding several men (“sotah”), a “metzora” afflicted repeatedly, and a woman who gives birth to multiple children."
       }
      ]
     },
@@ -570,12 +553,6 @@
        "ref": "Rabbeinu Gershom on Keritot 2b:13",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_2b.13",
        "text": "Highlights the halachic force of the conclusion: even though we generally rule “halachah k'Rebbi me'chaveiro”, the Mishnah here explicitly teaches “not” like Rebbi, because once day eight arrives (“yatza b'sha'ah ha'reuyah l'havi bah korban”), each new “tumah” demands its own separate offering."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 2b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_2b.11",
-       "text": "Frames the Gemara's logical fork: according to Rebbi (Rabbi Yehuda HaNasi), “nezirus d'taharah” does not take effect until the eighth day (when the “nazir” is fit to bring his offering). Therefore, there is no window in which multiple distinct “tumos” could collapse into a single “korban”."
       }
      ]
     },
@@ -2107,22 +2084,10 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 3b:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_3b.9",
-       "text": "Rabbeinu Gershom notes that once the “Mishnah” unmistakably collapses multiple explicit “arayos” under the single label “ishah u'vitah”, Rav Bibi's reading of “shem Shabbos” and “shem avodah zarah” stands fully vindicated."
-      },
-      {
        "author": "Rambam",
        "ref": "Mishneh Torah, Hilchot Issurei Bi'ah 2:7",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse_2.7",
        "text": "Rambam groups a man's wife's daughter and her granddaughters (“bas benah” and “bas bittah”) together as one family of “arayos” prohibited because of marriage (“she'er”), mirroring the “Mishnah”'s taxonomic grouping."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 3b:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_3b.6",
-       "text": "Rabbeinu Gershom clarifies that Rav Bibi is presenting an alternative resolution to Rabbi Yochanan's explanation on 3a: instead of restricting the “Mishnah”'s cases to a single “chatas” scenario, the “Tanna” counts only general “shemos” (categories) of “kares”."
       }
      ]
     }
@@ -2309,12 +2274,6 @@
        "ref": "Rashi on Keritot 7a:24:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_7a.24.1",
        "text": "Rabbi Yochanan answers that “yid'oni” is omitted because both “ov” and “yid'oni” are prohibited in a single “lav” (“Vayikra” 19:31), so they do not divide into two separate “chatas” offerings. Our “Mishnah” chose to mention “ba'al ov” rather than “yid'oni” simply because Scripture wrote “ov” first."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 3b:16",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_3b.16",
-       "text": "Rabbeinu Gershom emphasizes that this textual asymmetry between Sanhedrin and Keritot is the key clue to resolving whether two death penalties with one “lav” divide “chatas” liability."
       }
      ]
     }
@@ -2405,12 +2364,6 @@
        "ref": "Rabbeinu Gershom on Keritot 3b:25",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_3b.25",
        "text": "Rabbeinu Gershom clarifies that “ma'aseh zuta” allows Reish Lakish to maintain both that the “Mishnah” follows Rabbi Akiva and that “yid'oni” was excluded due to lacking action."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 3b:20",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_3b.20",
-       "text": "Rabbeinu Gershom highlights the crisp symmetry established by Rav Pappa: “chalukah d'lav havei chalukah; chalukah d'misah lo havya chalukah”—thus Rabbi Yochanan gives a definitive 'one “chatas”' answer to Rabbi Yirmiyah's original query on 3b:10."
       }
      ]
     }
@@ -2631,12 +2584,6 @@
        "ref": "Mishneh Torah, Hil. Ma'achalos Asuros 7:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Foods_7.1",
        "text": "Rambam rules in accordance with the Sages that eating “cheilev” of a domesticated kosher animal (“shor”, “kesev”, or “ez”) constitutes a single prohibition punishable by “kares” if intentional and a “chatas” if inadvertent, without multiplying “malkos” purely by species."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 4a:20",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4a.20",
-       "text": "Rabbeinu Gershom explains that Rabbi Yishmael learns the “lav” of Vayikra 7:23 from the “lav” of Vayikra 3:17 (“chukas olam”) and simultaneously transfers the subdividing structure from the “kares” verse of Vayikra 7:25 onto both prohibitions."
       }
      ]
     }
@@ -2720,12 +2667,6 @@
        "ref": "Mishneh Torah, Hil. Ma'achalos Asuros 7:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Foods_7.1",
        "text": "Rambam codifies unequivocally that the “cheilev” of a “chayah” (wild kosher animal) is permitted like ordinary meat, deriving this distinction from the Torah's specification of “shor, kesev,” and “ez” in Vayikra 7:23."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 4a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4a.6",
-       "text": "Rabbeinu Gershom defines “lav shebichlalos” here as a single negative command ('you shall not eat') governing multiple enumerated objects (“shor”, “kesev”, and “ez”). Even on the view of “ein lokin al lav shebichlalos”, one still incurs a single set of lashes for violating the inclusive prohibition."
       }
      ]
     }
@@ -2744,12 +2685,6 @@
        "ref": "Rabbeinu Gershom on Keritot 4a:9",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4a.9",
        "text": "Rabbeinu Gershom explains the Gemara's pivot: acknowledging that the Rabbis' answer (“l'ma'utei chayah”) is persuasive (“shapir ka'amri leih”), the Gemara proposes that Rabbi Yishmael still finds “kesev” and “ez” superfluous because writing “kol cheilev shor” alone would already exclude “chayah”, while naturally including sheep and goats as fellow “beheimos”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 4a:17",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4a.17",
-       "text": "Rabbeinu Gershom clarifies the Gemara's pivot back to the opening hypothesis: conceding that all three species are independently necessary if you try to exclude “chayah” via the species list (“shapir ka'amri leih”), Rabbi Yishmael still contends the Torah should simply have written “kol cheilev” and remained silent!"
       }
      ]
     }
@@ -2948,6 +2883,12 @@
        "ref": "Rashi on Keritot 4a:21:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_4a.21.1",
        "text": "Rashi confirms that “d'chulei alma” (both Rabbi Yishmael and the Sages) accept “davar halamed m'inyano”. The true root of their dispute is a meta-halachic rule of derivation: Rabbi Yishmael holds we may derive a “lav” (negative prohibition) both from another “lav” and from a “lav d'kares” (a prohibition linked to a “kares” verse)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 4a:20",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4a.20",
+       "text": "Rabbeinu Gershom explains that Rabbi Yishmael learns the “lav” of Vayikra 7:23 from the “lav” of Vayikra 3:17 (“chukas olam”) and simultaneously transfers the subdividing structure from the “kares” verse of Vayikra 7:25 onto both prohibitions."
       }
      ]
     }
@@ -2990,12 +2931,6 @@
        "ref": "Rabbeinu Gershom on Keritot 4a:24",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4a.24",
        "text": "Rabbeinu Gershom clarifies that the “kares” verse teaches the subdividing force (“l'chaleik”), and Rabbi Yishmael imports that force into the two “lavin” to generate three separate sets of “malkos”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 4a:23",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4a.23",
-       "text": "Rabbeinu Gershom underscores that because Vayikra 3:17 sits in “inyana d'kodashim”, transferring its contextual limitation onto Vayikra 7:23 renders the species list in 7:23 completely unnecessary for excluding “chayah”."
       }
      ]
     }
@@ -3062,12 +2997,6 @@
        "ref": "Rabbeinu Gershom on Keritot 4a:30",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4a.30",
        "text": "Rabbeinu Gershom highlights the precision of Rabbi Yishmael's rejoinder: two species (“shor” and “kesev”) already suffice to establish “davar hashaveh” excluding the “alyah”, leaving the third species (“ez”) entirely superfluous."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 4a:26",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4a.26",
-       "text": "Rabbeinu Gershom underscores the fundamental asymmetry between “azharah” (warning/prohibition) and “onesh” (penalty): a “kares” verse carries Heavenly excision rather than “beis din” lashes, so it cannot be used to multiply “malkos” on a standard “lav”."
       }
      ]
     }
@@ -3490,12 +3419,6 @@
        "ref": "Rabbeinu Gershom on Keritot 4b:11",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4b.11",
        "text": "Rabbeinu Gershom spells out Rabbi Yehudah's hermeneutic step: since “kol cheilev shor” appears in the “kodashim” section, the principle '“davar halamed m'inyano”' binds it to the sacrificial domain, yielding two “cheilev” “lavin” on “mukdashin” plus “zarus”—three sets of “malkos”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 4b:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4b.8",
-       "text": "Rabbeinu Gershom specifies “why” “kodashim” are uniquely stringent: they are forbidden to non-priests (“zarim”), so one might suppose only their “cheilev” is prohibited (or carries “chatas” liability), whereas “chullin” “cheilev” carries at most a minor prohibition without “chatas”."
       }
      ]
     },
@@ -3614,12 +3537,6 @@
        "ref": "Rabbeinu Gershom on Keritot 4b:14",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4b.14",
        "text": "Rabbeinu Gershom compares the textual count: “cheilev” has two “lavin” (Leviticus 3:17 and 7:23), and “dam” likewise has two “lavin” (Leviticus 3:17 and 7:26), so the “heikesh” must achieve something beyond merely granting “dam” two sets of lashes."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 4b:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4b.12",
-       "text": "Rabbeinu Gershom highlights the structural unity: Rabbi Yehudah learns the “lav” of “kol cheilev shor” both from the “lav” of “chukkas olam” and from the “kares” verse referring to sacrificial animals, yielding three sets of “malkos” for “cheilev mukdashin”."
       }
      ]
     },
@@ -3684,12 +3601,6 @@
        "ref": "Shitah Mekubetzes on Keritot 4b",
        "url": "https://www.sefaria.org/Keritot_4b.14",
        "text": "The Shitah Mekubetzes explains that the question assumes “zarus” ('“v'chol zar lo yochal kodesh”') applies uniformly to every sacrificial substance, forcing the Gemara to uncover a hidden distinction excluding blood from certain “kodashim” laws."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 4b:14",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4b.14",
-       "text": "Rabbeinu Gershom compares the textual count: “cheilev” has two “lavin” (Leviticus 3:17 and 7:23), and “dam” likewise has two “lavin” (Leviticus 3:17 and 7:26), so the “heikesh” must achieve something beyond merely granting “dam” two sets of lashes."
       }
      ]
     },
@@ -3719,12 +3630,6 @@
        "ref": "Rashi on Keritot 4b:15:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_4b.15.1",
        "text": "Rashi records an important textual variant: “dam” is excluded from “me'ilah” (misappropriation of sacred property), as derived in “Chullin” 117b! Thus one might think: just as blood is excluded from the “korban” of “me'ilah”, so too is it excluded from the “malkos” of “zarus”—therefore the “heikesh” teaches otherwise."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 4b:15",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4b.15",
-       "text": "Rabbeinu Gershom explains that emending 'two' to 'three' rescues the “heikesh” of Rabbi Yehudah from redundancy, shifting the entire focus onto how the third prohibition (“zarus”) attaches to consecrated blood."
       }
      ]
     },
@@ -4288,17 +4193,6 @@
        "text": "Notes that normally a “lav shebichlalos” does not divide “malkus”; the explicit restatement of “dganecha, tiroshcha, v'yitzharecha” isolates the eating (“achilah”) of each category for separate lashes."
       }
      ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Keritot 5a:2",
-       "url": "https://www.sefaria.org/Rashash_on_Keritot_5a.2",
-       "text": "Cross-references the parallel “sugya” on Keritot 4a–b regarding how superfluous enumerations overcome the “lav shebichlalos” barrier."
-      }
-     ]
     }
    ]
   },
@@ -4452,12 +4346,6 @@
        "ref": "Rabbeinu Gershom on Keritot 5a:10",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_5a.10",
        "text": "Explains the positional proof: placing “kali” directly between “lechem” and “karmel” indicates “lechem ki-kali nischayav, karmel ki-kali nischayav” — linking each outer term to the superfluous middle term so all three incur separate “malkus”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 5a:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_5a.9",
-       "text": "Summarizes Rabbi Yitzchak's “mah hatzad”: “kali” is definitively superfluous (“meyutar”), because “lechem”'s “challah” obligation is disproven by “karmel”, and “karmel”'s unaltered state (not even scorched) is disproven by “lechem”."
       }
      ]
     },
@@ -4497,6 +4385,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Keritot 5a:2",
+       "url": "https://www.sefaria.org/Rashash_on_Keritot_5a.2",
+       "text": "Cross-references the parallel “sugya” on Keritot 4a–b regarding how superfluous enumerations overcome the “lav shebichlalos” barrier."
+      }
+     ]
+    },
+    {
      "cat": "Mussar & Machshavah",
      "entries": [
       {
@@ -4522,12 +4421,6 @@
        "ref": "Rashi on Keritot 5a:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_5a.11.1",
        "text": "Pinpoints the two loci: “l'halan” refers to Vayikra 19:8 (“k'doshim tihyu”, concerning “notar”, where “kares” is explicitly written as “v'nichresah”), and “kan” refers to Vayikra 7:18 (“tzav es Aharon”, concerning true “piggul”, “chutz l'zmano”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 5a:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_5a.11",
-       "text": "Notes that “piggul” is one of the weightiest “gufei Torah”, yet its “kares” penalty rests completely on the Sinai-transmitted “gezeirah shavah” of “avon / avon”."
       }
      ]
     },
@@ -4813,12 +4706,6 @@
        "ref": "Mishneh Torah, Hilchos Klei HaMikdash 1:2",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_Who_Serve_Therein_1.2",
        "text": "Reflects this exact conclusion: only “kinamon besem” is 500 (brought in two halves), while “keneh bosem” is strictly 250."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 5a:25",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_5a.25",
-       "text": "Adds a second application: one should not leave the 250-stone weight in the pan together with the first 250 of cinnamon to weigh out 500; rather, every single portion must be weighed against its own dedicated weight stone (“l'chol mishkal yaniach avno”)."
       }
      ]
     },
@@ -4848,12 +4735,6 @@
        "ref": "Rashi on Keritot 5a:26:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_5a.26.1",
        "text": "Defines “ayin b'ayin” as an exact level balance (“shaveh b'shaveh”), and explains Rav Yehudah's dictum “HaKadosh Baruch Hu yodeia hachra'os” ('the Omnipresent knows the exact tipping surpluses'): only Hashem knows precisely how much extra weight to include when the scale tips generously."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 5a:26",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_5a.26",
-       "text": "Adds a vivid detail: after soaking the roots in water so they could absorb no oil, Moshe poured off the water, floated the olive oil over the wet roots, and promptly skimmed it off so the oil retained only the pure fragrance without volume loss."
       }
      ]
     }
@@ -5892,12 +5773,6 @@
        "ref": "Tosafot on Keritot 6a:14:1",
        "url": "https://www.sefaria.org/Tosafot_on_Keritot_6a.14.1",
        "text": "Tosafos notes how this verse from Hannah's prayer links back to the previous daf's discussion of “shemen hamishchah” (anointing oil): Hannah prophetically foresaw the difference between enduring Davidic kingship and transient dynasties."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 6a:14",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_6a.14",
-       "text": "Rabbeinu Gershom specifies that “v'hinicham sham” refers to leaving the white vestments inside the Sanctuary chamber (“Lishkas Pinchas” or another designated place) so they are never used again."
       }
      ]
     },
@@ -6655,12 +6530,6 @@
        "ref": "Rashi on Keritot 6b:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_6b.12.1",
        "text": "Rashi notes that the academy of Rabbi Yishmael (“D'vei Rabbi Yishmael”) teaches the exact “klal u'ferat u'chlal” exposition cited earlier in line 8: “sammim” generalizes, “nataf, shecheles, v'chelbenah” specify, “sammim” generalizes again—including only substances whose smoke rises straight and whose fragrance spreads."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 6b:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_6b.12",
-       "text": "Rabbeinu Gershom notes that the challenge asks why Rav Huna read the two mentions of “sammim” numerically instead of following Rabbi Yishmael's standard rule of “klal u'ferat u'chlal”."
       }
      ]
     },
@@ -8807,12 +8676,6 @@
        "ref": "Rashi on Keritot 8a:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_8a.11.1",
        "text": "Identifies the exact premise challenged by the Gemara: Rabbi Yochanan's statement that 'two at night and one by day does not bring a second offering' necessarily implies that he considers night to be mechusar zeman."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 8a:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_8a.11",
-       "text": "Explains that the two-discharge zav did not yet reach an offering-liability stage, so the new three discharges stand as a distinct offering obligation; the three-discharge zav, however, is still in a premature window (mechusar zeman) and brings only one offering."
       }
      ]
     }
@@ -8872,12 +8735,6 @@
        "ref": "Mishneh Torah, Hilchot Mechusrei Kapparah 3:5",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Those_with_Incomplete_Atonement_3.5",
        "text": "Crucially, even though Rabbi Yochanan himself held night is not mechusar zeman, the Rambam codifies the halachah like the view that night IS mechusar zeman, exempting a three-discharge zav who sees three more on night eight."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 8a:13",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_8a.13",
-       "text": "Explains the novelty of the two-discharge zav ruling: specifically on night eight (outside the seven clean days) do three fresh discharges trigger an offering. During day seven itself, any discharge forfeits the clean-day count (soser) and therefore does not produce an offering liability."
       }
      ]
     },
@@ -9025,12 +8882,6 @@
        "ref": "Rabbeinu Gershom on Keritot 8a:33",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_8a.33",
        "text": "Explains that the core question is whether the woman must anchor her offering to a specific chronological obligation or whether the offering's purifying power operates generically."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 8a:18",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_8a.18",
-       "text": "Notes that the legal rule established in Megillah 8a—'two for impurity and three also for an offering'—shows that a single discharge has no independent zivah force, yet retains full combinatory potential once two subsequent discharges arrive."
       }
      ]
     },
@@ -9154,24 +9005,6 @@
        "ref": "Rabbeinu Gershom on Keritot 8b:1",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_8b.1",
        "text": "Traces the psychological reasoning: if she says 'for the last one,' she understands that the final birth required a dedicated offering and will not grow lax about future births. Marks the end of Perek 1 ('slik pirka')."
-      }
-     ]
-    }
-   ]
-  },
-  "8b:3": {
-   "gemara_ref": "Keritot 8b:3",
-   "gemara_url": "https://www.sefaria.org/Keritot.8b.3",
-   "is_aggadata": true,
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Keritot 8b:3",
-       "url": "https://www.sefaria.org/Rashash_on_Keritot_8b.3",
-       "text": "Closes Perek 1 (Sheloshim VeShesh) and begins noting the overarching halachic coherence linking the end of Perek 1 (women's kinnim) to Perek 2 (Arba'ah Mechusrei Kapparah)."
       }
      ]
     }
@@ -9619,6 +9452,17 @@
    "gemara_url": "https://www.sefaria.org/Keritot.8b.21",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Keritot 8b:3",
+       "url": "https://www.sefaria.org/Rashash_on_Keritot_8b.3",
+       "text": "Closes Perek 1 (Sheloshim VeShesh) and begins noting the overarching halachic coherence linking the end of Perek 1 (women's kinnim) to Perek 2 (Arba'ah Mechusrei Kapparah)."
+      }
+     ]
+    },
     {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
@@ -10367,17 +10211,6 @@
        "text": "Frames the Gemara's question: since a “nazir” who becomes “tamei” normally interrupts his count and brings his offerings on day 8, under which Tanna can he incur “multiple” impurities while owing only “one” offering?"
       }
      ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Keritot 9b:2",
-       "url": "https://www.sefaria.org/Rashash_on_Keritot_9b.2",
-       "text": "Examines the parallel structure between the “nazir”'s single offering and the “metzora”'s single offering later on this amud."
-      }
-     ]
     }
    ]
   },
@@ -10739,12 +10572,6 @@
        "ref": "Rashi on Keritot 9b:20:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_9b.20.1",
        "text": "Explains Rav Sheshes's sharp rebuttal: “zivah” and childbirth are completely unrelated offering obligations—no more mergeable than eating forbidden blood (“dam”) and giving birth!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 9b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_9b.4",
-       "text": "Compares “achlah dam” (or “cheilev”) and “yaldah”: just as she undeniably owes two separate offerings there, she obviously owes two offerings for “leidah” and “zivah”—no “pasuk” (“zos”) is needed."
       }
      ]
     }
@@ -10960,12 +10787,6 @@
        "ref": "Rashi on Keritot 10a:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_10a.6.1",
        "text": "Rashi explains the deflection: Rabbi Yehudah may indeed regard the second child as existent for “tumah v'taharah”. The “baraisa” speaks of a normal single birth during a year when the communal “korban Pesach” is brought “b'tumah” (because the majority of the community is impure with “tumas meis”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 10a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_10a.6",
-       "text": "Rabbeinu Gershom notes that the phrase “ad kan teme'ah hi” highlights the status of a “mechuseres kippurim”: even after “yemei tohar” end, her inability to eat “kodashim” until her offering is brought functions like residual impurity."
       }
      ]
     }
@@ -13165,12 +12986,6 @@
        "ref": "Rashi on Keritot 12b:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_12b.12.1",
        "text": "The Gemara explicitly justifies its non-literal reading of 'shnei minin': it really refers to one forbidden category (min echad), and the Tanna calls them 'two types' because different dishes (tamchuyin) present them as two distinct culinary dishes."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 12b:16",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_12b.16",
-       "text": "Rabbeinu Gershom articulates the intuitive force of Rabbi Zeira's objection: since each kezayis is an independent act worthy of karet if performed b'meizid, why should the second kezayis not generate its own separate chatas?"
       }
      ]
     },
@@ -15429,12 +15244,6 @@
        "ref": "Tosafot on Keritot 14b:4:1",
        "url": "https://www.sefaria.org/Tosafot_on_Keritot_14b.4.1",
        "text": "On “v'achos ishto”: notes that the Ri deletes 'and his wife's sister' from the text because including it would yield seven rather than six “chata'os”. Explains that the Mishnah only teaches “issur mosif” prohibitions accepted by Rabbi Yose, and only counts marriage-induced prohibitions taking effect immediately at “kiddushin”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 14b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_14b.4",
-       "text": "Notes that unlike one's own biological daughter—whose prohibition arises from blood lineage—“bas ishto” and “bas bitah” are marital prohibitions (“she'er ishto”) derived from “Leviticus” 18:17, yet they follow the identical “issur mosif” stacking pattern."
       }
      ]
     },
@@ -15611,17 +15420,6 @@
    "gemara_url": "https://www.sefaria.org/Keritot.14b.11",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 14b:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_14b.12",
-       "text": "Points out why “chamoso” could not take effect on top of “eshes ish” according to Rabbi Yose: marrying her daughter only forbids her to this one man (no “issur mosif” upon the rest of the world), so it is a bare overlapping prohibition (“issur grida”)."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -15874,12 +15672,6 @@
        "ref": "Rabbeinu Gershom on Keritot 15a:3",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_15a.3",
        "text": "Notes the historical setting in Emmaus, underscoring that halachic questions arose organically during daily communal life and were debated with rigor on the spot."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 15a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_15a.6",
-       "text": "Confirms that the Gemara's opening question compels a non-literal reinterpretation of the Mishnah's formulation to preserve Rabbi Akiva's halachic brilliance."
       }
      ]
     }
@@ -15946,12 +15738,6 @@
        "ref": "Rashi on Keritot 15a:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_15a.11.1",
        "text": "Explains that all five “niddah” wives share a single negative commandment (“ve'el ishah b'niddas tum'asah lo sikrav”, Leviticus 18:19), yet the perpetrator brings five “chatas” offerings. Rabban Gamliel and Rabbi Yehoshua reasoned that if one “shem” can obligate five offerings, then surely three distinct “shemos” (sister, paternal aunt, maternal aunt) must obligate three offerings!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 15a:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_15a.11",
-       "text": "Confirms that the Baraisa's wording should be corrected/understood strictly as “gufin muchlakin”."
       }
      ]
     }
@@ -16054,12 +15840,6 @@
        "ref": "Rashi on Keritot 15a:16:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_15a.16.1",
        "text": "Explains the Sages' concession in the Baraisa: even though they hold only one “chatas” is due for repeated relations with the “same” woman, they agree with Rabbi Eliezer when a man cohabits with five “niddah” wives in “he'elem echad”. The Baraisa initially explains 'because he caused them' (“mipnei she'hevi'an l'dei kach”)—since each wife owes her own “chatas”, his transgression counts as five."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 15a:16",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_15a.16",
-       "text": "Confirms that Mar bereih deRabbanan saves Rabbah from Abaye's refutation by reading “simultaneity” into the Mishnah's “av + toldah” ruling."
       }
      ]
     }
@@ -16971,6 +16751,12 @@
        "ref": "Tosafot on Keritot 16a:5:1",
        "url": "https://www.sefaria.org/Tosafot_on_Keritot_16a.5.1",
        "text": "Carefully delimits the scope of the answer: only the clause teaching five “chataos” in five “ha'alamos” can be attributed to “Rabbi Akiva”; the clause imposing five “chataos” for five “zevachim” in “he'elem echad” must still be assigned to “Rabbi Yehoshua”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 16a:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_16a.8",
+       "text": "Highlights the logical economy of the Gemara's conclusion: we need not invent a Tannaitic dispute over whether “Rabbi Yehoshua” retracted when an independent Tanna may simply adopt half of “Rabbi Akiva”'s system."
       }
      ]
     }
@@ -17083,12 +16869,6 @@
        "ref": "Rabbeinu Gershom on Keritot 16a:18",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_16a.18",
        "text": "Frames the Mishnah (Keritot 3:7) as one of the foundational dialogues between “Rabbi Akiva” and his teacher “Rabbi Eliezer”, exploring what splits “chatas” liability on “Shabbos”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 16a:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_16a.8",
-       "text": "Highlights the logical economy of the Gemara's conclusion: we need not invent a Tannaitic dispute over whether “Rabbi Yehoshua” retracted when an independent Tanna may simply adopt half of “Rabbi Akiva”'s system."
       }
      ]
     }
@@ -17301,12 +17081,6 @@
        "ref": "Rabbeinu Gershom on Keritot 16a:27",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_16a.27",
        "text": "Notes that the phrase “valdei melachos” is synonymous with “toldos”, representing derivative actions whose prohibition stems from one of the thirty-nine “avos”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 16a:18",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_16a.18",
-       "text": "Frames the Mishnah (Keritot 3:7) as one of the foundational dialogues between “Rabbi Akiva” and his teacher “Rabbi Eliezer”, exploring what splits “chatas” liability on “Shabbos”."
       }
      ]
     },
@@ -17577,12 +17351,6 @@
        "ref": "Rabbeinu Gershom on Keritot 16b:10",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_16b.10",
        "text": "Highlights the contrast between time-based awareness (“Shabbos”) and law-based awareness (“av melachah”) in structuring “Klal Gadol”'s three tiers."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 16b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_16b.4",
-       "text": "Summarizes “Rabbah”'s conclusion: “Rabbi Eliezer” answered both inquiries stringently—“Shabbosos” are “k'gufin damyan” and “valdei melachos” are “k'melachos damyan”—and “Rabbi Akiva” rejected both (“v'lo kabeil mineih”)."
       }
      ]
     }
@@ -17784,12 +17552,6 @@
        "ref": "Rashi on Keritot 16b:10:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_16b.10.1",
        "text": "Draws out the sharp “nafkah minah” between “Abaye” and “Rabbah” regarding “Rabbi Eliezer”'s own position on “zdon Shabbos v'shigegas melachos”, noting how each Amora reconstructs the master-disciple exchange."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 16b:10",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_16b.10",
-       "text": "Highlights the contrast between time-based awareness (“Shabbos”) and law-based awareness (“av melachah”) in structuring “Klal Gadol”'s three tiers."
       },
       {
        "author": "Rabbeinu Gershom",
@@ -18012,12 +17774,6 @@
        "ref": "Rabbeinu Gershom on Keritot 16b:26",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_16b.26",
        "text": "Explains the analogy to two unrelated half-labors: if “Shabbosos” are “k'gufin damyan”, writing one letter on each “Shabbos” fails to combine just like performing half of one “melachah” and half of another in “he'elem echad”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 16b:16",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_16b.16",
-       "text": "Confirms that “Rabbah” completes his proof by tying every clause of “Mishnah Klal Gadol” directly back to the two-part inquiry established by “Rava” (16a:16)."
       }
      ]
     },
@@ -18436,12 +18192,6 @@
        "ref": "Rabbeinu Gershom on Keritot 17a:25",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_17a.25",
        "text": "Rabbeinu Gershom clarifies that Rav Chisda maintains consistency: the entire debate remains focused on whether “yamim shebeintayim” divide liability, not on multiple partners."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 17a:19",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_17a.19",
-       "text": "Rabbeinu Gershom clarifies that “niddah” in the singular isolates the question of intervening intervals within one ongoing prohibited relationship."
       }
      ]
     }
@@ -18484,12 +18234,6 @@
        "ref": "Rashi on Keritot 17a:21:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_17a.21.1",
        "text": "Rashi explicates Rabbi Eliezer's reversed “kal vachomer”: regarding Shabbos there is only “azharah achas” (one warning—the person is warned against Shabbos, not Shabbos against the person), yet one is liable for each act; regarding “niddah” there are “shetei azharos” (two warnings—both husband and wife are commanded), so all the more so he should be liable for each act."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 17a:21",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_17a.21",
-       "text": "Rabbeinu Gershom notes that a single “niddah” does not represent “gufin muchlakin” (distinct bodies), which undermines Rava's reading of the “kal vachomer”."
       }
      ]
     }
@@ -18538,12 +18282,6 @@
        "ref": "Tosafot on Keritot 9b:1:1",
        "url": "https://www.sefaria.org/Tosafot_on_Keritot_9b.1.1",
        "text": "Tosafos asks why Rabbi Akiva cited “beheimah” rather than “niddah”, even though Rabbi Eliezer also obligates each act with a “niddah”. Tosafos answers simply that “beheimah” was the specific example Rabbi Akiva had received in tradition from his teachers, whereas he had not heard “niddah” transmitted in that context."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 17a:24",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_17a.24",
-       "text": "Rabbeinu Gershom explains the Gemara's next proof attempt from the Mishnah's phrase “haba al haketanos yochiach” ('one who cohabits with minor girls will prove it'): the plural “ketanos” naturally fits Rava's focus on “gufin muchlakin” (distinct bodies)."
       }
      ]
     }
@@ -18598,6 +18336,12 @@
        "ref": "Rashi on Keritot 17b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_17b.2.1",
        "text": "On “shagag b'achas mehen”, Rashi clarifies the second paradigm: his wife and sister were in the house and he cohabited unwittingly with one of them—confirming that “asham talui” applies across all “kares” categories, not only dietary fat."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 17b:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_17b.1",
+       "text": "Rabbeinu Gershom points out the structural symmetry: the Torah equates the “he'elem” mechanics of “asham talui” directly to those of “chatas”."
       }
      ]
     }
@@ -18616,18 +18360,6 @@
        "ref": "Rashi on Keritot 17b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_17b.3.1",
        "text": "On “kach al lo hoda shelahen”, Rashi explains that just as eating two pieces of definite “cheilev” in one “he'elem” obligates only one “chatas”, so too eating multiple doubtful pieces of “cheilev” in one lapse of awareness (“lo hoda”) obligates only a single “asham talui”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 17b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_17b.1",
-       "text": "Rabbeinu Gershom points out the structural symmetry: the Torah equates the “he'elem” mechanics of “asham talui” directly to those of “chatas”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 17b:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_17b.3",
-       "text": "Rabbeinu Gershom points out that “asham talui” mirrors “chatas” across all three axes: single “he'elem” merges same-type acts, “yediah beintayim” divides same-type acts, and distinct prohibition types (“cheilev”, “dam”, “piggul”, “nosar”) always divide."
       }
      ]
     }
@@ -18814,12 +18546,6 @@
        "ref": "Tosafot on Keritot 17b:12:1",
        "url": "https://www.sefaria.org/Tosafot_on_Keritot_17b.12.1",
        "text": "Tosafos challenges Rav's ruling from “Kesuvos” 22b (and points out an even sharper contradiction within Rav's own rulings from “Yevamos” 88a), where cohabiting with a woman whose husband's death is disputed incurs an “asham talui” despite there being only one woman. Tosafos resolves that it means either a prohibition analogous to “asham talui”, or Rav Nachman's reading that an established prior prohibition (“ikva issura”) suffices."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 17b:22",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_17b.22",
-       "text": "Rabbeinu Gershom notes that Rabbi Chiya transmits the exact same ruling in Rav's name as Rav Yehudah did in line 12, setting the stage for Rabbi Zeira's alternative rationale."
       }
      ]
     },
@@ -19176,12 +18902,6 @@
        "ref": "Mishneh Torah, Hilchot Shegagot 8:2",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions_8.2",
        "text": "Rambam rules precisely in accordance with Rav: if two pieces lay before a person—one of “chelev” and one of “shuman”—and he ate one without knowing which, he brings an “asham talui”. If only one piece of uncertain status lay before him and he ate it, he is exempt."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18a:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.7",
-       "text": "In the classic formulation transmitted by Rav Nachman from Rabbah bar Avuh from Rav, the contrast between two distinct pieces and a single ambiguous piece is the foundational axiom of the entire “asham talui” chapter."
       }
      ]
     },
@@ -19299,12 +19019,6 @@
        "ref": "Rabbeinu Gershom on Keritot 18a:3",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.3",
        "text": "Rabbeinu Gershom completes the three-way comparison: Rava exempts the Jew because at the moment he ate the second piece (“b'idana d'achal”), the first piece no longer existed, so the Torah's plural “mitzvos” requirement was unmet; Rabbi Zeira also exempts; only Rav Nachman imposes liability."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.6",
-       "text": "Rava challenges Rav Nachman from three single-item “safeik” rulings: the “koy”, the nine-month/seven-month infant, and “safeik niddah”. In a “koy”, there is only one piece of fat whose “chelev” status is halachically uncertain (domestic animal vs. wild beast), so “ikva issura” cannot be satisfied."
       }
      ]
     },
@@ -19340,12 +19054,6 @@
        "ref": "Rabbeinu Gershom on Keritot 18a:6",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.6",
        "text": "Rava challenges Rav Nachman from three single-item “safeik” rulings: the “koy”, the nine-month/seven-month infant, and “safeik niddah”. In a “koy”, there is only one piece of fat whose “chelev” status is halachically uncertain (domestic animal vs. wild beast), so “ikva issura” cannot be satisfied."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18a:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.7",
-       "text": "Rabbeinu Gershom emphasizes that even though the timing of the bleeding cannot be verified after the fact, Rabbi Eliezer imposes an “asham talui” whenever a “kareis”-bearing act might have transpired, regardless of whether the doubt arose from one source or two."
       }
      ]
     },
@@ -19429,12 +19137,6 @@
        "ref": "Rashi on Keritot 18a:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_18a.11.1",
        "text": "Rav Nachman fell silent during the debate (“ishtik”), and only after Rava departed did he realize he could have attributed the “niddah” Baraisa to Rabbi Meir, who likewise rejects the requirement of “kevi'uta l'issura”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18a:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.7",
-       "text": "Rabbeinu Gershom connects Rav Nachman's afterthought directly to the standard Talmudic rule that anonymous Mishnahs (“stam Mishnah”) generally follow Rabbi Meir (“stam masnisin Rabbi Meir”)."
       }
      ]
     },
@@ -19476,6 +19178,12 @@
        "ref": "Tosafot on Keritot 18a:11:1",
        "url": "https://www.sefaria.org/Tosafot_on_Keritot_18a.11.1",
        "text": "Introduces the final chapter of Maseches Kerisus (“Perek HaMevi Asham”), outlining how it traces the exact halachic fate of an “asham talui”—and by contrast an “asham vadai”, “shor haniskal”, and “eglah arufah”—at every stage of discovery."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 18a:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.7",
+       "text": "In the classic formulation transmitted by Rav Nachman from Rabbah bar Avuh from Rav, the contrast between two distinct pieces and a single ambiguous piece is the foundational axiom of the entire “asham talui” chapter."
       }
      ]
     },
@@ -19581,12 +19289,6 @@
        "ref": "Rashi on Keritot 18a:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_18a.14.1",
        "text": "The Gemara points out an internal tension: since Rabbi Eliezer rules in Mishnah Keritot 6:3 (25a) that a person may voluntarily donate an “asham talui” every single day (“misnadeiv adam asham talui b'chol yom”), why did Rav specify 'and he ate it' (“v'achalah”)?"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18a:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.7",
-       "text": "According to Rabbi Eliezer, anyone living in a world of hidden “safeik” transgressions may bring an “asham talui” voluntarily even without recalling a specific questionable eating."
       }
      ]
     },
@@ -19702,6 +19404,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 18a:19",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.19",
+       "text": "Rabbeinu Gershom highlights the paradoxical logic: the court cannot assign liability to the second eater without a “halachic” mechanism, yet exempting him creates an unwarranted inference that convicts the first eater of a definite “chatas”."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -19733,12 +19446,6 @@
        "ref": "Rabbeinu Gershom on Keritot 18a:21",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.21",
        "text": "Rabbeinu Gershom points out the sharp prohibition of “chulin l'azarah”: slaughtering an unconsecrated animal inside the Temple courtyard is strictly forbidden and cannot be overridden merely as a legal fiction or diplomatic expedient."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18a:19",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18a.19",
-       "text": "Rabbeinu Gershom highlights the paradoxical logic: the court cannot assign liability to the second eater without a “halachic” mechanism, yet exempting him creates an unwarranted inference that convicts the first eater of a definite “chatas”."
       }
      ]
     },
@@ -19856,12 +19563,6 @@
        "ref": "Mishneh Torah, Hilchot Shegagot 8:6",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions_8.6",
        "text": "Rambam records the rule regarding multiple doubtful acts in a single lapse, evaluating how the scriptural phrase “al shiggaso asher shagag” operates alongside the competing principle of “yedi'ah”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18b:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18b.3",
-       "text": "Rabbeinu Gershom clarifies that the intermediate awarenesses of doubt only divide the “chataos” retroactively once a final “yedi'ah vadai” arrives confirming that definite “chelev” was consumed."
       }
      ]
     },
@@ -19934,22 +19635,10 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18b.1",
-       "text": "Rava flatly rejects Rabbi Zeira's reading: “ein yedi'os safeik mechalkos l'chataos” ('awarenesses of doubt do NOT divide sin offerings'). Instead, Rabbi is drawing a parallel analogy: just as definite intermediate awareness divides “chataos”, so too doubtful intermediate awareness divides “ashamos t'luyim”."
-      },
-      {
        "author": "Rambam",
        "ref": "Mishneh Torah, Hilchot Shegagot 4:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions_4.1",
        "text": "In Hilchos Shegagos 4:1, Rambam codifies that only definite knowledge (“yedi'ah vadai”) divides “chataos” into separate offerings, aligning with Rava (and Rabbi Yochanan below) against Rabbi Zeira."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18b:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18b.5",
-       "text": "Abaye challenges Rava using the principle of proportionality: if “yedi'os safeik” do not divide “chataos”, so that when all sins become certain he brings only one “chatas”, how could Rabbi possibly demand multiple “ashamos t'luyim” when they are only doubtful?"
       }
      ]
     },
@@ -20219,12 +19908,6 @@
        "ref": "Rashi on Keritot 18b:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_18b.12.1",
        "text": "Rav Idi bar Avin challenges Rabbi Zeira from Mishnah Yoma 8:3: if someone ate and drank unintentionally on Yom Kippur in a single “he'elem”, he owes only one “chatas”. Yet between eating and drinking, there must have been a tiny pause—long enough for “yedi'ah” to have occurred and for Yom Kippur to atone momentarily!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18b:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18b.12",
-       "text": "This version probes the inner temporal mechanics of Yom Kippur: does the day's atonement operate continuously moment-by-moment (“b'chol sha'ah v'sha'ah”), or only cumulatively at the day's conclusion?"
       }
      ]
     },
@@ -20260,12 +19943,6 @@
        "ref": "Rabbeinu Gershom on Keritot 18b:15",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18b.15",
        "text": "Because the Rabbis hold that “yedi'os safeik” do not divide “chataos”, the brief interval on Yom Kippur cannot split the eating and drinking into two “chataos”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18b:13",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18b.13",
-       "text": "Rabbeinu Gershom explains that if atonement waited until nightfall, a “safeik” right at dusk would not yet receive the day's atonement; the Baraisa proves Yom Kippur's power blankets the entire twenty-four-hour span."
       }
      ]
     },
@@ -20569,12 +20246,6 @@
        "ref": "Rashi on Keritot 15b:15:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_15b.15.1",
        "text": "Rabbi Yochanan explains Rabbi's Baraisa identically to Rava (18b:5): 'Just as if he had definite awareness (“yedi'ah vadai”) between them, he would bring a “chatas” for each and every one, so too, if he had awareness of doubt (“yedi'as safeik”), he brings an “asham talui” for each and every one.'"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 18b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_18b.1",
-       "text": "Under Rabbi Yochanan's reading, the two halves of the Baraisa operate in parallel tracks—one for definite sin and certainty, the other for doubtful sin and doubtful awareness."
       }
      ]
     },
@@ -20968,12 +20639,6 @@
        "ref": "Mishneh Torah, Hilchos Shegagos 11:1 & 11:10",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions_11.1",
        "text": "Grounds the entire halachic architecture of tumas Mikdash in Leviticus 5:2–3 ('v'ne'elam mimenu') versus regular chatas offerings in Leviticus 4:28 ('o hoda eilav chataso'). The latter demands clear, unambiguous knowledge to impose liability or divide multiple transgressions."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 19a:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_19a.8",
-       "text": "Explicitly lays out the contradiction in R' Yochanan: here R' Yochanan asserts that sfeik yedi'ah counts as definite yedi'ah, yet earlier regarding sfeik cheilev (18b) he stated that doubtful knowledge does not equate to definite knowledge—it does not divide transgressions for multiple chatas offerings and obligates only an asham talui."
       }
      ]
     },
@@ -21009,12 +20674,6 @@
        "ref": "Rabbeinu Gershom on Keritot 19a:11",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_19a.11",
        "text": "Clarifies that Reish Lakish indeed concedes the baraisa “could” be read according to Rebbi; he chose R' Yishmael specifically to convey a novel halachic teaching ('ha ka mashma lan') that R' Yishmael too does not require initial knowledge."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 19a:9",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_19a.9",
-       "text": "Reinforces Rashi's point: since Reish Lakish explicitly knows of a Tanna—Rebbi—who holds 'yedi'as safeik m'chalekes l'chatas,' he had a ready-made explanation for the two-paths baraisa without resorting to R' Yishmael's radical waiver of initial knowledge."
       }
      ]
     },
@@ -21225,6 +20884,12 @@
        "ref": "Rashi on Keritot 19a:15:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_19a.15.1",
        "text": "Explains the single-category vs. two-category distinction of R' Shimon and R' Shimon Shezuri: when both items belong to the same category (e.g., two fig trees, uncertain from which he picked), even R' Yehoshua obligates him because he knows the exact nature of his sin (picking figs). Only when two distinct categories are involved (e.g., reaping vs. grinding, or figs vs. grapes) does R' Yehoshua exempt him based on 'bah'."
+      },
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Keritot 19a:5",
+       "url": "https://www.sefaria.org/Rashash_on_Keritot_19a.5",
+       "text": "Resolves an apparent contradiction between Rashi here (explaining 'bah' as excluding mis'aseik b'heiter) and Rashi on 19b (explaining that for R' Yehoshua, mis'aseik is exempt via meleches machsheves even within one species). Rashash explains that Abaye and Rava (19b:3–4) argue with Shmuel, and Rashi follows the structure of the Mishnah's simple reading before the Gemara's conclusion."
       }
      ]
     },
@@ -21254,12 +20919,6 @@
        "ref": "Rashi on Keritot 19a:16:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_19a.16.1",
        "text": "Clarifies R' Yehudah's amazement ('tmeihani im patar bah R' Yehoshua'): why would R' Yehoshua exempt someone who intended to pick figs and picked grapes, when he intended to perform a forbidden labor either way? And the Mishnah answers its own question: 'asher chata bah' excludes a “mis'aseik” in a permitted act (e.g., intending to cut detached produce and cutting attached produce), whereas one who intends a forbidden act is liable."
-      },
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Keritot 19a:5",
-       "url": "https://www.sefaria.org/Rashash_on_Keritot_19a.5",
-       "text": "Resolves an apparent contradiction between Rashi here (explaining 'bah' as excluding mis'aseik b'heiter) and Rashi on 19b (explaining that for R' Yehoshua, mis'aseik is exempt via meleches machsheves even within one species). Rashash explains that Abaye and Rava (19b:3–4) argue with Shmuel, and Rashi follows the structure of the Mishnah's simple reading before the Gemara's conclusion."
       }
      ]
     },
@@ -21621,12 +21280,6 @@
        "ref": "Rashash on Keritot 19b:3",
        "url": "https://www.sefaria.org/Rashash_on_Keritot_19b.3",
        "text": "Offers a minor emendation to Rashi's wording ('ha gmar melachah hu' rather than 'hua gmar melachah hu') to sharpen the grammatical flow of the question."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 19b:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_19b.8",
-       "text": "Cites the rationale from Shabbos 105a: 'chad chut satar, trei lo satrei' (a single thread unravels, two do not). Thus completing a weave still requires a complete minimal unit of two threads, confirming R' Yosei's view that half today and half tomorrow leaves neither day with a full shiur."
       }
      ]
     },
@@ -21757,12 +21410,6 @@
        "ref": "Rabbeinu Gershom on Keritot 19b:14",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_19b.14",
        "text": "Completes the deductive proof: the only Tanna who obligates an asham talui for 'chata v'lo yada b'mah chata' is R' Shimon; since this very baraita also obligates for 'safeik chata safeik lo chata,' we conclude conclusively that R' Shimon obligates an asham talui in “both” cases!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 19b:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_19b.12",
-       "text": "Frames the baraita's playful challenge ('tzei u'she'al alav'): the very case that R' Yehudah considers obvious for asham talui becomes an open question according to R' Shimon!"
       }
      ]
     },
@@ -21838,6 +21485,12 @@
        "ref": "Mishneh Torah, Hilchos Shegagos 2:7",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions_2.7",
        "text": "Codifies Shmuel's sweeping rule verbatim: one who is mis'aseik in cheilev or arayos is liable to bring a chatas because he derived physical pleasure ('she'kein neheneh'); one who is mis'aseik on Shabbos is exempt because the Torah prohibited only 'meleches machsheves'."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 19b:18",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_19b.18",
+       "text": "Links Shmuel's core dichotomy directly to R' Yehudah's extension in the Mishnah (figs vs. grapes, black vs. white), preparing the ground for the twin challenges posed by Rava (19b:15) and Rav Yehudah (19b:18)."
       }
      ]
     },
@@ -21953,17 +21606,6 @@
    "gemara_url": "https://www.sefaria.org/Keritot.19b.18",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 19b:18",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_19b.18",
-       "text": "Links Shmuel's core dichotomy directly to R' Yehudah's extension in the Mishnah (figs vs. grapes, black vs. white), preparing the ground for the twin challenges posed by Rava (19b:15) and Rav Yehudah (19b:18)."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -22667,17 +22309,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 20b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_20b.11",
-       "text": "Explains that the combination of all four traits forms a complete “mah ha-tzad” profile of 'bird and beast,' ensuring that each excluded category (humans, eggs, locusts, fish) fails at least one defining attribute."
-      }
-     ]
-    },
-    {
      "cat": "Mussar & Machshavah",
      "entries": [
       {
@@ -22991,12 +22622,6 @@
        "ref": "Rashi on Keritot 21a:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_21a.1.1",
        "text": "Points out the Gemara's sharp symmetry: if we measure impurity “le'achar misah” (after death), then an animal's flesh AND its blood both convey “tum'ah chamurah” (“tum'as neveilah”) after death—so how does the Baraisa say an animal has “tum'ah kallah”?"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 21a:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_21a.1",
-       "text": "Highlights that the comparison between human and animal after death forces the Gemara to uncover a case where an animal carcass actually takes “tum'ah kallah”."
       }
      ]
     }
@@ -23663,12 +23288,6 @@
        "ref": "Rashi on Keritot 22a:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_22a.11.1",
        "text": "Rashi explains the force of the objection: the Baraisa explicitly excludes “dam ha-tamtzis” because it merely trickles (“shoteis”). Since both the initial and final trickles during bloodletting are sluggish rather than spurting, this Baraisa appears to refute Reish Lakish."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 22a:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_22a.11",
-       "text": "Rabbeinu Gershom notes that Rav's leniency aligns directly with the Baraisa's distinction: hidden “dam” inside the mouth carries no “maris ayin”, so it remains fully permitted both “mideoraisa” and “miderabbanan”."
       }
      ]
     },
@@ -24026,12 +23645,6 @@
        "ref": "Rashi on Keritot 22b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_22b.2.1",
        "text": "Rashi explains the Gemara's initial hypothesis: the upper passage (“elyon”) is “asham meilos” and the lower passage (“tachton”) is “asham talui”. The Gemara wonders whether Rabbi Akiva and the Sages dispute a broad hermeneutical rule—whether an earlier passage can derive halachos from a later one (“lemeidin elyon mitachton”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 22b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_22b.1",
-       "text": "Rabbeinu Gershom clarifies that “elyon” always means the passage written first in the Torah scroll, and “tachton” means the passage immediately following it."
       }
      ]
     },
@@ -24177,12 +23790,6 @@
        "ref": "Rashi on Keritot 22b:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_22b.7.1",
        "text": "Rashi explains Rabbi Akiva's alternative use of the “gezeirah shavah” “mitzvos mitzvos”: he connects “asham talui” to the “chatas” of forbidden fat (“chelev”) solely to establish that it is a fixed-value offering (“kavu'ah”), regardless of whether the offerer is rich or poor."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 22b:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_22b.7",
-       "text": "Rabbeinu Gershom highlights the elegance of the Gemara's symmetry: both camps are held to the exact same standards of logical consistency."
       }
      ]
     },
@@ -24378,12 +23985,6 @@
        "ref": "Rashi on Keritot 22b:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_22b.1.1",
        "text": "Rashi explains the Sages' counter-claim: even with “Zos toras ha-asham” written in Parashas Tzav, the Torah still had to write “Ve-im nefesh” with its conjunctive “vav” so that the lower passage (“asham talui”) definitively learns its two-“shekel” valuation from the upper passage (“asham meilos”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 22b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_22b.1",
-       "text": "Rabbeinu Gershom notes that in the Sages' system, “Ve-im nefesh” is not redundant even though “Zos toras ha-asham” exists."
       }
      ]
     },
@@ -24680,12 +24281,6 @@
        "ref": "Rashi on Keritot 23a:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_23a.1.1",
        "text": "Rashi explains that this concluding statement reflects the view that conditional joint partnership (“breirah” / “t'nai”) cannot govern a single “asham talui”: since each individual's doubt requires independent personal atonement, either both are exempt (per the Sages, who require “chatichah mishtei chatichos”) or each brings his own “asham talui” (per Rabbi Akiva)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 23a:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_23a.1",
-       "text": "Emphasizes that Rabbi Shimon's joint “chatas” rests on “t'nai”: each partner explicitly assigns his monetary share in the animal as a gift (“matanah”) to the other if the other is the actual transgressor."
       }
      ]
     }
@@ -24757,12 +24352,6 @@
        "ref": "Rashi on Keritot 23a:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_23a.4.1",
        "text": "Explains that because both pieces are “chelev” (one “chullin”, one “kodesh”), eating either guarantees a definite “chelev” transgression, incurring a “chatas”. Rabbi Akiva adds an “asham talui” because he uniquely holds that doubtful “me'ilah” also obligates an “asham talui”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 23a:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_23a.4",
-       "text": "Notes that Rava specifically asks Rav Nachman—his senior colleague—to verify whether there is a hidden halachic dispute separating the “Tanna Kamma” from Rabbi Yosei."
       }
      ]
     }
@@ -24787,12 +24376,6 @@
        "ref": "Rabbeinu Gershom on Keritot 23a:11",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_23a.11",
        "text": "Notes that Rabbi Yosei's rejection of a single joint “asham” here is consistent with his general opposition to conditional joint sin-offerings—neither “chatas” nor “asham” may be shared conditionally."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 23a:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_23a.5",
-       "text": "Explains Rav Nachman's principle of Mishnah-redaction: 'Who is the anonymous “Tanna Kamma”? Rabbi Yosei' (“man Tanna Kamma — Rabbi Yosei”)—a classic technique used by Rebbi to reveal the authoritative attribution behind a “stam” ruling."
       }
      ]
     }
@@ -24811,12 +24394,6 @@
        "ref": "Rashi on Keritot 23a:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_23a.6.1",
        "text": "Explains that eating both pieces incurs three “chatas” offerings—two for the two pieces of “chelev” (in separate lapses of awareness) and a third for “nosar”—setting up Rava's immediate question in line 10 as to why an “asham me'ilos” is not also listed."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 23a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_23a.6",
-       "text": "Notes that a “yoledes” brings her bird “chatas” to permit herself to eat “kodashim” rather than to atone for a transgression, which is why the strict requirement against conditional joint sin-offerings does not apply."
       }
      ]
     }
@@ -24835,12 +24412,6 @@
        "ref": "Rashi on Keritot 23a:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_23a.7.1",
        "text": "Explains Rabbi Yosei's qualification 'any “chatas” that comes for a sin': it specifically excludes the bird “chatas” of a woman after childbirth (“yoledes”), where two women may conditionally bring a single bird together (as taught on Keritot 7b)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 23a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_23a.6",
-       "text": "Notes that a “yoledes” brings her bird “chatas” to permit herself to eat “kodashim” rather than to atone for a transgression, which is why the strict requirement against conditional joint sin-offerings does not apply."
       }
      ]
     }
@@ -24907,6 +24478,12 @@
        "ref": "Rashi on Keritot 23a:10:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_23a.10.1",
        "text": "Explains that Rava asks why the Mishnah did not list an “asham vadai” (of “me'ilah”) alongside the three “chatas” offerings in the “chelev-nosar” case, since “nosar” is consecrated meat (“kodesh”) from which unauthorized consumption constitutes “me'ilah”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 23a:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_23a.6",
+       "text": "Notes that a “yoledes” brings her bird “chatas” to permit herself to eat “kodashim” rather than to atone for a transgression, which is why the strict requirement against conditional joint sin-offerings does not apply."
       }
      ]
     }
@@ -25068,6 +24645,12 @@
        "ref": "Tosafot on Keritot 23b:1:1",
        "url": "https://www.sefaria.org/Tosafot_on_Keritot_23b.1.1",
        "text": "Rabbeinu Elchanan objects that this very phrase ('“asher laShem”') is already needed in Menachos 25b to teach that only sacrificial items permitted to pure persons incur liability for impurity. Tosafos answers that both derivations are of equal weight in the verse and therefore both are derived simultaneously from this single phrase."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 23b:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_23b.1",
+       "text": "Notes that because “tum'ah” superimposes on “emurin”'s “chelev”, a single bite of impure sacrificial fat incurs multiple “kares” liabilities simultaneously."
       }
      ]
     }
@@ -25086,12 +24669,6 @@
        "ref": "Rashi on Keritot 23b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_23b.2.1",
        "text": "Highlights the decisive force of the proof: “emurin” contain not only kidneys (“olin”) but also forbidden fat (“chelev”), which independently carries “kares”! Yet “tum'ah” still takes effect atop both—proving unequivocally that Scripture permits “isur chal al isur” in “kodashim”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 23b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_23b.1",
-       "text": "Notes that because “tum'ah” superimposes on “emurin”'s “chelev”, a single bite of impure sacrificial fat incurs multiple “kares” liabilities simultaneously."
       }
      ]
     }
@@ -25307,12 +24884,6 @@
        "ref": "Tosafot on Keritot 18a:11:1",
        "url": "https://www.sefaria.org/Tosafot_on_Keritot_18a.11.1",
        "text": "Introduces the final chapter of Maseches Kerisus (“Perek HaMevi Asham”), outlining how it traces the exact halachic fate of an “asham talui”—and by contrast an “asham vadai”, “shor haniskal”, and “eglah arufah”—at every stage of discovery."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 23b:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_23b.12",
-       "text": "Highlights the temporal anchor of Rabbi Meir's test: he checks whether the owner possessed a valid, matching “asham talui” obligation at the time of “hafrashah”—once that premise evaporates, the “hekdesh” is void."
       }
      ]
     }
@@ -25516,12 +25087,6 @@
        "ref": "Rashi on Keritot 24a:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_24a.2.1",
        "text": "Rashi emphasizes the psychological principle of “libo nokfo” (his heart strikes him / inner pangs of conscience). Because the owner went out of his way to consecrate a second ram as insurance, he revealed genuine anxiety about his possible sin and resolved to consecrate the animals unconditionally (“b'lev shalem”), not merely on condition."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 24a:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_24a.1",
-       "text": "Rabbeinu Gershom explains that Rabbi Meir normally assumes a person's consecration of an “asham talui” is conditional — 'if I did not sin, let it revert to “chullin”.' Here, however, designating two rams eliminates that mental reservation, proving he desired unconditional “kapparah” (atonement)."
       }
      ]
     }
@@ -25630,12 +25195,6 @@
        "ref": "Rashi on Keritot 24a:8:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_24a.8.1",
        "text": "Rashi completes Abaye's symmetry: in the parallel case of “asham talui”, the owner originally ate one of two pieces of fat (one “chelev”, one “shuman”) without witnesses, and later the “remaining” piece is positively identified as the forbidden “chelev” — proving the piece he ate was permitted “shuman”. Because he brought the ram on his own initiative (not due to witnesses), the Sages still maintain “libo nokfo” kept it consecrated."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 24a:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_24a.1",
-       "text": "Rabbeinu Gershom clarifies that the remaining piece's recognition (“hukru ha'shumach v'ha'chelev”) serves as the exact analog to the 'dead' man walking in alive: undeniable factual clarification without “hazamah”."
       }
      ]
     }
@@ -25756,12 +25315,6 @@
        "ref": "Rashi on Keritot 24a:14:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_24a.14.1",
        "text": "Rashi cites “Sanhedrin” 111b to explain the answer: in an “ir hanidachas”, even the property of righteous residents inside the city is forfeited and destroyed! Therefore, every innocent citizen assumes that his neighbors — the majority of the city — may indeed have sinned, so he resigns himself to losing his goods (“meya'esh”). By contrast, with a single ox, everything depends solely on what the owner himself knows."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 24a:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_24a.1",
-       "text": "Rabbeinu Gershom summarizes the sociological distinction tersely: “rabbim ni'inhu” (a multitude is involved). An individual can vouch for his own household and his own ox, but he can never guarantee the moral conduct of an entire city."
       }
      ]
     }
@@ -26082,17 +25635,6 @@
        "text": "Explains Rabbi Yannai's statement 'gevul shamati' ('I heard a boundary') as referring to the exact legal threshold from which an eglah arufah becomes forbidden for mundane benefit (issur hana'ah). The colleagues proposed that its physical descent into the rugged, untilled valley (nachal eisan) is the operative act that triggers the prohibition."
       }
      ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Keritot 25a:1",
-       "url": "https://www.sefaria.org/Rashash_on_Keritot_25a.1",
-       "text": "Notes the textual precision throughout the opening sugya regarding the parallel between eglah arufah and the outside-the-Temple offerings, reinforcing that the prohibition of benefit begins with designation/descent into the valley rather than merely the final act of arifah."
-      }
-     ]
     }
    ]
   },
@@ -26348,12 +25890,6 @@
        "ref": "Rabbeinu Gershom on Keritot 25a:12",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25a.12",
        "text": "Gives both interpretations of the metzora's birds: the slaughtered bird (which enables the metzora to enter the camp) and the alternative reading referring to the sent-away bird, noting the latter is forbidden me'chayim until released, after which it is permitted since 'the Torah did not say send it out as a stumbling block.'"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 25a:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25a.11",
-       "text": "Explains the fatal objection to emending the Mishnah: the Mishnah itself states 'since it came originally on account of a doubt, it atoned for its doubt and went its way.' If the calf were still alive when the murderer was discovered, it could not be said to have 'atoned for its doubt,' since arifah had not yet occurred!"
       }
      ]
     }
@@ -26372,12 +25908,6 @@
        "ref": "Rashi on Keritot 25a:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_25a.12.1",
        "text": "Spells out the conclusion of the baraisa: just as inside the Temple the Torah equated the enabling offering (asham metzora) to the atoning offerings (chatas and asham) in prohibiting benefit while alive, so too outside the Temple the Torah equated the enabling metzora birds to the atoning eglah arufah and se'ir ha'mishtalei'ach, proving that according to this Tanna eglah arufah is forbidden me'chayim (paralleling Kiddushin 57a)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 25a:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25a.12",
-       "text": "Gives both interpretations of the metzora's birds: the slaughtered bird (which enables the metzora to enter the camp) and the alternative reading referring to the sent-away bird, noting the latter is forbidden me'chayim until released, after which it is permitted since 'the Torah did not say send it out as a stumbling block.'"
       }
      ]
     },
@@ -26536,12 +26066,6 @@
        "ref": "Rabbeinu Gershom on Keritot 25a:16",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25a.16",
        "text": "Paraphrases the argument concisely: an obligatory offering achieves complete atonement; because asham talui does not exempt the subsequent chatas upon discovery, Rabbi Eliezer classifies it as nedavah."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 25a:17",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25a.17",
-       "text": "Explains the Sages' rebuttal to Rabbi Eliezer: only olah and shelamim may be volunteered, whereas chatas and asham (including asham talui) are strictly obligatory. Yet asham talui is not a full-atonement obligation; it is a mandatory shield ordained because 'the Torah spared the bodies of Israel' from suffering in the interim."
       }
      ]
     }
@@ -26703,6 +26227,12 @@
        "ref": "Rashi on Keritot 25b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_25b.3.1",
        "text": "Explains how 'amru lo' read Leviticus 5:17 ('asher lo te'aseinah bishgagah v'asham'): because the verse says broadly 'which may not be done,' it encompasses even a simple negative commandment (lav) such as neveilah, without requiring kares."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 25b:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25b.4",
+       "text": "Quotes the exact Scriptural text ('asher lo te'aseinah v'lo yada v'asham') as the basis for the colleagues refusing to let Bava ben Buta bring an asham talui without any doubt, yet permitting it for any doubtful negative prohibition."
       }
      ]
     }
@@ -26727,12 +26257,6 @@
        "ref": "Mishneh Torah, Hil. Shegagos 8:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions_8.1",
        "text": "Codifies the Sages' conclusion derived from this gezeirah shavah: an asham talui applies exclusively to doubts concerning transgressions that carry a fixed chatas upon definite inadvertent violation."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 25b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25b.4",
-       "text": "Quotes the exact Scriptural text ('asher lo te'aseinah v'lo yada v'asham') as the basis for the colleagues refusing to let Bava ben Buta bring an asham talui without any doubt, yet permitting it for any doubtful negative prohibition."
       }
      ]
     }
@@ -26751,12 +26275,6 @@
        "ref": "Steinsaltz on Keritot 25b:5",
        "url": "https://www.sefaria.org/Steinsaltz_on_Keritot_25b.5",
        "text": "Completes the symmetrical formulation of the gezeirah shavah: just as 'there' (standard chatas) the offering applies solely to a prohibition whose intentional violation is kares and unintentional is chatas, so too 'here' (asham talui) it is restricted to doubts involving those exact same prohibitions."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 25b:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25b.5",
-       "text": "Spells out the complete verbal analogy (gezeirah shavah): the word 'mitzvos' appears in the asham talui passage (Leviticus 5:17) and also in the standard chatas passage ('chatas cheilev,' Leviticus 4:27). In the chatas passage, the phrase 'aleiha' links to the kares-level forbidden-relations laws (Leviticus 18:18, 'tzror... aleiha'), establishing that 'mitzvos' refers to kares-level prohibitions."
       }
      ]
     }
@@ -26810,18 +26328,6 @@
        "ref": "Rashi on Keritot 25b:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_25b.7.1",
        "text": "Explains why Rav Yosef's reading excludes Rabbi Eliezer (meaning the 'amru lo' position attributed to him): if an asham talui may be brought for doubtful neveilah, then even after learning he definitely ate neveilah, the person is not liable to a chatas — meaning his asham talui achieved complete atonement (kapparah gemurah)!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 25b:1",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25b.1",
-       "text": "Confirms that for a doubtful lav such as neveilah, no subsequent chatas or definite asham ever exists, so the asham talui brought for it would finish the atonement completely."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 25b:7",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25b.7",
-       "text": "Contrasts Ravina's reading with Rav Yosef's: according to Ravina, 'another thing atones in its place' refers specifically to Yom Kippur, which exempts one obligated in an asham talui, directly matching our Mishnah on 25a:15."
       }
      ]
     }
@@ -26940,12 +26446,6 @@
        "ref": "Rabbeinu Gershom on Keritot 25b:9",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25b.9",
        "text": "Summarizes Abaye's objection: since the inner goat has a narrow remit (only tum'as mikdash v'kodashav with initial but not final awareness), its exclusions cannot be extrapolated to the more powerful scapegoat sent to Azazel."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 25b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25b.11",
-       "text": "Spells out Rav Dimi's challenge to Abaye: since certain intentional transgressions ('pesha'im') “are” subject to sacrifices, how can Abaye assume that 'pesha'im' in Leviticus 16:21 refers exclusively to non-sacrificial sins? Perhaps it includes sacrificial ones too, and thus fails to exclude chatas/asham from Yom Kippur atonement!"
       }
      ]
     },
@@ -27016,12 +26516,6 @@
        "ref": "Rabbeinu Gershom on Keritot 25b:11",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25b.11",
        "text": "Spells out Rav Dimi's challenge to Abaye: since certain intentional transgressions ('pesha'im') “are” subject to sacrifices, how can Abaye assume that 'pesha'im' in Leviticus 16:21 refers exclusively to non-sacrificial sins? Perhaps it includes sacrificial ones too, and thus fails to exclude chatas/asham from Yom Kippur atonement!"
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 25b:13",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25b.13",
-       "text": "Reconstructs the terse exchange: Ravin attempted to defend Reish Lakish by saying 'the majority of pesha'im are not subject to a sacrifice' (excluding the four rare exceptions). Abaye sharply pushed back: 'Is the word majority written in the verse?' Because the Torah says simply 'pesha'im,' it encompasses the four exceptions too."
       }
      ]
     }
@@ -27070,12 +26564,6 @@
        "ref": "Steinsaltz on Keritot 25b:15",
        "url": "https://www.sefaria.org/Steinsaltz_on_Keritot_25b.15",
        "text": "Explains why Ravin's appeal to 'rov' (majority) fails as a standalone drashah: without an explicit textual clue forcing us to exclude the four sacrificial pesha'im, one cannot dismiss a genuine counter-example merely because it is numerically smaller."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 25b:15",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_25b.15",
-       "text": "States the technical result: once 'avonos' covers willful sins on its own, the extra phrase 'v'es kol pish'eihem' is free ('mufneh') to form an absolute hekesh (Scriptural juxtaposition), against which one cannot raise logical objections ('ein meshivin al ha'hekesh')."
       }
      ]
     }
@@ -27224,12 +26712,6 @@
        "ref": "Rashi on Keritot 26a:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_26a.2.1",
        "text": "Glosses 'aval d'yada bei' as a sin clearly known to the sinner, such as an “asham vadai” obligation—showing by inference from 'lifnei Hashem' that only a sin known solely to God is covered by Yom Kippur."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 26a:2",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26a.2",
-       "text": "Sharpens the contrast between “mamona d'hekdesh” (sacrificial debt) and “d'gufa” (bodily penalty): one might have assumed Yom Kippur spares a person's body from lashes even though it leaves monetary debts intact; Rava teaches otherwise."
       }
      ]
     }
@@ -27240,17 +26722,6 @@
    "gemara_url": "https://www.sefaria.org/Keritot.26a.3",
    "is_aggadata": false,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 26a:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26a.3",
-       "text": "Explains the contradiction from “Shevuos” 2b: the Mishnah declares that Yom Kippur atones for 'known and unknown, positive and negative commandments' (“aseh v'lo sa'aseh”), yet violating a negative commandment incurs lashes."
-      }
-     ]
-    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -27683,12 +27154,6 @@
        "ref": "Rabbeinu Gershom on Keritot 26a:19",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26a.19",
        "text": "Contrasts Abaye ('the murderer knows he killed') with Rava (scripture limits atonement for bloodshed strictly to the “eglah arufah” or the killer's own blood)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 26a:17",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26a.17",
-       "text": "Notes a sharp detail in Abaye's answer: Abaye says 'the paramour (“bo'el”) knows about it' rather than saying the “sotah” herself knows, because a woman may be treated as a passive/object case (“chaticha d'isura”), or simply because either party's knowledge suffices to disqualify it from 'known only to God'."
       }
      ]
     },
@@ -27853,12 +27318,6 @@
        "ref": "Rabbeinu Gershom on Keritot 26a:24",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26a.24",
        "text": "Highlights that this leniency applies exclusively to the “Nasi” (monarch) relative to an ordinary individual (“yachid”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 26a:22",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26a.22",
-       "text": "Frames the new question sharply: if Yom Kippur atones for an unknown sin, maybe once it “is” discovered after Yom Kippur, the atonement already took effect and no “chatas” is needed? Rabbi Zeira counters with the three “yedi'ah” verses."
       }
      ]
     },
@@ -27923,12 +27382,6 @@
        "ref": "Rashi on Keritot 26a:24:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_26a.24.1",
        "text": "Explains why “yachid” and “Nasi” cannot be derived from “tzibbur”: the community has a major leniency in that it is only liable for a “chatas” when there is “he'elem davar” (an erroneous halachic ruling by the Sanhedrin) combined with “shiggas ma'aseh” (unwitting action by the majority)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 26a:24",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26a.24",
-       "text": "Highlights that this leniency applies exclusively to the “Nasi” (monarch) relative to an ordinary individual (“yachid”)."
       }
      ]
     },
@@ -28173,17 +27626,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 26b:3",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26b.3",
-       "text": "Explains the intuitive distinction: a targeted offering (“asham talui”) seems far more capable of delivering permanent atonement for its specific sin than a general holiday like Yom Kippur."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -28221,12 +27663,6 @@
        "ref": "Mishneh Torah, Hilchos Shegagos 8:2",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions_8.2",
        "text": "Directly addresses this scenario: one who brought an “asham talui” and later learned he definitely sinned is “still” obligated to bring a “chatas”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 26b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26b.4",
-       "text": "Explains Rava's proof from Leviticus 4:28 ('o hoda eilav'—in “any” event he brings a “chatas”). Then what is “asham talui” for? Rabbi Zeira says: if he dies before discovering it, he dies without iniquity. Rava objects: “misah memarekes” (death itself cleanses)! Rather, Rava rules: “asham talui” protects him from suffering (“yissurin”) in the meantime."
       }
      ]
     },
@@ -28455,12 +27891,6 @@
        "ref": "Mishneh Torah, Hilchos Pesulei HaMukdashin 7:11",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrifices_Rendered_Unfit_7.11",
        "text": "Despite Levi's support for Rav, Rambam rules in accordance with Rabbi Yochanan and the opposing “baraisa” on lines 12–13."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 26b:11",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26b.11",
-       "text": "Explains the first half of the “baraisa” backing Rabbi Yochanan: if before “melikah” she learns she did “not” give birth, the bird reverts to “chullin” or can be sold to another woman obligated in a bird “chatas”; if she learns she definitely gave birth, she turns it into a “chatas vadai”."
       }
      ]
     },
@@ -28630,12 +28060,6 @@
        "ref": "Rashi on Keritot 26b:16:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_26b.16.1",
        "text": "Explains Case 3 (split purchase): he used one “sela” to buy a ram “l'shem asham” (which appreciated to two “sela'im”), and misused the other “sela” to buy a “chullin” ram. Now he committed “me'ilah” on only one “sela”! The first ram fulfills his original “asham”; the second (if worth 2 “sela'im”) becomes his “asham me'ilos”—called 'l'me'ilaso'—and he brings 1 “sela” + “chomesh” from his own pocket."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 26b:15",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_26b.15",
-       "text": "Contrasts Case 3 (“seifa”) with Case 2 (“reisha”): here he misused only half the consecrated funds, leaving enough for the original “asham”, so the second ram serves as the “asham me'ilos” while he pays 1 “sela” + fifth separately."
       }
      ]
     },
@@ -28936,12 +28360,6 @@
        "ref": "Rabbeinu Gershom on Keritot 27a:6",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27a.6",
        "text": "Rabbeinu Gershom sharply contrasts the source of the funds: “shevach hekdesh” arises spontaneously within the domain of “hekdesh”, whereas “kinus chumshin” comes directly from the owner's own purse (“mi'kiseih”) as an explicit designation."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 27a:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27a.5",
-       "text": "Rabbeinu Gershom notes that caring for a living animal—taking it out to pasture and bringing it back—constitutes active human effort that links the appreciation to the owner, whereas accumulated fifths simply accrue without tending a “korban”."
       }
      ]
     }
@@ -29008,12 +28426,6 @@
        "ref": "Rabbeinu Gershom on Keritot 27a:10",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27a.10",
        "text": "Rabbeinu Gershom emphasizes that between the original purchase price and the fattening expenses, the ram cost the owner eight “zuzim”—so this is not “shevach hekdesh” (spontaneous increase) at all, but a direct personal expenditure."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 27a:8",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27a.8",
-       "text": "Rabbeinu Gershom clarifies the deflection (“d'ozil ro'eh gabeih”): the shepherd sold two rams worth four “selaim” for just two “selaim” as a favor to the buyer. Because the discount belonged to the buyer personally (in appreciation of prior kindness), it is as though the buyer himself contributed the extra value from his own pocket (“mi'kiseih”)."
       }
      ]
     }
@@ -29236,12 +28648,6 @@
        "ref": "Mishneh Torah, Sacrifices Rendered Unfit 4:24",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrifices_Rendered_Unfit_4.24",
        "text": "The Rambam adopts Rabbi Yochanan's principle as settled halachah (“adam mischaper b'shevach hekdesh”), allowing a “korban” that appreciated in value to discharge the owner's sacrificial obligation."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 27a:18",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27a.18",
-       "text": "Rabbeinu Gershom clarifies that once the owner has fulfilled his vow through the mother and her loaves, the offspring is a mere surplus (“mosar todah”) and needs no loaves. Before atonement, however, both stand equally available and he may achieve atonement with whichever he chooses."
       }
      ]
     }
@@ -29295,12 +28701,6 @@
        "ref": "Rashi on Keritot 27a:20:1",
        "url": "https://www.sefaria.org/Rashi_on_Keritot_27a.20.1",
        "text": "Rashi explains why the jointly owned animal cannot be offered even after the partner acquires and consecrates the second half: because when he initially consecrated only his half, the animal was half-“chullin” and unfit for the altar, so it was rejected from the outset (“dichui me'ikaro”)."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 27a:20",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27a.20",
-       "text": "Rabbeinu Gershom explains that “dichui” applies even to completely unblemished living animals, as demonstrated by the jointly-owned animal case immediately following on line 20."
       },
       {
        "author": "Rabbeinu Gershom",
@@ -29464,17 +28864,6 @@
        "text": "The Rambam rules “ad sheyehei korbano l'shem chataso”: one must not transfer a “chatas” from one sin to another—and even if he designated it for “cheilev” eaten yesterday and brought it for “cheilev” eaten today, “ab initio” it is prohibited, though “b'dieved” if he brought it, the Rambam rules “kiper” (it atones) in that same-substance case."
       }
      ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Keritot 27b:1",
-       "url": "https://www.sefaria.org/Rashash_on_Keritot_27b.1",
-       "text": "The Rashash notes the correct reading of the Baraisa's conclusion: “ad sheyehei l'shem chataso” ('for the sake of “his” sin,' with the possessive “vav”), matching the Mishnah on line 1."
-      }
-     ]
     }
    ]
   },
@@ -29532,12 +28921,6 @@
        "ref": "Rabbeinu Gershom on Keritot 27b:6",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27b.6",
        "text": "Rabbeinu Gershom explains that the father's designated nazirite “chatas” animal is “chatas shemeisu ba'aleha” and cannot be repurposed by the son."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 27b:4",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27b.4",
-       "text": "Rabbeinu Gershom clarifies that the “hava amina” thought a son could only “not” use his father's animal when the sins differed in severity (“kallah” vs. “chamurah”), but “could” use it when both committed sins of matching severity—hence the second “korbano” (Leviticus 4:28) is needed to exclude even matching severity."
       }
      ]
     }
@@ -29562,17 +28945,6 @@
        "ref": "Rabbeinu Gershom on Keritot 27b:7",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27b.7",
        "text": "Rabbeinu Gershom gives the decisive distinction: unallocated coins for a regular “chatas” are effectively “meforashim” (allocated), because the father only owes a single “chatas”—there is no “olah” or “shelamim” bundled with it! Hence the third “korbano” (Leviticus 4:32) excludes even the father's “chatas” coins."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Rashash",
-       "ref": "Rashash on Keritot 27b:5",
-       "url": "https://www.sefaria.org/Rashash_on_Keritot_27b.5",
-       "text": "The Rashash tidies up Rashi's wording so that the father's sin (“kallah”) and the son's sin (“chamurah”) match the exact order of the Baraisa (“min hakallah al hachamurah”)."
       }
      ]
     }
@@ -29767,12 +29139,6 @@
        "ref": "Mishneh Torah, Offerings for Unintentional Transgressions 10:10",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions_10.10",
        "text": "The Rambam affirms that “ani v'ashir” status is re-evaluated at the time of “hafrashah” and offering, allowing both downward conversion (leaving excess coins “chullin”) and upward supplementation."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 27b:13",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27b.13",
-       "text": "Rabbeinu Gershom underscores that an individual who changed his mind (“nimlach”) may freely buy a “se'irah” with money earmarked for a “kisbah”, and likewise step down the “korban oleh v'yored” ladder to “torim u'venei yonah” or “asiris ha'eifah” when eligible."
       }
      ]
     }
@@ -29791,12 +29157,6 @@
        "ref": "Rabbeinu Gershom on Keritot 27b:14",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27b.14",
        "text": "Rabbeinu Gershom explains how the Baraisa also covers partial consecration: if one set aside “part” of the money needed for a lamb or goat and became poor before he could add the rest, he uses those coins to buy birds—or if insufficient for birds, a tenth-“ephah” of flour."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 27b:15",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27b.15",
-       "text": "Rabbeinu Gershom clarifies what constitutes a disqualifying blemish in a bird: minor defects like a cataract (“dukin sheba'ayin”) do not disqualify birds, only a missing limb (“mechusar eiver”). Once a “chatas” bird loses a limb, it has no “pidyon”, goes to “meisah”, and the owner brings his tenth-“ephah” from home."
       }
      ]
     }
@@ -29845,12 +29205,6 @@
        "ref": "Mishneh Torah, Sacrifices Rendered Unfit 5:10",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrifices_Rendered_Unfit_5.10",
        "text": "The Rambam codifies this exact rule both in “Hilchos Pesulei HaMukdashim” 5:10 and “Hilchos Shegagos” 10:11: “ein la'of pidyon”—neither birds, meal-offerings (“menachos”), nor libations (“nesachim”) can be redeemed once physically consecrated."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 27b:17",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_27b.17",
-       "text": "Rabbeinu Gershom prepares the transition to line 19: why did the Torah need to repeat “mechataso” at “both” the animal and bird tiers?"
       }
      ]
     }
@@ -30208,17 +29562,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 28a:6",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_28a.6",
-       "text": "Explains the school of Rabbi Oshaya's defense: Rabbi Oshaya explicitly followed the majority “Rabbanan” who maintain “ba'alei chayim nidchim”, not Rabbi Shimon who disagrees."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -30414,12 +29757,6 @@
        "ref": "Rabbeinu Gershom on Keritot 28a:9",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_28a.9",
        "text": "Articulates the “kal v'chomer” structure clearly, setting up the contradiction that the Gemara is about to aim at Rav Chisda."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 28a:12",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_28a.12",
-       "text": "Attributes the answer to Rava (a minor textual variant for Rav) and clarifies that this eliminates the premise “shem dumya d'goral”: the baraita never implied that verbal naming works outside purchase and offering."
       }
      ]
     },
@@ -30573,12 +29910,6 @@
        "ref": "Rabbeinu Gershom on Keritot 28a:14",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_28a.14",
        "text": "Sets up the second objection to Rav Chisda: a poor “metamei mikdash” (one who inadvertently entered the Temple while impure) set aside money for his bird pair (“ken”), and then became wealthy, obligating him to bring a female lamb or goat (“kisbah/se'irah”) as an animal “chatas”."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 28a:17",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_28a.17",
-       "text": "Notes the textual variant “Rabbi Yoshiyah” for “Rabbi Oshaya”, explaining cleanly that adding “lakach v'amar” brings the baraita squarely inside Rav Chisda's “lekichas be'alim” window."
       }
      ]
     },
@@ -30679,12 +30010,6 @@
        "ref": "Rabbeinu Gershom on Keritot 28a:15",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_28a.15",
        "text": "Note that Rabbeinu Gershom cites the speaker as “Rava” (variant for “Rav Sheshes”), arguing that since a rich donor cannot discharge his duty with a poor “korban”, his post-enrichment labeling cannot legally lock in the coins."
-      },
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 28a:20",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_28a.20",
-       "text": "Concise gloss confirming that “zos tihiyeh” creates a Scriptural “mi'ut” (exclusion) specifically restricting the “metzora”."
       }
      ]
     },
@@ -31389,21 +30714,6 @@
     }
    ]
   },
-  "3b:25": {
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 3b:25",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_3b.25",
-       "text": "Rabbeinu Gershom clarifies that “ma'aseh zuta” allows Reish Lakish to maintain both that the “Mishnah” follows Rabbi Akiva and that “yid'oni” was excluded due to lacking action."
-      }
-     ]
-    }
-   ]
-  },
   "9b:1": {
    "sections": [
     {
@@ -31417,37 +30727,9 @@
       }
      ]
     }
-   ]
-  },
-  "20b:2": {
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 20b:2",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_20b.2",
-       "text": "Links Rava's explanation here directly back to his “likdom” answer on 20a:6–8, showing the consistency of Rava's legal method across both “sugyos”."
-      }
-     ]
-    }
-   ]
-  },
-  "21a:5": {
-   "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Rabbeinu Gershom",
-       "ref": "Rabbeinu Gershom on Keritot 21a:5",
-       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_21a.5",
-       "text": "Explains that the challenge seeks to shut out any intermediate species—most notably the “koy”—from the “lav” of blood consumption."
-      }
-     ]
-    }
-   ]
+   ],
+   "gemara_ref": "Keritot 9b:1",
+   "gemara_url": "https://www.sefaria.org/Keritot.9b.1"
   },
   "3b:30": {
    "gemara_ref": "Keritot 3b:30",
@@ -31499,6 +30781,40 @@
      ]
     }
    ]
+  },
+  "3b:5": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 3b:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_3b.9",
+       "text": "Rabbeinu Gershom notes that once the “Mishnah” unmistakably collapses multiple explicit “arayos” under the single label “ishah u'vitah”, Rav Bibi's reading of “shem Shabbos” and “shem avodah zarah” stands fully vindicated."
+      }
+     ]
+    }
+   ],
+   "gemara_ref": "Keritot 3b:5",
+   "gemara_url": "https://www.sefaria.org/Keritot.3b.5"
+  },
+  "4a:19": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Keritot 4a:17",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Keritot_4a.17",
+       "text": "Rabbeinu Gershom clarifies the Gemara's pivot back to the opening hypothesis: conceding that all three species are independently necessary if you try to exclude “chayah” via the species list (“shapir ka'amri leih”), Rabbi Yishmael still contends the Torah should simply have written “kol cheilev” and remained silent!"
+      }
+     ]
+    }
+   ],
+   "gemara_ref": "Keritot 4a:19",
+   "gemara_url": "https://www.sefaria.org/Keritot.4a.19"
   }
  }
 }
