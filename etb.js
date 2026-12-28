@@ -406,7 +406,7 @@ async function etbShiurim() {
   }
   if (c.pk) { const pg = (location.hash.match(/^#\/(tosafos|rashi)\//) || [])[1], want = pg === 'tosafos' ? 'T' : pg === 'rashi' ? 'R' : '';
     const S = (await shIxFor(c.pk, c.a)).filter(x => !seen.has(x.link) && !L.some(y => y.au && y.au === x.au));
-    S.forEach(x => seen.add(x.link)); L.push(...S); L.forEach(x => { x.rank = want && x.kind === want ? 0 : 1; }); }
+    S.forEach(x => seen.add(x.link)); L.push(...S); L.forEach(x => { const ts = x.title + ' ' + x.series; x.kind = x.kind || (/tosaf|tosf|תוספות/i.test(ts) ? 'T' : /\brashi\b|רש"י/i.test(ts) ? 'R' : ''); x.rank = want && x.kind === want ? 0 : 1; }); }
   const fav = x => SHP_FEATURED.findIndex(n => x.teacher.toLowerCase().includes(n.toLowerCase()));
   L.sort((x, y) => { if ((x.rank ?? 1) !== (y.rank ?? 1)) return (x.rank ?? 1) - (y.rank ?? 1); const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); if ((x.whole ? 1 : 0) !== (y.whole ? 1 : 0)) return (x.whole ? 1 : 0) - (y.whole ? 1 : 0); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
   if (c.ahs) L.unshift(...await ahsYomi(c.ahs[0], c.ahs[1]));
