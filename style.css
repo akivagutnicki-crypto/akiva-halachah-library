@@ -526,3 +526,4 @@ sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn-s::after{content:"";position
 .dy-reader .dy-hit{background:var(--chip,#eef3ee);border-radius:6px;box-shadow:0 0 0 6px var(--chip,#eef3ee)}
 .dy-reader .dy-credit{margin-top:28px;font-family:var(--sans);font-size:.85rem;color:var(--mute,#777);border-top:1px solid var(--line,#ddd);padding-top:12px}
 @media (max-width:700px){.dy-reader{padding:14px 16px 32px;font-size:1rem}}
+.dy-reader .dy-he{margin:0 .35em}.dy-reader td+td{padding-left:10px}
