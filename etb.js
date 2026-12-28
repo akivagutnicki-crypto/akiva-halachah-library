@@ -307,7 +307,7 @@ function shpCover(t, a) {
     const pre = t.slice(Math.max(0, m.index - 9), m.index + m[1].length);
     if (/(part|shiur|#|no\.|chapter|perek|siman|ch\.|vol\.?|week|episode|ep\.?)\s*$/i.test(pre)) continue;
     const x = +m[2], a1 = (m[3] || '').toLowerCase(); let y = m[4] ? +m[4] : x, b1 = (m[5] || '').toLowerCase(); if (!m[4] && !m[5]) b1 = a1;
-    if (x < 2 || y > 180 || y < x) continue;
+    if (x < 2 || y > 180 || y < x || y - x > 2) continue;
     const lo = x * 2 + (a1 === 'b' ? 1 : 0), hi = y * 2 + (b1 === 'a' ? 0 : 1); if (pos >= lo && pos <= hi) return true;
   }
   return false;
