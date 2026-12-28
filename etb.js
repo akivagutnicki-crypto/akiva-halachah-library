@@ -358,7 +358,7 @@ async function ahsYomi(sec, n) {
   try { if (!AHSY) AHSY = await fetch('data/etb/ahs_yomi.json').then(r => r.json()); } catch (e) { return []; }
   const S = { oc: 'o', yd: 'y', eh: 'e', cm: 'c' }[sec], N = { o: 'OC', y: 'YD', e: 'EH', c: 'CM' }[S];
   return AHSY.e.filter(e => e[1] === S && e[2].includes(n)).map(e => { const a = e[2][0], b = e[2][e[2].length - 1];
-    return { title: `Arukh HaShulchan Yomi, Day ${e[0]} (${N} ${a === b ? a : a + '–' + b})`, link: AHSY.src, teacher: 'Arukh HaShulchan Yomi', series: 'AishDas', au: AHSY.base + e[3] + '.mp3' }; });
+    return { title: `Arukh HaShulchan Yomi, Day ${e[0]} (${N} ${a}${e[4] ? ':' + e[4] : ''}${b !== a ? '–' + b : ''})`, link: `#/read/${sec}/ah/${a}${e[4] ? '/s' + e[4] : ''}`, inapp: 1, teacher: 'Arukh HaShulchan Yomi', series: 'AishDas · the title opens the Aruch HaShulchan where the shiur begins', au: AHSY.base + e[3] + '.mp3' }; });
 }
 async function etbShiurim() {
   const c = shlCtx(); if (!c) return;
@@ -377,11 +377,11 @@ async function etbShiurim() {
   L.sort((x, y) => { const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
   if (c.ahs) L.unshift(...await ahsYomi(c.ahs[0], c.ahs[1]));
   if (!$('#noteModal') || $('#noteModal').hidden) return;
-  $('#noteBody').innerHTML = L.length ? `<p class="shs-note">Shiurim whose title names ${c.what}, from TorahLM. ▶ plays here; the title opens the shiur.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series ? ' · ' + esc(x.series) : ''}</div></li>`).join('')}</ul>`
+  $('#noteBody').innerHTML = L.length ? `<p class="shs-note">Shiurim whose title names ${c.what}, from TorahLM. ▶ plays here; the title opens the shiur.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}"${x.inapp ? ' class="shs-in"' : ' target="_blank" rel="noopener"'}>${esc(x.title)}</a>${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series ? ' · ' + esc(x.series) : ''}</div></li>`).join('')}</ul>`
     : busy ? '<p>TorahLM is busy right now. Please try again in a minute.</p>' : `<p>No shiurim naming ${c.what} were found right now. Check your connection, or try the next one.</p>`;
   $('#noteBody').querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1);
 }
-document.addEventListener('click', e => { if (e.target.closest('#etbShiur')) { e.preventDefault(); etbShiurim(); } }, true);
+document.addEventListener('click', e => { if (e.target.closest('#etbShiur')) { e.preventDefault(); etbShiurim(); } if (e.target.closest('a.shs-in')) { const m = $('#noteModal'); if (m) m.hidden = true; } }, true);
 /* put the 🎧 button on every amud and siman view that does not draw its own */
 function shlButton() {
   if (document.getElementById('etbShiur') || !shlCtx()) return;
