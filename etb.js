@@ -298,6 +298,7 @@ document.addEventListener('change', e => { if (e.target.classList && e.target.cl
 window.addEventListener('load', () => { const L = shpGet('shiurlast', null); if (L && L.src && L.t > 5 && (!L.d || L.t < L.d - 15) && Date.now() - L.at < 45 * 864e5) shpLoad(L.src, L.title, L.page, false); });
 
 /* ---- Shiurim on this amud: daf shiurim listed live from TorahLM, each checked by its title ---- */
+const SHP_FEATURED = ['Moshe Pessin', 'Shalom Rosner'];   // always looked up, and listed first
 function shpSefName(p) { return p.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' '); }
 function shpCover(t, a) {
   const d = parseInt(a), am = a.slice(-1), pos = d * 2 + (am === 'b' ? 1 : 0);
@@ -314,15 +315,19 @@ function shpCover(t, a) {
 async function etbShiurim() {
   if (!ETBV) return; const b = ETBV.b, a = ETBV.a;
   $('#noteTitle').textContent = `Shiurim on ${b.n} ${a}`; $('#noteBody').innerHTML = '<p class="loading">Finding shiurim…</p>'; $('#noteModal').hidden = false;
-  let t = ''; try { t = await (await fetch('https://torahlm.org/md/search?book=' + encodeURIComponent(shpSefName(b.p)) + '&daf=' + a + '&type=shiur&limit=20')).text(); } catch {}
-  const seen = new Set(), L = [];
+  const q = 'https://torahlm.org/md/search?book=' + encodeURIComponent(shpSefName(b.p)) + '&daf=' + a + '&type=shiur&limit=20';
+  const T = await Promise.all([...SHP_FEATURED.map(n => q + '&teacher=' + encodeURIComponent(n)), q].map(u => fetch(u).then(r => r.text()).catch(() => '')));
+  const t = T.join('\n');
+  const seen = new Set(), seenT = new Set(), L = [];
   for (const ln of t.split('\n')) {
     const m = ln.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\*\s*—\s*([^·]*)·\s*([^—(]*)/); if (!m) continue;
-    const [, title, link, teacher, series] = m; if (seen.has(link) || !shpCover(title, a)) continue; seen.add(link);
+    const [, title, link, teacher, series] = m; const tk = (title + '|' + teacher).toLowerCase().replace(/\s+/g, ' ').trim();
+    if (seen.has(link) || seenT.has(tk) || /yerushalmi/i.test(title) || !shpCover(title, a)) continue; seen.add(link); seenT.add(tk);
     const au = (ln.match(/\[(?:audio|video)\]\(([^)]+)\)/) || [])[1] || '';
     L.push({ title: title.trim(), link, teacher: teacher.trim(), series: series.trim(), au });
   }
-  L.sort((x, y) => (y.au ? 1 : 0) - (x.au ? 1 : 0));
+  const fav = x => SHP_FEATURED.findIndex(n => x.teacher.toLowerCase().includes(n.toLowerCase())); 
+  L.sort((x, y) => { const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
   if (!$('#noteModal') || $('#noteModal').hidden) return;
   $('#noteBody').innerHTML = L.length ? `<p class="shs-note">Shiurim whose title names this daf, from TorahLM. ▶ plays here; the title opens the shiur.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series ? ' · ' + esc(x.series) : ''}</div></li>`).join('')}</ul>`
     : '<p>No shiurim naming this daf were found right now. Check your connection, or try the next amud.</p>';
