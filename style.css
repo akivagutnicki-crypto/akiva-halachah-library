@@ -508,3 +508,8 @@ sup.yn,sup.yn-s{position:relative}sup.yn::after{content:"";position:absolute;ins
 #shpBar .shp-t{font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
 #shpBar .shp-r{width:100%;accent-color:var(--gold)}
 #shpBar .shp-time{font-size:11px;color:var(--muted)}
+.shs-note{font-size:13px;color:var(--muted);margin:0 0 10px}
+.shs-list{list-style:none;padding:0;margin:0}
+.shs-list li{padding:9px 0;border-bottom:1px solid var(--line)}
+.shs-list li a{color:var(--link);text-decoration:none;font-weight:500}
+.shs-by{font-size:13px;color:var(--ink2);margin-top:2px}
