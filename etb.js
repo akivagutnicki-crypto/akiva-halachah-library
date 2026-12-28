@@ -322,6 +322,14 @@ const SHL_SEC = {
   eh: { q: ['q=Even HaEzer siman {n}', 'q=Even HaEzer {n}'], need: /even ha|\be\.?\s?h\b|אבן העזר/i },
   cm: { q: ['q=Choshen Mishpat siman {n}', 'q=Choshen Mishpat {n}'], need: /choshen|chosen|\bc\.?\s?m\b|חושן/i }
 };
+/* a daf named in transliterated Hebrew letters ("Berachos Chof Beis: Amud Aleph"), as Tosafos with Rabbi Schwartzberg names its shiurim */
+const SHL_HEB = { aleph: 1, alef: 1, bais: 2, beis: 2, bet: 2, beit: 2, veis: 2, gimel: 3, gimmel: 3, daled: 4, dalet: 4, hei: 5, hey: 5, heh: 5, vav: 6, vov: 6, zayin: 7, ches: 8, chet: 8, cheis: 8, tes: 9, tet: 9, teis: 9, yud: 10, chof: 20, kaf: 20, chaf: 20, kof: 20, lamed: 30, mem: 40, nun: 50, samech: 60, ayin: 70, pei: 80, peh: 80, fei: 80, tzadi: 90, tzadik: 90, kuf: 100, koof: 100, reish: 200, resh: 200, shin: 300, tav: 400, taf: 400, sof: 400 };
+function shlHebDaf(t) {
+  const m = t.match(/([A-Za-z' ]+?)\s*(?::|-|–)?\s*Amud\s+(?:aleph|alef|bais|beis|bet|beit)\b/i) || t.match(/([A-Za-z' ]+?)\s*:/); if (!m) return 0;
+  const w = m[1].trim().toLowerCase().split(/\s+/); let n = 0;
+  for (let i = w.length - 1; i >= 0 && SHL_HEB[w[i].replace(/[^a-z]/g, '')]; i--) n += SHL_HEB[w[i].replace(/[^a-z]/g, '')];
+  return n;
+}
 function shlSiman(t, n) {
   const N = String(n), he = typeof gem === 'function' ? gem(+n) : '';
   if (new RegExp(`(siman|si'?man|simon|סימן|סי'|\\bo\\.?c\\.?|\\by\\.?d\\.?|\\be\\.?h\\.?|\\bc\\.?m\\.?|orach chaim|orach chayim|yoreh de'?ah|even ha'?ezer|choshen mishpat)\\s*[:#]?\\s*${N}(?!\\d)`, 'i').test(t)) return true;
@@ -331,8 +339,8 @@ function shlSiman(t, n) {
 }
 function shlCtx() {
   const p = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
-  const daf = (book, a, yer) => ({ label: `${book} ${a}`, urls: [...SHP_FEATURED.map(n => SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&teacher=' + encodeURIComponent(n)), SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a],
-    ok: x => shpCover(x.title, a) && (yer || !/yerushalmi/i.test(x.title)), what: 'this daf' });
+  const daf = (book, a, yer) => ({ label: `${book} ${a}`, urls: [...SHP_FEATURED.map(n => SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&teacher=' + encodeURIComponent(n)), SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a, SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&q=Tosafos'],
+    ok: x => (shpCover(x.title, a) || shlHebDaf(x.title) === parseInt(a)) && (yer || !/yerushalmi/i.test(x.title)), what: 'this daf' });
   const bk = pk => (typeof bookOf === 'function' && bookOf(pk)) || null;
   if (p[0] === 'elucidated' && p[1] && p[2]) { if (etbYer(p[1])) return /^\d+[ab]$/.test(p[2]) ? daf('Shekalim', p[2], true) : null; const b = bk(p[1]); return b ? daf(b.t, p[2]) : null; }
   if (p[0] === 't' && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const b = bk(p[1]); return b && b.k === 'bavli' ? daf(b.t, p[2]) : null; }
