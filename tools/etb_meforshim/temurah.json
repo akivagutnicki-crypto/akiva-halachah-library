@@ -3204,6 +3204,12 @@
        "ref": "Rashi on Temurah 6b:6",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.6b.6",
        "text": "Explains 'b'shinui koneh': Abaye holds that a deviation violating God's will takes effect (“koneh”) everywhere unless a verse explicitly says otherwise, whereas Rava holds it does “not” take effect unless a verse explicitly says it does. Rashi honestly notes 'v'lo isparesh lan d'leihavei midi beineihu'—no concrete practical difference remains; they merely interpret the same rules as default vs. exception. (Also cites a second explanation referencing the Bava Kamma dispute over whether physical “shinui” acquires stolen goods.)"
+      },
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Temurah 6b:1 (note on Rashi 6b:6)",
+       "url": "https://www.sefaria.org/Rashash_on_Temurah.6b",
+       "text": "Corrects a minor grammatical gender detail in Rashi's comment on “b'shinui koneh” (reading “lo kanya” rather than “lo kani”), confirming precision in Rashi's phrasing."
       }
      ]
     }
@@ -6012,6 +6018,12 @@
        "ref": "Rabbeinu Gershom on Temurah 9b",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.9b",
        "text": "Rabbeinu Gershom notes that the “lishna acharina” also explicitly names Rabbi Yochanan (“l'Rabbi Yochanan”) rather than referring to him anonymously as 'the one who says one cannot substitute repeatedly.'"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafot on Temurah 9b",
+       "url": "https://www.sefaria.org/Tosafot_on_Temurah.9b",
+       "text": "On 9b, Tosafos similarly flags the tension between R' Shimon's exclusion of “olas mosaros” and the framing of R' Avin's question about whether a change from “asham” to “olah” permits a second “temurah”."
       }
      ]
     }
@@ -10316,6 +10328,17 @@
        "text": "Bartenura clarifies that once the communal “zevach” is offered on its appointed day, its accompanying meal offering and wine libations (“nesachim”) acquire independent standing and may be supplied even days later (“me'achshav v'ad asarah yamim”)."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Temurah 14a:3",
+       "url": "https://www.sefaria.org/Rashash_on_Temurah.14a.3",
+       "text": "Rashash comments on Rashi's earlier example of “olas yoledes” (14a:2), noting why Rashi singled out her “olah” rather than her “chatas”—because her “chatas” can be brought as a bird even by a wealthy woman, and her animal “olah” requires “nesachim”."
+      }
+     ]
     }
    ]
   },
@@ -11207,6 +11230,12 @@
        "ref": "Chidushei Aggados on Temurah 14b:1",
        "url": "https://www.sefaria.org/Chidushei_Agadot_on_Temurah.14b.1",
        "text": "Maharsha refers the reader to the fuller discussions in “Nazir” and “Sotah”, noting how “kevasim m'Chevron” reconciles “pshat” with the halachic position barring “nazir” offerings on private altars."
+      },
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Aggados on Temurah 14b (intro)",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Temurah.14b",
+       "text": "Maharsha connects the physical transmission of letters between Eretz Yisrael and Bavel with the sacred obligation to guard “devarim shebe'al peh” from being casually inscribed."
       }
      ]
     }
@@ -16268,6 +16297,17 @@
        "ref": "Tosafos on Temurah 20b:12:1",
        "url": "https://www.sefaria.org/Tosafot_on_Temurah.20b.12.1",
        "text": "Tosafos asks how the offspring could possibly be sacrificed as an asham when its mother (a temuras asham) is barred from being offered as an asham by Halachah leMoshe miSinai. Tosafos answers that in this first version, that tradition applies only to male substitutes themselves, whereas in the second version even before atonement the proceeds go to olos."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Temurah 20b",
+       "url": "https://www.sefaria.org/Rashash_on_Temurah.20b",
+       "text": "The Rashash notes the variant wording in Rashi ('b'zman shehi ba'ah chovah') versus our Mishnah ('b'zman shehi ba'ah olah'), clarifying that it refers to an individual obligation to bring the olah from the surplus proceeds."
       }
      ]
     }
@@ -24969,6 +25009,12 @@
        "ref": "Rashi on Temurah 30a:7",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.30a.7",
        "text": "Rashi explains that when two partners divide nineteen lambs and one dog—one taking ten lambs and the other nine lambs plus the dog—all ten lambs taken opposite the dog are forbidden for the altar as “mechir kelev”, while the nine lambs taken “with” the dog are permitted (since they were exchanged for the partner's share of the lambs, not for the dog)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 30a:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30a.11",
+       "text": "Rabbeinu Gershom notes the precise dual “derashah” from the single word “sheneihem”: 'two' (“shenayim”) excludes the two inverted cases, while 'them' (“hem”) excludes their offspring."
       }
      ]
     },
@@ -25044,6 +25090,12 @@
        "ref": "Rabbeinu Gershom on Temurah 30a:12",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30a.12",
        "text": "Rabbeinu Gershom explains that citing Tehillim 44:13 establishes the plain semantic meaning (“peshat”) of “mechir” throughout Tanach as exchange value rather than a sexual hire."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 30a:13",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30a.13",
+       "text": "Rabbeinu Gershom clarifies that “gam sheneihem” functions as an exact numerical limiter (“mi'ut”) capping the prohibition at two distinct categories."
       }
      ]
     },
@@ -25165,6 +25217,12 @@
        "ref": "Chiddushei Rabbi Akiva Eiger on Temurah 30a:1",
        "url": "https://www.sefaria.org/Temurah.30a.13",
        "text": "Rabbi Akiva Eiger resolves the “Maharshal”'s difficulty on the Rambam: even though “d'oraisa” mixtures cancel in a majority (“chad b'trei”) and “ba'alei chaim lo batli” is only rabbinic (where “bereirah” works), once the dog's value exceeds one lamb, “each” of the ten lambs individually contains a tangible fraction of “mechir kelev”—so “bittul” is impossible!"
+      },
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Temurah 30a:3",
+       "url": "https://www.sefaria.org/Rashash_on_Temurah.30a.3",
+       "text": "Rashash analyzes Tosafos's “bereirah” rule in light of “Shach” (Yoreh De'ah 110) and “Mishneh LaMelech” (Bechoros 4:1), debating whether a mixture that starts “d'oraisa” and becomes “d'rabbanan” can rely on “bereirah”."
       }
      ]
     }
@@ -25355,6 +25413,12 @@
        "ref": "Rabbeinu Gershom on Temurah 30b:9",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30b.9",
        "text": "Rabbeinu Gershom echoes Rashi: satisfaction with the animal's swollen appearance (“nifcheih”) draws the internal waste into the prohibition of “avodah zarah”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 30b:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.30b.11",
+       "text": "Rabbeinu Gershom notes that the Gemara now proceeds to probe “why” a Scriptural exclusion is needed if consecrated property does not even belong to the donor."
       }
      ]
     },
