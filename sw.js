@@ -1,6 +1,6 @@
 /* Offline: the app shell is cached on install; every page, note file and source you open is kept for offline reading. */
-const V = 'hl-v93';
-const SHELL = ['./', 'index.html', 'style.css', 'style.css?v=85', 'app.js', 'src.js', 'tos.js', 'etb.js', 'etb.js?v=93', 'torahcloud-panel.js', 'data/tos/index.json', 'data/etb/index.json', 'data/toc.json', 'manifest.webmanifest', 'icons/icon-192.png?v=ayin', 'data/catalog.json', 'data/mafteach/index.json'];
+const V = 'hl-v94';
+const SHELL = ['./', 'index.html', 'style.css', 'style.css?v=86', 'app.js', 'src.js', 'tos.js', 'etb.js', 'etb.js?v=94', 'torahcloud-panel.js', 'data/tos/index.json', 'data/etb/index.json', 'data/toc.json', 'manifest.webmanifest', 'icons/icon-192.png?v=ayin', 'data/catalog.json', 'data/mafteach/index.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== V + '-data').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

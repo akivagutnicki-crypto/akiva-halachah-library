@@ -409,5 +409,30 @@ function shlButton() {
   const what = /#\/read\//.test(location.hash) ? 'siman' : /#\/t\/mishneh-torah/.test(location.hash) ? 'perek' : 'amud';
   host.insertAdjacentHTML('afterbegin', `<button class="chip" id="etbShiur" type="button">🎧 Shiurim on this ${what}</button>`);
 }
-new MutationObserver(() => shlButton()).observe(document.getElementById('view') || document.body, { childList: true, subtree: false });
-window.addEventListener('hashchange', () => setTimeout(shlButton, 50));
+/* on the Rashi pages, Rabbi Pessin's shiur on the daf (his Rashi-only series first); on the Tosafos pages, Rabbi Schwartzberg's Tosafos shiur on each amud */
+const SHL_FEAT = {};
+async function shlFeatured() {
+  const p = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
+  if ((p[0] !== 'rashi' && p[0] !== 'tosafos') || !/^\d+[ab]$/.test(p[2] || '') || document.getElementById('shlFeat')) return;
+  const e = typeof tosEd === 'function' && tosEd(p[1]), b = e && typeof bookOf === 'function' && bookOf(e.p); if (!b) return;
+  const a = p[2], d = parseInt(a), rashi = p[0] === 'rashi' && /^rashi-/.test(p[1]), tos = p[0] === 'tosafos' && /^tos-/.test(p[1]); if (!rashi && !tos) return;
+  const host = document.querySelector('#view .toolbar .controls'); if (!host) return;
+  host.insertAdjacentHTML('beforeend', '<span id="shlFeat"></span>');
+  const key = (rashi ? 'R' : 'T') + b.p + ':' + d; let L = SHL_FEAT[key];
+  if (!L) {
+    const u = SHL + 'book=' + encodeURIComponent(b.t) + '&daf=' + a + '&teacher=' + encodeURIComponent(rashi ? 'Moshe Pessin' : 'Schwartzberg') + (tos ? '&q=Tosafos' : '');
+    const t = await fetch(u).then(r => r.text()).catch(() => ''); L = [];
+    for (const ln of t.split('\n')) { const m = ln.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\*\s*—\s*([^·]*)·\s*([^—(]*)/); if (!m) continue;
+      const title = m[1].trim(), au = (ln.match(/\[(?:audio|video)\]\(([^)]+)\)/) || [])[1] || '';
+      if (!au || !(shpCover(title, a) || shlHebDaf(title) === d) || (tos && !/tosaf/i.test(m[4]))) continue;
+      if (!L.some(x => x.au === au)) L.push({ title, au, link: m[2], teacher: m[3].trim() }); }
+    if (rashi) L.sort((x, y) => (/rashi only/i.test(y.title) ? 1 : 0) - (/rashi only/i.test(x.title) ? 1 : 0));
+    if (tos) { const want = a.endsWith('a') ? /amud\s+a/i : /amud\s+b/i; L.sort((x, y) => (want.test(y.title) ? 1 : 0) - (want.test(x.title) ? 1 : 0)); }
+    SHL_FEAT[key] = L;
+  }
+  const el = document.getElementById('shlFeat'); if (!el || !L.length) return;
+  const who = rashi ? 'Rabbi Pessin' : 'Rabbi Schwartzberg';
+  el.innerHTML = L.slice(0, rashi ? 1 : 2).map(x => `<button type="button" class="shp-listen shl-feat" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}" title="${esc(x.title)}">▶ ${who}: ${esc(x.title)}</button>`).join('');
+}
+new MutationObserver(() => { shlButton(); shlFeatured(); }).observe(document.getElementById('view') || document.body, { childList: true, subtree: false });
+window.addEventListener('hashchange', () => setTimeout(() => { shlButton(); shlFeatured(); }, 50));
