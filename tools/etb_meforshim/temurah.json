@@ -2744,6 +2744,17 @@
        "text": "Clarifies that 'oso'—a “sarua” or “kalut” animal (blemished as defined in Bechoros)—may be consecrated to “bedek habayis”, not an unblemished animal fit for the “mizbeach” (altar). The same verse's closing phrase, 'u'l'neder lo yeratzeh,' includes blemished animals consecrated to the altar, establishing the “hekesh” (scriptural comparison) that links both consecrations."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Minchas Chinuch",
+       "ref": "Minchas Chinuch 285",
+       "url": "https://www.sefaria.org/Minchat_Chinukh.285",
+       "text": "Discusses the scope of the prohibition against consecrating “temimin” to “bedek habayis”, explaining that it derives from the positive statement 'nedavah ta'aseh oso' (a “lav haba m'chlal aseh” according to some, or a full “lav” via 'leimor—lo emor' on 7b), and notes how this bears on Rava's rule of “kol milsa d'amar Rachmana lo saavid”."
+      }
+     ]
     }
    ]
   },
@@ -2820,6 +2831,17 @@
        "ref": "Rashi on Temurah 6a:5",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.6a.5",
        "text": "Explains Abaye's alternative use of 'asher gazal': since Abaye already accepts “i avid mehani”, he does not need 'asher gazal' to teach “shinui koneh”. Instead, because the verse appears in the context of a false oath (“shevuas hapikadon”) requiring an added fifth (“chomesh”), it teaches that one adds a “chomesh” only for his “own” robbery, not for denying his deceased father's robbery."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Minchas Chinuch",
+       "ref": "Minchas Chinuch 129",
+       "url": "https://www.sefaria.org/Minchat_Chinukh.129",
+       "text": "Analyzes the “chomesh” exemption for an heir: whether the heir's false oath is excluded solely because the item was not 'his own' robbery (“asher gazal hu”), and whether an heir who commits a “shinui” on the inherited item is similarly affected."
       }
      ]
     }
@@ -3248,6 +3270,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Minchas Chinuch",
+       "ref": "Minchas Chinuch 285",
+       "url": "https://www.sefaria.org/Minchat_Chinukh.285",
+       "text": "Details the first of the five prohibitions—“bal takdishu” (Lev. 22:20)—explaining that even “before” the animal is brought anywhere near the altar, the mere verbal act of consecrating a “baal mum” violates a biblical “lav”."
+      }
+     ]
+    },
+    {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
       {
@@ -3327,6 +3360,17 @@
        "ref": "Rabbeinu Gershom on Temurah 6b:11 (6b:14)",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.6b.11",
        "text": "Notes that although the scapegoat is sent to “Azazel” rather than 'to Hashem,' the verse's inclusion requires it to be unblemished (“tamim”)—setting up the Gemara's sharp question on line 6b:19 about the lottery (“goral”)."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Minchas Chinuch",
+       "ref": "Minchas Chinuch 285",
+       "url": "https://www.sefaria.org/Minchat_Chinukh.285",
+       "text": "Analyzes the “malkos” liability for consecrating a blemished “sair hamishtaleach” and whether it carries the same penalty as consecrating a blemished altar “korban”."
       }
      ]
     }
@@ -4788,6 +4832,17 @@
        "text": "Rashi explains that in Deuteronomy 13:16–17 the Torah mandates destroying the livestock ('behemtah') and burning all spoils ('shelalah') of an “ir ha-nidachas”. The possessive suffix in 'behemtah' ('its livestock') restricts destruction to animals owned solely by the residents with no Divine share, sparing “bechor” and “maaser behemah”. Separately, Rabbi Shimon derives from 'shelalah' that “maaser sheni” coins are spared—aligning with the view that “maaser sheni” is “mamon gavoah”."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Minchas Chinuch",
+       "ref": "Minchas Chinuch, Mitzvah 464",
+       "url": "https://www.sefaria.org/Minchat_Chinukh.464.1",
+       "text": "Minchas Chinuch unpacks the dual exclusions from 'behemtah' and 'shelalah' in “ir ha-nidachas”, showing how each hinges on the precise ownership status of “bechor”, “maaser behemah”, and “maaser sheni”."
+      }
+     ]
     }
    ]
   },
@@ -5234,6 +5289,12 @@
        "ref": "Mishneh Torah, Hilchos Bechoros 1:14",
        "url": "https://www.sefaria.org/Mishneh_Torah%2C_Firstlings.1.14",
        "text": "Rambam codifies the 30/50-day care obligation and explicitly notes that a “kohen” may not solicit early delivery to spare the owner expenses."
+      },
+      {
+       "author": "Shulchan Aruch",
+       "ref": "Shulchan Aruch, Yoreh De'ah 306:2–3",
+       "url": "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.306.2",
+       "text": "Shulchan Aruch codifies both the 30/50-day waiting period and the ban on transferring the “bechor” early to a “kohen” who offers to relieve the owner of upkeep costs."
       }
      ]
     },
@@ -8522,6 +8583,12 @@
        "ref": "Shach, Yoreh De'ah 201:118-124",
        "url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh,_Yoreh_De'ah.201",
        "text": "Shach outlines the classic machloket Rishonim on hamshachah: Rambam and Mechaber permit completing 21 se'ah to 40 se'ah (and beyond) via hamshachah, while Ra'avad and Rosh require 21 se'ah of rainwater first and, per Rokeach/Rema, flow over absorbent earth."
+      },
+      {
+       "author": "Shulchan Aruch",
+       "ref": "Shulchan Aruch, Yoreh De'ah 201:44",
+       "url": "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.201.44",
+       "text": "Shulchan Aruch codifies Temurah 12a:14 directly in Hilchos Mikvaos: pouring 19 se'ah of drawn water directly invalidates at 3 log, whereas channeling them via hamshachah into 21 se'ah of valid rainwater yields a kosher 40-se'ah mikveh (and Rema adds that the rainwater must be present first)."
       }
      ]
     }
@@ -20844,6 +20911,12 @@
        "ref": "Chok Nasan on Temurah 25b:17",
        "url": "https://www.sefaria.org/Temurah.25b.17",
        "text": "Chok Nasan observes the structural framing of the daf: 25a-25b links the Mishnah on fetal consecration seamlessly to the Mishnah on conflicting “temurah” declarations."
+      },
+      {
+       "author": "Minchas Chinuch",
+       "ref": "Minchas Chinuch, Mitzvah 351",
+       "url": "https://www.sefaria.org/Minchat_Chinukh.351",
+       "text": "The Minchas Chinuch explains that “temurah” takes effect upon utterance even when forbidden (“lo yachlifenu”), making precision in formula crucial."
       }
      ]
     }
@@ -21844,6 +21917,17 @@
        "ref": "Mishneh Torah, Hilchot Mechirah 13:8",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sales.13.8",
        "text": "Rambam lists the four statutory exclusions from “ona'ah”—“avadim”, “shtaros”, “karka'os”, and “hekdeshos”—confirming that “hekdesh” is formally excluded from standard one-sixth “ona'ah”."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Shulchan Aruch",
+       "ref": "Shulchan Aruch, Choshen Mishpat 227:29",
+       "url": "https://www.sefaria.org/Shulchan_Arukh,_Choshen_Mishpat.227.29",
+       "text": "Shulchan Aruch codifies the four items exempt from standard “ona'ah”, noting the classic disputes over “bittul mekach” that flow straight from our “sugya” on Temurah 27a–27b."
       }
      ]
     }
