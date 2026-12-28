@@ -339,11 +339,11 @@ function shlSiman(t, n) {
 }
 function shlCtx() {
   const p = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
-  const daf = (book, a, yer) => ({ label: `${book} ${a}`, urls: [...SHP_FEATURED.map(n => SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&teacher=' + encodeURIComponent(n)), SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a, ...['Tosafos', 'Rashi', 'amud', 'chazara', 'daf yomi', 'iyun', 'shiur'].map(q => SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&q=' + encodeURIComponent(q))],
+  const daf = (book, a, yer, pk) => ({ label: `${book} ${a}`, pk, a, urls: [...SHP_FEATURED.map(n => SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&teacher=' + encodeURIComponent(n)), SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a, ...['Tosafos', 'Rashi', 'amud', 'chazara', 'daf yomi', 'iyun', 'shiur'].map(q => SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&q=' + encodeURIComponent(q))],
     ok: x => (shpCover(x.title, a) || shlHebDaf(x.title) === parseInt(a)) && (yer || !/yerushalmi/i.test(x.title)), what: 'this daf' });
   const bk = pk => (typeof bookOf === 'function' && bookOf(pk)) || null;
-  if (p[0] === 'elucidated' && p[1] && p[2]) { if (etbYer(p[1])) return /^\d+[ab]$/.test(p[2]) ? daf('Shekalim', p[2], true) : null; const b = bk(p[1]); return b ? daf(b.t, p[2]) : null; }
-  if (p[0] === 't' && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const b = bk(p[1]); return b && b.k === 'bavli' ? daf(b.t, p[2]) : null; }
+  if (p[0] === 'elucidated' && p[1] && p[2]) { if (etbYer(p[1])) return /^\d+[ab]$/.test(p[2]) ? daf('Shekalim', p[2], true, 'jerusalem-talmud-shekalim') : null; const b = bk(p[1]); return b ? daf(b.t, p[2], false, b.p) : null; }
+  if (p[0] === 't' && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const b = bk(p[1]); return b && b.k === 'bavli' ? daf(b.t, p[2], false, b.p) : null; }
   if (p[0] === 't' && p[1] && /^\d+$/.test(p[2] || '')) { const b = bk(p[1]); if (!b || b.k !== 'rambam') return null; const n = p[2];
     const nm = b.n.replace(/^Hilchos\s+/i, ''), heN = b.he.replace(/^הלכות\s+/, '');
     const w1 = nm.split(/\s+/).find(w => w.replace(/[^a-z]/gi, '').length >= 4) || nm.split(/\s+/)[0];
@@ -354,7 +354,7 @@ function shlCtx() {
     return { label: `${b.n} ${n}`, what: 'this perek',
       urls: [SHL + 'q=' + encodeURIComponent(`Rambam ${nm} chapter ${n}`), SHL + 'q=' + encodeURIComponent(`Rambam ${nm} perek ${n}`), SHL + 'q=' + encodeURIComponent(`רמב"ם ${b.he} פרק ${he}`)],
       ok: x => /rambam|רמב|mishneh torah|hilch|הלכות|maimon|yad ha/i.test(x.title + ' ' + x.series) && (wre.test(x.title) || x.title.replace(/["'׳״]/g, '').includes(heW)) && perek(x.title) }; }
-  if ((p[0] === 'tosafos' || p[0] === 'rashi') && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const e = typeof tosEd === 'function' && tosEd(p[1]); const b = e && bk(e.p); return b ? daf(b.t, p[2]) : null; }
+  if ((p[0] === 'tosafos' || p[0] === 'rashi') && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const e = typeof tosEd === 'function' && tosEd(p[1]); const b = e && bk(e.p); return b ? daf(b.t, p[2], false, b.p) : null; }
   if (p[0] === 'read' && SHL_SEC[p[1]] && /^\d+$/.test(p[3] || '')) { const C = SHL_SEC[p[1]], n = p[3], nm = { oc: 'Orach Chaim', yd: "Yoreh De'ah", eh: 'Even HaEzer', cm: 'Choshen Mishpat' }[p[1]];
     return { label: `${nm} ${n}`, urls: C.q.map(q => SHL + q.replace('{n}', n).replace(/ /g, '+')), what: 'this siman', ahs: [p[1], +n],
       ok: x => { const t = x.title + ' ' + x.series; return shlSiman(x.title, n) && (C.not ? !C.not.test(x.title) : C.need.test(t)); },
@@ -380,6 +380,17 @@ async function ahsYomi(sec, n) {
   return AHSY.e.filter(e => e[1] === S && e[2].includes(n)).map(e => { const a = e[2][0], b = e[2][e[2].length - 1];
     return { title: `Arukh HaShulchan Yomi, Day ${e[0]} (${N} ${a}${e[4] ? ':' + e[4] : ''}${b !== a ? '–' + b : ''})`, link: `#/read/${sec}/ah/${a}${e[4] ? '/s' + e[4] : ''}`, inapp: 1, teacher: 'Arukh HaShulchan Yomi', series: 'AishDas · the title opens the Aruch HaShulchan where the shiur begins', au: AHSY.base + e[3] + '.mp3' }; });
 }
+/* the daf index of shiurim (data/etb/shiurim/<masechta>.json): OUTorah's shiurim by the daf each is filed under, with the amud its title names,
+   and Rabbi Pessin's Rashi shiurim; s = [title, teacher, series, audio, page, seconds, kind (T Tosafos, R Rashi)], a = { '2a': [...], '2': [...whole daf] } */
+const SHIX = {};
+async function shIx(pk) { if (!pk) return null; if (!(pk in SHIX)) SHIX[pk] = fetch('data/etb/shiurim/' + pk + '.json').then(r => r.ok ? r.json() : null).catch(() => null); return SHIX[pk]; }
+async function shIxFor(pk, a) {
+  const X = await shIx(pk); if (!X) return [];
+  const d = String(parseInt(a)), o = [];
+  for (const [k, whole] of [[a, 0], [d, 1]]) for (const i of (X.a[k] || [])) { const r = X.s[i];
+    o.push({ title: r[0], teacher: r[1], series: r[2], au: r[3], link: r[4], kind: r[6] || '', whole }); }
+  return o;
+}
 async function etbShiurim() {
   const c = shlCtx(); if (!c) return;
   $('#noteTitle').textContent = `Shiurim on ${c.label}`; $('#noteBody').innerHTML = '<p class="loading">Finding shiurim…</p>'; $('#noteModal').hidden = false;
@@ -393,11 +404,14 @@ async function etbShiurim() {
     if (seen.has(link) || seenT.has(tk) || !c.ok(x)) continue; seen.add(link); seenT.add(tk);
     x.au = (ln.match(/\[(?:audio|video)\]\(([^)]+)\)/) || [])[1] || ''; if (c.place) { x.ext = x.link; x.link = c.place(x); x.inapp = 1; } L.push(x);
   }
+  if (c.pk) { const pg = (location.hash.match(/^#\/(tosafos|rashi)\//) || [])[1], want = pg === 'tosafos' ? 'T' : pg === 'rashi' ? 'R' : '';
+    const S = (await shIxFor(c.pk, c.a)).filter(x => !seen.has(x.link) && !L.some(y => y.au && y.au === x.au));
+    S.forEach(x => seen.add(x.link)); L.push(...S); L.forEach(x => { x.rank = want && x.kind === want ? 0 : 1; }); }
   const fav = x => SHP_FEATURED.findIndex(n => x.teacher.toLowerCase().includes(n.toLowerCase()));
-  L.sort((x, y) => { const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
+  L.sort((x, y) => { if ((x.rank ?? 1) !== (y.rank ?? 1)) return (x.rank ?? 1) - (y.rank ?? 1); const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); if ((x.whole ? 1 : 0) !== (y.whole ? 1 : 0)) return (x.whole ? 1 : 0) - (y.whole ? 1 : 0); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
   if (c.ahs) L.unshift(...await ahsYomi(c.ahs[0], c.ahs[1]));
   if (!$('#noteModal') || $('#noteModal').hidden) return;
-  $('#noteBody').innerHTML = L.length ? `<p class="shs-note">Shiurim whose title names ${c.what}, from TorahLM. ▶ plays here; ${c.place ? 'the title opens the text where the shiur begins, ↗ the shiur’s page' : 'the title opens the shiur'}.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}"${x.inapp ? ' class="shs-in"' : ' target="_blank" rel="noopener"'}>${esc(x.title)}</a>${x.ext ? ` <a class="shs-ext" href="${esc(x.ext)}" target="_blank" rel="noopener" title="Open the shiur's page">↗</a>` : ''}${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series ? ' · ' + esc(x.series) : ''}</div></li>`).join('')}</ul>`
+  $('#noteBody').innerHTML = L.length ? `<p class="shs-note">${c.pk ? `${L.length} shiurim on ${c.what}: OUTorah's shiurim filed under this daf (any whose title names the other amud are left out), Rabbi Pessin's Rashi shiurim, and what TorahLM finds by title.` : `Shiurim whose title names ${c.what}, from TorahLM.`} ▶ plays here; ${c.place ? 'the title opens the text where the shiur begins, ↗ the shiur’s page' : 'the title opens the shiur'}.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}"${x.inapp ? ' class="shs-in"' : ' target="_blank" rel="noopener"'}>${esc(x.title)}</a>${x.ext ? ` <a class="shs-ext" href="${esc(x.ext)}" target="_blank" rel="noopener" title="Open the shiur's page">↗</a>` : ''}${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series && x.series !== x.teacher ? ' · ' + esc(x.series) : ''}${x.whole ? ' · the whole daf' : ''}</div></li>`).join('')}</ul>`
     : busy ? '<p>TorahLM is busy right now. Please try again in a minute.</p>' : `<p>No shiurim naming ${c.what} were found right now. Check your connection, or try the next one.</p>`;
   $('#noteBody').querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1);
 }
@@ -418,7 +432,11 @@ async function shlFeatured() {
   const a = p[2], d = parseInt(a), rashi = p[0] === 'rashi' && /^rashi-/.test(p[1]), tos = p[0] === 'tosafos' && /^tos-/.test(p[1]); if (!rashi && !tos) return;
   const host = document.querySelector('#view .toolbar .controls'); if (!host) return;
   host.insertAdjacentHTML('beforeend', '<span id="shlFeat"></span>');
-  const key = (rashi ? 'R' : 'T') + b.p + ':' + d; let L = SHL_FEAT[key];
+  const key = (rashi ? 'R' + b.p + ':' + d : 'T' + b.p + ':' + a); let L = SHL_FEAT[key];
+  if (!L) {   // the daf index first; TorahLM's search only when the index has none
+    const S = (await shIxFor(b.p, a)).filter(x => x.au && (rashi ? x.kind === 'R' && /pessin/i.test(x.teacher) : x.kind === 'T' && !x.whole));
+    if (S.length) { L = S; if (tos) L.sort((x, y) => (/schwartzberg/i.test(y.teacher) ? 1 : 0) - (/schwartzberg/i.test(x.teacher) ? 1 : 0)); if (rashi) L.sort((x, y) => (/rashi only/i.test(y.title) ? 1 : 0) - (/rashi only/i.test(x.title) ? 1 : 0)); SHL_FEAT[key] = L; }
+  }
   if (!L) {
     const base = SHL + 'book=' + encodeURIComponent(b.t) + '&daf=' + a;
     const t = (await Promise.all((rashi ? [base + '&teacher=Moshe+Pessin'] : [base + '&teacher=Schwartzberg&q=Tosafos', base + '&q=Tosafos', base + '&q=Tosfos']).map((u, i) => new Promise(r => setTimeout(r, i * 180)).then(() => fetch(u)).then(r => r.text()).catch(() => '')))).join('\n'); L = [];
