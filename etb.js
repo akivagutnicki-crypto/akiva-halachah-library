@@ -210,3 +210,88 @@ document.addEventListener('click', e => { const k = e.target.closest('.etb-bgk')
   $('#noteTitle').textContent = (k.dataset.bk || 'Background') + ' · ' + k.dataset.bt;
   $('#noteBody').innerHTML = `<p>${esc(k.dataset.bh)}</p>${k.dataset.bu ? `<p class="mef"><a ${k.dataset.bu[0] === '#' || /sefaria\.org/.test(k.dataset.bu) ? '' : ''}href="${esc(k.dataset.bu)}">${/dafyomi/.test(k.dataset.bu) ? 'Dafyomi Background (Kollel Iyun Hadaf)' : /sefaria/.test(k.dataset.bu) ? 'Open the source' : 'Open'} ↗</a></p>` : ''}`;
   $('#noteModal').hidden = false; });
+
+/* ---- Shiur player: play a footnote's shiur inside the reader, and pick up where you stopped ---- */
+const SHP = { a: null, src: '', title: '', page: '', yu: null, saveT: 0 };
+function shpKey(src) { return 'shiurpos:' + src; }
+function shpGet(k, d) { try { const v = localStorage.getItem('hl:' + k); return v ? JSON.parse(v) : d; } catch { return d; } }
+function shpSet(k, v) { try { localStorage.setItem('hl:' + k, JSON.stringify(v)); } catch {} }
+async function shpYU() { if (SHP.yu) return SHP.yu; try { SHP.yu = await (await fetch('data/etb/yu_audio.json')).json(); } catch { SHP.yu = {}; } return SHP.yu; }
+function shpKind(href) {
+  let u = href; try { u = decodeURIComponent(href); } catch {}
+  let m = u.match(/yu:(\d+)/) || u.match(/yutorah\.org\/(?:sidebar\/)?lectures?(?:\.cfm)?\/(?:new\/)?(?:lecture\.cfm\/)?(\d+)/);
+  if (m) return { yu: m[1] };
+  m = u.match(/torahapp\.org\/share\/p\/(OU_\d+)\?e=https?:\/\/(?:www\.)?outorah\.org\/p\/(\d+)/); if (m) return { lm: m[1] + '/e/' + m[2] };
+  m = u.match(/(?:torahapp\.org\/share\/p|torahlm\.org\/md\/shiurim)\/([A-Za-z0-9_\-]+)\/e\/([^?#\s]+)/); if (m) return { lm: m[1] + '/e/' + m[2] };
+  return null;
+}
+async function shpResolve(k) {
+  if (k.yu) { const A = await shpYU(); return A[k.yu] ? 'https://download.yutorah.org/' + A[k.yu] : ''; }
+  const c = shpGet('shiuraudio', {}); if (c[k.lm]) return c[k.lm];
+  try { const t = await (await fetch('https://torahlm.org/md/shiurim/' + k.lm)).text(); const m = t.match(/\*\*Audio:\*\*\s*(\S+)/); const s = m ? m[1] : '';
+    if (s) { c[k.lm] = s; const ks = Object.keys(c); if (ks.length > 400) delete c[ks[0]]; shpSet('shiuraudio', c); } return s; } catch { return ''; }
+}
+function shpFmt(t) { t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); }
+function shpBar() {
+  let b = document.getElementById('shpBar'); if (b) return b;
+  b = document.createElement('div'); b.id = 'shpBar'; b.hidden = true;
+  b.innerHTML = `<button class="shp-b" data-shp="back" title="Back 15 seconds">↺15</button><button class="shp-b shp-play" data-shp="toggle" title="Play / pause">▶</button><button class="shp-b" data-shp="fwd" title="Forward 30 seconds">30↻</button><div class="shp-mid"><a class="shp-t" target="_blank" rel="noopener"></a><input class="shp-r" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="shp-time"></span></div><button class="shp-b" data-shp="rate" title="Speed">1×</button><button class="shp-b" data-shp="close" title="Close">✕</button>`;
+  document.body.appendChild(b); return b;
+}
+function shpSave(force) {
+  const a = SHP.a; if (!a || !SHP.src) return; const now = Date.now(); if (!force && now - SHP.saveT < 4000) return; SHP.saveT = now;
+  const done = a.duration && a.currentTime > a.duration - 15; shpSet(shpKey(SHP.src), done ? 0 : Math.floor(a.currentTime));
+  shpSet('shiurlast', { src: SHP.src, title: SHP.title, page: SHP.page, at: now, t: Math.floor(a.currentTime), d: Math.floor(a.duration || 0) });
+}
+function shpUI() {
+  const b = shpBar(), a = SHP.a; if (!a) return; b.hidden = false;
+  b.querySelector('.shp-play').textContent = a.paused ? '▶' : '❚❚';
+  const t = b.querySelector('.shp-t'); t.textContent = SHP.title; if (SHP.page) t.href = SHP.page; else t.removeAttribute('href');
+  b.querySelector('.shp-time').textContent = shpFmt(a.currentTime) + (a.duration ? ' / ' + shpFmt(a.duration) : '');
+  if (a.duration && !SHP.drag) b.querySelector('.shp-r').value = Math.round(a.currentTime / a.duration * 1000);
+  b.querySelector('[data-shp=rate]').textContent = (a.playbackRate || 1) + '×';
+}
+function shpLoad(src, title, page, autoplay) {
+  if (!SHP.a) { SHP.a = new Audio(); SHP.a.preload = 'metadata';
+    ['timeupdate', 'play', 'pause', 'loadedmetadata', 'ratechange'].forEach(ev => SHP.a.addEventListener(ev, () => { shpUI(); if (ev !== 'loadedmetadata') shpSave(ev !== 'timeupdate'); }));
+    SHP.a.addEventListener('error', () => { if (SHP.src) toast('This shiur could not be played here. Use the link to open it.'); });
+    window.addEventListener('pagehide', () => shpSave(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) shpSave(true); }); }
+  const a = SHP.a; if (SHP.src && SHP.src !== src) shpSave(true);
+  if (SHP.src !== src) { SHP.src = src; a.src = src; const pos = shpGet(shpKey(src), 0);
+    a.playbackRate = shpGet('shiurrate', 1);
+    if (pos > 5) { const seek = () => { try { a.currentTime = pos; } catch {} a.removeEventListener('loadedmetadata', seek); }; a.addEventListener('loadedmetadata', seek); toast('Resuming at ' + shpFmt(pos)); } }
+  SHP.title = title || 'Shiur'; SHP.page = page || ''; shpUI();
+  if (autoplay) a.play().catch(() => shpUI());
+}
+async function shpPlay(btn) {
+  const k = JSON.parse(btn.dataset.shk); btn.disabled = true; const old = btn.textContent; btn.textContent = '…';
+  const src = await shpResolve(k); btn.disabled = false; btn.textContent = old;
+  if (!src) { toast('No audio file is published for this shiur. Use the link to open it.'); btn.remove(); return; }
+  shpLoad(src, btn.dataset.sht, btn.dataset.shu, true);
+}
+function shpDecorate(root) {
+  root.querySelectorAll('a[href]').forEach(a => {
+    if (a.dataset.shpDone) return; a.dataset.shpDone = 1; const k = shpKind(a.getAttribute('href')); if (!k) return;
+    const li = a.closest('li') || a.parentElement; const t = (li ? li.textContent : a.textContent).replace(/\s+/g, ' ').trim().slice(0, 90);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'shp-listen'; b.textContent = '▶ Listen';
+    b.dataset.shk = JSON.stringify(k); b.dataset.sht = (a.textContent || '').trim() || t; b.dataset.shu = a.getAttribute('href');
+    a.insertAdjacentElement('afterend', b);
+  });
+}
+new MutationObserver(() => { const nb = document.getElementById('noteBody'); if (nb && !document.getElementById('noteModal').hidden) shpDecorate(nb); })
+  .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
+document.addEventListener('click', e => {
+  const l = e.target.closest('.shp-listen'); if (l) { e.preventDefault(); e.stopPropagation(); shpPlay(l); return; }
+  const c = e.target.closest('[data-shp]'); if (!c || !SHP.a) return; const a = SHP.a;
+  switch (c.dataset.shp) {
+    case 'toggle': if (a.paused) a.play().catch(() => {}); else a.pause(); break;
+    case 'back': a.currentTime = Math.max(0, a.currentTime - 15); break;
+    case 'fwd': a.currentTime = Math.min(a.duration || 1e9, a.currentTime + 30); break;
+    case 'rate': { const R = [1, 1.25, 1.5, 1.75, 2, 0.75]; const r = R[(R.indexOf(a.playbackRate) + 1) % R.length]; a.playbackRate = r; shpSet('shiurrate', r); break; }
+    case 'close': shpSave(true); a.pause(); shpBar().hidden = true; break;
+  }
+}, true);
+document.addEventListener('input', e => { if (e.target.classList && e.target.classList.contains('shp-r') && SHP.a && SHP.a.duration) { SHP.drag = true; SHP.a.currentTime = e.target.value / 1000 * SHP.a.duration; } });
+document.addEventListener('change', e => { if (e.target.classList && e.target.classList.contains('shp-r')) { SHP.drag = false; shpSave(true); } });
+/* a day later: offer the shiur you were in the middle of */
+window.addEventListener('load', () => { const L = shpGet('shiurlast', null); if (L && L.src && L.t > 5 && (!L.d || L.t < L.d - 15) && Date.now() - L.at < 45 * 864e5) shpLoad(L.src, L.title, L.page, false); });
