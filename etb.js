@@ -393,6 +393,12 @@ async function shIxFor(pk, a) {
 }
 /* English shiurim only: no title in Hebrew letters alone, and none marked Yiddish, Hebrew (Ivrit), Spanish or Russian */
 function shlEnglish(x) { const t = x.title || ''; return /[A-Za-z]{2}/.test(t) && !/yiddish|\bivrit\b|\bhebrew\b|espa[nñ]ol|spanish|russian|עברית|אידיש/i.test(t + ' ' + (x.series || '')); }
+/* Mishnah Berurah Yomi (Dirshu Daf Yomi B'Halacha) from OUTorah, by the siman and se'if each shiur covers (data/etb/shiurim/mb.json) */
+let MBY = null;
+async function mbYomi(n) {
+  try { if (!MBY) MBY = await fetch('data/etb/shiurim/mb.json').then(r => r.json()); } catch (e) { return []; }
+  return MBY.s.filter(r => r[6] <= n && n <= r[8]).map(r => ({ title: `${r[0]} (MB ${r[6]}:${r[7]}${r[8] !== r[6] || r[9] !== r[7] ? '–' + (r[8] !== r[6] ? r[8] + ':' : '') + r[9] : ''})`, link: `#/read/oc/mb/${r[6]}/s${r[7]}`, ext: r[4], inapp: 1, teacher: r[1], series: r[2] + ' · the title opens the Mishnah Berurah where the shiur begins', au: r[3] }));
+}
 async function etbShiurim() {
   const c = shlCtx(); if (!c) return;
   $('#noteTitle').textContent = `Shiurim on ${c.label}`; $('#noteBody').innerHTML = '<p class="loading">Finding shiurim…</p>'; $('#noteModal').hidden = false;
@@ -411,6 +417,7 @@ async function etbShiurim() {
     S.forEach(x => seen.add(x.link)); L.push(...S); L.forEach(x => { const ts = x.title + ' ' + x.series; x.kind = x.kind || (/tosaf|tosf|תוספות/i.test(ts) ? 'T' : /\brashi\b|רש"י/i.test(ts) ? 'R' : ''); x.rank = want && x.kind === want ? 0 : 1; }); }
   const fav = x => SHP_FEATURED.findIndex(n => x.teacher.toLowerCase().includes(n.toLowerCase()));
   L.sort((x, y) => { if ((x.rank ?? 1) !== (y.rank ?? 1)) return (x.rank ?? 1) - (y.rank ?? 1); const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); if ((x.whole ? 1 : 0) !== (y.whole ? 1 : 0)) return (x.whole ? 1 : 0) - (y.whole ? 1 : 0); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
+  if (c.ahs && c.ahs[0] === 'oc') { const M = await mbYomi(c.ahs[1]); const have = new Set(L.map(x => x.au)); L.unshift(...M.filter(x => !have.has(x.au))); }
   if (c.ahs) L.unshift(...await ahsYomi(c.ahs[0], c.ahs[1]));
   if (!$('#noteModal') || $('#noteModal').hidden) return;
   $('#noteBody').innerHTML = L.length ? `<p class="shs-note">${c.pk ? `${L.length} shiurim on ${c.what}: from OUTorah and TorahAnytime (any whose title names the other amud are left out), Rabbi Pessin's Rashi shiurim, and what TorahLM finds by title.` : `Shiurim whose title names ${c.what}, from TorahLM.`} ▶ plays here; ${c.place ? 'the title opens the text where the shiur begins, ↗ the shiur’s page' : 'the title opens the shiur'}.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}"${x.inapp ? ' class="shs-in"' : ' target="_blank" rel="noopener"'}>${esc(x.title)}</a>${x.ext ? ` <a class="shs-ext" href="${esc(x.ext)}" target="_blank" rel="noopener" title="Open the shiur's page">↗</a>` : ''}${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series && x.series !== x.teacher ? ' · ' + esc(x.series) : ''}${x.whole ? ' · the whole daf' : ''}</div></li>`).join('')}</ul>`
