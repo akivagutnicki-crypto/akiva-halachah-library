@@ -3326,6 +3326,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 4a:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.4a.11",
+       "text": "Rabbeinu Gershom clarifies that “lo yihu pechusim m'sela” reserves “b'shekel hakodesh” strictly for fixing the lower monetary boundary of “heseg yad”, leaving Rava's argument without a scriptural anchor."
+      }
+     ]
+    },
+    {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
       {
@@ -3717,6 +3728,12 @@
        "ref": "Tosafot on Arakhin 4a:20:1",
        "url": "https://www.sefaria.org/Tosafot_on_Arakhin.4a.20.1",
        "text": "Tosafos specifies the exact novelty: the vower said “'erech ploni u'ploni u'ploni alai'”, mentioning the word “erech” only once in the singular for all hundred people. One might have thought that fails to trigger separate valuations; “nefashos” teaches it binds him for all hundred."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 4a:20:2",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.4a.20.2",
+       "text": "Continuing from the bottom of 4a, Rashi explains that without “nefashos”, “ish ki yafli neder b'erkecha” would restrict the vower strictly to a man."
       }
      ]
     },
@@ -3990,6 +4007,12 @@
        "ref": "Mishneh Torah, Appraisals and Devoted Property 1:20",
        "url": "https://www.sefaria.org/Mishneh_Torah%2C_Appraisals_and_Devoted_Property.1.20",
        "text": "Rambam rules in exact accordance with our Baraita: one who says “'erech satum alai'” pays the minimum fixed valuation, three “shekels”."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 4b:7:1",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.4b.7.1",
+       "text": "Rashi defines “erech satum”: the vower said neither “'erki alai'” ('my valuation') nor “'erech ploni alai'” ('so-and-so's valuation'), but simply “'harei alai erech'” ('behold, a valuation is upon me') without naming any subject."
       }
      ]
     },
@@ -5112,6 +5135,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 5a:5",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.5a.5",
        "text": "Summarizes the logic of Abaye's challenge: since the cow is inherently fit for the altar, once “kedushas damim” takes hold, it ought to trigger “kedushas ha-guf” and spread throughout the entire animal."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 5a:6-7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.5a.6",
+       "text": "Draws the crisp binary: “kuleih” for “kedushas damim” becomes “kedushas ha-guf”, while “chad ever” for “kedushas damim” does not."
       }
      ]
     },
@@ -5440,6 +5469,12 @@
        "ref": "Rashi on Arakhin 5a:16",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.5a.16.1",
        "text": "Distinguishes “nidar” from “ne'erach”: even a newborn under thirty days has some minimal market worth (“damim”), so pledging “damav” is valid; however, the Torah's “erech” table begins explicitly at “ben chodesh”, leaving an infant under one month with no fixed valuation."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 5a:16",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.5a.16",
+       "text": "Reinforces the distinction between a plausible boundary error (infant age 29 days vs. 30 days) and an impossible category error (a utensil having a human “erech”)."
       }
      ]
     },
@@ -6181,6 +6216,12 @@
        "ref": "Mishneh Torah, Hilchos Arachin 1:11",
        "url": "https://www.sefaria.org/Mishneh_Torah%2C_Appraisals_and_Devoted_Property.1.11",
        "text": "Codifies that we do not accept pledges or vows from non-Jews to physically build or repair the Beis HaMikdash, explicitly echoing Ezra 4:3."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 5b:15",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.5b.15.2",
+       "text": "Points out the vulnerability in Rabbi Meir's proof: a deaf-mute, imbecile, and minor cannot make “any” vows (“ein nodrin”) because they lack legal competence (“da'as”), whereas a non-Jew has “da'as” and can vow “damim”."
       }
      ]
     },
@@ -6432,6 +6473,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 6a:2",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.6a.2",
        "text": "Rabbeinu Gershom emphasizes that at the outset of building we refuse even items that would never appear visibly in the structure and are destined merely to be sold, demonstrating the absoluteness of the initial ban."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 6a:2",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.6a.2",
+       "text": "Tosafos reinforces the precision of the baraita's wording: stating 'we do not accept it from him for “bedek habayis”' implies that on a strict Torah level the gift would indeed become “hekdesh”, confirming that both baraitos share the premise that a non-Jew can consecrate property to the Beis HaMikdash."
       }
      ]
     },
@@ -6473,6 +6520,12 @@
        "ref": "Mishneh Torah, Gifts to the Poor 8:8",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Gifts_to_the_Poor.8.8",
        "text": "Rambam rules that if a defined item such as a beam or stone was already received from a non-Jew for the Beis HaMikdash, it must be returned so that no identifiable foreign object remains part of the Sanctuary."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 6a:3",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.6a.3",
+       "text": "Tosafos presents two complementary reasons why non-Jewish gifts are refused at the start of construction: Rashi's concern of “refiyon yadayim” (discouraging the Jewish community so they slacken in their own giving), and a second explanation of “Rabbeinu” (that donors might retract and claim a share in the Beis HaMikdash). Once the Temple stands, no claim of ownership applies, so unidentifiable gifts are permitted."
       }
      ]
     },
@@ -6502,6 +6555,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 6a:5",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.6a.5",
        "text": "Explains that royal sovereignty differs from an ordinary donor: once a king grants property, we do not fear he will later demand it back."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 6a:4",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.6a.4",
+       "text": "Quoting the “Aruch”, Tosafos explains why the Second Temple needed the “kalya orev”: in the First Temple, full “kedushah” and the “Shechinah” deterred birds from landing on the Sanctuary, whereas the Second Temple lacked that level of manifest “kedushah”. Answering “Moed Katan” 9a, Tosafos suggests Shlomo initially feared the “Shechinah” might not dwell there and removed the plates once he saw the Temple was sanctified."
       }
      ]
     },
@@ -6548,6 +6607,18 @@
        "ref": "Mishneh Torah, Heave Offerings 4:15",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Heave_Offerings.4.15",
        "text": "Codifies that if a non-Jew separates “terumah” from his produce, we examine his intent before allowing a “kohen” to take it, reflecting the same principle codified in “Appraisals” 1:12."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6a:5–6",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6a.5",
+       "text": "Rashi notes that Nehemiah's request from the Persian king occurred precisely at the outset of rebuilding the Second Temple. He explains “d'la hadra bah” to mean that once a royal decree is issued for a benevolent purpose, the crown does not retract it."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 6a:5",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.6a.5",
+       "text": "Tosafos challenges Rashi's wording: wasn't the entire rebuilding financed by Cyrus anyway (as foretold in Isaiah 45:13, 'He shall build My city')? Rather, Tosafos explains that Asaph's forest was distant and not directly the king's own treasury, so the king issued a royal command obligating local officials—raising the fear of retraction or future claim unless a royal decree is uniquely irreversible."
       }
      ]
     },
@@ -6583,6 +6654,12 @@
        "ref": "Shulchan Aruch, Yoreh De'ah 259:4",
        "url": "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.259.4",
        "text": "Rules directly from our baraita that a non-Jew who donates a lamp or object to a synagogue is accepted only if he declares he separated it according to Jewish intent; otherwise it requires “genizah”."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 6a:6",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.6a.6",
+       "text": "Tosafos harmonizes our Gemara (which assumes a non-Jew can separate “terumah” from his own grain, matching “Gittin” 23b) with “Zevachim” 45a (which suggests he cannot), noting it is a Tannaitic dispute in “Kiddushin” 41b regarding whether non-Jewish “terumah” creates “meduma” and incurs the added fifth."
       }
      ]
     },
@@ -6604,6 +6681,17 @@
    "gemara_url": "https://www.sefaria.org/Arakhin.6a.7",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6a:7–9",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6a.7",
+       "text": "Rashi explains “mi-karyo” as the non-Jew's own grain pile, and “be-da'as Yisrael” as intending his separation to follow Jewish practice—going to a “kohen”. Without that confirmation, it requires “genizah” and all benefit is forbidden because we deal with the post-Temple era when consecrated property cannot be redeemed (“Bechoros” 53a)."
+      }
+     ]
+    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -6718,6 +6806,12 @@
        "ref": "Shulchan Aruch, Yoreh De'ah 259:1",
        "url": "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah.259.1",
        "text": "Codifies that until a pledged “sela” reaches the “gabbai”, the donor may borrow it for himself or lend it to another and repay it later."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6a:10–11",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6a.10",
+       "text": "Rashi defines “yagod” as cutting out the segment containing the Divine Name and placing it in “genizah”, while building the rest of the beam into the synagogue. If the donor intended “la-Shamayim”, it has the status of unredeemable “hekdesh” in our era."
       }
      ]
     },
@@ -6765,6 +6859,12 @@
        "ref": "Teshuvot HaRan 2:6",
        "url": "https://www.sefaria.org/Teshuvot_HaRan.2.6",
        "text": "Discusses the scope of “bal te'acher” for “tzedakah” pledges and how timely distribution differs from Temple sacrifices."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6a:14–15",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6a.14",
+       "text": "Rashi defines “leshanosah” strictly as borrowing the “tzedakah” coin for one's own needs and later replacing it with another. The initial assumption barred lending it to a friend because a donor implicitly stipulates for his own need, not another's."
       }
      ]
     },
@@ -7027,6 +7127,12 @@
        "ref": "Beit Yosef, Yoreh De'ah 259:6",
        "url": "https://www.sefaria.org/Beit_Yosef,_Yoreh_De'ah.259.6.1",
        "text": "Records the Pumbedisa incident to illustrate the practical weight of the prohibition while a foreign donor's name is still remembered."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6b:6–8",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6b.6",
+       "text": "Rashi explains Rabbi Asi's proof: as long as people still point to the lamp and say 'this is the candelabrum donated by so-and-so the non-Jew' (“lo nishtaka shem be'aleha”), it may not be repurposed because the non-Jew would protest loudly (“pa'i ve-tzo'ek”). By contrast, a Jewish donor does not protest when his gift serves another mitzvah."
       }
      ]
     },
@@ -7084,6 +7190,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6b:9",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6b.9",
+       "text": "Sets up the logical elimination proving that Rabbi Asi's restriction must address repurposing for a “davar mitzvah”."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -7115,6 +7232,12 @@
        "ref": "Ramban on Leviticus 27:29",
        "url": "https://www.sefaria.org/Ramban_on_Leviticus.27.29.1",
        "text": "Cites Rashi's reading from our Gemara and elaborates on the Tannaitic debate over whether “kol cherem” excludes the condemned person from “arachin” or bars substituting monetary ransom for execution."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6b:10",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6b.10",
+       "text": "Identifies Sha'azrak as a non-Jewish Arab merchant (“tayya'a”) who donated a candelabrum to Rav Yehuda's synagogue in Pumbedisa. The Gemara preserves three conflicting traditions as to who repurposed it and who protested—Rachava, Rava, or the communal “purnasei”."
       }
      ]
     },
@@ -7173,6 +7296,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 6b:17",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.6b.17",
        "text": "Connects the juxtaposition of 'its owner shall also be put to death' and 'if a ransom be laid upon him' to prove that “pidyon” (redemption via money) applies only to Heavenly death penalties, never to court-ordered executions."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6b:12–15",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6b.12",
+       "text": "Rashi notes that Rabbi Chanina ben Akavya disputes only the “yotzei leihareig” (condemned convict), agreeing that a “goses” cannot be valuated because he cannot stand (“ve-he'emid ve-he'erich”). Both lack “damim” (market value), since no buyer would purchase someone on the verge of death."
       }
      ]
     },
@@ -7241,6 +7370,17 @@
    "gemara_url": "https://www.sefaria.org/Arakhin.6b.16",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6b:16",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6b.16",
+       "text": "Rashi sharpens the Gemara's question: since a healthy convict condemned to execution can still stand before the “kohen” and “arachin” valuations are fixed by Torah law irrespective of market value, why does the Tanna Kamma exclude him?"
+      }
+     ]
+    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -7314,6 +7454,12 @@
        "ref": "Shita Mekubetzet on Bava Kamma 22b:5",
        "url": "https://www.sefaria.org/Shita_Mekubetzet_on_Bava_Kamma.22b.5",
        "text": "Cites the alternative version assigning Rav Yosef and Rava's debate to this baraita rather than to our Mishnah."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6b:18",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6b.18",
+       "text": "Rashi identifies those 'put to death at the hands of Heaven' with the owner of a goring “shor ha-mu'ad” (Exodus 21:29–30). As “Sanhedrin” 15b proves, a human court executes a murderer only for his own killing, not for his ox's—so 'its owner shall also be put to death' refers to Heavenly death, for which “kofer” (ransom) provides atonement."
       }
      ]
     },
@@ -7465,6 +7611,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 7a:2",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.7a.2",
        "text": "Rabbeinu Gershom underscores the paradox: both the digger and the ox perished in the pit, yet the “baraisa” obligates the digger's heirs to pay for the dead ox."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 7a:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.7a.4",
+       "text": "Rabbeinu Gershom clarifies Rav Adda bar Ahava's explanation of 'killed him': the ox inflicted a fatal injury rendering him a “tereifah” (unable to survive twelve months), leaving enough time for “beis din” to adjudicate liability before he actually died."
       }
      ]
     },
@@ -8252,6 +8404,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 7b:4",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.7b.4",
        "text": "Rabbeinu Gershom notes that a “pe'ah nochris” is another woman's hair, not naturally part of the deceased's body, making it eligible for permissible benefit."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 7b:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.7b.5",
+       "text": "Rabbeinu Gershom states the dilemma succinctly: “gufam palat u'mamonam avad”—their bodies are spared and their possessions lost; into which category does the wig fall?"
       }
      ]
     },
@@ -8339,6 +8497,12 @@
        "ref": "Rashi on Arakhin 7b:6",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.7b.6",
        "text": "Rashi clarifies that Rava's explanation resolves the contradiction between Rav's definite ruling here and Rabbi Yosei's unresolved dilemma in “Sanhedrin”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 7b:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.7b.7",
+       "text": "Rabbeinu Gershom states it with dry clarity: “d'beheimah ein lah pe'ah nochris”—an animal does not wear a wig, so the woman's clause must likewise refer to her actual hair!"
       }
      ]
     },
@@ -8495,6 +8659,12 @@
        "ref": "Rashi on Arakhin 7b:11",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.7b.11",
        "text": "Rashi traces the “baraisa” Levi taught in support of Rav: if she says 'give my hair to my daughter,' we give it; if she died without saying so, we do not, because a corpse is forbidden for benefit (“sham / sham” from “eglah arufah”, “Avodah Zarah” 29b)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 7b:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.7b.11",
+       "text": "Rabbeinu Gershom summarizes: “nuyei ha'meis assur b'hana'ah”—confirming that Levi's first “baraisa” indeed refers to a “pe'ah nochris”."
       }
      ]
     },
@@ -9000,6 +9170,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 7b:23",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.7b.23",
        "text": "Rabbeinu Gershom affirms that both vows are completely satisfied because “tu leis leih”—he simply has nothing left when the first vow is collected."
+      },
+      {
+       "author": "Tosafot",
+       "ref": "Tosafot on Arakhin 7b:24:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin_7b.24.1",
+       "text": "Connects this Mishnah to the earlier sugya on 7b regarding a “noder” whose financial status fluctuates between the moment of his vow and the moment of payment."
       }
      ]
     },
@@ -9262,6 +9438,12 @@
        "ref": "Tosafot on Arakhin 8a:6:1",
        "url": "https://www.sefaria.org/Tosafot_on_Arakhin_8a:6:1",
        "text": "Emphasizes that '17 clean days' (“pischa shivah asar”) means 17 full intervening clean days between the sighting and the next guaranteed “niddah” opening, resolving apparent arithmetic tensions with the wording of “Niddah”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 8a:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8a:6",
+       "text": "Illustrates the worst-case alignment (“l'chumra”): pushing one bleeding day backward into the prior “zivah” window prevents the 18-day countdown from advancing even a single day."
       }
      ]
     },
@@ -9297,6 +9479,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 8a:6",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8a:6",
        "text": "Illustrates the worst-case alignment (“l'chumra”): pushing one bleeding day backward into the prior “zivah” window prevents the 18-day countdown from advancing even a single day."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 8a:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8a:7",
+       "text": "Notes that if the first three bleeding days fell at the end of “zivah”, she would become a “zavah gedolah” whose seven clean days reset her cycle, which is why at most two prior “zivah” days are shifted backward when computing the maximum “pesach niddah”, as Rashi and Tosafot analyze."
       }
      ]
     },
@@ -9338,6 +9526,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 8a:7",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8a:7",
        "text": "Notes that if the first three bleeding days fell at the end of “zivah”, she would become a “zavah gedolah” whose seven clean days reset her cycle, which is why at most two prior “zivah” days are shifted backward when computing the maximum “pesach niddah”, as Rashi and Tosafot analyze."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 8a:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8a:8",
+       "text": "Highlights the formula that governs the entire remainder of the “Baraisa”: `clean_days = 18 - (bleeding_days - 2) = 20 - bleeding_days` for 3 through 13 days of bleeding."
       }
      ]
     },
@@ -9384,6 +9578,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 8a:8",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8a:8",
        "text": "Highlights the formula that governs the entire remainder of the “Baraisa”: `clean_days = 18 - (bleeding_days - 2) = 20 - bleeding_days` for 3 through 13 days of bleeding."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 8a:9-10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8a:9",
+       "text": "Walks step-by-step through both cases (5 → 15 and 6 → 14), confirming that in every case the sum of bleeding-days-in-current-cycle plus remaining clean days equals exactly 18."
       }
      ]
     },
@@ -9505,6 +9705,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 8a:11",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8a:11",
        "text": "Following the same rule: eight impure days yield 12 clean days (2 prior “zivah” + 6 “niddah”, leaving 1 “niddah” day + 11 “zivah” days = 12)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 8a:12",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8a:12",
+       "text": "Marks 9 days of bleeding as the structural milestone where the entire 7-day “niddah” window has been spanned regardless of starting offset."
       }
      ]
     },
@@ -9724,6 +9930,12 @@
        "ref": "Maggid Mishneh on Mishneh Torah, Forbidden Intercourse 8:16:1",
        "url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Forbidden_Intercourse_8:16:1",
        "text": "Notes that the range 7–17 is exhaustive: no “to'ah” ever falls below 7 or rises above 17."
+      },
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Arakhin 8b:3",
+       "url": "https://www.sefaria.org/Rashash_on_Arakhin_8b:3",
+       "text": "Fixes Rashi's wording at the end of the dibbur (“ad sheteshev shivah asar nekiyim”) to preserve exact alignment with the “baraisa”'s conclusion."
       }
      ]
     },
@@ -9759,6 +9971,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 8b:3",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8b:3",
        "text": "Highlights the apparent contradiction between 7 clean days (sufficient for “tevilah” and marital intimacy) and the 7-to-17-day “pesach” schedule."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 8b:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8b:4",
+       "text": "Explains that knowing her “pesach niddah” directly determines future leniencies and stringencies if she sees blood again — especially crucial under biblical “d'Oraisa” law."
       }
      ]
     },
@@ -10009,6 +10227,12 @@
        "ref": "Rashbam on Leviticus 13:2:1",
        "url": "https://www.sefaria.org/Rashbam_on_Leviticus_13:2:1",
        "text": "Notes that the precise laws, appearances, and quarantine weeks of “nigei adam”, “nigei begadim”, and “nigei batim” are known solely through the “midrash chachamim” (Oral Tradition), not human dermatology."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 8b:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8b:10",
+       "text": "Notes the exact parallel in “Mishnah Negaim” 3:8, preserving the Mishnah's pattern of pairing fixed minimums and maximums across Torah law."
       }
      ]
     },
@@ -10401,6 +10625,12 @@
        "ref": "Meiri on Sanhedrin 10b:2",
        "url": "https://www.sefaria.org/Meiri_on_Sanhedrin_10b:2",
        "text": "Notes that the Sanhedrin's discretion in intercalating full vs. deficient months operates within strict astronomical guardrails so Rosh Chodesh remains anchored to the true lunar cycle."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 8b:17",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_8b:17",
+       "text": "Confirms that the “shtei halechem” and “lechem hapanim” do “not” override Shabbos or Yom Tov for baking (“b'ein lo” — since their baking does not push off “melachah”), creating the exact 2–3 and 9–11 day windows."
       }
      ]
     },
@@ -10959,6 +11189,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 9b:12",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.9b.12",
        "text": "Rabbeinu Gershom gives the month-by-month breakdown: since Adar I is full and Adar II is deficient (matching Av, which is full), Nisan must be made deficient to balance Adar I, keeping the total year shift fixed at five days."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 9b:9–10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.9b.9",
+       "text": "Rabbeinu Gershom adds that “Acherim”'s five-day shift in a leap year reflects the view that the intercalary leap month adds 29 days (4 weeks + 1 day), turning 4 into 5."
       }
      ]
     },
@@ -11295,6 +11531,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 9b:18",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.9b.18",
        "text": "Rabbeinu Gershom concludes that Rebbi's reaction proves he held like Rav Huna: nine deficient months should never align with the visible moon unless offset by a preceding leap month."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 9b:16",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.9b.16",
+       "text": "Rabbeinu Gershom lays out the arithmetic: six full and six deficient equals 354; adding two full months gives 356 (eight full, four deficient), and making two extra months deficient gives 352 (four full, eight deficient) — proving Shmuel permits both extremes."
       }
      ]
     },
@@ -12032,6 +12274,17 @@
        "text": "Frames the Gemara's sharp question: Shabbos has a distinct Musaf offering (two lambs) beyond the weekday Tamid, so it should qualify for full Hallel under the first rule — forcing the Gemara to introduce the requirement that the day be called a 'mo'ed' (Leviticus 23:4)."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Ben Ish Chai — Ben Yehoyada",
+       "ref": "Ben Yehoyada on Arakhin 10b:2",
+       "url": "https://www.sefaria.org/Ben_Yehoyada_on_Arakhin.10b.2",
+       "text": "Cites the Batei Kehunah's question: didn't the prophets already institute Hallel for deliverance from every crisis? The Ben Yehoyada notes that the Gemara raises Chanukah to probe how Chazal elevated a rabbinic holiday to the liturgical level of a biblical Yom Tov."
+      }
+     ]
     }
    ]
   },
@@ -12227,6 +12480,12 @@
        "ref": "Ben Yehoyada on Arakhin 10b:2",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Arakhin.10b.2",
        "text": "Cites the Batei Kehunah's question: didn't the prophets already institute Hallel for deliverance from every crisis? The Ben Yehoyada notes that the Gemara raises Chanukah to probe how Chazal elevated a rabbinic holiday to the liturgical level of a biblical Yom Tov."
+      },
+      {
+       "author": "Ben Ish Chai — Ben Yehoyada",
+       "ref": "Ben Yehoyada on Arakhin 10b:6",
+       "url": "https://www.sefaria.org/Ben_Yehoyada_on_Arakhin.10b.6",
+       "text": "Raises a sharp question: 'What practical difference (nafkah minah) does this dispute make? What happened, happened!' He offers an ingenious halachic application: if someone writes a will bequeathing 'two gold garments' ('shenayim zahav'), does the heir receive garments worth two gold coins each (4 total) or two garments worth one gold coin together?"
       }
      ]
     },
@@ -12479,6 +12738,12 @@
        "ref": "Rashi on Arakhin 10b:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.10b.12.1",
        "text": "Rashi explains 'mefatemes es habesamim': the copper mortar had such a pure, resonant ring that its very sound infused extra fragrance into the ketores spices — citing Kerisos 6b, where the grinder chanted 'heitev hadek, hadek heitev' because sound is beneficial to the incense!"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafot on Arakhin 10b:12:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.10b.12.1",
+       "text": "Tosafos corrects the reading 'v'aleihem amar David' ('and concerning them David said'): those verses appear in I Melachim 7:45 and II Divrei HaYamim 4:16, NOT in Tehillim! Therefore, the correct text should read 'v'aleihem amar kera' ('Scripture says')."
       }
      ]
     },
@@ -12914,6 +13179,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 11a:4",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_11a:4",
        "text": "Notes that Rabbi Yosei’s middle position (yuchasin — Israelites of pure genealogical standing) cannot fit a binary halachic definition of vocal vs. instrumental obligation, forcing the Gemara to uncover a deeper principle."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 11a:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_11a:3",
+       "text": "Maps the initial hypothesis onto the Mishnah’s dispute: Rabbi Meir held the instrumentalists were slaves of kohanim because ikar shirah ba-peh (song is fundamentally vocal), so instruments merely sweeten the sound (l’vasumei kala). Rabbi Chanina ben Antigonus held they were Leviim because he initially assumed ikar shirah b’chli."
       }
      ]
     },
@@ -15227,6 +15498,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 12a:14",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_12a.14",
        "text": "Clarifies that counting from year 8 (of Yehoyachin's exile) to year 19 (Zedekiah's exile) produces 11 years, plus 14 = 25."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 12a:13",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_12a.13",
+       "text": "Maps the exact arithmetic gap between the two exiles and Ezekiel's prophetic date."
       }
      ]
     }
@@ -15464,6 +15741,18 @@
        "ref": "Rabbeinu Chananel on Avodah Zarah 9b:3",
        "url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Avodah_Zarah_9b.3",
        "text": "Integrates the 17-Jubilee First Temple count into the chronological system used to verify the Talmudic era of documents (“minyan shtaros”)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 12b:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_12b.5",
+       "text": "Computes the 17-year shift under Rabbi Yehudah: adding 17 extra years (one per Jubilee) to the 36 remainder yields 53 years, which mod 7 leaves 4 — meaning the destruction would fall in Year 3 of the Shemittah cycle (before counting the 14th year), contradicting 'motza'ei shevi'is'!"
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 12b:5:3",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin_12b.5.3",
+       "text": "Highlights the structural elegance of the Talmud's proof: Rabbi Yehudah saves the Second Temple only by breaking the First Temple!"
       }
      ]
     },
@@ -15780,6 +16069,12 @@
        "ref": "Chiddushei Ramban on Avodah Zarah 9b:1",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Avodah_Zarah_9b.1",
        "text": "Integrates Rav Ashi's 6-year exclusion into the definitive Rishonic reconciliation of the Second Temple's Shemittah calendar."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 13a:2",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_13a.2",
+       "text": "Cross-references Rosh Hashanah 3b:9, where these exact verses from Ezra establish the regnal calendar of the Persian monarchs (“Daryavesh”)."
       }
      ]
     },
@@ -17117,6 +17412,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 13b:20",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.13b.20",
        "text": "Summarizes the parallel legal principle uniting all four items listed in the Mishnah."
+      },
+      {
+       "author": "Tosafot",
+       "ref": "Tosafot on Arakhin 13b:17:2",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.13b.17.2",
+       "text": "Notes that Rabbi Eliezer could have cited another distinction as well: if an outsider redeems a consecrated sadeh achuzah, it is divided among the kohanim at Yovel, whereas a sadeh miknah returns to its original ancestral owner at Yovel."
       }
      ]
     },
@@ -18608,6 +18909,12 @@
        "ref": "Rashi on Arakhin 14b:7:1–3",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.14b.7.1",
        "text": "Rashi explains why unredeemed rocky land still passes permanently to the Kohanim at Yovel: Leviticus 27:20–21 speaks broadly of 'ha'sadeh' ('the field') without restricting it to arable soil, thereby encompassing any ancestral terrain."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 14b:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.14b.7",
+       "text": "Rabbeinu Gershom highlights the clean inversion between rocky land and trees: rocky land is a “field” without “crops”, whereas trees yield “crops” without being a “field”."
       }
      ]
     },
@@ -20303,6 +20610,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 15a:9",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.15a.9",
        "text": "Rabbeinu Gershom notes the precise arithmetic linking Exodus 14:7 (600) and Judges 4:13 (900)."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 15a:17:2",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.15a.17.2",
+       "text": "The sea respectfully asks, 'Can a servant press a legal claim against his Master?' God appoints Nachal Kishon (the Kishon Brook) as His guarantor, fulfilling the pledge generations later when the brook swept away Sisera's 900 chariots (Judges 5:21)."
       }
      ]
     },
@@ -20789,6 +21102,12 @@
        "ref": "Ben Yehoyada on Arakhin 15b:4",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Arakhin_15b:4",
        "text": "The Ben Yehoyada notes that declaring “mi adon lanu” (\"who is master over us?\") strips the speaker of the yoke of “Malchus Shamayim”, turning the mouth—meant to proclaim Hashem's unity—into an instrument of rebellion."
+      },
+      {
+       "author": "Ben Yehoyada",
+       "ref": "Ben Yehoyada on Arakhin 15b:6",
+       "url": "https://www.sefaria.org/Ben_Yehoyada_on_Arakhin_15b:6",
+       "text": "The Ben Yehoyada links stoning (“sekilah”) to the idolatry comparison: just as idolatry incurs “sekilah”, so does the tongue that casts stones of character assassination against a fellow Jew."
       }
      ]
     },
@@ -21374,6 +21693,12 @@
        "ref": "Ben Yehoyada on Arakhin 15b:8",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Arakhin_15b:8",
        "text": "The Ben Yehoyada emphasizes that “marpe lashon” (\"healing of the tongue\") is preventive and restorative simultaneously: Torah transforms the tongue from a weapon into an “etz chaim”."
+      },
+      {
+       "author": "Maharsha (Chidushei Agadot)",
+       "ref": "Chidushei Agadot on Arakhin 15b:16",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Arakhin_15b:16",
+       "text": "Maharsha notes that even praising someone's hospitality or kitchen fire can ignite jealousy, envy, or resentment—illustrating how razor-thin the boundary is between neutral chatter and “avak lashon hara”."
       }
      ]
     },
@@ -22375,6 +22700,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 16a:5",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_16a:5",
        "text": "Rabbeinu Gershom explains the poignant alternate report (“ika d'amri”): when Rav Dimi fell ill, his brother Rav Safra visited him. Rav Dimi asked for reward, saying he had fulfilled everything the Rabbis taught. Rav Safra asked: \"Have you also fulfilled “not” recounting your fellow's praise excessively?\" Rav Dimi admitted he had never heard that teaching—and resolved to keep it henceforth if he recovered."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 16a:4",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_16a:4",
+       "text": "Rabbeinu Gershom notes how easily enthusiastic praise slips into \"yes, he's wonderful, “but”...\"—rendering the net effect far worse than staying silent."
       }
      ]
     },
@@ -22386,6 +22717,12 @@
        "ref": "Ben Yehoyada on Arakhin 16a:2",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Arakhin_16a:2",
        "text": "The Ben Yehoyada notes Rav Dimi's extraordinary humility and intellectual honesty: even on his sickbed, when challenged with a subtle ethical “chumra” he had never heard before, he immediately accepted it rather than defending himself."
+      },
+      {
+       "author": "Maharsha (Chidushei Agadot)",
+       "ref": "Chidushei Agadot on Arakhin 16a:4",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Arakhin_16a:4",
+       "text": "Maharsha highlights the common thread unifying all seven sins: every single one is rooted in “antisocial self-centeredness”—putting one's own ego, wealth, or desire above the welfare of one's neighbor."
       }
      ]
     },
@@ -22820,6 +23157,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 16a:7",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_16a:7",
        "text": "Rabbeinu Gershom lays out the contradiction: if the priestly garments already atone for bloodshed, forbidden relations, arrogance, and “lashon hara”, why would “tzaraas” still afflict the nation for those same sins?"
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 16a:13",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_16a:13",
+       "text": "Rabbeinu Gershom observes how the Gemara refuses to leave two overlapping rituals unharmonized—in Temple “halachah” and “aggadah”, nothing is redundant."
       }
      ]
     },
@@ -22998,6 +23341,12 @@
        "ref": "Tosafot on Arakhin 16a:17:1",
        "url": "https://www.sefaria.org/Tosafot_on_Arakhin_16a:17:1",
        "text": "Tosafos clarifies how the same principle resolves the parallel tension for the other sins listed alongside “lashon hara”—partial or unsuccessful wrongdoing is bridged by the “bigdei kehunah”, whereas realized harm triggers “tzaraas”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 16a:17",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_16a.17",
+       "text": "Completing the reconciliation begun on 16a, Rabbeinu Gershom distinguishes secret slander (“b'tzin'a”) from public slander (“b'farhesya”): the audible bells of the Kohen Gadol's robe correspond to open, broadcast “lashon hara”."
       }
      ]
     },
@@ -23410,6 +23759,12 @@
        "ref": "Chidushei Agadot on Arakhin 16b:1",
        "url": "https://www.sefaria.org/Chidushei_Agadot_on_Arakhin_16b.1",
        "text": "The Maharsha sharpens Rabbi Shmuel bar Nadav's question: other ritually impure individuals such as a “zav” or one impure through a corpse (“tamei meis”) are not expelled outside all three camps — only the “metzora” is sent beyond all three, matching the severity of his socially divisive speech."
+      },
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Agadot on Arakhin 16b:2",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Arakhin_16b.2",
+       "text": "Unlike the “zav” and “zavah”, the “metzora” brings two birds in addition to his lambs: the slaughtered bird symbolizes terminating the chatter of “lashon hara”, while the living bird set free symbolizes redirecting one's speech toward Torah chatter (“pitput shel Torah”), echoing “maves v'chayim b'yad lashon” (Proverbs 18:21)."
       }
      ]
     },
@@ -24748,6 +25103,17 @@
        "text": "If the leader is strict and irritable (“kapdan”), so is the community; if humble and gentle (“anav”), so are they all."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Steinsaltz",
+       "ref": "Steinsaltz on Arakhin 17a:7",
+       "url": "https://www.sefaria.org/Steinsaltz_on_Arakhin_17a.7",
+       "text": "Marks the close of Perek 3 (“Yesh B'Arachin”), which progressed seamlessly from “arachin” laws to the power of speech (“lashon hara”), “tochachah”, humility, “yissurim”, and leadership."
+      }
+     ]
     }
    ]
   },
@@ -25128,6 +25494,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 17a:15",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_17a.15",
        "text": "Restates Rabbi Yitzchak's restriction (“k'shehayah madiro nani ani”) and the immediate “derashah” objection from “hu”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 17a:17",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_17a.17",
+       "text": "Explains Rav Adda bar Ahavah's superfluous-phrase derivation: since the Torah already said “v'im dal hu” ('if he is poor'), the extra phrase “v'ein yado maseges” ('and his hand cannot afford') comes to include a poor donor (“l'rabos es hanoder”)."
       }
      ]
     },
@@ -25977,6 +26349,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 17b:14",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_17b.14",
        "text": "Clarifies why “tzipporim” are called the cause (“gorem”) of purification even though they are performed seven days before the Temple sacrifices."
+      },
+      {
+       "author": "Tosafos (Arakhin 17b)",
+       "ref": "Tosafot on Arakhin 17b:14",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.17b.14.1",
+       "text": "Tosafos connects our Gemara's citation of Rabbi Yishmael ben Rabbi Yehudah ben Berokah to the broader discussion of the metzora's offerings, noting that the olah completes the metzora's purification just like his chatas and asham."
       }
      ]
     },
@@ -26619,6 +26997,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 18a:11",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_18a.11",
        "text": "Clarifies the conceptual metaphor of “margalis l'kalim”: valuation is anchored strictly in its immediate local context and time (“b'mkomah u'b'shatah”)."
+      },
+      {
+       "author": "Rashi (Cross-Ref)",
+       "ref": "Rashi on Arakhin 18a:11:1",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.18a.11.1",
+       "text": "Later in the tractate on 18a, Rashi invokes this very separation between “damim” and “arachin” when evaluating extreme physical conditions."
       }
      ]
     },
@@ -29680,6 +30064,12 @@
        "ref": "Mishneh Torah, Appraisals and Devoted Property 1:21",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Appraisals_and_Devoted_Property_1.21",
        "text": "Codifies that if one pledges his “erech” and dies after standing before “beis din”, his heirs must pay the fixed valuation from his estate."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 20a:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_20a.7",
+       "text": "Anticipates the Gemara's answer: “arachin” is unique because it is a “milveh ha-kesuvah ba-Torah”—once he says 'My “erech” is upon me,' the exact sum is already written in the Torah."
       }
      ]
     },
@@ -30184,6 +30574,18 @@
        "ref": "Rashi on Arakhin 20a:17:2",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin_20a.17.2",
        "text": "Clarifies that Rav's ruling ('he gives its monetary value') aligns with Rabbi Meir (5a), who holds that people do not speak in vain when invoking “arachin”."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 20a",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.20a.17.1",
+       "text": "Revisits “ein adam motzi devarav le-vatalah” later in the maseches to show its consistent role in interpreting “nedarim” and “arachin” declarations."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 20a:17",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_20a.17",
+       "text": "Summarizes Rava's dual synthesis: they hold like Rabbi Meir when one vows in the normal manner (a whole vessel), and like Rabbi Shimon to exempt half a vessel because it is not the standard way of donating."
       }
      ]
     },
@@ -30219,6 +30621,12 @@
        "ref": "Tosafot on Gittin 39a:1:1",
        "url": "https://www.sefaria.org/Tosafot_on_Gittin_39a.1.1",
        "text": "Compares the case of pledging the “erech” of a vessel to other instances where one uses an inapplicable legal term that is reinterpreted for value."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 20a:18",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_20a.18",
+       "text": "Clarifies that it is the “ma'arich” (vower) who stood before “beis din” prior to his death."
       }
      ]
     },
@@ -30964,6 +31372,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Arakhin 20b:2",
+       "url": "https://www.sefaria.org/Rashash_on_Arakhin_20b.2",
+       "text": "Corrects the text of the Baraisa's “seifa” in line with Tosafos and the “Tosefta”."
+      }
+     ]
+    },
+    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -31692,6 +32111,12 @@
        "ref": "Milchemet Hashem on Bava Kamma 18a:1",
        "url": "https://www.sefaria.org/Milchemet_Hashem_on_Bava_Kamma.18a.1",
        "text": "The Ramban cites this principle when evaluating general Mishnaic rules that admit specific situational exceptions, illustrating how Amoraim qualify categorical rules by underlying rationale (ta'ama)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 21a:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.21a.7",
+       "text": "Rabbeinu Gershom notes that the gizbar (Temple treasurer) seizes collateral from those who owe arachin vows because they do not come for personal atonement and would be lax in paying; by contrast, sinners eagerly bring chatas and asham offerings on their own to secure kapparah."
       }
      ]
     },
@@ -32055,6 +32480,17 @@
    "gemara_url": "https://www.sefaria.org/Arakhin.21b.2",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 21b:2",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.21b.2",
+       "text": "Rabbeinu Gershom explains the psychological logic of Shmuel's answer: once the owner consented at hafrashah, it is presumed that he remains amenable at the time of sacrifice without requiring fresh consent."
+      }
+     ]
+    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -35327,6 +35763,12 @@
        "ref": "Tosafot on Arakhin 24b:2",
        "url": "https://www.sefaria.org/Tosafot_on_Arakhin.24b.2",
        "text": "Notes that Rav's hermeneutic rule—that 'mishnat' includes the named year—sets up a classic dispute with Shmuel over whether the Hebrew preposition mem signals inclusion of its boundary or exclusion of it."
+      },
+      {
+       "author": "Tosafot (Parallel)",
+       "ref": "Tosafot on Arakhin 24b:2:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin_24b.2.1",
+       "text": "References Rebbi's “ad v'ad b'chlal” stance in reconciling another “arachin” boundary dispute later in the tractate."
       }
      ]
     },
@@ -39500,6 +39942,12 @@
        "ref": "Rashi on Arakhin 30a:7:1-2",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.30a.7.1",
        "text": "Rashi explains the Mishnah: if an owner sold his “sadeh achuzah” to Buyer 1 for 100 (“maneh”) and Buyer 1 resold it to Buyer 2 for 200 (“masayim”), when the original owner redeems the field he calculates solely from 100 (Buyer 1's price). Vayikra 25:27 specifies “'la'ish asher machar lo'” ('to the man to whom he sold it')—the original buyer."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 30a:7:2",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.30a.7.2",
+       "text": "The Gemara cites the Baraisa giving the Tannaitic derivation of the Mishnah's first rule (100→200): Rebbi (Rabbi Yehuda HaNasi) reads “'la'ish asher machar lo'” ('to the man to whom he sold it') as pointing directly to the first buyer's purchase price of 100."
       }
      ]
     }
@@ -40729,6 +41177,12 @@
        "ref": "Rashi on Arakhin 31a:3",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.31a.3",
        "text": "If the seller dies within the year, his son inherits the right of “geulah”; once the year ends, the house is permanently forfeited (“nechlat”). Counting strictly from the original sale (“el'a mi'sha'ah she'machar”) means that if Reuven sold to Shimon in Nisan and Shimon resold to Levi in Iyar, permanent forfeiture takes effect the following Nisan—anchored to “ad melos lo shanah” ('his' year, i.e., the original owner's)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 31a:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.31a.3",
+       "text": "Explains that even if the buyer held the house for six or eight months and deducts nothing from the redemption price, it is “k'min ribis” only in appearance. It is not actual “ribis” because the Torah granted the buyer full ownership and enjoyment during the interim."
       }
      ]
     }
@@ -41268,6 +41722,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 31b:11",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.31b.11",
        "text": "Identifies the “gezeirah shavah” of “shanah-shanah”: “shanah temimah” in “batei arei chomah” (Vayikra 25:30) and “ben shanah” in lambs (Shemos 12:5) teach that both expand in a leap year."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 31b:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.31b.10",
+       "text": "Adds two other practical applications of a lamb's first year: knowing when it transitions from “keves” to “ayil” (ram) for sacrificial laws, and grouping for “ma'aser behemah”."
       }
      ]
     }
@@ -41563,6 +42023,12 @@
        "ref": "Tosafot on Arakhin 32a:1",
        "url": "https://www.sefaria.org/Tosafot_on_Arakhin.32a.1",
        "text": "Questions why Rava needs a proof from Hillel's “takkanah” that giving against someone's will (“nesinah be'al korcho”) is invalid—is that not obvious for an ordinary gift? Tosafos distinguishes between a voluntary gift (which everyone agrees cannot be forced) and a gift required to fulfill a condition or obligation, such as a conditional “get” ('on condition you give me 200 zuz') or redeeming “batei arei chomah”. Unlike repaying a debt or returning a deposit (which can be forced in settled areas, per Bava Kamma 118a), Rava infers from Hillel that even a conditional giving requires recipient consent."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 32a:1",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.32a.1",
+       "text": "Notes that Rav Pappa's distinction shifts the focus of Hillel's “takkanah” from coercion to absence: when the recipient stands right there, tendering the money may already constitute a valid “nesinah” by Torah law even if he refuses to take it."
       }
      ]
     },
@@ -41604,6 +42070,12 @@
        "ref": "Tosafot on Arakhin 32a:1",
        "url": "https://www.sefaria.org/Tosafot_on_Arakhin.32a.1",
        "text": "Points out the underlying tension with “zachin le'adam shelo be'fanav” (one may acquire a benefit on behalf of a person in his absence): Rava maintains that if forced giving “be'fanav” were valid, Hillel would not have needed to institute depositing coins in the Temple chamber, since one could simply transfer them via a third party. Rav Pappa rejects applying “zachin” to a forced transfer."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 32a:2",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.32a.2",
+       "text": "Summarizes Rav Pappa's (or Rav Shimi bar Ashi's) conclusion: in general, whether in the recipient's presence or absent, giving with consent is valid (“mi'da'ato in”), while giving against his will is not (“be'al korcho lo”)."
       }
      ]
     },
@@ -42561,6 +43033,12 @@
        "ref": "Arakhin 33a, s.v. Yirmiyahu",
        "url": "https://www.sefaria.org/Tosafot_on_Arakhin.33a.5",
        "text": "Tosafos reconciles this with “Megillah” 14b, explaining that a representative remnant of each of the Ten Tribes returned (“d'ein kol yoshveiha aleha” requires all twelve tribes to be present, even if not every individual returned)."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafot on Arakhin 33a:5:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin_33a.5.1",
+       "text": "Harmonizes this statement with Arakhin 32b–33a, showing that the “full biblical Yovel” ceased with the Ten Tribes, while the sages kept counting Jubilees to preserve the Shemittah cycle."
       }
      ]
     }
@@ -43735,6 +44213,66 @@
        "ref": "Minchas Chinuch, Mitzvah 357",
        "url": "https://www.sefaria.org/Minchat_Chinukh.357",
        "text": "Minchas Chinuch stresses that the permanent transfer to the Kohanim makes pre-“yovel” “geulah” an urgent preservation of tribal inheritance (“nachalas avos”)."
+      }
+     ]
+    }
+   ]
+  },
+  "6a:12": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6a:12",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6a.12",
+       "text": "Rashi sharpens the Gemara's inference: inscribing God's Name on the beam serves as concrete evidence (“mochachas milsa”) that the donor's heart was directed toward Heaven (“hekdesh”), which would imply no such suspicion exists for an uninscribed object like Rav's pile of “terumah”."
+      }
+     ]
+    }
+   ]
+  },
+  "6a:13": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6a:13",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6a.13",
+       "text": "Rashi presents two interpretations of “shem shelo bimkomo eino kadosh”: (1) “Primary reading”: only the immediate spot bearing the Name is sanctified and requires “genizah”, while the rest of the beam remains usable; (2) “Alternate reading”: a Name written on beams or vessels rather than a parchment scroll with a verse lacks full “kedushah” entirely. Rashi endorses the first as authoritative."
+      }
+     ]
+    }
+   ]
+  },
+  "6b:4": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Arakhin 6b:4–5",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6b.4",
+       "text": "Rashi distinguishes between a “menorah” (candelabrum) and a “ner” (a hanging silver or gold oil lamp, “croisuel” in Old French). Both are sacred synagogue furnishings donated for public worship."
+      }
+     ]
+    }
+   ]
+  },
+  "6b:15": {
+   "sections": [
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashi on Arakhin 6b:15",
+       "ref": "Rashi on Arakhin 6b:15",
+       "url": "https://www.sefaria.org/Rashi_on_Arakhin.6b.15",
+       "text": "Already anticipates the Gemara's question right in the Mishnah commentary: the Tanna Kamma only said “lo nidar” (cannot be the object of a vow), never “lo noder” (cannot make a vow)!"
       }
      ]
     }

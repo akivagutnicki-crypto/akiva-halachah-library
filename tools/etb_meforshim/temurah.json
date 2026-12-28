@@ -971,6 +971,17 @@
        "text": "Compares the parallel sugya in Shevuos 21a, analyzing why Rabbi Avahu rejects both future-tense permutations before pivoting to past-tense oaths as the true subject of the extra 'lashav.'"
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Temurah 3b:4",
+       "url": "https://www.sefaria.org/Rashash_on_Temurah.3b.4",
+       "text": "Points out a textual nuance in Rashi's comment on 'mai shna': Rashi seems to mention excluding 'I will eat' from a korban, whereas the Gemara's explicit intent is excluding it from malkos (as confirmed in the parallel sugya in Shevuos). Notes this requires further study (tzarich iyun)."
+      }
+     ]
     }
    ]
   },
@@ -1144,6 +1155,17 @@
    "gemara_url": "https://www.sefaria.org/Temurah.3b.11",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 3b:11",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.3b.11",
+       "text": "Concurs that future-tense context naturally excludes future-tense omission, preserving Rabbi Avahu's ruling that past-tense false oaths incur malkos."
+      }
+     ]
+    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -3848,6 +3870,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Temurah 7a:10 (D\"H Kesuvin b'Parashah)",
+       "url": "https://www.sefaria.org/Rashi_on_Temurah.7a.10",
+       "text": "Rashi points out that Rabbi Chiyya bar Yosef refutes Reish Lakish directly from Leviticus 22:23: because the Torah itself includes saru'a and kalut inside the passage forbidding blemished offerings, it is undeniable that the prohibition encompasses animals blemished from birth."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -3871,6 +3904,17 @@
    "gemara_url": "https://www.sefaria.org/Temurah.7a.11",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Temurah 7a:11 (D\"H Shema Lo Shaninu)",
+       "url": "https://www.sefaria.org/Rashi_on_Temurah.7a.11",
+       "text": "Rashi explains Reish Lakish's clever deflection: perhaps the prohibition involving saru'a and kalut applies only to temurah (substitution). As taught in the Mishnah on 16b, temurah is more stringent than initial consecration (zevach) because the sanctity of temurah actually takes hold physically (kedushas haguf) even upon a permanently blemished animal!"
+      }
+     ]
+    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -3897,6 +3941,12 @@
        "ref": "Rabbeinu Gershom on Temurah 7a:12",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.7a.12",
        "text": "Rabbeinu Gershom clarifies Reish Lakish's reasoning: only in temurah does a congenital blemish actually become a consecrated sacrifice in a meaningful legal sense, which would justify imposing lashes."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Temurah 7a:12 (D\"H Nimnu v'Gamru)",
+       "url": "https://www.sefaria.org/Rashi_on_Temurah.7a.12",
+       "text": "Rashi explains Rabbi Yochanan's rebuttal: Rabbi Yannai reported that the Sages assembled in a chavurah (formal council), took a count, and concluded that one who consecrates a baal mum for the altar violates exactly five prohibitions (bal takdish, bal tishchat, bal tizrok, bal taktiru kulo, bal taktiru miktzaso)."
       }
      ]
     },
@@ -4007,6 +4057,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Temurah 7a:16 (D\"H Ba'al Mum Ika b'Mino)",
+       "url": "https://www.sefaria.org/Rashi_on_Temurah.7a.16",
+       "text": "Rashi clarifies that because cattle, sheep, and goats have unblemished counterparts fit for the altar, designating a blemished member of that species constitutes a stark insult ('bazya milsa') and triggers lashes."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -4106,6 +4167,17 @@
    "gemara_url": "https://www.sefaria.org/Temurah.7b.2",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Temurah 7b:2-4 (D\"H Ein Li Ela Nedavah / Neder Minayin)",
+       "url": "https://www.sefaria.org/Rashi_on_Temurah.7b.2",
+       "text": "Rashi explains the baraita's expansion: from 'nedavah' alone we would permit only a freewill gift ('harei zu'—I designate this animal). By adding 'ul'neder' ('and for a vow'), Scripture permits even a vow obligation ('harei alai') to be fulfilled with a blemished animal dedicated to bedek habayis."
+      }
+     ]
+    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -6066,6 +6138,12 @@
        "ref": "Mishneh Torah, Hilchos Arachin vaCharamin 7:5",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Appraisals_and_Devoted_Property.7.5",
        "text": "Rambam codifies this rule directly: one adds a fifth only when redeeming a primary consecration (“hekdesh rishon”), not a secondary consecration (“hekdesh sheni”) acquired by linking or transferring sanctity."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Temurah 9b:7 (s.v. Amar Abaye HaDein Ka'Mibaya)",
+       "url": "https://www.sefaria.org/Rashi_on_Temurah.9b.11",
+       "text": "Rashi explains Abaye's parallel objection in the “lishna acharina”: 'Which of the two is he really asking about?' If the essence of the question is a new sanctity on the same body, he should drop the blemishing/redemption clause; if it is a new body with the same sanctity, he should drop the atonement clause."
       }
      ]
     },
@@ -12916,6 +12994,12 @@
        "ref": "Rashi on Temurah 17a:12",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.17a.13",
        "text": "Rav Pappa proposes that R' Elazar models all five anomalies on “beheimah temeiah” (a non-kosher domesticated animal): just as a “beheimah temeiah” is neither offered on the “mizbe'ach” nor able to receive “kedushas haguf”, so too these five animals neither go up on the altar nor receive “kedushas haguf”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 17a:12",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17a.12",
+       "text": "Rabbeinu Gershom defines “sarua” as having one thigh elongated (“shenishtarvevah yereicho”) and “kalut” as having uncloven hooves like a donkey (“parsosav kelutos k'shel chamor”), both lacking any “chisaron” yet capable of receiving “kedushas haguf” via “temurah”."
       }
      ]
     },
@@ -13536,6 +13620,12 @@
        "ref": "Rabbeinu Gershom on Temurah 17b:10",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17b.10",
        "text": "Rabbeinu Gershom paraphrases Abaye's hermeneutical rule: from the exact place where the unblemished case is included, its blemished counterpart is naturally included by the adjacent “im”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 17b:9",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17b.9",
+       "text": "Rabbeinu Gershom clarifies the parallel between Shmuel's case and R' Elazar's “mafrish nekeivah l'olah”: in both cases, an unblemished offspring derives sacrificial eligibility from a mother that cannot itself ascend the “mizbe'ach”."
       }
      ]
     },
@@ -13577,6 +13667,12 @@
        "ref": "Rabbeinu Gershom on Temurah 17b",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17b",
        "text": "Abaye's final answer establishes that even in “drash”, the Torah's grammatical gender (“zachar/nekeivah”) preserves a natural correspondence with the halachic nouns it encodes."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 17b:10",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.17b.10",
+       "text": "Rabbeinu Gershom paraphrases Abaye's hermeneutical rule: from the exact place where the unblemished case is included, its blemished counterpart is naturally included by the adjacent “im”."
       }
      ]
     },
@@ -16142,6 +16238,12 @@
        "ref": "Rabbeinu Gershom on Temurah 20b",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.20b",
        "text": "Rabbeinu Gershom notes that in the case of temuras asham, the visual and halachic distinction is clearer—since a temurah itself is never sacrificed as an asham—making R' Eliezer's stringency there a major novelty."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Temurah 20b:11",
+       "url": "https://www.sefaria.org/Rashi_on_Temurah.20b.10.2",
+       "text": "Completing the utzricha, the Gemara explains that had the Mishnah taught only temuras asham, one might think the Sages permit grazing only there (where no pre-atonement confusion arises), yet concede to R' Eliezer that an actual asham after atonement must die as a decree. Thus both cases are indispensable."
       }
      ]
     }
@@ -16974,6 +17076,12 @@
        "ref": "Rabbeinu Gershom on Temurah 21b",
        "url": "https://www.sefaria.org/Temurah.21b.7",
        "text": "Rabbeinu Gershom clarifies that the Shiloh-Jerusalem comparison in “Megillah” 9b is the exact reason a student of the law might assume the softer visual boundary carried over to Jerusalem until taught otherwise by the “hekesh”."
+      },
+      {
+       "author": "Rashi",
+       "ref": "Rashi on Temurah 21b:7:2 (cont.)",
+       "url": "https://www.sefaria.org/Rashi_on_Temurah.21b.7.2",
+       "text": "Rashi connects the clause 'likewise “kodshei kodashim” within the hangings (“kela'im”)' to the symmetry between Shiloh and Jerusalem: in both locations the most sacred offerings (“kodshei kodashim”) required the inner courtyard perimeter, while only “kodashim kalim” and “ma'aser sheni” relaxed in Shiloh to “bechol haro'eh”."
       }
      ]
     },
@@ -20530,6 +20638,12 @@
        "ref": "Rashi on Temurah 25b:6",
        "url": "https://www.sefaria.org/Rashi_on_Temurah.25b.6",
        "text": "Rashi clarifies Rabbi Yochanan's deflection: “gezeiras ha'kasuv hu gabei shifchah”—because Rabbi Yose HaGelili explicitly cites Exodus 21:4, his ruling is a special scriptural decree unique to a Canaanite maidservant. Conceptually, all Tannaim may agree that “im shiyero meshuyar”."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Temurah 25b:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Temurah.25b.6",
+       "text": "Rabbeinu Gershom maps the two Tannaic camps onto the exact conceptual divide over whether a fetus can be consecrated or reserved independently."
       }
      ]
     }
