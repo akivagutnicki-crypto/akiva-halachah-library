@@ -463,3 +463,49 @@ async function shlFeatured() {
 }
 new MutationObserver(() => { shlButton(); shlFeatured(); }).observe(document.getElementById('view') || document.body, { childList: true, subtree: false });
 window.addEventListener('hashchange', () => setTimeout(() => { shlButton(); shlFeatured(); }, 50));
+
+/* ---- Reader view for Kollel Iyun Hadaf (dafyomi.co.il) pages: fetched live through the library's relay and shown in the
+   reader's own fonts and colors, scrolled to the entry the link names, with credit and the original one tap away ---- */
+const DY_RELAY = 'https://akiva-publishing-kisvei-rav-tzadok.akivagutnicki.workers.dev/dafyomi-page?p=';
+const DY_KEEP = new Set(['P', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'OL', 'UL', 'LI', 'TABLE', 'TBODY', 'TR', 'TD', 'TH', 'H1', 'H2', 'H3', 'H4', 'H5', 'BLOCKQUOTE', 'SPAN', 'DIV', 'A', 'SUP', 'SUB', 'DL', 'DT', 'DD']);
+function dyClean(src, base) {
+  const out = document.createDocumentFragment();
+  const walk = (n, into) => {
+    for (const c of [...n.childNodes]) {
+      if (c.nodeType === 3) { into.appendChild(document.createTextNode(c.nodeValue)); continue; }
+      if (c.nodeType !== 1) continue;
+      const tag = c.tagName.toUpperCase();
+      if (['SCRIPT', 'STYLE', 'IMG', 'IFRAME', 'OBJECT', 'EMBED', 'FORM', 'INPUT', 'BUTTON', 'NOSCRIPT', 'HEAD', 'TITLE', 'META', 'LINK', 'SVG'].includes(tag)) continue;
+      const t = DY_KEEP.has(tag) ? tag : tag === 'FONT' ? 'SPAN' : tag === 'CENTER' ? 'DIV' : null;
+      if (!t) { walk(c, into); continue; }
+      const el = document.createElement(t);
+      const nm = c.getAttribute('name') || c.getAttribute('id'); if (nm) el.id = 'dy-' + nm;
+      if (c.getAttribute('dir')) el.setAttribute('dir', c.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr');
+      if (t === 'A') { const h = c.getAttribute('href'); if (h && !/^\s*javascript:/i.test(h)) { try { const u = new URL(h, base); if (/^https?:$/.test(u.protocol)) { el.href = u.href; el.target = '_blank'; el.rel = 'noopener'; } } catch {} } }
+      if (/[\u05d0-\u05ea]/.test(c.textContent) && !/[A-Za-z]{3}/.test(c.textContent)) el.setAttribute('dir', 'rtl'), el.className = 'dy-he';
+      walk(c, el); into.appendChild(el);
+    }
+  };
+  walk(src, out); return out;
+}
+async function dyReader(url, title) {
+  const u = new URL(url), m = $('#webModal'), card = m.querySelector('.web-card');
+  let box = document.getElementById('dyReader'); if (!box) { box = document.createElement('div'); box.id = 'dyReader'; box.className = 'dy-reader'; card.appendChild(box); }
+  $('#webTitle').textContent = title || 'Dafyomi Background (Kollel Iyun Hadaf)'; $('#webOut').href = url;
+  $('#webFrame').hidden = true; $('#webFrame').src = 'about:blank'; box.hidden = false; box.innerHTML = '<p class="loading">Opening the page…</p>'; m.hidden = false;
+  try {
+    const r = await fetch(DY_RELAY + encodeURIComponent(u.pathname)); if (!r.ok) throw Error(r.status);
+    const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+    box.innerHTML = ''; box.appendChild(dyClean(doc.body, 'https://www.dafyomi.co.il' + u.pathname));
+    box.insertAdjacentHTML('beforeend', `<p class="dy-credit">From the Kollel Iyun Hadaf of Har Nof (dafyomi.co.il), shown here in reader view. <a href="${esc(url)}" target="_blank" rel="noopener">Open the original page ↗</a></p>`);
+    box.querySelectorAll('[style]').forEach(x => x.removeAttribute('style'));
+    const id = u.hash ? decodeURIComponent(u.hash.slice(1)) : '';
+    const t = id && (box.querySelector('#' + CSS.escape('dy-' + id)));
+    if (t) { const blk = t.closest('p,li,tr,div,dd') || t; blk.classList.add('dy-hit'); setTimeout(() => blk.scrollIntoView({ block: 'start' }), 30); } else box.scrollTop = 0;
+  } catch (e) { box.hidden = true; $('#webFrame').hidden = false; $('#webFrame').src = url; }
+}
+if (typeof openWeb === 'function') { const _openWeb = openWeb; openWeb = function (url, title) {
+  let h = ''; try { h = new URL(url).hostname; } catch {}
+  if (/(^|\.)dafyomi\.co\.il$/.test(h) && /\.html?$/i.test(new URL(url).pathname)) return dyReader(url, title);
+  const b = document.getElementById('dyReader'); if (b) b.hidden = true; $('#webFrame').hidden = false; return _openWeb(url, title); }; }
+document.addEventListener('click', e => { if (e.target.closest('#webClose')) { const b = document.getElementById('dyReader'); if (b) { b.hidden = true; b.innerHTML = ''; } } }, true);

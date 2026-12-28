@@ -518,3 +518,11 @@ sup.yn,sup.yn-s{position:relative}sup.yn::after{content:"";position:absolute;ins
 sup.n,sup.tn,sup.etb-fn,sup.yn,sup.yn-s{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.08);position:relative;cursor:pointer}
 sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn-s::after{content:"";position:absolute;inset:-12px -9px}
 @media (pointer:coarse){sup.n,sup.tn,sup.etb-fn{font-size:.68em;padding:2px 7px;margin:0 3px}sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn::after,sup.yn-s::after{inset:-16px -12px}}
+/* reader view of Kollel Iyun Hadaf pages */
+.dy-reader{flex:1;overflow:auto;padding:18px 26px 40px;font-family:var(--serif,Georgia,serif);font-size:1.05rem;line-height:1.75;color:var(--ink,#222);background:var(--paper,#fffdf8);-webkit-overflow-scrolling:touch}
+.dy-reader table{border-collapse:collapse;width:100%}.dy-reader td,.dy-reader th{vertical-align:top;padding:2px 6px}
+.dy-reader .dy-he,.dy-reader [dir=rtl]{font-family:var(--he,'Frank Ruehl CLM','SBL Hebrew',serif);font-size:1.12em;color:var(--green2,#2f5d50)}
+.dy-reader b,.dy-reader strong{font-weight:600}
+.dy-reader .dy-hit{background:var(--chip,#eef3ee);border-radius:6px;box-shadow:0 0 0 6px var(--chip,#eef3ee)}
+.dy-reader .dy-credit{margin-top:28px;font-family:var(--sans);font-size:.85rem;color:var(--mute,#777);border-top:1px solid var(--line,#ddd);padding-top:12px}
+@media (max-width:700px){.dy-reader{padding:14px 16px 32px;font-size:1rem}}
