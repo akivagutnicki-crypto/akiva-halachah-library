@@ -348,9 +348,17 @@ function shlCtx() {
       ok: x => /rambam|רמב|mishneh torah|hilch|הלכות|maimon|yad ha/i.test(x.title + ' ' + x.series) && (wre.test(x.title) || x.title.replace(/["'׳״]/g, '').includes(heW)) && perek(x.title) }; }
   if ((p[0] === 'tosafos' || p[0] === 'rashi') && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const e = typeof tosEd === 'function' && tosEd(p[1]); const b = e && bk(e.p); return b ? daf(b.t, p[2]) : null; }
   if (p[0] === 'read' && SHL_SEC[p[1]] && /^\d+$/.test(p[3] || '')) { const C = SHL_SEC[p[1]], n = p[3], nm = { oc: 'Orach Chaim', yd: "Yoreh De'ah", eh: 'Even HaEzer', cm: 'Choshen Mishpat' }[p[1]];
-    return { label: `${nm} ${n}`, urls: C.q.map(q => SHL + q.replace('{n}', n).replace(/ /g, '+')), what: 'this siman',
+    return { label: `${nm} ${n}`, urls: C.q.map(q => SHL + q.replace('{n}', n).replace(/ /g, '+')), what: 'this siman', ahs: [p[1], +n],
       ok: x => { const t = x.title + ' ' + x.series; return shlSiman(x.title, n) && (C.not ? !C.not.test(x.title) : C.need.test(t)); } }; }
   return null;
+}
+/* Arukh HaShulchan Yomi (AishDas): the episodes that learn this siman, from the podcast's own list (data/etb/ahs_yomi.json) */
+let AHSY = null;
+async function ahsYomi(sec, n) {
+  try { if (!AHSY) AHSY = await fetch('data/etb/ahs_yomi.json').then(r => r.json()); } catch (e) { return []; }
+  const S = { oc: 'o', yd: 'y', eh: 'e', cm: 'c' }[sec], N = { o: 'OC', y: 'YD', e: 'EH', c: 'CM' }[S];
+  return AHSY.e.filter(e => e[1] === S && e[2].includes(n)).map(e => { const a = e[2][0], b = e[2][e[2].length - 1];
+    return { title: `Arukh HaShulchan Yomi, Day ${e[0]} (${N} ${a === b ? a : a + '–' + b})`, link: AHSY.src, teacher: 'Arukh HaShulchan Yomi', series: 'AishDas', au: AHSY.base + e[3] + '.mp3' }; });
 }
 async function etbShiurim() {
   const c = shlCtx(); if (!c) return;
@@ -367,6 +375,7 @@ async function etbShiurim() {
   }
   const fav = x => SHP_FEATURED.findIndex(n => x.teacher.toLowerCase().includes(n.toLowerCase()));
   L.sort((x, y) => { const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
+  if (c.ahs) L.unshift(...await ahsYomi(c.ahs[0], c.ahs[1]));
   if (!$('#noteModal') || $('#noteModal').hidden) return;
   $('#noteBody').innerHTML = L.length ? `<p class="shs-note">Shiurim whose title names ${c.what}, from TorahLM. ▶ plays here; the title opens the shiur.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series ? ' · ' + esc(x.series) : ''}</div></li>`).join('')}</ul>`
     : busy ? '<p>TorahLM is busy right now. Please try again in a minute.</p>' : `<p>No shiurim naming ${c.what} were found right now. Check your connection, or try the next one.</p>`;
