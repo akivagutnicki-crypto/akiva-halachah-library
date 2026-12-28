@@ -274,7 +274,7 @@ function shpDecorate(root) {
     if (a.dataset.shpDone) return; a.dataset.shpDone = 1; const k = shpKind(a.getAttribute('href')); if (!k) return;
     const li = a.closest('li') || a.parentElement; const t = (li ? li.textContent : a.textContent).replace(/\s+/g, ' ').trim().slice(0, 90);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'shp-listen'; b.textContent = '▶ Listen';
-    b.dataset.shk = JSON.stringify(k); b.dataset.sht = (a.textContent || '').trim() || t; b.dataset.shu = a.getAttribute('href');
+    b.dataset.shk = JSON.stringify(k); b.dataset.sht = ((a.textContent || '').replace(/[↗›]/g, '').trim()) || t; b.dataset.shu = a.getAttribute('href');
     a.insertAdjacentElement('afterend', b);
   });
 }
