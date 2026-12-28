@@ -100,7 +100,7 @@ async function etbReader(p, a, n) {
   $('#view').innerHTML = `<a class="back" href="${etbHref(p)}">← ${esc(etbTitle(b))}</a>
   <div class="r-head"><div><div class="kick">${etbKick(p)}</div><h1>${esc(b.n)} · ${esc(L.en)}</h1><p class="r-sub" lang="he" dir="rtl" style="font-family:var(--he);font-size:22px" id="etbHe">${esc(b.he)} · ${L.he}</p></div>
     <button class="icon-btn" id="etbBm" aria-label="Bookmark">${store.get('bookmarks', []).some(x => x.h === base) ? '★' : '☆'}</button></div>
-  <div class="toolbar"><div class="pager tt-pager">${pager}</div><div class="controls">${etbYer(p) ? '' : `<button class="chip" id="etbShiur" type="button">🎧 Shiurim on this amud</button>`}<a class="chip" id="etbGem" href="#/t/${p}/${etbYer(p) ? '1-1' : a}">The Gemara on this amud ›</a>${eds.map(e => `<a class="chip" href="${tosHref(e.e)}/${a}">${esc(KN(e))} ›</a>`).join('')}</div></div>
+  <div class="toolbar"><div class="pager tt-pager">${pager}</div><div class="controls"><button class="chip" id="etbShiur" type="button">🎧 Shiurim on this amud</button><a class="chip" id="etbGem" href="#/t/${p}/${etbYer(p) ? '1-1' : a}">The Gemara on this amud ›</a>${eds.map(e => `<a class="chip" href="${tosHref(e.e)}/${a}">${esc(KN(e))} ›</a>`).join('')}</div></div>
   <div class="reader" id="reader"><article class="text tos-text etb-text" id="text"><div class="loading">Loading…</div></article><aside class="side-col" id="sideCol"></aside></div>
   <div class="pager">${pager}</div>`;
   applyLang();
@@ -312,25 +312,63 @@ function shpCover(t, a) {
   }
   return false;
 }
+/* One panel for every place in the library: the amud (elucidated, Gemara, Tosafos and Rashi views, Yerushalmi Shekalim)
+   and the siman (Orach Chaim, Yoreh De'ah, Even HaEzer, Choshen Mishpat). Each shiur is kept only if its title names
+   this amud or siman. */
+const SHL = 'https://torahlm.org/md/search?type=shiur&limit=20&';
+const SHL_SEC = {
+  oc: { q: ['book=Mishnah Berurah&q={n}', 'q=Orach Chaim siman {n}', 'q=Shulchan Aruch siman {n}'], not: /yoreh|\by\.?\s?d\.?\s?\d|even ha|choshen|chosen mishpat|\bc\.?m\.?\s?\d|\be\.?h\.?\s?\d/i },
+  yd: { q: ['q=Yoreh Deah siman {n}', 'q=Yoreh Deah {n}'], need: /yoreh|\by\.?\s?d\b|יורה/i },
+  eh: { q: ['q=Even HaEzer siman {n}', 'q=Even HaEzer {n}'], need: /even ha|\be\.?\s?h\b|אבן העזר/i },
+  cm: { q: ['q=Choshen Mishpat siman {n}', 'q=Choshen Mishpat {n}'], need: /choshen|chosen|\bc\.?\s?m\b|חושן/i }
+};
+function shlSiman(t, n) {
+  const N = String(n), he = typeof gem === 'function' ? gem(+n) : '';
+  if (new RegExp(`(siman|si'?man|simon|סימן|סי'|\\bo\\.?c\\.?|\\by\\.?d\\.?|\\be\\.?h\\.?|\\bc\\.?m\\.?|orach chaim|orach chayim|yoreh de'?ah|even ha'?ezer|choshen mishpat)\\s*[:#]?\\s*${N}(?!\\d)`, 'i').test(t)) return true;
+  if (new RegExp(`(^|[^\\w\\d])${N}:\\d`).test(t)) return true;
+  if (he && new RegExp(`(סימן|סי')\\s*${he}(?![\\u05D0-\\u05EA])`).test(t.replace(/["'׳״]/g, ''))) return true;
+  return false;
+}
+function shlCtx() {
+  const p = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
+  const daf = (book, a, yer) => ({ label: `${book} ${a}`, urls: [...SHP_FEATURED.map(n => SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&teacher=' + encodeURIComponent(n)), SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a],
+    ok: x => shpCover(x.title, a) && (yer || !/yerushalmi/i.test(x.title)), what: 'this daf' });
+  const bk = pk => (typeof bookOf === 'function' && bookOf(pk)) || null;
+  if (p[0] === 'elucidated' && p[1] && p[2]) { if (etbYer(p[1])) return /^\d+[ab]$/.test(p[2]) ? daf('Shekalim', p[2], true) : null; const b = bk(p[1]); return b ? daf(b.t, p[2]) : null; }
+  if (p[0] === 't' && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const b = bk(p[1]); return b && b.k === 'bavli' ? daf(b.t, p[2]) : null; }
+  if ((p[0] === 'tosafos' || p[0] === 'rashi') && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const e = typeof tosEd === 'function' && tosEd(p[1]); const b = e && bk(e.p); return b ? daf(b.t, p[2]) : null; }
+  if (p[0] === 'read' && SHL_SEC[p[1]] && /^\d+$/.test(p[3] || '')) { const C = SHL_SEC[p[1]], n = p[3], nm = { oc: 'Orach Chaim', yd: "Yoreh De'ah", eh: 'Even HaEzer', cm: 'Choshen Mishpat' }[p[1]];
+    return { label: `${nm} ${n}`, urls: C.q.map(q => SHL + q.replace('{n}', n).replace(/ /g, '+')), what: 'this siman',
+      ok: x => { const t = x.title + ' ' + x.series; return shlSiman(x.title, n) && (C.not ? !C.not.test(x.title) : C.need.test(t)); } }; }
+  return null;
+}
 async function etbShiurim() {
-  if (!ETBV) return; const b = ETBV.b, a = ETBV.a;
-  $('#noteTitle').textContent = `Shiurim on ${b.n} ${a}`; $('#noteBody').innerHTML = '<p class="loading">Finding shiurim…</p>'; $('#noteModal').hidden = false;
-  const q = 'https://torahlm.org/md/search?book=' + encodeURIComponent(shpSefName(b.p)) + '&daf=' + a + '&type=shiur&limit=20';
-  const T = await Promise.all([...SHP_FEATURED.map(n => q + '&teacher=' + encodeURIComponent(n)), q].map(u => fetch(u).then(r => r.text()).catch(() => '')));
-  const t = T.join('\n');
+  const c = shlCtx(); if (!c) return;
+  $('#noteTitle').textContent = `Shiurim on ${c.label}`; $('#noteBody').innerHTML = '<p class="loading">Finding shiurim…</p>'; $('#noteModal').hidden = false;
+  const T = await Promise.all(c.urls.map(u => fetch(u).then(r => r.text()).catch(() => '')));
+  const t = T.join('\n'), busy = /Rate limited/i.test(t);
   const seen = new Set(), seenT = new Set(), L = [];
   for (const ln of t.split('\n')) {
     const m = ln.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\*\s*—\s*([^·]*)·\s*([^—(]*)/); if (!m) continue;
-    const [, title, link, teacher, series] = m; const tk = (title + '|' + teacher).toLowerCase().replace(/\s+/g, ' ').trim();
-    if (seen.has(link) || seenT.has(tk) || /yerushalmi/i.test(title) || !shpCover(title, a)) continue; seen.add(link); seenT.add(tk);
-    const au = (ln.match(/\[(?:audio|video)\]\(([^)]+)\)/) || [])[1] || '';
-    L.push({ title: title.trim(), link, teacher: teacher.trim(), series: series.trim(), au });
+    const [, title, link, teacher, series] = m; const x = { title: title.trim(), link, teacher: teacher.trim(), series: series.trim() };
+    const tk = (x.title + '|' + x.teacher).toLowerCase().replace(/\s+/g, ' ');
+    if (seen.has(link) || seenT.has(tk) || !c.ok(x)) continue; seen.add(link); seenT.add(tk);
+    x.au = (ln.match(/\[(?:audio|video)\]\(([^)]+)\)/) || [])[1] || ''; L.push(x);
   }
-  const fav = x => SHP_FEATURED.findIndex(n => x.teacher.toLowerCase().includes(n.toLowerCase())); 
+  const fav = x => SHP_FEATURED.findIndex(n => x.teacher.toLowerCase().includes(n.toLowerCase()));
   L.sort((x, y) => { const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
   if (!$('#noteModal') || $('#noteModal').hidden) return;
-  $('#noteBody').innerHTML = L.length ? `<p class="shs-note">Shiurim whose title names this daf, from TorahLM. ▶ plays here; the title opens the shiur.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series ? ' · ' + esc(x.series) : ''}</div></li>`).join('')}</ul>`
-    : '<p>No shiurim naming this daf were found right now. Check your connection, or try the next amud.</p>';
+  $('#noteBody').innerHTML = L.length ? `<p class="shs-note">Shiurim whose title names ${c.what}, from TorahLM. ▶ plays here; the title opens the shiur.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series ? ' · ' + esc(x.series) : ''}</div></li>`).join('')}</ul>`
+    : busy ? '<p>TorahLM is busy right now. Please try again in a minute.</p>' : `<p>No shiurim naming ${c.what} were found right now. Check your connection, or try the next one.</p>`;
   $('#noteBody').querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1);
 }
 document.addEventListener('click', e => { if (e.target.closest('#etbShiur')) { e.preventDefault(); etbShiurim(); } }, true);
+/* put the 🎧 button on every amud and siman view that does not draw its own */
+function shlButton() {
+  if (document.getElementById('etbShiur') || !shlCtx()) return;
+  const host = document.querySelector('#view .toolbar .controls') || document.querySelector('#view .toolbar'); if (!host) return;
+  const what = /#\/read\//.test(location.hash) ? 'siman' : 'amud';
+  host.insertAdjacentHTML('afterbegin', `<button class="chip" id="etbShiur" type="button">🎧 Shiurim on this ${what}</button>`);
+}
+new MutationObserver(() => shlButton()).observe(document.getElementById('view') || document.body, { childList: true, subtree: false });
+window.addEventListener('hashchange', () => setTimeout(shlButton, 50));
