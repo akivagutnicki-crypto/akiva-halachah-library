@@ -349,8 +349,20 @@ function shlCtx() {
   if ((p[0] === 'tosafos' || p[0] === 'rashi') && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const e = typeof tosEd === 'function' && tosEd(p[1]); const b = e && bk(e.p); return b ? daf(b.t, p[2]) : null; }
   if (p[0] === 'read' && SHL_SEC[p[1]] && /^\d+$/.test(p[3] || '')) { const C = SHL_SEC[p[1]], n = p[3], nm = { oc: 'Orach Chaim', yd: "Yoreh De'ah", eh: 'Even HaEzer', cm: 'Choshen Mishpat' }[p[1]];
     return { label: `${nm} ${n}`, urls: C.q.map(q => SHL + q.replace('{n}', n).replace(/ /g, '+')), what: 'this siman', ahs: [p[1], +n],
-      ok: x => { const t = x.title + ' ' + x.series; return shlSiman(x.title, n) && (C.not ? !C.not.test(x.title) : C.need.test(t)); } }; }
+      ok: x => { const t = x.title + ' ' + x.series; return shlSiman(x.title, n) && (C.not ? !C.not.test(x.title) : C.need.test(t)); },
+      place: x => shlPlace(p[1], n, x) }; }
   return null;
+}
+/* where a halachah shiur begins: its siman and se'if, and the work it teaches (Mishnah Berurah, Aruch HaShulchan or Shulchan Aruch) */
+function shlPlace(sec, n, x) {
+  const t = x.title, ts = t + ' ' + x.series, N = String(n);
+  const w = /aruch\s*ha\s*shulchan|arukh\s*ha\s*shulchan|ערוך השולחן/i.test(ts) ? 'ah' : sec === 'oc' && /mishn?a\w*\s*b[e']?r[ue]r|\bMB\d?\b|dirshu|משנה ברורה|daf yomi b'?halacha/i.test(ts) ? 'mb' : 'sa';
+  let sim = n, seif = 0, m;
+  const r = t.match(/(?:^|[^\d:.])(\d{1,3})\s*[:.]\s*(\d{1,3})\s*[-–]\s*(\d{1,3})\s*[:.]\s*\d/);
+  if (r && +r[1] < n && +r[3] >= n) { sim = +r[1]; seif = +r[2]; }
+  else if ((m = t.match(new RegExp(`(?:^|[^\\d:.])${N}\\s*[:.]\\s*(\\d{1,3})(?!\\d)`)))) seif = +m[1];
+  else if ((m = t.match(new RegExp(`(?:siman|si'?man|סימן)\\s*${N}\\s*[,-]?\\s*(?:s'?e?'?if|seif|se'if|sif|סעיף|ס')\\s*#?(\\d{1,3})`, 'i')))) seif = +m[1];
+  return `#/read/${sec}/${w}/${sim}${seif ? '/s' + seif : ''}`;
 }
 /* Arukh HaShulchan Yomi (AishDas): the episodes that learn this siman, from the podcast's own list (data/etb/ahs_yomi.json) */
 let AHSY = null;
@@ -371,13 +383,13 @@ async function etbShiurim() {
     const [, title, link, teacher, series] = m; const x = { title: title.trim(), link, teacher: teacher.trim(), series: series.trim() };
     const tk = (x.title + '|' + x.teacher).toLowerCase().replace(/\s+/g, ' ');
     if (seen.has(link) || seenT.has(tk) || !c.ok(x)) continue; seen.add(link); seenT.add(tk);
-    x.au = (ln.match(/\[(?:audio|video)\]\(([^)]+)\)/) || [])[1] || ''; L.push(x);
+    x.au = (ln.match(/\[(?:audio|video)\]\(([^)]+)\)/) || [])[1] || ''; if (c.place) { x.ext = x.link; x.link = c.place(x); x.inapp = 1; } L.push(x);
   }
   const fav = x => SHP_FEATURED.findIndex(n => x.teacher.toLowerCase().includes(n.toLowerCase()));
   L.sort((x, y) => { const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
   if (c.ahs) L.unshift(...await ahsYomi(c.ahs[0], c.ahs[1]));
   if (!$('#noteModal') || $('#noteModal').hidden) return;
-  $('#noteBody').innerHTML = L.length ? `<p class="shs-note">Shiurim whose title names ${c.what}, from TorahLM. ▶ plays here; the title opens the shiur.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}"${x.inapp ? ' class="shs-in"' : ' target="_blank" rel="noopener"'}>${esc(x.title)}</a>${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series ? ' · ' + esc(x.series) : ''}</div></li>`).join('')}</ul>`
+  $('#noteBody').innerHTML = L.length ? `<p class="shs-note">Shiurim whose title names ${c.what}, from TorahLM. ▶ plays here; ${c.place ? 'the title opens the text where the shiur begins, ↗ the shiur’s page' : 'the title opens the shiur'}.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}"${x.inapp ? ' class="shs-in"' : ' target="_blank" rel="noopener"'}>${esc(x.title)}</a>${x.ext ? ` <a class="shs-ext" href="${esc(x.ext)}" target="_blank" rel="noopener" title="Open the shiur's page">↗</a>` : ''}${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series ? ' · ' + esc(x.series) : ''}</div></li>`).join('')}</ul>`
     : busy ? '<p>TorahLM is busy right now. Please try again in a minute.</p>' : `<p>No shiurim naming ${c.what} were found right now. Check your connection, or try the next one.</p>`;
   $('#noteBody').querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1);
 }
