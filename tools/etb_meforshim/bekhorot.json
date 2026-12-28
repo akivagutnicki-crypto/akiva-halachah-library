@@ -1403,6 +1403,12 @@
        "ref": "Sefer Yereim 268:1",
        "url": "https://www.sefaria.org/Sefer_Yereim_268:1",
        "text": "Cites the semantic debate over 'kol' in Bechoros 3a to illuminate parallel halachic derivations throughout the Torah."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 3a:10:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_3a:10:1",
+       "text": "Raises a celebrated contradiction with Chullin 88a (concerning kisui hadam), where Rabbi Yehudah says 'damo' implies partial blood and the Sages say 'kol damo' implies all—seemingly the reverse of Bechoros 3a! Rabbeinu Tam resolves that 'dam' alone implies the entire blood, so the Torah wrote 'damo' to teach partial; here 'bechor' alone implies entirety, so 'kol' reduces it to any minimal share according to Rabbi Yehudah."
       }
      ]
     },
@@ -1497,6 +1503,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 3a:22",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot_3a:22",
        "text": "Explains Rava: even an organ whose removal renders the animal a treifah suffices, because a treifah is legally doomed and cannot sustain viable life."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 3a:13:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_3a:13:1",
+       "text": "Analyzes the distinction between Rav Chisda's requirement (an organ whose removal makes the animal an immediate neveilah, e.g., the esophagus or windpipe) and Rava's requirement (an organ whose removal renders it a treifah, e.g., the leg above the knee joint)."
       }
      ]
     },
@@ -1537,6 +1549,12 @@
        "ref": "Haggahot Ya'avetz on Bekhorot 3a:1",
        "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Bekhorot_3a:1",
        "text": "Provides a textual emendation clarifying the precise wording of the underlying principle: 'b'treifah chayah' ('they disagree over whether a treifah can live')."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Menachot 58b:6:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Menachot_58b:6:1",
+       "text": "Cross-references the classic principle 'treifah chayah' vs. 'treifah einah chayah' from Bechoros 3a, tracing how the Amoraim align consistently across kodashim and chullin."
       }
      ]
     },
@@ -1589,6 +1607,18 @@
        "ref": "Rabbeinu Gershom on Bekhorot 3a:23",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot_3a:23",
        "text": "Points out why such a reconciliation was appealing: the fetus is the direct locus of bechorah sanctity, whereas the mother is merely the vessel bearing it."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 3a:15:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_3a:15:1",
+       "text": "Explains the Sages' attempted reconciliation before Rav Pappa: if the gentile owns even a non-vital part (like an ear) of the firstborn fetus itself, Rav Huna's minimal exemption applies; if the gentile holds a share only in the mother, Rav Chisda and Rava require a vital (neveilah or treifah) organ."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Yoma 61b:5:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Yoma_61b:5:1",
+       "text": "Cites this attempted distinction between direct ownership in the sacred object itself versus ownership in its bearer (the mother) as a conceptual parallel."
       }
      ]
     }
@@ -1613,6 +1643,12 @@
        "ref": "Sefer Yereim 142:1",
        "url": "https://www.sefaria.org/Sefer_Yereim_142:1",
        "text": "Records 'kol miknecha tizachar' as the Scriptural basis establishing parity between gentile ownership in the mother and in the offspring."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 2a:1:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_2a:1:1",
+       "text": "Builds on Rav Pappa's verse ('kol miknecha tizachar') to clarify why gentile partnership in the mother exempts the offspring from bechorah to the same degree as partnership in the fetus itself."
       }
      ]
     },
@@ -1648,6 +1684,12 @@
        "ref": "Rashba on Chullin 77b:3",
        "url": "https://www.sefaria.org/Rashba_on_Chullin_77b:3",
        "text": "Cites Mar bar Rav Ashi's objection from nefalim on Bechoros 3a to clarify the halachic status of non-viable offspring in both kodashim and chullin."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 3a:17:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_3a:17:1",
+       "text": "Explains Mar bar Rav Ashi's sweeping objection: since premature, non-viable newborns (nefalim) still acquire bechorah sanctity (derived from 'peter sheger behemah,' Exodus 13:12), viability clearly is NOT a prerequisite for bechorah! Why then should Rav Chisda and Rava demand a fatal organ?"
       }
      ]
     },
@@ -1958,6 +2000,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 3b:8:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_3b:8:1",
+       "text": "Addresses the obvious objection against Rabbi Yochanan: if 'one large and one small eye' is a blemish due to sarua—and mere shinui (alteration) is NOT a blemish—then why did Rabbi Yochanan rule above that 'since it changed, it is a blemish'? Tosafos answers that Rabbi Yochanan's case (a lamb bearing goat hair) is a far more drastic alteration than merely having two large or two small eyes."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -2129,6 +2182,23 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 3b:12:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_3b:12:1",
+       "text": "Raises the burning practical question: why aren't we punished nowadays when we transfer shares to gentiles to exempt firstborns? Rabbeinu Tam answers that Rav Mari was punished specifically because he transferred the ear of the fetus itself—uprooting sanctity directly from the body of the bechor—whereas selling a share in the mother animal is permitted!"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 53b:1:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_53b:1:1",
+       "text": "Cross-references Rav Mari bar Rachel's punishment to reinforce the distinction between permissible evasion before obligation arises and uprooting sanctity from the fetus."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -2260,6 +2330,12 @@
        "ref": "Sefer Yereim 141:1",
        "url": "https://www.sefaria.org/Sefer_Yereim_141:1",
        "text": "Records the exemption of kohanim and Levi'im from peter chamor alongside their exemption from pidyon haben."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 3b:15:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_3b:15:1",
+       "text": "Probes the precise scope of the kal v'chomer and notes how this exemption sets up the extensive Gemara analysis on 4a regarding human firstborns, animal firstborns, and peter chamor."
       }
      ]
     },
@@ -33354,6 +33430,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 28a:2",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot_28a%3A2",
        "text": "Rabbeinu Gershom echoes the direct reading that “yihyeh lach” is the exclusive Scriptural source mandating that a “bechor ba'al mum” be transferred into the “kohen”'s possession."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 28a:3:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_28a:3:1",
+       "text": "Tosafos sharpens Rashi's formulation, noting that if Rashi meant simply 'we wouldn't know it without this “ribbui”,' one could say that about almost any derivation! Rather, the Ri explains what is uniquely missing elsewhere in the Torah: we never find a sacrificial animal rendered blemished that must be given “in its entirety” to the “kohen” (unlike a “chatas” or “asham”, whose meat goes to the “kohen” only when offered unblemished on the altar)."
       }
      ]
     },
@@ -33406,6 +33488,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 28a:3",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot_28a%3A3",
        "text": "Rabbeinu Gershom aligns his reading with the parallel in “Zevachim” 57a, noting that the preceding verse speaks of unblemished animals rather than blemished ones, leaving “yihyeh lach” to cover the “ba'al mum”."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 28a:4:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_28a:4:1",
+       "text": "Tosafos compares this line directly to “Zevachim” 57a, where Rabbi Yishmael resolves a similar objection by stating that “u'vsaram” refers back to the plural list mentioned just above—the firstborn ox, lamb, and goat (“bechor shor, bechor kesev, bechor ez”)—a slightly different textual defense than our Gemara's 'all Israel.'"
       }
      ]
     },
@@ -33505,6 +33593,12 @@
        "ref": "Sefer Yereim 142:3",
        "url": "https://www.sefaria.org/Sefer_Yereim_142%3A3",
        "text": "Sefer Yereim cites this baraita to delineate the practical post-Temple timeframe for keeping a “bechor” before giving it to a “kohen” or having it inspected."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 28a:6:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_28a:6:1",
+       "text": "Tosafos sharply questions Rashi's reading: if no “mum” has appeared yet, why does the baraita say 'one is “permitted” (“rashai”) to keep it two or three years'—one is “forced” to keep it alive forever until it develops a “mum”! Tosafos prefers explaining (like “Shach” later) that the animal already developed a “mum” and 'has not yet been shown to a sage,' so the baraita limits how long one may wait before bringing it to an expert."
       }
      ]
     },
@@ -33546,6 +33640,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 28a:5",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot_28a%3A5",
        "text": "Rabbeinu Gershom supports Rashi's angle: the thirty days buy time so that a “kohen” may arrive before the slaughtered meat goes bad."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 28a:7:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_28a:7:1",
+       "text": "Tosafos differs from Rashi regarding “who” is protected by the thirty-day grace period. The Ri argues that the leniency applies specifically when the “bechor” is already in the “kohen”'s hands and he does not yet need the meat (e.g., for guests or a festival), whereas a Yisrael is normally obligated to transfer a small animal after thirty days and a large one after fifty days."
       }
      ]
     },
@@ -33781,6 +33881,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 28a:13",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot_28a%3A13",
        "text": "Rabbeinu Gershom underscores that regarding “dukin sheba'ayin”, there is unanimous agreement (“divrei hakol”) that post-slaughter inspection is forbidden, because the eye physically transforms at the moment of death."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 28a:13:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_28a:13:1",
+       "text": "Tosafos raises a brilliant halachic tension: elsewhere (“Kesuvos” 57a), the Talmud rules that halachah follows Rabbi Meir in his “gezeiros” (preventive decrees). Here, however, the Gemara on 28b calls Rabbi Meir's prohibition a “kenas” (penalty)! Tosafos cites the “She'iltos” of Rav Achai Gaon, who limits the rule 'halachah like Rabbi Meir' strictly to “gezeiros”, not “kenasos”."
       }
      ]
     },
@@ -34090,6 +34196,12 @@
        "ref": "Rosh on Bekhorot 4:4:2",
        "url": "https://www.sefaria.org/Rosh_on_Bekhorot_4%3A4%3A2",
        "text": "The Rosh cites the Ramban's major practical ruling: “outside the Land of Israel” (“chutz la'aretz”), where there is no ban on raising small livestock, the non-expert pays “half” even for small livestock!"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 28b:6:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_28b:6:1",
+       "text": "Tosafos clarifies an important jurisprudential point: even though Rashi invokes “mammon hamutal b'safek”, we do “not” rule like Sumchus (who splits uncertain money) elsewhere. Rather, this half-payment is a special “takanas chachamim” (rabbinic enactment), which is also why it applies uniformly without splitting into different fractions for every type of “mum”."
       }
      ]
     }
@@ -34114,6 +34226,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 28b:12",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot_28b%3A12",
        "text": "Rabbeinu Gershom adds (28b:12–13) that we are dealing with a “bechor” belonging to a “kohen”'s own flock, where the “kohen” bears the full burden of the small-livestock restriction."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 28b:7:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_28b:7:1",
+       "text": "Tosafos sharpens the background of the decree: the Sages forbade raising small livestock (sheep and goats) anywhere in settled areas of Eretz Yisrael except in forests and desolate regions, because they graze aggressively and ruin neighbors' fields. Thus a small “bechor” is worth less to keep alive, lowering the compensation by half again (to one-quarter)."
       }
      ]
     },
@@ -34149,6 +34267,12 @@
        "ref": "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction 6:3",
        "url": "https://www.sefaria.org/Mishneh_Torah%2C_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction_6%3A3",
        "text": "Rambam codifies the delicate line between a “mumcheh” who lacks authorization/acceptance and one who is court-certified (“mumcheh l'rabim”)—laying the groundwork for the entire edifice of judicial immunity in Jewish law."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 28b:8:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_28b:8:1",
+       "text": "Tosafos cites “Sanhedrin” 6a, which uses this very Mishnah ('if “one” judged a case...') to challenge Rabbi Abahu's rule that two judges who adjudicate do not constitute a valid court. Tosafos examines whether the singular phrasing truly proves a single judge suffices, comparing it to “Chullin” 44b."
       }
      ]
     },
@@ -34190,6 +34314,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 28b:15",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot_28b%3A15",
        "text": "Rabbeinu Gershom (28b:15–16) explains concisely: speaking a verdict is “garmei” (indirect causation), whereas taking money from one litigant and handing it to the other is direct physical transfer—no different from taking by hand."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 28b:9:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot_28b:9:1",
+       "text": "Tosafos asks a sharp structural question: why didn't the Gemara ask this exact “dina d'garmei” question on the “previous” Mishnah about the non-expert who permits a “bechor”?! After all, the non-expert merely “speaks” permission—he does not physically slaughter the animal with his own hands!"
       }
      ]
     },
@@ -49099,6 +49229,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 39a:6",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot.39a.6",
        "text": "Rabbeinu Gershom aligns with the equal-thirds approach, summarizing the three checkpoints as the ends of 27, 27, and 27 days."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 39a:4:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot.39a.4.1",
+       "text": "Tosafos differs from Rashi, explaining “meshulashin” as three inspections at the “beginning”, the “middle”, and the “end” of the eighty-day period (day 1, day 40, day 80). Tosafos applies this same interpretation to “Megillah” 19a, where a Megillah sewn with three sinews is valid only when placed at the top, middle, and bottom of the parchment seam."
       }
      ]
     },
@@ -49834,6 +49970,12 @@
        "ref": "Mishneh Torah, Sacrifices Rendered Unfit 1:29",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrifices_Rendered_Unfit.1.29",
        "text": "Rambam codifies that if even the slightest disqualifying “mum” is inflicted on a sacrificial animal's limbs after “shechitah” but before “kabbalah”, the offering is rendered invalid."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 39b:1:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot.39b.1.1",
+       "text": "Notes a textual variant in “Zevachim” 25b, where this ruling (“ha'tzorem ozen ha'par”) is cited as a Tannaitic Baraisa (“d'tanya”) rather than an Amoraic statement of Rav."
       }
      ]
     },
@@ -49974,6 +50116,12 @@
        "ref": "Rashi on Bekhorot 39b:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Bekhorot.39b.6.1",
        "text": "Rashi links this new segment straight back to 39a:15: the Gemara asks whether Rav Achadvoi bar Ami's unresolved inquiry about missing internal organs (“mechusar eiver mi'b'fnim”) is actually the subject of a Tannaitic dispute over Leviticus 22:24 (“ma'uch, chasus, nasuk, v'charus”)."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 33b:16:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot.33b.16.1",
+       "text": "Cross-references the exact definitions of “nasuk” (torn) and “charus” (cut) here on 39b when analyzing “bechor” castration prohibitions earlier in the chapter."
       }
      ]
     },
@@ -50009,6 +50157,12 @@
        "ref": "Ra'avad on Sifra, Emor, Chapter 7:9:1",
        "url": "https://www.sefaria.org/Ra%27avad_on_Sifra,_Emor,_Chapter_7.9.1",
        "text": "Aligns the “Sifra”'s wording with our Gemara's clarification that “b'beitzim” means “af b'beitzim” ('also in the testicles')."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 39b:7:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot.39b.7.1",
+       "text": "Crucial halachic caveat: even according to Rabbi Eliezer ben Yaakov, who says all four terms apply only to the external organ with regard to “mumin”, the verse's “prohibition” against castration (“u'v'artzechem lo sa'asu”) still forbids castrating the testicles as well—even by administering a potion (“Shabbos” 110b)."
       }
      ]
     },
@@ -50131,6 +50285,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 39b:8–10",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot.39b.8",
        "text": "Adds vivid anatomical detail: healthy testicles sometimes retract into the abdomen (shrinking the sac) and sometimes descend (lengthening the sac). Therefore, Rabbi Eliezer ben Yaakov insists they do not produce an unmistakable external “mum”."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Menachot 56b:3:1 & Shabbat 111a:1:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Menachot.56b.3.1",
+       "text": "Rabbeinu Tam uses our line (“d'ha isenhu”—they are still inside the sac) to challenge Rashi's definition of “nasuk” and “charus” elsewhere in Shas, concluding that “charus” means severed from its attachment while “nasuk” means torn completely away."
       }
      ]
     },
@@ -50166,6 +50326,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 39b:11–12",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot.39b.11",
        "text": "Explains vividly how “charus” inside the testicles can occur: one slightly opens the sac, severs the testicles, and stitches the sac back up—leaving them physically present inside, which Rabbi Yose deems not visibly absent."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 33b:16:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot.33b.16.1",
+       "text": "Revisits the exact meaning of “d'ha isenhu” ('they are still there in the sac') to harmonize the castration-liability “sugya” on 33b with Rabbi Yose's ruling here."
       }
      ]
     },
@@ -50213,6 +50379,12 @@
        "ref": "Mishneh Torah, Things Forbidden on the Altar 2:4",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.2.4",
        "text": "Codifies the sheath, female genital, and tail blemishes as permanent “mumin” disqualifying consecrated animals from the altar."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 39b:12:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot.39b.12.1",
+       "text": "Disagrees with Rashi on “mefatzel”: if it meant merely peeling skin, the Mishnah should have said “niklaf”! Rather, citing “Chullin” 59b (“mefutzalos”) and “Tosefta” 4, Tosafos explains it means the tail-tip “splits the bone into two”."
       }
      ]
     }
@@ -50295,6 +50467,12 @@
        "ref": "Rosh on Bekhorot 6:2:2",
        "url": "https://www.sefaria.org/Rosh_on_Bekhorot.6.2.2",
        "text": "Explicitly confirms: 'one-fourth of the “tefach” of every person—that is, the thumb (“b'godel”).'"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 39b:14:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot.39b.14.1",
+       "text": "Analyzes Beis Shammai's four threads (before doubling over = eight hanging ends, matching our standard “halachah” for “tzitzis”), noting the interplay between white and “techeiles” threads and when a severed string invalidates the fringe."
       }
      ]
     }
@@ -50319,6 +50497,12 @@
        "ref": "Rabbeinu Gershom on Bekhorot 39b:21",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bekhorot.39b.21",
        "text": "Aligns with Rashi's second interpretation: “meshuleshes” asks how long the “gadil” (braided section) itself must be."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Bekhorot 39b:15:1",
+       "url": "https://www.sefaria.org/Tosafot_on_Bekhorot.39b.15.1",
+       "text": "Critiques Rashi's first reading and favors the classic “Menachos” 39b–41b ratio: the “hiddur” of “tzitzis” is one-third “gadil” (4 thumb-breadths) and two-thirds “anaf” (8 thumb-breadths), totaling 12 thumb-breadths!"
       }
      ]
     },

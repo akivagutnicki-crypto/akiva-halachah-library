@@ -34022,6 +34022,12 @@
        "ref": "Rashi on Arakhin 23a:1",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.23a.1",
        "text": "When the husband consecrates all his property while still owing his wife's “kesubah”, her pre-existing lien (“shibud”) remains intact; however, she may not collect while married. R. Eliezer worries he will execute a collusive divorce so she collects the “kesubah” from “hekdesh” and then remarry her, effectively recovering his consecrated estate—therefore “beis din” forces him to vow her benefit forbidden (“yidor hana'ah”)."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23a",
+       "text": "Tosafos asks why the Mishnah mentions only a “kesubah” and not an ordinary creditor. They explain that a creditor collects unconditionally even without a divorce, whereas a wife's “kesubah” is triggered by divorce, uniquely enabling a husband to stage a temporary separation to reclaim his own assets from “hekdesh”."
       }
      ]
     },
@@ -34043,6 +34049,17 @@
    "gemara_url": "https://www.sefaria.org/Arakhin.23a.2",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23a",
+       "text": "Tosafos compares this presumption to parallel sugyos in Kesubos and Bava Basra, examining whether the awe of Heaven deters a healthy person from defrauding the Temple treasury or whether financial self-interest overcomes religious scruples."
+      }
+     ]
+    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -34069,6 +34086,12 @@
        "ref": "Rashi on Arakhin 23a:3",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.23a.3",
        "text": "In Rav Huna's case, a “shechiv mera” (critically ill person on his deathbed) consecrates his entire estate and then declares that a specific “maneh” belongs to So-and-so. Because we presume he does not collude against “hekdesh”, his admission extracts the sum from the Temple treasury."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23a",
+       "text": "Tosafos notes that if Rav Huna were merely expressing a minority Tannaitic opinion (R. Yehoshua), the Gemara would not cite his ruling as an undisputed halachic benchmark in Shevuos and Bava Basra."
       }
      ]
     },
@@ -34098,6 +34121,12 @@
        "ref": "Rashi on Arakhin 23a:4",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.23a.4",
        "text": "The axiom “ein adam chotei v'lo lo”—a person does not sin when he derives no personal benefit—explains why all agree a dying person is believed: he will not live to enjoy money diverted from “hekdesh”, even if it enriches his heirs."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23a",
+       "text": "Tosafos raises the classic question: doesn't a father care deeply for his children's financial welfare, so that enriching them might feel like a personal benefit? They answer that regarding “hekdesh” and a deathbed reckoning, concern for one's own soul outweighs the desire to leave extra funds to heirs."
       }
      ]
     },
@@ -34138,6 +34167,12 @@
        "ref": "Rashi on Arakhin 23a:5",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.23a.5",
        "text": "Under this alternate tradition (“ikka d'amri”), even R. Yehoshua suspects a healthy husband of collusion. They argue purely over whether a “neder shehudar barabbim” (a vow uttered in the presence of a public assembly) is legally subject to sage annulment (“hafaras/hataras nedarim”)."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23a",
+       "text": "Tosafos cross-references Gittin 35b and 46a, noting that the technical status of vows taken in public is central to whether a “beis din” can prevent a divorcee or debtor from exploiting a loophole."
       }
      ]
     }
@@ -34166,6 +34201,17 @@
    "gemara_url": "https://www.sefaria.org/Arakhin.23a.7",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23a",
+       "text": "Tosafos highlights the Talmud's exacting attention to Mishnaic diction (“diyuk halashon”): the phrase “eino tzarich” implies that the problem of collusion itself does not arise under R. Yehoshua's system."
+      }
+     ]
+    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -34203,6 +34249,12 @@
        "ref": "Rashi on Arakhin 23a:8",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.23a.8",
        "text": "Rashi explains the brilliance of the Gemara's conclusion: if a person may petition a sage to annul a consecration vow (“she'eilah al hahekdesh”), a husband who regrets losing his estate has zero motive to stage a divorce—he simply cancels the consecration directly! Thus R. Yehoshua says “eino tzarich” (he does not need a vow)."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23a",
+       "text": "Tosafos reconciles this with Nazir 31b and Nedarim 59a, carefully delineating whether “she'eilah” applies to “kedushas damim” (monetary consecration for Temple upkeep) as opposed to “kedushas haguf” (physical sanctity of a sacrificial animal)."
       }
      ]
     }
@@ -34221,6 +34273,12 @@
        "ref": "Rashi on Arakhin 23a:9",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.23a.9",
        "text": "The baraita brings R. Elazar bar R. Shimon's explicit testimony that the dispute between R. Eliezer and R. Yehoshua mirrors the foundational controversy between Beis Shammai and Beis Hillel."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23a",
+       "text": "Tosafos notes that R. Eliezer is traditionally associated with “Shammai” positions (“Shammusi”, as in Shabbos 130b), making his alignment with Beis Shammai here completely natural."
       }
      ]
     },
@@ -34361,6 +34419,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23a",
+       "text": "Tosafos links this directly to Bava Basra 174b: because the “arev” of a “kesubah” is performing a mitzvah (encouraging marriage) and does not cause the bride to lose cash up front, he lacks the full “gemiras da'as” (firm resolve) required to create a binding monetary obligation."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -34491,6 +34560,12 @@
        "ref": "Rashi on Arakhin 23b:5",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.23b.5",
        "text": "Rav Pappa answers with the vivid Talmudic idiom “tanna k'rochla l'chashiv v'l'izil” ('should the Tanna go around like a spice peddler hawking every item in his basket?'): a Mishnah states representative examples (“hekdesh” and “arev”) and expects us to extend the principle to a private buyer (“lokei'ach”)."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23b",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23b",
+       "text": "Tosafos examines whether Rav Pappa's “yidor hana'ah” safeguard applies whenever a married man sells real estate (“nekasim”) and subsequently divorces his wife, protecting innocent buyers from collusive divorces."
       }
      ]
     },
@@ -34567,6 +34642,12 @@
        "ref": "Rashi on Arakhin 23b:8",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.23b.8",
        "text": "Rashi illustrates the Mishnah's classic case: property worth 90 “maneh” is encumbered by a 100-“maneh” debt or “kesubah” and then consecrated. The owner (or another person) adds a single “dinar” above the lien to redeem it from “hekdesh” on condition of paying the wife or creditor."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23b",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23b",
+       "text": "Tosafos explains why the “dinar” belongs to “hekdesh” while the underlying property satisfies the prior debt: legally, “hekdesh” never truly extinguished the prior “shibud”, so the token “dinar” preserves the appearance of redemption."
       }
      ]
     }
@@ -34585,6 +34666,12 @@
        "ref": "Rashi on Arakhin 23b:9",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.23b.9",
        "text": "Rashi explains R. Abahu's famous enactment: “kedei shelo yomru hekdesh yotzei b'lo pidyon”—lest onlookers who see a creditor or divorcee walking away with consecrated land mistakenly assume that sacred Temple property exits “hekdesh” freely without redemption!"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23b",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23b",
+       "text": "Tosafos cites the parallel application of R. Abahu's principle in Pesachim 30b and Shevuos 11b, demonstrating the Sages' vigilance to safeguard public reverence for “kodshim”."
       }
      ]
     },
@@ -34643,6 +34730,12 @@
        "ref": "Rashi on Arakhin 23b:11",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.23b.11",
        "text": "Rav Huna bar Yehudah cites Rav Sheshes: according to the Rabbis, the token “dinar” redemption applies as long as the debt covers “at least half” (“ad pelga”) of the consecrated property's value. If the debt is less than half, the property must be redeemed at its full equity value."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 23b",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.23b",
+       "text": "Tosafos clarifies what happens to the surplus equity above the debt: the redeemer pays the debt to the creditor/wife and returns the excess value to “hekdesh”, ensuring “hekdesh” is never actually shorted."
       }
      ]
     },
@@ -34924,6 +35017,12 @@
        "ref": "Rashi on Arakhin 24a:9",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.24a.9",
        "text": "Rashi explains “itlis” (seasonal market fair) and “k'rach” (major metropolis): although dressing a slave in a 30-“dinar” garment raises his price by a “maneh”, holding a cow for the fair boosts its value, and bringing a pearl to the big city multiplies its price, “hekdesh” may demand only its value “b'makom u'b'sha'ah”—'here and now'!"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 24a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.24a",
+       "text": "Tosafos notes the protective thrust of the rule: while “orphans'” guardians (earlier in Perek “Shum HaYesomim”) invest to maximize sale proceeds, the Temple treasurer cannot speculate on a poor vower's pearl at his expense."
       }
      ]
     },
@@ -35000,6 +35099,12 @@
        "ref": "Rashi on Arakhin 24a:12",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.24a.12",
        "text": "Opening “Perek Ein Makdishin” (Perek 7), the Mishnah sets timing guidelines around the “Yovel” (Jubilee) cycle for consecrating an ancestral field (“sdei achuzah”, redeemed at 50 “shekel” per 49 years, i.e., one “sela” and one “pundyon” per remaining year): do not consecrate less than two years before “Yovel”, nor redeem less than one year after “Yovel”, and partial months count only to the advantage of “hekdesh”."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 24a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.24a",
+       "text": "Tosafos calculates why 50 “shekel” divided by 49 years yields one “sela” (=1 “shekel”) plus one “pundyon” (1/48th of a “sela”) per year, with the extra “pundyon” creating the 49-to-50 reconciliation."
       }
      ]
     }
@@ -35018,6 +35123,12 @@
        "ref": "Rashi on Arakhin 24a:13",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.24a.13",
        "text": "The Gemara raises a sharp “remaynhu” contradiction: our Mishnah says “ein makdishin” ('one does not consecrate') less than two years before “Yovel”, yet a baraita explicitly states one “may” consecrate both before and after “Yovel”—excluding only the “Yovel” year itself, when consecration does not take effect at all!"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 24a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.24a",
+       "text": "Tosafos notes that this contradiction forces the Gemara to distinguish between a “prohibition” (“issur”) and “prudent advice” (“etzah tovah”)."
       }
      ]
     },
@@ -35047,6 +35158,12 @@
        "ref": "Rashi on Arakhin 24a:14",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.24a.14",
        "text": "Rav and Shmuel harmonize both texts brilliantly: consecration less than two years before “Yovel” “is” technically valid, but it cannot be redeemed at a prorated discount (“l'higra'on”)—you would owe the full 50 “shekel”! Therefore the Mishnah offers sound financial advice: “chus al nechasav” ('spare your assets') and do not consecrate then."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Tosafos on Arakhin 24a",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.24a",
+       "text": "Tosafos notes how Torah law often embeds compassionate “etzah tovah” (practical financial wisdom) within Mishnaic phrasing (“ein makdishin”), just like the prohibition of squandering more than one-fifth of one's assets (“b'Usha”)."
       }
      ]
     },
@@ -42392,6 +42509,12 @@
        "ref": "Arakhin 33a, s.v. Yirmiyahu hechziran",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.33a.5",
        "text": "Rashi explains Rabbi Yochanan's momentous historical resolution: “yovel” indeed stopped when the Ten Tribes were exiled, but the prophet Yirmiyahu journeyed and brought back a remnant of the Ten Tribes, and King Yoshiyahu ben Amon ruled over them. With all twelve tribes represented once more in Eretz Yisrael, “yovel” was restored until the destruction of the First Temple."
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Arakhin 33a, s.v. Yirmiyahu",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.33a.5",
+       "text": "Tosafos reconciles this with “Megillah” 14b, explaining that a representative remnant of each of the Ten Tribes returned (“d'ein kol yoshveiha aleha” requires all twelve tribes to be present, even if not every individual returned)."
       }
      ]
     }
@@ -43346,6 +43469,12 @@
        "ref": "Arakhin 34a, s.v. Rav Ashi amar",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.34a.1",
        "text": "Rashi explains Rav Ashi's crisp opening resolution on the final “amud” of Maseches Arachin: even though a walled city assigned by lot to the Levites must have its wall demolished, what if a Levite sold a house there “before” the wall was torn down? Without Scripture's exemption, one might think the house falls under “batei arei chomah” and forfeits permanently after twelve months!"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Arakhin 34a, s.v. Rav Ashi",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.34a.1",
+       "text": "Tosafos clarifies that the status of a house for the one-year forfeiture rule is evaluated at the moment of sale; hence Rav Ashi's interim window ('sold before demolition') makes the Torah's explicit “ge'ulas olam” exemption indispensable."
       }
      ]
     },
@@ -43462,6 +43591,12 @@
        "ref": "Arakhin 34a, s.v. Mai k'sdei",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.34a.5",
        "text": "Rashi spells out the Gemara's sharp critique of the baraita's “kal vachomer”: the two cases are not comparable! In “another person's” unredeemed field, the “kohen” merely receives a fractional share alongside his brothers; in “his own” field, he wanted to keep the “entire” field for himself!"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Arakhin 34a, s.v. P'richa",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.34a.5",
+       "text": "Tosafos observes that this flaw (“pircha”) collapses the “kal vachomer” completely, compelling the Amoraim Rami bar Chama and Rav Nachman to supply a truer rationale for why Vayikra 27:21 is necessary."
       }
      ]
     },
@@ -43491,6 +43626,12 @@
        "ref": "Arakhin 34a, s.v. V'ish es kodashav",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.34a.6",
        "text": "Rashi explains Rami bar Chama's defense of the verse: it is needed not because of the flawed “kal vachomer”, but because of Bemidbar 5:10 (“v'ish es kodashav lo yihyu”—'a man's holy things shall be his'). Just as a “kohen” may offer his own sacrifices and keep their meat and hides himself without sharing with the serving “mishmar”, one might think he keeps his own “cherem” field too!"
+      },
+      {
+       "author": "Tosafos",
+       "ref": "Arakhin 34a, s.v. Rami bar Chama",
+       "url": "https://www.sefaria.org/Tosafot_on_Arakhin.34a.6",
+       "text": "Tosafos cross-references “Bava Kamma” 109b and “Menachos” 73b, where Bemidbar 5:10 explicitly grants a “kohen” the right to perform the “avodah” of his own “korbanos” and receive their portions."
       }
      ]
     }
