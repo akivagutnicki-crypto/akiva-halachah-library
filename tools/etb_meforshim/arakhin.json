@@ -5293,6 +5293,12 @@
        "ref": "Haggahot Ya'avetz on Arakhin 5a:6",
        "url": "https://www.sefaria.org/Haggahot_Ya'avetz_on_Arakhin.5a.6",
        "text": "Refines the spelling in Tosafot's comment (“mi-kami de-lishma masnisa”) to match the Aramaic phrasing of the Gemara."
+      },
+      {
+       "author": "Haggahot Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Arakhin 5a:1",
+       "url": "https://www.sefaria.org/Haggahot_Ya'avetz_on_Arakhin.5a.1",
+       "text": "Offers a brief textual emendation on the preceding line's Aramaic wording (“ki iba'ya lan mi-kami de-shama'ah”) leading into this Mishnah and baraisa."
       }
      ]
     }
@@ -7987,6 +7993,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Arakhin 7a:4",
+       "url": "https://www.sefaria.org/Rashash_on_Arakhin.7a.4",
+       "text": "The Rashash questions Rashi's remark that “u'meisu” alone already implies two, noting that the verse also explicitly lists 'the man... and the woman.'"
+      }
+     ]
+    },
+    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -8106,6 +8123,12 @@
        "ref": "Rashi on Arakhin 7a:17",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.7a.17",
        "text": "Rashi explains the Mishnah from “Niddah” 44a ('a one-day-old infant inherits and bequeaths'): Rav Sheshes explains it cannot refer merely to his father's estate (which paternal kin would inherit anyway), so it must mean he inherits his mother's estate if she dies first and then bequeaths it to his paternal half-brothers."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 7a:21",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.7a.21",
+       "text": "Rabbeinu Gershom illustrates the case: an infant who survives even one day after his mother's death bridges the inheritance from his mother to his father's other sons from a different wife."
       }
      ]
     },
@@ -10834,6 +10857,12 @@
        "ref": "Chidushei Halachot on Sanhedrin 10b:1",
        "url": "https://www.sefaria.org/Chidushei_Halachot_on_Sanhedrin.10b.1",
        "text": "Maharsha compares Rashi's remarks here with Rashi on “Sanhedrin” 10b regarding how a three-day discrepancy between the “kevi'ah” and the “molad” renders the calendar visibly out of sync."
+      },
+      {
+       "author": "Haggahot Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Arakhin 9a:1",
+       "url": "https://www.sefaria.org/Haggahot_Ya'avetz_on_Arakhin.9a.1",
+       "text": "Ya'avetz confirms the exact phrasing “savrei is'chazuyei is'chazi” as the authentic concluding explanation of the sugya on 9a."
       }
      ]
     },
@@ -11704,6 +11733,12 @@
        "ref": "Torat HaOlah, Part Two 38:7",
        "url": "https://www.sefaria.org/Torat_HaOlah%2C_Part_Two.38.7",
        "text": "Quoting Rabbeinu Bachya (Ki Sisa 32:17), the Rema maps the seven musical instruments listed in Tehillim 150 to the seven planetary spheres (kinnor to Saturn, tof to Jupiter, machol to Mars, minim to the Sun, ugav to Venus, tziltzelei shema to Mercury, teruah to the Moon) and notes that nine total instruments correspond to the nine celestial spheres — Temple music mirrors cosmic harmony."
+      },
+      {
+       "author": "Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Arakhin 10a:1-3",
+       "url": "https://www.sefaria.org/Haggahot_Ya'avetz_on_Arakhin.10a.1",
+       "text": "The Ya'avetz annotates the textual alignment between the Mishnah's counts and the Baraisa of Rabbi Yehudah."
       }
      ]
     },
@@ -12744,6 +12779,12 @@
        "ref": "Tosafot on Arakhin 10b:12:1",
        "url": "https://www.sefaria.org/Tosafot_on_Arakhin.10b.12.1",
        "text": "Tosafos corrects the reading 'v'aleihem amar David' ('and concerning them David said'): those verses appear in I Melachim 7:45 and II Divrei HaYamim 4:16, NOT in Tehillim! Therefore, the correct text should read 'v'aleihem amar kera' ('Scripture says')."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 10b:8",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.10b.8",
+       "text": "Confirms that the mortar imparted a uniquely rich aroma to the compounded ketores."
       }
      ]
     },
@@ -13820,6 +13861,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 11a:23",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_11a:23",
        "text": "Reports Bilvatei’s citation of Rabbi Yochanan from Bamidbar 4:47 (“la’avod avodas avodah” — to perform the service of service): “Which service itself requires another service?” That is shirah, which accompanies the primary sacrificial avodah."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 11a:14",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_11a:14",
+       "text": "Notes that the Gemara also excludes Torah study (divrei Torah) from “avodah she-b’simchah,” keeping the technical halachic reference anchored in Levitical song."
       }
      ]
     },
@@ -16636,6 +16683,12 @@
        "ref": "Mishnat Eretz Yisrael on Mishnah Arakhin 2:5:12",
        "url": "https://www.sefaria.org/Mishnat_Eretz_Yisrael_on_Mishnah_Arakhin.2.5.12",
        "text": "Surveys the historical and halachic role of the silver trumpets blown by kohanim (as distinct from the Levite stringed instruments) and how 120 reflects the maximum ensemble at major festive occasions."
+      },
+      {
+       "author": "Haggahot Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Arakhin 13b:1",
+       "url": "https://www.sefaria.org/Haggahot_Ya'avetz_on_Arakhin.13b.1",
+       "text": "Addresses the textual and numerical details of the twelve Levites on the duchen and notes the harmonizing relationship between the instrumental count and the scriptural families of singers."
       }
      ]
     },
@@ -16687,6 +16740,12 @@
        "ref": "Mishnat Eretz Yisrael on Mishnah Arakhin 2:5:14",
        "url": "https://www.sefaria.org/Mishnat_Eretz_Yisrael_on_Mishnah_Arakhin.2.5.14",
        "text": "Notes the acoustic role of the bronze cymbals (metziltayim) as a percussive marker signaling the beginning and pauses of the Levites' choral shirah."
+      },
+      {
+       "author": "Haggahot Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Arakhin 13b:2",
+       "url": "https://www.sefaria.org/Haggahot_Ya'avetz_on_Arakhin.13b.2",
+       "text": "Further refines the reading of the gemara's proof text from I Chronicles regarding the twelve members of each musical watch."
       }
      ]
     },
@@ -18149,6 +18208,12 @@
        "ref": "Haggahot Ya'avetz on Arakhin 14a:2",
        "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Arakhin.14a.2",
        "text": "Refines the textual formulation concerning the spacing of three trees in a beis se'ah."
+      },
+      {
+       "author": "Haggahot Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Arakhin 14a:2",
+       "url": "https://www.sefaria.org/Haggahot_Ya'avetz_on_Arakhin.14a.2",
+       "text": "Refines the textual formulation concerning the spacing of three trees in a beis se'ah."
       }
      ]
     },
@@ -18880,6 +18945,12 @@
        "ref": "Tosafot Yom Tov on Mishnah Arakhin 7:1:6",
        "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Arakhin_7:1:6",
        "text": "Examines how the requirement of arable soil ('fit for sowing') interacts with the broader definition of a field in Mishnah Arakhin."
+      },
+      {
+       "author": "Haggahot Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Arakhin 14b:1–2",
+       "url": "https://www.sefaria.org/Haggahot_Ya'avetz_on_Arakhin.14b.1",
+       "text": "Rabbi Yaakov Emden comments on the scope of the inference from our Mishnah to Bava Kamma 33a."
       }
      ]
     },
@@ -21005,6 +21076,12 @@
        "ref": "Rashi on Arakhin 15b:5:1",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin_15b:5:1",
        "text": "Rashi elucidates the anatomical parable: unlike every other limb which stands erect, the tongue lies flat inside the mouth and is enclosed by two protective walls—the wall of teeth (bone) and the wall of lips (flesh)—so that a person must consciously pause before releasing speech."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 15b:2",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_15b:2",
+       "text": "Rabbeinu Gershom notes that the verse \"What shall be given to you, deceitful tongue?\" (Psalms 120:3) portrays Hashem Himself admonishing the tongue: even with two walls holding it captive, it still finds a way to burst forth with deceit."
       }
      ]
     },
@@ -21022,6 +21099,12 @@
        "ref": "Ben Yehoyada on Arakhin 15b:2",
        "url": "https://www.sefaria.org/Ben_Yehoyada_on_Arakhin_15b:2",
        "text": "The Ben Yehoyada notes the spiritual symbolism of two walls: the inner wall of teeth represents “din” (strict boundary and discipline), while the outer wall of lips represents “rachamim” (softness and kindness)—both must be engaged to guard speech."
+      },
+      {
+       "author": "Ben Yehoyada",
+       "ref": "Ben Yehoyada on Arakhin 15b:7",
+       "url": "https://www.sefaria.org/Ben_Yehoyada_on_Arakhin_15b:7",
+       "text": "The Ben Yehoyada notes the coordination between Heaven above and Gehenna below: there is nowhere to hide when both vertical poles of justice converge on the deceitful tongue."
       }
      ]
     },
@@ -27717,6 +27800,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 18b:6",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_18b.6",
        "text": "Confirms the foundational exegetical rule: a “gezeirah shavah” must yield a genuine legal innovation (“mai ahani”)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 18b:7",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_18b.7",
+       "text": "Explains “mimkaro shelo v'lo l'minyan olam”: the redemption clock is personal to the transaction, not tied to Tishrei."
       }
      ]
     },
@@ -30631,6 +30720,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Petach Einayim (Chida)",
+       "ref": "Petach Einayim on Arakhin 20a:1",
+       "url": "https://www.sefaria.org/Petach_Einayim_on_Arakhin_20a.1",
+       "text": "Refers to his practical halachic analysis in “Birkei Yosef” (“Yoreh De'ah” 258) on converting imprecise “erech” vows into enforceable “damim” payments."
+      }
+     ]
+    },
+    {
      "cat": "TorahLM",
      "entries": [
       {
@@ -31368,6 +31468,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 20b:4",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_20b.4",
        "text": "Explains the Mishnah's contrast: saying “zeh” ('this') designates only the specific item without accepting personal liability (“achrayus”)."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 20b:3",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_20b.3",
+       "text": "Notes that 'this house is a “korban”' consecrates it for its monetary value."
       }
      ]
     },
@@ -31879,6 +31985,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 21a:4",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.21a.4",
        "text": "Rabbeinu Gershom explains that once the tenant benefits from the consecrated dwelling and becomes liable for a korban me'ilah, the rental value exits into chullin—requiring the Gemara to reinterpret the consecration as targeting the future rent money rather than the physical house."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 21a:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.21a.5",
+       "text": "Rabbeinu Gershom summarizes Rav Yehudah in the name of Rav: only Rabbi Meir allows 'lich'sheyavo secharo yikdash' to take effect prospectively, thereby saving the tenant from me'ilah while directing the rent to hekdesh."
       }
      ]
     },
@@ -32290,6 +32402,12 @@
        "ref": "Lechem Mishneh on Mishneh Torah, Nazariteship 10:8",
        "url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Nazariteship.10.8.1",
        "text": "The Lechem Mishneh analyzes the halachic consequence of the fact that we do not rule like Rabbi Yishmael ben Rabbi Yehudah ben Berokah l'halachah (cf. Rashash on 21a:7), meaning that according to the accepted halachah the metzora's olah does not delay his eating kodashim—and therefore would be subject to memashkenin."
+      },
+      {
+       "author": "Haggahot Ya'avetz",
+       "ref": "Haggahot Ya'avetz on Arakhin 21a:1",
+       "url": "https://www.sefaria.org/Haggahot_Ya'avetz_on_Arakhin.21a.1",
+       "text": "Rabbi Yaakov Emden annotates Rav Pappa's opening statement, highlighting how the Gemara uses the dual-exception structure to confirm the exact rationale behind memashkenin."
       }
      ]
     }
@@ -33721,6 +33839,12 @@
        "ref": "Rashba on Ketubot 97b:1",
        "url": "https://www.sefaria.org/Rashba_on_Ketubot_97b.1",
        "text": "Weighs whether collecting a divorcee's “kesubah” from minor orphans reflects the view of “mishum china” (marital favor) even when no “mezonos” are draining the estate."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 22a:5",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin_22a.5",
+       "text": "Emphasizes that “ein nizkakin” applies solely while the orphans are minors; once they reach majority (“gadlus”), “beis din” certainly attends to their property to satisfy their father's creditors."
       }
      ]
     }
@@ -41183,6 +41307,12 @@
        "ref": "Rabbeinu Gershom on Arakhin 31a:3",
        "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.31a.3",
        "text": "Explains that even if the buyer held the house for six or eight months and deducts nothing from the redemption price, it is “k'min ribis” only in appearance. It is not actual “ribis” because the Torah granted the buyer full ownership and enjoyment during the interim."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 31a:6",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.31a.6",
+       "text": "Briefly clarifies “ad melos lo shanah” as referring strictly to the original sale by the homeowner, not any subsequent resale between buyers."
       }
      ]
     }
@@ -41301,6 +41431,12 @@
        "ref": "Rashi on Arakhin 31a:8",
        "url": "https://www.sefaria.org/Rashi_on_Arakhin.31a.8",
        "text": "Illustrates “me'eis l'eis” concretely: if a house is sold at midday on 1 Nisan, the year does not expire at dawn on 1 Nisan the following year, but only at midday on 1 Nisan."
+      },
+      {
+       "author": "Rabbeinu Gershom",
+       "ref": "Rabbeinu Gershom on Arakhin 31a:13",
+       "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Arakhin.31a.13",
+       "text": "Tracks Rebbi's counterpoint: because Rebbi reserves “yamim” for the two-day minimum hold, he turns to “temimah” to derive “me'eis l'eis”—before the Gemara immediately challenges that “temimah” is already needed for intercalation."
       }
      ]
     }
