@@ -339,7 +339,7 @@ function shlSiman(t, n) {
 }
 function shlCtx() {
   const p = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
-  const daf = (book, a, yer) => ({ label: `${book} ${a}`, urls: [...SHP_FEATURED.map(n => SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&teacher=' + encodeURIComponent(n)), SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a, SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&q=Tosafos'],
+  const daf = (book, a, yer) => ({ label: `${book} ${a}`, urls: [...SHP_FEATURED.map(n => SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&teacher=' + encodeURIComponent(n)), SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a, ...['Tosafos', 'Rashi', 'amud', 'chazara', 'daf yomi', 'iyun', 'shiur'].map(q => SHL + 'book=' + encodeURIComponent(book) + '&daf=' + a + '&q=' + encodeURIComponent(q))],
     ok: x => (shpCover(x.title, a) || shlHebDaf(x.title) === parseInt(a)) && (yer || !/yerushalmi/i.test(x.title)), what: 'this daf' });
   const bk = pk => (typeof bookOf === 'function' && bookOf(pk)) || null;
   if (p[0] === 'elucidated' && p[1] && p[2]) { if (etbYer(p[1])) return /^\d+[ab]$/.test(p[2]) ? daf('Shekalim', p[2], true) : null; const b = bk(p[1]); return b ? daf(b.t, p[2]) : null; }
@@ -383,7 +383,7 @@ async function ahsYomi(sec, n) {
 async function etbShiurim() {
   const c = shlCtx(); if (!c) return;
   $('#noteTitle').textContent = `Shiurim on ${c.label}`; $('#noteBody').innerHTML = '<p class="loading">Finding shiurim…</p>'; $('#noteModal').hidden = false;
-  const T = await Promise.all(c.urls.map(u => fetch(u).then(r => r.text()).catch(() => '')));
+  const T = await Promise.all(c.urls.map((u, i) => new Promise(r => setTimeout(r, i * 180)).then(() => fetch(u)).then(r => r.text()).catch(() => '')));
   const t = T.join('\n'), busy = /Rate limited/i.test(t);
   const seen = new Set(), seenT = new Set(), L = [];
   for (const ln of t.split('\n')) {
@@ -420,19 +420,19 @@ async function shlFeatured() {
   host.insertAdjacentHTML('beforeend', '<span id="shlFeat"></span>');
   const key = (rashi ? 'R' : 'T') + b.p + ':' + d; let L = SHL_FEAT[key];
   if (!L) {
-    const u = SHL + 'book=' + encodeURIComponent(b.t) + '&daf=' + a + '&teacher=' + encodeURIComponent(rashi ? 'Moshe Pessin' : 'Schwartzberg') + (tos ? '&q=Tosafos' : '');
-    const t = await fetch(u).then(r => r.text()).catch(() => ''); L = [];
+    const base = SHL + 'book=' + encodeURIComponent(b.t) + '&daf=' + a;
+    const t = (await Promise.all((rashi ? [base + '&teacher=Moshe+Pessin'] : [base + '&teacher=Schwartzberg&q=Tosafos', base + '&q=Tosafos', base + '&q=Tosfos']).map((u, i) => new Promise(r => setTimeout(r, i * 180)).then(() => fetch(u)).then(r => r.text()).catch(() => '')))).join('\n'); L = [];
     for (const ln of t.split('\n')) { const m = ln.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\*\s*—\s*([^·]*)·\s*([^—(]*)/); if (!m) continue;
       const title = m[1].trim(), au = (ln.match(/\[(?:audio|video)\]\(([^)]+)\)/) || [])[1] || '';
-      if (!au || !(shpCover(title, a) || shlHebDaf(title) === d) || (tos && !/tosaf/i.test(m[4]))) continue;
+      if (!au || !(shpCover(title, a) || shlHebDaf(title) === d) || (tos && !/tosaf|tosf|tosef|תוספות|תוס'/i.test(m[1] + ' ' + m[4]))) continue;
       if (!L.some(x => x.au === au)) L.push({ title, au, link: m[2], teacher: m[3].trim() }); }
     if (rashi) L.sort((x, y) => (/rashi only/i.test(y.title) ? 1 : 0) - (/rashi only/i.test(x.title) ? 1 : 0));
-    if (tos) { const want = a.endsWith('a') ? /amud\s+a/i : /amud\s+b/i; L.sort((x, y) => (want.test(y.title) ? 1 : 0) - (want.test(x.title) ? 1 : 0)); }
+    if (tos) { const want = a.endsWith('a') ? /amud\s+a/i : /amud\s+b/i, sz = x => (/schwartzberg/i.test(x.teacher) ? 2 : 0) + (want.test(x.title) ? 1 : 0); L.sort((x, y) => sz(y) - sz(x)); }
     SHL_FEAT[key] = L;
   }
   const el = document.getElementById('shlFeat'); if (!el || !L.length) return;
   const who = rashi ? 'Rabbi Pessin' : 'Rabbi Schwartzberg';
-  el.innerHTML = L.slice(0, rashi ? 1 : 2).map(x => `<button type="button" class="shp-listen shl-feat" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}" title="${esc(x.title)}">▶ ${who}: ${esc(x.title)}</button>`).join('');
+  el.innerHTML = L.slice(0, rashi ? 1 : 3).map(x => `<button type="button" class="shp-listen shl-feat" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}" title="${esc(x.title + ' — ' + x.teacher)}">▶ ${/schwartzberg/i.test(x.teacher) || rashi ? who : esc(x.teacher.split(';')[0])}: ${esc(x.title)}</button>`).join('');
 }
 new MutationObserver(() => { shlButton(); shlFeatured(); }).observe(document.getElementById('view') || document.body, { childList: true, subtree: false });
 window.addEventListener('hashchange', () => setTimeout(() => { shlButton(); shlFeatured(); }, 50));
