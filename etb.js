@@ -391,6 +391,8 @@ async function shIxFor(pk, a) {
     o.push({ title: r[0], teacher: r[1], series: r[2], au: r[3], link: r[4], kind: r[6] || '', whole }); }
   return o;
 }
+/* English shiurim only: no title in Hebrew letters alone, and none marked Yiddish, Hebrew (Ivrit), Spanish or Russian */
+function shlEnglish(x) { const t = x.title || ''; return /[A-Za-z]{2}/.test(t) && !/yiddish|\bivrit\b|\bhebrew\b|espa[nñ]ol|spanish|russian|עברית|אידיש/i.test(t + ' ' + (x.series || '')); }
 async function etbShiurim() {
   const c = shlCtx(); if (!c) return;
   $('#noteTitle').textContent = `Shiurim on ${c.label}`; $('#noteBody').innerHTML = '<p class="loading">Finding shiurim…</p>'; $('#noteModal').hidden = false;
@@ -401,7 +403,7 @@ async function etbShiurim() {
     const m = ln.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\*\s*—\s*([^·]*)·\s*([^—(]*)/); if (!m) continue;
     const [, title, link, teacher, series] = m; const x = { title: title.trim(), link, teacher: teacher.trim(), series: series.trim() };
     const tk = (x.title + '|' + x.teacher).toLowerCase().replace(/\s+/g, ' ');
-    if (seen.has(link) || seenT.has(tk) || !c.ok(x)) continue; seen.add(link); seenT.add(tk);
+    if (seen.has(link) || seenT.has(tk) || !c.ok(x) || !shlEnglish(x)) continue; seen.add(link); seenT.add(tk);
     x.au = (ln.match(/\[(?:audio|video)\]\(([^)]+)\)/) || [])[1] || ''; if (c.place) { x.ext = x.link; x.link = c.place(x); x.inapp = 1; } L.push(x);
   }
   if (c.pk) { const pg = (location.hash.match(/^#\/(tosafos|rashi)\//) || [])[1], want = pg === 'tosafos' ? 'T' : pg === 'rashi' ? 'R' : '';
