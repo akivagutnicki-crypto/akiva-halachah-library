@@ -29,7 +29,7 @@ const saAudio = (() => {
       const to = r[3] > n ? ' to end of siman' : r[4] !== f ? '–' + r[4] : '';
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mb-at mb-exact'; btn.dir = 'ltr'; btn.dataset.ou = r[8];
       btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-label', 'Shulchan Aruch Yomi, Rabbi Yosef Miller, ' + ref(r));
-      btn.textContent = `▶ SA Yomi · R’ Miller · Se’if ${f}${to}`;
+      btn.textContent = r[1] < n ? `▶ SA Yomi · R’ Miller · from ${r[1]}:${r[2]}, through ${r[3] > n ? 'this siman' : 'se’if ' + r[4]}` : `▶ SA Yomi · R’ Miller · Se’if ${f}${to}`;
       btn.addEventListener('click', () => open(sec, n, f, r, D));
       p.append(btn);
     }
