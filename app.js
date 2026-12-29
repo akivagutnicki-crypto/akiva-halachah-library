@@ -165,7 +165,7 @@ async function reader(sec, w, siman, anchor) {
   <div class="r-head"><div><div class="kick">${esc(secD.name)} · ${esc(WORKS[w].name)}</div><h1>${meta.lab ? esc(meta.t || meta.lab) : esc(label(sec, siman)) + (meta.t ? ' · ' + esc(meta.t) : '')}</h1>${meta.he ? `<p class="r-sub" lang="he" dir="rtl" style="font-family:var(--he);font-size:20px">${esc(meta.heT || '')}</p>` : ''}</div>
     <button class="icon-btn" id="bmBtn" aria-label="Bookmark">${isBookmarked() ? '★' : '☆'}</button></div>
   <div class="toolbar"><div class="tabs" role="tablist">${tabs}</div>
-    <div class="controls">
+    <div class="controls">${tzDaf(sec, w, siman, anchor)}
     </div></div>
   <div class="reader" id="reader"><article class="text" id="text"><div class="loading">Loading…</div></article>
     <aside class="side-col" id="sideCol"></aside></div>
@@ -183,6 +183,13 @@ async function reader(sec, w, siman, anchor) {
   if (!article.isConnected) return;
   if (anchor) jump(anchor); else window.scrollTo(0, 0);
   remember();
+}
+/* the phrase-by-phrase page laid out like the printed sefer (mb.html), for the works that have one */
+const TZ_WORKS = { mb: 'מִשְׁנָה בְּרוּרָה', sa: 'מִשְׁנָה בְּרוּרָה' };
+function tzDaf(sec, w, siman, anchor) {
+  if (sec !== 'oc' || !TZ_WORKS[w] || !/^\d+$/.test(siman)) return '';
+  const se = (String(anchor || '').match(/^s(\d+)/) || [])[1] || '';
+  return `<a class="chip mb-daf" href="mb.html${w === 'sa' || w === 'mb' ? '' : '?w=' + w}#${siman}${se ? ':' + se : ''}"><b><bdi dir="rtl">צורת הדף</bdi> · Tzuras HaDaf ›</b></a>`;
 }
 const ANL = { sa: 'Se’if', ah: 'Se’if', harav: 'Se’if', heatid: 'Se’if', mb: 'Se’if katan', kh: 'Os', bh: 'Note', mt: 'Halachah' };
 function pickWork(sec, siman, w) { const m = CAT.sections[sec].simanim[siman]; return m && m.w.includes(w) ? w : firstWork(sec, siman); }

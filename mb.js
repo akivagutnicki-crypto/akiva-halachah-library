@@ -1,0 +1,574 @@
+/* Shulchan Aruch · Mishnah Berurah — tzuras hadaf, phrase by phrase (mb.html#<siman>:<se'if>), all of Orach Chaim (simanim 1–697, the six volumes).
+   Laid out like the printed Mishnah Berurah: the Shulchan Aruch (with the Rema) across the top, the Mishnah Berurah beside the Biur Halachah,
+   the Sha'ar HaTziyun across the bottom, the Be'er HaGolah and the sources in the margins.
+   Text from the library's own pages (data/pages/mb-oc-<siman>), Be'er HaGolah from data/bh. Every phrase is its own unit. */
+(() => {
+  const SEC = 'oc', LAST = 697;
+  const COLS = ['s', 'm', 'h', 'z'];
+  const NAME = { s: 'Shulchan Aruch', m: 'Mishnah Berurah', h: 'Biur Halachah', z: "Sha'ar HaTziyun" };
+  const HE = { s: 'שֻׁלְחָן עָרוּךְ', m: 'מִשְׁנָה בְּרוּרָה', h: 'בֵּאוּר הֲלָכָה', z: 'שַׁעַר הַצִּיּוּן' };
+  const $ = id => document.getElementById(id);
+  const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  let siman = 0, seif = 0, PG = null, SEIFS = [], U = { s: [], m: [], h: [], z: [] }, cur = { col: 's', i: 0 }, last = { s: 0, m: 0, h: 0, z: 0 }, NOTES = {};
+
+  async function gz(url) {
+    try {
+      const r = await fetch(url); if (!r.ok) return null;
+      const buf = await r.arrayBuffer(), b = new Uint8Array(buf);
+      if (b[0] === 0x1f && b[1] === 0x8b) return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+      return JSON.parse(new TextDecoder().decode(buf));
+    } catch { return null; }
+  }
+  const noNik = t => (t || '').replace(/[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g, '');
+  const GEMT = n => { const o = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], t = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], h = ['', 'ק', 'ר', 'ש', 'ת'];
+    let s = ''; while (n >= 400) { s += 'ת'; n -= 400; } if (n >= 100) { s += h[Math.floor(n / 100)]; n %= 100; }
+    if (n === 15) return s + 'טו'; if (n === 16) return s + 'טז'; return s + t[Math.floor(n / 10)] + o[n % 10]; };
+  const GV = { 'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, 'ך': 20, 'ל': 30, 'מ': 40, 'ם': 40, 'נ': 50, 'ן': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'ף': 80, 'צ': 90, 'ץ': 90, 'ק': 100, 'ר': 200, 'ש': 300, 'ת': 400 };
+  const gval = t => [...noNik(t)].reduce((n, c) => n + (GV[c] || 0), 0);
+  const lett = n => { const s = GEMT(n); return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳'; };
+  function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  const strip = h => (h || '').replace(/<[^>]+>/g, '').trim();
+
+  /* ---------- reading one block of the library page into phrases ---------- */
+  function spans(html) {
+    const d = document.createElement('div'); d.innerHTML = html; const p = d.firstElementChild; if (!p) return [];
+    const kids = [...p.children].filter(e => e.tagName === 'SPAN' && /\b(he|en)\b/.test(e.className));
+    const out = []; let hk = -1;
+    for (let k = 0; k < kids.length; k++) {
+      const e = kids[k];
+      if (e.classList.contains('he')) {
+        hk++; const nx = kids[k + 1];
+        const prev = out[out.length - 1];
+        if (nx && nx.classList.contains('en') && /^[\s()\[\].,:;׃]*$/.test(e.textContent) && prev && prev.he != null && prev.en == null && prev.hk > 0) { prev.en = nx.innerHTML; k++; continue; }   // a stray "(" carrying the English of the citation before it
+        if (nx && nx.classList.contains('en')) { out.push({ he: e.innerHTML, en: nx.innerHTML, hk }); k++; }
+        else out.push({ he: e.innerHTML, en: null, hk });
+      } else out.push({ he: null, en: e.innerHTML, hk: -1 });
+    }
+    return out;
+  }
+  const isLabel = p => p.he != null && (p.en == null ? strip(p.he).length <= 8 : /^סעיף( קטן)? [א-ת"׳״']+$/.test(noNik(strip(p.he)).trim()));
+  const enOf = h => { const ns = [...(h || '').matchAll(/data-n="(\d+)"/g)].map(m => m[1]); return { en: (h || '').replace(/<sup class="n"[^>]*>.*?<\/sup>/g, '').replace(/<a [^>]*>(.*?)<\/a>/g, '$1').replace(/<\/?b>/g, ''), ns }; };
+
+  /* the whole siman → se'ifim, each with its Shulchan Aruch text, Mishnah Berurah se'ifim katanim (each with its Sha'ar HaTziyun), Biur Halachah items */
+  function parse(pg) {
+    const B = pg.blocks, S = []; let cur = null, sk = null, inBH = false, bh = null;
+    B.forEach((b, bi) => {
+      const a = (b.match(/data-a="([a-z])(\d+)"/) || []);
+      if (/^<p class="h1"/.test(b)) { inBH = /בֵּאוּר הֲלָכָה|באור הלכה|ביאור הלכה/.test(b); return; }
+      if (inBH) {
+        if (/^<p class="h2"/.test(b)) { const t = noNik(strip(b)), m = t.match(/על סעיף ([א-ת"׳״']+)/), e = t.match(/Se.if [^(]*\((\d+)\)/); const n = m ? gval(m[1].replace(/["׳״']/g, '')) : e ? +e[1] : 0; bh = S.find(x => x.n === n) || null; return; }
+        if (bh) bh.bh.push({ bi, html: b, star: /^<p><span class="en"><b>\*<\/b>/.test(b) });
+        return;
+      }
+      if (a[1] === 's') { cur = { n: +a[2], bi, sa: null, em: [], mb: [], bh: [] }; S.push(cur); sk = null; return; }
+      if (!cur) return;
+      if (/^<p class="em"/.test(b)) { cur.em.push(b); return; }
+      if (a[1] === 'k') { sk = { n: +a[2], bi, html: b, z: [] }; cur.mb.push(sk); return; }
+      if (/שַׁעַר הַצִּיּוּן/.test(b.slice(0, 160))) { if (sk) sk.z.push({ bi, html: b }); return; }
+      if (/^<p class="h2"/.test(b)) return;   // "Mishnah Berurah on Se'if N"
+      if (!cur.sa && /^<p>/.test(b)) cur.sa = { bi, html: b };
+    });
+    return S;
+  }
+
+  /* markers inside the text: (א) Mishnah Berurah in the Shulchan Aruch, * Biur Halachah, (א) Sha'ar HaTziyun in the Mishnah Berurah */
+  function markSA(he, mbL, st) {
+    he = he.replace(/\(([א-ת]{1,3})\)/g, (all, l) => mbL[l] ? '<span class="mkr m" data-k="' + mbL[l] + '">(' + l + ')</span>' : all);
+    return he.replace(/\*/g, () => '<span class="mkr h" data-k="' + (st.n++) + '">*</span>');
+  }
+  const markMB = (he, zL) => he.replace(/\(([א-ת]{1,3})\)/g, (all, l) => zL[l] ? '<span class="mkr z" data-k="' + l + '">(' + l + ')</span>' : all);
+
+  const cnik = () => document.body.classList.contains('cnik'), snik = () => !document.body.classList.contains('nonik');
+  function phrase(col, host, u) {
+    const e = mk('span', 'ph' + (u.dh ? ' dh' : '') + (u.rema ? ' rema' : ''));
+    const raw = u.mh || u.he, shown = col === 's' ? (snik() ? raw : noNik(raw)) : cites(cnik() ? raw : noNik(raw));
+    e.appendChild(mk('span', 'h', shown)); e.firstChild.dataset.v = raw;
+    e.appendChild(mk('span', 'gloss', u.en || ''));
+    u.el = e; u.col = col; u.i = U[col].length; e.dataset.c = col; e.dataset.i = u.i;
+    U[col].push(u); host.appendChild(e); host.appendChild(document.createTextNode(' '));
+  }
+
+  function build(S) {
+    const main = $('main'); main.innerHTML = ''; U = { s: [], m: [], h: [], z: [] }; NOTES = PG.notes || {};
+    const mbL = {}; S.mb.forEach(k => { mbL[GEMT(k.n)] = k.n; });
+    const zL = {}; S.mb.forEach(k => k.z.forEach(z => spans(z.html).forEach(p => { const m = p.he && p.he.match(/^<b>\(([א-ת]{1,3})\)\s*<\/b>/); if (m) zL[m[1]] = 1; })));
+    // Shulchan Aruch
+    const sat = mk('div', 'sat'); sat.dataset.c = 's'; sat.tabIndex = 0; main.appendChild(sat);
+    if (S.sa) {
+      let rema = false; const st = { n: 0 };
+      for (const p of spans(S.sa.html)) {
+        if (p.he == null) continue;
+        if (!sat.querySelector('.ph') && isLabel(p)) { sat.appendChild(mk('span', 'seifl', lett(S.n))); sat.appendChild(document.createTextNode(' ')); continue; }
+        if (p.en == null) p.en = '';
+        if (/^הגה/.test(noNik(strip(p.he)))) rema = true;
+        const { en, ns } = enOf(p.en);
+        const mh = markSA(p.he, mbL, st), mbs = [...mh.matchAll(/class="mkr m" data-k="(\d+)"/g)].map(m => +m[1]), bhs = [...mh.matchAll(/class="mkr h" data-k="(\d+)"/g)].map(m => +m[1]);
+        phrase('s', sat, { he: p.he, mh, en, ns, bi: S.sa.bi, hk: p.hk, blk: 0, rema, mbs, bhs, ctx: (rema ? 'Rema' : 'Shulchan Aruch') + ' · se’if ' + S.n });
+      }
+    } else sat.appendChild(mk('div', 'mbempty', 'No Shulchan Aruch text for this se’if.'));
+    // Mishnah Berurah beside the Biur Halachah
+    const w = mk('div', 'mbw'); main.appendChild(w);
+    const bhc = mk('div', 'bhc cm'); bhc.dataset.c = 'h'; bhc.tabIndex = 0; w.appendChild(bhc);
+    if (S.bh.length) bhc.appendChild(mk('div', 'colh', HE.h));
+    let sn = 0;
+    S.bh.forEach((it, k) => {
+      const box = mk('div', 'bhi'); bhc.appendChild(box); if (it.star) box.appendChild(mk('span', 'star', '*'));
+      const star = it.star ? sn++ : null;
+      const lab = spans(it.html).find(x => x.he != null && x.en == null); if (lab && !it.star) box.appendChild(mk('b', 'bhlab', strip(lab.he) + ' '));
+      let first = true;
+      for (const p of spans(it.html)) { if (p.he == null || p.en == null) continue; const { en, ns } = enOf(p.en);
+        phrase('h', box, { he: p.he, en, ns, bi: it.bi, hk: p.hk, blk: k, star, dh: first && it.star, first, ctx: 'Biur Halachah · ד״ה ' + noNik(strip(spans(it.html).find(x => x.he && x.en) ? spans(it.html).find(x => x.he && x.en).he : '')) }); first = false; }
+    });
+    const mbc = mk('div', 'mbc cm'); mbc.dataset.c = 'm'; mbc.tabIndex = 0; w.appendChild(mbc);
+    if (S.mb.length) mbc.appendChild(mk('div', 'colh', HE.m)); else mbc.appendChild(mk('div', 'mbempty', 'No Mishnah Berurah on this se’if.'));
+    const zEnt = [];
+    S.mb.forEach(k => {
+      const box = mk('span', 'sk'); mbc.appendChild(box); mbc.appendChild(document.createTextNode(' '));
+      let first = true, dib = '';
+      for (const p of spans(k.html)) {
+        if (p.he == null) continue;
+        if (first && isLabel(p)) { const s = mk('span', 'skn', '(' + GEMT(k.n) + ')'); s.dataset.sk = k.n; box.appendChild(s); box.appendChild(document.createTextNode(' ')); continue; }
+        if (p.en == null) p.en = '';
+        const { en, ns } = enOf(p.en); if (first) dib = noNik(strip(p.he));
+        const mh = markMB(p.he, zL), zs = [...mh.matchAll(/class="mkr z" data-k="([^"]+)"/g)].map(m => m[1]);
+        phrase('m', box, { he: p.he, mh, en, ns, bi: k.bi, hk: p.hk, blk: k.n, dh: first, first, zs, ctx: 'Mishnah Berurah · s.k. ' + k.n + (dib ? ' · ד״ה ' + dib : '') }); first = false;
+      }
+      k.z.forEach(z => zEnt.push(z));
+    });
+    // Sha'ar HaTziyun
+    const zt = mk('div', 'zt cm'); zt.dataset.c = 'z'; zt.tabIndex = 0;
+    if (zEnt.length) { main.appendChild(zt); zt.appendChild(mk('div', 'colh', HE.z)); }
+    zEnt.forEach(z => { let L = null;
+      for (const p of spans(z.html)) { if (p.he == null || p.en == null || /שַׁעַר הַצִּיּוּן/.test(p.he)) continue;
+        const m = p.he.match(/^<b>\(([א-ת]{1,3})\)\s*<\/b>/); if (m) L = m[1];
+        const { en, ns } = enOf(p.en);
+        phrase('z', zt, { he: m ? p.he.replace(m[0], '<span class="zl">(' + m[1] + ')</span> ') : p.he, en, ns, bi: z.bi, hk: p.hk, blk: L, first: !!m, ctx: "Sha'ar HaTziyun (" + (L || '') + ')' }); }
+    });
+    // footnote marks at the end of each unit that has notes are shown in the pop-up and the notes pane
+  }
+
+  /* ---------- margins: Be'er HaGolah and the sources of the se'if ---------- */
+  function margins(S, BH) {
+    const R = $('mgR'), L = $('mgL'); R.innerHTML = ''; L.innerHTML = '';
+    const sec = (host, title, html) => host.appendChild(mk('div', 'sec', '<h4>' + title + '</h4>' + html));
+    const bg = BH ? (BH.notes || []).filter(x => x.seif === S.n) : [];
+    sec(R, 'בְּאֵר הַגּוֹלָה', bg.length ? bg.map(x => '<div class="e bg"><span class="m">' + GEMT(x.n) + '</span>' + x.he + (x.links && x.links.length ? '<br>' + x.links.map(r => '<a href="' + sUrl(r) + '" data-ref="' + r.replace(/"/g, '&quot;') + '" title="' + r + '">' + r.replace(/:\d+$/, '') + '</a>').join(' · ') : '') + '</div>').join('') : '<div class="na">—</div>');
+    const em = S.em.map(b => { const d = document.createElement('div'); d.innerHTML = b; d.querySelectorAll('a').forEach(a => { if (a.dataset.r) { a.dataset.ref = a.dataset.r; a.target = '_blank'; } }); return '<div class="e">' + d.firstElementChild.innerHTML.replace(/<span class="sep"> — <\/span>/g, ' ') + '</div>'; });
+    sec(L, 'מְקוֹרוֹת', em.length ? em.join('') : '<div class="na">—</div>');
+    const sib = SEIFS.map(x => '<a href="#' + siman + ':' + x + '" class="' + (x === seif ? 'on' : '') + '">' + lett(x) + '</a>').join(' ');
+    sec(L, 'סְעִיפִים', '<div class="e sfl">' + sib + '</div>');
+  }
+
+  /* ---------- sources open in the side panel ---------- */
+  let TOC = [], PACKS = {};
+  const ready = Promise.all([gz('data/toc.json'), gz('data/packs.json')]).then(([t, p]) => { TOC = t || []; PACKS = p || {}; });
+  const TN = { 'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy', 'יהושע': 'Joshua', 'שופטים': 'Judges', 'ישעיה': 'Isaiah', 'ישעיהו': 'Isaiah', 'ירמיה': 'Jeremiah', 'ירמיהו': 'Jeremiah', 'יחזקאל': 'Ezekiel', 'הושע': 'Hosea', 'יואל': 'Joel', 'עמוס': 'Amos', 'מיכה': 'Micah', 'זכריה': 'Zechariah', 'מלאכי': 'Malachi', 'תהלים': 'Psalms', 'תהילים': 'Psalms', 'משלי': 'Proverbs', 'איוב': 'Job', 'שיר השירים': 'Song of Songs', 'רות': 'Ruth', 'איכה': 'Lamentations', 'קהלת': 'Ecclesiastes', 'אסתר': 'Esther', 'דניאל': 'Daniel', 'עזרא': 'Ezra', 'נחמיה': 'Nehemiah' };
+  const TNK = Object.keys(TN).sort((x, y) => y.length - x.length);
+  function heCite(c) {
+    c = c.trim().replace(/\s+/g, ' '); let m;
+    for (const bk of TNK) if (c.startsWith(bk + ' ')) {
+      const r = c.slice(bk.length + 1).trim(), en = TN[bk];
+      if ((m = r.match(/^([א-ת]{1,3})["״׳']?\s*[: ]\s*([א-ת]{1,3})["״׳']?$/))) return en + ' ' + gval(m[1]) + ':' + gval(m[2]);
+      if ((m = r.match(/^פרק ([א-ת]{1,3})["״׳']?(?: פסוק ([א-ת]{1,3})["״׳']?)?$/))) return en + ' ' + gval(m[1]) + (m[2] ? ':' + gval(m[2]) : '');
+      return null;
+    }
+    return null;
+  }
+  const cites = h => h.replace(/\(([^()<>]{2,40})\)/g, (all, c) => { const r = heCite(noNik(c)); return r ? '(<span class="cite" data-ref="' + r + '" data-lbl="' + noNik(c).replace(/"/g, '&quot;') + '">' + c + '</span>)' : all; });
+  const SECS = { 'Orach Chayim': 'oc', "Yoreh De'ah": 'yd', 'Even HaEzer': 'eh', 'Choshen Mishpat': 'cm' };
+  const sUrl = r => 'https://www.sefaria.org/' + encodeURIComponent(r.replace(/ /g, '_')).replace(/%3A/g, '.').replace(/%2C/g, ',') + '?lang=bi';
+  function resolve(r) {
+    let m;
+    if ((m = r.match(/^#\/read\/(\w+)\/(\w+)\/(\d+)(?:\/([a-z])(\d+))?/))) return { k: 'app', sec: m[1], w: m[2], si: +m[3], an: m[4] ? m[4] + m[5] : '' };
+    if ((m = r.match(/^Shulchan Arukh, (.+?) (\d+)(?::(\d+))?/)) && SECS[m[1]]) return { k: 'sa', sec: SECS[m[1]], si: +m[2], se: m[3] ? +m[3] : 0 };
+    if ((m = r.match(/^(.+?) (\d+[ab])(?::(\d+)(?:-(\d+))?)?$/)) && PACKS[m[1]] && PACKS[m[1]].t === 'daf') return { k: 'txt', p: PACKS[m[1]].p, ch: m[2], a: +(m[3] || 0), b: +(m[4] || m[3] || 0), t: m[1], daf: 1 };
+    if ((m = r.match(/^(.+?) (\d+)(?::(\d+)(?:-(\d+))?)?$/)) && PACKS[m[1]] && PACKS[m[1]].t === 'chap') return { k: 'txt', p: PACKS[m[1]].p, ch: m[2], a: +(m[3] || 0), b: +(m[4] || m[3] || 0), t: m[1] };
+    return null;
+  }
+  const TABS = [];
+  function panel() {
+    let p = $('side'); if (p) return p;
+    p = mk('aside', ''); p.id = 'side'; p.setAttribute('aria-label', 'Source');
+    p.innerHTML = '<div class="sdh"><div class="sdk"></div><button class="sdx" title="Close (Esc)">✕</button></div><div class="sdt"></div><div class="sdtt"></div><div class="sda"></div><div class="sdb"></div>';
+    document.body.appendChild(p); p.querySelector('.sdx').onclick = () => sideOff(); return p;
+  }
+  function sideOff() { const p = $('side'); if (p) p.classList.remove('on'); document.body.classList.remove('sdon'); setTimeout(() => bubble(curU()), 260); }
+  function showTab(t) {
+    const p = panel(); const was = p.classList.contains('on'); p.classList.add('on'); document.body.classList.add('sdon'); if (!was) setTimeout(() => bubble(curU()), 260);
+    TABS.forEach(x => x.on = x === t);
+    p.querySelector('.sdk').textContent = t.kind;
+    p.querySelector('.sdtt').innerHTML = '<span class="he">' + t.title + '</span>';
+    p.querySelector('.sdt').innerHTML = TABS.map((x, i) => '<button class="tb' + (x.on ? ' on' : '') + '" data-i="' + i + '">' + x.short + ' <span data-x="' + i + '">×</span></button>').join('');
+    p.querySelectorAll('.sdt .tb').forEach(bt => bt.onclick = e => { const i = +bt.dataset.i; if (e.target.dataset.x != null) { TABS.splice(i, 1); if (!TABS.length) return sideOff(); return showTab(TABS[Math.min(i, TABS.length - 1)]); } showTab(TABS[i]); });
+    const mode = store.get('akiva:daf:sdmode', 'both');
+    p.querySelector('.sda').innerHTML = t.acts + ['both|Hebrew + English', 'he|Hebrew', 'en|English'].map(x => { const [k, l] = x.split('|'); return '<button class="md' + (mode === k ? ' on' : '') + '" data-m="' + k + '">' + l + '</button>'; }).join('');
+    p.querySelectorAll('.sda .md').forEach(bt => bt.onclick = () => { store.set('akiva:daf:sdmode', bt.dataset.m); showTab(t); });
+    const body = p.querySelector('.sdb'); body.className = 'sdb m-' + mode; body.innerHTML = t.html; body.scrollTop = 0;
+    body.querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
+  }
+  const fmtEn = t => '<span class="lit">' + (t || '').replace(/(\([^)]*\)|\[[^\]]*\])/g, '</span><span class="add">$1</span><span class="lit">') + '</span>';
+  async function srcPop(ref, label) {
+    await ready;
+    const R = resolve(ref);
+    if (!R) { window.open(sUrl(ref), '_blank', 'noopener'); return; }
+    const had = TABS.find(x => x.ref === ref); if (had) return showTab(had);
+    const sef = '<a class="pill" href="' + sUrl(ref) + '">Sefaria ↗</a>';
+    const t = { ref, kind: '', title: label || ref, short: label || ref, acts: '', html: '<p class="muted">Loading…</p>' };
+    TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
+    const part = (pg, i0, i1) => { const x = pg.blocks.slice(i0, i1).join(''); const ns = [...new Set([...x.matchAll(/data-n="(\d+)"/g)].map(m => m[1]))];
+      return '<div class="sad">' + x + '</div>' + (ns.length ? '<div class="nh">NOTES</div>' + ns.map(n => pg.notes && pg.notes[n] ? '<div class="fnx" data-n="' + n + '"><b>' + n + '.</b> ' + pg.notes[n] + '</div>' : '').join('') : ''); };
+    if (R.k === 'app' || R.k === 'sa') {
+      const w = R.k === 'sa' ? 'sa' : R.w, an = R.k === 'sa' ? (R.se ? 's' + R.se : '') : R.an;
+      const WN = { sa: 'Shulchan Aruch digest', ah: 'Aruch HaShulchan', mb: 'Mishnah Berurah', harav: 'Shulchan Aruch HaRav', kh: 'Kaf HaChaim', heatid: 'Aruch HaShulchan HeAtid' };
+      t.kind = (WN[w] || w) + ' · Akiva Publishing edition'; t.acts = '<a class="pill dark" href="./#/read/' + R.sec + '/' + w + '/' + R.si + (an ? '/' + an : '') + '">Open in the library ›</a>' + (R.k === 'sa' ? sef : '');
+      const pg = await gz('data/pages/' + w + '-' + R.sec + '-' + R.si + '.json.gz');
+      if (!pg) t.html = '<p>This siman is not in the library yet.</p>';
+      else { const bl = pg.blocks; let i0 = 0, i1 = Math.min(bl.length, 14);
+        if (an) { const j = bl.findIndex(b => b.includes('data-a="' + an + '"')); if (j >= 0) { i0 = j; const n = bl.findIndex((b, k) => k > j && /^<p class="h[12]"/.test(b)); i1 = n > 0 ? n : Math.min(bl.length, j + 14); } }
+        t.html = part(pg, i0, i1); }
+    } else {
+      const bk = TOC.find(b => b.p === R.p) || {};
+      t.kind = R.daf ? 'Gemara' : /^Mishneh Torah/.test(R.t) ? 'Rambam · Mishneh Torah' : /^Mishnah/.test(R.t) ? 'Mishnah' : 'Tanach'; t.short = t.title;
+      t.acts = (R.daf ? '<a class="pill dark" href="./#/t/' + R.p + '/' + R.ch + '">With meforshim ›</a>' : '<a class="pill dark" href="./#/t/' + R.p + '/' + R.ch + '">Open in the library ›</a>') + sef;
+      if (R.daf && !label) t.title = t.short = (bk.he || R.t) + ' ' + R.ch;
+      const pack = await gz('data/texts/' + R.p + '/' + R.ch + '.json.gz');
+      t.html = pack ? pack.s.map((x, k) => [k + 1, x]).filter(([k]) => !R.a || (k >= R.a && k <= R.b)).map(([k, x]) => '<p class="seg"><span class="he blk">' + x[0] + '</span>' + (x[1] ? '<span class="en blk">' + x[1] + '</span>' : '') + '</p>').join('') : '<p>Not in the library yet.</p>';
+    }
+    if (t.on) showTab(t);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('[data-ref]'); if (!a) return;
+    e.preventDefault(); e.stopPropagation(); srcPop(a.dataset.ref, a.dataset.lbl || '');
+  }, true);
+
+  /* ---------- links between the texts ---------- */
+  const curU = () => U[cur.col] && U[cur.col][cur.i];
+  const blkU = (c, b) => U[c].filter(u => u.blk === b);
+  function linked(u) {
+    if (!u) return [];
+    if (u.col === 's') return [...u.mbs.map(b => ({ c: 'm', b })), ...u.bhs.map(b => { const v = U.h.find(w => w.star === b); return v ? { c: 'h', b: v.blk } : null; }).filter(Boolean)].filter(x => blkU(x.c, x.b).length);
+    if (u.col === 'm') { const out = []; const sa = U.s.find(v => v.mbs.includes(u.blk)); if (sa) out.push({ c: 's', i: sa.i }); u.zs.forEach(l => { if (blkU('z', l).length) out.push({ c: 'z', b: l }); }); return out; }
+    if (u.col === 'h') { const sa = u.star != null && U.s.find(v => v.bhs.includes(u.star)); return sa ? [{ c: 's', i: sa.i }] : []; }
+    if (u.col === 'z') { const m = U.m.find(v => v.zs.includes(u.blk)); return m ? [{ c: 'm', i: m.i }] : []; }
+    return [];
+  }
+  const firstOf = l => l.i != null ? l.i : (blkU(l.c, l.b)[0] || {}).i;
+  const lbl = (c, b) => c === 'm' ? 'מ״ב ס״ק ' + GEMT(b) : c === 'h' ? 'בה״ל ד״ה ' + noNik(strip((blkU('h', b)[0] || {}).he || '')).split(' ').slice(0, 4).join(' ') : c === 'z' ? 'שעה״צ (' + b + ')' : 'שו״ע';
+  function card(u) {
+    const cc = $('cc'); cc.innerHTML = '';
+    for (const l of linked(u)) { const i = firstOf(l); if (i == null) continue;
+      const bt = mk('button', 'bc', l.c === 's' ? '↩ שו״ע: ' + noNik(strip(U.s[i].he)) : l.c === 'm' && u.col === 'z' ? '↩ מ״ב: ' + noNik(strip(U.m[i].he)) : lbl(l.c, l.b) + ' ←');
+      bt.onclick = () => { $('pop').dataset.min = ''; select(l.c, i); }; cc.appendChild(bt); }
+  }
+
+  /* ---------- the pop-up ---------- */
+  const SHOW = Object.assign({ com: 1, zt: 1, fn: 1, nk: 0, cp: 0 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:mb:popshow') || '{}'); } catch { return {}; } })());
+  const LBL = { com: 'Mishnah Berurah & Biur Halachah', zt: "Sha'ar HaTziyun", fn: 'Footnotes (sources)', nk: 'Commentary with nikkud', cp: 'Compact: English only' };
+  const pn = t => SHOW.nk ? t : noNik(t);
+  function popSet() {
+    const p = $('pset'); p.innerHTML = Object.keys(LBL).map(k => '<label><input type="checkbox" data-k="' + k + '"' + (SHOW[k] ? ' checked' : '') + '> ' + LBL[k] + '</label>').join('');
+    p.querySelectorAll('input').forEach(i => i.onchange = () => { SHOW[i.dataset.k] = i.checked ? 1 : 0; store.set('akiva:mb:popshow', JSON.stringify(SHOW)); bubble(curU()); });
+  }
+  const cut = (h, n) => { const w = noNik(strip(h)).split(/\s+/); return w.length > n ? w.slice(0, n).join(' ') + ' …' : w.join(' '); };
+  function refBox(c, b, i) {
+    const list = i != null ? [U[c][i]] : blkU(c, b); if (!list.length) return '';
+    const head = c === 'm' ? 'מִשְׁנָה בְּרוּרָה · ס״ק ' + GEMT(b) : c === 'h' ? 'בֵּאוּר הֲלָכָה' : c === 'z' ? 'שַׁעַר הַצִּיּוּן (' + b + ')' : 'שֻׁלְחָן עָרוּךְ';
+    const he = list.map(v => v.dh ? '<b>' + pn(strip(v.he)) + '</b>' : pn(strip(v.he))).join(' ');
+    const en = c === 'z' ? list.map(v => v.en).join(' ') : list[0].en + (list.length > 1 && c !== 's' ? ' — ' + (list[1] ? list[1].en : '') : '');
+    return '<div class="ref" data-c="' + c + '" data-i="' + list[0].i + '"><span class="bl">' + NAME[c] + ' ←</span><span class="he">' + head + ' — ' + (c === 'm' || c === 'h' ? cut(he, 45) : he) + '</span><div class="en">' + fmtEn(c === 'z' ? en : list[0].en) + '</div></div>';
+  }
+  function bubble(u) {
+    const pop = $('pop');
+    if (!u || !document.body.classList.contains('bub') || pop.dataset.min === '1') { pop.hidden = true; document.body.classList.remove('popopen'); return; }
+    pop.classList.toggle('compact', !!SHOW.cp);
+    const notes = SHOW.fn && u.ns.length ? '<div class="nh">NOTES</div>' + u.ns.map(n => NOTES[n] ? '<div class="nt"><b>' + n + '.</b> ' + NOTES[n] + '</div>' : '').join('') : '';
+    let refs = '';
+    for (const l of linked(u)) { if ((l.c === 'm' || l.c === 'h') && !SHOW.com) continue; if (l.c === 'z' && !SHOW.zt) continue; if (l.c === 's' && u.col !== 'z') { refs += refBox('s', null, l.i); continue; } refs += l.i != null ? refBox(l.c, null, l.i) : refBox(l.c, l.b); }
+    if (SHOW.cp) $('popb').innerHTML = '<div class="cpt">' + fmtEn(u.en) + '</div>';
+    else $('popb').innerHTML = '<div class="bh"><div class="sct">' + u.ctx + '</div><span class="he">' + (u.col === 's' ? (snik() ? strip(u.he) : noNik(strip(u.he))) : pn(strip(u.he))) + '</span> — ' + fmtEn(u.en) + '</div>' + (refs ? '<div class="cm2">' + refs + '</div>' : '') + notes;
+    $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
+    $('popb').querySelectorAll('.ref').forEach(x => x.onclick = () => select(x.dataset.c, +x.dataset.i));
+    pop.hidden = false; document.body.classList.add('popopen');
+    const page = document.querySelector('.page').getBoundingClientRect(), r = u.el.getClientRects()[0] || u.el.getBoundingClientRect();
+    const w = SHOW.cp ? Math.min(Math.max(240, Math.min(520, (u.en || '').length * 8.5 + 60)), page.width - 24) : Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24);
+    pop.style.width = w + 'px';
+    let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, Math.min(page.width - w - 12, x)); pop.style.left = x + 'px';
+    const dk = $('dock').getBoundingClientRect(), floor = (dk.height ? Math.min(innerHeight, dk.top) : innerHeight) - 14, roomB = floor - r.bottom - 14, roomA = r.top - 60 - 14;
+    const up = roomB < 260 && roomA > roomB;
+    $('popb').style.maxHeight = Math.max(140, Math.min(innerHeight * .56, (up ? roomA : roomB) - 60)) + 'px';
+    pop.classList.toggle('up', up);
+    pop.style.top = (up ? r.top - page.top - pop.offsetHeight - 12 : r.bottom - page.top + 12) + 'px';
+    pop.style.setProperty('--ax', (r.left + r.width / 2 - page.left - x) + 'px');
+  }
+  function show(u) {
+    bubble(u);
+    $('pk').innerHTML = NAME[u.col] + ' · ' + u.ctx.replace(/^[^·]+· /, '');
+    $('pe').innerHTML = fmtEn(u.en);
+    $('pl').innerHTML = '';
+    $('pn').innerHTML = u.ns.map(n => NOTES[n] ? '<div>' + NOTES[n] + '</div>' : '').join('');
+    $('pn').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
+    card(u);
+  }
+  function select(c, i, o = {}) {
+    if (!U[c] || !U[c].length) return false;
+    i = Math.max(0, Math.min(U[c].length - 1, i));
+    document.querySelectorAll('.ph.sel,.ph.lk').forEach(e => e.classList.remove('sel', 'lk'));
+    cur = { col: c, i }; last[c] = i;
+    const u = U[c][i]; u.el.classList.add('sel');
+    for (const l of linked(u)) (l.i != null ? (l.c === 's' ? [U.s[l.i]] : blkU(l.c, U[l.c][l.i].blk)) : blkU(l.c, l.b)).forEach(v => v.el.classList.add('lk'));
+    if (c !== 's') blkU(c, u.blk).forEach(v => v !== u && v.el.classList.add('lk'));
+    show(u); trSync(u); noteSync(u);
+    if (o.scroll !== false) {
+      if (VIEW === 'split') { u.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => bubble(curU()), 450); }
+      else { const r = u.el.getBoundingClientRect(), dock = matchMedia('(max-width:900px)').matches ? innerHeight * .4 : document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top;
+        if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(curU()), 450); } }
+    }
+    return true;
+  }
+  function move(d) {
+    const n = cur.i + d;
+    if (n >= 0 && n < U[cur.col].length) return select(cur.col, n);
+    if (cur.col === 's' || !U.s.length) turn(d > 0 ? 1 : -1, d > 0 ? null : 'end');
+  }
+  function moveBlk(d) {
+    const u = curU(); if (!u) return; const arr = U[cur.col];
+    if (cur.col === 's') return d > 0 ? toCol('m') : null;
+    if (d > 0) { const n = arr.find(v => v.i > u.i && v.blk !== u.blk); if (n) select(cur.col, n.i); }
+    else { const first = arr.find(v => v.blk === u.blk); if (first.i < cur.i) return select(cur.col, first.i); const p = [...arr].reverse().find(v => v.i < first.i); if (p) select(cur.col, arr.find(v => v.blk === p.blk).i); }
+  }
+  function toCol(c) {
+    if (!U[c].length || c === cur.col) return;
+    const l = linked(curU()).find(x => x.c === c);
+    if (l) return select(c, firstOf(l));
+    select(c, last[c] || 0);
+  }
+
+  /* ---------- the translation page (the library's own interlinear page), alone or beside the page ---------- */
+  let VIEW = store.get('akiva:mb:view', 'daf'), trWin = null, fromTr = false;
+  let DSIDE = store.get('akiva:mb:dside', 'all');
+  let PANE = store.get('akiva:mb:pane', 'mb');
+  const trf = () => $('trf');
+  const trWant = () => PANE === 'sa' ? '#/read/' + SEC + '/sa/' + siman + '/s' + seif : '#/read/' + SEC + '/mb/' + siman + '/s' + seif;
+  function trGo(h) { const f = trf(); if (!f.getAttribute('src')) f.src = './' + h; else if (trWin && trWin.location.hash !== h) trWin.location.hash = h; }
+  function trHook() {
+    const f = trf(); trWin = f.contentWindow; const d = f.contentDocument; if (!d || d.__mbHooked) return; d.__mbHooked = 1;
+    const st = d.createElement('style'); st.textContent = '.dafsel{background:#fff176!important;border-radius:4px;box-shadow:0 0 0 2px #e2c044}.mb-daf{display:none!important}';
+    d.head.appendChild(st);
+    const app = d.getElementById('app'); if (app) app.classList.add('nav-off');
+    d.addEventListener('click', e => {
+      if (PANE !== 'mb' || e.target.closest('a,button,sup.n,summary,details')) return;
+      const sp = e.target.closest('span.he, span.en'); if (!sp) return;
+      let he = sp; while (he && !(he.classList && he.classList.contains('he'))) he = he.previousElementSibling;
+      const p = sp.closest('p'), tx = d.getElementById('text'); if (!p || !tx || p.parentElement !== tx || !he) return;
+      const bi = [...tx.children].indexOf(p), hk = [...p.children].filter(x => x.matches('span.he')).indexOf(he);
+      for (const c of COLS) { const u = U[c].find(v => v.bi === bi && v.hk === hk); if (u) { fromTr = true; $('pop').dataset.min = ''; select(c, u.i); fromTr = false; return; } }
+    }, true);
+  }
+  async function trSync(u) {
+    if (VIEW === 'daf') return;
+    const want = trWant(), base = want.replace(/\/s\d+$/, '');
+    if (!trWin || !trWin.location.hash.startsWith(base)) trGo(want);
+    if (PANE !== 'mb' || !u) return;
+    for (let t = 0; t < 30; t++) {
+      const d = trf().contentDocument, tx = d && d.getElementById('text');
+      if (tx && tx.children.length && trWin.location.hash.startsWith(base)) {
+        d.querySelectorAll('.dafsel').forEach(x => x.classList.remove('dafsel'));
+        const p = tx.children[u.bi]; if (!p) return;
+        const he = [...p.children].filter(x => x.matches('span.he'))[u.hk];
+        if (he) { he.classList.add('dafsel'); let en = he.nextElementSibling; while (en && !en.classList.contains('en')) en = en.nextElementSibling; if (en) en.classList.add('dafsel'); }
+        if (!fromTr) (he || p).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      await new Promise(r => setTimeout(r, 250));
+    }
+  }
+  function noteSync(u) {
+    if (VIEW !== 'split' || !u) return;
+    document.querySelectorAll('#nlist .nn.on').forEach(x => x.classList.remove('on'));
+    const n = u.ns.length && $('nlist').querySelector('.nn[data-n="' + u.ns[0] + '"]');
+    if (n) { u.ns.forEach(k => { const e = $('nlist').querySelector('.nn[data-n="' + k + '"]'); if (e) e.classList.add('on'); }); const L = $('nlist'); L.scrollTo({ top: n.offsetTop - L.offsetTop - 8, behavior: 'smooth' }); }
+  }
+  function setView(v) {
+    VIEW = v; store.set('akiva:mb:view', v);
+    document.body.classList.toggle('split', v === 'split'); document.body.classList.toggle('tr', v === 'tr');
+    document.querySelectorAll('.seg3 button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+    document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px');
+    setTimeout(() => { const u = curU(); if (u) { bubble(u); trSync(u); } else if (v !== 'daf' && siman) trGo(trWant()); }, 350);
+  }
+  function setDside(d) {
+    DSIDE = d; store.set('akiva:mb:dside', d);
+    ['sa', 'mb'].forEach(c => document.body.classList.toggle('only-' + c, d === c));
+    document.querySelectorAll('#dside button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
+    setTimeout(() => { if (d === 'sa' && cur.col !== 's') select('s', last.s || 0); else if (d === 'mb' && (cur.col === 's' || cur.col === 'h') && U.m.length) select('m', last.m || 0); else { const u = curU(); if (u) { u.el.scrollIntoView({ block: 'center' }); bubble(u); } } }, 80);
+  }
+  function paneBtns() { document.querySelectorAll('#pane button').forEach(b => b.classList.toggle('on', b.dataset.p === PANE)); }
+
+  /* ---------- loading a se'if ---------- */
+  let CACHE = {};
+  async function load(si, se, keep) {
+    si = Math.max(1, Math.min(LAST, si | 0 || 1));
+    const tok = si + ':' + se; load.tok = tok;
+    const [pg, bh] = await Promise.all([CACHE[si] ? CACHE[si].pg : gz('data/pages/mb-' + SEC + '-' + si + '.json.gz'), CACHE[si] ? CACHE[si].bh : gz('data/bh/' + SEC + '-' + si + '.json.gz')]);
+    if (load.tok !== tok) return;
+    if (!pg) { $('main').innerHTML = '<div class="mbempty">Siman ' + si + ' is not in the library yet.</div>'; return; }
+    CACHE = { [si]: { pg, bh } };
+    const S = parse(pg); SEIFS = S.map(x => x.n);
+    if (!SEIFS.length) { $('main').innerHTML = '<div class="mbempty">No se’ifim found in siman ' + si + '.</div>'; return; }
+    if (se === 'last') se = SEIFS[SEIFS.length - 1];
+    if (!SEIFS.includes(+se)) se = SEIFS[0];
+    siman = si; seif = +se; PG = pg;
+    store.set('akiva:mb:pos', siman + ':' + seif);
+    if (location.hash.slice(1) !== siman + ':' + seif) history.replaceState(null, '', '#' + siman + ':' + seif);
+    $('siman').value = siman;
+    const ss = $('seif'); ss.innerHTML = ''; SEIFS.forEach(n => ss.appendChild(new Option('סעיף ' + lett(n) + ' · ' + n, n))); ss.value = seif;
+    const S0 = S.find(x => x.n === seif);
+    const h1 = strip(pg.blocks[0] || '').split('—'); 
+    $('ti').textContent = (h1[1] || '').trim() + '   ' + (h1[0] || '').trim();
+    $('dl').textContent = 'סעיף ' + lett(seif);
+    $('en').innerHTML = 'O.C. ' + siman + ':' + seif + ' <a class="elu" href="./#/read/' + SEC + '/mb/' + siman + '/s' + seif + '" target="_blank" title="The full interlinear page in the library">Library ↗</a>';
+    build(S0); margins(S0, bh);
+    // notes pane: the se'if's notes in order
+    const ns = []; COLS.forEach(c => U[c].forEach(u => u.ns.forEach(n => { if (!ns.includes(n)) ns.push(n); })));
+    $('nlist').innerHTML = ns.map(n => NOTES[n] ? '<div class="nn" data-n="' + n + '"><b>' + n + '.</b> ' + NOTES[n] + '</div>' : '').join('') || '<p class="muted">No notes on this se’if.</p>';
+    $('nlist').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
+    $('nlist').querySelectorAll('.nn').forEach(n => n.onclick = e => { if (e.target.closest('a')) return; for (const c of COLS) { const v = U[c].find(w => w.ns.includes(n.dataset.n)); if (v) { $('pop').dataset.min = ''; return select(c, v.i); } } });
+    last = { s: 0, m: 0, h: 0, z: 0 };
+    if (keep == null) $('pop').dataset.min = '1';
+    if (VIEW !== 'daf') trGo(trWant());
+    const c0 = DSIDE === 'mb' && U.m.length ? 'm' : U.s.length ? 's' : COLS.find(c => U[c].length);
+    if (c0) select(c0, keep === 'end' ? U[c0].length - 1 : 0, { scroll: false });
+    window.scrollTo({ top: 0 }); const pgEl = document.querySelector('.page'); if (VIEW === 'split') pgEl.scrollTop = 0;
+  }
+  async function turn(d, keep) {
+    const k = SEIFS.indexOf(seif) + d;
+    if (SEIFS[k] != null) return load(siman, SEIFS[k], keep);
+    const s2 = siman + d; if (s2 < 1 || s2 > LAST) return;
+    return load(s2, d > 0 ? 0 : 'last', keep);
+  }
+
+  /* ---------- mouse, trackpad, touch, keyboard ---------- */
+  document.addEventListener('click', e => {
+    const m = e.target.closest && e.target.closest('.mkr');
+    if (m) { e.stopPropagation(); const c = m.classList.contains('m') ? 'm' : m.classList.contains('h') ? 'h' : 'z'; const v = c === 'h' ? U.h.find(w => w.star === +m.dataset.k) : blkU(c, c === 'z' ? m.dataset.k : +m.dataset.k)[0]; if (v) { $('pop').dataset.min = ''; select(c, v.i); } return; }
+    const k = e.target.closest && e.target.closest('.skn'); if (k) { const v = blkU('m', +k.dataset.sk)[0]; if (v) { $('pop').dataset.min = ''; select('m', v.i); } return; }
+    const p = e.target.closest && e.target.closest('.ph'); if (p) { $('pop').dataset.min = ''; select(p.dataset.c, +p.dataset.i, { scroll: false }); }
+  });
+  document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('[data-c]'); if (c && !c.classList.contains('ph') && c.dataset.c !== cur.col) toCol(c.dataset.c); });
+  let wx = 0, wt = 0, lock = 0;
+  window.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5) return;
+    const now = Date.now(); if (now < lock) return; if (now - wt > 250) wx = 0; wt = now; wx += e.deltaX;
+    if (Math.abs(wx) > 90) { turn(wx > 0 ? 1 : -1); wx = 0; lock = now + 900; }
+  }, { passive: true });
+  let tx = null, ty = 0;
+  window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx < 0 ? 1 : -1); }, { passive: true });
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const help = $('help');
+    if (help.classList.contains('on')) { if (e.key === 'Escape' || e.key === '?') help.classList.remove('on'); return; }
+    if (e.key === 'Escape') { const sd = $('side'); if (sd && sd.classList.contains('on')) sideOff(); else $('pmin').click(); e.preventDefault(); return; }
+    const k = e.key; let used = true;
+    if (/^(Arrow|Tab|Home|End|Enter| )/.test(k) || /^[1234]$/.test(k)) $('pop').dataset.min = '';
+    if (k === 'ArrowLeft') move(1);
+    else if (k === 'ArrowRight') move(-1);
+    else if (k === 'ArrowDown') moveBlk(1);
+    else if (k === 'ArrowUp') moveBlk(-1);
+    else if (k === 'Tab') { const order = COLS.filter(c => U[c].length); toCol(order[(order.indexOf(cur.col) + (e.shiftKey ? order.length - 1 : 1)) % order.length]); }
+    else if (/^[1234]$/.test(k)) toCol(COLS[+k - 1]);
+    else if (k === ']' || k === 'PageDown') turn(1);
+    else if (k === '[' || k === 'PageUp') turn(-1);
+    else if (k === 'Home') select(cur.col, 0);
+    else if (k === 'End') select(cur.col, U[cur.col].length - 1);
+    else if (k === 'e' || k === 'E') $('inter').click();
+    else if (k === 'f' || k === 'F') $('font').click();
+    else if (k === 'k' || k === 'K') $('cnik').click();
+    else if (k === 'b' || k === 'B') $('bubb').click();
+    else if (k === 'n' || k === 'N') $('nik').click();
+    else if (k === 'c' || k === 'C') { SHOW.com = SHOW.com ? 0 : 1; store.set('akiva:mb:popshow', JSON.stringify(SHOW)); bubble(curU()); }
+    else if (k === 'i' || k === 'I') setView(VIEW === 'tr' ? 'daf' : 'tr');
+    else if (k === 's' || k === 'S') setView(VIEW === 'split' ? 'daf' : 'split');
+    else if (k === 'd' || k === 'D') setView('daf');
+    else if (k === '+' || k === '=') size(1);
+    else if (k === '-' || k === '_') size(-1);
+    else if (k === '?') help.classList.add('on');
+    else if (k === 'Enter' || k === ' ') select(cur.col, cur.i);
+    else used = false;
+    if (used) e.preventDefault();
+  });
+
+  /* ---------- controls ---------- */
+  const simSel = $('siman');
+  for (let n = 1; n <= LAST; n++) simSel.appendChild(new Option('סימן ' + lett(n) + ' · ' + n, n));
+  simSel.onchange = () => { load(+simSel.value, 0); simSel.blur(); };
+  $('seif').onchange = () => { load(siman, +$('seif').value); $('seif').blur(); };
+  $('pp').onclick = () => move(-1); $('np').onclick = () => move(1);
+  $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
+  const refresh = () => { document.querySelectorAll('.ph').forEach(e => { const c = e.dataset.c, h = e.firstChild, v = h.dataset.v; h.innerHTML = c === 's' ? (snik() ? v : noNik(v)) : cites(cnik() ? v : noNik(v)); }); bubble(curU()); };
+  const tog = (id, cls, k, on) => { const b = $(id), set = v => { document.body.classList.toggle(cls, on ? v : !v); b.setAttribute('aria-pressed', v); store.set(k, v ? '1' : '0'); };
+    set(store.get(k, on ? '0' : '1') === '1'); b.onclick = () => { set(b.getAttribute('aria-pressed') !== 'true'); refresh(); const u = curU(); u && u.el.scrollIntoView({ block: 'center' }); }; };
+  tog('inter', 'inter', 'akiva:mb:inter', true);
+  tog('font', 'plainfont', 'akiva:mb:rashifont', false);
+  if (store.get('akiva:mb:bubble', null) === null) store.set('akiva:mb:bubble', '1');
+  tog('bubb', 'bub', 'akiva:mb:bubble', true);
+  tog('nik', 'nonik', 'akiva:mb:nonik', true);
+  tog('cnik', 'cnik', 'akiva:mb:cnik', true);
+  trf().addEventListener('load', trHook);
+  const root = document.documentElement;
+  const setP = p => { p = Math.max(.2, Math.min(.8, p)); root.style.setProperty('--pf', p + 'fr'); root.style.setProperty('--tf', (1 - p) + 'fr'); return p; };
+  let SP = setP(+store.get('akiva:mb:splitp', .5));
+  let SDIR = store.get('akiva:mb:splitdir', 'auto');
+  const stacked = () => SDIR === 'stack' || (SDIR === 'auto' && innerWidth < 900 && innerHeight > innerWidth);
+  const applyDir = () => { const st = stacked(); document.body.classList.toggle('stack', st); $('sdir').textContent = st ? '⇆' : '⇅'; $('sdir').title = st ? 'Side by side' : 'Stacked (page on top)'; };
+  applyDir();
+  $('sdir').onclick = () => { SDIR = stacked() ? 'side' : 'stack'; store.set('akiva:mb:splitdir', SDIR); applyDir(); setTimeout(() => bubble(curU()), 120); };
+  window.addEventListener('resize', () => { if (SDIR === 'auto') applyDir(); });
+  if (store.get('akiva:mb:swap', '0') === '1') document.body.classList.add('swap');
+  $('sswap').onclick = () => { const on = document.body.classList.toggle('swap'); store.set('akiva:mb:swap', on ? '1' : '0'); setTimeout(() => bubble(curU()), 120); };
+  if (innerHeight < 500 && store.get('akiva:mb:nsmall', null) === null) document.body.classList.add('nsmall');
+  const NB = +store.get('akiva:mb:notesh', 0); if (NB) $('npane').style.flexBasis = NB + 'px';
+  function drag(el, mv0, done) { el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); document.body.classList.add('dragging');
+    const mv = ev => mv0(ev), up = () => { el.removeEventListener('pointermove', mv); document.body.classList.remove('dragging'); done(); };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up, { once: true }); }); }
+  drag($('vsplit'), e => { const r = document.querySelector('main').getBoundingClientRect(); const sw = document.body.classList.contains('swap'); SP = setP(document.body.classList.contains('stack') ? (sw ? r.bottom - e.clientY : e.clientY - r.top) / r.height : (sw ? e.clientX - r.left : r.right - e.clientX) / r.width); },
+    () => { store.set('akiva:mb:splitp', SP); bubble(curU()); });
+  drag($('hsplit'), e => { const r = $('trcol').getBoundingClientRect(); const b = Math.max(44, Math.min(r.height - 120, r.bottom - e.clientY)); $('npane').style.flexBasis = b + 'px'; document.body.classList.remove('nsmall'); },
+    () => store.set('akiva:mb:notesh', parseInt($('npane').style.flexBasis) || 0));
+  if (store.get('akiva:mb:nsmall', '0') === '1') document.body.classList.add('nsmall');
+  $('ntog').onclick = () => { const on = document.body.classList.toggle('nsmall'); store.set('akiva:mb:nsmall', on ? '1' : '0'); };
+  document.querySelectorAll('.seg3 button').forEach(b => b.onclick = () => setView(b.dataset.view));
+  document.querySelectorAll('#dside button').forEach(b => b.onclick = () => setDside(b.dataset.d)); setDside(DSIDE);
+  paneBtns(); document.querySelectorAll('#pane button').forEach(b => b.onclick = () => { PANE = b.dataset.p; store.set('akiva:mb:pane', PANE); paneBtns(); trGo(trWant()); const u = curU(); if (u) trSync(u); });
+  setView(VIEW);
+  $('menu').onclick = () => { const h = document.querySelector('header'); h.classList.toggle('open'); $('menu').setAttribute('aria-expanded', h.classList.contains('open')); document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); };
+  window.addEventListener('resize', () => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px'));
+  const FONTS = [['frank', 'Frank Ruhl', '"Frank Ruhl Libre","Noto Serif Hebrew",serif', 'Frank+Ruhl+Libre:wght@400;500;700'], ['david', 'David', '"David Libre","David","Noto Serif Hebrew",serif', 'David+Libre:wght@400;500;700'], ['noto', 'Noto Serif Hebrew', '"Noto Serif Hebrew","Frank Ruhl Libre",serif', 'Noto+Serif+Hebrew:wght@400;500;700'], ['rashi', 'Rashi script', '"Noto Rashi Hebrew","Frank Ruhl Libre",serif', 'Noto+Rashi+Hebrew:wght@400;500;700'], ['heebo', 'Heebo (sans)', '"Heebo","Noto Sans Hebrew",sans-serif', 'Heebo:wght@400;500;700'], ['rubik', 'Rubik (sans)', '"Rubik","Noto Sans Hebrew",sans-serif', 'Rubik:wght@400;500;700']];
+  const fsel = $('hefont'); FONTS.forEach(f => fsel.appendChild(new Option(f[1], f[0])));
+  const setFont = id => { const f = FONTS.find(x => x[0] === id) || FONTS[0]; if (!document.querySelector('link[data-f="' + f[0] + '"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.f = f[0]; l.href = 'https://fonts.googleapis.com/css2?family=' + f[3] + '&display=swap'; document.head.appendChild(l); }
+    document.documentElement.style.setProperty('--he', f[2]); fsel.value = f[0]; store.set('akiva:hefont', f[0]); };
+  setFont(store.get('akiva:hefont', 'frank')); fsel.onchange = () => { setFont(fsel.value); fsel.blur(); };
+  let pfs = +store.get('akiva:daf:pfs', 1); const psize = d => { pfs = Math.max(.8, Math.min(1.6, Math.round((pfs + d) * 10) / 10)); $('pop').style.setProperty('--pfs', pfs); store.set('akiva:daf:pfs', pfs); };
+  psize(0); $('psm').onclick = () => { psize(-.1); bubble(curU()); }; $('pbg').onclick = () => { psize(.1); bubble(curU()); };
+  const dockH = () => document.documentElement.style.setProperty('--dockh', $('dock').offsetHeight + 'px');
+  new ResizeObserver(dockH).observe($('dock')); window.addEventListener('orientationchange', () => setTimeout(() => bubble(curU()), 300));
+  $('pgear').onclick = () => { const p = $('pset'); p.hidden = !p.hidden; if (!p.hidden) popSet(); };
+  $('bubb').addEventListener('click', () => { $('pop').dataset.min = ''; select(cur.col, cur.i, { scroll: false }); });
+  $('pmin').onclick = () => { $('pop').dataset.min = '1'; $('pop').hidden = true; document.body.classList.remove('popopen'); };
+  $('pbig').onclick = () => { $('pop').classList.toggle('big'); bubble(curU()); };
+  window.addEventListener('resize', () => setTimeout(() => bubble(curU()), 120));
+  new ResizeObserver(() => document.body.classList.toggle('narrowpg', document.querySelector('.page').clientWidth < 720)).observe(document.querySelector('.page'));
+  let fs = +store.get('akiva:mb:fs', 24);
+  const size = d => { fs = Math.max(12, Math.min(48, fs + d)); root.style.setProperty('--fs', fs + 'px'); root.style.setProperty('--cfs', Math.round(fs * .66) + 'px'); store.set('akiva:mb:fs', fs); setTimeout(() => bubble(curU()), 50); };
+  const ZS = [75, 85, 100, 115, 130, 150, 175, 200], zs = $('zoom'); ZS.forEach(z => zs.appendChild(new Option(z + '%', z)));
+  zs.value = ZS.reduce((a, z) => Math.abs(z - fs / 24 * 100) < Math.abs(a - fs / 24 * 100) ? z : a, 100);
+  zs.onchange = () => { fs = Math.round(24 * zs.value / 100); size(0); zs.blur(); };
+  size(0); $('smaller').onclick = () => size(-1); $('bigger').onclick = () => size(1);
+  const th = store.get('akiva:theme', 'light'); document.documentElement.dataset.theme = th;
+  $('theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('akiva:theme', t); };
+  $('hbtn').onclick = () => $('help').classList.add('on'); $('hclose').onclick = () => $('help').classList.remove('on');
+  $('help').onclick = e => { if (e.target.id === 'help') $('help').classList.remove('on'); };
+  const fromHash = () => { const m = location.hash.slice(1).match(/^(\d+)(?::(\d+))?/); return m ? [+m[1], +(m[2] || 0)] : null; };
+  window.addEventListener('hashchange', () => { const h = fromHash(); if (h && (h[0] !== siman || h[1] !== seif)) load(h[0], h[1]); });
+  const h0 = fromHash() || (store.get('akiva:mb:pos', '1:1').split(':').map(Number));
+  load(h0[0], h0[1]);
+})();
