@@ -52,10 +52,10 @@
     data.d.forEach((x, b) => {
       lastM = null;
       const blk = mk('span', 'dhblk');
-      const about = x.s.filter(s => !s[2] || !s[2].length).map(s => (s[0] ? '<b>' + s[0] + ':</b> ' : '') + s[1]).join('<br>');
-      phrase(col, blk, { he: x.h, en: x.e, dh: true, blk: b, ctx: 'dibbur hamaschil', about, fns: [] });
+      const sum = x.s.filter(s => (!s[2] || !s[2].length) && s[1]).map(s => [s[0] || (col === 'r' ? 'Rashi' : 'Tosafos'), s[1]]);
+      phrase(col, blk, { he: x.h, en: x.e, dh: true, blk: b, ctx: 'dibbur hamaschil', sum, fns: [] });
       blk.appendChild(document.createTextNode(' – '));
-      x.s.forEach(s => (s[2] || []).forEach(p => phrase(col, blk, { he: p[0], en: p[1], fns: p[2] || [], blk: b, ctx: s[0] ? s[0] + (s[1] && s[1].includes(':') ? ' — ' + s[1].split(':')[0] : '') : '' })));
+      x.s.forEach(s => (s[2] || []).forEach((p, pi) => phrase(col, blk, { he: p[0], en: p[1], fns: p[2] || [], blk: b, sum, sec: s[0] || s[1] ? [s[0], s[1]] : null, first: pi === 0, ctx: s[0] ? s[0] + (s[1] && s[1].includes(':') ? ' — ' + s[1].split(':')[0] : '') : '' })));
       host.appendChild(blk); host.appendChild(document.createTextNode(' '));
     });
   }
@@ -230,8 +230,8 @@
     for (const { c, b } of items) { const dh = U[c].find(v => v.blk === b && v.dh); const bt = mk('button', 'bc', (c === 'r' ? 'רש״י' : 'תוספות') + ' ד״ה ' + noNik(dh ? dh.he : '') + ' ←'); bt.onclick = () => select(c, dh.i); cc.appendChild(bt); }
     if (u.col !== 'g') { const g = rev[u.col + (u.blk + 1)] || []; if (g.length) { const bt = mk('button', 'bc', '↩ גמ׳: ' + noNik(U.g[g[0]].he)); bt.onclick = () => select('g', g[0]); cc.appendChild(bt); } }
   }
-  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
-  const LBL = { bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes' };
+  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1, sm: 1, ks: 1 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
+  const LBL = { bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz' };
   function popSet() {
     const p = $('pset'); p.innerHTML = Object.keys(LBL).map(k => '<label><input type="checkbox" data-k="' + k + '"' + (SHOW[k] ? ' checked' : '') + '> ' + LBL[k] + '</label>').join('');
     p.querySelectorAll('input').forEach(i => i.onchange = () => { SHOW[i.dataset.k] = i.checked ? 1 : 0; store.set('akiva:daf:popshow', JSON.stringify(SHOW)); bubble(U[cur.col][cur.i]); });
@@ -243,7 +243,11 @@
     const boxKind = t => /Background/i.test(t) ? 'bg' : /Shakla/i.test(t) ? 'sv' : 'el';
     const box = x => x && SHOW[boxKind(x[0])] ? '<div class="bx ' + boxKind(x[0]) + '"><div class="bt">' + x[0] + '</div>' + x[1] + '</div>' : '';
     const bl = S ? (S.b || []) : [], cut = bl.indexOf(0);
-    const before = S ? (cut < 0 ? bl : bl.slice(0, cut)).map(box).join('') : '', after = S && cut >= 0 ? bl.slice(cut + 1).map(box).join('') : '';
+    let before = S ? (cut < 0 ? bl : bl.slice(0, cut)).map(box).join('') : '', after = S && cut >= 0 ? bl.slice(cut + 1).map(box).join('') : '';
+    if (u.col !== 'g') {
+      const cbox = (t, x, cls) => '<div class="bx ' + cls + '">' + (t ? '<div class="bt">' + t + '</div>' : '') + x + '</div>';
+      before = (SHOW.sm && u.sum && u.dh ? u.sum.map(([t, x]) => cbox(t, x, 'bg')).join('') : '') + (SHOW.ks && u.sec && u.sec[1] ? cbox(u.sec[0], u.sec[1], 'sv') : '');
+    }
     const noteG = S && U.g._etb.notes && U.g._etb.notes[S.fn] ? '<div class="nt">' + U.g._etb.notes[S.fn] + '</div>' : '';
     const nn = (u.fns || []).map(f => notes[u.col][f]).filter(Boolean).map(n => '<div class="nt">' + n + '</div>').join('');
     const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [];
@@ -251,7 +255,6 @@
     const fns = SHOW.fn && (noteG || nn) ? '<div class="nh">NOTES</div>' + noteG + nn : '';
     $('popb').innerHTML = before
       + '<div class="bh">' + (S ? '<div class="sct">' + (S.k === 'MISHNAH' ? 'Mishnah' : 'Gemara') + ' · ' + S.t + '</div>' : '') + '<span class="he">' + (u.col === 'g' && !document.body.classList.contains('nonik') ? u.he : noNik(u.he)) + '</span> — ' + fmtEn(u.en) + '</div>'
-      + (u.about && SHOW.el ? '<div class="bx el">' + u.about + '</div>' : '')
       + after
       + (com ? '<div class="cm2">' + com + '</div>' : '')
       + fns;
@@ -276,7 +279,6 @@
     $('pk').innerHTML = NAME[u.col] + (u.ctx ? ' · ' + u.ctx : '') + (u.col === 'g' && u.kind === 'MISHNAH' ? ' (Mishnah)' : '');
     $('pe').innerHTML = fmtEn(u.en);
     const pl = $('pl'); pl.innerHTML = '';
-    if (u.about) { const bt = mk('button', '', 'About this dibbur'); bt.onclick = () => { $('pn').innerHTML = $('pn').innerHTML ? '' : u.about; }; pl.appendChild(bt); }
     if (u.col === 'g') u.refs.filter(r => r[1] !== amud).forEach(([k, am, idx, nm]) => { const bt = mk('button', '', (nm || NAME[k ? 't' : 'r']) + ' ' + am + ' #' + idx); bt.onclick = () => load(am, { col: k ? 't' : 'r' }); pl.appendChild(bt); });
     const nn = (u.fns || []).map(f => notes[u.col][f]).filter(Boolean);
     $('pn').innerHTML = nn.map(n => '<div>' + n + '</div>').join('');
