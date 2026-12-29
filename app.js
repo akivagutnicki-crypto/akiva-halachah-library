@@ -354,6 +354,22 @@ function inApp(ref) {
   }
   return null;
 }
+/* "#/read/eh/ah/31/s33" -> its place, and a Sefaria-style name for it */
+function appLoc(href) {
+  const m = href.match(/#\/read\/(oc|yd|eh|cm)\/(sa|ah|mb|harav|kh)\/(\d+)(?:\/([a-z]\d+))?$/); if (!m) return null;
+  const [, sec, w, siman, a = ''] = m; if (!CAT.sections[sec]?.simanim[siman]?.w.includes(w)) return null;
+  const SN = { oc: 'Orach Chayim', yd: "Yoreh De'ah", eh: 'Even HaEzer', cm: 'Choshen Mishpat' }, n = a ? a.slice(1) : '';
+  const ref = w === 'sa' ? `Shulchan Arukh, ${SN[sec]} ${siman}${n ? ':' + n : ''}` : w === 'ah' ? `Arukh HaShulchan, ${sec === 'oc' ? 'Orach Chaim' : SN[sec]} ${siman}${n ? ':' + n : ''}`
+    : w === 'mb' ? `Mishnah Berurah ${siman}${n ? ':' + n : ''}` : w === 'harav' ? `Shulchan Arukh HaRav, ${sec === 'yd' ? 'Yoreh Deah' : SN[sec]} ${siman}${n ? ':' + n : ''}` : `Kaf HaChayim on Shulchan Arukh, ${SN[sec]} ${siman}${n ? ':' + n : ''}`;
+  return { app: { w, sec, siman, a }, ref };
+}
+// links to the halachah works from the Gemara, Rashi, Tosafos and the Elucidated Talmud open in the side panel, the way Rashi does
+document.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || !['etb', 'tos', 'talmud', 'src'].includes(S.view)) return;
+  const a = e.target.closest('a[href^="#/read/"]'); if (!a || a.closest('#panel') || a.classList.contains('lib-card')) return;
+  const L = appLoc(a.getAttribute('href')); if (!L) return;
+  e.preventDefault(); e.stopPropagation(); openSource(L.ref, { app: L.app, title: a.textContent.trim() });
+}, true);
 async function sourceText(ref) {
   // local pack: CAT.packs maps a title to its pack folder and chunking
   const m = ref.match(/^(.*?) (\d+[ab]?)(?::(\d+))?(?::(\d+))?(?:[-–](?:(\d+[ab]?):)?(\d+))?/);
@@ -389,7 +405,8 @@ async function openSource(ref, opts = {}) {
   const P = $('#panel'); P.hidden = false; P.className = 'panel mode-' + (S.panelLang || 'both');
   $('#panelKicker').textContent = 'Source'; $('#panelTitle').textContent = ref;
   const url = 'https://www.sefaria.org/' + ref.replace(/ /g, '_').replace(/:/g, '.') + '?lang=bi&with=all';
-  const app = inApp(ref);
+  const app = opts.app || inApp(ref);
+  if (opts.title) $('#panelTitle').textContent = opts.title;
   $('#panelTools').innerHTML = `${['both', 'he', 'en'].map(l => `<button class="chip ${l === (S.panelLang || 'both') ? 'on' : ''}" data-plang="${l}">${{ both: 'Hebrew + English', he: 'Hebrew', en: 'English' }[l]}</button>`).join('')}
     ${app ? `<a class="chip" href="#/read/${app.sec}/${app.w}/${app.siman}/${app.a}">Open in the reader ›</a>` : ''}
     <a class="chip" href="${esc(url)}" target="_blank" rel="noopener">Open on Sefaria ↗</a><button class="chip" data-related="${esc(ref)}">Connections</button>`;
@@ -423,8 +440,7 @@ let PAGE_NOTES_PANEL = null;
 function follow(ref, ctx, matched, sl) {
   $('#noteModal').hidden = true;
   const app = inApp(ref);
-  if (app) { closePanel(); go(`#/read/${app.sec}/${app.w}/${app.siman}${app.a ? '/' + app.a : ''}`); return; }
-  openSource(ref, { ctx, matched, sl });
+  openSource(ref, { ctx, matched, sl });   // the library's own works open in the side panel too, with "Open in the reader ›"
 }
 /* "Rif (Chullin 3b)": the page is the Rif's own page, not the daf of the Bavli */
 function textBefore(a) {
