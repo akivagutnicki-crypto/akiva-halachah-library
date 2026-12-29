@@ -84,6 +84,18 @@
   }
   const markMB = (he, zL) => he.replace(/\(([א-ת]{1,3})\)/g, (all, l) => zL[l] ? '<span class="mkr z" data-k="' + l + '">(' + l + ')</span>' : all);
 
+
+  /* find the Shulchan Aruch phrase a commentary's opening words quote */
+  const qnorm = w => w[0] + w.slice(1).replace(/[וי]/g, '');
+  const qwords = t => noNik(strip(t)).replace(/^\s*\(?[א-ת]{1,3}\)\s*/, '').replace(/^\s*אות [^:]{1,8}:\s*/, '').replace(/^\s*(סעיף [^\s:,.]{1,8}|שם)(\s*בהג[^\s,.:]*)?\s*[,.:]?\s*/, '').replace(/[^\u05D0-\u05EA ]/g, ' ').split(/\s+/).filter(w => w && !/^(וכולי|וכוליה|וכו|וגו|כו|בהגהה|בהגה)$/.test(w)).map(qnorm);
+  function saFind(he) {
+    const flat = []; U.s.forEach((u, i) => qwords(u.he).forEach(w => flat.push([w, i])));
+    const q0 = qwords(he); if (!q0.length) return null;
+    for (const L of [3, 2]) { const q = q0.slice(0, L); if (q.length < Math.min(L, q0.length)) continue; for (let k = 0; k < flat.length; k++) if (q.every((w, j) => flat[k + j] && flat[k + j][0] === w)) return flat[k][1]; }
+    return null;
+  }
+  const addMk = (i, cls, n, txt, dc) => { const m = mk('span', 'mkr ' + cls, txt); m.dataset.k = n; if (dc) m.dataset.c = dc; const h = U.s[i].el.firstChild; h.insertBefore(m, h.firstChild); h.insertBefore(document.createTextNode(' '), m.nextSibling); };
+
   const cnik = () => document.body.classList.contains('cnik'), snik = () => !document.body.classList.contains('nonik');
   function phrase(col, host, u) {
     const e = mk('span', 'ph' + (u.dh ? ' dh' : '') + (u.rema ? ' rema' : ''));
@@ -139,7 +151,7 @@
         const mh = markMB(p.he, zL), zs = [...mh.matchAll(/class="mkr z" data-k="([^"]+)"/g)].map(m => m[1]);
         phrase('m', box, { he: p.he, mh, en, ns, bi: k.bi, hk: p.hk, blk: k.n, dh: first, first, zs, ctx: 'Mishnah Berurah · s.k. ' + k.n + (dib ? ' · ד״ה ' + dib : '') }); first = false;
       }
-      k.z.forEach(z => zEnt.push(z));
+      k.z.forEach(z => zEnt.push(Object.assign({ sk: k.n }, z)));
     });
     // Sha'ar HaTziyun
     const zt = mk('div', 'zt cm'); zt.dataset.c = 'z'; zt.tabIndex = 0;
@@ -148,8 +160,14 @@
       for (const p of spans(z.html)) { if (p.he == null || p.en == null || /שַׁעַר הַצִּיּוּן/.test(p.he)) continue;
         const m = p.he.match(/^<b>\(([א-ת]{1,3})\)\s*<\/b>/); if (m) L = m[1];
         const { en, ns } = enOf(p.en);
-        phrase('z', zt, { he: m ? p.he.replace(m[0], '<span class="zl">(' + m[1] + ')</span> ') : p.he, en, ns, bi: z.bi, hk: p.hk, blk: L, first: !!m, ctx: "Sha'ar HaTziyun (" + (L || '') + ')' }); }
+        phrase('z', zt, { he: m ? p.he.replace(m[0], '<span class="zl">(' + m[1] + ')</span> ') : p.he, en, ns, bi: z.bi, hk: p.hk, blk: L, sk: z.sk, first: !!m, ctx: "Sha'ar HaTziyun (" + (L || '') + ')' }); }
     });
+    // simanim whose Shulchan Aruch text carries no markers: place each se'if katan (and Biur Halachah) by the words it quotes
+    let pI = null;
+    S.mb.forEach(k => { if (U.s.some(u => u.mbs.includes(k.n))) return; const d = U.m.find(u => u.blk === k.n && u.dh); if (!d) return;
+      let i = saFind(d.he); if (i == null && /^\s*שם(?=[\s,.:]|$)/.test(noNik(strip(d.he)))) i = pI; if (i == null) return; pI = i; U.s[i].mbs.push(k.n); addMk(i, 'm', k.n, '(' + GEMT(k.n) + ')'); });
+    if (!U.s.some(u => u.bhs.length)) { let st = 0; const used = new Set(U.h.filter(u => u.star != null).map(u => u.star));
+      [...new Set(U.h.filter(u => u.star != null).map(u => u.star))].forEach(b => { const d = U.h.find(u => u.star === b && u.dh); if (!d) return; const i = saFind(d.he); if (i == null) return; U.s[i].bhs.push(b); addMk(i, 'h', b, '*'); }); }
     // footnote marks at the end of each unit that has notes are shown in the pop-up and the notes pane
   }
 
@@ -219,8 +237,7 @@
     });
     // the Kaf HaChaim's os quotes the words of the Shulchan Aruch it explains: link it to that phrase
     if (W === 'kh') {
-      const norm = w => w[0] + w.slice(1).replace(/[וי]/g, '');
-      const words = t => noNik(strip(t)).replace(/^\s*\(?[א-ת]{1,3}\)\s*/, '').replace(/^\s*אות [^:]{1,8}:\s*/, '').replace(/^\s*(סעיף [^\s:,.]{1,8}|שם)(\s*בהג[^\s,.:]*)?\s*[,.:]?\s*/, '').replace(/[^\u05D0-\u05EA ]/g, ' ').split(/\s+/).filter(w => w && !/^(וכולי|וכוליה|וכו|וגו|כו|בהגהה|בהגה)$/.test(w)).map(norm);
+      const words = qwords;
       const sw = U.s.map(u => words(u.he));
       const flat = []; sw.forEach((ws, i) => ws.forEach(w => flat.push([w, i])));
       let prevI = null;
@@ -337,9 +354,11 @@
     if (u.col === 'c') return u.sa != null ? [{ c: 's', i: u.sa }] : [];
     if (u.col === 's' && W !== 'mb') return (u.cs || []).map(b => ({ c: 'c', b }));
     if (u.col === 's') return [...u.mbs.map(b => ({ c: 'm', b })), ...u.bhs.map(b => { const v = U.h.find(w => w.star === b); return v ? { c: 'h', b: v.blk } : null; }).filter(Boolean)].filter(x => blkU(x.c, x.b).length);
-    if (u.col === 'm') { const out = []; const sa = U.s.find(v => v.mbs.includes(u.blk)); if (sa) out.push({ c: 's', i: sa.i }); u.zs.forEach(l => { if (blkU('z', l).length) out.push({ c: 'z', b: l }); }); return out; }
+    if (u.col === 'm') { const out = []; const sa = U.s.find(v => v.mbs.includes(u.blk)); if (sa) out.push({ c: 's', i: sa.i }); u.zs.forEach(l => { if (blkU('z', l).length) out.push({ c: 'z', b: l }); });
+      if (u.dh && !U.m.some(v => v.blk === u.blk && v.zs.length)) [...new Set(U.z.filter(z => z.sk === u.blk).map(z => z.blk))].forEach(l => out.push({ c: 'z', b: l }));   // no markers in the text: the Sha'ar HaTziyun printed after this se'if katan
+      return out; }
     if (u.col === 'h') { const sa = u.star != null && U.s.find(v => v.bhs.includes(u.star)); return sa ? [{ c: 's', i: sa.i }] : []; }
-    if (u.col === 'z') { const m = U.m.find(v => v.zs.includes(u.blk)); return m ? [{ c: 'm', i: m.i }] : []; }
+    if (u.col === 'z') { const m = U.m.find(v => v.zs.includes(u.blk)) || U.m.find(v => v.blk === u.sk && v.dh); return m ? [{ c: 'm', i: m.i }] : []; }
     return [];
   }
   const firstOf = l => l.i != null ? l.i : (blkU(l.c, l.b)[0] || {}).i;
