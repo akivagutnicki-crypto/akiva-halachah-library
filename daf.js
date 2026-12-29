@@ -1,0 +1,230 @@
+/* Tzuras HaDaf test page — Kiddushin, phrase by phrase.
+   Gemara from the Elucidated Talmud (data/etb/kiddushin), Rashi and Tosafos from the bilingual editions (data/tos/rashi-kiddushin, tos-kiddushin).
+   Every phrase is its own unit: hover/click/keys select one phrase and show its English, context and notes. */
+(() => {
+  const P = 'kiddushin';
+  const AMUDIM = [];
+  for (let d = 2; d <= 82; d++) AMUDIM.push(d + 'a', d + 'b');
+  const COLS = ['g', 'r', 't'];
+  const NAME = { g: 'Gemara', r: 'Rashi', t: 'Tosafos' };
+  const HE = { g: 'גְּמָרָא', r: 'רַשִׁ״י', t: 'תּוֹסָפוֹת' };
+  const KEY = 'akiva:daf:' + P;
+  const $ = id => document.getElementById(id);
+  const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+  let amud = null, U = { g: [], r: [], t: [] }, colEl = {}, cur = { col: 'g', i: 0 }, last = { g: 0, r: 0, t: 0 }, rev = {}, notes = { r: {}, t: {} };
+
+  async function gz(url) {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) return null;
+      const buf = await r.arrayBuffer();
+      const b = new Uint8Array(buf);
+      if (b[0] === 0x1f && b[1] === 0x8b) return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+      return JSON.parse(new TextDecoder().decode(buf));
+    } catch { return null; }
+  }
+  const dafHe = a => { const n = parseInt(a, 10), g = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], t = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ'];
+    let s = t[Math.floor(n / 10)] + g[n % 10]; s = s.replace('יה', 'טו').replace('יו', 'טז'); return 'דף ' + (s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳') + (a.endsWith('a') ? ' ע״א' : ' ע״ב'); };
+
+  function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function phrase(col, host, u) {
+    const e = mk('span', 'ph' + (u.dh ? ' dh' : ''));
+    e.appendChild(mk('span', 'h', u.he));
+    e.appendChild(mk('span', 'gloss', u.en || ''));
+    u.el = e; u.col = col; u.i = U[col].length; e.dataset.c = col; e.dataset.i = u.i;
+    U[col].push(u); host.appendChild(e); host.appendChild(document.createTextNode(' '));
+  }
+
+  function buildGem(etb, host) {
+    if (!etb) { host.appendChild(mk('div', 'empty', 'No Gemara for this amud.')); return; }
+    let k = null;
+    etb.d.forEach((s, b) => {
+      if (s.k !== k && (s.k === 'MISHNAH' || s.k === 'GEMARA')) { host.appendChild(mk('span', 'lbl', s.k === 'MISHNAH' ? 'מַתְנִי׳' : 'גְּמָ׳')); k = s.k; }
+      (s.ph || []).forEach(p => phrase('g', host, { he: p[0], en: p[1], refs: p[2] || [], blk: b, ctx: s.t, kind: s.k }));
+    });
+  }
+  function buildCom(col, data, host) {
+    if (!data || !data.d || !data.d.length) { host.appendChild(mk('div', 'empty', 'No ' + NAME[col] + ' on this amud.')); return; }
+    notes[col] = data.notes || {};
+    data.d.forEach((x, b) => {
+      const blk = mk('span', 'dhblk');
+      const about = x.s.filter(s => !s[2] || !s[2].length).map(s => (s[0] ? '<b>' + s[0] + ':</b> ' : '') + s[1]).join('<br>');
+      phrase(col, blk, { he: x.h, en: x.e, dh: true, blk: b, ctx: 'dibbur hamaschil', about, fns: [] });
+      blk.appendChild(document.createTextNode(' – '));
+      x.s.forEach(s => (s[2] || []).forEach(p => phrase(col, blk, { he: p[0], en: p[1], fns: p[2] || [], blk: b, ctx: s[0] ? s[0] + (s[1] && s[1].includes(':') ? ' — ' + s[1].split(':')[0] : '') : '' })));
+      host.appendChild(blk); host.appendChild(document.createTextNode(' '));
+    });
+  }
+
+  function layout() {
+    const daf = $('daf'), g = colEl.g; if (!g) return;
+    if (matchMedia('(max-width:900px)').matches) { daf.style.minHeight = ''; return; }
+    const W = daf.clientWidth, gw = Math.round(W * 0.47), lh = parseFloat(getComputedStyle(daf.querySelector('.half')).lineHeight) || 28;
+    const top = Math.round(lh * 4 + 24);
+    g.style.width = gw + 'px'; g.style.left = Math.round((W - gw) / 2) + 'px'; g.style.top = top + 'px';
+    const side = Math.round(gw / 2 + 2 - 14 + 16);
+    daf.querySelectorAll('.half').forEach(h => { h.querySelector('.sa').style.height = top + 'px'; const sb = h.querySelector('.sb'); sb.style.width = side + 'px'; sb.style.height = (g.offsetHeight + 12) + 'px'; });
+    daf.style.minHeight = (top + g.offsetHeight + 10) + 'px';
+  }
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 80); });
+  document.fonts && document.fonts.ready.then(() => layout());
+
+  async function load(a, keep) {
+    if (!AMUDIM.includes(a)) a = '2a';
+    amud = a; store.set(KEY, a); if (location.hash.slice(1) !== a) history.replaceState(null, '', '#' + a);
+    $('amud').value = a;
+    const [etb, ra, to] = await Promise.all([gz(`data/etb/${P}/${a}.json.gz`), gz(`data/tos/rashi-${P}/${a}.json.gz`), gz(`data/tos/tos-${P}/${a}.json.gz`)]);
+    if (amud !== a) return;
+    U = { g: [], r: [], t: [] }; rev = {};
+    const n = parseInt(a, 10), pk = n < 41 ? 'הָאִשָּׁה נִקְנֵית' : (n < 58 || a === '58a') ? 'הָאִישׁ מְקַדֵּשׁ' : n < 69 ? 'הָאוֹמֵר' : 'עֲשָׂרָה יוּחֲסִין';
+    $('ti').textContent = pk + '   פֶּרֶק ' + ['', 'רִאשׁוֹן', 'שֵׁנִי', 'שְׁלִישִׁי', 'רְבִיעִי'][n < 41 ? 1 : (n < 58 || a === '58a') ? 2 : n < 69 ? 3 : 4] + '   קִדּוּשִׁין';
+    $('dl').textContent = dafHe(a).split(' ')[1].replace(/[׳״]/g, '') + (a.endsWith('a') ? '.' : ':');
+    $('en').textContent = a.toUpperCase();
+    const daf = $('daf'); daf.innerHTML = '';
+    const order = a.endsWith('a') ? ['r', 't'] : ['t', 'r']; // Rashi toward the binding (right on amud a, left on amud b)
+    order.forEach((c, k) => {
+      const h = mk('div', 'half ' + (k === 0 ? 'r' : 'l')); h.dataset.c = c; h.tabIndex = 0;
+      h.appendChild(mk('div', 'sa')); h.appendChild(mk('div', 'sb'));
+      h.appendChild(mk('h3', '', HE[c]));
+      colEl[c] = h; daf.appendChild(h);
+      buildCom(c, c === 'r' ? ra : to, h);
+    });
+    const g = mk('div', 'gem'); g.dataset.c = 'g'; g.tabIndex = 0; colEl.g = g; daf.appendChild(g);
+    buildGem(etb, g);
+    layout();
+    // links Gemara phrase → dibbur (and back)
+    U.g.forEach(u => u.refs.forEach(([k, am, idx]) => { if (am !== a) return; const c = k === 0 ? 'r' : 't'; (rev[c + idx] ||= []).push(u.i); }));
+    last = { g: 0, r: 0, t: 0 };
+    const startCol = keep && U[keep.col].length ? keep.col : 'g';
+    select(startCol, keep === 'end' ? U.g.length - 1 : 0, { scroll: false });
+    window.scrollTo({ top: 0 });
+  }
+
+  const blkPhrases = (c, b) => U[c].filter(u => u.blk === b);
+  function linked(u) {
+    if (u.col === 'g') return u.refs.filter(r => r[1] === amud).map(([k, , idx]) => { const c = k === 0 ? 'r' : 't'; return { c, b: idx - 1 }; }).filter(x => U[x.c].some(v => v.blk === x.b));
+    return (rev[u.col + (u.blk + 1)] || []).map(i => ({ c: 'g', i }));
+  }
+
+  const fmtEn = t => '<span class="lit">' + (t || '').replace(/(\([^)]*\)|\[[^\]]*\])/g, '</span><span class="add">$1</span><span class="lit">') + '</span>';
+  const dhText = (c, b) => blkPhrases(c, b).map(v => v.dh ? '<b>' + v.he + '</b> –' : (v === U[cur.col][cur.i] ? '<span class="cur">' + v.he + '</span>' : v.he)).join(' ');
+  function card(u) {
+    const cc = $('cc'); cc.innerHTML = '';
+    const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [{ c: u.col, b: u.blk }];
+    for (const { c, b } of items) {
+      const it = mk('div', 'it', '<b>' + (c === 'r' ? 'רַשִׁ״י' : 'תּוֹסָפוֹת') + '</b> · ' + dhText(c, b));
+      it.onclick = () => { if (u.col !== c) select(c, U[c].find(v => v.blk === b).i); };
+      cc.appendChild(it);
+    }
+    if (u.col !== 'g') { const g = rev[u.col + (u.blk + 1)] || []; if (g.length) { const s = mk('span', 'src', '↩ ' + U.g[g[0]].he); s.onclick = e => { e.stopPropagation(); select('g', g[0]); }; cc.firstChild && cc.firstChild.appendChild(s); } }
+  }
+  function show(u, preview) {
+    if (!u) return;
+    $('pk').innerHTML = NAME[u.col] + (u.ctx ? ' · ' + u.ctx : '') + (u.col === 'g' && u.kind === 'MISHNAH' ? ' (Mishnah)' : '');
+    $('pe').innerHTML = fmtEn(u.en);
+    const pl = $('pl'); pl.innerHTML = '';
+    if (u.about) { const bt = mk('button', '', 'About this dibbur'); bt.onclick = () => { $('pn').innerHTML = $('pn').innerHTML ? '' : u.about; }; pl.appendChild(bt); }
+    if (u.col === 'g') u.refs.filter(r => r[1] !== amud).forEach(([k, am, idx, nm]) => { const bt = mk('button', '', (nm || NAME[k ? 't' : 'r']) + ' ' + am + ' #' + idx); bt.onclick = () => load(am, { col: k ? 't' : 'r' }); pl.appendChild(bt); });
+    const nn = (u.fns || []).map(f => notes[u.col][f]).filter(Boolean);
+    $('pn').innerHTML = nn.map(n => '<div>' + n + '</div>').join('');
+    $('pn').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; });
+    if (!preview) card(u);
+  }
+
+  function select(c, i, o = {}) {
+    if (!U[c].length) return false;
+    i = Math.max(0, Math.min(U[c].length - 1, i));
+    document.querySelectorAll('.ph.sel,.ph.lk').forEach(e => e.classList.remove('sel', 'lk'));
+        cur = { col: c, i }; last[c] = i;
+    const u = U[c][i]; u.el.classList.add('sel');
+    for (const l of linked(u)) (l.i != null ? [U.g[l.i]] : blkPhrases(l.c, l.b)).forEach(v => v.el.classList.add('lk'));
+    if (c !== 'g') blkPhrases(c, u.blk).forEach(v => v !== u && v.el.classList.add('lk'));
+    show(u);
+    if (o.scroll !== false) { const r = u.el.getBoundingClientRect(), dock = $('dock').getBoundingClientRect().top; if (r.top < 70 || r.bottom > dock - 10) window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); }
+    return true;
+  }
+
+  function move(d) {
+    const n = cur.i + d;
+    if (n >= 0 && n < U[cur.col].length) return select(cur.col, n);
+    if (cur.col === 'g') { const k = AMUDIM.indexOf(amud) + (d > 0 ? 1 : -1); if (AMUDIM[k]) load(AMUDIM[k], d > 0 ? null : 'end'); }
+  }
+  function moveBlk(d) {
+    const u = U[cur.col][cur.i]; const arr = U[cur.col];
+    if (d > 0) { const n = arr.find(v => v.blk > u.blk); if (n) select(cur.col, n.i); }
+    else { const first = arr.find(v => v.blk === u.blk); if (first.i < cur.i) return select(cur.col, first.i); const p = arr.filter(v => v.blk === u.blk - 1)[0]; if (p) select(cur.col, p.i); }
+  }
+  function toCol(c) {
+    if (!U[c].length || c === cur.col) return;
+    const l = linked(U[cur.col][cur.i]).find(x => x.c === c);
+    if (l) return select(c, l.i != null ? l.i : U[c].find(v => v.blk === l.b).i);
+    select(c, last[c]);
+  }
+  const turn = d => { const k = AMUDIM.indexOf(amud) + d; if (AMUDIM[k]) load(AMUDIM[k]); };
+
+  // mouse / trackpad
+  const phOf = t => t.closest && t.closest('.ph');
+  document.addEventListener('mouseover', e => { const p = phOf(e.target); if (p) show(U[p.dataset.c][+p.dataset.i], true); });
+  document.addEventListener('mouseout', e => { const p = phOf(e.target); if (p && !phOf(e.relatedTarget || document.body)) show(U[cur.col][cur.i], true); });
+  document.addEventListener('click', e => { const p = phOf(e.target); if (p) select(p.dataset.c, +p.dataset.i, { scroll: false }); });
+  document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('.half,.gem'); if (c && c.dataset.c !== cur.col) toCol(c.dataset.c); });
+  let wx = 0, wt = 0, lock = 0;
+  window.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5) return;
+    const now = Date.now(); if (now < lock) return; if (now - wt > 250) wx = 0; wt = now; wx += e.deltaX;
+    if (Math.abs(wx) > 90) { turn(wx > 0 ? 1 : -1); wx = 0; lock = now + 900; }
+  }, { passive: true });
+  let tx = null, ty = 0;
+  window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx < 0 ? 1 : -1); }, { passive: true });
+
+  // keyboard
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const help = $('help');
+    if (help.classList.contains('on')) { if (e.key === 'Escape' || e.key === '?') help.classList.remove('on'); return; }
+    const k = e.key; let used = true;
+    if (k === 'ArrowLeft') move(1);
+    else if (k === 'ArrowRight') move(-1);
+    else if (k === 'ArrowDown') moveBlk(1);
+    else if (k === 'ArrowUp') moveBlk(-1);
+    else if (k === 'Tab') { const order = COLS.filter(c => U[c].length); toCol(order[(order.indexOf(cur.col) + (e.shiftKey ? order.length - 1 : 1)) % order.length]); }
+    else if (k === '1' || k === 'g' || k === 'G') toCol('g');
+    else if (k === '2' || k === 'r' || k === 'R') toCol('r');
+    else if (k === '3' || k === 't' || k === 'T') toCol('t');
+    else if (k === ']' || k === 'PageDown') turn(1);
+    else if (k === '[' || k === 'PageUp') turn(-1);
+    else if (k === 'Home') select(cur.col, 0);
+    else if (k === 'End') select(cur.col, U[cur.col].length - 1);
+    else if (k === 'e' || k === 'E') $('inter').click();
+    else if (k === 'f' || k === 'F') $('font').click();
+    else if (k === '+' || k === '=') size(1);
+    else if (k === '-' || k === '_') size(-1);
+    else if (k === '?') help.classList.add('on');
+    else if (k === 'Enter' || k === ' ') select(cur.col, cur.i);
+    else used = false;
+    if (used) e.preventDefault();
+  });
+
+  // controls
+  const sel = $('amud');
+  AMUDIM.forEach(a => sel.appendChild(new Option('Kiddushin ' + a + ' · ' + dafHe(a), a)));
+  sel.onchange = () => { load(sel.value); sel.blur(); };
+  $('pp').onclick = () => move(-1); $('np').onclick = () => move(1);
+  $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
+  const tog = (id, cls, k, on) => { const b = $(id), set = v => { document.body.classList.toggle(cls, on ? v : !v); b.setAttribute('aria-pressed', v); store.set(k, v ? '1' : '0'); };
+    set(store.get(k, on ? '0' : '1') === '1'); b.onclick = () => { set(b.getAttribute('aria-pressed') !== 'true'); layout(); const u = U[cur.col][cur.i]; u && u.el.scrollIntoView({ block: 'center' }); }; };
+  tog('inter', 'inter', 'akiva:daf:inter', true);
+  tog('font', 'plainfont', 'akiva:daf:rashifont', false);
+  let fs = +store.get('akiva:daf:fs', 24);
+  const size = d => { fs = Math.max(15, Math.min(32, fs + d)); document.documentElement.style.setProperty('--fs', fs + 'px'); document.documentElement.style.setProperty('--cfs', Math.round(fs * .62) + 'px'); layout(); store.set('akiva:daf:fs', fs); };
+  size(0); $('smaller').onclick = () => size(-1); $('bigger').onclick = () => size(1);
+  const th = store.get('akiva:theme', 'light'); document.documentElement.dataset.theme = th;
+  $('theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('akiva:theme', t); };
+  $('hbtn').onclick = () => $('help').classList.add('on'); $('hclose').onclick = () => $('help').classList.remove('on');
+  $('help').onclick = e => { if (e.target.id === 'help') $('help').classList.remove('on'); };
+  window.addEventListener('hashchange', () => { const a = location.hash.slice(1); if (a && a !== amud) load(a); });
+
+  load(location.hash.slice(1) || store.get(KEY, '2a'));
+})();

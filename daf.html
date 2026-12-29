@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tzuras HaDaf — Kiddushin (test) | Shas &amp; Halachah Library</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/icon-192.png?v=ayin">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Noto+Rashi+Hebrew:wght@400;600&family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5ef;--surface:#fff;--ink:#1d2a25;--muted:#7d877f;--line:#e2e3da;--green:#1d3a32;--gold:#b48a4f;--gold-soft:#efe6d3;--link:#24584a;--chip:#e7ece6;
+--he:"Frank Ruhl Libre","Noto Serif Hebrew","Times New Roman",serif;--rashi:"Noto Rashi Hebrew","Frank Ruhl Libre",serif;--serif:"Source Serif 4",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--fs:24px;--cfs:15px;--sel:#d6e9fb;--lk:#eef5fc;--hov:#f1efe6}
+[data-theme=dark]{--bg:#18231f;--surface:#1d2a25;--ink:#eef0ea;--muted:#93a099;--line:#2c3a34;--green:#d9e6de;--gold:#d2b07a;--gold-soft:#2c3328;--link:#a8d3c0;--chip:#25342e;--sel:#284a66;--lk:#1f3444;--hov:#26342e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:7px 14px;direction:ltr}
+header a{color:#fff;text-decoration:none;opacity:.85}
+header .t{font-weight:600;margin-inline-end:auto}
+header button,header select{font:inherit;font-size:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:7px;padding:4px 9px;cursor:pointer}
+header select option{color:#000}
+header button[aria-pressed=true]{background:#fff;color:var(--green)}
+main{max-width:1500px;margin:0 auto;padding:14px 18px 0}
+.page{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 26px 26px;box-shadow:0 6px 30px rgba(20,35,30,.07)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;direction:rtl;margin-bottom:12px}
+.top .dl{font-family:var(--he);font-size:34px;font-weight:700}
+.top .ti{font-family:var(--he);font-size:38px;font-weight:700;text-align:center;letter-spacing:1px}
+.top .en{direction:ltr;text-align:left;font-family:var(--serif);font-size:24px;font-weight:700}
+.daf{position:relative;display:flex;direction:rtl;gap:28px}
+.half{flex:1 1 0;min-width:0;font-family:var(--rashi);font-size:var(--cfs);line-height:1.9;text-align:justify;text-align-last:right}
+body.plainfont .half{font-family:var(--he);font-size:calc(var(--cfs)*1.08)}
+.half .sa,.half .sb{width:1px}
+.half.r .sa,.half.r .sb{float:left}.half.l .sa,.half.l .sb{float:right}
+.half .sb{clear:both}
+.half h3{margin:0 0 2px;font-family:var(--he);font-size:13px;color:var(--gold);font-weight:600}
+.gem{position:absolute;font-family:var(--he);font-size:var(--fs);line-height:1.75;text-align:justify;text-align-last:center;direction:rtl}
+.ph{cursor:pointer;border-radius:999px;padding:1px 3px;margin:0 -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .08s}
+.ph:hover{background:var(--hov)}
+.ph.lk{background:var(--lk)}
+.ph.sel{background:var(--sel)}
+.dh{font-weight:700;font-family:var(--he)}
+.lbl{font-weight:700;margin-inline-end:4px}
+.gloss{display:none}
+body.inter .gloss{display:inline;direction:ltr;unicode-bidi:isolate;font-family:var(--serif);font-size:.55em;color:var(--muted);margin:0 3px}
+.empty{color:var(--muted);font-family:var(--sans);font-size:13px}
+#dock{position:sticky;bottom:0;z-index:6;max-width:1500px;margin:12px auto 0;padding:0 18px 12px;display:grid;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 -4px 24px rgba(0,0,0,.07)}
+#cc{direction:rtl;padding:12px 20px;font-family:var(--he);font-size:17px;line-height:1.65;max-height:22vh;overflow:auto}
+#cc:empty{display:none}
+#cc .it{margin-bottom:6px;cursor:pointer}
+#cc .it b{font-weight:700}
+#cc .cur{background:var(--sel);border-radius:6px}
+#cc .src{font-family:var(--sans);font-size:12px;color:var(--link);border:1px solid var(--link);border-radius:6px;padding:0 6px;margin-inline-start:6px;white-space:nowrap}
+#ce{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:10px 6px}
+#ce button.ar{font-size:30px;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px}
+#ce .mid{direction:ltr;text-align:center}
+#pk{font-size:11.5px;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+#pe{font-family:var(--sans);font-size:21px;line-height:1.45;margin-top:2px}
+#pe .lit{font-weight:700}
+#pe .add{font-weight:400;color:var(--muted)}
+#pl{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#pl button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--chip);color:var(--link);border-radius:14px;padding:2px 10px;cursor:pointer}
+#pn{font-family:var(--serif);font-size:14px;line-height:1.45;margin-top:6px;text-align:left;max-height:12vh;overflow:auto}
+#pn:empty{display:none}
+#pn a{color:var(--link)}
+#help{display:none;position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.45);direction:ltr}
+#help.on{display:flex;align-items:center;justify-content:center}
+#help>div{background:var(--surface);color:var(--ink);border-radius:12px;padding:18px 24px;max-width:560px;font-size:14px;line-height:1.7}
+kbd{font-family:var(--sans);background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px}
+@media (max-width:900px){.daf{flex-direction:column;gap:14px}.gem{position:static!important;width:auto!important;order:-1}.half .sa,.half .sb{display:none}.page{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="./#/elucidated/kiddushin" title="Back to the library">← Library</a>
+  <span class="t">Tzuras HaDaf · Kiddushin · phrase by phrase (test)</span>
+  <button id="prev" title="Previous amud ( [ )">‹ Prev</button>
+  <select id="amud" aria-label="Amud"></select>
+  <button id="next" title="Next amud ( ] )">Next ›</button>
+  <button id="inter" aria-pressed="false" title="English beside every phrase (E)">English inline</button>
+  <button id="font" aria-pressed="true" title="Rashi script for Rashi and Tosafos (F)">כתב רש״י</button>
+  <button id="smaller" title="Smaller (−)">A−</button><button id="bigger" title="Larger (+)">A+</button>
+  <button id="theme" title="Light / dark">◐</button>
+  <button id="hbtn" title="Keyboard and trackpad help (?)">?</button>
+</header>
+<main><div class="page">
+  <div class="top"><span class="dl" id="dl"></span><span class="ti" id="ti"></span><span class="en" id="en"></span></div>
+  <div class="daf" id="daf"></div>
+</div></main>
+<div id="dock">
+  <div class="card" id="cc"></div>
+  <div class="card" id="ce">
+    <button class="ar" id="pp" title="Previous phrase (→)">‹</button>
+    <div class="mid"><div id="pk">Hover over or click any phrase · press <kbd>?</kbd> for keys</div><div id="pe"></div><div id="pl"></div><div id="pn"></div></div>
+    <button class="ar" id="np" title="Next phrase (←)">›</button>
+  </div>
+</div>
+<div id="help" role="dialog" aria-label="Help"><div>
+  <b>Mouse / trackpad</b><br>
+  Hover over a phrase to see its English · click to select it · click the Rashi/Tosafos chips to jump ·
+  swipe sideways with two fingers (or on a phone) to turn the amud.<br><br>
+  <b>Keyboard</b><br>
+  <kbd>←</kbd> next phrase · <kbd>→</kbd> previous phrase (the text runs right to left)<br>
+  <kbd>↓</kbd> next dibbur / section · <kbd>↑</kbd> previous<br>
+  <kbd>Tab</kbd> or <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch column: Gemara · Rashi · Tosafos<br>
+  <kbd>R</kbd> / <kbd>T</kbd> jump from the Gemara phrase to its Rashi / Tosafos · <kbd>G</kbd> back to the Gemara<br>
+  <kbd>[</kbd> <kbd>]</kbd> or <kbd>PgUp</kbd> <kbd>PgDn</kbd> previous / next amud<br>
+  <kbd>E</kbd> interlinear English · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
+  <button id="hclose">Close</button>
+</div></div>
+<script src="daf.js?v=2"></script>
+</body>
+</html>
