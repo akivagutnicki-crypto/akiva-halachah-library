@@ -1,8 +1,8 @@
 /* Offline: the app shell is cached on install; every page, note file and source you open is kept for offline reading. */
-const V = 'hl-v106';
-const SHELL = ['./', 'index.html', 'style.css', 'style.css?v=89', 'app.js', 'app.js?v=2', 'hefont.js?v=1', 'src.js', 'tos.js', 'tos.js?v=k2', 'kiddushin-audio.js?v=2', 'kiddushin-audio.css?v=2', 'etb.js', 'etb.js?v=101', 'torahcloud-panel.js', 'data/tos/index.json', 'data/etb/index.json', 'data/toc.json', 'manifest.webmanifest', 'icons/icon-192.png?v=ayin', 'data/catalog.json', 'data/mafteach/index.json'];
+const V = 'hl-v114';
+const SHELL = ['./', 'index.html', 'style.css', 'style.css?v=89', 'app.js', 'app.js?v=public4', 'hefont.js?v=1', 'src.js', 'tos.js', 'tos.js?v=public4', 'kiddushin-audio.js?v=public4', 'kiddushin-audio.css?v=public4', 'etb.js', 'etb.js?v=public4', 'torahcloud-panel.js', 'data/tos/index.json', 'data/etb/index.json', 'data/toc.json', 'manifest.webmanifest', 'icons/icon-192.png?v=ayin', 'data/catalog.json', 'data/mafteach/index.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== V + '-data').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^hl-v\d+(?:-|$)/.test(k) && k !== V && !k.startsWith(V + '-')).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
   }
   if (u.origin === location.origin) {
     // shell: network first so updates arrive, cache when offline
-    e.respondWith(fetch(e.request).then(r => { if (r.ok) caches.open(V).then(c => c.put(e.request, r.clone())); return r; }).catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
+    e.respondWith(fetch(e.request, {cache: 'no-cache'}).then(r => { if (r.ok) caches.open(V).then(c => c.put(e.request, r.clone())); return r; }).catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
     return;
   }
   if (u.hostname === 'www.sefaria.org' && u.pathname.startsWith('/api/')) {

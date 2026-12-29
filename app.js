@@ -71,8 +71,13 @@ function firstWork(sec, n) { const w = CAT.sections[sec].simanim[n]?.w || []; re
 function openSidebar() { $('#sidebar').classList.add('open'); $('#scrim').classList.add('on'); }
 function closeSidebar() { $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('on'); }
 /* ---------------- home ---------------- */
+function masterSeries() {
+  if (typeof masterTosfos === 'undefined') return [];
+  return Object.entries(masterTosfos).sort(([a], [b]) => Number(b === 'kiddushin') - Number(a === 'kiddushin'));
+}
 function home() {
   S.view = 'home'; setNav('home'); sidebar();
+  const audio = masterSeries();
   const sec = CAT.sections[S.sec]; crumbs([['Library', '#/'], [sec.name]]);
   const last = store.get('history', [])[0];
   const works = Object.keys(WORKS).filter(k => k !== 'bh' && k !== 'mt').map(k => `<button class="work" data-work="${k}"><div class="wn">${esc(WORKS[k].name)}</div><div class="wh">${WORKS[k].he}</div><div class="wd">${esc(WORKS[k].desc)}</div></button>`).join('');
@@ -83,6 +88,8 @@ function home() {
     <h1>The Shas and Halachah Library</h1>
     <div class="he">שַׁ״ס · תּוֹסָפוֹת · שֻׁלְחָן עָרוּךְ · מִשְׁנָה בְּרוּרָה · עָרוּךְ הַשֻּׁלְחָן · שֻׁלְחָן עָרוּךְ הָרַב · כַּף הַחַיִּים</div>
     <p>Follow the halachah from the words of the Gemara and Tosafos to the poskim: every source note linked to the Gemara, Rambam and pesukim, with Ein Mishpat and Be’er HaGolah beside every se’if.</p>
+    ${audio.length ? `<p><strong>▶ Master Tosfos with Rabbi Kosman</strong></p>
+    <nav class="ka-series" aria-label="Listen to Master Tosfos">${audio.map(([book, title]) => `<a href="${tosHref('tos-' + book)}">${esc(title)}</a>`).join('')}</nav>` : ''}
     <a class="btn ghost hero-tt" href="#/talmud/bavli">Talmud Bavli, Yerushalmi &amp; Rambam ›</a>
     <a class="btn ghost hero-tt" href="#/elucidated">Elucidated Talmud Bavli ›</a>
     <a class="btn ghost hero-tt" href="#/tosafos">Tosafos &amp; the Ran ›</a><a class="btn ghost hero-tt" href="#/rashi">Rashi ›</a>
@@ -91,11 +98,34 @@ function home() {
   ${last ? `<div class="resume"><div><div class="k">Continue your learning</div><div class="t">${esc(last.t)}</div><div class="d">Last read ${new Date(last.at).toLocaleString()}</div></div><a class="btn ghost" href="${last.h}">Continue reading</a></div>` : ''}
   <div class="stats"><span><b>01</b>Phrase-by-phrase interlinear</span><span><b>02</b>Se’if-by-se’if connections between the works</span><span><b>03</b>${CAT.stats.links.toLocaleString()} Sefaria links</span><span><b>04</b>${CAT.stats.notes.toLocaleString()} source notes</span></div>
   <div class="section-head"><div><div class="kick">Explore the collection</div><h2>${esc(sec.name)}<span class="he">${sec.he}</span></h2></div><div class="kick">${Object.keys(sm).length} simanim</div></div>
-  <div class="search"><span>⌕</span><input id="q" placeholder="Search titles, or type a siman number…" autocomplete="off"></div>
+  <div class="search"><span>⌕</span><input id="q" placeholder="Search titles, shiurim or simanim…" autocomplete="off"></div>
   <div class="results" id="results"></div>
   <div class="cards">${Object.keys(sm).map(n => { const x = sm[n];
     return `<a class="card" href="#/read/${S.sec}/${firstWork(S.sec, n)}/${n}"><div class="top"><span>${esc(label(S.sec, n).toUpperCase())}</span><span class="hn">${esc(x.he || '')}</span></div><h3>${esc(x.t || label(S.sec, n))}</h3><div class="ws"><span>${x.w.filter(w => w !== 'bh').map(w => WORKS[w].name).join(' + ')}</span><span>↗</span></div></a>`; }).join('')}</div>`;
   $('#q').addEventListener('input', e => searchTitles(e.target.value));
+}
+async function searchTosfos(q, host) {
+  const books = masterSeries();
+  if (!books.length || q.length < 2 || /^\d/.test(q)) return;
+  const daf = q.match(/\b(?:daf\s*)?(\d{1,3})([ab]?)$/);
+  const terms = (daf ? q.slice(0, daf.index) : q).trim().replace(/-/g, ' ').split(/\s+/);
+  if (!terms[0]) return;
+  // Check the reader's own daf list before linking to an amud. Title search works offline too.
+  if (daf || /[א-ת]/.test(q)) await tosIndex().catch(() => {});
+  if (!host.isConnected || $('#q')?.value.trim().toLowerCase() !== q) return;
+  const rows = [];
+  for (const [book, title] of books) {
+    const ed = 'tos-' + book, entry = tosEd(ed);
+    const names = `${book.replace(/-/g, ' ')} ${title} ${entry?.he || ''} ${book === 'kiddushin' ? 'kidushin kedushin' : ''} master tosfos tosafos tosafot rabbi kosman audio shiurim תוספות שיעורים`.toLowerCase();
+    if (!terms.every(t => names.includes(t))) continue;
+    const amud = daf && entry?.amudim.find(([a]) => daf[2] ? a === daf[1] + daf[2] : a.slice(0, -1) === daf[1])?.[0];
+    if (daf && entry && !amud) continue;
+    rows.push(`<a class="result" href="${tosHref(ed)}${amud ? '/' + amud : ''}"><div class="rt">Tosfos ${esc(title)}${amud ? ' · ' + amud : ''}</div><div class="rx">▶ Master Tosfos · Rabbi Kosman</div></a>`);
+  }
+  if (rows.length) {
+    host.querySelector('.empty')?.remove();
+    host.insertAdjacentHTML('afterbegin', rows.join(''));
+  }
 }
 function searchTitles(qs) {
   const q = qs.trim().toLowerCase(), out = $('#results');
@@ -105,7 +135,8 @@ function searchTitles(qs) {
     if (n === q || (x.t || '').toLowerCase().includes(q) || (x.he || '').includes(qs.trim())) hits.push([sk, n, x]);
     if (hits.length > 30) break;
   }
-  out.innerHTML = hits.map(([sk, n, x]) => `<a class="result" href="#/read/${sk}/${firstWork(sk, n)}/${n}"><div class="rt">${esc(CAT.sections[sk].name)} · ${esc(label(sk, n))}</div><div class="rx">${esc(x.t || '')}</div></a>`).join('') || '<div class="empty">No siman title matches. For sources (a daf, a pasuk, a Rambam), use the Mafteach.</div>';
+  out.innerHTML = hits.map(([sk, n, x]) => `<a class="result" href="#/read/${sk}/${firstWork(sk, n)}/${n}"><div class="rt">${esc(CAT.sections[sk].name)} · ${esc(label(sk, n))}</div><div class="rx">${esc(x.t || '')}</div></a>`).join('') || '<div class="empty">No matching title. For other sources, use the Mafteach.</div>';
+  searchTosfos(q, out);
 }
 /* ---------------- reader ---------------- */
 async function reader(sec, w, siman, anchor) {

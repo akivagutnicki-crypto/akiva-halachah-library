@@ -21,6 +21,12 @@ const SECT = { introduction: 'Opening', question: 'Question', answer: 'Answer', 
   conclusion: 'Conclusion', ruling: 'Ruling', explanation: 'Explanation', objection: 'Objection', alternative: 'Alternative answer', comparison: 'Comparison' };
 SECT.bottom_line_halacha = 'Halachah lema’aseh'; SECT.alternative_answer = 'Alternative answer'; SECT.new_shakla = 'New shakla v’taria';
 const sectName = t => { t = String(t || '').toLowerCase(); if (SECT[t]) return SECT[t]; t = t.replace(/_/g, ' '); return t ? t[0].toUpperCase() + t.slice(1) : ''; };
+const masterTosfos = {"kiddushin": "Kiddushin", "makkot": "Makkos", "gittin": "Gittin", "ketubot": "Kesubos"};
+function audioFor(ed, attrs) {
+  const k = ed.slice(4);
+  return ed.startsWith('tos-') && Object.hasOwn(masterTosfos, k)
+    ? '<kid-audio data-book="' + k + '" ' + attrs + '></kid-audio>' : '';
+}
 let TOSV = null;   // the open Tosafos amud: {e, F}
 
 /* ---------- one dibbur, in the halachah works' interlinear form ---------- */
@@ -29,7 +35,7 @@ function dibburHTML(ed, F, i, opts = {}) {
   const gl = d.l ? `<a class="chip tos-gl" href="#/t/${e.p}/${F.a}/${d.l}">Gemara, line ${d.l} ›</a>` : '';
   let h = `<div class="tdib" id="d${i + 1}" data-i="${i}">
    <p class="h2 tos-dh" data-a="d${i + 1}"><span class="num"><b>[${i + 1}] </b></span><span class="he">${d.h}</span><span class="sep"> — </span><span class="en"><b>${esc(d.e)}</b>${(d.fn || []).map(k => `<sup class="n tn" data-n="${k}">${k}</sup>`).join('')}</span></p>
-   <div class="tos-meta"><span class="tos-ref">${esc(RREF(e, d.r))}</span>${opts.reader === false ? `<a class="chip" href="${tosHref(ed)}/${F.a}/${i + 1}">Open in the ${KN(e)} reader ›</a>` : ''}${gl}</div>${ed === 'tos-kiddushin' ? `<kid-audio data-ref="${F.a}:${i + 1}"></kid-audio>` : ''}`;
+   <div class="tos-meta"><span class="tos-ref">${esc(RREF(e, d.r))}</span>${opts.reader === false ? `<a class="chip" href="${tosHref(ed)}/${F.a}/${i + 1}">Open in the ${KN(e)} reader ›</a>` : ''}${gl}</div>${audioFor(ed, `data-k-ref="${F.a}:${i + 1}"`)}`;
   const H = F.html ? (x => x) : esc;   // newer editions carry their notes and English as HTML (links, note marks)
   for (const [type, note, ph] of d.s) {
     if (note || type) h += `<p class="corr${/^summary/i.test(type) ? ' tos-sum' : ''}"><span class="en"><i><b>${esc(F.html ? type : sectName(type))}</b></i></span>${note ? `<span class="sep"> — </span><span class="en">${H(note)}</span>` : ''}</p>`;
@@ -49,7 +55,7 @@ async function tosHome(ed, amud, n, sect = 'tosafos') {
     const dafs = {}; for (const [a, c] of e.amudim) { const k = a.slice(0, -1); (dafs[k] = dafs[k] || []).push([a, c]); }
     $('#view').innerHTML = `<a class="back" href="#/${RT(e)}">← ${SECTN(RT(e))}</a><div class="section-head"><div><div class="kick">${KIK(e)} · bilingual edition</div><h2>${esc(tosName(e))}<span class="he">${esc(tosHe(e))}</span></h2></div></div>
      <p class="prose">${e.dhs.toLocaleString()} dibburim. Each opens with the Hebrew and English, the analysis phrase by phrase with its footnotes, and the meforshim, beside its line in the Gemara.</p>
-     ${ed === 'tos-kiddushin' ? '<kid-audio data-page="home"></kid-audio>' : ''}
+     ${audioFor(ed, 'data-page="home"')}
      <div class="tt-grid bavli">${Object.entries(dafs).map(([k, as]) => `<div class="tt-daf"><span class="d">${k}</span><span class="dh">${gem(+k)}</span>${as.map(([a, c]) => `<a href="${tosHref(ed)}/${a}" title="${c} dibburim">${a.slice(-1) === 'a' ? '.' : ':'}</a>`).join('')}</div>`).join('')}</div>`;
     window.scrollTo(0, 0); return; }
   crumbs([['Library', '#/'], [SECTN(sect)]]);
@@ -57,7 +63,7 @@ async function tosHome(ed, amud, n, sect = 'tosafos') {
   const groups = {}; for (const e of TOSIX.editions.filter(x => inSect(x, sect)).sort((x, y) => (order[x.p] ?? 999) - (order[y.p] ?? 999) || (x.k === 'rashbam') - (y.k === 'rashbam'))) (groups[e.g] = groups[e.g] || []).push(e);
   $('#view').innerHTML = `<div class="section-head"><div><div class="kick">Akiva Publishing bilingual edition</div><h2>${sect === 'rashi' ? 'Rashi<span class="he">רַשִׁ״י</span>' : 'Tosafos<span class="he">תּוֹסָפוֹת</span>'}</h2></div></div>
    <p class="prose">${sect === 'rashi' ? 'Rashi on Shas: each Rashi in vocalized Hebrew with every roshei teivos expanded, its Gemara background and an elucidation, Rashi’s words phrase by phrase in English, and footnotes on the sources with their links.' : 'Tosafos on Shas and the Ran on Nedarim: the vocalized Hebrew with English phrase by phrase, an analysis of each dibbur, footnotes on the sources, and the meforshim.'} Every ${sect === 'rashi' ? 'Rashi' : 'dibbur'} is tied to its line in the Gemara, both ways: as you read, the side column follows with the Gemara line and its connections, and in the Gemara its opening words are marked.</p>
-   ${sect === 'tosafos' ? '<a class="chip" style="margin-bottom:14px" href="#/tosafos/tos-kiddushin">▶ &nbsp; Kiddushin shiurim · Rabbi Kosman</a>' : ''}
+   ${sect === 'tosafos' ? '<kid-audio data-page="directory"></kid-audio>' : ''}
    ${Object.entries(groups).map(([g, es]) => `<div class="tt-group"><div class="kick">${esc(g)}</div><div class="tt-books">${es.map(e => `<a class="tt-book" href="${tosHref(e.e)}"><span class="n">${esc(e.kn ? e.kn + ' · ' + e.n : e.k === 'ran' ? 'Ran · ' + e.n : e.k === 'rashbam' ? 'Rashbam · ' + e.n : e.n)}</span><span class="h">${esc(e.khe ? e.khe + ' ' + e.he : e.k === 'ran' ? 'ר״ן ' + e.he : e.k === 'rashbam' ? 'רַשְׁבַּ״ם ' + e.he : e.he)}</span><span class="c">${e.dhs.toLocaleString()} ${e.kn ? 'entries' : e.k === 'rashi' ? 'Rashis' : e.k === 'rashbam' ? 'Rashbams' : 'dibburim'}</span></a>`).join('')}</div></div>`).join('')}`;
   window.scrollTo(0, 0);
 }
@@ -75,7 +81,7 @@ async function tosReader(ed, amud, n) {
   <div class="r-head"><div><div class="kick">${KIK(e)} · bilingual edition</div><h1>${esc(tosName(e))} · ${esc(L.en)}</h1><p class="r-sub" lang="he" dir="rtl" style="font-family:var(--he);font-size:22px">${esc(tosHe(e))} · ${L.he}</p></div>
     <button class="icon-btn" id="tosBm" aria-label="Bookmark">${store.get('bookmarks', []).some(x => x.h === `${tosHref(ed)}/${amud}`) ? '★' : '☆'}</button></div>
   <div class="toolbar"><div class="pager tt-pager">${pager}</div><div class="controls"><a class="chip" href="#/t/${e.p}/${amud}">The Gemara on this amud ›</a></div></div>
-  ${ed === 'tos-kiddushin' ? `<kid-audio data-page="${amud}"></kid-audio>` : ''}
+  ${audioFor(ed, `data-page="${amud}"`)}
   <div class="reader" id="reader"><article class="text tos-text" id="text"><div class="loading">Loading…</div></article><aside class="side-col" id="sideCol"></aside></div>
   <div class="pager">${pager}</div>`;
   applyLang();
