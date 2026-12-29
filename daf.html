@@ -67,6 +67,27 @@ body.inter .gloss{display:inline;direction:ltr;unicode-bidi:isolate;font-family:
 #help.on{display:flex;align-items:center;justify-content:center}
 #help>div{background:var(--surface);color:var(--ink);border-radius:12px;padding:18px 24px;max-width:560px;font-size:14px;line-height:1.7}
 kbd{font-family:var(--sans);background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px}
+main .page{position:relative}
+body.bub #dock{display:none}
+body.bub main{padding-bottom:40vh}
+body.bub{--sel:#fff176;--lk:#fff9c4}
+[data-theme=dark] body.bub,[data-theme=dark].bub{--sel:#6b6420;--lk:#3f3c1c}
+#pop{position:absolute;z-index:7;background:var(--surface);border:2px solid var(--gold);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.2);padding:8px 18px 14px;direction:ltr}
+#popb{max-height:56vh;overflow:auto;padding-right:4px}
+#pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 9px);width:16px;height:16px;background:var(--surface);border-left:2px solid var(--gold);border-top:2px solid var(--gold);transform:rotate(45deg)}
+#pop.up::before{top:auto;bottom:-9px;transform:rotate(225deg)}
+#pop .pt{display:flex;justify-content:space-between}
+#pop .pt button{background:none;border:0;font-size:20px;color:var(--gold);cursor:pointer;padding:2px 6px}
+#popb .bh{font-family:var(--serif);font-size:20px;line-height:1.5}
+#popb .bh .he{font-family:var(--he);direction:rtl;unicode-bidi:isolate;font-weight:700}
+#popb .lit{font-weight:700}#popb .add{color:var(--muted)}
+#popb .ctx{font-family:var(--serif);font-size:15px;color:var(--ink);opacity:.85;margin:8px 0}
+#popb .nh{text-align:center;border-top:1px solid var(--ink);margin-top:10px;padding-top:6px;font-family:var(--serif);letter-spacing:1px;font-size:14px}
+#popb .nt{font-family:var(--serif);font-size:14.5px;line-height:1.5;margin:6px 0}
+#popb .nt a{color:var(--link)}
+#popb .cm{margin-top:10px;border-top:6px solid var(--line);padding-top:6px}
+#popb .bc{direction:rtl;font-family:var(--rashi);font-size:15px;line-height:1.7;margin:4px 0;cursor:pointer}
+#popb .bc .bl{display:block;font-family:var(--he);font-size:12px;color:var(--gold)}
 @media (max-width:900px){.daf{flex-direction:column;gap:14px}.gem{position:static!important;width:auto!important;order:-1}.half .sa,.half .sb{display:none}.page{padding:12px}}
 </style>
 </head>
@@ -78,6 +99,8 @@ kbd{font-family:var(--sans);background:var(--chip);border:1px solid var(--line);
   <select id="amud" aria-label="Amud"></select>
   <button id="next" title="Next amud ( ] )">Next ›</button>
   <button id="inter" aria-pressed="false" title="English beside every phrase (E)">English inline</button>
+  <button id="bubb" aria-pressed="false" title="ArtScroll-style bubble under the phrase (B)">Bubble</button>
+  <button id="nik" aria-pressed="false" title="Gemara without nikkud (N)">No nikkud</button>
   <button id="font" aria-pressed="true" title="Rashi script for Rashi and Tosafos (F)">כתב רש״י</button>
   <button id="smaller" title="Smaller (−)">A−</button><button id="bigger" title="Larger (+)">A+</button>
   <button id="theme" title="Light / dark">◐</button>
@@ -86,6 +109,7 @@ kbd{font-family:var(--sans);background:var(--chip);border:1px solid var(--line);
 <main><div class="page">
   <div class="top"><span class="dl" id="dl"></span><span class="ti" id="ti"></span><span class="en" id="en"></span></div>
   <div class="daf" id="daf"></div>
+  <div id="pop" hidden><div class="pt"><button id="pbig" title="Larger">⤢</button><button id="pmin" title="Close (Esc)">—</button></div><div id="popb"></div></div>
 </div></main>
 <div id="dock">
   <div class="card" id="cc"></div>
@@ -105,9 +129,9 @@ kbd{font-family:var(--sans);background:var(--chip);border:1px solid var(--line);
   <kbd>Tab</kbd> or <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch column: Gemara · Rashi · Tosafos<br>
   <kbd>R</kbd> / <kbd>T</kbd> jump from the Gemara phrase to its Rashi / Tosafos · <kbd>G</kbd> back to the Gemara<br>
   <kbd>[</kbd> <kbd>]</kbd> or <kbd>PgUp</kbd> <kbd>PgDn</kbd> previous / next amud<br>
-  <kbd>E</kbd> interlinear English · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
+  <kbd>B</kbd> bubble / bar · <kbd>N</kbd> Gemara nikkud · <kbd>E</kbd> English inline · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="daf.js?v=2"></script>
+<script src="daf.js?v=4"></script>
 </body>
 </html>
