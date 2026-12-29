@@ -21,7 +21,7 @@ const SECT = { introduction: 'Opening', question: 'Question', answer: 'Answer', 
   conclusion: 'Conclusion', ruling: 'Ruling', explanation: 'Explanation', objection: 'Objection', alternative: 'Alternative answer', comparison: 'Comparison' };
 SECT.bottom_line_halacha = 'Halachah lema’aseh'; SECT.alternative_answer = 'Alternative answer'; SECT.new_shakla = 'New shakla v’taria';
 const sectName = t => { t = String(t || '').toLowerCase(); if (SECT[t]) return SECT[t]; t = t.replace(/_/g, ' '); return t ? t[0].toUpperCase() + t.slice(1) : ''; };
-const masterTosfos = {"kiddushin": "Kiddushin", "makkot": "Makkos", "gittin": "Gittin", "ketubot": "Kesubos", "yevamot": "Yevamos"};
+const masterTosfos = {"kiddushin": "Kiddushin", "makkot": "Makkos", "gittin": "Gittin", "ketubot": "Kesubos", "yevamot": "Yevamos", "bava-metzia": "Bava Metzia", "bava-kamma": "Bava Kamma"};
 function audioFor(ed, attrs) {
   const k = ed.slice(4);
   return ed.startsWith('tos-') && Object.hasOwn(masterTosfos, k)
