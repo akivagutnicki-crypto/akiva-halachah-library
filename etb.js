@@ -515,7 +515,7 @@ async function etbShiurim() {
     if (i >= 0 && !/amud|oraysa/.test(se)) return i;
     if (/amud shiur|amud hayomi|oraysa/.test(se)) { const j = AMUD_ORDER.findIndex(n => se.includes(n)); return 10 + (j < 0 ? 30 : j); }
     return /pessin/.test(t) ? 50 : -1; };
-  const sub = x => { const s = (x.series + ' ' + x.title).toLowerCase(); return /intro|review|chazara|chazarah|5 minute|bites|lomdus|biyun|in practice|halacha/.test(s) ? 2 : /torahanytime/.test(s) ? 1 : 0; };
+  const sub = x => { const s = (x.series + ' ' + x.title).toLowerCase(); return /intro|review|chazara|chazarah|5 minute|bites|lomdus|biyun|in practice|halacha/.test(s) ? 2 : /torahanytime|tosaf|tosf/.test(s) ? 1 : 0; };
   L.sort((x, y) => { if ((x.rank ?? 1) !== (y.rank ?? 1)) return (x.rank ?? 1) - (y.rank ?? 1); const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); if (fx >= 0 && sub(x) !== sub(y)) return sub(x) - sub(y); if ((x.whole ? 1 : 0) !== (y.whole ? 1 : 0)) return (x.whole ? 1 : 0) - (y.whole ? 1 : 0); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
   const tab = c.tab;
   if (c.ahs?.[0] === 'oc') {
