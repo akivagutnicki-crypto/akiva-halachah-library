@@ -10,9 +10,9 @@ const ahAudio = (() => {
     for (const s of 'oyec') {
       const E = D.e.filter(e => e[1] === s).sort((a, b) => +a[0] - +b[0]);
       ranges[s] = E.map((e, i) => {
-        const a = e[2][0], f = e[4] || 1, b = e[2][e[2].length - 1], nx = E[i + 1];
-        const g = nx && nx[2][0] === b ? (nx[4] || 1) : 999;   // through the se'if where the next one begins (shared ois counted on both)
-        return { day: e[0], s: a, f, e: b, g, au: D.base + e[3] + '.mp3' };
+        const a = e[2][0], f = e[4] || 1, nx = E[i + 1]; let b = e[2][e[2].length - 1], g = 999;
+        if (nx && nx[2][0] === b) { const h = nx[4] || 1; if (h > 1) g = h - 1; else if (b > a) b -= 1; }   // up to the se'if before the next episode begins
+        return { day: e[0], s: a, f, e: Math.max(a, b), g: b < a ? 999 : g, au: D.base + e[3] + '.mp3' };
       });
     }
     return ranges;
