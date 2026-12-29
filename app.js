@@ -185,7 +185,7 @@ async function reader(sec, w, siman, anchor) {
   remember();
 }
 /* the phrase-by-phrase page laid out like the printed sefer (mb.html), for the works that have one */
-const TZ_WORKS = { mb: 'מִשְׁנָה בְּרוּרָה', sa: 'מִשְׁנָה בְּרוּרָה' };
+const TZ_WORKS = { mb: 1, sa: 1, kh: 1, ah: 1, harav: 1 };
 function tzDaf(sec, w, siman, anchor) {
   if (sec !== 'oc' || !TZ_WORKS[w] || !/^\d+$/.test(siman)) return '';
   const se = (String(anchor || '').match(/^s(\d+)/) || [])[1] || '';

@@ -286,6 +286,11 @@ body.plainfont .cm{font-family:var(--he);font-size:calc(var(--cfs)*1.06)}
 .dh>.h{font-weight:700}
 .bhi{margin:0 0 6px}
 .bhi .star{font-weight:700;color:var(--gold);margin-inline-end:3px}
+.cmc{columns:2;column-gap:28px;column-rule:1px solid var(--line)}.cmc .colh{column-span:all}
+.ci{margin:0 0 8px;break-inside:auto}
+@media (max-width:900px){.cmc{columns:1}}
+body.narrowpg .cmc{columns:1}
+body.split.only-sa .cmc,body.split.only-mb .sat{display:none!important}
 .zt{clear:both;border-top:2px solid var(--ink);margin-top:14px;padding-top:6px;font-size:calc(var(--cfs)*.86)}
 .zt .zl{font-weight:700;color:var(--green);margin-inline-end:2px}
 .mkr{font-family:var(--sans);font-size:.58em;font-weight:700;vertical-align:super;cursor:pointer;margin:0 1px}
@@ -310,6 +315,7 @@ body.split.only-mb .cm{font-size:calc(var(--fs)*.8)}
 <header>
   <a id="back" href="./#/read/oc/mb/1" title="Back to the library">← Library</a>
   <span class="t" id="ttl">Shulchan Aruch · Mishnah Berurah</span>
+  <select id="wk" aria-label="Work under the Shulchan Aruch" title="Work under the Shulchan Aruch"><option value="mb">מ״ב · Mishnah Berurah</option><option value="kh">כה״ח · Kaf HaChaim</option><option value="ah">ערוה״ש · Aruch HaShulchan</option><option value="harav">שו״ע הרב · Shulchan Aruch HaRav</option></select>
   <button id="menu" title="Menu" aria-expanded="false">☰</button>
   <div id="ctl">
   <button id="prev" title="Previous se'if ( [ )">‹ Prev</button>
@@ -329,8 +335,8 @@ body.split.only-mb .cm{font-size:calc(var(--fs)*.8)}
   <button id="hbtn" title="Keyboard and trackpad help (?)">?</button>
   </div>
 </header>
-<main><div id="vsplit" title="Drag to resize"></div><div id="trcol"><div id="pane" role="group" aria-label="Translation of"><button data-p="mb">Mishnah Berurah</button><button data-p="sa">Shulchan Aruch</button></div><iframe id="trf" title="Translation page" loading="lazy"></iframe><div id="hsplit" title="Drag to resize"></div><div id="npane"><div class="nph"><button id="ntog" title="Smaller / larger">⌃⌄</button><span>Notes</span><span></span></div><div id="nlist"></div></div></div><div class="page mbpage">
-  <div id="dside" role="group" aria-label="Page side"><button data-d="all">הכל</button><button data-d="sa">שולחן ערוך</button><button data-d="mb">משנה ברורה</button></div>
+<main><div id="vsplit" title="Drag to resize"></div><div id="trcol"><div id="pane" role="group" aria-label="Translation of"><button data-p="w" id="panew">Mishnah Berurah</button><button data-p="sa">Shulchan Aruch</button></div><iframe id="trf" title="Translation page" loading="lazy"></iframe><div id="hsplit" title="Drag to resize"></div><div id="npane"><div class="nph"><button id="ntog" title="Smaller / larger">⌃⌄</button><span>Notes</span><span></span></div><div id="nlist"></div></div></div><div class="page mbpage">
+  <div id="dside" role="group" aria-label="Page side"><button data-d="all">הכל</button><button data-d="sa">שולחן ערוך</button><button data-d="mb" id="dsidew">משנה ברורה</button></div>
   <div class="top"><span class="dl" id="dl"></span><span class="ti" id="ti"></span><span class="en" id="en"></span></div>
   <div class="body"><aside class="mg" id="mgR"></aside><div id="main"></div><aside class="mg" id="mgL"></aside></div>
   <div id="pop" hidden><div class="pt"><span><button id="pbig" title="Wider">⤢</button><button id="pgear" title="Choose what the pop-up shows">⚙</button><button id="psm" title="Smaller pop-up text">A−</button><button id="pbg" title="Larger pop-up text">A+</button></span><button id="pmin" title="Close (Esc)">—</button></div><div id="pset" hidden></div><div id="popb"></div></div>
@@ -355,6 +361,6 @@ body.split.only-mb .cm{font-size:calc(var(--fs)*.8)}
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> commentary in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Shulchan Aruch nikkud · <kbd>K</kbd> Mishnah Berurah nikkud · <kbd>F</kbd> Rashi script · <kbd>E</kbd> English inline · <kbd>D</kbd> page · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="mb.js?v=2"></script>
+<script src="mb.js?v=3"></script>
 </body>
 </html>
