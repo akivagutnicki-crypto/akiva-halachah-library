@@ -89,7 +89,7 @@
       if (!this.isConnected) return;
       const info = message ? '<span role="status">' + esc(message) + '</span>' : '';
       if (!key) {
-        this.innerHTML = page === 'home' ? `<details class="ka-access" ${message ? 'open' : ''}><summary>Private audio · Rabbi Kosman</summary>
+        this.innerHTML = page ? `<details class="ka-access" ${message ? 'open' : ''}><summary>▶ &nbsp; Listen to Rabbi Kosman <span>Private audio</span></summary><p>Use your private listening link or enter the code once in this browser.</p>
           <form><label>Listening code <input type="password" autocomplete="off" required spellcheck="false"></label><button type="submit" class="chip">Open audio</button></form>${info}</details>` : '';
         return;
       }

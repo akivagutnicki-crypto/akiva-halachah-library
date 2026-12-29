@@ -13,7 +13,15 @@ kid-audio:empty {display:none}
 .ka-tracks .chip span {margin-right:3px;font-size:11px}
 .ka-empty {display:block;margin:0 0 12px}
 .ka-access {margin:8px 0 18px}
-.ka-access summary {cursor:pointer;font-size:13px}
+.ka-access {background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:0 16px}
+.ka-access summary {cursor:pointer;font-weight:600;color:var(--green);padding:14px 0;font-size:15px;list-style:none}
+.ka-access summary::-webkit-details-marker {display:none}
+.ka-access summary span {display:inline-block;margin-left:10px;font-size:12px;font-weight:500;color:var(--ink2)}
+.ka-access summary::after {content:"+";float:right}
+.ka-access[open] summary::after {content:"−"}
+.ka-access p {margin:0 0 8px}
+.ka-access form {padding-bottom:10px}
+.ka-access label {max-width:100%}
 .ka-access input {max-width:100%;margin:6px 0;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:var(--surface);color:var(--ink);font-size:16px}
 #ka-player {position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:65;width:min(650px,calc(100% - 16px));border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:16px;background:var(--surface);padding:5px 12px 10px;color:var(--ink);box-shadow:var(--shadow);font:14px/1.35 var(--sans);direction:ltr}
 .ka-top,.ka-row {display:flex;gap:6px;align-items:center}
