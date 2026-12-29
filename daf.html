@@ -35,7 +35,6 @@ body.plainfont .half{font-family:var(--he);font-size:calc(var(--cfs)*1.08)}
 .half h3{margin:0 0 2px;font-family:var(--he);font-size:13px;color:var(--gold);font-weight:600}
 .gem{position:absolute;font-family:var(--he);font-size:var(--fs);line-height:1.75;text-align:justify;text-align-last:center;direction:rtl}
 .ph{cursor:pointer;border-radius:999px;padding:1px 3px;margin:0 -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .08s}
-.ph:hover{background:var(--hov)}
 .ph.lk{background:var(--lk)}
 .ph.sel{background:var(--sel)}
 .dh{font-weight:700;font-family:var(--he)}
@@ -91,7 +90,6 @@ main{max-width:1760px}#dock{max-width:1760px}
 .mg .sec{margin-bottom:16px}
 .mg .sec+.sec::before{content:"⸺ ❦ ⸺";display:block;text-align:center;color:var(--muted);font-size:11px;margin:-4px 0 8px}
 .mg .e{margin:0 0 5px;cursor:pointer;border-radius:4px;padding:1px 2px}
-.mg .e:hover{background:var(--hov)}
 .mg .e.on{background:var(--lk)}
 .mg .e .m{font-weight:700;color:var(--green);margin-inline-end:3px}
 .mg .e a{color:var(--link);text-decoration:none}
@@ -112,7 +110,6 @@ main{max-width:1760px}#dock{max-width:1760px}
 [data-theme=dark] #popb .bx.bg,[data-theme=dark] #popb .bx.sv,[data-theme=dark] #popb .bx.el{background:var(--chip)}
 #popb .sct{font-family:var(--sans);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--gold);font-weight:600;margin-bottom:2px}
 #popb .bk{direction:rtl;font-family:var(--rashi);font-size:15px;line-height:1.7;margin:6px 0;cursor:pointer;border-radius:6px;padding:2px 4px}
-#popb .bk:hover{background:var(--hov)}
 #popb .bk .bl{display:block;font-family:var(--he);font-size:13px;font-weight:700;color:#fff;background:linear-gradient(90deg,transparent,var(--muted));padding:2px 8px;border-radius:4px;margin-bottom:3px}
 .bc{font-family:var(--he);font-size:14px;border:1px solid var(--gold);background:var(--gold-soft);color:var(--ink);border-radius:14px;padding:2px 10px;cursor:pointer}
 #cc{padding:8px 14px}#cc:empty{display:none}
@@ -141,6 +138,7 @@ body.ipage .mk{display:none}
 .top .en .elu{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--link);margin-left:8px;text-decoration:none}
 .fnm{font-family:var(--sans);font-size:.42em;color:var(--link);background:var(--chip);border-radius:6px;padding:0 3px;margin-inline-start:2px;vertical-align:super}
 body.ipage .fnm{align-self:center}
+.ph{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media (max-width:1250px){.body{grid-template-columns:1fr}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;order:2}}
 @media (max-width:900px){.daf{flex-direction:column;gap:14px}.gem{position:static!important;width:auto!important;order:-1}.half .sa,.half .sb{display:none}.page{padding:12px}}
 </style>
@@ -170,13 +168,13 @@ body.ipage .fnm{align-self:center}
   <div class="card" id="cc"></div>
   <div class="card" id="ce">
     <button class="ar" id="pp" title="Previous phrase (→)">‹</button>
-    <div class="mid"><div id="pk">Hover over or click any phrase · press <kbd>?</kbd> for keys</div><div id="pe"></div><div id="pl"></div><div id="pn"></div></div>
+    <div class="mid"><div id="pk">Click or tap any phrase · press <kbd>?</kbd> for keys</div><div id="pe"></div><div id="pl"></div><div id="pn"></div></div>
     <button class="ar" id="np" title="Next phrase (←)">›</button>
   </div>
 </div>
 <div id="help" role="dialog" aria-label="Help"><div>
   <b>Mouse / trackpad</b><br>
-  Hover over a phrase to see its English · click to select it · click the Rashi/Tosafos chips to jump ·
+  Click (or tap) a phrase to see its English and open its pop-up · click the Rashi/Tosafos chips to jump ·
   swipe sideways with two fingers (or on a phone) to turn the amud.<br><br>
   <b>Keyboard</b><br>
   <kbd>←</kbd> next phrase · <kbd>→</kbd> previous phrase (the text runs right to left)<br>
@@ -187,6 +185,6 @@ body.ipage .fnm{align-self:center}
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> Rashi/Tosafos in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Gemara nikkud · <kbd>I</kbd> translation page · <kbd>E</kbd> English inline · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="daf.js?v=15"></script>
+<script src="daf.js?v=17"></script>
 </body>
 </html>

@@ -212,6 +212,7 @@
     U.g.forEach(u => { const S = etb && etb.d[u.blk]; if (u.last && S && S.fn && etb.notes && etb.notes[S.fn]) u.el.appendChild(mk('sup', 'fnm', S.fn)); });
     U.g.forEach(u => u.refs.forEach(([k, am, idx]) => { if (am !== a) return; const c = k === 0 ? 'r' : 't'; (rev[c + idx] ||= []).push(u.i); }));
     last = { g: 0, r: 0, t: 0 };
+    if (keep == null) $('pop').dataset.min = '1'; // no pop-up until the reader clicks, taps or uses the keys
     const startCol = keep && U[keep.col].length ? keep.col : 'g';
     select(startCol, keep === 'end' ? U.g.length - 1 : 0, { scroll: false });
     window.scrollTo({ top: 0 });
@@ -322,8 +323,6 @@
 
   // mouse / trackpad
   const phOf = t => t.closest && t.closest('.ph');
-  document.addEventListener('mouseover', e => { const p = phOf(e.target); if (p) show(U[p.dataset.c][+p.dataset.i], true); });
-  document.addEventListener('mouseout', e => { const p = phOf(e.target); if (p && !phOf(e.relatedTarget || document.body)) show(U[cur.col][cur.i], true); });
   document.addEventListener('click', e => { const mkr = e.target.closest && e.target.closest('.mk'); if (mkr) { const t = document.querySelector('.mg .e[data-k="' + mkr.dataset.k + '"]'); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     const p = phOf(e.target); if (p) { $('pop').dataset.min = ''; select(p.dataset.c, +p.dataset.i, { scroll: false }); } });
   document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('.half,.gem'); if (c && c.dataset.c !== cur.col) toCol(c.dataset.c); });
