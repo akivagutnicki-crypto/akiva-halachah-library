@@ -127,43 +127,74 @@
     if ((m = r.match(/^(.+?) (\d+)(?::(\d+)(?:-(\d+))?)?$/)) && PACKS[m[1]] && PACKS[m[1]].t === 'chap') return { k: 'txt', p: PACKS[m[1]].p, ch: m[2], a: +(m[3] || 0), b: +(m[4] || m[3] || 0), t: m[1] };
     return null;
   }
-  let popZ = 20, popN = 0;
+  /* side panel (like the app's Rashi panel): one tab per source, interlinear, Hebrew / English / both */
+  const TABS = [];
+  const nw = t => noNik((t || '').replace(/<[^>]+>/g, ' ')).replace(/[^\u05D0-\u05EA ]/g, ' ').split(' ').filter(Boolean);
+  async function gemInter(p, ch, a, b) {
+    const [E, T] = await Promise.all([gz('data/etb/' + p + '/' + ch + '.json.gz'), gz('data/texts/' + p + '/' + ch + '.json.gz')]);
+    if (!E || !T) return null;
+    const phr = E.d.flatMap(s => (s.ph || []).map(x => [x, s]));
+    if (!a) return phr;
+    const stream = []; T.s.forEach((ln, i) => nw(ln[0]).forEach(w => stream.push([w, i + 1])));
+    let pos = 0; const out = [];
+    for (const [x, s] of phr) { let li = null; for (const w of nw(x[0])) for (let k = pos; k < Math.min(pos + 8, stream.length); k++) if (stream[k][0] === w) { if (li == null) li = stream[k][1]; pos = k + 1; break; }
+      if (li != null && li >= a && li <= b) out.push([x, s]); }
+    return out.length ? out : null;
+  }
+  function panel() {
+    let p = $('side'); if (p) return p;
+    p = mk('aside', ''); p.id = 'side'; p.setAttribute('aria-label', 'Source');
+    p.innerHTML = '<div class="sdh"><div class="sdk"></div><button class="sdx" title="Close (Esc)">✕</button></div><div class="sdt"></div><div class="sdtt"></div><div class="sda"></div><div class="sdb"></div>';
+    document.body.appendChild(p);
+    p.querySelector('.sdx').onclick = () => sideOff();
+    return p;
+  }
+  function sideOff() { const p = $('side'); if (p) p.classList.remove('on'); document.body.classList.remove('sdon'); setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 260); }
+  function showTab(t) {
+    const p = panel(); const was = p.classList.contains('on'); p.classList.add('on'); document.body.classList.add('sdon'); if (!was) setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 260);
+    TABS.forEach(x => x.on = x === t);
+    p.querySelector('.sdk').textContent = t.kind;
+    p.querySelector('.sdtt').innerHTML = '<span class="he">' + t.title + '</span>';
+    p.querySelector('.sdt').innerHTML = TABS.map((x, i) => '<button class="tb' + (x.on ? ' on' : '') + '" data-i="' + i + '">' + x.short + ' <span data-x="' + i + '">×</span></button>').join('');
+    p.querySelectorAll('.sdt .tb').forEach(bt => bt.onclick = e => { const i = +bt.dataset.i; if (e.target.dataset.x != null) { TABS.splice(i, 1); if (!TABS.length) return sideOff(); return showTab(TABS[Math.min(i, TABS.length - 1)]); } showTab(TABS[i]); });
+    const mode = store.get('akiva:daf:sdmode', 'both');
+    p.querySelector('.sda').innerHTML = t.acts + ['both|Hebrew + English', 'he|Hebrew', 'en|English'].map(x => { const [k, l] = x.split('|'); return '<button class="md' + (mode === k ? ' on' : '') + '" data-m="' + k + '">' + l + '</button>'; }).join('');
+    p.querySelectorAll('.sda .md').forEach(bt => bt.onclick = () => { store.set('akiva:daf:sdmode', bt.dataset.m); showTab(t); });
+    const body = p.querySelector('.sdb'); body.className = 'sdb m-' + mode; body.innerHTML = t.html; body.scrollTop = 0;
+    body.querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
+    body.querySelectorAll('sup.n').forEach(n => n.onclick = () => { const d = body.querySelector('.fnx[data-n="' + n.dataset.n + '"]'); if (d) d.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+  }
   async function srcPop(ref, anchor, label) {
     await ready;
     const R = resolve(ref);
     if (!R) { window.open(sUrl(ref), '_blank', 'noopener'); return; }
-    const card = mk('div', 'sp'); card.style.zIndex = ++popZ;
-    card.innerHTML = '<div class="sph"><span class="spt"></span><span class="spa"></span><button class="spx" title="Close">✕</button></div><div class="spb">Loading…</div>';
-    document.querySelector('.page').appendChild(card);
-    const pg = document.querySelector('.page').getBoundingClientRect(), ar = anchor.getBoundingClientRect();
-    const w = Math.min(520, pg.width - 24); card.style.width = w + 'px';
-    card.style.left = Math.max(12, Math.min(pg.width - w - 12, ar.left - pg.left - w / 2 + 40 + (popN % 3) * 24)) + 'px';
-    card.style.top = (ar.bottom - pg.top + 10 + (popN++ % 3) * 24) + 'px';
-    card.querySelector('.spx').onclick = () => card.remove();
-    card.addEventListener('mousedown', () => { card.style.zIndex = ++popZ; });
-    const hd = card.querySelector('.sph'); hd.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; const x0 = e.clientX - card.offsetLeft, y0 = e.clientY - card.offsetTop; hd.setPointerCapture(e.pointerId);
-      const mv = ev => { card.style.left = ev.clientX - x0 + 'px'; card.style.top = ev.clientY - y0 + 'px'; }; hd.addEventListener('pointermove', mv); hd.addEventListener('pointerup', () => hd.removeEventListener('pointermove', mv), { once: true }); });
-    const body = card.querySelector('.spb'), tt = card.querySelector('.spt'), aa = card.querySelector('.spa');
-    const sef = '<a href="' + sUrl(ref) + '" target="_blank" rel="noopener">Sefaria ↗</a>';
+    const had = TABS.find(x => x.ref === ref); if (had) return showTab(had);
+    const sef = '<a class="pill" href="' + sUrl(ref) + '">Sefaria ↗</a>';
+    const t = { ref, kind: '', title: label || ref, short: label || ref, acts: '', html: '<p class="muted">Loading…</p>' };
+    TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
+    const inter = (he, en) => '<span class="he">' + he + '</span>' + (en ? '<span class="sep"> — </span><span class="en">' + fmtEn(en) + '</span>' : '');
     if (R.k === 'sa') {
-      tt.textContent = (label || heRef('Halachah', ref) || ref) + ' — Shulchan Aruch digest';
-      aa.innerHTML = '<a href="./#/read/' + R.sec + '/sa/' + R.si + '" target="_blank">Open in library ↗</a>';
-      const pgd = await gz('data/pages/sa-' + R.sec + '-' + R.si + '.json.gz');
-      if (!pgd) { body.innerHTML = 'This siman is not in the library yet. ' + sef; return; }
-      const bl = pgd.blocks; let i0 = 0, i1 = bl.length;
-      if (R.se) { i0 = bl.findIndex(b => b.includes('data-a="s' + R.se + '"')); if (i0 < 0) i0 = 0; else { const n = bl.findIndex((b, k) => k > i0 && /^<p class="h[12]"/.test(b)); if (n > 0) i1 = n; } }
-      body.innerHTML = '<div class="sad">' + bl.slice(i0, i1).join('') + '</div>';
+      t.kind = 'Shulchan Aruch · comprehensive digest'; t.title = label || heRef('Halachah', ref) || ref; t.short = t.title;
+      t.acts = '<a class="pill dark" href="./#/read/' + R.sec + '/sa/' + R.si + '">Open in the library ›</a>' + sef;
+      const pg = await gz('data/pages/sa-' + R.sec + '-' + R.si + '.json.gz');
+      if (!pg) t.html = '<p>This siman is not in the library yet.</p>';
+      else { const bl = pg.blocks; let i0 = 0, i1 = bl.length;
+        if (R.se) { i0 = bl.findIndex(b => b.includes('data-a="s' + R.se + '"')); if (i0 < 0) i0 = 0; else { const n = bl.findIndex((b, k) => k > i0 && /^<p class="h[12]"/.test(b)); if (n > 0) i1 = n; } }
+        const part = bl.slice(i0, i1).join(''); const ns = [...new Set([...part.matchAll(/data-n="(\d+)"/g)].map(m => m[1]))];
+        t.html = '<div class="sad">' + part + '</div>' + (ns.length ? '<div class="nh">NOTES</div>' + ns.map(n => pg.notes && pg.notes[n] ? '<div class="fnx" data-n="' + n + '"><b>' + n + '.</b> ' + pg.notes[n] + '</div>' : '').join('') : ''); }
     } else {
-      const pack = await gz('data/texts/' + R.p + '/' + R.ch + '.json.gz');
-      tt.textContent = label || (TOC.find(b => b.p === R.p) || {}).he && (TOC.find(b => b.p === R.p).he + ' ' + R.ch) || ref;
-      if (R.t.startsWith('Mishneh Torah')) { tt.textContent = (label || heRef('Rambam', ref) || ref); aa.innerHTML = '<a href="./#/t/' + R.p + '/' + R.ch + '" target="_blank">Open in library ↗</a>'; }
-      else if (R.daf) aa.innerHTML = (R.p === P ? '<a href="#' + R.ch + '">Open daf</a> · ' : '') + '<a href="./#/t/' + R.p + '/' + R.ch + '" target="_blank">Open in library ↗</a>';
-      else aa.innerHTML = sef;
-      if (!pack) { body.innerHTML = 'Not in the library yet. ' + sef; return; }
-      const segs = pack.s.map((x, k) => [k + 1, x]).filter(([k]) => !R.a || (k >= R.a && k <= R.b));
-      body.innerHTML = segs.map(([k, x]) => '<div class="sg"><div class="he">' + x[0] + '</div>' + (x[1] ? '<div class="en">' + x[1] + '</div>' : '') + '</div>').join('') || 'Not found. ' + sef;
+      const bk = TOC.find(b => b.p === R.p) || {};
+      if (R.t.startsWith('Mishneh Torah')) { t.kind = 'Rambam · Mishneh Torah'; t.title = label || heRef('Rambam', ref) || ref; t.acts = '<a class="pill dark" href="./#/t/' + R.p + '/' + R.ch + '">Open in the library ›</a>' + sef; }
+      else if (R.daf) { t.kind = 'Gemara'; t.title = label || ((bk.he || R.t) + ' ' + GEMT(parseInt(R.ch)) + (R.ch.endsWith('a') ? '.' : ':')); t.acts = (R.p === P ? '<a class="pill dark" href="#' + R.ch + '">Open this daf ›</a>' : '<a class="pill dark" href="./#/elucidated/' + R.p + '/' + R.ch + '">Elucidated ›</a>') + '<a class="pill" href="./#/t/' + R.p + '/' + R.ch + '">With meforshim ›</a>' + sef; }
+      else { t.kind = /^Mishnah/.test(R.t) ? 'Mishnah' : 'Tanach'; t.title = label || ref; t.acts = sef; }
+      t.short = t.title;
+      let html = null;
+      if (R.daf) { const ph = await gemInter(R.p, R.ch, R.a, R.b); if (ph) { let last = null; html = ph.map(([x, s]) => (s !== last ? (last = s, '<div class="sct">' + (s.k === 'MISHNAH' ? 'Mishnah' : 'Gemara') + ' · ' + s.t + '</div>') : '') + inter(x[0], x[1])).join(' '); html = '<p class="ilin">' + html.replace(/<div class="sct">/g, '</p><div class="sct">').replace(/(<\/div>)(?=<span class="he">)/g, '$1<p class="ilin">') + '</p>'; } }
+      if (!html) { const pack = await gz('data/texts/' + R.p + '/' + R.ch + '.json.gz');
+        html = pack ? pack.s.map((x, k) => [k + 1, x]).filter(([k]) => !R.a || (k >= R.a && k <= R.b)).map(([k, x]) => '<p class="seg"><span class="he blk">' + x[0] + '</span>' + (x[1] ? '<span class="en blk">' + x[1] + '</span>' : '') + '</p>').join('') : '<p>Not in the library yet.</p>'; }
+      t.html = html;
     }
-    body.querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; });
+    if (t.on) showTab(t);
   }
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('[data-ref]'); if (!a) return;
@@ -342,7 +373,7 @@
     if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
     const help = $('help');
     if (help.classList.contains('on')) { if (e.key === 'Escape' || e.key === '?') help.classList.remove('on'); return; }
-    if (e.key === 'Escape') { const sp = [...document.querySelectorAll('.sp')].sort((x, y) => y.style.zIndex - x.style.zIndex)[0]; if (sp) sp.remove(); else $('pmin').click(); e.preventDefault(); return; }
+    if (e.key === 'Escape') { const sd = $('side'); if (sd && sd.classList.contains('on')) sideOff(); else $('pmin').click(); e.preventDefault(); return; }
     const k = e.key; let used = true;
     if (/^(Arrow|Tab|Home|End|Enter| )/.test(k) || /^[123grtGRT]$/.test(k)) $('pop').dataset.min = '';
     if (k === 'ArrowLeft') move(1);
