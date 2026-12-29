@@ -205,6 +205,7 @@ async function renderPage(w, sec, siman) {
     if (grp) html += '</optgroup>';
   } else html += opts.map(opt).join('');
   $('#anSel').innerHTML = html;
+  if (w === 'ah' && typeof ahAudio !== 'undefined') await ahAudio.attach(host, sec, +siman).catch(() => {});   // Arukh HaShulchan Yomi beside each se'if
   if (sec === 'oc' && w === 'mb' && typeof mbAudio !== 'undefined') {
     // Audio is optional. The text remains readable while its recording index loads.
     await mbAudio.attach(host,+siman).catch(() => {});

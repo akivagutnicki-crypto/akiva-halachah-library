@@ -1,0 +1,50 @@
+/* Aruch HaShulchan: each Arukh HaShulchan Yomi episode (AishDas) beside the se'ifim (ois) it learns, in the Aruch HaShulchan tab only.
+   An episode runs from its first siman and se'if to the se'if where the next episode of that section begins. */
+const ahAudio = (() => {
+  'use strict';
+  const SEC = { oc: 'o', yd: 'y', eh: 'e', cm: 'c' }, NAME = { o: 'OC', y: 'YD', e: 'EH', c: 'CM' };
+  let ranges = null;
+  async function load() {
+    if (ranges) return ranges;
+    const D = await getJSON('data/etb/ahs_yomi.json'); ranges = {};
+    for (const s of 'oyec') {
+      const E = D.e.filter(e => e[1] === s).sort((a, b) => +a[0] - +b[0]);
+      ranges[s] = E.map((e, i) => {
+        const a = e[2][0], f = e[4] || 1, b = e[2][e[2].length - 1], nx = E[i + 1];
+        const g = nx && nx[2][0] === b ? (nx[4] || 1) : 999;   // through the se'if where the next one begins (shared ois counted on both)
+        return { day: e[0], s: a, f, e: b, g, au: D.base + e[3] + '.mp3' };
+      });
+    }
+    return ranges;
+  }
+  const covers = (r, n, f) => !(n < r.s || n > r.e || (n === r.s && f < r.f) || (n === r.e && f > r.g));
+  const enabled = (sec, n) => new RegExp('^#/read/' + sec + '/ah/' + n + '(?:/|$)').test(decodeURIComponent(location.hash));
+  const ref = (s, r) => `${NAME[s]} ${r.s}:${r.f}${r.e !== r.s ? '–' + r.e + (r.g < 999 ? ':' + r.g : '') : r.g < 999 && r.g !== r.f ? '–' + r.g : ''}`;
+  function open(sec, n, f, list) {
+    const s = SEC[sec];
+    $('#noteTitle').textContent = `Aruch HaShulchan · ${NAME[s]} ${n} · Se’if ${f}`;
+    const body = document.createElement('div'); body.className = 'shs-results mb-list';
+    body.innerHTML = `<h3>Arukh HaShulchan Yomi <span>${list.length}</span></h3><ul>${list.map(r => {
+      const t = `Arukh HaShulchan Yomi, Day ${r.day} (${ref(s, r)})`, pos = shpGet(shpKey(r.au), 0);
+      return `<li><div><b>Arukh HaShulchan Yomi · Day ${esc(String(r.day))}</b><a class="shs-in" data-shp-done="1" href="#/read/${sec}/ah/${r.s}/s${r.f}">${esc(ref(s, r))} · opens where the shiur begins</a></div>
+        <button type="button" class="shp-listen" data-src="${esc(r.au)}" data-sht="${esc(t)}" data-shu="#/read/${sec}/ah/${r.s}/s${r.f}">▶ ${pos > 5 ? 'Resume ' + shpFmt(pos) : 'Listen'}</button></li>`; }).join('')}</ul>
+      <p class="shs-note">From AishDas’s Arukh HaShulchan Yomi podcast.</p>`;
+    $('#noteBody').replaceChildren(body); $('#noteModal').hidden = false;
+  }
+  async function attach(host, sec, n) {
+    const s = SEC[sec]; if (!s) return;
+    const R = (await load())[s].filter(r => r.s <= n && r.e >= n);
+    if (!R.length || !host.isConnected || !enabled(sec, n)) return;
+    for (const p of host.querySelectorAll('p[data-a]')) {
+      const m = /^s(\d+)$/.exec(p.dataset.a); if (!m || p.querySelector('.mb-at')) continue;
+      const f = +m[1], list = R.filter(r => covers(r, n, f)); if (!list.length) continue;
+      const starts = list.some(r => r.s === n && r.f === f);
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mb-at' + (starts ? ' mb-exact' : ''); btn.dir = 'ltr';
+      btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-label', 'Arukh HaShulchan Yomi on se’if ' + f);
+      btn.textContent = '▶ ' + (starts ? 'Day ' + list.find(r => r.s === n && r.f === f).day + ' begins' : 'AH Yomi');
+      btn.addEventListener('click', () => open(sec, n, f, list));
+      p.append(btn);
+    }
+  }
+  return { attach };
+})();
