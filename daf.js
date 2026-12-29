@@ -585,12 +585,15 @@
   applyDir();
   $('sdir').onclick = () => { SDIR = stacked() ? 'side' : 'stack'; store.set('akiva:daf:splitdir', SDIR); applyDir(); setTimeout(() => { layout(); const u = U[cur.col][cur.i]; if (u) bubble(u); }, 120); };
   window.addEventListener('resize', () => { if (SDIR === 'auto') applyDir(); });
+  if (store.get('akiva:daf:swap', '0') === '1') document.body.classList.add('swap');
+  $('sswap').onclick = () => { const on = document.body.classList.toggle('swap'); store.set('akiva:daf:swap', on ? '1' : '0'); setTimeout(() => { layout(); const u = U[cur.col][cur.i]; if (u) bubble(u); }, 120); };
+  if (innerHeight < 500 && store.get('akiva:daf:nsmall', null) === null && !+store.get('akiva:daf:notesh', 0)) document.body.classList.add('nsmall');
   const NB = +store.get('akiva:daf:notesh', 0); if (NB) $('npane').style.flexBasis = NB + 'px';
   function drag(el, move, done) { el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); document.body.classList.add('dragging');
     const mv = ev => move(ev), up = () => { el.removeEventListener('pointermove', mv); document.body.classList.remove('dragging'); done(); };
     el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up, { once: true }); }); }
   let lt = 0;
-  drag($('vsplit'), e => { const r = document.querySelector('main').getBoundingClientRect(); SP = setP(document.body.classList.contains('stack') ? (e.clientY - r.top) / r.height : (r.right - e.clientX) / r.width); if (Date.now() - lt > 120) { lt = Date.now(); layout(); } },
+  drag($('vsplit'), e => { const r = document.querySelector('main').getBoundingClientRect(); const sw = document.body.classList.contains('swap'); SP = setP(document.body.classList.contains('stack') ? (sw ? r.bottom - e.clientY : e.clientY - r.top) / r.height : (sw ? e.clientX - r.left : r.right - e.clientX) / r.width); if (Date.now() - lt > 120) { lt = Date.now(); layout(); } },
     () => { store.set('akiva:daf:splitp', SP); layout(); const u = U[cur.col][cur.i]; if (u) bubble(u); });
   drag($('hsplit'), e => { const r = $('trcol').getBoundingClientRect(); const b = Math.max(44, Math.min(r.height - 120, r.bottom - e.clientY)); $('npane').style.flexBasis = b + 'px'; document.body.classList.remove('nsmall'); },
     () => store.set('akiva:daf:notesh', parseInt($('npane').style.flexBasis) || 0));
@@ -600,7 +603,8 @@
   document.querySelectorAll('#dside button').forEach(b => b.onclick = () => setDside(b.dataset.d)); setDside(DSIDE);
   paneBtns(); document.querySelectorAll('#pane button').forEach(b => b.onclick = () => { PANE = b.dataset.p; store.set('akiva:daf:pane', PANE); paneBtns(); const u = U[cur.col] && U[cur.col][cur.i]; if (u) trSync(u); else trAmud(amud); });
   setView(VIEW);
-  $('menu').onclick = () => { const h = document.querySelector('header'); h.classList.toggle('open'); $('menu').setAttribute('aria-expanded', h.classList.contains('open')); };
+  $('menu').onclick = () => { const h = document.querySelector('header'); h.classList.toggle('open'); $('menu').setAttribute('aria-expanded', h.classList.contains('open')); document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px'); };
+  window.addEventListener('resize', () => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px'));
   const FONTS = [['frank', 'Frank Ruhl', '"Frank Ruhl Libre","Noto Serif Hebrew",serif', 'Frank+Ruhl+Libre:wght@400;500;700'], ['david', 'David', '"David Libre","David","Noto Serif Hebrew",serif', 'David+Libre:wght@400;500;700'], ['noto', 'Noto Serif Hebrew', '"Noto Serif Hebrew","Frank Ruhl Libre",serif', 'Noto+Serif+Hebrew:wght@400;500;700'], ['rashi', 'Rashi script', '"Noto Rashi Hebrew","Frank Ruhl Libre",serif', 'Noto+Rashi+Hebrew:wght@400;500;700'], ['heebo', 'Heebo (sans)', '"Heebo","Noto Sans Hebrew",sans-serif', 'Heebo:wght@400;500;700'], ['rubik', 'Rubik (sans)', '"Rubik","Noto Sans Hebrew",sans-serif', 'Rubik:wght@400;500;700']];
   const fsel = $('hefont'); FONTS.forEach(f => fsel.appendChild(new Option(f[1], f[0])));
   const setFont = id => { const f = FONTS.find(x => x[0] === id) || FONTS[0]; if (!document.querySelector('link[data-f="' + f[0] + '"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.f = f[0]; l.href = 'https://fonts.googleapis.com/css2?family=' + f[3] + '&display=swap'; document.head.appendChild(l); }
