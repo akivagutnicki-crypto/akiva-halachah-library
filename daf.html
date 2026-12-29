@@ -139,30 +139,55 @@ body.ipage .mk{display:none}
 .fnm{font-family:var(--sans);font-size:.42em;color:var(--link);background:var(--chip);border-radius:6px;padding:0 3px;margin-inline-start:2px;vertical-align:super}
 body.ipage .fnm{align-self:center}
 .ph{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#ctl{display:contents}#menu{display:none}
+#pop{--pfs:1}
+#popb .bh{font-size:calc(20px*var(--pfs))}#popb .bx{font-size:calc(14px*var(--pfs))}#popb .bx.el{font-size:calc(15px*var(--pfs))}#popb .nt{font-size:calc(14.5px*var(--pfs))}#popb .bk{font-size:calc(15px*var(--pfs))}
+#pop .pt button#psm,#pop .pt button#pbg{font-size:13px;font-family:var(--sans)}
 @media (max-width:1250px){.body{grid-template-columns:1fr}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;order:2}}
-@media (max-width:900px){.daf{flex-direction:column;gap:14px}.gem{position:static!important;width:auto!important;order:-1}.half .sa,.half .sb{display:none}.page{padding:12px}}
+@media (max-height:500px) and (orientation:landscape){#popb{max-height:34vh!important}body.popopen #ce{display:none}#pe{font-size:15px}#cc{display:none}.top{margin-bottom:4px}}
+@media (max-width:900px){
+header{padding:6px 10px}header .t{font-size:13px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menu{display:inline-block}
+#ctl{display:none;width:100%;flex-wrap:wrap;gap:6px;padding-top:6px}
+header.open #ctl{display:flex}
+main{padding:8px 8px 0}
+.top .ti{font-size:24px}.top .dl{font-size:24px}.top .en{font-size:16px}
+#dock{padding:0 8px 8px;gap:6px}
+#ce{grid-template-columns:34px 1fr 34px;padding:6px 2px}#pe{font-size:17px}
+#pop{position:fixed!important;left:6px!important;right:6px;width:auto!important;top:auto!important;bottom:calc(var(--dockh,120px) + 8px);max-height:none}
+#pop::before{display:none}
+#popb{max-height:min(40vh,calc(100vh - var(--dockh,120px) - 140px))!important}
+body.popopen #pe,body.popopen #pk,body.popopen #pn,body.popopen #pl{display:none}
+body.popopen #ce{padding:2px}
+
+.daf{flex-direction:column;gap:14px}.gem{position:static!important;width:auto!important;order:-1}.half .sa,.half .sb{display:none}.page{padding:12px}}
 </style>
 </head>
 <body>
 <header>
   <a href="./#/elucidated/kiddushin" title="Back to the library">← Library</a>
   <span class="t">Tzuras HaDaf · Kiddushin · phrase by phrase (test)</span>
+  <button id="menu" title="Menu" aria-expanded="false">☰</button>
+  <div id="ctl">
   <button id="prev" title="Previous amud ( [ )">‹ Prev</button>
   <select id="amud" aria-label="Amud"></select>
   <button id="next" title="Next amud ( ] )">Next ›</button>
   <button id="ipg" aria-pressed="false" title="Interlinear translation page (I)">Translation page</button>
   <button id="inter" aria-pressed="false" title="English beside every phrase (E)">English inline</button>
-  <button id="bubb" aria-pressed="false" title="ArtScroll-style bubble under the phrase (B)">Bubble</button>
-  <button id="nik" aria-pressed="false" title="Gemara without nikkud (N)">No nikkud</button>
+  <button id="bubb" aria-pressed="false" title="Pop-up under the phrase (B)">Pop-up</button>
+  <button id="nik" aria-pressed="false" title="Gemara without nikkud (N)">Gemara: no nikkud</button>
+  <button id="cnik" aria-pressed="false" title="Rashi and Tosafos with nikkud on the daf (K)">Rashi/Tos: nikkud</button>
   <button id="font" aria-pressed="true" title="Rashi script for Rashi and Tosafos (F)">כתב רש״י</button>
+  <select id="hefont" aria-label="Hebrew font" title="Hebrew font"></select>
   <button id="smaller" title="Smaller (−)">A−</button><button id="bigger" title="Larger (+)">A+</button>
   <button id="theme" title="Light / dark">◐</button>
   <button id="hbtn" title="Keyboard and trackpad help (?)">?</button>
+  </div>
 </header>
 <main><div class="page">
   <div class="top"><span class="dl" id="dl"></span><span class="ti" id="ti"></span><span class="en" id="en"></span></div>
   <div class="body"><aside class="mg" id="mgR"></aside><div class="daf" id="daf"></div><aside class="mg" id="mgL"></aside></div>
-  <div id="pop" hidden><div class="pt"><span><button id="pbig" title="Larger">⤢</button><button id="pgear" title="Choose what the pop-up shows">⚙</button></span><button id="pmin" title="Close (Esc)">—</button></div><div id="pset" hidden></div><div id="popb"></div></div>
+  <div id="pop" hidden><div class="pt"><span><button id="pbig" title="Wider">⤢</button><button id="pgear" title="Choose what the pop-up shows">⚙</button><button id="psm" title="Smaller pop-up text">A−</button><button id="pbg" title="Larger pop-up text">A+</button></span><button id="pmin" title="Close (Esc)">—</button></div><div id="pset" hidden></div><div id="popb"></div></div>
 </div></main>
 <div id="dock">
   <div class="card" id="cc"></div>
@@ -182,9 +207,9 @@ body.ipage .fnm{align-self:center}
   <kbd>Tab</kbd> or <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch column: Gemara · Rashi · Tosafos<br>
   <kbd>R</kbd> / <kbd>T</kbd> jump from the Gemara phrase to its Rashi / Tosafos · <kbd>G</kbd> back to the Gemara<br>
   <kbd>[</kbd> <kbd>]</kbd> or <kbd>PgUp</kbd> <kbd>PgDn</kbd> previous / next amud<br>
-  <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> Rashi/Tosafos in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Gemara nikkud · <kbd>I</kbd> translation page · <kbd>E</kbd> English inline · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
+  <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> Rashi/Tosafos in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Gemara nikkud · <kbd>I</kbd> translation page · <kbd>E</kbd> English inline · <kbd>K</kbd> Rashi/Tosafos nikkud on the daf · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="daf.js?v=17"></script>
+<script src="daf.js?v=19"></script>
 </body>
 </html>

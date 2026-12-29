@@ -31,7 +31,7 @@
   function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function phrase(col, host, u) {
     const e = mk('span', 'ph' + (u.dh ? ' dh' : ''));
-    e.appendChild(mk('span', 'h', col === 'g' ? u.he : cites(noNik(u.he))));
+    e.appendChild(mk('span', 'h', col === 'g' ? u.he : cites(document.body.classList.contains('cnik') ? u.he : noNik(u.he))));
     if (col === 'g') e.firstChild.dataset.v = u.he;
     e.appendChild(mk('span', 'gloss', u.en || ''));
     u.el = e; u.col = col; u.i = U[col].length; e.dataset.c = col; e.dataset.i = u.i;
@@ -232,15 +232,16 @@
     for (const { c, b } of items) { const dh = U[c].find(v => v.blk === b && v.dh); const bt = mk('button', 'bc', (c === 'r' ? 'רש״י' : 'תוספות') + ' ד״ה ' + noNik(dh ? dh.he : '') + ' ←'); bt.onclick = () => select(c, dh.i); cc.appendChild(bt); }
     if (u.col !== 'g') { const g = rev[u.col + (u.blk + 1)] || []; if (g.length) { const bt = mk('button', 'bc', '↩ גמ׳: ' + noNik(U.g[g[0]].he)); bt.onclick = () => select('g', g[0]); cc.appendChild(bt); } }
   }
-  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1, sm: 1, ks: 1 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
-  const LBL = { bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz' };
+  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1, sm: 1, ks: 1, nk: 0 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
+  const LBL = { bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz', nk: 'Rashi/Tosafos with nikkud' };
+  const pn = t => SHOW.nk ? t : noNik(t);
   function popSet() {
     const p = $('pset'); p.innerHTML = Object.keys(LBL).map(k => '<label><input type="checkbox" data-k="' + k + '"' + (SHOW[k] ? ' checked' : '') + '> ' + LBL[k] + '</label>').join('');
     p.querySelectorAll('input').forEach(i => i.onchange = () => { SHOW[i.dataset.k] = i.checked ? 1 : 0; store.set('akiva:daf:popshow', JSON.stringify(SHOW)); bubble(U[cur.col][cur.i]); });
   }
   function bubble(u) {
     const pop = $('pop');
-    if (!document.body.classList.contains('bub') || pop.dataset.min === '1') { pop.hidden = true; return; }
+    if (!document.body.classList.contains('bub') || pop.dataset.min === '1') { pop.hidden = true; document.body.classList.remove('popopen'); return; }
     const S = U.g._etb && u.col === 'g' ? U.g._etb.d[u.blk] : null;
     const boxKind = t => /Background/i.test(t) ? 'bg' : /Shakla/i.test(t) ? 'sv' : 'el';
     const box = x => x && SHOW[boxKind(x[0])] ? '<div class="bx ' + boxKind(x[0]) + '"><div class="bt">' + x[0] + '</div>' + x[1] + '</div>' : '';
@@ -253,16 +254,16 @@
     const noteG = S && u.last && U.g._etb.notes && U.g._etb.notes[S.fn] ? '<div class="nt">' + U.g._etb.notes[S.fn] + '</div>' : '';
     const nn = (u.fns || []).map(f => notes[u.col][f]).filter(Boolean).map(n => '<div class="nt">' + n + '</div>').join('');
     const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [];
-    const com = !SHOW.com ? '' : items.map(({ c, b }) => '<div class="bk" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + ' ←</span>' + blkPhrases(c, b).map(v => v.dh ? '<b>' + noNik(v.he) + '</b> –' : cites(noNik(v.he))).join(' ') + '</div>').join('');
+    const com = !SHOW.com ? '' : items.map(({ c, b }) => '<div class="bk" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + ' ←</span>' + blkPhrases(c, b).map(v => v.dh ? '<b>' + pn(v.he) + '</b> –' : cites(pn(v.he))).join(' ') + '</div>').join('');
     const fns = SHOW.fn && (noteG || nn) ? '<div class="nh">NOTES' + (S && u.last && S.fn ? ' · ' + S.fn : '') + '</div>' + noteG + nn : '';
     $('popb').innerHTML = before
-      + '<div class="bh">' + (S ? '<div class="sct">' + (S.k === 'MISHNAH' ? 'Mishnah' : 'Gemara') + ' · ' + S.t + '</div>' : '') + '<span class="he">' + (u.col === 'g' && !document.body.classList.contains('nonik') ? u.he : noNik(u.he)) + '</span> — ' + fmtEn(u.en) + '</div>'
+      + '<div class="bh">' + (S ? '<div class="sct">' + (S.k === 'MISHNAH' ? 'Mishnah' : 'Gemara') + ' · ' + S.t + '</div>' : '') + '<span class="he">' + (u.col === 'g' ? (document.body.classList.contains('nonik') ? noNik(u.he) : u.he) : pn(u.he)) + '</span> — ' + fmtEn(u.en) + '</div>'
       + after
       + (com ? '<div class="cm2">' + com + '</div>' : '')
       + fns;
     $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('popb').querySelectorAll('.bk').forEach(x => x.onclick = () => select(x.dataset.c, U[x.dataset.c].find(v => v.blk === +x.dataset.b).i));
-    pop.hidden = false;
+    pop.hidden = false; document.body.classList.add('popopen');
     const page = document.querySelector('.page').getBoundingClientRect(), r = u.el.getClientRects()[0] || u.el.getBoundingClientRect();
     const w = Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24);
     pop.style.width = w + 'px';
@@ -299,7 +300,7 @@
     document.querySelectorAll('.mg .e.on').forEach(e => e.classList.remove('on'));
     if (c === 'g') document.querySelectorAll('.mg .e[data-p="' + i + '"]').forEach(e => e.classList.add('on'));
     show(u);
-    if (o.scroll !== false) { const r = u.el.getBoundingClientRect(), dock = document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top; if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } }
+    if (o.scroll !== false) { const r = u.el.getBoundingClientRect(), dock = matchMedia('(max-width:900px)').matches ? innerHeight * .4 : document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top; if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } }
     return true;
   }
 
@@ -358,6 +359,7 @@
     else if (k === 'End') select(cur.col, U[cur.col].length - 1);
     else if (k === 'e' || k === 'E') $('inter').click();
     else if (k === 'f' || k === 'F') $('font').click();
+    else if (k === 'k' || k === 'K') $('cnik').click();
     else if (k === 'b' || k === 'B') $('bubb').click();
     else if (k === 'n' || k === 'N') $('nik').click();
     else if (k === 'c' || k === 'C') { SHOW.com = SHOW.com ? 0 : 1; store.set('akiva:daf:popshow', JSON.stringify(SHOW)); bubble(U[cur.col][cur.i]); }
@@ -384,11 +386,23 @@
   tog('bubb', 'bub', 'akiva:daf:bubble', true);
   tog('nik', 'nonik', 'akiva:daf:nonik', true);
   tog('ipg', 'ipage', 'akiva:daf:ipage', true);
+  tog('cnik', 'cnik', 'akiva:daf:cnik', true);
+  $('cnik').addEventListener('click', () => { const keep = { col: cur.col, i: cur.i }; load(amud, keep).then(() => select(keep.col, keep.i, { scroll: false })); });
+  $('menu').onclick = () => { const h = document.querySelector('header'); h.classList.toggle('open'); $('menu').setAttribute('aria-expanded', h.classList.contains('open')); };
+  const FONTS = [['frank', 'Frank Ruhl', '"Frank Ruhl Libre","Noto Serif Hebrew",serif', 'Frank+Ruhl+Libre:wght@400;500;700'], ['david', 'David', '"David Libre","David","Noto Serif Hebrew",serif', 'David+Libre:wght@400;500;700'], ['noto', 'Noto Serif Hebrew', '"Noto Serif Hebrew","Frank Ruhl Libre",serif', 'Noto+Serif+Hebrew:wght@400;500;700'], ['rashi', 'Rashi script', '"Noto Rashi Hebrew","Frank Ruhl Libre",serif', 'Noto+Rashi+Hebrew:wght@400;500;700'], ['heebo', 'Heebo (sans)', '"Heebo","Noto Sans Hebrew",sans-serif', 'Heebo:wght@400;500;700'], ['rubik', 'Rubik (sans)', '"Rubik","Noto Sans Hebrew",sans-serif', 'Rubik:wght@400;500;700']];
+  const fsel = $('hefont'); FONTS.forEach(f => fsel.appendChild(new Option(f[1], f[0])));
+  const setFont = id => { const f = FONTS.find(x => x[0] === id) || FONTS[0]; if (!document.querySelector('link[data-f="' + f[0] + '"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.f = f[0]; l.href = 'https://fonts.googleapis.com/css2?family=' + f[3] + '&display=swap'; document.head.appendChild(l); }
+    document.documentElement.style.setProperty('--he', f[2]); fsel.value = f[0]; store.set('akiva:hefont', f[0]); setTimeout(layout, 300); document.fonts && document.fonts.ready.then(() => layout()); };
+  setFont(store.get('akiva:hefont', 'frank')); fsel.onchange = () => { setFont(fsel.value); fsel.blur(); };
+  let pfs = +store.get('akiva:daf:pfs', 1); const psize = d => { pfs = Math.max(.8, Math.min(1.6, Math.round((pfs + d) * 10) / 10)); $('pop').style.setProperty('--pfs', pfs); store.set('akiva:daf:pfs', pfs); };
+  psize(0); $('psm').onclick = () => { psize(-.1); bubble(U[cur.col][cur.i]); }; $('pbg').onclick = () => { psize(.1); bubble(U[cur.col][cur.i]); };
+  const dockH = () => document.documentElement.style.setProperty('--dockh', $('dock').offsetHeight + 'px');
+  new ResizeObserver(dockH).observe($('dock')); window.addEventListener('orientationchange', () => setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 300));
   $('ipg').addEventListener('click', () => { layout(); select(cur.col, cur.i); });
   $('pgear').onclick = () => { const p = $('pset'); p.hidden = !p.hidden; if (!p.hidden) popSet(); };
   $('bubb').addEventListener('click', () => { $('pop').dataset.min = ''; select(cur.col, cur.i, { scroll: false }); });
   $('nik').addEventListener('click', () => { document.querySelectorAll('.gem .ph .h').forEach(h => { h.innerHTML = document.body.classList.contains('nonik') ? noNik(h.dataset.v) : h.dataset.v; }); layout(); });
-  $('pmin').onclick = () => { $('pop').dataset.min = '1'; $('pop').hidden = true; };
+  $('pmin').onclick = () => { $('pop').dataset.min = '1'; $('pop').hidden = true; document.body.classList.remove('popopen'); };
   $('pbig').onclick = () => { $('pop').classList.toggle('big'); bubble(U[cur.col][cur.i]); };
   window.addEventListener('resize', () => setTimeout(() => bubble(U[cur.col][cur.i]), 120));
   let fs = +store.get('akiva:daf:fs', 24);
