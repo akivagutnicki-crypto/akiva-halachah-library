@@ -508,8 +508,15 @@ async function etbShiurim() {
   if (c.pk) { const pg = (location.hash.match(/^#\/(tosafos|rashi)\//) || [])[1], want = pg === 'tosafos' ? 'T' : pg === 'rashi' ? 'R' : '';
     const S = (await shIxFor(c.pk, c.a)).filter(x => !seen.has(x.link) && !L.some(y => y.au && y.au === x.au));
     S.forEach(x => seen.add(x.link)); L.push(...S); L.forEach(x => { const ts = x.title + ' ' + x.series; x.kind = x.kind || (/tosaf|tosf|תוספות/i.test(ts) ? 'T' : /\brashi\b|רש"י/i.test(ts) ? 'R' : ''); x.rank = want && x.kind === want ? 0 : 1; }); }
-  const fav = x => SHP_FEATURED.findIndex(n => x.teacher.toLowerCase().includes(n.toLowerCase()));
-  L.sort((x, y) => { if ((x.rank ?? 1) !== (y.rank ?? 1)) return (x.rank ?? 1) - (y.rank ?? 1); const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); if ((x.whole ? 1 : 0) !== (y.whole ? 1 : 0)) return (x.whole ? 1 : 0) - (y.whole ? 1 : 0); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
+  // on a daf: Rabbi Lebowitz, Rabbi Rosner, Rabbi Bornstein, Rabbi Schwartzberg, then the amud shiurim (Oraysa, then Amud Hayomi); each one's main shiur before his intro or review
+  const DAF_ORDER = ['lebowitz', 'rosner', 'bornstein', 'schwartzberg'];
+  const AMUD_ORDER = ['sorscher', 'medlov', 'dahan', 'jungreis', 'sonnenschein', 'oraysa', 'hofstedter', 'greenfeld', 'gabi fried', 'elimelech friedman', 'ralbag', 'daf academy', 'cynamon', 'yoni levin', 'avigdor miller'];
+  const fav = x => { const t = x.teacher.toLowerCase(), se = (x.series + ' ' + t).toLowerCase(); const i = DAF_ORDER.findIndex(n => t.includes(n));
+    if (i >= 0 && !/amud|oraysa/.test(se)) return i;
+    if (/amud shiur|amud hayomi|oraysa/.test(se)) { const j = AMUD_ORDER.findIndex(n => se.includes(n)); return 10 + (j < 0 ? 30 : j); }
+    return /pessin/.test(t) ? 50 : -1; };
+  const sub = x => { const s = (x.series + ' ' + x.title).toLowerCase(); return /intro|review|chazara|chazarah|5 minute|bites|lomdus|biyun|in practice|halacha/.test(s) ? 2 : /torahanytime/.test(s) ? 1 : 0; };
+  L.sort((x, y) => { if ((x.rank ?? 1) !== (y.rank ?? 1)) return (x.rank ?? 1) - (y.rank ?? 1); const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); if (fx >= 0 && sub(x) !== sub(y)) return sub(x) - sub(y); if ((x.whole ? 1 : 0) !== (y.whole ? 1 : 0)) return (x.whole ? 1 : 0) - (y.whole ? 1 : 0); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
   const tab = c.tab;
   if (c.ahs?.[0] === 'oc') {
     if (tab !== 'mb') L = L.filter(x => !shlMBPage(x.link));
