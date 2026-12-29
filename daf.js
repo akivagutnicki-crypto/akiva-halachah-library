@@ -196,6 +196,7 @@
     }
     if (t.on) showTab(t);
   }
+  document.addEventListener('click', e => { const d = e.target.closest && e.target.closest('[data-dy]'); if (!d) return; e.preventDefault(); e.stopPropagation(); openDy(d.dataset.dy, d.dataset.lbl); }, true);
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('[data-ref]'); if (!a) return;
     e.preventDefault(); e.stopPropagation(); srcPop(a.dataset.ref, a, a.dataset.lbl || '');
@@ -275,8 +276,8 @@
   const DYC = {};
   function bgHtml(u) {
     if (!SHOW.bk || !u.bgs || !u.bgs.length) return '';
-    return '<div class="bgs">' + u.bgs.map((g, k) => '<div class="bg1"><div class="bgk">' + (g[3] === 'sage' ? '◉ Sage' : 'ⓘ Background') + ' · <b>' + g[0] + '</b></div><div>' + g[1] + '</div>'
-      + (g[2] && SHOW.dy ? '<div class="dy" data-k="' + k + '"><span class="muted">Kollel Iyun Hadaf background…</span></div>' : '') + '</div>').join('') + '</div>';
+    return '<div class="nh">' + (u.bgs.some(g => g[3] === 'sage') && u.bgs.every(g => g[3] === 'sage') ? 'SAGES' : 'BACKGROUND') + '</div>' + u.bgs.map((g, k) => '<div class="nt bg1"><b>' + g[0] + '</b>' + (g[3] === 'sage' ? ' <span class="muted">(sage)</span>' : '') + ' — ' + g[1]
+      + (g[2] && SHOW.dy ? '<div class="dy" data-k="' + k + '"></div><button class="dyb" data-dy="' + g[2] + '" data-lbl="' + g[0].replace(/"/g, '&quot;') + '">Kollel Iyun Hadaf background ›</button>' : '') + '</div>').join('');
   }
   async function dyEntry(url) {
     const u = new URL(url), id = decodeURIComponent(u.hash.slice(1));
@@ -295,11 +296,33 @@
   async function fillDy(u) {
     if (!SHOW.dy || !u.bgs) return;
     for (const el of $('popb').querySelectorAll('.dy')) {
-      const g = u.bgs[+el.dataset.k], link = '<a href="' + g[2] + '" target="_blank" rel="noopener">Dafyomi Background (Kollel Iyun Hadaf) ↗</a>';
-      try { const t = await dyEntry(g[2]); if (U[cur.col][cur.i] !== u) return;
-        el.innerHTML = t ? '<div class="dyh">' + t[0] + '</div>' + t.slice(1).map(x => '<p>' + x.replace(/</g, '&lt;') + '</p>').join('') + '<div class="dyc">From the Kollel Iyun Hadaf of Har Nof (dafyomi.co.il). ' + link + '</div>' : link;
-      } catch { el.innerHTML = link; }
+      const g = u.bgs[+el.dataset.k];
+      try { const t = await dyEntry(g[2]); if (U[cur.col][cur.i] !== u || !t) continue;
+        el.innerHTML = '<div class="dyh">' + t[0].replace(/</g, '&lt;') + '</div>' + t.slice(1, 4).map(x => '<p>' + x.replace(/</g, '&lt;') + '</p>').join('') + (t.length > 4 ? '<p class="muted">…</p>' : '');
+      } catch {}
     }
+  }
+  /* the Kollel Iyun Hadaf page in the side panel, in this page's look, scrolled to the entry */
+  async function openDy(url, label) {
+    const u = new URL(url), id = decodeURIComponent(u.hash.slice(1));
+    const had = TABS.find(x => x.ref === url); if (had) return showTab(had);
+    const t = { ref: url, kind: 'Dafyomi Background · Kollel Iyun Hadaf', title: label || 'Background', short: label || 'Background', acts: '<a class="pill" href="' + url + '">Original page ↗</a>', html: '<p class="muted">Opening the page…</p>' };
+    TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
+    try {
+      const page = DYC[u.pathname] || (DYC[u.pathname] = fetch(DY_RELAY + encodeURIComponent(u.pathname)).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(x => new DOMParser().parseFromString(x, 'text/html')));
+      const doc = await page, box = document.createElement('div');
+      const KEEP = /^(P|BR|B|STRONG|I|EM|U|OL|UL|LI|TABLE|TBODY|TR|TD|TH|H1|H2|H3|H4|H5|BLOCKQUOTE|SPAN|DIV|SUP|SUB|DL|DT|DD)$/;
+      const walk = (n, into) => { for (const c of [...n.childNodes]) { if (c.nodeType === 3) { into.appendChild(document.createTextNode(c.nodeValue)); continue; } if (c.nodeType !== 1) continue;
+        const tag = c.tagName.toUpperCase(); if (/^(SCRIPT|STYLE|IMG|IFRAME|OBJECT|EMBED|FORM|INPUT|BUTTON|NOSCRIPT|HEAD|TITLE|META|LINK|SVG)$/.test(tag)) continue;
+        const nm = c.getAttribute('name') || c.getAttribute('id');
+        const T = KEEP.test(tag) ? tag : tag === 'FONT' ? 'SPAN' : tag === 'CENTER' ? 'DIV' : tag === 'A' ? 'SPAN' : null;
+        if (!T) { walk(c, into); continue; } const el = document.createElement(T); if (nm) el.id = 'dy-' + nm;
+        if (/[\u05d0-\u05ea]/.test(c.textContent) && !/[A-Za-z]{3}/.test(c.textContent)) { el.setAttribute('dir', 'rtl'); el.className = 'he'; }
+        walk(c, el); into.appendChild(el); } };
+      walk(doc.body, box);
+      t.html = '<div class="dyp">' + box.innerHTML + '</div><p class="dyc">From the Kollel Iyun Hadaf of Har Nof (dafyomi.co.il), shown in reader view. <a href="' + url + '">Open the original page ↗</a></p>';
+    } catch (e) { t.html = '<p>The page could not be loaded here. <a href="' + url + '">Open it on dafyomi.co.il ↗</a></p>'; }
+    if (t.on) { showTab(t); const hit = id && document.querySelector('#side #' + CSS.escape('dy-' + id)); if (hit) { const blk = hit.closest('p,li,tr,div,dd') || hit; blk.classList.add('dy-hit'); setTimeout(() => blk.scrollIntoView({ block: 'start' }), 40); } }
   }
   function bubble(u) {
     const pop = $('pop');

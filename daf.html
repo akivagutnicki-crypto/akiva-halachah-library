@@ -100,12 +100,12 @@ main{max-width:1760px}#dock{max-width:1760px}
 .mk.em{color:var(--green)}.mk.ms{color:var(--gold)}
 #popb .cm,#cc{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
 #popb .cm2{margin-top:10px}
-#popb .bgs{margin:8px 0}
-#popb .bg1{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-family:var(--serif);font-size:calc(15px*var(--pfs));line-height:1.5;background:var(--surface)}
-#popb .bgk{font-family:var(--sans);font-size:12px;letter-spacing:.4px;color:#5b4b8a;margin-bottom:2px}
-#popb .dy{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;font-size:calc(14px*var(--pfs))}
-#popb .dy p{margin:4px 0}#popb .dyh{font-weight:600;background:var(--chip);border-radius:6px;padding:3px 8px}
-#popb .dyc{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:4px}
+#popb .bg1 .muted{font-size:.9em}
+#popb .dy{margin-top:4px}#popb .dy p{margin:3px 0}#popb .dyh{font-weight:600}
+#popb .dyb{font:inherit;font-family:var(--sans);font-size:12.5px;color:var(--link);background:none;border:0;border-bottom:1px solid var(--link);padding:0;margin-top:4px;cursor:pointer}
+#side .dyp{font-family:var(--serif);font-size:16px;line-height:1.6}#side .dyp table{width:100%}#side .dyp td{border:0;vertical-align:top}
+#side .dy-hit{background:var(--sel);border-radius:6px;padding:4px 8px}
+#side .dyc{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:16px}
 #popb .muted{color:var(--muted)}
 #pset{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;padding:6px 4px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
 #pset label{cursor:pointer;white-space:nowrap}
@@ -247,6 +247,6 @@ body.popopen #ce{padding:2px}
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> Rashi/Tosafos in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Gemara nikkud · <kbd>I</kbd> translation page · <kbd>E</kbd> English inline · <kbd>K</kbd> Rashi/Tosafos nikkud on the daf · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="daf.js?v=22"></script>
+<script src="daf.js?v=23"></script>
 </body>
 </html>
