@@ -208,6 +208,13 @@
 
   /* ---------- the translation page (the Elucidated Talmud page itself), alone or split beside the daf ---------- */
   let VIEW = store.get('akiva:daf:view', 'daf'), trWin = null, fromTr = false;
+  let DSIDE = store.get('akiva:daf:dside', 'daf');   // the daf side in Split: the tzuras hadaf, or one text alone
+  function setDside(d) {
+    DSIDE = d; store.set('akiva:daf:dside', d);
+    ['g', 'r', 't'].forEach(c => document.body.classList.toggle('only-' + c, d === c));
+    document.querySelectorAll('#dside button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
+    setTimeout(() => { layout(); if (d !== 'daf' && U[d] && U[d].length && cur.col !== d) select(d, last[d] || 0); else { const u = U[cur.col] && U[cur.col][cur.i]; if (u) { u.el.scrollIntoView({ block: 'center' }); bubble(u); } } }, 80);
+  }
   const trf = () => $('trf');
   /* which text the translation side shows: Gemara (Elucidated), Rashi, Tosafos, or follow the column that was clicked */
   let PANE = store.get('akiva:daf:pane', 'follow'), paneKind = 'g';
@@ -290,7 +297,7 @@
   function layout() {
     const pgw = document.querySelector('.page').clientWidth; document.body.classList.toggle('narrowdaf', VIEW === 'split' && pgw < 820);
     const daf = $('daf'), g = colEl.g; if (!g) return;
-    if (matchMedia('(max-width:900px)').matches || document.body.classList.contains('ipage')) { daf.style.minHeight = ''; return; }
+    if (matchMedia('(max-width:900px)').matches || document.body.classList.contains('ipage') || (VIEW === 'split' && DSIDE !== 'daf')) { daf.style.minHeight = ''; return; }
     const W = daf.clientWidth, gw = Math.round(W * 0.47), lh = parseFloat(getComputedStyle(daf.querySelector('.half')).lineHeight) || 28;
     const top = Math.round(lh * 4 + 24);
     g.style.width = gw + 'px'; g.style.left = Math.round((W - gw) / 2) + 'px'; g.style.top = top + 'px';
@@ -590,6 +597,7 @@
   if (store.get('akiva:daf:nsmall', '0') === '1') document.body.classList.add('nsmall');
   $('ntog').onclick = () => { const on = document.body.classList.toggle('nsmall'); store.set('akiva:daf:nsmall', on ? '1' : '0'); };
   document.querySelectorAll('.seg3 button').forEach(b => b.onclick = () => setView(b.dataset.view));
+  document.querySelectorAll('#dside button').forEach(b => b.onclick = () => setDside(b.dataset.d)); setDside(DSIDE);
   paneBtns(); document.querySelectorAll('#pane button').forEach(b => b.onclick = () => { PANE = b.dataset.p; store.set('akiva:daf:pane', PANE); paneBtns(); const u = U[cur.col] && U[cur.col][cur.i]; if (u) trSync(u); else trAmud(amud); });
   setView(VIEW);
   $('menu').onclick = () => { const h = document.querySelector('header'); h.classList.toggle('open'); $('menu').setAttribute('aria-expanded', h.classList.contains('open')); };
