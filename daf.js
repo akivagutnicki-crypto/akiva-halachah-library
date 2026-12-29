@@ -323,11 +323,12 @@
     const pgw = document.querySelector('.page').clientWidth; document.body.classList.toggle('narrowdaf', VIEW === 'split' && pgw < 820);
     const daf = $('daf'), g = colEl.g; if (!g) return;
     daf.style.zoom = ''; daf.style.width = ''; daf.classList.remove('fit');
+    const topEl = document.querySelector('.top'); if (topEl) topEl.style.zoom = '';
     if (document.body.classList.contains('reflow') || document.body.classList.contains('ipage') || (VIEW === 'split' && DSIDE !== 'daf')) { daf.style.minHeight = ''; return; }
     // A narrow screen (a phone, or a tablet held upright) keeps the tzuras hadaf: lay the page out at a full daf width and scale it to fit; pinch to zoom in.
     const DW = 860, avail = daf.clientWidth;
     let W = avail;
-    if (avail < DW - 20) { daf.style.width = DW + 'px'; daf.style.zoom = (avail / DW).toFixed(4); daf.classList.add('fit'); W = DW; }
+    if (avail < DW - 20) { daf.style.width = DW + 'px'; daf.style.zoom = (avail / DW).toFixed(4); daf.classList.add('fit'); W = DW; if (topEl) topEl.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
     const gw = Math.round(W * 0.47), lh = parseFloat(getComputedStyle(daf.querySelector('.half')).lineHeight) || 28;
     const top = Math.round(lh * 4 + 24);
     g.style.width = gw + 'px'; g.style.left = Math.round((W - gw) / 2) + 'px'; g.style.top = top + 'px';
