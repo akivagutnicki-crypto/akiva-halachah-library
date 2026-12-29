@@ -195,6 +195,15 @@ body.split #vsplit:hover::after,body.dragging #vsplit::after{background:var(--go
 body.split #hsplit{display:block;flex:0 0 8px;cursor:row-resize;position:relative;margin:-4px 0}
 body.split #hsplit::after{content:"";position:absolute;left:50%;top:2px;width:48px;height:4px;margin-left:-24px;border-radius:3px;background:var(--line)}
 body.split #hsplit:hover::after,body.dragging #hsplit::after{background:var(--gold)}
+#sdir{display:none}body.split #sdir{display:inline-block}
+#vsplit,#hsplit{touch-action:none}
+body.split.stack main{grid-template-columns:1fr!important;grid-template-rows:minmax(0,var(--pf,1fr)) 12px minmax(0,var(--tf,1fr))}
+body.split.stack .page{grid-row:1!important;grid-column:1!important}
+body.split.stack #vsplit{grid-row:2!important;grid-column:1!important;cursor:row-resize}
+body.split.stack #trcol{grid-row:3!important;grid-column:1!important}
+body.split.stack #vsplit::after{top:4px;left:50%;width:48px;height:4px;margin:0 0 0 -24px}
+@media (pointer:coarse){body.split main{grid-template-columns:minmax(0,var(--pf,1fr)) 18px minmax(0,var(--tf,1fr))}body.split.stack main{grid-template-rows:minmax(0,var(--pf,1fr)) 18px minmax(0,var(--tf,1fr))}body.split #vsplit::after{left:7px}body.split.stack #vsplit::after{top:7px;left:50%}body.split #hsplit{flex-basis:16px;margin:-6px 0}#vsplit::after,#hsplit::after{background:var(--muted)!important}}
+@media (max-width:900px){body.split #pop{bottom:8px!important}body.split #popb{max-height:34vh!important}body.split .page{padding:8px 8px 40vh}}
 body.dragging,body.dragging *{user-select:none!important}body.dragging iframe{pointer-events:none}
 body.split #trcol,body.tr #trcol{display:flex;flex-direction:column;gap:4px;height:100%;min-height:0}
 body.split #trf,body.tr #trf{display:block;flex:1 1 60%;min-height:0;height:auto}
@@ -210,14 +219,14 @@ body.split #npane{display:flex}body.split.nsmall #npane{flex-basis:44px}
 [data-theme=dark] #nlist .nn.on{background:#5a5320}
 #nlist a{color:var(--link)}
 body.split #trcol{grid-column:3;grid-row:1}body.split .page{grid-column:1;grid-row:1}body.split #vsplit{grid-column:2;grid-row:1}
-@media (max-width:900px){body.split #vsplit{display:none}body.split #trcol{grid-row:2;grid-column:1}body.split .page{grid-row:1;grid-column:1}}
+
 body.split .page{overflow:auto;height:100%;padding:12px 14px 30vh}
 body.split .body{grid-template-columns:110px minmax(0,1fr) 110px;gap:10px}
 body.split .mg{font-size:10.5px}
 body.narrowdaf .body{grid-template-columns:1fr!important}body.narrowdaf .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;order:2}
 body.tr .page{display:none}
 body.split #dock,body.tr #dock{display:none}
-@media (max-width:900px){body.split main{grid-template-columns:1fr!important;grid-template-rows:1fr 1fr}}
+
 @media (max-width:1250px){.body{grid-template-columns:1fr}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;order:2}}
 @media (max-height:500px) and (orientation:landscape){#popb{max-height:34vh!important}body.popopen #ce{display:none}#pe{font-size:15px}#cc{display:none}.top{margin-bottom:4px}}
 @media (max-width:900px){
@@ -248,6 +257,7 @@ body.popopen #ce{padding:2px}
   <select id="amud" aria-label="Amud"></select>
   <button id="next" title="Next amud ( ] )">Next ›</button>
   <span class="seg3" role="group" aria-label="View"><button data-view="daf" title="Tzuras hadaf (D)">Daf</button><button data-view="split" title="Translation page beside the daf (S)">Split</button><button data-view="tr" title="Translation page (T… I)">Translation</button></span>
+  <button id="sdir" title="Split side by side or stacked">⇅</button>
   <select id="zoom" aria-label="Text size" title="Text size"></select>
   <button id="inter" aria-pressed="false" title="English beside every phrase (E)">English inline</button>
   <button id="bubb" aria-pressed="false" title="Pop-up under the phrase (B)">Pop-up</button>
@@ -286,6 +296,6 @@ body.popopen #ce{padding:2px}
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> Rashi/Tosafos in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Gemara nikkud · <kbd>D</kbd> daf · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>E</kbd> English inline · <kbd>K</kbd> Rashi/Tosafos nikkud on the daf · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="daf.js?v=29"></script>
+<script src="daf.js?v=31"></script>
 </body>
 </html>

@@ -546,12 +546,18 @@
   const root = document.documentElement;
   const setP = p => { p = Math.max(.2, Math.min(.8, p)); root.style.setProperty('--pf', p + 'fr'); root.style.setProperty('--tf', (1 - p) + 'fr'); return p; };
   let SP = setP(+store.get('akiva:daf:splitp', .5));
+  let SDIR = store.get('akiva:daf:splitdir', 'auto');   // auto | side | stack
+  const stacked = () => SDIR === 'stack' || (SDIR === 'auto' && innerWidth < 900 && innerHeight > innerWidth);
+  const applyDir = () => { const st = stacked(); document.body.classList.toggle('stack', st); if (st && innerHeight < 1000 && store.get('akiva:daf:nsmall', null) === null && !+store.get('akiva:daf:notesh', 0)) document.body.classList.add('nsmall'); $('sdir').textContent = st ? '⇆' : '⇅'; $('sdir').title = st ? 'Side by side' : 'Stacked (daf on top)'; };
+  applyDir();
+  $('sdir').onclick = () => { SDIR = stacked() ? 'side' : 'stack'; store.set('akiva:daf:splitdir', SDIR); applyDir(); setTimeout(() => { layout(); const u = U[cur.col][cur.i]; if (u) bubble(u); }, 120); };
+  window.addEventListener('resize', () => { if (SDIR === 'auto') applyDir(); });
   const NB = +store.get('akiva:daf:notesh', 0); if (NB) $('npane').style.flexBasis = NB + 'px';
   function drag(el, move, done) { el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); document.body.classList.add('dragging');
     const mv = ev => move(ev), up = () => { el.removeEventListener('pointermove', mv); document.body.classList.remove('dragging'); done(); };
     el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up, { once: true }); }); }
   let lt = 0;
-  drag($('vsplit'), e => { const r = document.querySelector('main').getBoundingClientRect(); SP = setP((r.right - e.clientX) / r.width); if (Date.now() - lt > 120) { lt = Date.now(); layout(); } },
+  drag($('vsplit'), e => { const r = document.querySelector('main').getBoundingClientRect(); SP = setP(document.body.classList.contains('stack') ? (e.clientY - r.top) / r.height : (r.right - e.clientX) / r.width); if (Date.now() - lt > 120) { lt = Date.now(); layout(); } },
     () => { store.set('akiva:daf:splitp', SP); layout(); const u = U[cur.col][cur.i]; if (u) bubble(u); });
   drag($('hsplit'), e => { const r = $('trcol').getBoundingClientRect(); const b = Math.max(44, Math.min(r.height - 120, r.bottom - e.clientY)); $('npane').style.flexBasis = b + 'px'; document.body.classList.remove('nsmall'); },
     () => store.set('akiva:daf:notesh', parseInt($('npane').style.flexBasis) || 0));
