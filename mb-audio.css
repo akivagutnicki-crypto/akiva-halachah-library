@@ -18,3 +18,14 @@
 .mb-list + .shs-results {padding-top:16px}
 @media(max-width:600px){.mb-list li {gap:8px}.mb-list .shp-listen{max-width:86px;padding:8px;font-size:12px}.text .mb-at{min-height:32px}}
 @media print{.text .mb-at{display:none}}
+.mb-list .mb-help{font:13px/1.45 var(--sans);margin:4px 0;color:var(--ink2)}
+.mb-list .mb-links{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.mb-list .mb-links .mb-jump{padding:4px 8px;border-radius:7px;background:var(--chip);color:var(--green2);font-size:12px;text-decoration:none}
+.mb-list .mb-links .mb-jump:hover,.mb-list .mb-links .mb-jump:focus-visible{text-decoration:underline}
+.text p[data-a^="k"] .mb-at{margin-inline:0 6px}
+.text p[data-a^="k"]{scroll-margin-top:calc(var(--tbh,64px) + 82px)}
+
+.mb-list .mb-toc{margin:0 0 16px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mb-list .mb-toc b{margin-right:3px;font-size:13px}
+.mb-list .mb-toc a.mb-jump{min-width:32px;text-align:center;font-size:14px;line-height:24px;margin:0}
+.mb-list .mb-links .mb-jump:focus-visible{outline:2px solid var(--green)}

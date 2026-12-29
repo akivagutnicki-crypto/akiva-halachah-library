@@ -250,14 +250,14 @@ function shpUI() {
   b.hidden = !a || SHP.closed || !shpAllowed(SHP.page);
   if (b.hidden) return;
   b.querySelector('.shp-play').textContent = a.paused ? '▶' : '❚❚';
-  const t = b.querySelector('.shp-t'); t.textContent = SHP.title; if (SHP.page) t.href = SHP.page; else t.removeAttribute('href');
+  const t = b.querySelector('.shp-t'); t.target = shlMBPage(SHP.page) ? '_self' : '_blank'; t.textContent = SHP.title; if (SHP.page) t.href = SHP.page; else t.removeAttribute('href');
   b.querySelector('.shp-time').textContent = shpFmt(a.currentTime) + (a.duration ? ' / ' + shpFmt(a.duration) : '');
   if (a.duration && !SHP.drag) b.querySelector('.shp-r').value = Math.round(a.currentTime / a.duration * 1000);
   b.querySelector('[data-shp=rate]').textContent = (a.playbackRate || 1) + '×';
 }
 let shpRequest = 0;
 async function shpLoad(src, title, page, autoplay) {
-  if (!shpAllowed(page)) return;
+  if (!shpAllowed(page) || (src.startsWith('mb:') && !shlMBPage(page))) return;
   const ticket = ++shpRequest, managed = src.startsWith('mb:');
   const refresh = managed && (!SHP.until || Date.now() >= SHP.until || SHP.a?.error);
   let stream = src;
@@ -546,6 +546,12 @@ document.addEventListener('click', e => {
   const link = e.target.closest('a.shs-in');
   if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   const m = $('#noteModal'); if (m) m.hidden = true;
+  if (link.closest('.mb-list') && link.hash === location.hash) {
+    e.preventDefault();
+    const a = link.hash.split('/')[5];
+    if (a) jump(a);
+    return;
+  }
   if (link.hasAttribute('data-master-tosfos') && link.hash === location.hash) {
     e.preventDefault();
     const overview = $('#view kid-audio[data-page]');
