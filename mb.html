@@ -266,7 +266,8 @@ body.popopen #pe,body.popopen #pk,body.popopen #pn,body.popopen #pl{display:none
 body.popopen #ce{padding:2px}
 
 .daf{flex-direction:column;gap:14px}.gem{position:static!important;width:auto!important;order:-1}.half .sa,.half .sb{display:none}.page{padding:12px}}
-#dock,#bubb{display:none!important}   /* no bottom bar: the pop-up shows each phrase */
+#dock,#bubb{display:none!important}
+.bhrest{clear:both;columns:2;column-gap:28px;column-rule:1px solid var(--line);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.bhrest .bhi{break-inside:auto}body.reflow .bhrest,body.narrowpg .bhrest{columns:1}   /* no bottom bar: the pop-up shows each phrase */
 </style>
 <style>
 /* Shulchan Aruch / Mishnah Berurah page — laid out like the printed Mishnah Berurah */
@@ -363,6 +364,6 @@ body.split.only-mb .cm{font-size:calc(var(--fs)*.8)}
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> commentary in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Shulchan Aruch nikkud · <kbd>K</kbd> Mishnah Berurah nikkud · <kbd>F</kbd> Rashi script · <kbd>E</kbd> English inline · <kbd>D</kbd> page · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="mb.js?v=6"></script>
+<script src="mb.js?v=7"></script>
 </body>
 </html>

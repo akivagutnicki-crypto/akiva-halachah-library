@@ -106,6 +106,27 @@
     U[col].push(u); host.appendChild(e); host.appendChild(document.createTextNode(' '));
   }
 
+  // When the Biur Halachah runs longer than the Mishnah Berurah beside it, its remainder continues across the full width
+  // under the Mishnah Berurah (as a single commentary fills the page in the print) instead of leaving the space under the Mishnah Berurah empty.
+  function balance() {
+    const w = document.querySelector('.mbw'); if (!w) return;
+    const bhc = w.querySelector('.bhc'), mbc = w.querySelector('.mbc'); let rest = w.querySelector('.bhrest');
+    if (rest) { [...rest.children].forEach(x => { if (x.dataset.cont) { const o = bhc.lastElementChild; while (x.firstChild) o.appendChild(x.firstChild); } else bhc.appendChild(x); }); rest.remove(); }
+    if (!bhc || !mbc || document.body.classList.contains('reflow') || getComputedStyle(bhc).float === 'none') return;
+    const room = () => mbc.offsetHeight + 40;
+    if (bhc.offsetHeight <= room()) return;
+    rest = mk('div', 'bhrest cm'); rest.dataset.c = 'h'; w.appendChild(rest);
+    let guard = 0;
+    while (bhc.offsetHeight > room() && guard++ < 4000) {
+      const it = bhc.lastElementChild; if (!it || it.classList.contains('colh')) break;
+      if (bhc.children.length > 2 && bhc.offsetHeight - it.offsetHeight >= room()) { rest.prepend(it); continue; }
+      // split this item: move its trailing words into a continuation under the Mishnah Berurah
+      let c = rest.firstElementChild; if (!c || !c.dataset.cont) { c = mk('div', 'bhi'); c.dataset.cont = '1'; rest.prepend(c); }
+      if (it.childNodes.length <= 1) { rest.prepend(it); c.remove(); break; }
+      c.prepend(it.lastChild);
+    }
+    if (!rest.children.length) rest.remove();
+  }
   function build(S) {
     const main = $('main'); main.innerHTML = ''; U = { s: [], m: [], h: [], z: [], c: [] };
     const mbL = {}; S.mb.forEach(k => { mbL[GEMT(k.n)] = k.n; });
@@ -542,7 +563,7 @@
     $('ti').textContent = (h1[1] || '').trim() + '   ' + (h1[0] || '').trim();
     $('dl').textContent = 'סעיף ' + lett(seif);
     $('en').innerHTML = 'O.C. ' + siman + ':' + seif + ' <a class="elu" href="./#/read/' + SEC + '/' + W + '/' + siman + (W === 'mb' || W === 'kh' ? '/s' + seif : '') + '" target="_blank" title="The full interlinear page in the library">Library ↗</a>';
-    if (W === 'mb') build(S0); else buildC(S0); margins(S0, bh);
+    if (W === 'mb') build(S0); else buildC(S0); margins(S0, bh); setTimeout(balance, 0);
     // notes pane: the se'if's notes in order
     const ns = []; COLS.forEach(c => U[c].forEach(u => u.ns.forEach(n => { if (!ns.includes(n)) ns.push(n); })));
     $('nlist').innerHTML = ns.map(n => NOTES[n] ? '<div class="nn" data-n="' + n + '"><b>' + nlab(n) + '.</b> ' + NOTES[n] + '</div>' : '').join('') || '<p class="muted">No notes on this se’if.</p>';
@@ -686,9 +707,10 @@
     const m = $('main'), t = document.querySelector('.top'); if (!m) return;
     m.style.zoom = ''; m.style.width = ''; if (t) t.style.zoom = '';
     document.body.classList.toggle('narrowpg', document.querySelector('.page').clientWidth < 720);
-    if (document.body.classList.contains('reflow')) return;
+    if (document.body.classList.contains('reflow')) { balance(); return; }
     const DW = 900, avail = m.clientWidth;
     if (avail < DW - 20) { m.style.width = DW + 'px'; m.style.zoom = (avail / DW).toFixed(4); if (t) t.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
+    balance();
   }
   let fz; new ResizeObserver(() => { clearTimeout(fz); fz = setTimeout(fit, 60); }).observe(document.querySelector('.page'));
   let fs = +store.get('akiva:mb:fs', 24);
