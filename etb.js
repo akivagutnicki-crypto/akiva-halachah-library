@@ -424,7 +424,8 @@ async function etbMasterShiurim(book, amud, host) {
 }
 async function etbShiurim() {
   const c = shlCtx(); if (!c) return;
-  const master = typeof masterTosfos !== 'undefined' && Object.hasOwn(masterTosfos, c.pk) && /^\d+[ab]$/.test(c.a);
+  const pgKind = (location.hash.match(/^#\/(tosafos|rashi)\//) || [])[1] || '';
+  const master = pgKind !== 'rashi' && typeof masterTosfos !== 'undefined' && Object.hasOwn(masterTosfos, c.pk) && /^\d+[ab]$/.test(c.a);
   $('#noteTitle').textContent = `Shiurim on ${c.label}`;
   const results = document.createElement('div');
   results.innerHTML = '<p class="loading">Finding shiurim…</p>';
@@ -452,9 +453,16 @@ async function etbShiurim() {
   L.sort((x, y) => { if ((x.rank ?? 1) !== (y.rank ?? 1)) return (x.rank ?? 1) - (y.rank ?? 1); const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); if ((x.whole ? 1 : 0) !== (y.whole ? 1 : 0)) return (x.whole ? 1 : 0) - (y.whole ? 1 : 0); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
   if (c.ahs && c.ahs[0] === 'oc') { const M = await mbYomi(c.ahs[1]); const have = new Set(L.map(x => x.au)); L.unshift(...M.filter(x => !have.has(x.au))); }
   if (c.ahs) L.unshift(...await ahsYomi(c.ahs[0], c.ahs[1]));
+  /* on the Tosafos and Rashi pages only Tosafos or Rashi shiurim; in the Aruch HaShulchan, Mishnah Berurah and Shulchan Aruch tabs only shiurim on that work */
+  const workOf = x => (String(x.link || '').match(/^#\/read\/\w+\/(\w+)\//) || [])[1] || '';
+  const tab = (decodeURIComponent(location.hash).match(/^#\/read\/\w+\/(\w+)\//) || [])[1] || '';
+  let only = '';
+  if (pgKind === 'tosafos') { L.splice(0, L.length, ...L.filter(x => x.kind === 'T')); only = 'Tosafos '; }
+  else if (pgKind === 'rashi') { L.splice(0, L.length, ...L.filter(x => x.kind === 'R')); only = 'Rashi '; }
+  else if (c.place && ['ah', 'mb', 'sa'].includes(tab)) { L.splice(0, L.length, ...L.filter(x => workOf(x) === tab)); only = { ah: 'Aruch HaShulchan ', mb: 'Mishnah Berurah ', sa: 'Shulchan Aruch ' }[tab]; }
   if (!results.isConnected || $('#noteModal').hidden) return;
-  results.innerHTML = L.length ? `<p class="shs-note">${c.pk ? `${L.length} shiurim on ${c.what}: from OUTorah and TorahAnytime (any whose title names the other amud are left out), Rabbi Pessin's Rashi shiurim, and what TorahLM finds by title.` : `Shiurim whose title names ${c.what}, from TorahLM.`} ▶ plays here; ${c.place ? 'the title opens the text where the shiur begins, ↗ the shiur’s page' : 'the title opens the shiur'}.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}"${x.inapp ? ' class="shs-in"' : ' target="_blank" rel="noopener"'}>${esc(x.title)}</a>${x.ext ? ` <a class="shs-ext" href="${esc(x.ext)}" target="_blank" rel="noopener" title="Open the shiur's page">↗</a>` : ''}${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series && x.series !== x.teacher ? ' · ' + esc(x.series) : ''}${x.whole ? ' · the whole daf' : ''}</div></li>`).join('')}</ul>`
-    : busy ? '<p>TorahLM is busy right now. Please try again in a minute.</p>' : `<p>No ${master ? 'other ' : ''}shiurim naming ${c.what} were found right now. Check your connection, or try the next one.</p>`;
+  results.innerHTML = L.length ? `<p class="shs-note">${c.pk ? `${L.length} ${only}shiurim on ${c.what}: from OUTorah and TorahAnytime (any whose title names the other amud are left out), Rabbi Pessin's Rashi shiurim, and what TorahLM finds by title.` : `${only ? L.length + ' ' + only + 'shiurim' : 'Shiurim'} whose title names ${c.what}.`} ▶ plays here; ${c.place ? 'the title opens the text where the shiur begins, ↗ the shiur’s page' : 'the title opens the shiur'}.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}"${x.inapp ? ' class="shs-in"' : ' target="_blank" rel="noopener"'}>${esc(x.title)}</a>${x.ext ? ` <a class="shs-ext" href="${esc(x.ext)}" target="_blank" rel="noopener" title="Open the shiur's page">↗</a>` : ''}${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series && x.series !== x.teacher ? ' · ' + esc(x.series) : ''}${x.whole ? ' · the whole daf' : ''}</div></li>`).join('')}</ul>`
+    : busy ? '<p>TorahLM is busy right now. Please try again in a minute.</p>' : `<p>No ${master ? 'other ' : ''}${only}shiurim naming ${c.what} were found right now.</p>`;
   results.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1);
 }
 document.addEventListener('click', e => {
