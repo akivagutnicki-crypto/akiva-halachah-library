@@ -241,7 +241,7 @@ function shpBar() {
   document.body.appendChild(b); return b;
 }
 function shpSave(force) {
-  const a = SHP.a; if (!a || !SHP.src) return; const now = Date.now(); if (!force && now - SHP.saveT < 4000) return; SHP.saveT = now;
+  const a = SHP.a; if (!a || !SHP.src || (a.readyState === 0 && !a.currentTime)) return; const now = Date.now(); if (!force && now - SHP.saveT < 4000) return; SHP.saveT = now;
   const done = a.duration && a.currentTime > a.duration - 15; shpSet(shpKey(SHP.src), done ? 0 : Math.floor(a.currentTime));
   shpSet('shiurlast', { src: SHP.src, title: SHP.title, page: SHP.page, at: now, t: Math.floor(a.currentTime), d: Math.floor(a.duration || 0) });
 }
@@ -255,22 +255,44 @@ function shpUI() {
   if (a.duration && !SHP.drag) b.querySelector('.shp-r').value = Math.round(a.currentTime / a.duration * 1000);
   b.querySelector('[data-shp=rate]').textContent = (a.playbackRate || 1) + '×';
 }
-function shpLoad(src, title, page, autoplay) {
+let shpRequest = 0;
+async function shpLoad(src, title, page, autoplay) {
   if (!shpAllowed(page)) return;
+  const ticket = ++shpRequest, managed = src.startsWith('mb:');
+  const refresh = managed && (!SHP.until || Date.now() >= SHP.until || SHP.a?.error);
+  let stream = src;
+  if (managed && (src !== SHP.src || refresh)) {
+    if (!shlMBPage(location.hash)) return;
+    try { stream = await mbAudio.stream(src.slice(3)); }
+    catch { if (ticket === shpRequest && shpAllowed(page)) toast('Could not start this recording. Please try again.'); return; }
+    if (ticket !== shpRequest || !shpAllowed(page)) return;
+  }
   SHP.closed = false;
   if (!SHP.a) { SHP.a = new Audio(); SHP.a.preload = 'metadata';
     ['timeupdate', 'play', 'pause', 'loadedmetadata', 'ratechange'].forEach(ev => SHP.a.addEventListener(ev, () => { shpUI(); if (ev !== 'loadedmetadata') shpSave(ev !== 'timeupdate'); }));
-    SHP.a.addEventListener('error', () => { if (SHP.src && shpAllowed(SHP.page)) toast('This shiur could not be played here. Use the link to open it.'); });
+    SHP.a.addEventListener('error', () => { if (SHP.src && shpAllowed(SHP.page)) toast(SHP.src.startsWith('mb:') ? 'The recording is unavailable. Tap play to retry.' : 'This shiur could not be played here. Use the link to open it.'); });
     window.addEventListener('pagehide', () => shpSave(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) shpSave(true); }); }
   const a = SHP.a; if (SHP.src && SHP.src !== src) shpSave(true);
-  if (SHP.src !== src) { SHP.src = src; a.src = src; const pos = shpGet(shpKey(src), 0);
+  if (SHP.src !== src || refresh) {
+    if (SHP.seek) a.removeEventListener('loadedmetadata',SHP.seek);
+    SHP.src = src;
+    if (managed) a.crossOrigin = 'anonymous';
+    else if (a.crossOrigin) a.removeAttribute('crossorigin');
+    SHP.until = managed ? Date.now() + 55 * 60000 : 0;
+    a.src = stream; const pos = shpGet(shpKey(src), 0);
     a.playbackRate = shpGet('shiurrate', 1);
-    if (pos > 5) { const seek = () => { try { a.currentTime = pos; } catch {} a.removeEventListener('loadedmetadata', seek); }; a.addEventListener('loadedmetadata', seek); toast('Resuming at ' + shpFmt(pos)); } }
+    if (pos > 5) { const seek = () => { try { a.currentTime = pos; } catch {} a.removeEventListener('loadedmetadata', seek); }; SHP.seek = seek; a.addEventListener('loadedmetadata', seek); toast('Resuming at ' + shpFmt(pos)); } }
   SHP.title = title || 'Shiur'; SHP.page = page || ''; shpUI();
   if (autoplay) a.play().catch(() => shpUI());
 }
 async function shpPlay(btn) {
-  if (btn.dataset.src) { shpLoad(btn.dataset.src, btn.dataset.sht, btn.dataset.shu, true); return; }
+  if (btn.dataset.src) {
+    if (btn.closest('.mb-list')) {
+      $('#noteModal').hidden = true;
+      if (SHP.src === btn.dataset.src && SHP.a && !SHP.a.paused) { SHP.a.pause(); return; }
+    }
+    shpLoad(btn.dataset.src, btn.dataset.sht, btn.dataset.shu, true); return;
+  }
   const k = JSON.parse(btn.dataset.shk); btn.disabled = true; const old = btn.textContent; btn.textContent = '…';
   const src = await shpResolve(k); btn.disabled = false; btn.textContent = old;
   if (!src) { toast('No audio file is published for this shiur. Use the link to open it.'); btn.remove(); return; }
@@ -291,11 +313,12 @@ document.addEventListener('click', e => {
   const l = e.target.closest('.shp-listen'); if (l) { e.preventDefault(); e.stopPropagation(); shpPlay(l); return; }
   const c = e.target.closest('[data-shp]'); if (!c || !SHP.a) return; const a = SHP.a;
   switch (c.dataset.shp) {
-    case 'toggle': if (a.paused) a.play().catch(() => {}); else a.pause(); break;
+    case 'toggle': if (a.paused && SHP.src.startsWith('mb:')) shpLoad(SHP.src,SHP.title,SHP.page,true);
+      else if (a.paused) a.play().catch(() => {}); else a.pause(); break;
     case 'back': a.currentTime = Math.max(0, a.currentTime - 15); break;
     case 'fwd': a.currentTime = Math.min(a.duration || 1e9, a.currentTime + 30); break;
     case 'rate': { const R = [1, 1.25, 1.5, 1.75, 2, 0.75]; const r = R[(R.indexOf(a.playbackRate) + 1) % R.length]; a.playbackRate = r; shpSet('shiurrate', r); break; }
-    case 'close': SHP.closed = true; shpSave(true); a.pause(); shpBar().hidden = true; break;
+    case 'close': ++shpRequest; SHP.closed = true; shpSave(true); a.pause(); shpBar().hidden = true; break;
   }
 }, true);
 document.addEventListener('input', e => { if (e.target.classList && e.target.classList.contains('shp-r') && SHP.a && SHP.a.duration) { SHP.drag = true; SHP.a.currentTime = e.target.value / 1000 * SHP.a.duration; } });
@@ -308,6 +331,7 @@ function shpRestore() {
 }
 window.addEventListener('load', shpRestore);
 window.addEventListener('hashchange', () => {
+  if (!shlMBPage(location.hash)) ++shpRequest;
   // Detach the old list before a delayed search can populate it on another tab.
   if ($('#noteBody .shs-results')) { $('#noteModal').hidden = true; $('#noteBody').replaceChildren(); }
   if (shlMBPage(SHP.page)) {
@@ -458,6 +482,13 @@ async function etbShiurim() {
   results.innerHTML = '<p class="loading">Finding shiurim…</p>';
   $('#noteBody').replaceChildren(results);
   $('#noteModal').hidden = false;
+  let mbPanel = false;
+  if (c.tab === 'mb' && c.ahs?.[0] === 'oc' && typeof mbAudio !== 'undefined') {
+    const host = document.createElement('div');
+    results.before(host);
+    $('#noteModal .modal-card').scrollTop = 0;
+    mbPanel = mbAudio.all(host,c.ahs[1]);
+  }
   if (master) {
     const local = document.createElement('div');
     results.before(local);
@@ -486,7 +517,7 @@ async function etbShiurim() {
       const mb = await mbIndex();
       if (mb) {
         L = L.filter(x => !mb.urls.has(x.au) && !mb.urls.has(x.ext));
-        if (tab === 'mb') L.unshift(...mbYomi(mb.rows, c.ahs[1]));
+        if (tab === 'mb' && !(await mbPanel)) L.unshift(...mbYomi(mb.rows, c.ahs[1]));
       }
     }
   }
@@ -498,6 +529,11 @@ async function etbShiurim() {
   else if (pgKind === 'rashi') { L.splice(0, L.length, ...L.filter(x => x.kind === 'R')); only = 'Rashi '; }
   else if (c.place && ['ah', 'mb', 'sa'].includes(tab)) { L.splice(0, L.length, ...L.filter(x => workOf(x) === tab)); only = { ah: 'Aruch HaShulchan ', mb: 'Mishnah Berurah ', sa: 'Shulchan Aruch ' }[tab]; }
   if (!results.isConnected || $('#noteModal').hidden) return;
+  if (mbPanel && await mbPanel) {
+    if (!results.isConnected || $('#noteModal').hidden) return;
+    if (!L.length) { results.innerHTML = ''; return; }
+    only = 'additional Mishnah Berurah ';
+  }
   results.innerHTML = L.length ? `<p class="shs-note">${c.pk ? `${L.length} ${only}shiur${L.length === 1 ? '' : 'im'} on ${c.what}: from OUTorah and TorahAnytime (any whose title names the other amud are left out), Rabbi Pessin's Rashi shiurim, and what TorahLM finds by title.` : `${only ? L.length + ' ' + only + (L.length === 1 ? 'shiur' : 'shiurim') : 'Shiurim'} whose title names ${c.what}.`} ▶ plays here; ${c.place ? 'the title opens the text where the shiur begins, ↗ the shiur’s page' : 'the title opens the shiur'}.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}"${x.inapp ? ' class="shs-in"' : ' target="_blank" rel="noopener"'}>${esc(x.title)}</a>${x.ext ? ` <a class="shs-ext" href="${esc(x.ext)}" target="_blank" rel="noopener" title="Open the shiur's page">↗</a>` : ''}${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series && x.series !== x.teacher ? ' · ' + esc(x.series) : ''}${x.whole ? ' · the whole daf' : ''}</div></li>`).join('')}</ul>`
     : busy ? '<p>TorahLM is busy right now. Please try again in a minute.</p>' : `<p>No ${master ? 'other ' : ''}${only}shiurim naming ${c.what} were found right now.</p>`;
   results.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1);

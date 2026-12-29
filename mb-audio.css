@@ -1,0 +1,20 @@
+/* Attach the link to the text so changing language or font size keeps it in place. */
+.text .mb-at {display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;cursor:pointer;
+  margin:0 5px;padding:4px 9px;min-height:28px;line-height:1.35;
+  font:500 12px/1.35 var(--sans);border:1px solid var(--line);border-radius:18px;
+  background:var(--chip);color:var(--green2);unicode-bidi:isolate}
+.text .h2 .mb-at,.text .mb-exact {background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+.text .mb-at:hover,.text .mb-at:focus-visible,.mb-list .shp-listen:hover {background:var(--green);color:var(--surface)}
+.mb-list {font:14px/1.42 var(--sans);color:var(--ink)}
+.mb-list h3 {font:600 15px/1.4 var(--sans);color:var(--green);margin:20px 0 2px;display:flex;align-items:center;gap:8px}
+.mb-list h3:first-child {margin-top:2px}
+.mb-list h3 span {font-size:12px;color:var(--green2);border-radius:10px;padding:1px 7px;background:var(--chip)}
+.mb-list ul {margin:0;padding:0;list-style:none}
+.mb-list li {display:flex;align-items:center;gap:12px;justify-content:space-between;margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.mb-list li div {min-width:0;overflow-wrap:anywhere}
+.mb-list li span,.mb-list li a {display:block;margin-top:2px;font:13px/1.4 var(--sans);color:var(--ink2)}
+.mb-list li a {color:var(--link);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.mb-list .shp-listen {font:600 13px/1.4 var(--sans);flex:none;max-width:110px;min-height:36px;padding:7px 12px;margin:0}
+.mb-list + .shs-results {padding-top:16px}
+@media(max-width:600px){.mb-list li {gap:8px}.mb-list .shp-listen{max-width:86px;padding:8px;font-size:12px}.text .mb-at{min-height:32px}}
+@media print{.text .mb-at{display:none}}

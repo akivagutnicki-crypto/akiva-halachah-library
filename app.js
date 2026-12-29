@@ -172,12 +172,15 @@ async function reader(sec, w, siman, anchor) {
   <div class="pager">${ix > 0 ? `<a href="#/read/${sec}/${pickWork(sec, keys[ix - 1], w)}/${keys[ix - 1]}">← ${esc(label(sec, keys[ix - 1]))}</a>` : '<span></span>'}${ix < keys.length - 1 ? `<a href="#/read/${sec}/${pickWork(sec, keys[ix + 1], w)}/${keys[ix + 1]}">${esc(label(sec, keys[ix + 1]))} →</a>` : '<span></span>'}</div>`;
   $('#topCtl').innerHTML = `<select id="simSel" aria-label="Siman" title="Siman">${keys.map(n => `<option value="${n}" ${n === siman ? 'selected' : ''}>${esc(/^\d+$/.test(n) ? 'Siman ' + n : label(sec, n))}</option>`).join('')}</select><select id="anSel" aria-label="${ANL[w] || 'Se’if'}"><option value="">${ANL[w] || 'Se’if'}</option></select>`; applyLang();
   $('#text').innerHTML = '<div class="loading">Loading…</div>';
+  const article = $('#text');
   try {
     if (w === 'bh') await renderBH(sec, siman);
     else if (w === 'mt') await renderMT(sec, siman);
     else await renderPage(w, sec, siman);
-  } catch (e) { $('#text').innerHTML = `<div class="empty">Could not load this text (${esc(e.message)}). If you are offline, open it once online first.</div>`; }
+  } catch (e) { if (!article.isConnected) return; $('#text').innerHTML = `<div class="empty">Could not load this text (${esc(e.message)}). If you are offline, open it once online first.</div>`; }
+  if (!article.isConnected) return;
   await renderSide(sec, w, siman);
+  if (!article.isConnected) return;
   if (anchor) jump(anchor); else window.scrollTo(0, 0);
   remember();
 }
@@ -185,7 +188,10 @@ const ANL = { sa: 'Se’if', ah: 'Se’if', harav: 'Se’if', heatid: 'Se’if',
 function pickWork(sec, siman, w) { const m = CAT.sections[sec].simanim[siman]; return m && m.w.includes(w) ? w : firstWork(sec, siman); }
 let PAGE = null;
 async function renderPage(w, sec, siman) {
-  const pg = await getJSON(pageUrl(w, sec, siman)); PAGE = pg;
+  const host = $('#text');
+  const pg = await getJSON(pageUrl(w, sec, siman));
+  if (!host.isConnected) return;
+  PAGE = pg;
   $('#text').innerHTML = pg.blocks.join('');
   // se'if selector from anchors
   const an = [...$('#text').querySelectorAll('[data-a]')].map(e => e.dataset.a);
@@ -199,6 +205,10 @@ async function renderPage(w, sec, siman) {
     if (grp) html += '</optgroup>';
   } else html += opts.map(opt).join('');
   $('#anSel').innerHTML = html;
+  if (sec === 'oc' && w === 'mb' && typeof mbAudio !== 'undefined') {
+    // Audio is optional. The text remains readable while its recording index loads.
+    await mbAudio.attach(host,+siman).catch(() => {});
+  }
 }
 function anchorLabel(w, a, sec = S.sec, siman = S.siman) {
   const n = a.slice(1);
