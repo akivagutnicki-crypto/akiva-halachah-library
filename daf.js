@@ -209,28 +209,67 @@
   /* ---------- the translation page (the Elucidated Talmud page itself), alone or split beside the daf ---------- */
   let VIEW = store.get('akiva:daf:view', 'daf'), trWin = null, fromTr = false;
   const trf = () => $('trf');
+  /* which text the translation side shows: Gemara (Elucidated), Rashi, Tosafos, or follow the column that was clicked */
+  let PANE = store.get('akiva:daf:pane', 'follow'), paneKind = 'g';
+  const ROUTE = { g: '#/elucidated/' + P, r: '#/rashi/rashi-' + P, t: '#/tosafos/tos-' + P };
+  function trWant(a, kind, dib) { return ROUTE[kind] + '/' + a + (kind !== 'g' && dib ? '/' + dib : ''); }
+  function trGo(h) { const f = trf(); if (!f.getAttribute('src')) f.src = './' + h; else if (trWin && trWin.location.hash !== h) trWin.location.hash = h; }
   function trAmud(a) {
     if (VIEW === 'daf') return;
-    const f = trf(), h = '#/elucidated/' + P + '/' + a;
-    if (!f.getAttribute('src')) f.src = './' + h;
-    else if (trWin && !trWin.location.hash.startsWith(h)) trWin.location.hash = h;
+    const cur0 = trWin && trWin.location.hash.match(/^#\/(elucidated|rashi|tosafos)\/[\w-]+\/(\d+[ab])/);
+    if (cur0 && cur0[2] === a) return;
+    trGo(trWant(a, PANE === 'follow' ? paneKind : PANE));
   }
+  function paneBtns() { document.querySelectorAll('#pane button').forEach(b => b.classList.toggle('on', b.dataset.p === PANE)); }
   function trHook() {
     const f = trf(); trWin = f.contentWindow; const d = f.contentDocument; if (!d || d.__dafHooked) return; d.__dafHooked = 1;
     const st = d.createElement('style'); st.textContent = '.dafsel{background:#fff176!important;border-radius:4px;box-shadow:0 0 0 2px #e2c044}.dafseg{outline:2px solid #e2c044;outline-offset:6px;border-radius:12px}';
     d.head.appendChild(st);
     const app = d.getElementById('app'); if (app) app.classList.add('nav-off');
-    trWin.addEventListener('hashchange', () => { const m = trWin.location.hash.match(new RegExp('^#/elucidated/' + P + '/(\\d+[ab])')); if (m && m[1] !== amud) load(m[1]); });
+    trWin.addEventListener('hashchange', () => { const m = trWin.location.hash.match(/^#\/(?:elucidated|rashi|tosafos)\/(?:rashi-|tos-)?([\w-]+)\/(\d+[ab])/); if (m && m[1] === P && m[2] !== amud) load(m[2]); });
     d.addEventListener('click', e => {
-      if (e.target.closest('a,button,sup')) return;
-      const sp = e.target.closest('.etb-tx .he, .etb-tx .en'); if (!sp) return;
-      const sec = sp.closest('section.eseg'); if (!sec) return;
-      const b = +sec.dataset.i, hes = [...sec.querySelectorAll('.etb-tx .he')];
-      let he = sp;
-      while (he && !(he.classList && he.classList.contains('he'))) he = he.previousElementSibling;
-      const k = Math.max(0, hes.indexOf(he));
-      const u = U.g.filter(v => v.blk === b)[k]; if (u) { fromTr = true; $('pop').dataset.min = ''; select('g', u.i); fromTr = false; }
+      if (e.target.closest('a,button,sup,summary,details')) return;
+      const sp = e.target.closest('.he, .en'); if (!sp) return;
+      let he = sp; while (he && !(he.classList && he.classList.contains('he'))) he = he.previousElementSibling;
+      if (!he && sp.parentElement) { he = sp.parentElement.previousElementSibling; }
+      const sec = sp.closest('section.eseg'), dib = sp.closest('.tdib');
+      let col, blk, list;
+      if (sec) { col = 'g'; blk = +sec.dataset.i; list = [...sec.querySelectorAll('.etb-tx .he')]; }
+      else if (dib) { col = /#\/rashi\//.test(trWin.location.hash) ? 'r' : 't'; blk = +dib.dataset.i; list = [...dib.querySelectorAll('.he')]; }
+      else return;
+      const k = Math.max(0, list.indexOf(he)), u = U[col].filter(v => v.blk === blk)[k];
+      if (u) { fromTr = true; $('pop').dataset.min = ''; select(col, u.i); fromTr = false; }
     });
+  }
+  async function trSync(u) {
+    noteSync(u);
+    if (VIEW === 'daf' || !u) return;
+    // what to show: the clicked column (Follow) or the chosen text
+    let kind = PANE === 'follow' ? u.col : PANE, blk = null, k = 0;
+    if (kind === 'g') { const g = u.col === 'g' ? u : (rev[u.col + (u.blk + 1)] || []).map(i => U.g[i])[0]; if (g) { blk = g.blk; k = U.g.filter(v => v.blk === g.blk).indexOf(g); } }
+    else if (u.col === kind) { blk = u.blk; k = U[kind].filter(v => v.blk === u.blk).indexOf(u); }
+    else if (u.col === 'g') { const l = linked(u).find(x => x.c === kind); if (l) { blk = l.b; k = 0; } }
+    else { const g = (rev[u.col + (u.blk + 1)] || []).map(i => U.g[i])[0], l = g && linked(g).find(x => x.c === kind); if (l) { blk = l.b; k = 0; } }
+    paneKind = kind;
+    const want = trWant(amud, kind, blk != null ? blk + 1 : null);
+    const d0 = trf().contentDocument, old = d0 && (d0.querySelector('section.eseg') || d0.querySelector('.tdib'));
+    let nav = false;
+    if (!trWin || !trWin.location.hash.startsWith(want.replace(/\/\d+$/, '')) || (kind !== 'g' && blk != null && trWin.location.hash !== want)) { nav = !!(trWin && trWin.location.hash.replace(/\/\d+$/, '') !== want.replace(/\/\d+$/, '')); trGo(want); }
+    if (blk == null) return;
+    for (let t = 0; t < 30; t++) {
+      const d = trf().contentDocument; if (!d) return;
+      const box = kind === 'g' ? d.querySelector('section.eseg[data-i="' + blk + '"]') : d.getElementById('d' + (blk + 1));
+      const fresh = !nav || !old || !old.isConnected;
+      if (box && fresh && (kind === 'g' || trWin.location.hash.includes('/' + (kind === 'r' ? 'rashi-' : 'tos-') + P + '/'))) {
+        d.querySelectorAll('.dafsel').forEach(x => x.classList.remove('dafsel')); d.querySelectorAll('.dafseg').forEach(x => x.classList.remove('dafseg'));
+        const he = (kind === 'g' ? box.querySelectorAll('.etb-tx .he') : box.querySelectorAll('.he'))[k];
+        if (he) { he.classList.add('dafsel'); let en = he.nextElementSibling; while (en && !en.classList.contains('en')) en = en.nextElementSibling; if (en) en.classList.add('dafsel'); }
+        else box.classList.add('dafseg');
+        if (!fromTr) (he || box).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      await new Promise(r => setTimeout(r, 250));
+    }
   }
   function noteSync(u) {
     if (VIEW !== 'split') return;
@@ -238,25 +277,6 @@
     document.querySelectorAll('#nlist .nn.on').forEach(x => x.classList.remove('on'));
     const n = g && $('nlist').querySelector('.nn[data-b="' + g.blk + '"]');
     if (n) { n.classList.add('on'); const L = $('nlist'); L.scrollTo({ top: n.offsetTop - L.offsetTop - 8, behavior: 'smooth' }); }
-  }
-  async function trSync(u) {
-    noteSync(u);
-    if (VIEW !== 'split' || !trWin) return;
-    const d = trf().contentDocument; if (!d) return;
-    const g = u.col === 'g' ? u : (rev[u.col + (u.blk + 1)] || []).map(i => U.g[i])[0]; if (!g) return;
-    const k = U.g.filter(v => v.blk === g.blk).indexOf(g);
-    for (let t = 0; t < 24; t++) {
-      const sec = d.querySelector('section.eseg[data-i="' + g.blk + '"]');
-      if (sec) {
-        d.querySelectorAll('.dafsel').forEach(x => x.classList.remove('dafsel')); d.querySelectorAll('.dafseg').forEach(x => x.classList.remove('dafseg'));
-        const he = sec.querySelectorAll('.etb-tx .he')[k];
-        if (he) { he.classList.add('dafsel'); let en = he.nextElementSibling; while (en && !en.classList.contains('en')) en = en.nextElementSibling; if (en) en.classList.add('dafsel'); }
-        else sec.classList.add('dafseg');
-        if (!fromTr) (he || sec).scrollIntoView({ block: 'center', behavior: 'smooth' });
-        return;
-      }
-      await new Promise(r => setTimeout(r, 250));
-    }
   }
   function setView(v) {
     VIEW = v; store.set('akiva:daf:view', v);
@@ -570,6 +590,7 @@
   if (store.get('akiva:daf:nsmall', '0') === '1') document.body.classList.add('nsmall');
   $('ntog').onclick = () => { const on = document.body.classList.toggle('nsmall'); store.set('akiva:daf:nsmall', on ? '1' : '0'); };
   document.querySelectorAll('.seg3 button').forEach(b => b.onclick = () => setView(b.dataset.view));
+  paneBtns(); document.querySelectorAll('#pane button').forEach(b => b.onclick = () => { PANE = b.dataset.p; store.set('akiva:daf:pane', PANE); paneBtns(); const u = U[cur.col] && U[cur.col][cur.i]; if (u) trSync(u); else trAmud(amud); });
   setView(VIEW);
   $('menu').onclick = () => { const h = document.querySelector('header'); h.classList.toggle('open'); $('menu').setAttribute('aria-expanded', h.classList.contains('open')); };
   const FONTS = [['frank', 'Frank Ruhl', '"Frank Ruhl Libre","Noto Serif Hebrew",serif', 'Frank+Ruhl+Libre:wght@400;500;700'], ['david', 'David', '"David Libre","David","Noto Serif Hebrew",serif', 'David+Libre:wght@400;500;700'], ['noto', 'Noto Serif Hebrew', '"Noto Serif Hebrew","Frank Ruhl Libre",serif', 'Noto+Serif+Hebrew:wght@400;500;700'], ['rashi', 'Rashi script', '"Noto Rashi Hebrew","Frank Ruhl Libre",serif', 'Noto+Rashi+Hebrew:wght@400;500;700'], ['heebo', 'Heebo (sans)', '"Heebo","Noto Sans Hebrew",sans-serif', 'Heebo:wght@400;500;700'], ['rubik', 'Rubik (sans)', '"Rubik","Noto Sans Hebrew",sans-serif', 'Rubik:wght@400;500;700']];
