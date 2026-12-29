@@ -59,6 +59,36 @@
     });
   }
 
+  const GEMT = n => { const o = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], t = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], h = ['', 'ק', 'ר', 'ש', 'ת'];
+    let s = ''; if (n >= 400) { s += 'ת'; n -= 400; } if (n >= 100) { s += h[Math.floor(n / 100)]; n %= 100; }
+    if (n === 15) return s + 'טו'; if (n === 16) return s + 'טז'; return s + t[Math.floor(n / 10)] + o[n % 10]; };
+  const RMB = { 'Marriage': 'אישות', 'Divorce': 'גירושין', 'Forbidden Intercourse': 'איסורי ביאה', 'Sales': 'מכירה', 'Slaves': 'עבדים', 'Rebels': 'ממרים', 'Kings and Wars': 'מלכים', 'Sabbath': 'שבת', 'Trespass': 'מעילה', 'Sacrifices Rendered Unfit': 'פסולי המוקדשין', 'Offerings for Unintentional Transgressions': 'שגגות', 'Substitution': 'תמורה', 'Firstlings': 'בכורות', 'Heave Offerings': 'תרומות', 'Second Tithes and Fourth Year\'s Fruit': 'מעשר שני ונטע רבעי', 'Tithes': 'מעשרות', 'Diverse Species': 'כלאים', 'Gifts to the Poor': 'מתנות עניים', 'First Fruits and other Gifts to Priests Outside the Sanctuary': 'ביכורים', 'Foreign Worship and Customs of the Nations': 'עבודה זרה', 'Repentance': 'תשובה', 'Torah Study': 'תלמוד תורה', 'Human Dispositions': 'דעות', 'Mourning': 'אבל', 'Sanhedrin and the Penalties within their Jurisdiction': 'סנהדרין', 'Testimony': 'עדות', 'Plaintiff and Defendant': 'טוען ונטען', 'Agents and Partners': 'שלוחין ושותפין', 'Creditor and Debtor': 'מלוה ולוה', 'Inheritances': 'נחלות', 'Gifts': 'זכיה ומתנה', 'Ownerless Property and Gifts': 'זכיה ומתנה', 'Neighbors': 'שכנים', 'Theft': 'גניבה', 'Robbery and Lost Property': 'גזילה ואבידה', 'Damages to Property': 'נזקי ממון', 'Murderer and the Preservation of Life': 'רוצח ושמירת נפש', 'Oaths': 'שבועות', 'Vows': 'נדרים', 'Nazariteship': 'נזירות', 'Appraisals and Devoted Property': 'ערכין וחרמין', 'Leavened and Unleavened Bread': 'חמץ ומצה', 'Forbidden Foods': 'מאכלות אסורות', 'Ritual Slaughter': 'שחיטה', 'Virgin Maiden': 'נערה בתולה', 'Levirate Marriage and Release': 'יבום וחליצה', 'Woman Suspected of Infidelity': 'סוטה', 'Fringes': 'ציצית', 'Tefillin, Mezuzah and the Torah Scroll': 'תפילין ומזוזה וספר תורה', 'Prayer and the Priestly Blessing': 'תפלה וברכת כהנים', 'Circumcision': 'מילה', 'Entrance into the Sanctuary': 'ביאת המקדש', 'Vessels of the Sanctuary and Those Who Serve Therein': 'כלי המקדש', 'Sale': 'מכירה', 'Hiring': 'שכירות', 'Borrowing and Deposit': 'שאלה ופקדון', 'Lulav': 'שופר וסוכה ולולב', 'Shofar, Sukkah and Lulav': 'שופר וסוכה ולולב' };
+  const SEC = { 'Orach Chayim': 'או״ח', 'Yoreh De\'ah': 'יו״ד', 'Even HaEzer': 'אה״ע', 'Choshen Mishpat': 'חו״מ' };
+  function heRef(k, r) {
+    let m;
+    if ((m = r.match(/^Mishneh Torah, (.+?) (\d+):(\d+)/))) return 'רמב״ם ' + (RMB[m[1]] ? 'הל׳ ' + RMB[m[1]] : m[1]) + ' פ״' + GEMT(+m[2]) + ' ה״' + GEMT(+m[3]);
+    if ((m = r.match(/^Shulchan Arukh, (.+?) (\d+)(?::(\d+))?/))) return 'שו״ע ' + (SEC[m[1]] || m[1]) + ' סי׳ ' + GEMT(+m[2]) + (m[3] ? ' סע׳ ' + GEMT(+m[3]) : '');
+    if ((m = r.match(/^Tur, (.+?) (\d+)/))) return 'טור ' + (SEC[m[1]] || m[1]) + ' סי׳ ' + GEMT(+m[2]);
+    if ((m = r.match(/^Sefer Mitzvot Gadol, (Positive|Negative) Commandments (\d+)/))) return 'סמ״ג ' + (m[1] === 'Positive' ? 'עשין ' : 'לאוין ') + GEMT(+m[2]);
+    return null;
+  }
+  const sUrl = r => 'https://www.sefaria.org/' + encodeURIComponent(r.replace(/ /g, '_')).replace(/%3A/g, '.').replace(/%2C/g, ',') + '?lang=bi';
+  function margins(mg, a) {
+    const inner = a.endsWith('a') ? $('mgR') : $('mgL'), outer = a.endsWith('a') ? $('mgL') : $('mgR');
+    inner.innerHTML = ''; outer.innerHTML = '';
+    if (!mg) return;
+    const mark = (list, cls, fmt) => list.forEach((e, k) => { const u = U.g[e.p]; if (!u) return; const s = mk('span', 'mk ' + cls, fmt(k)); s.dataset.k = cls + k; u.el.insertBefore(s, u.el.firstChild); });
+    mark(mg.em, 'em', k => GEMT(k + 1)); mark(mg.ms, 'ms', k => '(' + GEMT(k + 1) + ')');
+    const sec = (host, title, html) => { const d = mk('div', 'sec', '<h4>' + title + '</h4>' + html); host.appendChild(d); return d; };
+    const ent = (e, k, cls, body) => '<div class="e" data-p="' + e.p + '" data-k="' + cls + k + '">' + body + '</div>';
+    const link = (r, he) => '<a href="' + sUrl(r) + '" target="_blank" rel="noopener" title="' + r + '">' + (he || r) + '</a>';
+    sec(outer, 'עין משפט<br>נר מצוה', mg.em.length ? mg.em.map((e, k) => ent(e, k, 'em', '<span class="m">' + GEMT(k + 1) + '</span>' + e.r.map(([kk, r]) => link(r, heRef(kk, r))).join(' · '))).join('') : '<div class="na">—</div>');
+    sec(inner, 'מסורת הש״ס', mg.ms.length ? mg.ms.map((e, k) => ent(e, k, 'ms', '<span class="m">(' + GEMT(k + 1) + ')</span>' + e.r.map(([kk, r, he]) => link(r, he)).join(' · '))).join('') : '<div class="na">—</div>');
+    sec(inner, 'הגהות הב״ח', '<div class="na">not yet available digitally</div>');
+    sec(inner, 'גליון הש״ס', mg.gh.length ? mg.gh.map(t => '<div class="e">' + t + '</div>').join('') : '<div class="na">—</div>');
+    if (mg.rid.length) sec(inner, 'תוספות רי״ד', mg.rid.map((e, k) => ent(e, k, 'rid', '<div class="rid">' + e.t.join(' ') + '</div>')).join(''));
+    for (const h of [inner, outer]) h.querySelectorAll('.e[data-p]').forEach(x => x.addEventListener('click', ev => { if (ev.target.closest('a')) return; $('pop').dataset.min = ''; select('g', +x.dataset.p); }));
+  }
   function layout() {
     const daf = $('daf'), g = colEl.g; if (!g) return;
     if (matchMedia('(max-width:900px)').matches) { daf.style.minHeight = ''; return; }
@@ -76,7 +106,7 @@
     if (!AMUDIM.includes(a)) a = '2a';
     amud = a; store.set(KEY, a); if (location.hash.slice(1) !== a) history.replaceState(null, '', '#' + a);
     $('amud').value = a;
-    const [etb, ra, to] = await Promise.all([gz(`data/etb/${P}/${a}.json.gz`), gz(`data/tos/rashi-${P}/${a}.json.gz`), gz(`data/tos/tos-${P}/${a}.json.gz`)]);
+    const [etb, ra, to, mg] = await Promise.all([gz(`data/etb/${P}/${a}.json.gz`), gz(`data/tos/rashi-${P}/${a}.json.gz`), gz(`data/tos/tos-${P}/${a}.json.gz`), gz(`data/daf/${P}/${a}.json.gz`)]);
     if (amud !== a) return;
     U = { g: [], r: [], t: [] }; rev = {};
     const n = parseInt(a, 10), pk = n < 41 ? 'הָאִשָּׁה נִקְנֵית' : (n < 58 || a === '58a') ? 'הָאִישׁ מְקַדֵּשׁ' : n < 69 ? 'הָאוֹמֵר' : 'עֲשָׂרָה יוּחֲסִין';
@@ -94,6 +124,7 @@
     });
     const g = mk('div', 'gem'); g.dataset.c = 'g'; g.tabIndex = 0; colEl.g = g; daf.appendChild(g);
     buildGem(etb, g); U.g._etb = etb;
+    margins(mg, a);
     layout();
     // links Gemara phrase → dibbur (and back)
     U.g.forEach(u => u.refs.forEach(([k, am, idx]) => { if (am !== a) return; const c = k === 0 ? 'r' : 't'; (rev[c + idx] ||= []).push(u.i); }));
@@ -140,10 +171,11 @@
     pop.style.width = w + 'px';
     let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, Math.min(page.width - w - 12, x));
     pop.style.left = x + 'px';
-    const below = r.bottom - page.top + 12;
-    pop.style.top = below + 'px'; pop.classList.remove('up');
-    const ph = pop.offsetHeight;
-    if (r.bottom + ph + 20 > innerHeight && r.top - ph - 20 > 60) { pop.style.top = (r.top - page.top - ph - 12) + 'px'; pop.classList.add('up'); }
+    const floor = Math.min(innerHeight, $('dock').getBoundingClientRect().top) - 14, roomB = floor - r.bottom - 14, roomA = r.top - 60 - 14;
+    const up = roomB < 260 && roomA > roomB;
+    $('popb').style.maxHeight = Math.max(140, Math.min(innerHeight * .56, (up ? roomA : roomB) - 60)) + 'px';
+    pop.classList.toggle('up', up);
+    pop.style.top = (up ? r.top - page.top - pop.offsetHeight - 12 : r.bottom - page.top + 12) + 'px';
     pop.style.setProperty('--ax', (r.left + r.width / 2 - page.left - x) + 'px');
   }
   function show(u, preview) {
@@ -168,6 +200,8 @@
     const u = U[c][i]; u.el.classList.add('sel');
     for (const l of linked(u)) (l.i != null ? [U.g[l.i]] : blkPhrases(l.c, l.b)).forEach(v => v.el.classList.add('lk'));
     if (c !== 'g') blkPhrases(c, u.blk).forEach(v => v !== u && v.el.classList.add('lk'));
+    document.querySelectorAll('.mg .e.on').forEach(e => e.classList.remove('on'));
+    if (c === 'g') document.querySelectorAll('.mg .e[data-p="' + i + '"]').forEach(e => e.classList.add('on'));
     show(u);
     if (o.scroll !== false) { const r = u.el.getBoundingClientRect(), dock = document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top; if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } }
     return true;
@@ -195,7 +229,8 @@
   const phOf = t => t.closest && t.closest('.ph');
   document.addEventListener('mouseover', e => { const p = phOf(e.target); if (p) show(U[p.dataset.c][+p.dataset.i], true); });
   document.addEventListener('mouseout', e => { const p = phOf(e.target); if (p && !phOf(e.relatedTarget || document.body)) show(U[cur.col][cur.i], true); });
-  document.addEventListener('click', e => { const p = phOf(e.target); if (p) { $('pop').dataset.min = ''; select(p.dataset.c, +p.dataset.i, { scroll: false }); } });
+  document.addEventListener('click', e => { const mkr = e.target.closest && e.target.closest('.mk'); if (mkr) { const t = document.querySelector('.mg .e[data-k="' + mkr.dataset.k + '"]'); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    const p = phOf(e.target); if (p) { $('pop').dataset.min = ''; select(p.dataset.c, +p.dataset.i, { scroll: false }); } });
   document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('.half,.gem'); if (c && c.dataset.c !== cur.col) toCol(c.dataset.c); });
   let wx = 0, wt = 0, lock = 0;
   window.addEventListener('wheel', e => {

@@ -68,8 +68,6 @@ body.inter .gloss{display:inline;direction:ltr;unicode-bidi:isolate;font-family:
 #help>div{background:var(--surface);color:var(--ink);border-radius:12px;padding:18px 24px;max-width:560px;font-size:14px;line-height:1.7}
 kbd{font-family:var(--sans);background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px}
 main .page{position:relative}
-body.bub #dock{display:none}
-body.bub main{padding-bottom:40vh}
 body.bub{--sel:#fff176;--lk:#fff9c4}
 [data-theme=dark] body.bub,[data-theme=dark].bub{--sel:#6b6420;--lk:#3f3c1c}
 #pop{position:absolute;z-index:7;background:var(--surface);border:2px solid var(--gold);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.2);padding:8px 18px 14px;direction:ltr}
@@ -88,6 +86,23 @@ body.bub{--sel:#fff176;--lk:#fff9c4}
 #popb .cm{margin-top:10px;border-top:6px solid var(--line);padding-top:6px}
 #popb .bc{direction:rtl;font-family:var(--rashi);font-size:15px;line-height:1.7;margin:4px 0;cursor:pointer}
 #popb .bc .bl{display:block;font-family:var(--he);font-size:12px;color:var(--gold)}
+main{max-width:1760px}#dock{max-width:1760px}
+.body{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:18px;direction:rtl;align-items:start}
+.mg{font-family:var(--he);font-size:11.5px;line-height:1.55;color:var(--ink);text-align:right}
+.mg h4{margin:0 0 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.2}
+.mg .sec{margin-bottom:16px}
+.mg .sec+.sec::before{content:"⸺ ❦ ⸺";display:block;text-align:center;color:var(--muted);font-size:11px;margin:-4px 0 8px}
+.mg .e{margin:0 0 5px;cursor:pointer;border-radius:4px;padding:1px 2px}
+.mg .e:hover{background:var(--hov)}
+.mg .e.on{background:var(--lk)}
+.mg .e .m{font-weight:700;color:var(--green);margin-inline-end:3px}
+.mg .e a{color:var(--link);text-decoration:none}
+.mg .e a:hover{text-decoration:underline}
+.mg .na{color:var(--muted);font-size:10.5px;text-align:center}
+.mg .rid{font-family:var(--rashi);font-size:11px;text-align:justify}
+.mk{font-family:var(--he);font-size:.5em;vertical-align:super;font-weight:700;margin-inline-end:1px;cursor:pointer}
+.mk.em{color:var(--green)}.mk.ms{color:var(--gold)}
+@media (max-width:1250px){.body{grid-template-columns:1fr}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;order:2}}
 @media (max-width:900px){.daf{flex-direction:column;gap:14px}.gem{position:static!important;width:auto!important;order:-1}.half .sa,.half .sb{display:none}.page{padding:12px}}
 </style>
 </head>
@@ -108,7 +123,7 @@ body.bub{--sel:#fff176;--lk:#fff9c4}
 </header>
 <main><div class="page">
   <div class="top"><span class="dl" id="dl"></span><span class="ti" id="ti"></span><span class="en" id="en"></span></div>
-  <div class="daf" id="daf"></div>
+  <div class="body"><aside class="mg" id="mgR"></aside><div class="daf" id="daf"></div><aside class="mg" id="mgL"></aside></div>
   <div id="pop" hidden><div class="pt"><button id="pbig" title="Larger">⤢</button><button id="pmin" title="Close (Esc)">—</button></div><div id="popb"></div></div>
 </div></main>
 <div id="dock">
@@ -132,6 +147,6 @@ body.bub{--sel:#fff176;--lk:#fff9c4}
   <kbd>B</kbd> bubble / bar · <kbd>N</kbd> Gemara nikkud · <kbd>E</kbd> English inline · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="daf.js?v=4"></script>
+<script src="daf.js?v=6"></script>
 </body>
 </html>
