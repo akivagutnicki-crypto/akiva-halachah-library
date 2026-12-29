@@ -294,6 +294,14 @@ body.reflow .cmc{columns:1}
 .body{overflow-x:clip}
 body.reflow #main{width:auto!important;zoom:1!important}
 body.split.only-sa .cmc,body.split.only-mb .sat{display:none!important}
+.btw{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-bottom:2px solid var(--ink);margin:0 0 12px;padding-bottom:10px;font-size:calc(var(--cfs)*.92)}
+.btw:empty{display:none}.btc{min-width:0}.btc.t{border-right:1px solid var(--line);padding-right:20px}
+.bti .skn{color:var(--gold)}.btsrc{grid-column:1/-1;font-family:var(--sans);font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.mkr.bt{color:var(--gold)}.mkr.st{color:#8a5a9e}
+body.nobt .btw{display:none}
+body.split.only-sa .btw{display:none!important}
+@media (max-width:900px){.btw{grid-template-columns:1fr}.btc.t{border-right:0;padding-right:0;border-top:1px solid var(--line);padding-top:8px}}
+body.narrowpg .btw{grid-template-columns:1fr}
 .zt{clear:both;border-top:2px solid var(--ink);margin-top:14px;padding-top:6px;font-size:calc(var(--cfs)*.86)}
 .zt .zl{font-weight:700;color:var(--green);margin-inline-end:2px}
 .mkr{font-family:var(--sans);font-size:.58em;font-weight:700;vertical-align:super;cursor:pointer;margin:0 1px}
@@ -331,6 +339,7 @@ body.split.only-mb .cm{font-size:calc(var(--fs)*.8)}
   <button id="nik" aria-pressed="false" title="Shulchan Aruch without nikkud (N)">שו״ע: no nikkud</button>
   <button id="cnik" aria-pressed="false" title="Mishnah Berurah, Biur Halachah, Sha'ar HaTziyun with nikkud (K)">מ״ב: nikkud</button>
   <button id="reflow" aria-pressed="false" title="Reflow the text to the screen width instead of the page layout (W)">Reflow</button>
+  <button id="btb" aria-pressed="false" title="Hide the Ba'er Heitev and Sha'arei Teshuvah">באה״ט/שע״ת: hide</button>
   <button id="font" aria-pressed="true" title="Rashi script for the Mishnah Berurah (F)">כתב רש״י</button>
   <select id="hefont" aria-label="Hebrew font" title="Hebrew font"></select>
   <button id="smaller" title="Smaller (−)">A−</button><button id="bigger" title="Larger (+)">A+</button>
@@ -359,11 +368,11 @@ body.split.only-mb .cm{font-size:calc(var(--fs)*.8)}
   <b>Keyboard</b><br>
   <kbd>←</kbd> next phrase · <kbd>→</kbd> previous phrase<br>
   <kbd>↓</kbd> next se'if katan / Biur Halachah / Sha'ar HaTziyun · <kbd>↑</kbd> previous<br>
-  <kbd>Tab</kbd> or <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> switch: Shulchan Aruch · Mishnah Berurah · Biur Halachah · Sha'ar HaTziyun (it follows the marker on the phrase)<br>
+  <kbd>Tab</kbd> or <kbd>1</kbd>–<kbd>6</kbd> switch: Shulchan Aruch · Mishnah Berurah · Biur Halachah · Sha'ar HaTziyun · Ba'er Heitev · Sha'arei Teshuvah (it follows the marker on the phrase)<br>
   <kbd>[</kbd> <kbd>]</kbd> or <kbd>PgUp</kbd> <kbd>PgDn</kbd> previous / next se'if<br>
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> commentary in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Shulchan Aruch nikkud · <kbd>K</kbd> Mishnah Berurah nikkud · <kbd>F</kbd> Rashi script · <kbd>E</kbd> English inline · <kbd>D</kbd> page · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="mb.js?v=7"></script>
+<script src="mb.js?v=8"></script>
 </body>
 </html>
