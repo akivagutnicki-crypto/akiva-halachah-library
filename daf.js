@@ -43,7 +43,7 @@
     let k = null;
     etb.d.forEach((s, b) => {
       if (s.k !== k && (s.k === 'MISHNAH' || s.k === 'GEMARA')) { host.appendChild(mk('span', 'lbl', s.k === 'MISHNAH' ? 'מַתְנִי׳' : 'גְּמָ׳')); k = s.k; }
-      (s.ph || []).forEach(p => phrase('g', host, { he: p[0], en: p[1], refs: p[2] || [], blk: b, ctx: s.t, kind: s.k }));
+      (s.ph || []).forEach((p, pi, arr) => phrase('g', host, { he: p[0], en: p[1], refs: p[2] || [], blk: b, ctx: s.t, kind: s.k, first: pi === 0, last: pi === arr.length - 1 }));
     });
   }
   function buildCom(col, data, host) {
@@ -243,7 +243,7 @@
     const boxKind = t => /Background/i.test(t) ? 'bg' : /Shakla/i.test(t) ? 'sv' : 'el';
     const box = x => x && SHOW[boxKind(x[0])] ? '<div class="bx ' + boxKind(x[0]) + '"><div class="bt">' + x[0] + '</div>' + x[1] + '</div>' : '';
     const bl = S ? (S.b || []) : [], cut = bl.indexOf(0);
-    let before = S ? (cut < 0 ? bl : bl.slice(0, cut)).map(box).join('') : '', after = S && cut >= 0 ? bl.slice(cut + 1).map(box).join('') : '';
+    let before = S && u.first ? (cut < 0 ? bl : bl.slice(0, cut)).map(box).join('') : '', after = S && u.last && cut >= 0 ? bl.slice(cut + 1).map(box).join('') : '';
     if (u.col !== 'g') {
       const cbox = (t, x, cls) => '<div class="bx ' + cls + '">' + (t ? '<div class="bt">' + t + '</div>' : '') + x + '</div>';
       before = (SHOW.sm && u.sum && u.dh ? u.sum.map(([t, x]) => cbox(t, x, 'bg')).join('') : '') + (SHOW.ks && u.sec && u.sec[1] ? cbox(u.sec[0], u.sec[1], 'sv') : '');
