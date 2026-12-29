@@ -1,10 +1,15 @@
-/* Tzuras HaDaf test page — Kiddushin, phrase by phrase.
-   Gemara from the Elucidated Talmud (data/etb/kiddushin), Rashi and Tosafos from the bilingual editions (data/tos/rashi-kiddushin, tos-kiddushin).
+/* Tzuras HaDaf — phrase by phrase, for the masechtos set up below (daf.html?m=<masechta>#<amud>).
+   Gemara from the Elucidated Talmud (data/etb/<m>), Rashi and Tosafos from the bilingual editions (data/tos/rashi-<m>, tos-<m>), margins from data/daf/<m>.
    Every phrase is its own unit: hover/click/keys select one phrase and show its English, context and notes. */
 (() => {
-  const P = 'kiddushin';
+  const MAS = { kiddushin: { n: 'Kiddushin', he: 'קִדּוּשִׁין', t: 'Kiddushin', last: 82 }, temurah: { n: 'Temurah', he: 'תְּמוּרָה', t: 'Temurah', last: 34, lastA: true } };
+  const qm = new URLSearchParams(location.search).get('m');
+  const P = MAS[qm] ? qm : (MAS[(() => { try { return localStorage.getItem('akiva:daf:m'); } catch { return ''; } })()] ? localStorage.getItem('akiva:daf:m') : 'kiddushin');
+  const M = MAS[P];
+  try { localStorage.setItem('akiva:daf:m', P); } catch {}
+  if (qm !== P) history.replaceState(null, '', '?m=' + P + location.hash);
   const AMUDIM = [];
-  for (let d = 2; d <= 82; d++) AMUDIM.push(d + 'a', d + 'b');
+  for (let d = 2; d <= M.last; d++) { AMUDIM.push(d + 'a'); if (!(M.lastA && d === M.last)) AMUDIM.push(d + 'b'); }
   const COLS = ['g', 'r', 't'];
   const NAME = { g: 'Gemara', r: 'Rashi', t: 'Tosafos' };
   const HE = { g: 'גְּמָרָא', r: 'רַשִׁ״י', t: 'תּוֹסָפוֹת' };
@@ -68,6 +73,12 @@
     if (n === 15) return s + 'טו'; if (n === 16) return s + 'טז'; return s + t[Math.floor(n / 10)] + o[n % 10]; };
   const RMB = { 'Marriage': 'אישות', 'Divorce': 'גירושין', 'Forbidden Intercourse': 'איסורי ביאה', 'Sales': 'מכירה', 'Slaves': 'עבדים', 'Rebels': 'ממרים', 'Kings and Wars': 'מלכים', 'Sabbath': 'שבת', 'Trespass': 'מעילה', 'Sacrifices Rendered Unfit': 'פסולי המוקדשין', 'Offerings for Unintentional Transgressions': 'שגגות', 'Substitution': 'תמורה', 'Firstlings': 'בכורות', 'Heave Offerings': 'תרומות', 'Second Tithes and Fourth Year\'s Fruit': 'מעשר שני ונטע רבעי', 'Tithes': 'מעשרות', 'Diverse Species': 'כלאים', 'Gifts to the Poor': 'מתנות עניים', 'First Fruits and other Gifts to Priests Outside the Sanctuary': 'ביכורים', 'Foreign Worship and Customs of the Nations': 'עבודה זרה', 'Repentance': 'תשובה', 'Torah Study': 'תלמוד תורה', 'Human Dispositions': 'דעות', 'Mourning': 'אבל', 'Sanhedrin and the Penalties within their Jurisdiction': 'סנהדרין', 'Testimony': 'עדות', 'Plaintiff and Defendant': 'טוען ונטען', 'Agents and Partners': 'שלוחין ושותפין', 'Creditor and Debtor': 'מלוה ולוה', 'Inheritances': 'נחלות', 'Gifts': 'זכיה ומתנה', 'Ownerless Property and Gifts': 'זכיה ומתנה', 'Neighbors': 'שכנים', 'Theft': 'גניבה', 'Robbery and Lost Property': 'גזילה ואבידה', 'Damages to Property': 'נזקי ממון', 'Murderer and the Preservation of Life': 'רוצח ושמירת נפש', 'Oaths': 'שבועות', 'Vows': 'נדרים', 'Nazariteship': 'נזירות', 'Appraisals and Devoted Property': 'ערכין וחרמין', 'Leavened and Unleavened Bread': 'חמץ ומצה', 'Forbidden Foods': 'מאכלות אסורות', 'Ritual Slaughter': 'שחיטה', 'Virgin Maiden': 'נערה בתולה', 'Levirate Marriage and Release': 'יבום וחליצה', 'Woman Suspected of Infidelity': 'סוטה', 'Fringes': 'ציצית', 'Tefillin, Mezuzah and the Torah Scroll': 'תפילין ומזוזה וספר תורה', 'Prayer and the Priestly Blessing': 'תפלה וברכת כהנים', 'Circumcision': 'מילה', 'Entrance into the Sanctuary': 'ביאת המקדש', 'Vessels of the Sanctuary and Those Who Serve Therein': 'כלי המקדש', 'Sale': 'מכירה', 'Hiring': 'שכירות', 'Borrowing and Deposit': 'שאלה ופקדון', 'Lulav': 'שופר וסוכה ולולב', 'Shofar, Sukkah and Lulav': 'שופר וסוכה ולולב' };
   const SEC = { 'Orach Chayim': 'או״ח', 'Yoreh De\'ah': 'יו״ד', 'Even HaEzer': 'אה״ע', 'Choshen Mishpat': 'חו״מ' };
+  function heApp(r) {
+    const m = r.match(/^#\/read\/(\w+)\/(\w+)\/(\d+)(?:\/([a-z])(\d+))?/); if (!m) return r;
+    const W = { sa: 'שו״ע', ah: 'ערוה״ש', mb: 'מ״ב', harav: 'שו״ע הרב', kh: 'כף החיים', heatid: 'ערוה״ש העתיד' }, SC = { oc: 'או״ח', yd: 'יו״ד', eh: 'אה״ע', cm: 'חו״מ', kodashim: 'קדשים', zeraim: 'זרעים', taharot: 'טהרות', shonot: 'שונות' };
+    const u = { s: 'סע׳', k: 'ס״ק', o: 'אות' }[m[4]] || '';
+    return (W[m[2]] || m[2]) + ' ' + (SC[m[1]] || '') + ' סי׳ ' + GEMT(+m[3]) + (m[5] ? ' ' + u + ' ' + GEMT(+m[5]) : '');
+  }
   function heRef(k, r) {
     let m;
     if ((m = r.match(/^Mishneh Torah, (.+?) (\d+):(\d+)/))) return 'רמב״ם ' + (RMB[m[1]] ? 'הל׳ ' + RMB[m[1]] : m[1]) + ' פ״' + GEMT(+m[2]) + ' ה״' + GEMT(+m[3]);
@@ -77,7 +88,7 @@
     return null;
   }
   const sUrl = r => 'https://www.sefaria.org/' + encodeURIComponent(r.replace(/ /g, '_')).replace(/%3A/g, '.').replace(/%2C/g, ',') + '?lang=bi';
-  function margins(mg, a) {
+  function margins(mg, a, etb) {
     const inner = a.endsWith('a') ? $('mgR') : $('mgL'), outer = a.endsWith('a') ? $('mgL') : $('mgR');
     inner.innerHTML = ''; outer.innerHTML = '';
     if (!mg) return;
@@ -85,8 +96,11 @@
     mark(mg.em, 'em', k => GEMT(k + 1)); mark(mg.ms, 'ms', k => '(' + GEMT(k + 1) + ')');
     const sec = (host, title, html) => { const d = mk('div', 'sec', '<h4>' + title + '</h4>' + html); host.appendChild(d); return d; };
     const ent = (e, k, cls, body) => '<div class="e" data-p="' + e.p + '" data-k="' + cls + k + '">' + body + '</div>';
-    const link = (r, he) => '<a href="' + sUrl(r) + '" data-ref="' + r.replace(/"/g, '&quot;') + '"' + (he ? ' data-lbl="' + he + '"' : '') + ' title="' + r.replace(/"/g, '&quot;') + '">' + (he || r) + '</a>';
-    sec(outer, 'עין משפט<br>נר מצוה', mg.em.length ? mg.em.map((e, k) => ent(e, k, 'em', '<span class="m">' + GEMT(k + 1) + '</span>' + e.r.map(([kk, r]) => link(r, heRef(kk, r))).join(' · '))).join('') : '<div class="na">—</div>');
+    const link = (r, he) => r.startsWith('#/read/') ? '<a href="./' + r + '" data-ref="' + r + '" data-lbl="' + (he || heApp(r)) + '">' + (he || heApp(r)) + '</a>' : '<a href="' + sUrl(r) + '" data-ref="' + r.replace(/"/g, '&quot;') + '"' + (he ? ' data-lbl="' + he + '"' : '') + ' title="' + r.replace(/"/g, '&quot;') + '">' + (he || r) + '</a>';
+    const hl = etb && etb.hl && etb.hl[1] || [];
+    const hlLink = ([lab, to]) => typeof to !== 'string' ? '' : to.startsWith('r:') ? link(to.slice(2).split('|')[0], lab) : to.startsWith('#/read/') ? '<a href="./' + to + '" data-ref="' + to + '" data-lbl="' + lab.replace(/"/g, '&quot;') + '">' + lab + '</a>' : '';
+    if (!mg.em.length && hl.length) sec(outer, 'עין משפט<br>נר מצוה', hl.map((x, k) => '<div class="e"><span class="m">' + GEMT(k + 1) + '</span><b>' + x[0] + '</b><br>' + (x[3] || []).map(hlLink).filter(Boolean).join(' · ') + '</div>').join(''));
+    else sec(outer, 'עין משפט<br>נר מצוה', mg.em.length ? mg.em.map((e, k) => ent(e, k, 'em', '<span class="m">' + GEMT(k + 1) + '</span>' + e.r.map(([kk, r]) => link(r, heRef(kk, r))).join(' · '))).join('') : '<div class="na">—</div>');
     sec(inner, 'מסורת הש״ס', mg.ms.length ? mg.ms.map((e, k) => ent(e, k, 'ms', '<span class="m">(' + GEMT(k + 1) + ')</span>' + e.r.map(([kk, r, he]) => link(r, he)).join(' · '))).join('') : '<div class="na">—</div>');
     sec(inner, 'הגהות הב״ח', '<div class="na">not yet available digitally</div>');
     sec(inner, 'גליון הש״ס', mg.gh.length ? mg.gh.map(t => '<div class="e">' + t + '</div>').join('') : '<div class="na">—</div>');
@@ -94,7 +108,7 @@
     for (const h of [inner, outer]) h.querySelectorAll('.e[data-p]').forEach(x => x.addEventListener('click', ev => { if (ev.target.closest('a')) return; $('pop').dataset.min = ''; select('g', +x.dataset.p); }));
   }
   /* ---------- sources: Shulchan Aruch digest, Rambam, Gemara, Tanach, Mishnah open in their own pop-ups ---------- */
-  let TOC = [], PACKS = {}, HEM = {}, lastM = null; const P_T = 'Kiddushin';
+  let TOC = [], PACKS = {}, HEM = {}, lastM = null; const P_T = M.t;
   let PEREK = [];
   const ready = Promise.all([gz('data/toc.json'), gz('data/packs.json'), gz('data/etb/index.json')]).then(([t, p, ei]) => { const bk = ei && ei.books.find(x => x.p === P); PEREK = bk ? bk.amudim.filter(x => x[2]).map(x => [x[0], x[2][1]]) : []; TOC = t || []; PACKS = p || {}; for (const b of TOC) if (b.k === 'bavli') HEM[b.he] = b.t; Object.assign(HEM, { 'ב"ק': 'Bava Kamma', 'ב"מ': 'Bava Metzia', 'ב"ב': 'Bava Batra', 'ע"ז': 'Avodah Zarah', 'ר"ה': 'Rosh Hashanah', 'מו"ק': 'Moed Katan', 'בבא קמא': 'Bava Kamma', 'נדה': 'Niddah', 'נידה': 'Niddah', 'גטין': 'Gittin', 'כתובות': 'Ketubot', 'קדושין': 'Kiddushin', 'עירובין': 'Eruvin', 'ערובין': 'Eruvin', 'בכורות': 'Bekhorot', 'מנחות': 'Menachot', 'חולין': 'Chullin', 'זבחים': 'Zevachim' }); });
   const TN = { 'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy', 'יהושע': 'Joshua', 'שופטים': 'Judges', 'שמואל א': 'I Samuel', 'שמואל ב': 'II Samuel', 'מלכים א': 'I Kings', 'מלכים ב': 'II Kings', 'ישעיה': 'Isaiah', 'ישעיהו': 'Isaiah', 'ירמיה': 'Jeremiah', 'ירמיהו': 'Jeremiah', 'יחזקאל': 'Ezekiel', 'הושע': 'Hosea', 'יואל': 'Joel', 'עמוס': 'Amos', 'עובדיה': 'Obadiah', 'יונה': 'Jonah', 'מיכה': 'Micah', 'נחום': 'Nahum', 'חבקוק': 'Habakkuk', 'צפניה': 'Zephaniah', 'חגי': 'Haggai', 'זכריה': 'Zechariah', 'מלאכי': 'Malachi', 'תהלים': 'Psalms', 'תהילים': 'Psalms', 'משלי': 'Proverbs', 'איוב': 'Job', 'שיר השירים': 'Song of Songs', 'רות': 'Ruth', 'איכה': 'Lamentations', 'קהלת': 'Ecclesiastes', 'אסתר': 'Esther', 'דניאל': 'Daniel', 'עזרא': 'Ezra', 'נחמיה': 'Nehemiah', 'דברי הימים א': 'I Chronicles', 'דברי הימים ב': 'II Chronicles' };
@@ -125,6 +139,7 @@
   const SECS = { 'Orach Chayim': 'oc', "Yoreh De'ah": 'yd', 'Even HaEzer': 'eh', 'Choshen Mishpat': 'cm' };
   function resolve(r) {
     let m;
+    if ((m = r.match(/^#\/read\/(\w+)\/(\w+)\/(\d+)(?:\/([a-z])(\d+))?/))) return { k: 'app', sec: m[1], w: m[2], si: +m[3], an: m[4] ? m[4] + m[5] : '' };
     if ((m = r.match(/^Shulchan Arukh, (.+?) (\d+)(?::(\d+))?/)) && SECS[m[1]]) return { k: 'sa', sec: SECS[m[1]], si: +m[2], se: m[3] ? +m[3] : 0 };
     if ((m = r.match(/^(Jerusalem Talmud .+?) (\d+):(\d+)(?::(\d+)(?:-(\d+))?)?/)) && PACKS[m[1]]) return { k: 'txt', p: PACKS[m[1]].p, ch: m[2] + '-' + m[3], a: +(m[4] || 0), b: +(m[5] || m[4] || 0), t: m[1] };
     if ((m = r.match(/^(.+?) (\d+[ab])(?::(\d+)(?:-(\d+))?)?/)) && PACKS[m[1]] && PACKS[m[1]].t === 'daf') return { k: 'txt', p: PACKS[m[1]].p, ch: m[2], a: +(m[3] || 0), b: +(m[4] || m[3] || 0), t: m[1], daf: 1 };
@@ -177,7 +192,17 @@
     const t = { ref, kind: '', title: label || ref, short: label || ref, acts: '', html: '<p class="muted">Loading…</p>' };
     TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
     const inter = (he, en) => '<span class="he">' + he + '</span>' + (en ? '<span class="sep"> — </span><span class="en">' + fmtEn(en) + '</span>' : '');
-    if (R.k === 'sa') {
+    if (R.k === 'app') {
+      const WN = { sa: 'Shulchan Aruch digest', ah: 'Aruch HaShulchan', mb: 'Mishnah Berurah', harav: 'Shulchan Aruch HaRav', kh: 'Kaf HaChaim', heatid: 'Aruch HaShulchan HeAtid' };
+      t.kind = (WN[R.w] || R.w) + ' · Akiva Publishing edition'; t.title = label || ref; t.short = t.title;
+      t.acts = '<a class="pill dark" href="./' + ref + '">Open in the library ›</a>';
+      const pg = await gz('data/pages/' + R.w + '-' + R.sec + '-' + R.si + '.json.gz');
+      if (!pg) t.html = '<p>This siman is not in the library yet.</p>';
+      else { const bl = pg.blocks; let i0 = 0, i1 = Math.min(bl.length, 14);
+        if (R.an) { const j = bl.findIndex(b => b.includes('data-a="' + R.an + '"')); if (j >= 0) { i0 = j; const n = bl.findIndex((b, k) => k > j && /data-a="[a-z]\d+"/.test(b) && /^<p class="h[12]"/.test(b)); i1 = n > 0 ? n : Math.min(bl.length, j + 14); } }
+        const part = bl.slice(i0, i1).join(''); const ns = [...new Set([...part.matchAll(/data-n="(\d+)"/g)].map(m => m[1]))];
+        t.html = '<div class="sad">' + part + '</div>' + (ns.length ? '<div class="nh">NOTES</div>' + ns.map(n => pg.notes && pg.notes[n] ? '<div class="fnx" data-n="' + n + '"><b>' + n + '.</b> ' + pg.notes[n] + '</div>' : '').join('') : ''); }
+    } else if (R.k === 'sa') {
       t.kind = 'Shulchan Aruch · comprehensive digest'; t.title = label || heRef('Halachah', ref) || ref; t.short = t.title;
       t.acts = '<a class="pill dark" href="./#/read/' + R.sec + '/sa/' + R.si + '">Open in the library ›</a>' + sef;
       const pg = await gz('data/pages/sa-' + R.sec + '-' + R.si + '.json.gz');
@@ -230,7 +255,7 @@
   function paneBtns() { document.querySelectorAll('#pane button').forEach(b => b.classList.toggle('on', b.dataset.p === PANE)); }
   function trHook() {
     const f = trf(); trWin = f.contentWindow; const d = f.contentDocument; if (!d || d.__dafHooked) return; d.__dafHooked = 1;
-    const st = d.createElement('style'); st.textContent = '.dafsel{background:#fff176!important;border-radius:4px;box-shadow:0 0 0 2px #e2c044}.dafseg{outline:2px solid #e2c044;outline-offset:6px;border-radius:12px}';
+    const st = d.createElement('style'); st.textContent = '.dafsel{background:#fff176!important;border-radius:4px;box-shadow:0 0 0 2px #e2c044}.dafseg{outline:2px solid #e2c044;outline-offset:6px;border-radius:12px}.etb-daf{display:none!important}';
     d.head.appendChild(st);
     const app = d.getElementById('app'); if (app) app.classList.add('nav-off');
     trWin.addEventListener('hashchange', () => { const m = trWin.location.hash.match(/^#\/(?:elucidated|rashi|tosafos)\/(?:rashi-|tos-)?([\w-]+)\/(\d+[ab])/); if (m && m[1] === P && m[2] !== amud) load(m[2]); });
@@ -317,7 +342,7 @@
     if (amud !== a) return;
     U = { g: [], r: [], t: [] }; rev = {};
     const n = parseInt(a, 10), idxA = AMUDIM.indexOf(a), cur_pk = PEREK.filter(x => AMUDIM.indexOf(x[0]) <= idxA).pop(), pk = cur_pk ? cur_pk[1].split('—').pop().trim() : '';
-    $('ti').textContent = pk + '   ' + (cur_pk ? cur_pk[1].split('—')[0].trim() : '') + '   קִדּוּשִׁין';
+    $('ti').textContent = pk + '   ' + (cur_pk ? cur_pk[1].split('—')[0].trim() : '') + '   ' + M.he;
     $('dl').textContent = dafHe(a).split(' ')[1].replace(/[׳״]/g, '') + (a.endsWith('a') ? '.' : ':');
     $('en').innerHTML = a.toUpperCase() + ' <a class="elu" href="./#/elucidated/' + P + '/' + a + '" target="_blank" title="Full Elucidated Talmud page">Elucidated ↗</a>';
     const daf = $('daf'); daf.innerHTML = '';
@@ -334,7 +359,7 @@
     $('nlist').innerHTML = etb ? etb.d.map((x, b) => x.fn && etb.notes && etb.notes[x.fn] ? '<div class="nn" data-b="' + b + '"><b>' + x.fn + '.</b> ' + etb.notes[x.fn] + '</div>' : '').join('') || '<p class="muted">No notes on this amud.</p>' : '';
     $('nlist').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('nlist').querySelectorAll('.nn').forEach(n => n.onclick = e => { if (e.target.closest('a')) return; const v = U.g.find(w => w.blk === +n.dataset.b); if (v) { $('pop').dataset.min = ''; select('g', v.i); } });
-    margins(mg, a);
+    margins(mg, a, etb);
     layout();
     // links Gemara phrase → dibbur (and back)
     U.g.forEach(u => { const S = etb && etb.d[u.blk]; if (u.last && S && S.fn && etb.notes && etb.notes[S.fn]) u.el.appendChild(mk('sup', 'fnm', S.fn)); });
@@ -561,7 +586,7 @@
 
   // controls
   const sel = $('amud');
-  AMUDIM.forEach(a => sel.appendChild(new Option('Kiddushin ' + a + ' · ' + dafHe(a), a)));
+  AMUDIM.forEach(a => sel.appendChild(new Option(M.n + ' ' + a + ' · ' + dafHe(a), a)));
   sel.onchange = () => { load(sel.value); sel.blur(); };
   $('pp').onclick = () => move(-1); $('np').onclick = () => move(1);
   $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
@@ -574,6 +599,8 @@
   tog('nik', 'nonik', 'akiva:daf:nonik', true);
   tog('cnik', 'cnik', 'akiva:daf:cnik', true);
   $('cnik').addEventListener('click', () => { const keep = { col: cur.col, i: cur.i }; load(amud, keep).then(() => select(keep.col, keep.i, { scroll: false })); });
+  $('mas').value = P; $('mas').onchange = () => { location.href = 'daf.html?m=' + $('mas').value + '#2a'; };
+  $('back').href = './#/elucidated/' + P; $('ttl').textContent = 'Tzuras HaDaf · ' + M.n; document.title = 'Tzuras HaDaf — ' + M.n + ' | Shas & Halachah Library';
   trf().addEventListener('load', trHook);
   /* draggable dividers: daf | translation, and translation / notes */
   const root = document.documentElement;

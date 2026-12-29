@@ -115,6 +115,24 @@ for a in amudim:
             em.append({'l': int(li), 'p': lm.get(int(li), 0), 'r': [[r[0], r[1]] for r in e]})
         if m:
             ms.append({'l': int(li), 'p': lm.get(int(li), 0), 'r': [[r[0], r[1], he_ref(r[0], r[1])] for r in m]})
+    if not em and etb:
+        # no Ein Mishpat in the source pack: make one from the edition's own halachah links, segment by segment
+        pi = 0
+        for seg in etb['d']:
+            refs = []
+            for kind, ls in seg.get('m', []):
+                if kind not in ('Halachah', 'In the Halachah Library'):
+                    continue
+                for lab, to in ls:
+                    if isinstance(to, str) and to.startswith('r:'):
+                        r = to[2:].split('|')[0]
+                        refs.append(['Rambam' if r.startswith('Mishneh Torah') else 'Halachah', r])
+                    elif isinstance(to, str) and to.startswith('#/read/'):
+                        refs.append(['Library', to])
+            seen = set(); refs = [x for x in refs if not (x[1] in seen or seen.add(x[1]))]
+            if refs and seg.get('ph'):
+                em.append({'l': 0, 'p': pi, 'r': refs, 'src': 'edition'})
+            pi += len(seg.get('ph') or [])
     for li in sorted(X.get('c', {}), key=int):
         for c in X['c'][li]:
             if c[0] == 'Tosafos Rid':
