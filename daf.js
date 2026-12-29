@@ -31,7 +31,7 @@
   function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function phrase(col, host, u) {
     const e = mk('span', 'ph' + (u.dh ? ' dh' : ''));
-    e.appendChild(mk('span', 'h', col === 'g' ? u.he : noNik(u.he)));
+    e.appendChild(mk('span', 'h', col === 'g' ? u.he : cites(noNik(u.he))));
     if (col === 'g') e.firstChild.dataset.v = u.he;
     e.appendChild(mk('span', 'gloss', u.en || ''));
     u.el = e; u.col = col; u.i = U[col].length; e.dataset.c = col; e.dataset.i = u.i;
@@ -50,6 +50,7 @@
     if (!data || !data.d || !data.d.length) { host.appendChild(mk('div', 'empty', 'No ' + NAME[col] + ' on this amud.')); return; }
     notes[col] = data.notes || {};
     data.d.forEach((x, b) => {
+      lastM = null;
       const blk = mk('span', 'dhblk');
       const about = x.s.filter(s => !s[2] || !s[2].length).map(s => (s[0] ? '<b>' + s[0] + ':</b> ' : '') + s[1]).join('<br>');
       phrase(col, blk, { he: x.h, en: x.e, dh: true, blk: b, ctx: 'dibbur hamaschil', about, fns: [] });
@@ -81,7 +82,7 @@
     mark(mg.em, 'em', k => GEMT(k + 1)); mark(mg.ms, 'ms', k => '(' + GEMT(k + 1) + ')');
     const sec = (host, title, html) => { const d = mk('div', 'sec', '<h4>' + title + '</h4>' + html); host.appendChild(d); return d; };
     const ent = (e, k, cls, body) => '<div class="e" data-p="' + e.p + '" data-k="' + cls + k + '">' + body + '</div>';
-    const link = (r, he) => '<a href="' + sUrl(r) + '" target="_blank" rel="noopener" title="' + r + '">' + (he || r) + '</a>';
+    const link = (r, he) => '<a href="' + sUrl(r) + '" data-ref="' + r.replace(/"/g, '&quot;') + '"' + (he ? ' data-lbl="' + he + '"' : '') + ' title="' + r.replace(/"/g, '&quot;') + '">' + (he || r) + '</a>';
     sec(outer, 'עין משפט<br>נר מצוה', mg.em.length ? mg.em.map((e, k) => ent(e, k, 'em', '<span class="m">' + GEMT(k + 1) + '</span>' + e.r.map(([kk, r]) => link(r, heRef(kk, r))).join(' · '))).join('') : '<div class="na">—</div>');
     sec(inner, 'מסורת הש״ס', mg.ms.length ? mg.ms.map((e, k) => ent(e, k, 'ms', '<span class="m">(' + GEMT(k + 1) + ')</span>' + e.r.map(([kk, r, he]) => link(r, he)).join(' · '))).join('') : '<div class="na">—</div>');
     sec(inner, 'הגהות הב״ח', '<div class="na">not yet available digitally</div>');
@@ -89,9 +90,89 @@
     if (mg.rid.length) sec(inner, 'תוספות רי״ד', mg.rid.map((e, k) => ent(e, k, 'rid', '<div class="rid">' + e.t.join(' ') + '</div>')).join(''));
     for (const h of [inner, outer]) h.querySelectorAll('.e[data-p]').forEach(x => x.addEventListener('click', ev => { if (ev.target.closest('a')) return; $('pop').dataset.min = ''; select('g', +x.dataset.p); }));
   }
+  /* ---------- sources: Shulchan Aruch digest, Rambam, Gemara, Tanach, Mishnah open in their own pop-ups ---------- */
+  let TOC = [], PACKS = {}, HEM = {}, lastM = null; const P_T = 'Kiddushin';
+  const ready = Promise.all([gz('data/toc.json'), gz('data/packs.json')]).then(([t, p]) => { TOC = t || []; PACKS = p || {}; for (const b of TOC) if (b.k === 'bavli') HEM[b.he] = b.t; Object.assign(HEM, { 'ב"ק': 'Bava Kamma', 'ב"מ': 'Bava Metzia', 'ב"ב': 'Bava Batra', 'ע"ז': 'Avodah Zarah', 'ר"ה': 'Rosh Hashanah', 'מו"ק': 'Moed Katan', 'בבא קמא': 'Bava Kamma', 'נדה': 'Niddah', 'נידה': 'Niddah', 'גטין': 'Gittin', 'כתובות': 'Ketubot', 'קדושין': 'Kiddushin', 'עירובין': 'Eruvin', 'ערובין': 'Eruvin', 'בכורות': 'Bekhorot', 'מנחות': 'Menachot', 'חולין': 'Chullin', 'זבחים': 'Zevachim' }); });
+  const TN = { 'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy', 'יהושע': 'Joshua', 'שופטים': 'Judges', 'שמואל א': 'I Samuel', 'שמואל ב': 'II Samuel', 'מלכים א': 'I Kings', 'מלכים ב': 'II Kings', 'ישעיה': 'Isaiah', 'ישעיהו': 'Isaiah', 'ירמיה': 'Jeremiah', 'ירמיהו': 'Jeremiah', 'יחזקאל': 'Ezekiel', 'הושע': 'Hosea', 'יואל': 'Joel', 'עמוס': 'Amos', 'עובדיה': 'Obadiah', 'יונה': 'Jonah', 'מיכה': 'Micah', 'נחום': 'Nahum', 'חבקוק': 'Habakkuk', 'צפניה': 'Zephaniah', 'חגי': 'Haggai', 'זכריה': 'Zechariah', 'מלאכי': 'Malachi', 'תהלים': 'Psalms', 'תהילים': 'Psalms', 'משלי': 'Proverbs', 'איוב': 'Job', 'שיר השירים': 'Song of Songs', 'רות': 'Ruth', 'איכה': 'Lamentations', 'קהלת': 'Ecclesiastes', 'אסתר': 'Esther', 'דניאל': 'Daniel', 'עזרא': 'Ezra', 'נחמיה': 'Nehemiah', 'דברי הימים א': 'I Chronicles', 'דברי הימים ב': 'II Chronicles' };
+  const GV = { 'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, 'ך': 20, 'ל': 30, 'מ': 40, 'ם': 40, 'נ': 50, 'ן': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'ף': 80, 'צ': 90, 'ץ': 90, 'ק': 100, 'ר': 200, 'ש': 300, 'ת': 400 };
+  const gval = t => [...t].reduce((n, c) => n + (GV[c] || 0), 0);
+  const nq = t => t.replace(/[״׳"']/g, '"').replace(/\s+/g, ' ').trim();
+  const TNK = () => Object.keys(TN).sort((x, y) => y.length - x.length);
+  function heCite(c) {
+    c = c.trim().replace(/\s+/g, ' '); let m;
+    for (const bk of TNK()) if (c.startsWith(bk + ' ')) {
+      const r = c.slice(bk.length + 1).trim(), en = TN[bk];
+      if ((m = r.match(/^([א-ת]{1,3})["״׳']?\s*:\s*([א-ת]{1,3})["״׳']?$/))) return en + ' ' + gval(m[1]) + ':' + gval(m[2]);
+      if ((m = r.match(/^פרק ([א-ת]{1,3})["״׳']?(?: פסוק ([א-ת]{1,3})["״׳']?)?$/))) return en + ' ' + gval(m[1]) + (m[2] ? ':' + gval(m[2]) : '');
+      if ((m = r.match(/^([א-ת]{1,3})["״׳']?$/))) return en + ' ' + gval(m[1]);
+      return null;
+    }
+    m = c.match(/(?:^|\s)(?:דף\s+|ד["״׳']\s*)?([א-ת"״׳']{1,5}?)\s*(\.|:|ע["״]א|ע["״]ב)(?=\s|$|[,;])/);
+    if (!m) return null;
+    const d = gval(m[1].replace(/["״׳']/g, '')); if (d < 2 || d > 180) return null;
+    const pre = c.slice(0, m.index).trim(), loc = /^(לקמן|לעיל)/.test(pre);
+    const rest = pre.replace(/^(לקמן|לעיל)\s*/, '').replace(/^(מסכת|במסכת)\s+/, '').trim();
+    let t = !rest ? (loc ? P_T : (lastM || P_T)) : rest === 'שם' ? (lastM || P_T) : (HEM[rest] || HEM[nq(rest)] || null);
+    if (!t) return null;
+    lastM = t;
+    return t + ' ' + d + (m[2] === '.' || /א$/.test(m[2]) ? 'a' : 'b');
+  }
+  const cites = h => h.replace(/\(([^()<>]{2,60})\)/g, (all, c) => { const r = heCite(c); return r ? '(<span class="cite" data-ref="' + r + '" data-lbl="' + c.replace(/"/g, '&quot;') + '">' + c + '</span>)' : all; });
+  const SECS = { 'Orach Chayim': 'oc', "Yoreh De'ah": 'yd', 'Even HaEzer': 'eh', 'Choshen Mishpat': 'cm' };
+  function resolve(r) {
+    let m;
+    if ((m = r.match(/^Shulchan Arukh, (.+?) (\d+)(?::(\d+))?/)) && SECS[m[1]]) return { k: 'sa', sec: SECS[m[1]], si: +m[2], se: m[3] ? +m[3] : 0 };
+    if ((m = r.match(/^(Jerusalem Talmud .+?) (\d+):(\d+)(?::(\d+)(?:-(\d+))?)?/)) && PACKS[m[1]]) return { k: 'txt', p: PACKS[m[1]].p, ch: m[2] + '-' + m[3], a: +(m[4] || 0), b: +(m[5] || m[4] || 0), t: m[1] };
+    if ((m = r.match(/^(.+?) (\d+[ab])(?::(\d+)(?:-(\d+))?)?/)) && PACKS[m[1]] && PACKS[m[1]].t === 'daf') return { k: 'txt', p: PACKS[m[1]].p, ch: m[2], a: +(m[3] || 0), b: +(m[4] || m[3] || 0), t: m[1], daf: 1 };
+    if ((m = r.match(/^(.+?) (\d+)(?::(\d+)(?:-(\d+))?)?$/)) && PACKS[m[1]] && PACKS[m[1]].t === 'chap') return { k: 'txt', p: PACKS[m[1]].p, ch: m[2], a: +(m[3] || 0), b: +(m[4] || m[3] || 0), t: m[1] };
+    return null;
+  }
+  let popZ = 20, popN = 0;
+  async function srcPop(ref, anchor, label) {
+    await ready;
+    const R = resolve(ref);
+    if (!R) { window.open(sUrl(ref), '_blank', 'noopener'); return; }
+    const card = mk('div', 'sp'); card.style.zIndex = ++popZ;
+    card.innerHTML = '<div class="sph"><span class="spt"></span><span class="spa"></span><button class="spx" title="Close">✕</button></div><div class="spb">Loading…</div>';
+    document.querySelector('.page').appendChild(card);
+    const pg = document.querySelector('.page').getBoundingClientRect(), ar = anchor.getBoundingClientRect();
+    const w = Math.min(520, pg.width - 24); card.style.width = w + 'px';
+    card.style.left = Math.max(12, Math.min(pg.width - w - 12, ar.left - pg.left - w / 2 + 40 + (popN % 3) * 24)) + 'px';
+    card.style.top = (ar.bottom - pg.top + 10 + (popN++ % 3) * 24) + 'px';
+    card.querySelector('.spx').onclick = () => card.remove();
+    card.addEventListener('mousedown', () => { card.style.zIndex = ++popZ; });
+    const hd = card.querySelector('.sph'); hd.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; const x0 = e.clientX - card.offsetLeft, y0 = e.clientY - card.offsetTop; hd.setPointerCapture(e.pointerId);
+      const mv = ev => { card.style.left = ev.clientX - x0 + 'px'; card.style.top = ev.clientY - y0 + 'px'; }; hd.addEventListener('pointermove', mv); hd.addEventListener('pointerup', () => hd.removeEventListener('pointermove', mv), { once: true }); });
+    const body = card.querySelector('.spb'), tt = card.querySelector('.spt'), aa = card.querySelector('.spa');
+    const sef = '<a href="' + sUrl(ref) + '" target="_blank" rel="noopener">Sefaria ↗</a>';
+    if (R.k === 'sa') {
+      tt.textContent = (label || heRef('Halachah', ref) || ref) + ' — Shulchan Aruch digest';
+      aa.innerHTML = '<a href="./#/read/' + R.sec + '/sa/' + R.si + '" target="_blank">Open in library ↗</a>';
+      const pgd = await gz('data/pages/sa-' + R.sec + '-' + R.si + '.json.gz');
+      if (!pgd) { body.innerHTML = 'This siman is not in the library yet. ' + sef; return; }
+      const bl = pgd.blocks; let i0 = 0, i1 = bl.length;
+      if (R.se) { i0 = bl.findIndex(b => b.includes('data-a="s' + R.se + '"')); if (i0 < 0) i0 = 0; else { const n = bl.findIndex((b, k) => k > i0 && /^<p class="h[12]"/.test(b)); if (n > 0) i1 = n; } }
+      body.innerHTML = '<div class="sad">' + bl.slice(i0, i1).join('') + '</div>';
+    } else {
+      const pack = await gz('data/texts/' + R.p + '/' + R.ch + '.json.gz');
+      tt.textContent = label || (TOC.find(b => b.p === R.p) || {}).he && (TOC.find(b => b.p === R.p).he + ' ' + R.ch) || ref;
+      if (R.t.startsWith('Mishneh Torah')) { tt.textContent = (label || heRef('Rambam', ref) || ref); aa.innerHTML = '<a href="./#/t/' + R.p + '/' + R.ch + '" target="_blank">Open in library ↗</a>'; }
+      else if (R.daf) aa.innerHTML = (R.p === P ? '<a href="#' + R.ch + '">Open daf</a> · ' : '') + '<a href="./#/t/' + R.p + '/' + R.ch + '" target="_blank">Open in library ↗</a>';
+      else aa.innerHTML = sef;
+      if (!pack) { body.innerHTML = 'Not in the library yet. ' + sef; return; }
+      const segs = pack.s.map((x, k) => [k + 1, x]).filter(([k]) => !R.a || (k >= R.a && k <= R.b));
+      body.innerHTML = segs.map(([k, x]) => '<div class="sg"><div class="he">' + x[0] + '</div>' + (x[1] ? '<div class="en">' + x[1] + '</div>' : '') + '</div>').join('') || 'Not found. ' + sef;
+    }
+    body.querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; });
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('[data-ref]'); if (!a) return;
+    e.preventDefault(); e.stopPropagation(); srcPop(a.dataset.ref, a, a.dataset.lbl || '');
+  }, true);
+
   function layout() {
     const daf = $('daf'), g = colEl.g; if (!g) return;
-    if (matchMedia('(max-width:900px)').matches) { daf.style.minHeight = ''; return; }
+    if (matchMedia('(max-width:900px)').matches || document.body.classList.contains('ipage')) { daf.style.minHeight = ''; return; }
     const W = daf.clientWidth, gw = Math.round(W * 0.47), lh = parseFloat(getComputedStyle(daf.querySelector('.half')).lineHeight) || 28;
     const top = Math.round(lh * 4 + 24);
     g.style.width = gw + 'px'; g.style.left = Math.round((W - gw) / 2) + 'px'; g.style.top = top + 'px';
@@ -107,12 +188,13 @@
     amud = a; store.set(KEY, a); if (location.hash.slice(1) !== a) history.replaceState(null, '', '#' + a);
     $('amud').value = a;
     const [etb, ra, to, mg] = await Promise.all([gz(`data/etb/${P}/${a}.json.gz`), gz(`data/tos/rashi-${P}/${a}.json.gz`), gz(`data/tos/tos-${P}/${a}.json.gz`), gz(`data/daf/${P}/${a}.json.gz`)]);
+    await ready;
     if (amud !== a) return;
     U = { g: [], r: [], t: [] }; rev = {};
     const n = parseInt(a, 10), pk = n < 41 ? 'הָאִשָּׁה נִקְנֵית' : (n < 58 || a === '58a') ? 'הָאִישׁ מְקַדֵּשׁ' : n < 69 ? 'הָאוֹמֵר' : 'עֲשָׂרָה יוּחֲסִין';
     $('ti').textContent = pk + '   פֶּרֶק ' + ['', 'רִאשׁוֹן', 'שֵׁנִי', 'שְׁלִישִׁי', 'רְבִיעִי'][n < 41 ? 1 : (n < 58 || a === '58a') ? 2 : n < 69 ? 3 : 4] + '   קִדּוּשִׁין';
     $('dl').textContent = dafHe(a).split(' ')[1].replace(/[׳״]/g, '') + (a.endsWith('a') ? '.' : ':');
-    $('en').textContent = a.toUpperCase();
+    $('en').innerHTML = a.toUpperCase() + ' <a class="elu" href="./#/elucidated/' + P + '/' + a + '" target="_blank" title="Full Elucidated Talmud page">Elucidated ↗</a>';
     const daf = $('daf'); daf.innerHTML = '';
     const order = a.endsWith('a') ? ['r', 't'] : ['t', 'r']; // Rashi toward the binding (right on amud a, left on amud b)
     order.forEach((c, k) => {
@@ -144,13 +226,9 @@
   const dhText = (c, b) => blkPhrases(c, b).map(v => v.dh ? '<b>' + v.he + '</b> –' : (v === U[cur.col][cur.i] ? '<span class="cur">' + v.he + '</span>' : v.he)).join(' ');
   function card(u) {
     const cc = $('cc'); cc.innerHTML = '';
-    const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [{ c: u.col, b: u.blk }];
-    for (const { c, b } of items) {
-      const it = mk('div', 'it', '<b>' + (c === 'r' ? 'רַשִׁ״י' : 'תּוֹסָפוֹת') + '</b> · ' + dhText(c, b));
-      it.onclick = () => { if (u.col !== c) select(c, U[c].find(v => v.blk === b).i); };
-      cc.appendChild(it);
-    }
-    if (u.col !== 'g') { const g = rev[u.col + (u.blk + 1)] || []; if (g.length) { const s = mk('span', 'src', '↩ ' + U.g[g[0]].he); s.onclick = e => { e.stopPropagation(); select('g', g[0]); }; cc.firstChild && cc.firstChild.appendChild(s); } }
+    const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [];
+    for (const { c, b } of items) { const dh = U[c].find(v => v.blk === b && v.dh); const bt = mk('button', 'bc', (c === 'r' ? 'רש״י' : 'תוספות') + ' ד״ה ' + noNik(dh ? dh.he : '') + ' ←'); bt.onclick = () => select(c, dh.i); cc.appendChild(bt); }
+    if (u.col !== 'g') { const g = rev[u.col + (u.blk + 1)] || []; if (g.length) { const bt = mk('button', 'bc', '↩ גמ׳: ' + noNik(U.g[g[0]].he)); bt.onclick = () => select('g', g[0]); cc.appendChild(bt); } }
   }
   function bubble(u) {
     const pop = $('pop');
@@ -158,13 +236,13 @@
     const notesG = u.col === 'g' && U.g._etb ? (() => { const s = U.g._etb.d[u.blk]; const n = s && U.g._etb.notes && U.g._etb.notes[s.fn]; const sv = s && (s.b || []).find(b => b && /Shakla/.test(b[0])); return (sv ? '<p class="ctx">' + sv[1] + '</p>' : '') + (n ? '<div class="nt">' + n + '</div>' : ''); })() : '';
     const nn = (u.fns || []).map(f => notes[u.col][f]).filter(Boolean).map(n => '<div class="nt">' + n + '</div>').join('');
     const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [];
-    const com = items.map(({ c, b }) => '<div class="bc" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + '</span>' + noNik(blkPhrases(c, b).map(v => v.dh ? '<b>' + v.he + '</b>' : v.he).join(' ')) + '</div>').join('');
+    const com = document.body.classList.contains('nocom') ? '' : items.map(({ c, b }) => '<div class="bk" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + ' ←</span>' + blkPhrases(c, b).map(v => v.dh ? '<b>' + noNik(v.he) + '</b> –' : cites(noNik(v.he))).join(' ') + '</div>').join('');
     $('popb').innerHTML = '<div class="bh"><span class="he">' + (u.col === 'g' && !document.body.classList.contains('nonik') ? u.he : noNik(u.he)) + '</span> — ' + fmtEn(u.en) + '</div>'
       + (u.about ? '<p class="ctx">' + u.about + '</p>' : '')
-      + ((notesG || nn) ? '<div class="nh">NOTES</div>' + notesG + nn : '')
-      + (com ? '<div class="cm">' + com + '</div>' : '');
-    $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; });
-    $('popb').querySelectorAll('.bc').forEach(x => x.onclick = () => select(x.dataset.c, U[x.dataset.c].find(v => v.blk === +x.dataset.b).i));
+      + (com ? '<div class="cm2">' + com + '</div>' : '')
+      + ((notesG || nn) ? '<div class="nh">NOTES</div>' + notesG + nn : '');
+    $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
+    $('popb').querySelectorAll('.bk').forEach(x => x.onclick = () => select(x.dataset.c, U[x.dataset.c].find(v => v.blk === +x.dataset.b).i));
     pop.hidden = false;
     const page = document.querySelector('.page').getBoundingClientRect(), r = u.el.getClientRects()[0] || u.el.getBoundingClientRect();
     const w = Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24);
@@ -188,7 +266,7 @@
     if (u.col === 'g') u.refs.filter(r => r[1] !== amud).forEach(([k, am, idx, nm]) => { const bt = mk('button', '', (nm || NAME[k ? 't' : 'r']) + ' ' + am + ' #' + idx); bt.onclick = () => load(am, { col: k ? 't' : 'r' }); pl.appendChild(bt); });
     const nn = (u.fns || []).map(f => notes[u.col][f]).filter(Boolean);
     $('pn').innerHTML = nn.map(n => '<div>' + n + '</div>').join('');
-    $('pn').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; });
+    $('pn').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     if (!preview) card(u);
   }
 
@@ -247,8 +325,9 @@
     if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
     const help = $('help');
     if (help.classList.contains('on')) { if (e.key === 'Escape' || e.key === '?') help.classList.remove('on'); return; }
-    if (e.key === 'Escape') { $('pmin').click(); e.preventDefault(); return; }
+    if (e.key === 'Escape') { const sp = [...document.querySelectorAll('.sp')].sort((x, y) => y.style.zIndex - x.style.zIndex)[0]; if (sp) sp.remove(); else $('pmin').click(); e.preventDefault(); return; }
     const k = e.key; let used = true;
+    if (/^(Arrow|Tab|Home|End|Enter| )/.test(k) || /^[123grtGRT]$/.test(k)) $('pop').dataset.min = '';
     if (k === 'ArrowLeft') move(1);
     else if (k === 'ArrowRight') move(-1);
     else if (k === 'ArrowDown') moveBlk(1);
@@ -265,6 +344,8 @@
     else if (k === 'f' || k === 'F') $('font').click();
     else if (k === 'b' || k === 'B') $('bubb').click();
     else if (k === 'n' || k === 'N') $('nik').click();
+    else if (k === 'c' || k === 'C') $('comb').click();
+    else if (k === 'i' || k === 'I') $('ipg').click();
     else if (k === '+' || k === '=') size(1);
     else if (k === '-' || k === '_') size(-1);
     else if (k === '?') help.classList.add('on');
@@ -286,6 +367,10 @@
   if (store.get('akiva:daf:bubble', null) === null) store.set('akiva:daf:bubble', '1');
   tog('bubb', 'bub', 'akiva:daf:bubble', true);
   tog('nik', 'nonik', 'akiva:daf:nonik', true);
+  tog('comb', 'nocom', 'akiva:daf:popcom', false);
+  tog('ipg', 'ipage', 'akiva:daf:ipage', true);
+  $('ipg').addEventListener('click', () => { layout(); select(cur.col, cur.i); });
+  $('comb').addEventListener('click', () => select(cur.col, cur.i, { scroll: false }));
   $('bubb').addEventListener('click', () => { $('pop').dataset.min = ''; select(cur.col, cur.i, { scroll: false }); });
   $('nik').addEventListener('click', () => { document.querySelectorAll('.gem .ph .h').forEach(h => { h.innerHTML = document.body.classList.contains('nonik') ? noNik(h.dataset.v) : h.dataset.v; }); layout(); });
   $('pmin').onclick = () => { $('pop').dataset.min = '1'; $('pop').hidden = true; };

@@ -45,8 +45,6 @@ body.inter .gloss{display:inline;direction:ltr;unicode-bidi:isolate;font-family:
 .empty{color:var(--muted);font-family:var(--sans);font-size:13px}
 #dock{position:sticky;bottom:0;z-index:6;max-width:1500px;margin:12px auto 0;padding:0 18px 12px;display:grid;gap:10px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 -4px 24px rgba(0,0,0,.07)}
-#cc{direction:rtl;padding:12px 20px;font-family:var(--he);font-size:17px;line-height:1.65;max-height:22vh;overflow:auto}
-#cc:empty{display:none}
 #cc .it{margin-bottom:6px;cursor:pointer}
 #cc .it b{font-weight:700}
 #cc .cur{background:var(--sel);border-radius:6px}
@@ -102,6 +100,36 @@ main{max-width:1760px}#dock{max-width:1760px}
 .mg .rid{font-family:var(--rashi);font-size:11px;text-align:justify}
 .mk{font-family:var(--he);font-size:.5em;vertical-align:super;font-weight:700;margin-inline-end:1px;cursor:pointer}
 .mk.em{color:var(--green)}.mk.ms{color:var(--gold)}
+#popb .cm,#cc{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
+#popb .cm2{margin-top:10px}
+#popb .bk{direction:rtl;font-family:var(--rashi);font-size:15px;line-height:1.7;margin:6px 0;cursor:pointer;border-radius:6px;padding:2px 4px}
+#popb .bk:hover{background:var(--hov)}
+#popb .bk .bl{display:block;font-family:var(--he);font-size:13px;font-weight:700;color:#fff;background:linear-gradient(90deg,transparent,var(--muted));padding:2px 8px;border-radius:4px;margin-bottom:3px}
+.bc{font-family:var(--he);font-size:14px;border:1px solid var(--gold);background:var(--gold-soft);color:var(--ink);border-radius:14px;padding:2px 10px;cursor:pointer}
+#cc{padding:8px 14px}#cc:empty{display:none}
+.cite{color:var(--link);text-decoration:underline dotted;cursor:pointer}
+.sp{position:absolute;background:var(--surface);border:2px solid var(--green);border-radius:12px;box-shadow:0 14px 44px rgba(0,0,0,.25);direction:ltr}
+.sph{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--green);color:#fff;border-radius:9px 9px 0 0;cursor:move;font-size:13px}
+.sph .spt{font-family:var(--he);font-weight:700;margin-inline-end:auto;direction:rtl}
+.sph a{color:#fff;opacity:.9;font-size:12px}
+.spx{background:none;border:0;color:#fff;font-size:15px;cursor:pointer}
+.spb{max-height:46vh;overflow:auto;padding:10px 14px;font-family:var(--serif);font-size:14.5px;line-height:1.5}
+.spb .sg{margin-bottom:10px}
+.spb .he{font-family:var(--he);font-size:18px;direction:rtl;text-align:right;line-height:1.7}
+.spb .en{font-size:14px;color:var(--ink);opacity:.85}
+.spb .sad p{margin:4px 0}.spb .sad .he{font-size:17px}
+.spb .sad .em,.spb .sad .mef{font-size:12px;color:var(--muted)}
+.spb table{font-size:12px;border-collapse:collapse}.spb td,.spb th{border:1px solid var(--line);padding:3px}
+body.ipage .daf{flex-direction:column;gap:22px}
+body.ipage .gem{position:static!important;width:auto!important;order:-1;text-align:right;text-align-last:right;line-height:1.5}
+body.ipage .half .sa,body.ipage .half .sb{display:none}
+body.ipage .half h3{font-size:18px;color:var(--green);border-top:1px solid var(--line);padding-top:10px}
+body.ipage .ph{display:inline-flex;flex-direction:column;vertical-align:top;margin:0 3px 12px;padding:2px 5px;border-radius:8px}
+body.ipage .gloss{display:block;direction:ltr;text-align:center;font-family:var(--serif);font-size:13.5px;line-height:1.3;color:var(--muted);max-width:18em;margin:2px 0 0}
+body.ipage .half .gloss{font-size:12px}
+body.ipage .half{line-height:1.5}
+body.ipage .mk{display:none}
+.top .en .elu{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--link);margin-left:8px;text-decoration:none}
 @media (max-width:1250px){.body{grid-template-columns:1fr}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;order:2}}
 @media (max-width:900px){.daf{flex-direction:column;gap:14px}.gem{position:static!important;width:auto!important;order:-1}.half .sa,.half .sb{display:none}.page{padding:12px}}
 </style>
@@ -113,8 +141,10 @@ main{max-width:1760px}#dock{max-width:1760px}
   <button id="prev" title="Previous amud ( [ )">‹ Prev</button>
   <select id="amud" aria-label="Amud"></select>
   <button id="next" title="Next amud ( ] )">Next ›</button>
+  <button id="ipg" aria-pressed="false" title="Interlinear translation page (I)">Translation page</button>
   <button id="inter" aria-pressed="false" title="English beside every phrase (E)">English inline</button>
   <button id="bubb" aria-pressed="false" title="ArtScroll-style bubble under the phrase (B)">Bubble</button>
+  <button id="comb" aria-pressed="true" title="Rashi and Tosafos text inside the pop-up (C)">Rashi/Tos in pop-up</button>
   <button id="nik" aria-pressed="false" title="Gemara without nikkud (N)">No nikkud</button>
   <button id="font" aria-pressed="true" title="Rashi script for Rashi and Tosafos (F)">כתב רש״י</button>
   <button id="smaller" title="Smaller (−)">A−</button><button id="bigger" title="Larger (+)">A+</button>
@@ -144,9 +174,9 @@ main{max-width:1760px}#dock{max-width:1760px}
   <kbd>Tab</kbd> or <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch column: Gemara · Rashi · Tosafos<br>
   <kbd>R</kbd> / <kbd>T</kbd> jump from the Gemara phrase to its Rashi / Tosafos · <kbd>G</kbd> back to the Gemara<br>
   <kbd>[</kbd> <kbd>]</kbd> or <kbd>PgUp</kbd> <kbd>PgDn</kbd> previous / next amud<br>
-  <kbd>B</kbd> bubble / bar · <kbd>N</kbd> Gemara nikkud · <kbd>E</kbd> English inline · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
+  <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> Rashi/Tosafos in the pop-up · <kbd>N</kbd> Gemara nikkud · <kbd>I</kbd> translation page · <kbd>E</kbd> English inline · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="daf.js?v=6"></script>
+<script src="daf.js?v=10"></script>
 </body>
 </html>
