@@ -555,14 +555,14 @@
     if (n) { u.ns.forEach(k => { const e = $('nlist').querySelector('.nn[data-n="' + k + '"]'); if (e) e.classList.add('on'); }); const L = $('nlist'); L.scrollTo({ top: n.offsetTop - L.offsetTop - 8, behavior: 'smooth' }); }
   }
   function setView(v) {
-    VIEW = v; store.set('akiva:mb:view', v);
+    VIEW = v; store.set('akiva:mb:view', v); setTimeout(fit, 400);
     document.body.classList.toggle('split', v === 'split'); document.body.classList.toggle('tr', v === 'tr');
     document.querySelectorAll('.seg3 button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
     document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px');
     setTimeout(() => { const u = curU(); if (u) { bubble(u); trSync(u); } else if (v !== 'daf' && siman) trGo(trWant()); }, 350);
   }
   function setDside(d) {
-    DSIDE = d; store.set('akiva:mb:dside', d);
+    DSIDE = d; store.set('akiva:mb:dside', d); setTimeout(fit, 30);
     ['sa', 'mb'].forEach(c => document.body.classList.toggle('only-' + c, d === c));
     document.querySelectorAll('#dside button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
     setTimeout(() => { if (d === 'sa' && cur.col !== 's') select('s', last.s || 0); else if (d === 'mb' && W === 'mb' && (cur.col === 's' || cur.col === 'h') && U.m.length) select('m', last.m || 0); else if (d === 'mb' && W !== 'mb' && cur.col === 's' && U.c.length) select('c', last.c || 0); else { const u = curU(); if (u) { u.el.scrollIntoView({ block: 'center' }); bubble(u); } } }, 80);
@@ -741,12 +741,14 @@
   window.addEventListener('resize', () => setTimeout(() => bubble(curU()), 120));
   // A narrow screen (a phone, or a tablet held upright) keeps the page layout: lay it out at a full page width and scale it to fit; pinch to zoom in. Reflow (W) runs the text in one column instead.
   function fit() {
-    const m = $('main'), t = document.querySelector('.top'); if (!m) return;
-    m.style.zoom = ''; m.style.width = ''; if (t) t.style.zoom = '';
+    // The page keeps the printed layout at every size: below a full page width the whole page — margins included — is laid out at full width and scaled to fit (pinch to zoom in). Reflow (W) runs the text in one column instead.
+    const bd = document.querySelector('.mbpage .body'), t = document.querySelector('.mbpage .top'); if (!bd) return;
+    bd.style.zoom = ''; bd.style.width = ''; bd.style.gridTemplateColumns = ''; bd.style.gap = ''; if (t) t.style.zoom = '';
+    const m = $('main'); if (m) { m.style.zoom = ''; m.style.width = ''; }
     document.body.classList.toggle('narrowpg', document.querySelector('.page').clientWidth < 720);
-    if (document.body.classList.contains('reflow')) { balance(); return; }
-    const DW = 900, avail = m.clientWidth;
-    if (avail < DW - 20) { m.style.width = DW + 'px'; m.style.zoom = (avail / DW).toFixed(4); if (t) t.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
+    if (document.body.classList.contains('reflow') || (VIEW === 'split' && DSIDE !== 'all')) { balance(); return; }
+    const DW = 1124, avail = bd.clientWidth;
+    if (avail < DW) { bd.style.width = DW + 'px'; bd.style.gridTemplateColumns = '100px 900px 100px'; bd.style.gap = '12px'; bd.style.zoom = (avail / DW).toFixed(4); if (t) t.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
     balance();
   }
   let fz; new ResizeObserver(() => { clearTimeout(fz); fz = setTimeout(fit, 60); }).observe(document.querySelector('.page'));

@@ -241,13 +241,13 @@ body.split #npane{display:flex}body.split.nsmall #npane{flex-basis:44px}
 body.split #trcol{grid-column:3;grid-row:1}body.split .page{grid-column:1;grid-row:1}body.split #vsplit{grid-column:2;grid-row:1}
 
 body.split .page{overflow:auto;height:100%;padding:12px 14px 30vh}
-body.split .body{grid-template-columns:110px minmax(0,1fr) 110px;gap:10px}
+body.split.reflow .body{grid-template-columns:110px minmax(0,1fr) 110px;gap:10px}
 body.split .mg{font-size:10.5px}
-body.narrowdaf .body,body.narrowpg .body{grid-template-columns:minmax(0,1fr)!important}body.narrowdaf .mg,body.narrowpg .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;order:2}
+body.narrowdaf .body,body.reflow.narrowpg .body{grid-template-columns:minmax(0,1fr)!important}body.narrowdaf .mg,body.reflow.narrowpg .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;order:2}
 body.tr .page{display:none}
 body.split #dock,body.tr #dock{display:none}
 
-@media (max-width:1250px){.body{grid-template-columns:minmax(0,1fr)}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;order:2}}
+@media (max-width:1250px){body.reflow .body{grid-template-columns:minmax(0,1fr)}body.reflow .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;order:2}}
 @media (max-height:500px) and (orientation:landscape){#popb{max-height:34vh!important}body.popopen #ce{display:none}#pe{font-size:15px}#cc{display:none}.top{margin-bottom:4px}}
 @media (max-height:520px) and (min-width:901px){header{padding:4px 10px}header .t{font-size:13px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#menu{display:inline-block}#ctl{display:none;width:100%;flex-wrap:wrap;gap:6px;padding-top:6px}header.open #ctl{display:flex}}
 @media (max-width:900px){
@@ -267,7 +267,7 @@ body.popopen #ce{padding:2px}
 
 .daf{flex-direction:column;gap:14px}.gem{position:static!important;width:auto!important;order:-1}.half .sa,.half .sb{display:none}.page{padding:12px}}
 #dock,#bubb{display:none!important}
-.bhrest{clear:both;columns:2;column-gap:28px;column-rule:1px solid var(--line);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.bhrest .bhi{break-inside:auto}body.reflow .bhrest,body.narrowpg .bhrest{columns:1}   /* no bottom bar: the pop-up shows each phrase */
+.bhrest{clear:both;columns:2;column-gap:28px;column-rule:1px solid var(--line);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.bhrest .bhi{break-inside:auto}body.reflow .bhrest{columns:1}   /* no bottom bar: the pop-up shows each phrase */
 </style>
 <style>
 /* Shulchan Aruch / Mishnah Berurah page — laid out like the printed Mishnah Berurah */
@@ -300,8 +300,7 @@ body.split.only-sa .cmc,body.split.only-mb .sat{display:none!important}
 .mkr.bt{color:var(--gold)}.mkr.st{color:#8a5a9e}
 body.nobt .btw{display:none}
 body.split.only-sa .btw{display:none!important}
-@media (max-width:900px){.btw{grid-template-columns:1fr}.btc.t{border-right:0;padding-right:0;border-top:1px solid var(--line);padding-top:8px}}
-body.narrowpg .btw{grid-template-columns:1fr}
+body.reflow .btw{grid-template-columns:1fr}body.reflow .btc.t{border-right:0;padding-right:0;border-top:1px solid var(--line);padding-top:8px}
 .zt{clear:both;border-top:2px solid var(--ink);margin-top:14px;padding-top:6px;font-size:calc(var(--cfs)*.86)}
 .zt .zl{font-weight:700;color:var(--green);margin-inline-end:2px}
 .mkr{font-family:var(--sans);font-size:.58em;font-weight:700;vertical-align:super;cursor:pointer;margin:0 1px}
@@ -318,7 +317,7 @@ body.reflow .bhc{float:none;width:auto;margin:0 0 12px;padding:0 0 10px;border-r
 body.split.only-sa .mbw,body.split.only-sa .zt,body.split.only-mb .sat,body.split.only-mb .bhc{display:none!important}
 body.split[class*="only-"] .body{grid-template-columns:1fr!important}body.split[class*="only-"] .mg{display:none}
 body.split.only-mb .cm{font-size:calc(var(--fs)*.8)}
-@media (max-width:1250px){.mbpage .body{grid-template-columns:1fr}}
+@media (max-width:1250px){body.reflow .mbpage .body{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -373,6 +372,6 @@ body.split.only-mb .cm{font-size:calc(var(--fs)*.8)}
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> commentary in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Shulchan Aruch nikkud · <kbd>K</kbd> Mishnah Berurah nikkud · <kbd>F</kbd> Rashi script · <kbd>E</kbd> English inline · <kbd>D</kbd> page · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="mb.js?v=8"></script>
+<script src="mb.js?v=10"></script>
 </body>
 </html>
