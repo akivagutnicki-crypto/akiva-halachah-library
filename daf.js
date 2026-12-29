@@ -209,6 +209,7 @@
     margins(mg, a);
     layout();
     // links Gemara phrase → dibbur (and back)
+    U.g.forEach(u => { const S = etb && etb.d[u.blk]; if (u.last && S && S.fn && etb.notes && etb.notes[S.fn]) u.el.appendChild(mk('sup', 'fnm', S.fn)); });
     U.g.forEach(u => u.refs.forEach(([k, am, idx]) => { if (am !== a) return; const c = k === 0 ? 'r' : 't'; (rev[c + idx] ||= []).push(u.i); }));
     last = { g: 0, r: 0, t: 0 };
     const startCol = keep && U[keep.col].length ? keep.col : 'g';
