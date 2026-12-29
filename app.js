@@ -43,6 +43,7 @@ function route() {
   if (p[0] === 'mafteach') return mafteach(p[1], p[2]);
   if (p[0] === 'talmud') return talmudHome(p[1], p[2]);
   if (p[0] === 't') return srcReader(p[1], p[2], p[3]);
+  if (p[0] === 'master-tosfos') return masterTosfosHome();
   if (p[0] === 'tosafos') return tosHome(p[1], p[2], p[3]);
   if (p[0] === 'rashi') return tosHome(p[1], p[2], p[3], 'rashi');
   if (p[0] === 'elucidated') return etbRoute(p[1], p[2], p[3]);
@@ -75,6 +76,18 @@ function masterSeries() {
   if (typeof masterTosfos === 'undefined') return [];
   return Object.entries(masterTosfos).sort(([a], [b]) => Number(b === 'kiddushin') - Number(a === 'kiddushin'));
 }
+function masterTosfosHome() {
+  S.view = 'master-tosfos'; setNav(S.view); sidebar();
+  crumbs([['Library', '#/'], ['Master Tosfos']]);
+  $('#view').innerHTML = `
+    <div class="section-head"><div><div class="kick">Shiurim with Rabbi Kosman</div>
+      <h2>Master Tosfos<span class="he" lang="he" dir="rtl">תוספות</span></h2></div></div>
+    <p class="prose">Choose a masechta to find a daf, or press play to follow along in the text. This browser saves your place in each masechta.</p>
+    <div class="ka-collection">${masterSeries().map(([book, name]) => `
+      <section><h3><a href="${tosHref('tos-' + book)}">${esc(name)} <span>Browse by daf ›</span></a></h3>
+      <kid-audio data-page="series" data-book="${book}"></kid-audio></section>`).join('')}</div>`;
+  window.scrollTo(0, 0);
+}
 function home() {
   S.view = 'home'; setNav('home'); sidebar();
   const audio = masterSeries();
@@ -88,7 +101,7 @@ function home() {
     <h1>The Shas and Halachah Library</h1>
     <div class="he">שַׁ״ס · תּוֹסָפוֹת · שֻׁלְחָן עָרוּךְ · מִשְׁנָה בְּרוּרָה · עָרוּךְ הַשֻּׁלְחָן · שֻׁלְחָן עָרוּךְ הָרַב · כַּף הַחַיִּים</div>
     <p>Follow the halachah from the words of the Gemara and Tosafos to the poskim: every source note linked to the Gemara, Rambam and pesukim, with Ein Mishpat and Be’er HaGolah beside every se’if.</p>
-    ${audio.length ? `<p><strong>▶ Master Tosfos with Rabbi Kosman</strong></p>
+    ${audio.length ? `<p><strong><a href="#/master-tosfos" style="color:inherit">▶ Master Tosfos with Rabbi Kosman</a></strong></p>
     <nav class="ka-series" aria-label="Listen to Master Tosfos">${audio.map(([book, title]) => `<a href="${tosHref('tos-' + book)}">${esc(title)}</a>`).join('')}</nav>` : ''}
     <a class="btn ghost hero-tt" href="#/talmud/bavli">Talmud Bavli, Yerushalmi &amp; Rambam ›</a>
     <a class="btn ghost hero-tt" href="#/elucidated">Elucidated Talmud Bavli ›</a>

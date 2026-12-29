@@ -45,7 +45,13 @@
       const clips = refs.flatMap(r => byRef.get(r) || []);
       if (clips.length) byRef.set(ref, clips);
     }
-    books.set(book, { byRef, queue, catalog: data });
+    const byAmud = new Map();
+    for (const [ref, tracks] of byRef) {
+      const a = ref.split(':')[0];
+      if (!byAmud.has(a)) byAmud.set(a, new Set());
+      for (const t of tracks) byAmud.get(a).add(t);
+    }
+    books.set(book, { byRef, byAmud, queue, catalog: data });
   }
   async function init(book) {
     if (!book || books.has(book)) return;
@@ -56,10 +62,10 @@
     return '<nav class="ka-series" aria-label="Masechtos with shiurim">' +
       Object.entries(masterTosfos).map(([k, title]) => `<a href="${home(k)}"${k === book ? ' aria-current="page"' : ''}>${esc(title)}</a>`).join('') + '</nav>';
   }
-  function trackRow(tracks, note = '') {
+  function trackRow(tracks, note = '', cue = 0) {
     return `<div class="ka-tracks"><span>${tracks[0].extra ? '<bdi dir="rtl" lang="he">' + esc(tracks[0].extra) + '</bdi>' : 'Rabbi Kosman'}</span>${tracks.map((t, j) => {
       const pos = left(t), playing = active === t && media && !media.paused;
-      return `<button class="chip" ${attr(t)} aria-label="${playing ? 'Pause' : 'Play'} ${esc(label(t))}" aria-pressed="${!!playing}"><span aria-hidden="true">${playing ? '❚❚' : '▶'}</span> ${tracks.length > 1 ? 'Part ' + (j + 1) : playing ? 'Pause' : 'Listen'} · ${fmt(Math.round(t.secs - t.offsetTime))}${pos && !playing ? ' · Resume ' + fmt(Math.max(0, Math.round(pos - t.offsetTime))) : ''}</button>`;
+      return `<button class="chip" ${attr(t)} ${cue ? 'data-k-cue="' + cue + '"' : ''} aria-label="${playing ? 'Pause' : 'Play'} ${esc(label(t))}${cue ? ' at ' + fmt(Math.round(cue)) : ''}" aria-pressed="${!!playing}"><span aria-hidden="true">${playing ? '❚❚' : '▶'}</span> ${tracks.length > 1 ? 'Part ' + (j + 1) : playing ? 'Pause' : cue && pos < cue ? 'Listen from ' + fmt(Math.round(cue)) : 'Listen'} · ${fmt(Math.round(t.secs - t.offsetTime))}${pos && pos >= cue && !playing ? ' · Resume ' + fmt(Math.max(0, Math.round(pos - t.offsetTime))) : ''}</button>`;
     }).join('')}${note ? '<small class="ka-alert">' + esc(note) + '</small>' : ''}</div>`;
   }
   function refresh() { document.querySelectorAll('kid-audio').forEach(el => el.paint()); }
@@ -67,34 +73,44 @@
     connectedCallback() { this.paint(); }
     async paint() {
       const {page, kRef: ref, book} = this.dataset;
-      const directory = page === 'directory', all = page === 'home';
-      const nav = directory || all ? seriesNav(book) : '';
+      const directory = page === 'directory', series = page === 'series', all = series || page === 'home';
+      const nav = directory || page === 'home' ? seriesNav(book) : '';
       try { await init(book); } catch {
         this.innerHTML = '<button class="chip" data-k-reload>Reload shiurim</button>';
         return;
       }
       if (!this.isConnected) return;
       if (directory) {
-        this.innerHTML = '<div class="ka-directory"><b>▶ Master Tosfos with Rabbi Kosman</b><small>Choose a masechta to listen by daf and Tosfos.</small></div>' + nav;
+        this.innerHTML = '<div class="ka-directory"><b><a href="#/master-tosfos">▶ Master Tosfos with Rabbi Kosman</a></b><small>Choose a masechta to listen by daf and Tosfos.</small></div>' + nav;
         return;
       }
-      const { queue, byRef, catalog } = books.get(book);
+      const { queue, byRef, byAmud, catalog } = books.get(book);
       if (page) {
         const prev = last(book);
-        const tracks = all ? queue : queue.filter(t => t.a === page);
+        const tracks = all ? queue : [...(byAmud.get(page) || [])].sort((l,r) => l.index-r.index);
+        if (page === 'home') {
+          for (const a of document.querySelectorAll('.tt-daf a[data-amud]')) {
+            const count = byAmud.get(a.dataset.amud)?.size || 0;
+            const info = count ? count + (count === 1 ? ' recording' : ' recordings') : 'Text only';
+            a.classList.toggle('ka-has', !!count);
+            a.title = a.dataset.amud + ' · ' + info;
+            a.setAttribute('aria-label', a.title);
+          }
+        }
         const resume = prev && (all || prev.a === page) ? prev : tracks[0];
         const available = tracks.length ? tracks.length.toLocaleString() + (tracks.length === 1 ? ' recording' : ' recordings') : 'No recording on this amud';
         const next = !tracks.length && queue.find(t => order(t.a) > order(page));
         const extra = all ? [] : tracks.filter(t => t.n <= 0 && t.p === 1);
-        this.innerHTML = `<div class="ka-over"><div><b>Rabbi Kosman · Master Tosfos</b><small>${available}${all ? ' · ' + catalog.groups.length.toLocaleString() + ' shiurim' : ''}</small></div>
+        this.innerHTML = `<div class="ka-over"><div>${series ? '' : '<b>Rabbi Kosman · Master Tosfos</b>'}<small>${available}${all ? ' · ' + catalog.groups.length.toLocaleString() + ' shiurim' : ''}</small></div>
          ${resume ? `<button class="chip ka-start" ${attr(resume)}>${prev === resume ? 'Resume ' + esc(label(resume)) + (left(resume) ? ' at ' + fmt(Math.max(0, Math.round(left(resume) - resume.offsetTime))) : '') : all ? 'Play from ' + resume.a : 'Play this amud'}</button>` : next ? `<a class="chip" href="${loc(next)}">Next audio · ${next.a} ›</a>` : ''}
-         </div>${nav}` +
+         </div>${nav}${page === 'home' ? '<p class="ka-legend">A gold line marks an amud with audio. Open the amud to listen by Tosfos.</p>' : ''}` +
          (extra.length ? '<div class="ka-extra"><b>Additional shiurim on this amud</b>' + extra.map(t => trackRow(byRef.get(t.a + ':' + t.n), t.warning)).join('') + '</div>' : '');
         return;
       }
       const tracks = byRef.get(ref);
       const note = book === 'kiddushin' && ref === '63a:3' ? 'Part of the explanation is missing in the original recording. Playback skips the damaged audio after 1:08.' : tracks?.[0].warning;
-      this.innerHTML = tracks ? trackRow(tracks, note) : '<small class="ka-empty">No separate recording for this Tosfos</small>';
+      const cue = catalog.cues?.[ref] || 0;
+      this.innerHTML = tracks ? trackRow(tracks, catalog.warnings?.[ref] || note, cue) : '<small class="ka-empty">No separate recording for this Tosfos</small>';
     }
   }
   customElements.define('kid-audio', KidAudio);
@@ -202,6 +218,7 @@
     return service + 'stream/' + path + '?' + ticket;
   }
   function follow(t) {
+    if (location.hash === '#/master-tosfos') { go(loc(t)); return; }
     if (!location.hash.startsWith(home(t.book))) return;
     if (t.n > 0 && location.hash.split('/')[3] === t.a) {
       const el = document.querySelector('#text #d' + t.n);
@@ -213,7 +230,7 @@
     }
     go(loc(t));
   }
-  async function play(t, jump) {
+  async function play(t, jump, cue = 0) {
     if (!t) return;
     if (!bar) createBar();
     release(); silenceOtherPlayer();
@@ -232,7 +249,7 @@
       if (attempt !== token) return;
       media.onloadedmetadata = () => {
         if (attempt !== token || media.currentSrc !== stream) return;
-        const pos = Math.max(t.offsetTime, left(t));
+        const pos = Math.max(t.offsetTime, cue, left(t));
         if (pos > 0 && pos < media.duration) { moving = true; media.currentTime = pos; }
         media.playbackRate = Number(speed.value);
         ready = true; sync();
@@ -261,9 +278,12 @@
       if (t && t === active && ready && !media.ended) {
         const overview = b.closest('[data-page]');
         if (overview) follow(t);
-        if (media.paused) media.play().catch(() => {});
+        if (Number(d.kCue) > media.currentTime) {
+          moving = true; media.currentTime = Number(d.kCue);
+          if (media.paused) media.play().catch(retry);
+        } else if (media.paused) media.play().catch(() => {});
         else if (!overview) media.pause();
-      } else play(t, !!b.closest('[data-page]'));
+      } else play(t, !!b.closest('[data-page]'), Number(d.kCue) || 0);
     } else if ('kStep' in d && active) play(books.get(active.book).queue[active.index + Number(d.kStep)], true);
     else if ('kRetry' in d) play(active, false);
     else if ('kClose' in d || (active && b.matches('.shp-listen,[data-shp="toggle"]'))) close();

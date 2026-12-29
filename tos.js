@@ -21,7 +21,7 @@ const SECT = { introduction: 'Opening', question: 'Question', answer: 'Answer', 
   conclusion: 'Conclusion', ruling: 'Ruling', explanation: 'Explanation', objection: 'Objection', alternative: 'Alternative answer', comparison: 'Comparison' };
 SECT.bottom_line_halacha = 'Halachah lema’aseh'; SECT.alternative_answer = 'Alternative answer'; SECT.new_shakla = 'New shakla v’taria';
 const sectName = t => { t = String(t || '').toLowerCase(); if (SECT[t]) return SECT[t]; t = t.replace(/_/g, ' '); return t ? t[0].toUpperCase() + t.slice(1) : ''; };
-const masterTosfos = {"kiddushin": "Kiddushin", "makkot": "Makkos", "gittin": "Gittin", "ketubot": "Kesubos"};
+const masterTosfos = {"kiddushin": "Kiddushin", "makkot": "Makkos", "gittin": "Gittin", "ketubot": "Kesubos", "yevamot": "Yevamos"};
 function audioFor(ed, attrs) {
   const k = ed.slice(4);
   return ed.startsWith('tos-') && Object.hasOwn(masterTosfos, k)
@@ -56,7 +56,7 @@ async function tosHome(ed, amud, n, sect = 'tosafos') {
     $('#view').innerHTML = `<a class="back" href="#/${RT(e)}">← ${SECTN(RT(e))}</a><div class="section-head"><div><div class="kick">${KIK(e)} · bilingual edition</div><h2>${esc(tosName(e))}<span class="he">${esc(tosHe(e))}</span></h2></div></div>
      <p class="prose">${e.dhs.toLocaleString()} dibburim. Each opens with the Hebrew and English, the analysis phrase by phrase with its footnotes, and the meforshim, beside its line in the Gemara.</p>
      ${audioFor(ed, 'data-page="home"')}
-     <div class="tt-grid bavli">${Object.entries(dafs).map(([k, as]) => `<div class="tt-daf"><span class="d">${k}</span><span class="dh">${gem(+k)}</span>${as.map(([a, c]) => `<a href="${tosHref(ed)}/${a}" title="${c} dibburim">${a.slice(-1) === 'a' ? '.' : ':'}</a>`).join('')}</div>`).join('')}</div>`;
+     <div class="tt-grid bavli">${Object.entries(dafs).map(([k, as]) => `<div class="tt-daf"><span class="d">${k}</span><span class="dh">${gem(+k)}</span>${as.map(([a, c]) => `<a href="${tosHref(ed)}/${a}" data-amud="${a}" aria-label="${a}, ${c} dibburim" title="${c} dibburim">${a.slice(-1) === 'a' ? '.' : ':'}</a>`).join('')}</div>`).join('')}</div>`;
     window.scrollTo(0, 0); return; }
   crumbs([['Library', '#/'], [SECTN(sect)]]);
   const order = {}; (await getJSON('data/toc.json')).forEach((b, i) => { if (b.k === 'bavli') order[b.p] = i; });   // Shas order; the Rashbam beside Rashi
