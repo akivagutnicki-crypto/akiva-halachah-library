@@ -182,6 +182,12 @@
        "ref": "Rif Makkot 1a:1",
        "url": "https://www.sefaria.org/Rif_Makkot_1a.1",
        "text": "By preserving this transitional framework, the Rif reinforces that “Makkos” opens squarely within the laws of judicial testimony (“eidus”) before moving to exile and lashes, preserving the thematic coherence of “Seder Nezikin”."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 2a:8",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_2a.8",
+       "text": "The Meiri explains that the Gemara reconstructs the “Tanna”'s implicit transitional thought without inserting missing words into the Mishnah itself. Once “Sanhedrin” concluded with “zomemin” who receive a different death penalty, our Mishnah naturally pivots to “zomemin” who receive “malkos” rather than reciprocal “ka'asher zamam”."
       }
      ]
     },
@@ -602,6 +608,17 @@
        "text": "The Ritva highlights the systematic editorial design of the “Baraisa”: it groups four unanimous exemptions based on the unique nature of each penalty, then appends Rabbi Akiva's fifth exemption regarding self-admission to transition into the nature of “hazamah” payment itself."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Penei Yehoshua",
+       "ref": "Penei Yehoshua on Makkot 2b:3",
+       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Makkot_2b.3",
+       "text": "The Penei Yehoshua scrutinizes whether the “Baraisa”'s exemption list is exhaustive or merely illustrative, and notes how each item exposes a distinct boundary of the “ka'asher zamam” mandate."
+      }
+     ]
     }
    ]
   },
@@ -712,6 +729,12 @@
        "ref": "Rashi on Makkot 2b:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_2b.12.1",
        "text": "Rashi explains why the Gemara asks only for the Sages' derivation: once everyone grants that “kofer” is “kaparah”, Rabbi Yishmael's measure (the owner's own value) is intuitive. The Sages invoke a “gezeirah shavah” linking “yushas” (“Shemos” 21:30) with “yashis” in the miscarriage case (“Shemos” 21:22), which is measured by the injured party's value."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 2b:9",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_2b.9",
+       "text": "The Ritva notes that a “gezeirah shavah” is traditionally received (“mesorah”), enabling the Sages to anchor a seemingly counterintuitive valuation formula directly inside the Mosaic text."
       }
      ]
     },
@@ -741,6 +764,12 @@
        "ref": "Rashi on Makkot 2b:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_2b.13.1",
        "text": "Rashi clarifies that “pidyon nafsho” ('redemption of his soul') unmistakably refers to the payer—the ox owner. The Sages fully affirm this meaning: “kofer” truly functions as a ransom for the owner's soul, while the “gezeirah shavah” of “hashasah” tells us that the monetary price of that ransom is set by the victim's worth."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 2b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_2b.1",
+       "text": "The Meiri shows how the Sages seamlessly harmonize both phrases in the verse without forcing either: “pidyon nafsho” defines the “essence”, and “yushas” defines the “amount”."
       }
      ]
     },
@@ -938,6 +967,17 @@
    "is_aggadata": false,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 3a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_3a.1",
+       "text": "The Meiri explains that the “Baraisa” barring payment from a single impeached witness protects the structural integrity of paired testimony (“kat”). Because one witness alone cannot legally obligate money, impeaching only one partner fails to trigger the Torah's “hazamah” penalty."
+      }
+     ]
+    },
+    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -1064,6 +1104,12 @@
        "ref": "Rashi on Makkot 3a:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_3a.7.1",
        "text": "Rashi confirms the premise of the Gemara's final “hava amina”: a single confessing witness is obviously not believed regarding his partner to obligate him. Yet Rav teaches the genuine novelty that his uncorroborated admission is “not” collapsed entirely—it remains fully binding against himself for his own half of the adjudicated debt."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 3a:5",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_3a.5",
+       "text": "The Meiri shows how this resolves the tension between “eidus” (which requires two witnesses and cannot be split) and “hoda'as ba'al din” (a litigant's own binding admission, which binds the speaker unilaterally for his personal share)."
       }
      ]
     },
@@ -1140,6 +1186,12 @@
        "ref": "Rif Makkot 1a:1",
        "url": "https://www.sefaria.org/Rif_Makkot_1a.1",
        "text": "The Rif preserves the Mishnah's concise phrasing (“tovas hana'ah”), providing the anchor for the “Amoraic” dispute between Rav Chisda, Rav Nassan bar Oshaya, and Rav Pappa immediately below."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 3a:10",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_3a.10",
+       "text": "The Meiri emphasizes the realism of rabbinic tort valuation: factors such as age, health, and life expectancy shape the market price of a contingent “kesubah” right, enabling “beis din” to avoid both over-penalization and unjust acquittal."
       }
      ]
     }
@@ -1164,6 +1216,12 @@
        "ref": "Tosafot on Makkot 3a:10:1",
        "url": "https://www.sefaria.org/Tosafot_on_Makkot_3a.10.1",
        "text": "Tosafos illustrates the husband's economic advantage through two mirrored transactions—selling his contingent inheritance right versus purchasing her contingent “kesubah” claim—clarifying how the market prices “tovas hana'ah”."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 3a:6",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_3a.6",
+       "text": "The Ritva explains the mathematical gap between Rav Chisda and Rav Nassan: because speculative buyers demand a steep discount for the risk of losing their entire principal, the sum of the two “tovas hana'ah” bids is far less than the full “kesubah”, making Rav Nassan's formula considerably harsher on the witnesses."
       }
      ]
     },
@@ -1193,12 +1251,6 @@
        "ref": "Rashi on Makkot 3a:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_3a.11.1",
        "text": "Rashi clarifies that Rav Nassan bar Oshaya takes the reverse approach: “beis din” appraises how much a buyer would pay for the “wife's” contingent right to the “kesubah”, deducts that amount from the full face value, and obligates the “eidim zomemim” to pay the entire remainder—a substantially stricter outcome for the witnesses."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Makkot 3a:6",
-       "url": "https://www.sefaria.org/Ritva_on_Makkot_3a.6",
-       "text": "The Ritva explains the mathematical gap between Rav Chisda and Rav Nassan: because speculative buyers demand a steep discount for the risk of losing their entire principal, the sum of the two “tovas hana'ah” bids is far less than the full “kesubah”, making Rav Nassan's formula considerably harsher on the witnesses."
       }
      ]
     }
@@ -1223,6 +1275,17 @@
        "ref": "Ritva on Makkot 3a:7",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_3a.7",
        "text": "The Ritva analyzes why indirect economic consequences of false testimony fall outside “ka'asher zamam”: the statutory penalty tracks the explicit content of the “eidus”, not ancillary ripples affecting unmentioned property."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Halachot on Makkot 3a:2",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_3a.2",
+       "text": "The Maharsha sharpens the textual wording “aval nichsei melog lo”, showing how Rav Pappa resolves both the practical valuation of the “kesubah” and the conceptual boundary of “hazamah” scope."
       }
      ]
     }
@@ -1271,12 +1334,6 @@
        "ref": "Mishneh Torah, Testimony 21:2",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Testimony_21.2",
        "text": "In “Hilchos Eidus” 21:2, the Rambam codifies the Mishnah's time-value formula: “eidim zomemim” pay only the appraised market difference between holding 1,000 “zuz” for ten years versus holding it for thirty days."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Makkot 3a:8",
-       "url": "https://www.sefaria.org/Ritva_on_Makkot_3a.8",
-       "text": "The Ritva clarifies why monetizing the time value of holding money here raises no issue of “ribbis” (interest): no loan transaction with interest takes place, as “beis din” is solely computing the “ka'asher zamam” penalty for attempting to accelerate a debt."
       },
       {
        "author": "Meiri",
@@ -2555,6 +2612,12 @@
        "ref": "Shita Mekubetzet on Ketubot 32a:7",
        "url": "https://www.sefaria.org/Shita_Mekubetzet_on_Ketubot_32a.7",
        "text": "Shita Mekubetzet on Kesubos 32a maps this exact dialectical pairing onto the parallel sugya concerning dual penalties. The shared element surviving both refutations is simply that both are negative commandments violated without physical action, yet both incur lashes."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 4b:5",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_4b.5",
+       "text": "Meiri notes how this line exposes a deep interconnection between seemingly separate halachic disputes: one's classification of eidim zomemim as kenas or mamon directly determines whether the tzad hashaveh for passive prohibitions succeeds."
       }
      ]
     },
@@ -2590,12 +2653,6 @@
        "ref": "Ritva on Makkot 4b:5",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_4b.5",
        "text": "Ritva clarifies why classifying both motzi shem ra and eidim zomemim as kenas defeats the tzad hashaveh simultaneously: a single shared anomaly suffices to break the derivation. Rabbi Yehudah avoids this objection because he aligns with the Sages who treat eidim zomemim as mamon (ordinary compensation) rather than kenas."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Makkot 4b:5",
-       "url": "https://www.sefaria.org/Meiri_on_Makkot_4b.5",
-       "text": "Meiri notes how this line exposes a deep interconnection between seemingly separate halachic disputes: one's classification of eidim zomemim as kenas or mamon directly determines whether the tzad hashaveh for passive prohibitions succeeds."
       }
      ]
     },
@@ -3057,6 +3114,12 @@
        "ref": "Responsa Chatam Sofer, Choshen Mishpat 141:4",
        "url": "https://www.sefaria.org/Responsa_Chatam_Sofer,_Choshen_Mishpat_141.4",
        "text": "Chatam Sofer builds upon this derivation of 'sarah' in Choshen Mishpat 141 to explore borderline hazamah cases where witnesses are partially removed from the scene or their observational capacity is compromised."
+      },
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 5a:1",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_5a.1",
+       "text": "Rashash notes the complementary nature of Rav Adda's verse ('sheker anah') and the school of Rabbi Yishmael's verse ('sarah'), clarifying why both are preserved side by side in the Gemara."
       }
      ]
     },
@@ -3483,6 +3546,12 @@
        "ref": "Rashi on Makkot 5b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_5b.3.1",
        "text": "Rashi translates 'ishtakur' as contradicting one another during cross-examination (derishah vachakirah). He clarifies that Reish Lakish declares the woman established as a purveyor of perjury (huchzekah zo), barring even her third intact set, whereas Rabbi Elazar objects that her dishonesty does not taint all of Israel as willing perjurers."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 5b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_5b.1",
+       "text": "Meiri draws out the ethical lesson of the scene: attributing a Torah teaching to its author ('omer davar b'shem omro') preserves intellectual honesty and honors one's teacher. Omitting attribution risks appearing to claim another's wisdom as one's own."
       }
      ]
     }
@@ -3525,6 +3594,12 @@
        "ref": "Chiddushei Ramban on Makkot 5b:2",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Makkot_5b.2",
        "text": "Ramban analyzes the conceptual overlap between Rabbi Yehudah's fear of an organized refuting band and Reish Lakish's fear of a litigant systematically recruiting false witnesses."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 5b:4",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_5b.4",
+       "text": "Ritva explains the Gemara's instinct to align Amoraic debates with prior Tannaitic disputes before testing whether each Amora actually holds a more nuanced position compatible with both sides of the Mishnah."
       }
      ]
     }
@@ -6197,12 +6272,6 @@
      "cat": "Rishonim",
      "entries": [
       {
-       "author": "Meiri",
-       "ref": "Meiri on Makkot 7b:19",
-       "url": "https://www.sefaria.org/Meiri_on_Makkot_7b.19",
-       "text": "Commenting on \"Rav's Analysis: Masores Versus Mikra,\" Meiri (Meiri on Makkot 7b:19) develops the conceptual logic of the sugya: Rashi defines yes em l'masores as interpreting strictly according to the written consonants handed to Moshe without adding vowel sounds: ve-nishel means the iron cast off a chip from the splitting tree. Torah scrolls are written with unvocalized consonants. In several famous Talmudic disputes, the bare consonants (masores) allow one grammatical stem while the oral reading tradition (mikra) vocalizes another, producing opposite halachic rulings. Through this analysis, the Rishon clarifies the exact scope of the “Tanna”'s or “Amora”'s ruling and guards against over-extending the principle."
-      },
-      {
        "author": "Rashi",
        "ref": "Rashi on Makkot 7b:19:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_7b.19.1",
@@ -6802,6 +6871,12 @@
        "ref": "Rashi on Makkot 8a:16:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_8a.16.1",
        "text": "In addressing \"Rav Adda bar Ahavah Tests 'Asher' via Meis Mitzvah,\" Rashi (Rashi on Makkot 8a:16:1) anchors the plain meaning of the sugya: Clarifies that the verse mandates kares for entering the Temple while impure, challenging whether meis mitzvah defilement could be exempt. By clarifying the exact terminology and legal mechanism, Rashi distinguishes the halachic consequence here from adjacent cases in the maseches. Burying an unattended corpse (meis mitzvah) overrides even a Kohen's or Nazir's ban on corpse impurity. Yet that person must still purify himself before entering the Beis HaMikdash under penalty of kares."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 8a:10",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_8a.10",
+       "text": "Commenting on \"Rav Adda bar Ahavah Tests 'Asher' via Meis Mitzvah,\" Meiri (Meiri on Makkot 8a:10) develops the conceptual logic of the sugya: Rashi clarifies that the verse imposes kares if such an impure person enters the Temple, asking incredulously whether a person defiled by a meis mitzvah would really be exempt from kares. Burying an unattended corpse (meis mitzvah) overrides even a Kohen's or Nazir's ban on corpse impurity. Yet that person must still purify himself before entering the Beis HaMikdash under penalty of kares. Through this analysis, the Rishon clarifies the exact scope of the “Tanna”'s or “Amora”'s ruling and guards against over-extending the principle."
       }
      ]
     },
@@ -6842,6 +6917,12 @@
        "ref": "Makkot 8a:17 (Sugya Analysis)",
        "url": "https://www.sefaria.org/Makkot.8a.17",
        "text": "Commenting on \"Bridge to 8b: Impurity Verse Exception,\" Rashi / Tosafos (Makkot 8a:17 (Sugya Analysis)) develops the conceptual logic of the sugya: This sentence bridges seamlessly into 8b:1, where the inclusionary wording tamei yihyeh overrides any inference from asher regarding optional impurity. This brief closing line introduces the biblical proof completing at the top of 8b, showing why Temple impurity carries kares even when contracted through a mandatory meis mitzvah. Through this analysis, the Rishon clarifies the exact scope of the “Tanna”'s or “Amora”'s ruling and guards against over-extending the principle."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 8a:14",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_8a.14",
+       "text": "Commenting on \"Bridge to 8b: Impurity Verse Exception,\" Meiri (Meiri on Makkot 8a:14) develops the conceptual logic of the sugya: This sentence bridges seamlessly into 8b:1, where the inclusionary wording tamei yihyeh overrides any inference from asher regarding optional impurity. This brief closing line introduces the biblical proof completing at the top of 8b, showing why Temple impurity carries kares even when contracted through a mandatory meis mitzvah. Through this analysis, the Rishon clarifies the exact scope of the “Tanna”'s or “Amora”'s ruling and guards against over-extending the principle."
       }
      ]
     },
@@ -7070,6 +7151,17 @@
    "gemara_url": "https://www.sefaria.org/Makkot.8b.6",
    "is_aggadata": false,
    "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 8b:12",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_8b.12",
+       "text": "Commenting on \"Ravina's Counter-Objection in the Alternate Version,\" Meiri (Meiri on Makkot 8b:12) develops the conceptual logic of the sugya: This parallel version preserves the identical legal reasoning of 8a:14, relocating only the original trigger question from Devarim's woodcutting to Shemos's plowing and reaping. Just as on 8a:14, Ravina tests Rava's counterfactual rule against Abba Shaul's exemptions for parents, teachers, and court officers. Through this analysis, the Rishon clarifies the exact scope of the “Tanna”'s or “Amora”'s ruling and guards against over-extending the principle."
+      }
+     ]
+    },
     {
      "cat": "Acharonim",
      "entries": [
@@ -7303,6 +7395,12 @@
        "ref": "Ritva on Makkot 8b:8",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_8b.8",
        "text": "Commenting on \"Rabbi Shimon: Strangulation Is Stricter Than Sword,\" Ritva (Ritva on Makkot 8b:8) develops the conceptual logic of the sugya: This completes the first half of Rav Kahana's resolution, tying the Baraisa directly to Rabbi Shimon's minority ranking of the four judicial executions. Under Rabbi Shimon's hierarchy of the four court executions, strangulation exceeds decapitation in severity. Through this analysis, the Rishon clarifies the exact scope of the “Tanna”'s or “Amora”'s ruling and guards against over-extending the principle."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 8b:7",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_8b.7",
+       "text": "Commenting on \"Rabbi Shimon: Strangulation Is Stricter Than Sword,\" Meiri (Meiri on Makkot 8b:7) develops the conceptual logic of the sugya: This completes the first half of Rav Kahana's resolution, tying the Baraisa directly to Rabbi Shimon's minority ranking of the four judicial executions. Under Rabbi Shimon's hierarchy of the four court executions, strangulation exceeds decapitation in severity. Through this analysis, the Rishon clarifies the exact scope of the “Tanna”'s or “Amora”'s ruling and guards against over-extending the principle."
       }
      ]
     },
@@ -7593,6 +7691,17 @@
        "text": "The Ritva elaborates on the intermediate legal status of a “ger toshav”, showing how his acceptance of the seven Noahide laws places him within “arei miklat” protection strictly among peers."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Halachot on Makkot 9a:1",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_9a.1",
+       "text": "The Maharsha sharpens the interplay between the Mishnah's two clauses and explains why the “Amora” Rav Kahana's division resolves the apparent contradiction without emending the “Mishnah”."
+      }
+     ]
     }
    ]
   },
@@ -7655,6 +7764,12 @@
        "ref": "Chiddushei Ramban on Makkot 9a:1",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Makkot_9a.1",
        "text": "The Ramban analyzes why the Baraisa treats “ger toshav” and non-Jew identically regarding liability to execution, sharpening the challenge against the Mishnah's “galus” ruling for a “ger toshav” killing his peer."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 9a:2",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_9a.2",
+       "text": "The Meiri summarizes the legal framework of “ben Noach” homicide liability and how the Baraisa's blanket rule necessitates the Amoraic distinctions introduced immediately afterward."
       }
      ]
     },
@@ -8879,6 +8994,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Agadot on Makkot 10a:13",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Makkot_10a.13",
+       "text": "The Maharsha highlights the transition from mere physical survival to full human dignity (“chiyusa”), setting up the next line's leap to “talmud Torah” as spiritual life itself."
+      }
+     ]
+    },
+    {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
       {
@@ -9209,6 +9335,12 @@
        "ref": "Petach Einayim on Makkot 10a:3",
        "url": "https://www.sefaria.org/Petach_Einayim_on_Makkot_10a.3",
        "text": "The Chida highlights the enduring “berachah” of supporting Torah learners: love of sages brings Torah home into one's own lineage."
+      },
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 10a:2",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_10a.2",
+       "text": "The Rashash scrutinizes the textual remark regarding Rabbah's devotion to Torah scholars, confirming the continuity of the Talmudic tradition celebrating patronage of learning."
       }
      ]
     }
@@ -9245,6 +9377,12 @@
        "ref": "Rashi on Makkot 10a:20:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_10a.20.1",
        "text": "Rashi distinguishes Rav Ashi's “lilmod” (learning with many peers) from Ravina's “lelamed” (teaching), and shows how Yeshayahu 19:13 links becoming foolish (“noalu”) with being deluded into error and sin through isolated study."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 10a:5",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_10a.5",
+       "text": "The Meiri underscores the intellectual necessity of “chavrusa” debate: solitary scholars grow overconfident and dull, whereas collaborative challenge refines truth."
       }
      ]
     },
@@ -9477,6 +9615,17 @@
        "text": "The Maharsha unpacks the comforting “kal v'chomer”: if Hashem goes out of His way to mark clear roads guiding accidental killers to safety, how much more surely does He illuminate the path for the righteous."
       }
      ]
+    },
+    {
+     "cat": "Meforshei Pesukim & Midrashim",
+     "entries": [
+      {
+       "author": "Ben Yehoyada",
+       "ref": "Ben Yehoyada on Makkot 10b:1",
+       "url": "https://www.sefaria.org/Ben_Yehoyada_on_Makkot_10b.1",
+       "text": "The Ben Yehoyada notes the luminous wordplay in “yoreh chataim baderech”, reading the verse as both literal highway signage and eternal spiritual guidance toward “teshuvah”."
+      }
+     ]
     }
    ]
   },
@@ -9533,6 +9682,12 @@
        "ref": "Rashi on Makkot 10b:4:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_10b.4.1",
        "text": "Rashi highlights the decisive judicial link in Reish Lakish's famous parable of the inn: when the accidental killer falls from the ladder onto the intentional murderer seated below, this time witnesses are present—so “beis din” enforces exile against the one and death overtakes the other."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 10b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_10b.1",
+       "text": "The Meiri connects this axiom directly to the inn parable: divine providence reinforces human choices rather than overriding them."
       }
      ]
     },
@@ -9554,17 +9709,6 @@
    "gemara_url": "https://www.sefaria.org/Makkot.10b.5",
    "is_aggadata": true,
    "sections": [
-    {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Makkot 10b:1",
-       "url": "https://www.sefaria.org/Meiri_on_Makkot_10b.1",
-       "text": "The Meiri connects this axiom directly to the inn parable: divine providence reinforces human choices rather than overriding them."
-      }
-     ]
-    },
     {
      "cat": "Mussar & Machshavah",
      "entries": [
@@ -9654,6 +9798,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 10b:2",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_10b.2",
+       "text": "The Rashash sharpens the grammatical link between “v'lo ein mishpat maves” and “ki lo sonei hu lo”, explaining why the Baraisa poses a formidable objection to Rav Huna."
+      }
+     ]
+    },
+    {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
       {
@@ -9730,6 +9885,12 @@
        "ref": "Steinsaltz on Makkot 10b:10",
        "url": "https://www.sefaria.org/Steinsaltz_on_Makkot_10b.10",
        "text": "Rav Steinsaltz clarifies how this question sets up the Gemara's pivotal redefinition of the escorts' mission from courtroom warning to moral persuasion."
+      },
+      {
+       "author": "Ben Yehoyada",
+       "ref": "Ben Yehoyada on Makkot 10b:4",
+       "url": "https://www.sefaria.org/Ben_Yehoyada_on_Makkot_10b.4",
+       "text": "The Ben Yehoyada notes why scholars—rather than ordinary guards—are chosen: their moral authority and wisdom carry weight with a grieving avenger."
       }
      ]
     }
@@ -10006,6 +10167,17 @@
      ]
     },
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 10b:5",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_10b.5",
+       "text": "The Rashash analyzes the exact interplay between Sotah 44b and the third dispute between Rabbi Ami and Rabbi Assi on “eglah arufah” (Devarim 21:3–4)."
+      }
+     ]
+    },
+    {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
       {
@@ -10031,6 +10203,17 @@
        "ref": "Ritva on Makkot 10b:7",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_10b.7",
        "text": "The Ritva frames Rabbi Chama bar Chanina's closing question on Yehoshua 20:1–2: why does the instruction to designate “arei miklat” use the stern command verb “vayidaber” rather than the gentler “vayomer” used elsewhere in Yehoshua?"
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Agadot on Makkot 10b:4",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Makkot_10b.4",
+       "text": "The Maharsha previews the resolution on the top of 11a: unlike other messages in Yehoshua, establishing “arei miklat” directly executes a core commandment written in the Torah itself."
       }
      ]
     },
@@ -10140,6 +10323,12 @@
        "ref": "Steinsaltz on Makkot 11a:3",
        "url": "https://www.sefaria.org/Steinsaltz_on_Makkot_11a.3",
        "text": "The three-word mnemonic maps each upcoming machlokes: the first points to the Rabbis debating why Hashem spoke sternly to Yehoshua, the second to the eight final verses of the Torah, and the third to sewing Torah scrolls with flax thread. Structuring them together highlights Rabbi Yehudah's consistent interpretive methodology."
+      },
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 11a:2",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_11a.2",
+       "text": "The Rashash examines the exact wording and sequence of the editorial siman introduced here to preserve the three consecutive Tannaitic disputes involving Rabbi Yehudah. Such mnemonics were crafted by the redactors of the Gemara to ensure accurate oral transmission across closely related sugyos."
       }
      ]
     },
@@ -10262,6 +10451,12 @@
        "ref": "Ritva on Makkot 11a:1",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_11a.1",
        "text": "The Ritva analyzes the Tannaitic disagreement over whether the parchment sheets (yerios) of a Sefer Torah may be stitched with flax (pishtan) thread instead of animal sinews (gidin). He frames the dispute around whether the unwritten Sinaitic tradition (Halachah l'Moshe miSinai) governing tefillin extends equally to a Torah scroll."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 11a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_11a.1",
+       "text": "The Meiri summarizes the halachic stakes of this incidental dispute introduced via the mnemonic. He notes that despite the Tannaitic debate over flax stitching, normative practice requires sinews from kosher animals to preserve uniformity across all sacred writings."
       }
      ]
     }
@@ -10795,6 +10990,12 @@
        "ref": "Tosafot on Makkot 11b:1:1",
        "url": "https://www.sefaria.org/Tosafot_on_Makkot_11b.1.1",
        "text": "Tosafos deduces a major practical halachic warning: one should avoid imposing even a conditional ban with a fixed timeframe out of uncertainty. Since the outcome of Yehudah's pledge was not entirely within his control, the niddui took immediate spiritual effect until formally lifted."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 11b:2",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_11b.2",
+       "text": "The Meiri highlights the ethical power of public confession (hoda'ah) portrayed in Rabbi Yonasan's aggadah. By acknowledging his own error without evasion, Yehudah established a timeless paradigm of moral leadership that lifted both himself and his brother Reuven."
       }
      ]
     },
@@ -10824,12 +11025,6 @@
        "ref": "Tosafot on Makkot 11b:2:1",
        "url": "https://www.sefaria.org/Tosafot_on_Makkot_11b.2.1",
        "text": "Tosafos raises an intriguing chronological difficulty with the Midrash placing Reuven's fasting and repentance before the incident of Yehudah and Tamar. He resolves that although Reuven had already engaged in private teshuvah earlier, it was Yehudah's fearless public confession ('she is more righteous than I') that inspired Reuven to confess openly before Yaakov."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Makkot 11b:2",
-       "url": "https://www.sefaria.org/Meiri_on_Makkot_11b.2",
-       "text": "The Meiri highlights the ethical power of public confession (hoda'ah) portrayed in Rabbi Yonasan's aggadah. By acknowledging his own error without evasion, Yehudah established a timeless paradigm of moral leadership that lifted both himself and his brother Reuven."
       }
      ]
     },
@@ -11241,6 +11436,12 @@
        "ref": "Ritva on Makkot 11b:8",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_11b.8",
        "text": "The Gemara links the Amoraic dispute over a chalal Kohen Gadol to the classic Mishnah in Terumos 8:1 regarding past sacrifices offered by a priest later exposed as a chalal. The Ritva outlines how Rabbi Eliezer invalidates past service retroactively, whereas Rabbi Yehoshua preserves it prospectively."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 11b:4",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_11b.4",
+       "text": "The Meiri clarifies why both domains—sacrificial avodah and the release of an exiled killer—rest on the identical conceptual question: can a Kohen who served in good faith under a defective lineage hold valid legal status until testimony disqualifies him?"
       }
      ]
     },
@@ -11329,6 +11530,12 @@
        "ref": "Rashi on Makkot 12a:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_12a.2.1",
        "text": "Rashi explains Yoav's fatal misreading of Shemos 21:14 ('me'im mizbechi tikachenu,' from beside My altar you shall take him). Because Yoav focused solely on the horns of the altar rather than understanding the distinction between 'from beside' and 'from upon' (the roof), he erroneously believed grasping the horns could shield him from King Shlomo's sentence."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 12a:1",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_12a.1",
+       "text": "The Meiri connects Rav Yehudah's homily on Yoav back to the general topic of sanctuary and court verdicts. Even a brilliant military commander could miscalculate a subtle halachic boundary when his own life hung in the balance."
       }
      ]
     },
@@ -11909,6 +12116,17 @@
        "text": "The Ritva notes how this distinction highlights the exact scope of the biblical warning in Shemos 21:15 ('one who strikes his father or mother'). Though rabbinic respect extends to grandfathers, the strict biblical bar against serving as blood avenger applies exclusively to biological parents."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Gilyon HaShas",
+       "ref": "Gilyon HaShas on Makkot 12a:2",
+       "url": "https://www.sefaria.org/Gilyon_HaShas_on_Makkot_12a.2",
+       "text": "Rabbi Akiva Eiger cross-references parallel sugyos exploring whether a grandson is obligated in filial respect to his grandfather, tying this concise resolution back to the broader halachic literature."
+      }
+     ]
     }
    ]
   },
@@ -11961,6 +12179,17 @@
        "ref": "Tosafot on Makkot 12a:20:1",
        "url": "https://www.sefaria.org/Tosafot_on_Makkot_12a.20.1",
        "text": "Tosafos raises a subtle puzzle: since rooftops in Yerushalayim were not sanctified for maaser sheni (Pesachim 85b), how could one eat second tithe upon tree branches? He answers either that branches narrower than four handbreadths lack the status of a 'roof,' or that Jerusalem's airspace itself is sanctified."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 12a:4",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_12a.4",
+       "text": "The Rashash scrutinizes the exact vertical boundary projection assumed by the Mishnah in Maaser Sheni, laying the foundation for the conceptual distinction attempted in the next line."
       }
      ]
     }
@@ -12103,6 +12332,12 @@
        "ref": "Rashi on Makkot 12b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_12b.3.1",
        "text": "Rashi exposes the exact logical impasse in extending Rabbi Yehudah's rule literally to arei miklat: a refuge city is entirely one-sided, granting life inside and vulnerability outside. If the trunk stands inside and the canopy leans outside, dragging the trunk after the canopy would absurdly act as a leniency permitting the blood avenger to slay a fugitive physically inside the techum."
+      },
+      {
+       "author": "HaMaor HaGadol",
+       "ref": "HaMaor HaGadol on Makkot 3a:4",
+       "url": "https://www.sefaria.org/HaMaor_HaGadol_on_Makkot_3a.4",
+       "text": "The Baal HaMaor highlights how this sharp logical objection compels Rava and Rav Ashi below to reinterpret the literal phrasing of 'everything follows the foliage' so it never strips protection from someone standing inside the boundary."
       }
      ]
     }
@@ -12262,6 +12497,12 @@
        "ref": "Rashi on Makkot 12b:8:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_12b.8.1",
        "text": "Rashi unpacks the two lessons of Shemos 21:13 ('I will appoint for you a place'): first, 'for you' is Hashem's promise that Moshe would personally merit designating the three Transjordanian refuge cities in his lifetime; second, 'a place' establishes the Levite camp (machaneh Leviyah) as the wilderness sanctuary, permanently linking all future refuge cities to the tribe of Levi."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 12b:3",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_12b.3",
+       "text": "The Ritva highlights why the Levite camp was uniquely suited to shelter unintentional killers during the desert sojourn. Because the Levites were the teachers and guardians of Torah sanctuary, their camp naturally embodied both containment and spiritual rehabilitation."
       }
      ]
     },
@@ -12637,6 +12878,23 @@
        "ref": "Chiddushei Ramban on Makkot 13a:3",
        "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Makkot_13a.3",
        "text": "Ramban inspects the distinction between personal impurity (“tumas haguf”) and meat impurity (“tumas habasar”) in the Mishnah's list, clarifying why only the former triggers “kares”."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 13a:16",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_13a.16",
+       "text": "Meiri summarizes the Temple holiness and dietary categories grouped together here, explaining how each violation violates the boundary between “kodshim” and “tumah”."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Halachot on Makkot 13a:1",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_13a.1",
+       "text": "Maharsha reconciles the Mishnah's phrasing and sequence regarding “tamei” consumption of “kodshim”, “nosar”, and “piggul”, ensuring full consistency with the “azharos” developed later in the “perek”."
       }
      ]
     }
@@ -12661,6 +12919,17 @@
        "ref": "Ritva on Makkot 16b:6",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_16b.6",
        "text": "Ritva distinguishes the “kares”-bearing offenses in the first part of this clause from the four ordinary dietary prohibitions—“neveilos”, “treifos”, “shekatzim”, and “remasim”—that incur standard “malkos” without “kares”."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 13a:4",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_13a.4",
+       "text": "Rashash offers a sharp textual note on Rashi's identification of the biblical warnings in this Mishnah, tightening the citations for Temple-related prohibitions."
       }
      ]
     }
@@ -12907,6 +13176,12 @@
        "ref": "Yad Ramah on Sanhedrin 63a:5",
        "url": "https://www.sefaria.org/Yad_Ramah_on_Sanhedrin_63a.5",
        "text": "Yad Ramah analyzes the verbal echo linking “ve'hifla” (“Devarim” 28:59) to “ve'hipilo” (“Devarim” 25:2), showing how Rabbi Yishmael constructs a sweeping biblical anchor for “malkos”."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 13b:3",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_13b.3",
+       "text": "Meiri notes that Rabbi Yishmael's expansive reading of 'all the words of this Torah' intentionally forces the Gemara to introduce limiting filters immediately afterward."
       }
      ]
     },
@@ -13181,6 +13456,12 @@
        "ref": "Ritva on Makkot 13b:5",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_13b.5",
        "text": "Ritva traces the precision of Rabbi Abba bar Memel's counter-attack: if 'eyes' overrides “kedei rish'aso” to include “kares” in “malkos”, it should equally drag idolatry—and all court capital crimes—into “malkos”."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 13b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_13b.1",
+       "text": "Meiri notes that Rabbi Avahu sought a direct scriptural bridge to spare Rabbi Akiva from relying solely on future repentance, only to expose a parallel textual bridge to capital offenses."
       }
      ]
     }
@@ -13312,6 +13593,17 @@
        "text": "Ritva explores the division between “dinei adam” and “dinei Shamayim” in Rabbi Shmuel's answer, clarifying why Heavenly excision does not block an earthly court from administering “malkos”."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Halachot on Makkot 13b:8",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_13b.8",
+       "text": "Maharsha sharpens Tosafos's reconciliation with “Shabbos” 154a and outlines the exact differences between Rabbi Shmuel bar Rav Yitzchak's resolution and Rava's."
+      }
+     ]
     }
    ]
   },
@@ -13369,6 +13661,12 @@
        "ref": "Rashi on Makkot 13b:18:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_13b.18.1",
        "text": "Rashi concisely explains Rava's proof: neither “Korban Pesach” nor “bris milah” contains a negative prohibition (“lo saaseh”), yet deliberate neglect incurs “kares”. This proves “kares” never requires an “azharah”, freeing negative warnings on other “kares” sins to generate “malkos”."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 13b:2",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_13b.2",
+       "text": "Meiri highlights the fundamental structural asymmetry between earthly courts (which require explicit warning before executing) and Heaven (which imposes “kares” even on positive commands)."
       }
      ]
     },
@@ -13380,6 +13678,12 @@
        "ref": "Penei Yehoshua on Makkot 13b:2",
        "url": "https://www.sefaria.org/Penei_Yehoshua_on_Makkot_13b.2",
        "text": "Penei Yehoshua tests Rava's proof from “Pesach” and “milah” against the broader rule of “ein onshin ela im ken mazhirin”, clarifying why Heavenly “kares” operates under a different evidentiary standard."
+      },
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 13b:3",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_13b.3",
+       "text": "Rashash sharpens the textual nuance of how Rava distinguishes warnings dedicated to court execution from negative commandments attached to “kares”."
       }
      ]
     }
@@ -13474,12 +13778,6 @@
        "ref": "Tosafot on Zevachim 106a:14:1",
        "url": "https://www.sefaria.org/Tosafot_on_Zevachim_106a.14.1",
        "text": "Tosafos compares the transition between Rava's warning-based framework and Ravina's return to “teshuvah”, setting up the synthesis of Rabbi Akiva's original wording."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Makkot 13b:11",
-       "url": "https://www.sefaria.org/Ritva_on_Makkot_13b.11",
-       "text": "Ritva distinguishes Ravina's answer from Rabbi Shmuel bar Rav Yitzchak's: Ravina resolves the “kedei rish'aso” paradox through the open-ended, reversible nature of Divine “kares” itself."
       }
      ]
     },
@@ -13509,6 +13807,12 @@
        "ref": "Rashi on Makkot 14a:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_14a.1.1",
        "text": "Rashi confirms that Ravina rehabilitates Rabbi Akiva's original rationale: “kedei rish'aso” bars only two finalized punishments, and because “kares” remains conditional upon “teshuvah”, it is not permanently finalized (“lo pesika milsa”) at the moment of flogging."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 13b:11",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_13b.11",
+       "text": "Ritva distinguishes Ravina's answer from Rabbi Shmuel bar Rav Yitzchak's: Ravina resolves the “kedei rish'aso” paradox through the open-ended, reversible nature of Divine “kares” itself."
       }
      ]
     },
@@ -13656,6 +13960,17 @@
        "text": "Tosafos addresses two subtle points from 13b and 14a: why the idolatry “hekesh” was still required on 13b:20 to exclude “Pesach” and “milah”, and why “venichresu” alone does not automatically cover a full sister."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Halachot on Makkot 14a:3",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_14a.3",
+       "text": "Maharsha sharpens Tosafos's analysis of both the idolatry “hekesh” and the full-sister question, linking this short bridge directly to the refined triple-title case on 14a:6."
+      }
+     ]
     }
    ]
   },
@@ -13702,6 +14017,12 @@
        "ref": "Rashi on Makkot 14a:7:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_14a.7.1",
        "text": "Rashi defines “itliz” as a meat market or butcher stall where meat is sold, setting the vivid real-world scene of Rabbi Akiva bringing an intricate theoretical question to Rabban Gamliel and Rabbi Yehoshua while they purchased an animal for a feast."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 14a:5",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_14a.5",
+       "text": "Meiri frames Rabbi Akiva's question at the Emmaus market as introducing the “kal vachomer” from five “niddah” women, illustrating how theoretical “halachah” remained constantly active on the Sages' minds."
       }
      ]
     },
@@ -13731,6 +14052,12 @@
        "ref": "Mishneh Torah, Offerings for Unintentional Transgressions 5:3",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions_5.3",
        "text": "Rambam codifies the received ruling regarding multiple “niddah” violations within a single lapse (“he'elem echad”), anchoring the Sages' starting premise."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 14a:4",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_14a.4",
+       "text": "Ritva highlights Rabban Gamliel and Rabbi Yehoshua's intellectual honesty: they explicitly distinguish what they received by oral tradition (“shema'nu”) from what they propose by logical “kal vachomer”."
       }
      ]
     },
@@ -13760,6 +14087,23 @@
        "ref": "Tosafot on Makkot 14a:9:1",
        "url": "https://www.sefaria.org/Tosafot_on_Makkot_14a.9.1",
        "text": "Tosafos reconciles Rabbi Yitzchak's apparent acceptance of “ein onshin min hadin” at the end of 14a with “Kerisos” 5a and “Makkos” 17b, explaining that deriving punishment from an explicit “azharah” differs from inventing punishment via “kal vachomer”."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 14a:5",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_14a.5",
+       "text": "Ritva explains the exact logical flaw that collapses the “kal vachomer”: five “niddah” women constitute five separate bodies (“gufin muchlakin”) and five separate physical acts, whereas the triple-title woman is a single body."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 14a:3",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_14a.3",
+       "text": "Rashash sharpens the distinction between “gufin” and “sheimos” in “hilchos shegagos”, clarifying why the “pircha” (rebuttal) from distinct bodies is decisive."
       }
      ]
     }
@@ -13896,6 +14240,12 @@
        "ref": "Rashi on Makkot 14b:2:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_14b.2.1",
        "text": "Rashi explains that compounding and anointing the sacred “shemen hamishchah” involve two distinct “lavin” linked to a single “kares” penalty. Applying the rule “im eino inyan” (if unneeded for its own context, redirect it), the extra word divides them into separate liabilities."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 14b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_14b.1",
+       "text": "Meiri notes how this transfer illustrates the holistic unity of the Torah: a single surplus term in “arayos” resolves a structural question in the Temple laws of the anointing oil."
       }
      ]
     }
@@ -13987,6 +14337,17 @@
        "text": "Meiri summarizes the practical “halachic” outcome in “hilchos niddah”: biblical “tumah” requires normal anatomical egress, distinct from abnormal internal discharge."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Halachot on Makkot 14b:2",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_14b.2",
+       "text": "Maharsha sharpens Rashi's textual check on the end of this “sugya”, ensuring every phrase of the “baraisa” aligns cleanly with “Niddah” 41b."
+      }
+     ]
     }
    ]
   },
@@ -14009,6 +14370,12 @@
        "ref": "Ritva on Makkot 14b:2",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_14b.2",
        "text": "Ritva frames the symmetrical opening of this new “sugya”: entering the Sanctuary while “tamei” has both explicit “onesh” and “azharah”, whereas eating “kodshim” while “tamei” states “kares” explicitly yet requires uncovering its “azharah”."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 14b:3",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_14b.3",
+       "text": "Meiri connects this “sugya” back to our Mishnah on 13a:10, noting that every “malkos” entry demands an explicit “azharah” alongside its penalty."
       }
      ]
     },
@@ -14186,6 +14553,12 @@
        "ref": "Rashi on Makkot 14b:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_14b.12.1",
        "text": "Rashi spells out the “hekesh” in “Vayikra” 12:4: 'do not touch anything sacred' sits beside 'do not enter the Sanctuary.' Just as entering the “Mikdash” carries “kares”, the parallel sacred-food warning encompasses eating “kodshim”, which also carries “kares”—while the plain wording covers touching."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 14b:8",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_14b.8",
+       "text": "Ritva clarifies how a single verse yields two independent “halachos” simultaneously: literal terminology (“peshat”) bans touching “kodshim”, while the “hekesh” to “Mikdash” extends the prohibition to eating “kodshim”."
       }
      ]
     },
@@ -14473,6 +14846,12 @@
        "ref": "Penei Yehoshua on Makkot 15a:4",
        "url": "https://www.sefaria.org/Penei_Yehoshua_on_Makkot_15a.4",
        "text": "Penei Yehoshua examines Ulla's derivation and clarifies why textual redundancy alone can shift the legal timing of an “aseh”. He notes the broader principle that a superfluous “aseh” converts a preceding obligation into a “lav hanitak l'aseh”."
+      },
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Halachot on Makkot 15a:1",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_15a.1",
+       "text": "Maharsha (Chidushei Halachos) notes how sharply this step anticipates the later conclusion of the sugya. Even though Ulla's specific “kal vachomer” will soon be refuted, the underlying insight—that a post-divorce “aseh” explains the Yisrael's exemption—remains decisive."
       }
      ]
     }
@@ -14497,17 +14876,6 @@
        "ref": "Ritva on Makkot 15a:5",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_15a.5",
        "text": "Ritva highlights that applying “im eino inyan” converts a pre-existing obligation into a corrective “aseh”. Once relocated after the transgression, it directly blocks the infliction of “malkos” as long as remarriage remains possible."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha",
-       "ref": "Chidushei Halachot on Makkot 15a:1",
-       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_15a.1",
-       "text": "Maharsha (Chidushei Halachos) notes how sharply this step anticipates the later conclusion of the sugya. Even though Ulla's specific “kal vachomer” will soon be refuted, the underlying insight—that a post-divorce “aseh” explains the Yisrael's exemption—remains decisive."
       }
      ]
     }
@@ -14767,6 +15135,12 @@
        "ref": "Ritva on Makkot 15a:10",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_15a.10",
        "text": "Ritva notes that Rav Papa's objection forces the Gemara to articulate the precise legal theory behind “lav hanitak l'aseh”. A preceding “aseh” does not inherently weaken the prohibition the way a corrective “aseh” does."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 15a:2",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_15a.2",
+       "text": "Meiri frames Rava's crisp dismissal of Rav Papa: adding a positive obligation alongside a negative prohibition cannot make the offender “more” lenient than one who violated a bare “lav”. Unless the “aseh” is expressly remedial, it compounds the duty rather than eliminating “malkos”."
       }
      ]
     }
@@ -14834,12 +15208,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Ramban",
-       "ref": "Chiddushei Ramban on Makkot 15a:1",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Makkot_15a.1",
-       "text": "Ramban addresses the closing question of 15a: according to “kiyemo v'lo kiyemo”, why does the Torah need to stress “kol yamav” ('all his days') if failing to perform the corrective “aseh” upon “beis din”'s instruction already triggers “malkos”? This sharp question leads directly to the reveal on 15b."
-      },
       {
        "author": "Rashi on Chullin",
        "ref": "Rashi on Chullin 141a:10:1",
@@ -14964,6 +15332,12 @@
        "ref": "Tosafot on Makkot 15b:4:1",
        "url": "https://www.sefaria.org/Tosafot_on_Makkot_15b.4.1",
        "text": "Tosafos demonstrates using “shiluach hakan” why Reish Lakish rejects “bitlo v'lo bitlo”: if taking the mother bird does not immediately complete the crime, warning the taker would be an invalid “hasra'as safek” since he might still send her away."
+      },
+      {
+       "author": "Ramban",
+       "ref": "Chiddushei Ramban on Makkot 15b:1",
+       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Makkot_15b.1",
+       "text": "Ramban analyzes how Reish Lakish frames “kiyemo v'lo kiyemo” so that the warning remains definite (“hasra'as vadai”): failure to obey the “aseh” merely lifts the suspension of a fully consummated transgression."
       }
      ]
     }
@@ -14988,12 +15362,6 @@
        "ref": "Meiri on Makkot 15b:1",
        "url": "https://www.sefaria.org/Meiri_on_Makkot_15b.1",
        "text": "Meiri emphasizes the evidentiary fairness behind Reish Lakish's stance: “beis din” may not flog a person based on a warning whose outcome remained undetermined at the moment the warning was uttered."
-      },
-      {
-       "author": "Ramban",
-       "ref": "Chiddushei Ramban on Makkot 15b:1",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Makkot_15b.1",
-       "text": "Ramban analyzes how Reish Lakish frames “kiyemo v'lo kiyemo” so that the warning remains definite (“hasra'as vadai”): failure to obey the “aseh” merely lifts the suspension of a fully consummated transgression."
       }
      ]
     }
@@ -15253,6 +15621,12 @@
        "ref": "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction 18:1",
        "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction_18.1",
        "text": "Rambam (Hilchos Sanhedrin 18:1-2) codifies this foundational rule of “malkos” law: a passive negative commandment does not incur biblical lashes, while carefully cataloging the exceptional speech-based transgressions."
+      },
+      {
+       "author": "Penei Yehoshua",
+       "ref": "Penei Yehoshua on Makkot 16a:2",
+       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Makkot_16a.2",
+       "text": "Penei Yehoshua clarifies the distinction between a “shevuas bitui” concerning the future (exempt as “ein bo ma'aseh”, as in 15b:6) and a false oath concerning the past (which falls under the explicit exception taught here)."
       }
      ]
     }
@@ -15271,6 +15645,12 @@
        "ref": "Rashi on Makkot 16a:8:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_16a.8.1",
        "text": "Rashi confirms that the contradiction inside Rabbi Yehudah's own statements strikes both Amoraim equally: Reish Lakish faces a clash on “hasra'as safek” (“nosar” versus the two possible fathers), while Rabbi Yochanan faces a clash on “lav she'ein bo ma'aseh” (“nosar” versus the statement in the name of Rabbi Yose HaGlili)."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 16a:2",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_16a.2",
+       "text": "Ritva highlights the elegance of the Gemara's critique: each Amora tried to silence the other by invoking Rabbi Yehudah, only to discover that Rabbi Yehudah himself appears self-contradictory on both counts."
       }
      ]
     }
@@ -15396,12 +15776,6 @@
        "ref": "Rashi on Makkot 16a:13:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_16a.13.1",
        "text": "Rashi draws the crisp contrast: in “shiluach hakan”, slaughtering the mother bird cleanly and permanently destroys the possibility of sending her away (“bitlo”). In “ones”, by contrast, the Gemara struggles to identify an act that both permanently blocks remarriage and leaves the offender subject to “malkos” rather than a harsher penalty."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Makkot 16a:6",
-       "url": "https://www.sefaria.org/Ritva_on_Makkot_16a.6",
-       "text": "Ritva explains that “bitlo” requires a legally effective, irreversible act performed by the violator himself; mere delay or non-cooperation does not extinguish the ongoing mitzvah of “amod v'hachazer”."
       }
      ]
     },
@@ -15491,6 +15865,12 @@
        "ref": "Tosafot on Makkot 16a:16:1",
        "url": "https://www.sefaria.org/Tosafot_on_Makkot_16a.16.1",
        "text": "Tosafos addresses why collateral is categorized as a “lav hanitak l'aseh” rather than a “lav” preceded by an “aseh”, cross-referencing Bava Metzia 31b to establish the statutory relationship between seizing and returning."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 16a:3",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_16a.3",
+       "text": "Meiri underscores that adding robbery and collateral would undermine Rabbi Yochanan's assertion that only “two” cases exist, forcing the Gemara in line 16a:17 to reveal the monetary exclusion."
       }
      ]
     }
@@ -15541,6 +15921,17 @@
        "text": "Ritva underscores the precision of Rabbi Zeira's hypothetical: it isolates a case where the monetary exemption seemingly evaporates after the fact, testing whether “malkos” can attach retroactively."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Penei Yehoshua",
+       "ref": "Penei Yehoshua on Makkot 16a:4",
+       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Makkot_16a.4",
+       "text": "Penei Yehoshua examines whether a debt owed to a convert who later dies without heirs is treated as dissolved “ab initio” or merely extinguished going forward—directly anticipating the answer on 16b:1."
+      }
+     ]
     }
    ]
   },
@@ -15557,6 +15948,23 @@
        "ref": "Rashi on Makkot 16b:1:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_16b.1.1",
        "text": "Rashi resolves Rabbi Zeira's objection crisply: liability for “malkos” versus monetary payment is evaluated strictly at the “moment of destruction”. When the creditor burned the pledge during the convert's lifetime, he stood liable for payment—so “malkos” never attached. The convert's later death merely dissolved an existing lien."
+      },
+      {
+       "author": "Penei Yehoshua",
+       "ref": "Penei Yehoshua on Makkot 16a:3",
+       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Makkot_16a.3",
+       "text": "Penei Yehoshua analyzes the foundational principle that legal penalties freeze at “sha'as ha'aseiyah” (the moment of the act). Subsequent ownerlessness (“hefker”) cannot retroactively convert a monetary debt into a corporal crime."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Gilyon HaShas",
+       "ref": "Gilyon HaShas on Makkot 16b:2",
+       "url": "https://www.sefaria.org/Gilyon_HaShas_on_Makkot_16b.2",
+       "text": "Gilyon HaShas cross-references this temporal rule with parallel discussions regarding “kam leih b'derabah mineih” and liabilities extinguished by subsequent events, noting its far-reaching impact across monetary and criminal halachah."
       }
      ]
     }
@@ -15605,12 +16013,6 @@
        "ref": "Rashi on Makkot 16b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_16b.3.1",
        "text": "Rashi identifies active nullification (“bitlo”) in “peah” as grinding the harvested wheat into flour: physical transformation (“shinui”) acquires the grain for the owner and extinguishes the poor's claim. He also explains why smoothing the pile (“miruach”) triggers tithing first so the poor are not handed an untithed burden."
-      },
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Makkot 16b:1",
-       "url": "https://www.sefaria.org/Ritva_on_Makkot_16b.1",
-       "text": "Ritva traces the stages of Mishnah Peah 1:6 through standing crop, sheaves, and stacked grain, emphasizing how the remedial “aseh” persists remarkably deep into agricultural processing."
       },
       {
        "author": "Meiri",
@@ -15848,17 +16250,6 @@
        "ref": "Mishneh Torah, Forbidden Foods 2:24",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Foods_2.24",
        "text": "Rambam (Hilchos Ma'achalos Asuros 2:24) codifies the exact combination rules between intact “beriyos” and crushed insect matter, delineating the boundary between qualitative liability (“beriyah”) and quantitative liability (“kezayis”)."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Gilyon HaShas",
-       "ref": "Gilyon HaShas on Makkot 16b:2",
-       "url": "https://www.sefaria.org/Gilyon_HaShas_on_Makkot_16b.2",
-       "text": "Gilyon HaShas cross-references this temporal rule with parallel discussions regarding “kam leih b'derabah mineih” and liabilities extinguished by subsequent events, noting its far-reaching impact across monetary and criminal halachah."
       }
      ]
     }
@@ -16241,6 +16632,17 @@
        "text": "Steinsaltz notes the editorial precision of Rabbi Yochanan's attribution: linking the “setam Mishnah” to Rabbi Akiva simultaneously aligns two major Tannaitic pillars behind the indispensability of “keriyah”."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 17a:1",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_17a.1",
+       "text": "Rashash tracks the parallel discussion in Megillah 2a/26a regarding “setam Mishnah” and Rabbi Akiva's disciples, clarifying how Rabbi Yochanan maps Tannaitic authorship across “masechtos”."
+      }
+     ]
     }
    ]
   },
@@ -16287,6 +16689,12 @@
        "ref": "Rashi on Makkot 17a:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_17a.12.1",
        "text": "Rashi explains the first link using “im eino inyan”: because eating “bikkurim” outside the wall of Yerushalayim already follows a “kal vachomer” from the more lenient “ma'aser sheni”, the phrase “lo suchal le'echol b'she'arecha” is redundant for location—so Rabbi Shimon redirects it to forbid eating “bikkurim” before the “Arami oved avi” recital."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 17a:6",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_17a.6",
+       "text": "Ritva highlights that this single “im eino inyan” move establishes the explicit negative prohibition (“lav”) required for “malkos” when a farmer consumes “bikkurim” prior to “keriyah”."
       }
      ]
     },
@@ -16770,6 +17178,17 @@
        "text": "Ritva clarifies that even in halachic dialectic, “Chazal” prize the structural integrity of a “Tanna”'s exegetical design. Rava recognized that once one grants Rabbi Shimon's hierarchy of stringencies, his reversed reading produces a coherent and non-redundant map of all five warnings."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Halachot on Makkot 17b:2",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_17b.2",
+       "text": "Maharsha (“Chidushei Halachot”) unpacks the exact logical mechanism of the reversal (“chumra” ordering), showing how each clause in “Devarim” 12:17 had to be reassigned so that no “azharah” would go wasted or duplicate another."
+      }
+     ]
     }
    ]
   },
@@ -16893,6 +17312,12 @@
        "ref": "Sefer HaChinukh 444:2",
        "url": "https://www.sefaria.org/Sefer_HaChinukh_444.2",
        "text": "Sefer HaChinukh explains the rationale of the mitzvah forbidding eating “ma'aser sheni” and sacred offerings outside Yerushalayim: every distinct category carries its own sanctity and requires its own explicit negative commandment so that the honor of the Beis HaMikdash is safeguarded."
+      },
+      {
+       "author": "Ramban",
+       "ref": "Chiddushei Ramban on Makkot 18a:2",
+       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Makkot_18a.2",
+       "text": "Ramban (“Chiddushei Ramban”) explains how assigning a dedicated negative command (“yachid”) to each item in “Devarim” 12:17 empowers the principle of “im eino inyan”: once outside-the-wall eating is already covered, each extra warning shifts to govern that item's unique prohibited scenario."
       }
      ]
     },
@@ -16917,12 +17342,6 @@
     {
      "cat": "Rishonim",
      "entries": [
-      {
-       "author": "Ramban",
-       "ref": "Chiddushei Ramban on Makkot 18a:2",
-       "url": "https://www.sefaria.org/Chiddushei_Ramban_on_Makkot_18a.2",
-       "text": "Ramban (“Chiddushei Ramban”) explains how assigning a dedicated negative command (“yachid”) to each item in “Devarim” 12:17 empowers the principle of “im eino inyan”: once outside-the-wall eating is already covered, each extra warning shifts to govern that item's unique prohibited scenario."
-      },
       {
        "author": "Sefer HaChinukh",
        "ref": "Sefer HaChinukh 444:2",
@@ -17342,6 +17761,12 @@
        "ref": "Mishneh Torah, Sacrificial Procedure 17:6",
        "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure_17.6",
        "text": "In “Hilchos Ma'aseh HaKorbanos”, Rambam codifies the “minchah” mingling rule underlying Rabbi Zeira's famous axiom (“kol ha'ra'uy le'bilah ein bilah me'akeves bo”), a cornerstone of Talmudic “kodashim” reasoning."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 18b:7",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_18b.7",
+       "text": "Ritva applies Rabbi Zeira's rule cleanly to “bikkurim”: before Sukkos, omitting “keriyah” does not invalidate the fruits because they remain “fit” for recital. Once Sukkos passes over fruits separated earlier, they are no longer “re'uyin” for the recital that had attached to them, so they must rot."
       }
      ]
     },
@@ -17529,6 +17954,17 @@
        "ref": "Meiri on Makkot 18b:4",
        "url": "https://www.sefaria.org/Meiri_on_Makkot_18b.4",
        "text": "Meiri summarizes the alignment between Rabbi Eliezer ben Yaakov's exegesis and the halachic view that “hanachah” is indispensable (“me'akev”), setting up the “gezeirah shavah” of “yad” on the next line."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 18b:3",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_18b.3",
+       "text": "Rashash clarifies the textual nuances of Tosafos's reconciliation between “Makkos” and “Sukkah” 47b regarding the waving of “bikkurim” according to Rabbi Eliezer ben Yaakov."
       }
      ]
     }
@@ -17830,6 +18266,17 @@
        "text": "Ritva confirms that the shared “tzad mizbeach” feature renders the “mah ha'tzad” structurally defective, compelling Rabbi Yishmael to rely on the direct biblical “hekesh” in “Devarim” 14:23."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Halachot on Makkot 19a:3",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_19a.3",
+       "text": "Maharsha (“Chidushei Halachot”) examines how “tzad mizbeach” functions as a decisive “pircha” against combining “bechor” and “bikkurim”, sharpening the precision of the “hekesh” derivation."
+      }
+     ]
     }
    ]
   },
@@ -17858,6 +18305,17 @@
        "ref": "Mishneh Torah, The Chosen Temple 6:16",
        "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple_6.16",
        "text": "In “Hilchos Beis HaBechirah” 6:16, Rambam famously codifies that the sanctity of the Temple Mount and Yerushalayim endured permanently (“kidshah le'sha'asah u'kidshah le'asid lavo”), engaging directly with the foundational debate surfaced here."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 19a:1",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_19a.1",
+       "text": "Rashash clarifies the textual precision of the dilemma in “Makkos” 19a alongside the parallel discussions in “Shevuos” 16a and “Megillah” 10a regarding “kedushah rishonah”."
       }
      ]
     }
@@ -18097,17 +18555,6 @@
    "is_aggadata": false,
    "sections": [
     {
-     "cat": "Rishonim",
-     "entries": [
-      {
-       "author": "Ritva",
-       "ref": "Ritva on Makkot 19b:3",
-       "url": "https://www.sefaria.org/Ritva_on_Makkot_19b.3",
-       "text": "Ritva clarifies why “tum'as ha'guf” (bodily impurity) already possesses an explicit warning: “Vayikra” 22:6, which “Yevamos” 74b identifies with “ma'aser sheni” (permitted right after immersion without waiting for sunset). That leaves only “tum'as atzmo”—impurity of the produce itself—in need of a dedicated “azharah”."
-      }
-     ]
-    },
-    {
      "cat": "Acharonim",
      "entries": [
       {
@@ -18115,6 +18562,12 @@
        "ref": "Steinsaltz on Makkot 19b:5",
        "url": "https://www.sefaria.org/Steinsaltz_on_Makkot_19b.5",
        "text": "Rabbi Adin Steinsaltz notes that by clearing bodily impurity out of the way via “Vayikra” 22:6, the Gemara zeroes in exclusively on the scriptural source forbidding a pure person from eating “ma'aser sheni” that became “tamei”."
+      },
+      {
+       "author": "Penei Yehoshua",
+       "ref": "Penei Yehoshua on Makkot 17b:2",
+       "url": "https://www.sefaria.org/Penei_Yehoshua_on_Makkot_17b.2",
+       "text": "Penei Yehoshua carefully distinguishes the warning for an impure “person” (“tum'as ha'guf”) from that of impure “produce” (“tum'as atzmo”), showing how this narrow focus directs the “gezeirah shavah” introduced on `19b:6`."
       }
      ]
     }
@@ -18684,6 +19137,17 @@
        "text": "Ritva notes how Rabbi Yosi's “beraisa” about unfinished produce sets up the direct contradiction on `20a:6` regarding “finished” “tevel” passing through Yerushalayim."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 20a:1",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_20a.1",
+       "text": "Rashash clarifies the textual reading of Rabbi Yosi's “beraisa” alongside “Tosefta Ma'aser Sheni” 2:11 and “Mishnah Ma'aser Sheni” 3:6, checking the exact boundary between unprocessed and processed produce."
+      }
+     ]
     }
    ]
   },
@@ -18823,6 +19287,12 @@
        "ref": "Rosh on Makkot 3:2:1",
        "url": "https://www.sefaria.org/Rosh_on_Makkot_3.2.1",
        "text": "Rosh (“Makkos” 3:2) summarizes the halachic parameters and multiplier rule for “seritah”: whether one gash mourns five corpses or five gashes mourn one corpse, each distinct count incurs a separate set of “malkos”."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 13a:21",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_13a.21",
+       "text": "Meiri summarizes how combining “Vayikra” 19:27 (“lo sashchis”) with “Vayikra” 21:5 (“lo yegalechu”) restricts the “Tanna Kamma”'s prohibition to an instrument that shaves close to the skin while cutting down the hair."
       }
      ]
     },
@@ -18887,12 +19357,6 @@
        "ref": "Rashi on Makkot 20a:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_20a.11.1",
        "text": "Rivan clarifies the attribution in the Mishnah: limiting biblical beard liability strictly to a razor (“ta'ar”, which combines shaving “lo yegalechu” with destruction “lo sashchis”) reflects the “Tanna Kamma”. Rabbi Eliezer disagrees and imposes liability even for tweezers (“malket”) or a plane-like blade (“rehitani”)."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Makkot 13a:21",
-       "url": "https://www.sefaria.org/Meiri_on_Makkot_13a.21",
-       "text": "Meiri summarizes how combining “Vayikra” 19:27 (“lo sashchis”) with “Vayikra” 21:5 (“lo yegalechu”) restricts the “Tanna Kamma”'s prohibition to an instrument that shaves close to the skin while cutting down the hair."
       }
      ]
     },
@@ -19126,6 +19590,12 @@
        "ref": "Shulchan Arukh, Yoreh De'ah 180:9",
        "url": "https://www.sefaria.org/Shulchan_Arukh,_Yoreh_De'ah_180.9",
        "text": "The “Shulchan Aruch” rules on the prohibited size of a bald spot made in mourning, noting the legal weight of the “g'ris” versus visible-scalp standards. In practice, even smaller deliberate mourning bald spots are forbidden even where “malkos” thresholds are debated."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 20b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_20b.1",
+       "text": "The Meiri summarizes the halachic parameters of “korchah”, linking the minimum area measure to the Torah's demand for a recognizable bald patch rather than the accidental loss of isolated strands."
       }
      ]
     }
@@ -19260,6 +19730,12 @@
        "ref": "Rashi on Makkot 20b:6:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_20b.6.1",
        "text": "Rivan maps the temple hairline geometrically: there is no hair behind the ear and none on the forehead, with the “pe'os” descending between them. Rounding the corners (“hakafas ha'rosh”) means shaving that descending strip straight across to match the bare skin on both sides."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 20b:14",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_20b.14",
+       "text": "The Meiri explains that the Torah forbade this specific temple contour because it was a distinctive idolatrous style, requiring Israel to maintain its recognizable natural hairline."
       }
      ]
     },
@@ -19365,6 +19841,12 @@
        "ref": "Ritva on Makkot 20b:9",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_20b.9",
        "text": "The Ritva compares the phrasing of “sof rosho” and “sof zekano”, clarifying how the “beraisa” aligns the biblical term “pe'as zekanecha” with the outer perimeter points of facial hair."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 20b:12",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_20b.12",
+       "text": "The Meiri synthesizes the five beard corners with the Mishnah's anatomical map, noting the precision required to distinguish protected “pe'os” from permissible trimming areas."
       }
      ]
     },
@@ -19961,6 +20443,17 @@
        "text": "The Ritva verifies which specific ruling on maidservants Rav Pappa shifts from Rav Malkiyo to Rav Malkiya, showing how structural rules refine earlier mnemonics."
       }
      ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha",
+       "ref": "Chidushei Halachot on Makkot 21a:3",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_21a.3",
+       "text": "The Maharsha examines the parallel appearances of this rule across “Niddah”, “Avodah Zarah”, “Kesubos”, and “Beitzah”, appreciating how a single witty pun preserves textual order across five tractates."
+      }
+     ]
     }
    ]
   },
@@ -20218,6 +20711,17 @@
        "ref": "Ritva on Makkot 21b:5",
        "url": "https://www.sefaria.org/Ritva_on_Makkot_21b.5",
        "text": "The Ritva highlights the intellectual humility embedded in Rabbi Yannai's praise of Rabbi Yochanan: a great master delights when a student reveals that a novel vote was already encoded in earlier Tannaitic tradition."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Chidushei Halachot on Makkot",
+       "ref": "Chidushei Halachot on Makkot 21b:3",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_21b.3",
+       "text": "The Maharsha analyzes the structural elegance of Chananya ben Chachinai's debate with the Sages, highlighting how halachic taxonomy separates intrinsic consequences of an act from coincidental background violations."
       }
      ]
     },
@@ -21265,6 +21769,12 @@
        "ref": "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction 16:8",
        "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction_16.8",
        "text": "The Rambam codifies the exact positioning of the offender, the platform stone behind him for the officer, and the precise dimensions and materials of the strap so lashes sting sharply without risking internal injury."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 22b:9",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_22b.9",
+       "text": "The Meiri explains that the bent posture distributes the blows evenly across strong muscle groups, preventing dangerous spinal impact while fulfilling the verse's literal command."
       }
      ]
     },
@@ -21294,12 +21804,6 @@
        "ref": "Rashi on Makkot 22b:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_22b.11.1",
        "text": "Rivan clarifies the spatial distribution of the thirty-nine lashes: thirteen fall on the front torso/chest area and twenty-six fall on the back (thirteen on each shoulder). He notes that the Gemara on 23a will provide the scriptural derivation for this exact one-to-two split."
-      },
-      {
-       "author": "Meiri",
-       "ref": "Meiri on Makkot 22b:9",
-       "url": "https://www.sefaria.org/Meiri_on_Makkot_22b.9",
-       "text": "The Meiri explains that the bent posture distributes the blows evenly across strong muscle groups, preventing dangerous spinal impact while fulfilling the verse's literal command."
       }
      ]
     }
@@ -21441,6 +21945,12 @@
        "ref": "Rashi on Makkot 23a:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_23a.3.1",
        "text": "Explains that the semuchin link to 'lo tachsom shor' forbids bais din from rebuking or intimidating a yevamah into silence when she refuses yibbum with a severely afflicted brother-in-law (mukeh shechin). Her voice must be heard and respected before the court acts."
+      },
+      {
+       "author": "Ritva",
+       "ref": "Ritva on Makkot 22b:5",
+       "url": "https://www.sefaria.org/Ritva_on_Makkot_22b.5",
+       "text": "Clarifies the interplay between textual juxtaposition (semuchin) in Devarim 25 and Tannaitic halachah: Rabbi Yehudah learns from the proximity of levirate marriage to the prohibition of muzzling that the court may not coerce a widow into an intolerable union."
       }
      ]
     }
@@ -21670,6 +22180,12 @@
        "ref": "Rashi on Makkot 23a:11:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_23a.11.1",
        "text": "Follows Rava's logic in evaluating Rabbi Yehudah's view: if even a less-discerning bailiff may be appointed, the explicit warning 'lo yosif pen yosif' makes immediate sense as guarding against accidental miscounting, whereas the Rabbanan read it as sharpening the vigilance of disciplined officers."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 23a:6",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_23a.6",
+       "text": "Points out that the principle 'ein mazhirin ela lezeruz'—the Torah frequently admonishes even conscientious individuals to heighten their alertness—preserves the cogency of the Sages' view despite Rava's textual proof for Rabbi Yehudah."
       }
      ]
     },
@@ -21705,6 +22221,17 @@
        "ref": "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction 16:9",
        "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction_16.9",
        "text": "Harmonizes our Mishnah (22b) with the Baraisa here: the attendant lifts the strap with both hands for full leverage, then delivers the blow with one hand using all his strength, ensuring a controlled yet decisive strike."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Rashash",
+       "ref": "Rashash on Makkot 23a:2",
+       "url": "https://www.sefaria.org/Rashash_on_Makkot_23a.2",
+       "text": "Examines the precise wording of the Baraisa distinguishing lifting with two hands from striking with one, noting how the two-hand strike would cross the boundary from sanctioned discipline into dangerous force."
       }
      ]
     }
@@ -21823,6 +22350,23 @@
        "ref": "Tosafot on Makkot 23a:16:1",
        "url": "https://www.sefaria.org/Tosafot_on_Makkot_23a.16.1",
        "text": "Confirms Rav Nachman bar Yitzchak's resolution harmonizing the two Baraisos in Rabbi Yehudah's name: regarding solid waste (rei), men and women are equally exempted, while a woman is additionally exempted even by urine due to heightened modesty concerns."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 23a:8",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_23a.8",
+       "text": "Notes that Rav Nachman bar Yitzchak avoids discarding either Tannaitic source by treating the second Baraisa as addressing only excrement, leaving intact Rabbi Yehudah's special exemption for women regarding urine."
+      }
+     ]
+    },
+    {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha (Chidushei Halachos)",
+       "ref": "Chidushei Halachot on Makkot 23a:7",
+       "url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot_23a.7",
+       "text": "Shows how the Gemara preserves consistency in Rabbi Yehudah's jurisprudence by recognizing that a ruling focused on one bodily indicator (excrement) does not negate a broader leniency taught elsewhere."
       }
      ]
     }
@@ -21882,6 +22426,12 @@
        "ref": "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction 17:5",
        "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction_17.5",
        "text": "Codifies that bais din conducts an assessment (omed) for both fatal fragility and imminent disgrace before administering malkos, excusing the offender only when the humiliation will occur during the actual execution of the sentence."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 23a:10",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_23a.10",
+       "text": "Emphasizes that prior loss of control occurring before any blow is struck does not exempt the convict under this rule, since it did not stem from the judicial act of striking."
       }
      ]
     }
@@ -22003,6 +22553,17 @@
    "is_aggadata": true,
    "sections": [
     {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 23b:1",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_23b.1",
+       "text": "Analyzes Rabbi Shimon bar Rebbi's psychological kal vachomer: if the Torah promises lasting goodness for abstaining from blood, which most human beings naturally recoil from, how much greater is the reward for mastering theft or forbidden desires that the heart actively craves."
+      }
+     ]
+    },
+    {
      "cat": "Mussar & Machshavah",
      "entries": [
       {
@@ -22039,6 +22600,12 @@
        "ref": "Rashi on Makkot 23b:3:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_23b.3.1",
        "text": "Connects Rabbi Chananyah ben Akashya's classic Mishnah directly to the preceding segment: Hashem multiplied even warnings against repulsive creatures and carcasses so that Israel would continuously earn merit for abstaining from them."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 23b:2",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_23b.2",
+       "text": "Explains why this Mishnah became the universal liturgical closing of study sessions before Kaddish DeRabbanan: it reframes the sheer breadth of Taryag mitzvos not as a burden, but as an expression of Divine love multiplying opportunities for human merit."
       }
      ]
     },
@@ -22283,6 +22850,17 @@
    "is_aggadata": true,
    "sections": [
     {
+     "cat": "Acharonim",
+     "entries": [
+      {
+       "author": "Maharsha (Chidushei Aggados)",
+       "ref": "Chidushei Agadot on Makkot 23b:4",
+       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Makkot_23b.4",
+       "text": "Explicates Rami bar Rav's vivid reading of 'ad beli dai' in Malachi 3:10: Hashem promises to pour out boundless prosperity through the Temple storehouse until human lips literally wear out from declaring 'enough!'"
+      }
+     ]
+    },
+    {
      "cat": "Meforshei Pesukim & Midrashim",
      "entries": [
       {
@@ -22308,17 +22886,6 @@
        "ref": "Rashi on Makkot 23b:12:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_23b.12.1",
        "text": "Clarifies three essential details on 'hofia Ruach HaKodesh': the verb means appeared with clarity at the moment of judicial need; 'court of Shem' refers to the academy of Shem's descendants; and the heavenly voice confirmed Tamar conceived from Yehudah alone."
-      }
-     ]
-    },
-    {
-     "cat": "Acharonim",
-     "entries": [
-      {
-       "author": "Maharsha (Chidushei Aggados)",
-       "ref": "Chidushei Agadot on Makkot 23b:4",
-       "url": "https://www.sefaria.org/Chidushei_Agadot_on_Makkot_23b.4",
-       "text": "Explicates Rami bar Rav's vivid reading of 'ad beli dai' in Malachi 3:10: Hashem promises to pour out boundless prosperity through the Temple storehouse until human lips literally wear out from declaring 'enough!'"
       }
      ]
     },
@@ -23305,6 +23872,12 @@
        "ref": "Rashi on Makkot 24a:26:1",
        "url": "https://www.sefaria.org/Rashi_on_Makkot_24a.26.1",
        "text": "Defines each of Michah's three terms concretely: 'asot mishpat' is fair judgment; 'ahavas chesed' is acts of lovingkindness (gemilus chasadim); and 'hatzne'a leches' is escorting the dead and bringing the bride to the chuppah with quiet modesty."
+      },
+      {
+       "author": "Meiri",
+       "ref": "Meiri on Makkot 24a:4",
+       "url": "https://www.sefaria.org/Meiri_on_Makkot_24a.4",
+       "text": "Notes the Gemara's sharp kal vachomer: if sacred public acts like funerals and weddings—which naturally draw crowds—require modesty, how much more so must private good deeds be done without ostentation."
       }
      ]
     },
@@ -23769,6 +24342,23 @@
      ]
     }
    ]
+  },
+  "13a:7": {
+   "sections": [
+    {
+     "cat": "Rishonim",
+     "entries": [
+      {
+       "author": "Steinsaltz",
+       "ref": "Steinsaltz on Makkot 13a:7",
+       "url": "https://www.sefaria.org/Steinsaltz_on_Makkot_13a.7",
+       "text": "The traditional “Hadran” marks the formal close of “Perek Eilu Hein HaGolin”, summarizing the chapter's arc from inadvertent homicide and sanctuary in the cities of refuge to full release upon the “Kohen Gadol”'s death, before pivoting immediately to “Perek Eilu Hein HaLokin”."
+      }
+     ]
+    }
+   ],
+   "gemara_ref": "Makkot 13a:7",
+   "gemara_url": "https://www.sefaria.org/Makkot.13a.7"
   }
  }
 }
