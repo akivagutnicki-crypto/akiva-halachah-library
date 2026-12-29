@@ -212,7 +212,9 @@ document.addEventListener('click', e => { const k = e.target.closest('.etb-bgk')
   $('#noteModal').hidden = false; });
 
 /* ---- Shiur player: play a footnote's shiur inside the reader, and pick up where you stopped ---- */
-const SHP = { a: null, src: '', title: '', page: '', yu: null, saveT: 0 };
+const SHP = { a: null, src: '', title: '', page: '', yu: null, saveT: 0, closed: false };
+function shlMBPage(page) { return /^#\/read\/oc\/mb\/\d+(?:\/|$)/.test(page); }
+function shpAllowed(page) { return !shlMBPage(page) || shlMBPage(location.hash); }
 function shpKey(src) { return 'shiurpos:' + src; }
 function shpGet(k, d) { try { const v = localStorage.getItem('hl:' + k); return v ? JSON.parse(v) : d; } catch { return d; } }
 function shpSet(k, v) { try { localStorage.setItem('hl:' + k, JSON.stringify(v)); } catch {} }
@@ -244,7 +246,9 @@ function shpSave(force) {
   shpSet('shiurlast', { src: SHP.src, title: SHP.title, page: SHP.page, at: now, t: Math.floor(a.currentTime), d: Math.floor(a.duration || 0) });
 }
 function shpUI() {
-  const b = shpBar(), a = SHP.a; if (!a) return; b.hidden = false;
+  const b = shpBar(), a = SHP.a;
+  b.hidden = !a || SHP.closed || !shpAllowed(SHP.page);
+  if (b.hidden) return;
   b.querySelector('.shp-play').textContent = a.paused ? '▶' : '❚❚';
   const t = b.querySelector('.shp-t'); t.textContent = SHP.title; if (SHP.page) t.href = SHP.page; else t.removeAttribute('href');
   b.querySelector('.shp-time').textContent = shpFmt(a.currentTime) + (a.duration ? ' / ' + shpFmt(a.duration) : '');
@@ -252,9 +256,11 @@ function shpUI() {
   b.querySelector('[data-shp=rate]').textContent = (a.playbackRate || 1) + '×';
 }
 function shpLoad(src, title, page, autoplay) {
+  if (!shpAllowed(page)) return;
+  SHP.closed = false;
   if (!SHP.a) { SHP.a = new Audio(); SHP.a.preload = 'metadata';
     ['timeupdate', 'play', 'pause', 'loadedmetadata', 'ratechange'].forEach(ev => SHP.a.addEventListener(ev, () => { shpUI(); if (ev !== 'loadedmetadata') shpSave(ev !== 'timeupdate'); }));
-    SHP.a.addEventListener('error', () => { if (SHP.src) toast('This shiur could not be played here. Use the link to open it.'); });
+    SHP.a.addEventListener('error', () => { if (SHP.src && shpAllowed(SHP.page)) toast('This shiur could not be played here. Use the link to open it.'); });
     window.addEventListener('pagehide', () => shpSave(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) shpSave(true); }); }
   const a = SHP.a; if (SHP.src && SHP.src !== src) shpSave(true);
   if (SHP.src !== src) { SHP.src = src; a.src = src; const pos = shpGet(shpKey(src), 0);
@@ -289,13 +295,26 @@ document.addEventListener('click', e => {
     case 'back': a.currentTime = Math.max(0, a.currentTime - 15); break;
     case 'fwd': a.currentTime = Math.min(a.duration || 1e9, a.currentTime + 30); break;
     case 'rate': { const R = [1, 1.25, 1.5, 1.75, 2, 0.75]; const r = R[(R.indexOf(a.playbackRate) + 1) % R.length]; a.playbackRate = r; shpSet('shiurrate', r); break; }
-    case 'close': shpSave(true); a.pause(); shpBar().hidden = true; break;
+    case 'close': SHP.closed = true; shpSave(true); a.pause(); shpBar().hidden = true; break;
   }
 }, true);
 document.addEventListener('input', e => { if (e.target.classList && e.target.classList.contains('shp-r') && SHP.a && SHP.a.duration) { SHP.drag = true; SHP.a.currentTime = e.target.value / 1000 * SHP.a.duration; } });
 document.addEventListener('change', e => { if (e.target.classList && e.target.classList.contains('shp-r')) { SHP.drag = false; shpSave(true); } });
 /* a day later: offer the shiur you were in the middle of */
-window.addEventListener('load', () => { const L = shpGet('shiurlast', null); if (L && L.src && L.t > 5 && (!L.d || L.t < L.d - 15) && Date.now() - L.at < 45 * 864e5) shpLoad(L.src, L.title, L.page, false); });
+function shpRestore() {
+  if (SHP.src) return;
+  const L = shpGet('shiurlast', null);
+  if (L && L.src && L.t > 5 && (!L.d || L.t < L.d - 15) && Date.now() - L.at < 45 * 864e5) shpLoad(L.src, L.title, L.page, false);
+}
+window.addEventListener('load', shpRestore);
+window.addEventListener('hashchange', () => {
+  // Detach the old list before a delayed search can populate it on another tab.
+  if ($('#noteBody .shs-results')) { $('#noteModal').hidden = true; $('#noteBody').replaceChildren(); }
+  if (shlMBPage(SHP.page)) {
+    if (!shpAllowed(SHP.page) && !SHP.a.paused) { shpSave(true); SHP.a.pause(); }
+    shpUI();
+  } else if (shlMBPage(location.hash)) shpRestore();
+});
 
 /* ---- Shiurim on this amud: daf shiurim listed live from TorahLM, each checked by its title ---- */
 const SHP_FEATURED = ['Moshe Pessin', 'Shalom Rosner'];   // always looked up, and listed first
@@ -317,7 +336,7 @@ function shpCover(t, a) {
    this amud or siman. */
 const SHL = 'https://torahlm.org/md/search?type=shiur&limit=20&';
 const SHL_SEC = {
-  oc: { q: ['book=Mishnah Berurah&q={n}', 'q=Orach Chaim siman {n}', 'q=Shulchan Aruch siman {n}'], not: /yoreh|\by\.?\s?d\.?\s?\d|even ha|choshen|chosen mishpat|\bc\.?m\.?\s?\d|\be\.?h\.?\s?\d/i },
+  oc: { q: ['q=Orach Chaim siman {n}', 'q=Shulchan Aruch siman {n}'], not: /yoreh|\by\.?\s?d\.?\s?\d|even ha|choshen|chosen mishpat|\bc\.?m\.?\s?\d|\be\.?h\.?\s?\d/i },
   yd: { q: ['q=Yoreh Deah siman {n}', 'q=Yoreh Deah {n}'], need: /yoreh|\by\.?\s?d\b|יורה/i },
   eh: { q: ['q=Even HaEzer siman {n}', 'q=Even HaEzer {n}'], need: /even ha|\be\.?\s?h\b|אבן העזר/i },
   cm: { q: ['q=Choshen Mishpat siman {n}', 'q=Choshen Mishpat {n}'], need: /choshen|chosen|\bc\.?\s?m\b|חושן/i }
@@ -356,7 +375,8 @@ function shlCtx() {
       ok: x => /rambam|רמב|mishneh torah|hilch|הלכות|maimon|yad ha/i.test(x.title + ' ' + x.series) && (wre.test(x.title) || x.title.replace(/["'׳״]/g, '').includes(heW)) && perek(x.title) }; }
   if ((p[0] === 'tosafos' || p[0] === 'rashi') && p[1] && /^\d+[ab]$/.test(p[2] || '')) { const e = typeof tosEd === 'function' && tosEd(p[1]); const b = e && bk(e.p); return b ? daf(b.t, p[2], false, b.p) : null; }
   if (p[0] === 'read' && SHL_SEC[p[1]] && /^\d+$/.test(p[3] || '')) { const C = SHL_SEC[p[1]], n = p[3], nm = { oc: 'Orach Chaim', yd: "Yoreh De'ah", eh: 'Even HaEzer', cm: 'Choshen Mishpat' }[p[1]];
-    return { label: `${nm} ${n}`, urls: C.q.map(q => SHL + q.replace('{n}', n).replace(/ /g, '+')), what: 'this siman', ahs: [p[1], +n],
+    const queries = p[1] === 'oc' && p[2] === 'mb' ? ['book=Mishnah Berurah&q={n}', ...C.q] : C.q;
+    return { tab: p[2], label: `${nm} ${n}`, urls: queries.map(q => SHL + q.replace('{n}', n).replace(/ /g, '+')), what: 'this siman', ahs: [p[1], +n],
       ok: x => { const t = x.title + ' ' + x.series; return shlSiman(x.title, n) && (C.not ? !C.not.test(x.title) : C.need.test(t)); },
       place: x => shlPlace(p[1], n, x) }; }
   return null;
@@ -364,7 +384,7 @@ function shlCtx() {
 /* where a halachah shiur begins: its siman and se'if, and the work it teaches (Mishnah Berurah, Aruch HaShulchan or Shulchan Aruch) */
 function shlPlace(sec, n, x) {
   const t = x.title, ts = t + ' ' + x.series, N = String(n);
-  const w = /aruch\s*ha\s*shulchan|arukh\s*ha\s*shulchan|ערוך השולחן/i.test(ts) ? 'ah' : sec === 'oc' && /mishn?a\w*\s*b[e']?r[ue]r|\bMB\d?\b|dirshu|משנה ברורה|daf yomi b'?halacha|\bpage\s*\d{1,3}\s*[ab]\b|\bamud\s*\d{1,3}\b/i.test(ts) ? 'mb' : 'sa';
+  const w = /aruch\s*ha\s*shulchan|arukh\s*ha\s*shulchan|ערוך השולחן/i.test(ts) ? 'ah' : sec === 'oc' && /mishn?a\w*\s*b[e'’]?r[ue]r|\bM\.?B\d*\b|dirshu|משנה ברורה|משנ[״\x22]ב|daf yomi b['’ ]?halach|\bpage\s*\d{1,3}\s*[ab]\b|\bamud\s*\d{1,3}\b/i.test(ts) ? 'mb' : 'sa';
   let sim = n, seif = 0, m;
   const r = t.match(/(?:^|[^\d:.])(\d{1,3})\s*[:.]\s*(\d{1,3})\s*[-–]\s*(\d{1,3})\s*[:.]\s*\d/);
   if (r && +r[1] < n && +r[3] >= n) { sim = +r[1]; seif = +r[2]; }
@@ -395,9 +415,15 @@ async function shIxFor(pk, a) {
 function shlEnglish(x) { const t = x.title || ''; return /[A-Za-z]{2}/.test(t) && !/yiddish|\bivrit\b|\bhebrew\b|espa[nñ]ol|spanish|russian|עברית|אידיש/i.test(t + ' ' + (x.series || '')); }
 /* Mishnah Berurah Yomi (Dirshu Daf Yomi B'Halacha) from OUTorah, by the siman and se'if each shiur covers (data/etb/shiurim/mb.json) */
 let MBY = null;
-async function mbYomi(n) {
-  try { if (!MBY) MBY = await fetch('data/etb/shiurim/mb.json').then(r => r.json()); } catch (e) { return []; }
-  return MBY.s.filter(r => r[6] <= n && n <= r[8]).map(r => ({ title: `${r[0]} (MB ${r[6]}:${r[7]}${r[8] !== r[6] || r[9] !== r[7] ? '–' + (r[8] !== r[6] ? r[8] + ':' : '') + r[9] : ''})`, link: `#/read/oc/mb/${r[6]}/s${r[7]}`, ext: r[4], inapp: 1, teacher: r[1], series: r[2] + ' · the title opens the Mishnah Berurah where the shiur begins', au: r[3] }));
+async function mbIndex() {
+  // A general Orach Chaim search can return the very same recording under a generic title.
+  if (!MBY) MBY = fetch('data/etb/shiurim/mb.json').then(r => r.json()).then(({ s }) => ({
+    rows: s, urls: new Set(s.flatMap(r => [r[3], r[4]]).filter(Boolean))
+  })).catch(() => { MBY = null; return null; });
+  return MBY;
+}
+function mbYomi(rows, n) {
+  return rows.filter(r => r[6] <= n && n <= r[8]).map(r => ({ title: `${r[0]} (MB ${r[6]}:${r[7]}${r[8] !== r[6] || r[9] !== r[7] ? '–' + (r[8] !== r[6] ? r[8] + ':' : '') + r[9] : ''})`, link: `#/read/oc/mb/${r[6]}/s${r[7]}`, ext: r[4], inapp: 1, teacher: r[1], series: r[2] + ' · the title opens the Mishnah Berurah where the shiur begins', au: r[3] }));
 }
 // Keep the Reader's own recordings available while other shiurim are being looked up.
 async function etbMasterShiurim(book, amud, host) {
@@ -428,6 +454,7 @@ async function etbShiurim() {
   const master = pgKind !== 'rashi' && typeof masterTosfos !== 'undefined' && Object.hasOwn(masterTosfos, c.pk) && /^\d+[ab]$/.test(c.a);
   $('#noteTitle').textContent = `Shiurim on ${c.label}`;
   const results = document.createElement('div');
+  results.className = 'shs-results';
   results.innerHTML = '<p class="loading">Finding shiurim…</p>';
   $('#noteBody').replaceChildren(results);
   $('#noteModal').hidden = false;
@@ -438,7 +465,8 @@ async function etbShiurim() {
   }
   const T = await Promise.all(c.urls.map((u, i) => new Promise(r => setTimeout(r, i * 180)).then(() => fetch(u)).then(r => r.text()).catch(() => '')));
   const t = T.join('\n'), busy = /Rate limited/i.test(t);
-  const seen = new Set(), seenT = new Set(), L = [];
+  const seen = new Set(), seenT = new Set();
+  let L = [];
   for (const ln of t.split('\n')) {
     const m = ln.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\*\s*—\s*([^·]*)·\s*([^—(]*)/); if (!m) continue;
     const [, title, link, teacher, series] = m; const x = { title: title.trim(), link, teacher: teacher.trim(), series: series.trim() };
@@ -451,11 +479,20 @@ async function etbShiurim() {
     S.forEach(x => seen.add(x.link)); L.push(...S); L.forEach(x => { const ts = x.title + ' ' + x.series; x.kind = x.kind || (/tosaf|tosf|תוספות/i.test(ts) ? 'T' : /\brashi\b|רש"י/i.test(ts) ? 'R' : ''); x.rank = want && x.kind === want ? 0 : 1; }); }
   const fav = x => SHP_FEATURED.findIndex(n => x.teacher.toLowerCase().includes(n.toLowerCase()));
   L.sort((x, y) => { if ((x.rank ?? 1) !== (y.rank ?? 1)) return (x.rank ?? 1) - (y.rank ?? 1); const fx = fav(x), fy = fav(y); if (fx !== fy) return (fx < 0 ? 99 : fx) - (fy < 0 ? 99 : fy); if ((x.whole ? 1 : 0) !== (y.whole ? 1 : 0)) return (x.whole ? 1 : 0) - (y.whole ? 1 : 0); return (y.au ? 1 : 0) - (x.au ? 1 : 0); });
-  if (c.ahs && c.ahs[0] === 'oc') { const M = await mbYomi(c.ahs[1]); const have = new Set(L.map(x => x.au)); L.unshift(...M.filter(x => !have.has(x.au))); }
-  if (c.ahs) L.unshift(...await ahsYomi(c.ahs[0], c.ahs[1]));
+  const tab = c.tab;
+  if (c.ahs?.[0] === 'oc') {
+    if (tab !== 'mb') L = L.filter(x => !shlMBPage(x.link));
+    if (tab === 'mb' || L.length) {
+      const mb = await mbIndex();
+      if (mb) {
+        L = L.filter(x => !mb.urls.has(x.au) && !mb.urls.has(x.ext));
+        if (tab === 'mb') L.unshift(...mbYomi(mb.rows, c.ahs[1]));
+      }
+    }
+  }
+  if (c.ahs && tab !== 'mb' && tab !== 'sa') L.unshift(...await ahsYomi(c.ahs[0], c.ahs[1]));
   /* on the Tosafos and Rashi pages only Tosafos or Rashi shiurim; in the Aruch HaShulchan, Mishnah Berurah and Shulchan Aruch tabs only shiurim on that work */
   const workOf = x => (String(x.link || '').match(/^#\/read\/\w+\/(\w+)\//) || [])[1] || '';
-  const tab = (decodeURIComponent(location.hash).match(/^#\/read\/\w+\/(\w+)\//) || [])[1] || '';
   let only = '';
   if (pgKind === 'tosafos') { L.splice(0, L.length, ...L.filter(x => x.kind === 'T')); only = 'Tosafos '; }
   else if (pgKind === 'rashi') { L.splice(0, L.length, ...L.filter(x => x.kind === 'R')); only = 'Rashi '; }
