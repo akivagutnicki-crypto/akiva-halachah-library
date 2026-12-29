@@ -205,6 +205,7 @@ async function renderPage(w, sec, siman) {
     if (grp) html += '</optgroup>';
   } else html += opts.map(opt).join('');
   $('#anSel').innerHTML = html;
+  if (w === 'harav' && typeof haravAudio !== 'undefined') await haravAudio.attach(host, sec, +siman).catch(() => {});   // Daily Halachah (Rabbi Zajac) at the head of the siman
   if (w === 'ah' && typeof ahAudio !== 'undefined') await ahAudio.attach(host, sec, +siman).catch(() => {});   // Arukh HaShulchan Yomi beside each se'if
   if (sec === 'oc' && w === 'mb' && typeof mbAudio !== 'undefined') {
     // Audio is optional. The text remains readable while its recording index loads.

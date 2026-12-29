@@ -29,3 +29,5 @@
 .mb-list .mb-toc b{margin-right:3px;font-size:13px}
 .mb-list .mb-toc a.mb-jump{min-width:32px;text-align:center;font-size:14px;line-height:24px;margin:0}
 .mb-list .mb-links .mb-jump:focus-visible{outline:2px solid var(--green)}
+.text .harav-sh {margin:4px 0 14px;display:flex;flex-wrap:wrap;gap:6px}
+.text .harav-sh .mb-at {text-decoration:none;white-space:normal;margin:0}
