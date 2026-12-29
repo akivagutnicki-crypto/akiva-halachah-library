@@ -31,8 +31,9 @@
   function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function phrase(col, host, u) {
     const e = mk('span', 'ph' + (u.dh ? ' dh' : ''));
-    e.appendChild(mk('span', 'h', col === 'g' ? u.he : cites(document.body.classList.contains('cnik') ? u.he : noNik(u.he))));
-    if (col === 'g') e.firstChild.dataset.v = u.he;
+    const gh = u.pk ? u.he.replace(/^(\S+)/, '<span class="pkw">$1</span>') : u.he;
+    e.appendChild(mk('span', 'h', col === 'g' ? (document.body.classList.contains('nonik') ? noNik(gh) : gh) : cites(document.body.classList.contains('cnik') ? u.he : noNik(u.he))));
+    if (col === 'g') e.firstChild.dataset.v = gh;
     e.appendChild(mk('span', 'gloss', u.en || ''));
     u.el = e; u.col = col; u.i = U[col].length; e.dataset.c = col; e.dataset.i = u.i;
     U[col].push(u); host.appendChild(e); host.appendChild(document.createTextNode(' '));
@@ -40,10 +41,12 @@
 
   function buildGem(etb, host) {
     if (!etb) { host.appendChild(mk('div', 'empty', 'No Gemara for this amud.')); return; }
+    const ps = PEREK.find(x => x[0] === amud), want = ps ? noNik(ps[1].split('—').pop().trim()).split(' ')[0] : null;
+    let marked = false;
     let k = null;
     etb.d.forEach((s, b) => {
       if (s.k !== k && (s.k === 'MISHNAH' || s.k === 'GEMARA')) { host.appendChild(mk('span', 'lbl', s.k === 'MISHNAH' ? 'מַתְנִי׳' : 'גְּמָ׳')); k = s.k; }
-      (s.ph || []).forEach((p, pi, arr) => phrase('g', host, { he: p[0], en: p[1], refs: p[2] || [], bgs: p[4] || [], blk: b, ctx: s.t, kind: s.k, first: pi === 0, last: pi === arr.length - 1 }));
+      (s.ph || []).forEach((p, pi, arr) => phrase('g', host, { pk: want && !marked && s.k === 'MISHNAH' && noNik(p[0]).startsWith(want) ? (marked = true) : false, he: p[0], en: p[1], refs: p[2] || [], bgs: p[4] || [], blk: b, ctx: s.t, kind: s.k, first: pi === 0, last: pi === arr.length - 1 }));
     });
   }
   function buildCom(col, data, host) {
@@ -92,7 +95,8 @@
   }
   /* ---------- sources: Shulchan Aruch digest, Rambam, Gemara, Tanach, Mishnah open in their own pop-ups ---------- */
   let TOC = [], PACKS = {}, HEM = {}, lastM = null; const P_T = 'Kiddushin';
-  const ready = Promise.all([gz('data/toc.json'), gz('data/packs.json')]).then(([t, p]) => { TOC = t || []; PACKS = p || {}; for (const b of TOC) if (b.k === 'bavli') HEM[b.he] = b.t; Object.assign(HEM, { 'ב"ק': 'Bava Kamma', 'ב"מ': 'Bava Metzia', 'ב"ב': 'Bava Batra', 'ע"ז': 'Avodah Zarah', 'ר"ה': 'Rosh Hashanah', 'מו"ק': 'Moed Katan', 'בבא קמא': 'Bava Kamma', 'נדה': 'Niddah', 'נידה': 'Niddah', 'גטין': 'Gittin', 'כתובות': 'Ketubot', 'קדושין': 'Kiddushin', 'עירובין': 'Eruvin', 'ערובין': 'Eruvin', 'בכורות': 'Bekhorot', 'מנחות': 'Menachot', 'חולין': 'Chullin', 'זבחים': 'Zevachim' }); });
+  let PEREK = [];
+  const ready = Promise.all([gz('data/toc.json'), gz('data/packs.json'), gz('data/etb/index.json')]).then(([t, p, ei]) => { const bk = ei && ei.books.find(x => x.p === P); PEREK = bk ? bk.amudim.filter(x => x[2]).map(x => [x[0], x[2][1]]) : []; TOC = t || []; PACKS = p || {}; for (const b of TOC) if (b.k === 'bavli') HEM[b.he] = b.t; Object.assign(HEM, { 'ב"ק': 'Bava Kamma', 'ב"מ': 'Bava Metzia', 'ב"ב': 'Bava Batra', 'ע"ז': 'Avodah Zarah', 'ר"ה': 'Rosh Hashanah', 'מו"ק': 'Moed Katan', 'בבא קמא': 'Bava Kamma', 'נדה': 'Niddah', 'נידה': 'Niddah', 'גטין': 'Gittin', 'כתובות': 'Ketubot', 'קדושין': 'Kiddushin', 'עירובין': 'Eruvin', 'ערובין': 'Eruvin', 'בכורות': 'Bekhorot', 'מנחות': 'Menachot', 'חולין': 'Chullin', 'זבחים': 'Zevachim' }); });
   const TN = { 'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy', 'יהושע': 'Joshua', 'שופטים': 'Judges', 'שמואל א': 'I Samuel', 'שמואל ב': 'II Samuel', 'מלכים א': 'I Kings', 'מלכים ב': 'II Kings', 'ישעיה': 'Isaiah', 'ישעיהו': 'Isaiah', 'ירמיה': 'Jeremiah', 'ירמיהו': 'Jeremiah', 'יחזקאל': 'Ezekiel', 'הושע': 'Hosea', 'יואל': 'Joel', 'עמוס': 'Amos', 'עובדיה': 'Obadiah', 'יונה': 'Jonah', 'מיכה': 'Micah', 'נחום': 'Nahum', 'חבקוק': 'Habakkuk', 'צפניה': 'Zephaniah', 'חגי': 'Haggai', 'זכריה': 'Zechariah', 'מלאכי': 'Malachi', 'תהלים': 'Psalms', 'תהילים': 'Psalms', 'משלי': 'Proverbs', 'איוב': 'Job', 'שיר השירים': 'Song of Songs', 'רות': 'Ruth', 'איכה': 'Lamentations', 'קהלת': 'Ecclesiastes', 'אסתר': 'Esther', 'דניאל': 'Daniel', 'עזרא': 'Ezra', 'נחמיה': 'Nehemiah', 'דברי הימים א': 'I Chronicles', 'דברי הימים ב': 'II Chronicles' };
   const GV = { 'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, 'ט': 9, 'י': 10, 'כ': 20, 'ך': 20, 'ל': 30, 'מ': 40, 'ם': 40, 'נ': 50, 'ן': 50, 'ס': 60, 'ע': 70, 'פ': 80, 'ף': 80, 'צ': 90, 'ץ': 90, 'ק': 100, 'ר': 200, 'ש': 300, 'ת': 400 };
   const gval = t => [...t].reduce((n, c) => n + (GV[c] || 0), 0);
@@ -285,8 +289,8 @@
     await ready;
     if (amud !== a) return;
     U = { g: [], r: [], t: [] }; rev = {};
-    const n = parseInt(a, 10), pk = n < 41 ? 'הָאִשָּׁה נִקְנֵית' : (n < 58 || a === '58a') ? 'הָאִישׁ מְקַדֵּשׁ' : n < 69 ? 'הָאוֹמֵר' : 'עֲשָׂרָה יוּחֲסִין';
-    $('ti').textContent = pk + '   פֶּרֶק ' + ['', 'רִאשׁוֹן', 'שֵׁנִי', 'שְׁלִישִׁי', 'רְבִיעִי'][n < 41 ? 1 : (n < 58 || a === '58a') ? 2 : n < 69 ? 3 : 4] + '   קִדּוּשִׁין';
+    const n = parseInt(a, 10), idxA = AMUDIM.indexOf(a), cur_pk = PEREK.filter(x => AMUDIM.indexOf(x[0]) <= idxA).pop(), pk = cur_pk ? cur_pk[1].split('—').pop().trim() : '';
+    $('ti').textContent = pk + '   ' + (cur_pk ? cur_pk[1].split('—')[0].trim() : '') + '   קִדּוּשִׁין';
     $('dl').textContent = dafHe(a).split(' ')[1].replace(/[׳״]/g, '') + (a.endsWith('a') ? '.' : ':');
     $('en').innerHTML = a.toUpperCase() + ' <a class="elu" href="./#/elucidated/' + P + '/' + a + '" target="_blank" title="Full Elucidated Talmud page">Elucidated ↗</a>';
     const daf = $('daf'); daf.innerHTML = '';
@@ -329,8 +333,8 @@
     for (const { c, b } of items) { const dh = U[c].find(v => v.blk === b && v.dh); const bt = mk('button', 'bc', (c === 'r' ? 'רש״י' : 'תוספות') + ' ד״ה ' + noNik(dh ? dh.he : '') + ' ←'); bt.onclick = () => select(c, dh.i); cc.appendChild(bt); }
     if (u.col !== 'g') { const g = rev[u.col + (u.blk + 1)] || []; if (g.length) { const bt = mk('button', 'bc', '↩ גמ׳: ' + noNik(U.g[g[0]].he)); bt.onclick = () => select('g', g[0]); cc.appendChild(bt); } }
   }
-  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1, sm: 1, ks: 1, nk: 0, bk: 1, dy: 1 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
-  const LBL = { bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz', nk: 'Rashi/Tosafos with nikkud', bk: 'Sages & concepts', dy: 'Kollel Iyun Hadaf background' };
+  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1, sm: 1, ks: 1, nk: 0, bk: 1, dy: 1, cp: 0 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
+  const LBL = { bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz', nk: 'Rashi/Tosafos with nikkud', bk: 'Sages & concepts', dy: 'Kollel Iyun Hadaf background', cp: 'Compact: English only' };
   const pn = t => SHOW.nk ? t : noNik(t);
   function popSet() {
     const p = $('pset'); p.innerHTML = Object.keys(LBL).map(k => '<label><input type="checkbox" data-k="' + k + '"' + (SHOW[k] ? ' checked' : '') + '> ' + LBL[k] + '</label>').join('');
@@ -392,6 +396,7 @@
   function bubble(u) {
     const pop = $('pop');
     if (!document.body.classList.contains('bub') || pop.dataset.min === '1') { pop.hidden = true; document.body.classList.remove('popopen'); return; }
+    pop.classList.toggle('compact', !!SHOW.cp);
     const S = U.g._etb && u.col === 'g' ? U.g._etb.d[u.blk] : null;
     const boxKind = t => /Background/i.test(t) ? 'bg' : /Shakla/i.test(t) ? 'sv' : 'el';
     const box = x => x && SHOW[boxKind(x[0])] ? '<div class="bx ' + boxKind(x[0]) + '"><div class="bt">' + x[0] + '</div>' + x[1] + '</div>' : '';
@@ -406,6 +411,7 @@
     const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [];
     const com = !SHOW.com ? '' : items.map(({ c, b }) => '<div class="bk" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + ' ←</span>' + blkPhrases(c, b).map(v => v.dh ? '<b>' + pn(v.he) + '</b> –' : cites(pn(v.he))).join(' ') + '</div>').join('');
     const fns = SHOW.fn && (noteG || nn) ? '<div class="nh">NOTES' + (S && u.last && S.fn ? ' · ' + S.fn : '') + '</div>' + noteG + nn : '';
+    if (SHOW.cp) { $('popb').innerHTML = '<div class="cpt">' + fmtEn(u.en) + '</div>'; } else
     $('popb').innerHTML = before
       + '<div class="bh">' + (S ? '<div class="sct">' + (S.k === 'MISHNAH' ? 'Mishnah' : 'Gemara') + ' · ' + S.t + '</div>' : '') + '<span class="he">' + (u.col === 'g' ? (document.body.classList.contains('nonik') ? noNik(u.he) : u.he) : pn(u.he)) + '</span> — ' + fmtEn(u.en) + '</div>'
       + bgHtml(u)
@@ -417,7 +423,7 @@
     $('popb').querySelectorAll('.bk').forEach(x => x.onclick = () => select(x.dataset.c, U[x.dataset.c].find(v => v.blk === +x.dataset.b).i));
     pop.hidden = false; document.body.classList.add('popopen');
     const page = document.querySelector('.page').getBoundingClientRect(), r = u.el.getClientRects()[0] || u.el.getBoundingClientRect();
-    const w = Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24);
+    const w = SHOW.cp ? Math.min(Math.max(240, Math.min(520, (u.en || '').length * 8.5 + 60)), page.width - 24) : Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24);
     pop.style.width = w + 'px';
     let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, Math.min(page.width - w - 12, x));
     pop.style.left = x + 'px';
