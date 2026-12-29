@@ -527,7 +527,10 @@ async function etbShiurim() {
   let only = '';
   if (pgKind === 'tosafos') { L.splice(0, L.length, ...L.filter(x => x.kind === 'T')); only = 'Tosafos '; }
   else if (pgKind === 'rashi') { L.splice(0, L.length, ...L.filter(x => x.kind === 'R')); only = 'Rashi '; }
-  else if (c.place && ['ah', 'mb', 'sa'].includes(tab)) { L.splice(0, L.length, ...L.filter(x => workOf(x) === tab)); only = { ah: 'Aruch HaShulchan ', mb: 'Mishnah Berurah ', sa: 'Shulchan Aruch ' }[tab]; }
+  else if (c.place && tab) {   // Kitzur Shulchan Aruch shiurim are not on the Shulchan Aruch itself; other works (Shulchan Aruch HaRav, Kaf HaChaim…) list only their own
+    const kitzur = x => /kitzur|קיצור/i.test(x.title + ' ' + x.series);
+    L.splice(0, L.length, ...L.filter(x => workOf(x) === tab && !kitzur(x)));
+    only = ({ ah: 'Aruch HaShulchan', mb: 'Mishnah Berurah', sa: 'Shulchan Aruch' }[tab] || (document.querySelector('.tab.on, .tab[aria-selected=true]')?.textContent || '').trim() || 'matching') + ' '; }
   if (!results.isConnected || $('#noteModal').hidden) return;
   if (mbPanel && await mbPanel) {
     if (!results.isConnected || $('#noteModal').hidden) return;
