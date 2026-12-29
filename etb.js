@@ -81,7 +81,7 @@ function etbPhrases(p, ph) {
     return `${he ? `<span class="he" lang="he" dir="rtl">${H}</span><span class="sep"> — </span>` : ''}<span class="en">${E}</span>${left.map(m => etbMark(p, m)).join('<wbr>')}${(fns || []).map(etbSup).join('')}${(bg || []).map(([t, h, u, k]) => `<button class="etb-bgk${k ? ' k-' + k : ''}" data-bk="${esc(ETB_BGK[k] || 'Background')}" data-bt="${esc(t)}" data-bh="${esc(h)}" data-bu="${esc(u || '')}" title="${esc(ETB_BGK[k] || 'Background')}: ${esc(t)}">${ETB_BGI[k] || 'ⓘ'} ${esc(t)}</button>`).join('')}${j < ph.length - 1 ? '<span class="sep"> — </span>' : ''}<span class="sp"> </span>`;
   });
 }
-const ETB_DAF = new Set(['kiddushin', 'temurah']);   // masechtos with the phrase-by-phrase tzuras hadaf page (daf.html)
+const ETB_DAF = { has: p => !/^jerusalem-/.test(p) };   // every Bavli masechta has the phrase-by-phrase tzuras hadaf page (daf.html)
 function etbSeg(b, a, s, i) {
   const n = i + 1, body = s.b.map(x => x ? etbBox(x, ETB_CLS(x[0]))
     : `<p class="etb-tx">${etbPhrases(b.p, s.ph).join('')}${s.fn ? etbSup(s.fn) : ''}</p>`).join('');

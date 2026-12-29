@@ -97,7 +97,8 @@ def line_map(lines, etb):
     return out
 
 
-gs = json.load(open(J('tools/daf_src', f'gilyon-hashas-{P}.json')))['versions'][0]['text']
+_gp = J('tools/daf_src', f'gilyon-hashas-{P}.json')
+gs = json.load(open(_gp))['versions'][0]['text'] if os.path.exists(_gp) else []   # Gilyon HaShas only where its source file is present
 os.makedirs(J('data/daf', P), exist_ok=True)
 amudim = sorted((f[:-8] for f in os.listdir(J('data/etb', P)) if f.endswith('.json.gz')), key=lambda a: (int(a[:-1]), a[-1]))
 stats = dict(em=0, ms=0, rid=0, gh=0)

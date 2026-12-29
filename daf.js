@@ -2,14 +2,14 @@
    Gemara from the Elucidated Talmud (data/etb/<m>), Rashi and Tosafos from the bilingual editions (data/tos/rashi-<m>, tos-<m>), margins from data/daf/<m>.
    Every phrase is its own unit: hover/click/keys select one phrase and show its English, context and notes. */
 (() => {
-  const MAS = { kiddushin: { n: 'Kiddushin', he: 'קִדּוּשִׁין', t: 'Kiddushin', last: 82 }, temurah: { n: 'Temurah', he: 'תְּמוּרָה', t: 'Temurah', last: 34, lastA: true } };
+  const MAS = {"berakhot":{"n":"Berachos","he":"ברכות","t":"Berachos","a":["2a","64a"]},"shabbat":{"n":"Shabbos","he":"שבת","t":"Shabbos","a":["2a","157b"]},"eruvin":{"n":"Eruvin","he":"עירובין","t":"Eruvin","a":["2a","105a"]},"pesachim":{"n":"Pesachim","he":"פסחים","t":"Pesachim","a":["2a","121b"]},"rosh-hashanah":{"n":"Rosh Hashanah","he":"ראש השנה","t":"Rosh Hashanah","a":["2a","35a"]},"yoma":{"n":"Yoma","he":"יומא","t":"Yoma","a":["2a","88a"]},"sukkah":{"n":"Sukkah","he":"סוכה","t":"Sukkah","a":["2a","56b"]},"beitzah":{"n":"Beitzah","he":"ביצה","t":"Beitzah","a":["2a","40b"]},"taanit":{"n":"Taanis","he":"תענית","t":"Taanis","a":["2a","31a"]},"megillah":{"n":"Megillah","he":"מגילה","t":"Megillah","a":["2a","32a"]},"moed-katan":{"n":"Moed Katan","he":"מועד קטן","t":"Moed Katan","a":["2a","29a"]},"chagigah":{"n":"Chagigah","he":"חגיגה","t":"Chagigah","a":["2a","27a"]},"yevamot":{"n":"Yevamos","he":"יבמות","t":"Yevamos","a":["2a","122b"]},"ketubot":{"n":"Kesubos","he":"כתובות","t":"Kesubos","a":["2a","112b"]},"nedarim":{"n":"Nedarim","he":"נדרים","t":"Nedarim","a":["2a","91b"]},"nazir":{"n":"Nazir","he":"נזיר","t":"Nazir","a":["2a","66b"]},"sotah":{"n":"Sotah","he":"סוטה","t":"Sotah","a":["2a","49b"]},"gittin":{"n":"Gittin","he":"גיטין","t":"Gittin","a":["2a","90b"]},"kiddushin":{"n":"Kiddushin","he":"קִדּוּשִׁין","t":"Kiddushin","a":["2a","82b"]},"bava-kamma":{"n":"Bava Kamma","he":"בבא קמא","t":"Bava Kamma","a":["2a","119b"]},"bava-metzia":{"n":"Bava Metzia","he":"בבא מציעא","t":"Bava Metzia","a":["2a","119a"]},"bava-batra":{"n":"Bava Basra","he":"בבא בתרא","t":"Bava Basra","a":["2a","176b"]},"sanhedrin":{"n":"Sanhedrin","he":"סנהדרין","t":"Sanhedrin","a":["2a","113b"]},"makkot":{"n":"Makkos","he":"מכות","t":"Makkos","a":["2a","24b"]},"shevuot":{"n":"Shevuos","he":"שבועות","t":"Shevuos","a":["2a","49b"]},"avodah-zarah":{"n":"Avodah Zarah","he":"עבודה זרה","t":"Avodah Zarah","a":["2a","76b"]},"horayot":{"n":"Horayos","he":"הוריות","t":"Horayos","a":["2a","14a"]},"zevachim":{"n":"Zevachim","he":"זבחים","t":"Zevachim","a":["2a","120b"]},"menachot":{"n":"Menachos","he":"מנחות","t":"Menachos","a":["2a","110a"]},"chullin":{"n":"Chullin","he":"חולין","t":"Chullin","a":["2a","142a"]},"bekhorot":{"n":"Bechoros","he":"בכורות","t":"Bechoros","a":["2a","61a"]},"arakhin":{"n":"Arachin","he":"ערכין","t":"Arachin","a":["2a","34a"]},"temurah":{"n":"Temurah","he":"תְּמוּרָה","t":"Temurah","a":["2a","34a"]},"keritot":{"n":"Kerisos","he":"כריתות","t":"Kerisos","a":["2a","28b"]},"meilah":{"n":"Me'ilah","he":"מעילה","t":"Me'ilah","a":["2a","22a"]},"tamid":{"n":"Tamid","he":"תמיד","t":"Tamid","a":["25b","33b"]},"niddah":{"n":"Niddah","he":"נדה","t":"Niddah","a":["2a","73a"]}};   // every Bavli masechta in the Elucidated Talmud: first and last amud
   const qm = new URLSearchParams(location.search).get('m');
   const P = MAS[qm] ? qm : (MAS[(() => { try { return localStorage.getItem('akiva:daf:m'); } catch { return ''; } })()] ? localStorage.getItem('akiva:daf:m') : 'kiddushin');
   const M = MAS[P];
   try { localStorage.setItem('akiva:daf:m', P); } catch {}
   if (qm !== P) history.replaceState(null, '', '?m=' + P + location.hash);
   const AMUDIM = [];
-  for (let d = 2; d <= M.last; d++) { AMUDIM.push(d + 'a'); if (!(M.lastA && d === M.last)) AMUDIM.push(d + 'b'); }
+  { const [f, l] = M.a, fd = parseInt(f, 10), ld = parseInt(l, 10); for (let d = fd; d <= ld; d++) { if (!(d === fd && f.endsWith('b'))) AMUDIM.push(d + 'a'); if (!(d === ld && l.endsWith('a'))) AMUDIM.push(d + 'b'); } }
   const COLS = ['g', 'r', 't'];
   const NAME = { g: 'Gemara', r: 'Rashi', t: 'Tosafos' };
   const HE = { g: 'גְּמָרָא', r: 'רַשִׁ״י', t: 'תּוֹסָפוֹת' };
@@ -258,7 +258,7 @@
     const st = d.createElement('style'); st.textContent = '.dafsel{background:#fff176!important;border-radius:4px;box-shadow:0 0 0 2px #e2c044}.dafseg{outline:2px solid #e2c044;outline-offset:6px;border-radius:12px}.etb-daf{display:none!important}';
     d.head.appendChild(st);
     const app = d.getElementById('app'); if (app) app.classList.add('nav-off');
-    trWin.addEventListener('hashchange', () => { const m = trWin.location.hash.match(/^#\/(?:elucidated|rashi|tosafos)\/(?:rashi-|tos-)?([\w-]+)\/(\d+[ab])/); if (m && m[1] === P && m[2] !== amud) load(m[2]); });
+    trWin.addEventListener('hashchange', () => { const m = trWin.location.hash.match(/^#\/(?:elucidated|rashi|tosafos)\/(?:rashi-|rashbam-|tos-)?([\w-]+)\/(\d+[ab])/); if (m && m[1] === P && m[2] !== amud) load(m[2]); });
     d.addEventListener('click', e => {
       if (e.target.closest('a,button,sup,summary,details')) return;
       const sp = e.target.closest('.he, .en'); if (!sp) return;
@@ -292,7 +292,7 @@
       const d = trf().contentDocument; if (!d) return;
       const box = kind === 'g' ? d.querySelector('section.eseg[data-i="' + blk + '"]') : d.getElementById('d' + (blk + 1));
       const fresh = !nav || !old || !old.isConnected;
-      if (box && fresh && (kind === 'g' || trWin.location.hash.includes('/' + (kind === 'r' ? 'rashi-' : 'tos-') + P + '/'))) {
+      if (box && fresh && (kind === 'g' || trWin.location.hash.includes(ROUTE[kind].slice(1) + '/'))) {
         d.querySelectorAll('.dafsel').forEach(x => x.classList.remove('dafsel')); d.querySelectorAll('.dafseg').forEach(x => x.classList.remove('dafseg'));
         const he = (kind === 'g' ? box.querySelectorAll('.etb-tx .he') : box.querySelectorAll('.he'))[k];
         if (he) { he.classList.add('dafsel'); let en = he.nextElementSibling; while (en && !en.classList.contains('en')) en = en.nextElementSibling; if (en) en.classList.add('dafsel'); }
@@ -340,10 +340,14 @@
   document.fonts && document.fonts.ready.then(() => layout());
 
   async function load(a, keep) {
-    if (!AMUDIM.includes(a)) a = '2a';
+    if (!AMUDIM.includes(a)) a = AMUDIM[0];
     amud = a; store.set(KEY, a); if (location.hash.slice(1) !== a) history.replaceState(null, '', '#' + a);
     $('amud').value = a; trAmud(a);
-    const [etb, ra, to, mg] = await Promise.all([gz(`data/etb/${P}/${a}.json.gz`), gz(`data/tos/rashi-${P}/${a}.json.gz`), gz(`data/tos/tos-${P}/${a}.json.gz`), gz(`data/daf/${P}/${a}.json.gz`)]);
+    let [etb, ra, to, mg] = await Promise.all([gz(`data/etb/${P}/${a}.json.gz`), gz(`data/tos/rashi-${P}/${a}.json.gz`), gz(`data/tos/tos-${P}/${a}.json.gz`), gz(`data/daf/${P}/${a}.json.gz`)]);
+    // Bava Basra from 29a and Pesachim's tenth perek have the Rashbam in Rashi's place
+    let rb = false; if (P === 'bava-batra' || P === 'pesachim') { const x = await gz(`data/tos/rashbam-${P}/${a}.json.gz`); if (x && x.d && x.d.length) { ra = x; rb = true; } }
+    ROUTE.r = '#/rashi/' + (rb ? 'rashbam-' : 'rashi-') + P;
+    NAME.r = rb ? 'Rashbam' : 'Rashi'; HE.r = rb ? 'רַשְׁבַּ״ם' : 'רַשִׁ״י';
     await ready;
     if (amud !== a) return;
     U = { g: [], r: [], t: [] }; rev = {};
@@ -607,7 +611,8 @@
   tog('nik', 'nonik', 'akiva:daf:nonik', true);
   tog('cnik', 'cnik', 'akiva:daf:cnik', true);
   $('cnik').addEventListener('click', () => { const keep = { col: cur.col, i: cur.i }; load(amud, keep).then(() => select(keep.col, keep.i, { scroll: false })); });
-  $('mas').value = P; $('mas').onchange = () => { location.href = 'daf.html?m=' + $('mas').value + '#2a'; };
+  { const ms = $('mas'); ms.innerHTML = ''; Object.entries(MAS).forEach(([k, v]) => ms.appendChild(new Option(v.n, k))); }
+  $('mas').value = P; $('mas').onchange = () => { location.href = 'daf.html?m=' + $('mas').value; };
   $('back').href = './#/elucidated/' + P; $('ttl').textContent = 'Tzuras HaDaf · ' + M.n; document.title = 'Tzuras HaDaf — ' + M.n + ' | Shas & Halachah Library';
   trf().addEventListener('load', trHook);
   /* draggable dividers: daf | translation, and translation / notes */
@@ -667,5 +672,5 @@
   $('help').onclick = e => { if (e.target.id === 'help') $('help').classList.remove('on'); };
   window.addEventListener('hashchange', () => { const a = location.hash.slice(1); if (a && a !== amud) load(a); });
 
-  load(location.hash.slice(1) || store.get(KEY, '2a'));
+  load(location.hash.slice(1) || store.get(KEY, AMUDIM[0]));
 })();
