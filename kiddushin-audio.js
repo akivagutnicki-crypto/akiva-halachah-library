@@ -33,6 +33,7 @@
     for (const [a, n, clips, aliases = []] of data.groups) {
       const list = [], ref = a + ':' + n;
       byRef.set(ref, list);
+      // A time cue points into the first part. Keep the complete group in the queue.
       for (const alias of aliases) byRef.set(alias, list);
       for (const [id, pack, offset, length, secs] of clips) {
         const t = { book, a, n, id, pack, offset, length, secs, p: list.length + 1, parts: clips.length, index: queue.length,
@@ -44,6 +45,10 @@
     for (const [ref, refs] of Object.entries(data.combined || {})) {
       const clips = refs.flatMap(r => byRef.get(r) || []);
       if (clips.length) byRef.set(ref, clips);
+    }
+    for (const ref of Object.keys(data.cues || {})) {
+      const parts = byRef.get(ref);
+      if (parts?.length > 1) byRef.set(ref, parts.slice(0, 1));
     }
     const byAmud = new Map();
     for (const [ref, tracks] of byRef) {
@@ -65,7 +70,7 @@
   function trackRow(tracks, note = '', cue = 0) {
     return `<div class="ka-tracks"><span>${tracks[0].extra ? '<bdi dir="rtl" lang="he">' + esc(tracks[0].extra) + '</bdi>' : 'Rabbi Kosman'}</span>${tracks.map((t, j) => {
       const pos = left(t), playing = active === t && media && !media.paused;
-      return `<button class="chip" ${attr(t)} ${cue ? 'data-k-cue="' + cue + '"' : ''} aria-label="${playing ? 'Pause' : 'Play'} ${esc(label(t))}${cue ? ' at ' + fmt(Math.round(cue)) : ''}" aria-pressed="${!!playing}"><span aria-hidden="true">${playing ? '❚❚' : '▶'}</span> ${tracks.length > 1 ? 'Part ' + (j + 1) : playing ? 'Pause' : cue && pos < cue ? 'Listen from ' + fmt(Math.round(cue)) : 'Listen'} · ${fmt(Math.round(t.secs - t.offsetTime))}${pos && pos >= cue && !playing ? ' · Resume ' + fmt(Math.max(0, Math.round(pos - t.offsetTime))) : ''}</button>`;
+      return `<button class="chip" ${attr(t)} ${cue ? 'data-k-cue="' + cue + '"' : ''} aria-label="${playing ? 'Pause' : 'Play'} ${esc(label(t))}${cue ? ' at ' + fmt(Math.round(cue)) : ''}" aria-pressed="${!!playing}"><span aria-hidden="true">${playing ? '❚❚' : '▶'}</span> ${tracks.length > 1 ? 'Part ' + (j + 1) : playing ? 'Pause' : cue ? 'Listen from ' + fmt(Math.round(cue)) : 'Listen'} · ${fmt(Math.round(t.secs - t.offsetTime))}${pos && !cue && !playing ? ' · Resume ' + fmt(Math.max(0, Math.round(pos - t.offsetTime))) : ''}</button>`;
     }).join('')}${note ? '<small class="ka-alert">' + esc(note) + '</small>' : ''}</div>`;
   }
   function refresh() { document.querySelectorAll('kid-audio').forEach(el => el.paint()); }
@@ -108,6 +113,12 @@
         return;
       }
       const tracks = byRef.get(ref);
+      const related = catalog.related?.[ref];
+      if (!tracks && related) {
+        const [k, a, n, detail] = related;
+        this.innerHTML = `<small class="ka-empty">No separate recording for this Tosfos. <a href="${home(k)}/${a}/${n}">Related shiur · ${esc(masterTosfos[k])} ${esc(a)} · Tosfos ${n} ↗</a> ${esc(detail)}</small>`;
+        return;
+      }
       const note = book === 'kiddushin' && ref === '63a:3' ? 'Part of the explanation is missing in the original recording. Playback skips the damaged audio after 1:08.' : tracks?.[0].warning;
       const cue = catalog.cues?.[ref] || 0;
       this.innerHTML = tracks ? trackRow(tracks, catalog.warnings?.[ref] || note, cue) : '<small class="ka-empty">No separate recording for this Tosfos</small>';
@@ -249,7 +260,7 @@
       if (attempt !== token) return;
       media.onloadedmetadata = () => {
         if (attempt !== token || media.currentSrc !== stream) return;
-        const pos = Math.max(t.offsetTime, cue, left(t));
+        const pos = Math.max(t.offsetTime, cue || left(t));
         if (pos > 0 && pos < media.duration) { moving = true; media.currentTime = pos; }
         media.playbackRate = Number(speed.value);
         ready = true; sync();
@@ -278,7 +289,7 @@
       if (t && t === active && ready && !media.ended) {
         const overview = b.closest('[data-page]');
         if (overview) follow(t);
-        if (Number(d.kCue) > media.currentTime) {
+        if (Number(d.kCue) && (media.paused || Number(d.kCue) > media.currentTime)) {
           moving = true; media.currentTime = Number(d.kCue);
           if (media.paused) media.play().catch(retry);
         } else if (media.paused) media.play().catch(() => {});
