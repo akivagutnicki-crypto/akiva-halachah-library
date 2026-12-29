@@ -322,8 +322,13 @@
   function layout() {
     const pgw = document.querySelector('.page').clientWidth; document.body.classList.toggle('narrowdaf', VIEW === 'split' && pgw < 820);
     const daf = $('daf'), g = colEl.g; if (!g) return;
-    if (matchMedia('(max-width:900px)').matches || document.body.classList.contains('ipage') || (VIEW === 'split' && DSIDE !== 'daf')) { daf.style.minHeight = ''; return; }
-    const W = daf.clientWidth, gw = Math.round(W * 0.47), lh = parseFloat(getComputedStyle(daf.querySelector('.half')).lineHeight) || 28;
+    daf.style.zoom = ''; daf.style.width = ''; daf.classList.remove('fit');
+    if (document.body.classList.contains('reflow') || document.body.classList.contains('ipage') || (VIEW === 'split' && DSIDE !== 'daf')) { daf.style.minHeight = ''; return; }
+    // A narrow screen (a phone, or a tablet held upright) keeps the tzuras hadaf: lay the page out at a full daf width and scale it to fit; pinch to zoom in.
+    const DW = 860, avail = daf.clientWidth;
+    let W = avail;
+    if (avail < DW - 20) { daf.style.width = DW + 'px'; daf.style.zoom = (avail / DW).toFixed(4); daf.classList.add('fit'); W = DW; }
+    const gw = Math.round(W * 0.47), lh = parseFloat(getComputedStyle(daf.querySelector('.half')).lineHeight) || 28;
     const top = Math.round(lh * 4 + 24);
     g.style.width = gw + 'px'; g.style.left = Math.round((W - gw) / 2) + 'px'; g.style.top = top + 'px';
     const side = Math.round(gw / 2 + 2 - 14 + 16);
@@ -569,6 +574,7 @@
     else if (k === 'End') select(cur.col, U[cur.col].length - 1);
     else if (k === 'e' || k === 'E') $('inter').click();
     else if (k === 'f' || k === 'F') $('font').click();
+    else if (k === 'w' || k === 'W') $('reflow').click();
     else if (k === 'k' || k === 'K') $('cnik').click();
     else if (k === 'b' || k === 'B') $('bubb').click();
     else if (k === 'n' || k === 'N') $('nik').click();
@@ -594,6 +600,7 @@
     set(store.get(k, on ? '0' : '1') === '1'); b.onclick = () => { set(b.getAttribute('aria-pressed') !== 'true'); layout(); const u = U[cur.col][cur.i]; u && u.el.scrollIntoView({ block: 'center' }); }; };
   tog('inter', 'inter', 'akiva:daf:inter', true);
   tog('font', 'plainfont', 'akiva:daf:rashifont', false);
+  tog('reflow', 'reflow', 'akiva:daf:reflow', true);
   if (store.get('akiva:daf:bubble', null) === null) store.set('akiva:daf:bubble', '1');
   tog('bubb', 'bub', 'akiva:daf:bubble', true);
   tog('nik', 'nonik', 'akiva:daf:nonik', true);
