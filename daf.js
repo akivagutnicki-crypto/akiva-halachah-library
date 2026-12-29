@@ -43,7 +43,7 @@
     let k = null;
     etb.d.forEach((s, b) => {
       if (s.k !== k && (s.k === 'MISHNAH' || s.k === 'GEMARA')) { host.appendChild(mk('span', 'lbl', s.k === 'MISHNAH' ? 'מַתְנִי׳' : 'גְּמָ׳')); k = s.k; }
-      (s.ph || []).forEach((p, pi, arr) => phrase('g', host, { he: p[0], en: p[1], refs: p[2] || [], blk: b, ctx: s.t, kind: s.k, first: pi === 0, last: pi === arr.length - 1 }));
+      (s.ph || []).forEach((p, pi, arr) => phrase('g', host, { he: p[0], en: p[1], refs: p[2] || [], bgs: p[4] || [], blk: b, ctx: s.t, kind: s.k, first: pi === 0, last: pi === arr.length - 1 }));
     });
   }
   function buildCom(col, data, host) {
@@ -263,12 +263,43 @@
     for (const { c, b } of items) { const dh = U[c].find(v => v.blk === b && v.dh); const bt = mk('button', 'bc', (c === 'r' ? 'רש״י' : 'תוספות') + ' ד״ה ' + noNik(dh ? dh.he : '') + ' ←'); bt.onclick = () => select(c, dh.i); cc.appendChild(bt); }
     if (u.col !== 'g') { const g = rev[u.col + (u.blk + 1)] || []; if (g.length) { const bt = mk('button', 'bc', '↩ גמ׳: ' + noNik(U.g[g[0]].he)); bt.onclick = () => select('g', g[0]); cc.appendChild(bt); } }
   }
-  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1, sm: 1, ks: 1, nk: 0 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
-  const LBL = { bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz', nk: 'Rashi/Tosafos with nikkud' };
+  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1, sm: 1, ks: 1, nk: 0, bk: 1, dy: 1 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
+  const LBL = { bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz', nk: 'Rashi/Tosafos with nikkud', bk: 'Sages & concepts', dy: 'Kollel Iyun Hadaf background' };
   const pn = t => SHOW.nk ? t : noNik(t);
   function popSet() {
     const p = $('pset'); p.innerHTML = Object.keys(LBL).map(k => '<label><input type="checkbox" data-k="' + k + '"' + (SHOW[k] ? ' checked' : '') + '> ' + LBL[k] + '</label>').join('');
     p.querySelectorAll('input').forEach(i => i.onchange = () => { SHOW[i.dataset.k] = i.checked ? 1 : 0; store.set('akiva:daf:popshow', JSON.stringify(SHOW)); bubble(U[cur.col][cur.i]); });
+  }
+  /* sages and concepts on the phrase, with the Kollel Iyun Hadaf (dafyomi.co.il) background entry it points to */
+  const DY_RELAY = 'https://akiva-publishing-kisvei-rav-tzadok.akivagutnicki.workers.dev/dafyomi-page?p=';
+  const DYC = {};
+  function bgHtml(u) {
+    if (!SHOW.bk || !u.bgs || !u.bgs.length) return '';
+    return '<div class="bgs">' + u.bgs.map((g, k) => '<div class="bg1"><div class="bgk">' + (g[3] === 'sage' ? '◉ Sage' : 'ⓘ Background') + ' · <b>' + g[0] + '</b></div><div>' + g[1] + '</div>'
+      + (g[2] && SHOW.dy ? '<div class="dy" data-k="' + k + '"><span class="muted">Kollel Iyun Hadaf background…</span></div>' : '') + '</div>').join('') + '</div>';
+  }
+  async function dyEntry(url) {
+    const u = new URL(url), id = decodeURIComponent(u.hash.slice(1));
+    if (!/^\d+$/.test(id)) return null;   // only a numbered entry; an amud-level link stays a link
+    const page = DYC[u.pathname] || (DYC[u.pathname] = fetch(DY_RELAY + encodeURIComponent(u.pathname)).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => new DOMParser().parseFromString(t, 'text/html')));
+    const doc = await page;
+    const a = doc.querySelector('a[name="' + id + '"], [id="' + id + '"]'); if (!a) return null;
+    let blk = a; while (blk.parentElement && blk.parentElement !== doc.body && !/^(P|TR|LI|DIV|TD)$/.test(blk.tagName)) blk = blk.parentElement;
+    const isHead = n => n !== blk && n.querySelector && n.querySelector('a[name]') && /^\d+$/.test(n.querySelector('a[name]').getAttribute('name') || '');
+    const parts = [blk]; let n = blk.nextElementSibling;
+    while (n && parts.length < 14 && !isHead(n)) { parts.push(n); n = n.nextElementSibling; }
+    const clean = el => el.textContent.replace(/\s+/g, ' ').trim();
+    const out = parts.map(clean).filter(Boolean);
+    return out.length ? out : null;
+  }
+  async function fillDy(u) {
+    if (!SHOW.dy || !u.bgs) return;
+    for (const el of $('popb').querySelectorAll('.dy')) {
+      const g = u.bgs[+el.dataset.k], link = '<a href="' + g[2] + '" target="_blank" rel="noopener">Dafyomi Background (Kollel Iyun Hadaf) ↗</a>';
+      try { const t = await dyEntry(g[2]); if (U[cur.col][cur.i] !== u) return;
+        el.innerHTML = t ? '<div class="dyh">' + t[0] + '</div>' + t.slice(1).map(x => '<p>' + x.replace(/</g, '&lt;') + '</p>').join('') + '<div class="dyc">From the Kollel Iyun Hadaf of Har Nof (dafyomi.co.il). ' + link + '</div>' : link;
+      } catch { el.innerHTML = link; }
+    }
   }
   function bubble(u) {
     const pop = $('pop');
@@ -289,9 +320,11 @@
     const fns = SHOW.fn && (noteG || nn) ? '<div class="nh">NOTES' + (S && u.last && S.fn ? ' · ' + S.fn : '') + '</div>' + noteG + nn : '';
     $('popb').innerHTML = before
       + '<div class="bh">' + (S ? '<div class="sct">' + (S.k === 'MISHNAH' ? 'Mishnah' : 'Gemara') + ' · ' + S.t + '</div>' : '') + '<span class="he">' + (u.col === 'g' ? (document.body.classList.contains('nonik') ? noNik(u.he) : u.he) : pn(u.he)) + '</span> — ' + fmtEn(u.en) + '</div>'
+      + bgHtml(u)
       + after
       + (com ? '<div class="cm2">' + com + '</div>' : '')
       + fns;
+    fillDy(u);
     $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('popb').querySelectorAll('.bk').forEach(x => x.onclick = () => select(x.dataset.c, U[x.dataset.c].find(v => v.blk === +x.dataset.b).i));
     pop.hidden = false; document.body.classList.add('popopen');
