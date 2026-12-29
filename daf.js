@@ -230,17 +230,31 @@
     for (const { c, b } of items) { const dh = U[c].find(v => v.blk === b && v.dh); const bt = mk('button', 'bc', (c === 'r' ? 'רש״י' : 'תוספות') + ' ד״ה ' + noNik(dh ? dh.he : '') + ' ←'); bt.onclick = () => select(c, dh.i); cc.appendChild(bt); }
     if (u.col !== 'g') { const g = rev[u.col + (u.blk + 1)] || []; if (g.length) { const bt = mk('button', 'bc', '↩ גמ׳: ' + noNik(U.g[g[0]].he)); bt.onclick = () => select('g', g[0]); cc.appendChild(bt); } }
   }
+  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
+  const LBL = { bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes' };
+  function popSet() {
+    const p = $('pset'); p.innerHTML = Object.keys(LBL).map(k => '<label><input type="checkbox" data-k="' + k + '"' + (SHOW[k] ? ' checked' : '') + '> ' + LBL[k] + '</label>').join('');
+    p.querySelectorAll('input').forEach(i => i.onchange = () => { SHOW[i.dataset.k] = i.checked ? 1 : 0; store.set('akiva:daf:popshow', JSON.stringify(SHOW)); bubble(U[cur.col][cur.i]); });
+  }
   function bubble(u) {
     const pop = $('pop');
     if (!document.body.classList.contains('bub') || pop.dataset.min === '1') { pop.hidden = true; return; }
-    const notesG = u.col === 'g' && U.g._etb ? (() => { const s = U.g._etb.d[u.blk]; const n = s && U.g._etb.notes && U.g._etb.notes[s.fn]; const sv = s && (s.b || []).find(b => b && /Shakla/.test(b[0])); return (sv ? '<p class="ctx">' + sv[1] + '</p>' : '') + (n ? '<div class="nt">' + n + '</div>' : ''); })() : '';
+    const S = U.g._etb && u.col === 'g' ? U.g._etb.d[u.blk] : null;
+    const boxKind = t => /Background/i.test(t) ? 'bg' : /Shakla/i.test(t) ? 'sv' : 'el';
+    const box = x => x && SHOW[boxKind(x[0])] ? '<div class="bx ' + boxKind(x[0]) + '"><div class="bt">' + x[0] + '</div>' + x[1] + '</div>' : '';
+    const bl = S ? (S.b || []) : [], cut = bl.indexOf(0);
+    const before = S ? (cut < 0 ? bl : bl.slice(0, cut)).map(box).join('') : '', after = S && cut >= 0 ? bl.slice(cut + 1).map(box).join('') : '';
+    const noteG = S && U.g._etb.notes && U.g._etb.notes[S.fn] ? '<div class="nt">' + U.g._etb.notes[S.fn] + '</div>' : '';
     const nn = (u.fns || []).map(f => notes[u.col][f]).filter(Boolean).map(n => '<div class="nt">' + n + '</div>').join('');
     const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [];
-    const com = document.body.classList.contains('nocom') ? '' : items.map(({ c, b }) => '<div class="bk" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + ' ←</span>' + blkPhrases(c, b).map(v => v.dh ? '<b>' + noNik(v.he) + '</b> –' : cites(noNik(v.he))).join(' ') + '</div>').join('');
-    $('popb').innerHTML = '<div class="bh"><span class="he">' + (u.col === 'g' && !document.body.classList.contains('nonik') ? u.he : noNik(u.he)) + '</span> — ' + fmtEn(u.en) + '</div>'
-      + (u.about ? '<p class="ctx">' + u.about + '</p>' : '')
+    const com = !SHOW.com ? '' : items.map(({ c, b }) => '<div class="bk" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + ' ←</span>' + blkPhrases(c, b).map(v => v.dh ? '<b>' + noNik(v.he) + '</b> –' : cites(noNik(v.he))).join(' ') + '</div>').join('');
+    const fns = SHOW.fn && (noteG || nn) ? '<div class="nh">NOTES</div>' + noteG + nn : '';
+    $('popb').innerHTML = before
+      + '<div class="bh">' + (S ? '<div class="sct">' + (S.k === 'MISHNAH' ? 'Mishnah' : 'Gemara') + ' · ' + S.t + '</div>' : '') + '<span class="he">' + (u.col === 'g' && !document.body.classList.contains('nonik') ? u.he : noNik(u.he)) + '</span> — ' + fmtEn(u.en) + '</div>'
+      + (u.about && SHOW.el ? '<div class="bx el">' + u.about + '</div>' : '')
+      + after
       + (com ? '<div class="cm2">' + com + '</div>' : '')
-      + ((notesG || nn) ? '<div class="nh">NOTES</div>' + notesG + nn : '');
+      + fns;
     $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('popb').querySelectorAll('.bk').forEach(x => x.onclick = () => select(x.dataset.c, U[x.dataset.c].find(v => v.blk === +x.dataset.b).i));
     pop.hidden = false;
@@ -344,7 +358,7 @@
     else if (k === 'f' || k === 'F') $('font').click();
     else if (k === 'b' || k === 'B') $('bubb').click();
     else if (k === 'n' || k === 'N') $('nik').click();
-    else if (k === 'c' || k === 'C') $('comb').click();
+    else if (k === 'c' || k === 'C') { SHOW.com = SHOW.com ? 0 : 1; store.set('akiva:daf:popshow', JSON.stringify(SHOW)); bubble(U[cur.col][cur.i]); }
     else if (k === 'i' || k === 'I') $('ipg').click();
     else if (k === '+' || k === '=') size(1);
     else if (k === '-' || k === '_') size(-1);
@@ -367,10 +381,9 @@
   if (store.get('akiva:daf:bubble', null) === null) store.set('akiva:daf:bubble', '1');
   tog('bubb', 'bub', 'akiva:daf:bubble', true);
   tog('nik', 'nonik', 'akiva:daf:nonik', true);
-  tog('comb', 'nocom', 'akiva:daf:popcom', false);
   tog('ipg', 'ipage', 'akiva:daf:ipage', true);
   $('ipg').addEventListener('click', () => { layout(); select(cur.col, cur.i); });
-  $('comb').addEventListener('click', () => select(cur.col, cur.i, { scroll: false }));
+  $('pgear').onclick = () => { const p = $('pset'); p.hidden = !p.hidden; if (!p.hidden) popSet(); };
   $('bubb').addEventListener('click', () => { $('pop').dataset.min = ''; select(cur.col, cur.i, { scroll: false }); });
   $('nik').addEventListener('click', () => { document.querySelectorAll('.gem .ph .h').forEach(h => { h.innerHTML = document.body.classList.contains('nonik') ? noNik(h.dataset.v) : h.dataset.v; }); layout(); });
   $('pmin').onclick = () => { $('pop').dataset.min = '1'; $('pop').hidden = true; };
