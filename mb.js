@@ -598,6 +598,7 @@
     else if (k === 'End') select(cur.col, U[cur.col].length - 1);
     else if (k === 'e' || k === 'E') $('inter').click();
     else if (k === 'f' || k === 'F') $('font').click();
+    else if (k === 'w' || k === 'W') $('reflow').click();
     else if (k === 'k' || k === 'K') $('cnik').click();
     else if (k === 'b' || k === 'B') $('bubb').click();
     else if (k === 'n' || k === 'N') $('nik').click();
@@ -631,6 +632,7 @@
     set(store.get(k, on ? '0' : '1') === '1'); b.onclick = () => { set(b.getAttribute('aria-pressed') !== 'true'); refresh(); const u = curU(); u && u.el.scrollIntoView({ block: 'center' }); }; };
   tog('inter', 'inter', 'akiva:mb:inter', true);
   tog('font', 'plainfont', 'akiva:mb:rashifont', false);
+  tog('reflow', 'reflow', 'akiva:mb:reflow', true); $('reflow').addEventListener('click', fit);
   if (store.get('akiva:mb:bubble', null) === null) store.set('akiva:mb:bubble', '1');
   tog('bubb', 'bub', 'akiva:mb:bubble', true);
   tog('nik', 'nonik', 'akiva:mb:nonik', true);
@@ -678,7 +680,16 @@
   $('pmin').onclick = () => { $('pop').dataset.min = '1'; $('pop').hidden = true; document.body.classList.remove('popopen'); };
   $('pbig').onclick = () => { $('pop').classList.toggle('big'); bubble(curU()); };
   window.addEventListener('resize', () => setTimeout(() => bubble(curU()), 120));
-  new ResizeObserver(() => document.body.classList.toggle('narrowpg', document.querySelector('.page').clientWidth < 720)).observe(document.querySelector('.page'));
+  // A narrow screen (a phone, or a tablet held upright) keeps the page layout: lay it out at a full page width and scale it to fit; pinch to zoom in. Reflow (W) runs the text in one column instead.
+  function fit() {
+    const m = $('main'), t = document.querySelector('.top'); if (!m) return;
+    m.style.zoom = ''; m.style.width = ''; if (t) t.style.zoom = '';
+    document.body.classList.toggle('narrowpg', document.querySelector('.page').clientWidth < 720);
+    if (document.body.classList.contains('reflow')) return;
+    const DW = 900, avail = m.clientWidth;
+    if (avail < DW - 20) { m.style.width = DW + 'px'; m.style.zoom = (avail / DW).toFixed(4); if (t) t.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
+  }
+  let fz; new ResizeObserver(() => { clearTimeout(fz); fz = setTimeout(fit, 60); }).observe(document.querySelector('.page'));
   let fs = +store.get('akiva:mb:fs', 24);
   const size = d => { fs = Math.max(12, Math.min(48, fs + d)); root.style.setProperty('--fs', fs + 'px'); root.style.setProperty('--cfs', Math.round(fs * .66) + 'px'); store.set('akiva:mb:fs', fs); setTimeout(() => bubble(curU()), 50); };
   const ZS = [75, 85, 100, 115, 130, 150, 175, 200], zs = $('zoom'); ZS.forEach(z => zs.appendChild(new Option(z + '%', z)));
