@@ -202,6 +202,59 @@
     e.preventDefault(); e.stopPropagation(); srcPop(a.dataset.ref, a, a.dataset.lbl || '');
   }, true);
 
+  /* ---------- the translation page (the Elucidated Talmud page itself), alone or split beside the daf ---------- */
+  let VIEW = store.get('akiva:daf:view', 'daf'), trWin = null, fromTr = false;
+  const trf = () => $('trf');
+  function trAmud(a) {
+    if (VIEW === 'daf') return;
+    const f = trf(), h = '#/elucidated/' + P + '/' + a;
+    if (!f.getAttribute('src')) f.src = './' + h;
+    else if (trWin && !trWin.location.hash.startsWith(h)) trWin.location.hash = h;
+  }
+  function trHook() {
+    const f = trf(); trWin = f.contentWindow; const d = f.contentDocument; if (!d || d.__dafHooked) return; d.__dafHooked = 1;
+    const st = d.createElement('style'); st.textContent = '.dafsel{background:#fff176!important;border-radius:4px;box-shadow:0 0 0 2px #e2c044}.dafseg{outline:2px solid #e2c044;outline-offset:6px;border-radius:12px}';
+    d.head.appendChild(st);
+    const app = d.getElementById('app'); if (app) app.classList.add('nav-off');
+    trWin.addEventListener('hashchange', () => { const m = trWin.location.hash.match(new RegExp('^#/elucidated/' + P + '/(\\d+[ab])')); if (m && m[1] !== amud) load(m[1]); });
+    d.addEventListener('click', e => {
+      if (e.target.closest('a,button,sup')) return;
+      const sp = e.target.closest('.etb-tx .he, .etb-tx .en'); if (!sp) return;
+      const sec = sp.closest('section.eseg'); if (!sec) return;
+      const b = +sec.dataset.i, hes = [...sec.querySelectorAll('.etb-tx .he')];
+      let he = sp;
+      while (he && !(he.classList && he.classList.contains('he'))) he = he.previousElementSibling;
+      const k = Math.max(0, hes.indexOf(he));
+      const u = U.g.filter(v => v.blk === b)[k]; if (u) { fromTr = true; $('pop').dataset.min = ''; select('g', u.i); fromTr = false; }
+    });
+  }
+  async function trSync(u) {
+    if (VIEW !== 'split' || !trWin) return;
+    const d = trf().contentDocument; if (!d) return;
+    const g = u.col === 'g' ? u : (rev[u.col + (u.blk + 1)] || []).map(i => U.g[i])[0]; if (!g) return;
+    const k = U.g.filter(v => v.blk === g.blk).indexOf(g);
+    for (let t = 0; t < 24; t++) {
+      const sec = d.querySelector('section.eseg[data-i="' + g.blk + '"]');
+      if (sec) {
+        d.querySelectorAll('.dafsel').forEach(x => x.classList.remove('dafsel')); d.querySelectorAll('.dafseg').forEach(x => x.classList.remove('dafseg'));
+        const he = sec.querySelectorAll('.etb-tx .he')[k];
+        if (he) { he.classList.add('dafsel'); let en = he.nextElementSibling; while (en && !en.classList.contains('en')) en = en.nextElementSibling; if (en) en.classList.add('dafsel'); }
+        else sec.classList.add('dafseg');
+        if (!fromTr) (he || sec).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      await new Promise(r => setTimeout(r, 250));
+    }
+  }
+  function setView(v) {
+    VIEW = v; store.set('akiva:daf:view', v);
+    document.body.classList.toggle('split', v === 'split'); document.body.classList.toggle('tr', v === 'tr');
+    document.querySelectorAll('.seg3 button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+    document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px');
+    if (v !== 'daf' && amud) trAmud(amud);
+    setTimeout(() => { layout(); const u = U[cur.col] && U[cur.col][cur.i]; if (u) { bubble(u); trSync(u); } }, 350);
+  }
+
   function layout() {
     const daf = $('daf'), g = colEl.g; if (!g) return;
     if (matchMedia('(max-width:900px)').matches || document.body.classList.contains('ipage')) { daf.style.minHeight = ''; return; }
@@ -218,7 +271,7 @@
   async function load(a, keep) {
     if (!AMUDIM.includes(a)) a = '2a';
     amud = a; store.set(KEY, a); if (location.hash.slice(1) !== a) history.replaceState(null, '', '#' + a);
-    $('amud').value = a;
+    $('amud').value = a; trAmud(a);
     const [etb, ra, to, mg] = await Promise.all([gz(`data/etb/${P}/${a}.json.gz`), gz(`data/tos/rashi-${P}/${a}.json.gz`), gz(`data/tos/tos-${P}/${a}.json.gz`), gz(`data/daf/${P}/${a}.json.gz`)]);
     await ready;
     if (amud !== a) return;
@@ -356,7 +409,7 @@
     pop.style.width = w + 'px';
     let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, Math.min(page.width - w - 12, x));
     pop.style.left = x + 'px';
-    const floor = Math.min(innerHeight, $('dock').getBoundingClientRect().top) - 14, roomB = floor - r.bottom - 14, roomA = r.top - 60 - 14;
+    const dk = $('dock').getBoundingClientRect(), floor = (dk.height ? Math.min(innerHeight, dk.top) : innerHeight) - 14, roomB = floor - r.bottom - 14, roomA = r.top - 60 - 14;
     const up = roomB < 260 && roomA > roomB;
     $('popb').style.maxHeight = Math.max(140, Math.min(innerHeight * .56, (up ? roomA : roomB) - 60)) + 'px';
     pop.classList.toggle('up', up);
@@ -386,8 +439,8 @@
     if (c !== 'g') blkPhrases(c, u.blk).forEach(v => v !== u && v.el.classList.add('lk'));
     document.querySelectorAll('.mg .e.on').forEach(e => e.classList.remove('on'));
     if (c === 'g') document.querySelectorAll('.mg .e[data-p="' + i + '"]').forEach(e => e.classList.add('on'));
-    show(u);
-    if (o.scroll !== false) { const r = u.el.getBoundingClientRect(), dock = matchMedia('(max-width:900px)').matches ? innerHeight * .4 : document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top; if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } }
+    show(u); trSync(u);
+    if (o.scroll !== false && VIEW === 'split') { u.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } else if (o.scroll !== false) { const r = u.el.getBoundingClientRect(), dock = matchMedia('(max-width:900px)').matches ? innerHeight * .4 : document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top; if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } }
     return true;
   }
 
@@ -450,7 +503,9 @@
     else if (k === 'b' || k === 'B') $('bubb').click();
     else if (k === 'n' || k === 'N') $('nik').click();
     else if (k === 'c' || k === 'C') { SHOW.com = SHOW.com ? 0 : 1; store.set('akiva:daf:popshow', JSON.stringify(SHOW)); bubble(U[cur.col][cur.i]); }
-    else if (k === 'i' || k === 'I') $('ipg').click();
+    else if (k === 'i' || k === 'I') setView(VIEW === 'tr' ? 'daf' : 'tr');
+    else if (k === 's' || k === 'S') setView(VIEW === 'split' ? 'daf' : 'split');
+    else if (k === 'd' || k === 'D') setView('daf');
     else if (k === '+' || k === '=') size(1);
     else if (k === '-' || k === '_') size(-1);
     else if (k === '?') help.classList.add('on');
@@ -472,9 +527,11 @@
   if (store.get('akiva:daf:bubble', null) === null) store.set('akiva:daf:bubble', '1');
   tog('bubb', 'bub', 'akiva:daf:bubble', true);
   tog('nik', 'nonik', 'akiva:daf:nonik', true);
-  tog('ipg', 'ipage', 'akiva:daf:ipage', true);
   tog('cnik', 'cnik', 'akiva:daf:cnik', true);
   $('cnik').addEventListener('click', () => { const keep = { col: cur.col, i: cur.i }; load(amud, keep).then(() => select(keep.col, keep.i, { scroll: false })); });
+  trf().addEventListener('load', trHook);
+  document.querySelectorAll('.seg3 button').forEach(b => b.onclick = () => setView(b.dataset.view));
+  setView(VIEW);
   $('menu').onclick = () => { const h = document.querySelector('header'); h.classList.toggle('open'); $('menu').setAttribute('aria-expanded', h.classList.contains('open')); };
   const FONTS = [['frank', 'Frank Ruhl', '"Frank Ruhl Libre","Noto Serif Hebrew",serif', 'Frank+Ruhl+Libre:wght@400;500;700'], ['david', 'David', '"David Libre","David","Noto Serif Hebrew",serif', 'David+Libre:wght@400;500;700'], ['noto', 'Noto Serif Hebrew', '"Noto Serif Hebrew","Frank Ruhl Libre",serif', 'Noto+Serif+Hebrew:wght@400;500;700'], ['rashi', 'Rashi script', '"Noto Rashi Hebrew","Frank Ruhl Libre",serif', 'Noto+Rashi+Hebrew:wght@400;500;700'], ['heebo', 'Heebo (sans)', '"Heebo","Noto Sans Hebrew",sans-serif', 'Heebo:wght@400;500;700'], ['rubik', 'Rubik (sans)', '"Rubik","Noto Sans Hebrew",sans-serif', 'Rubik:wght@400;500;700']];
   const fsel = $('hefont'); FONTS.forEach(f => fsel.appendChild(new Option(f[1], f[0])));
@@ -485,7 +542,6 @@
   psize(0); $('psm').onclick = () => { psize(-.1); bubble(U[cur.col][cur.i]); }; $('pbg').onclick = () => { psize(.1); bubble(U[cur.col][cur.i]); };
   const dockH = () => document.documentElement.style.setProperty('--dockh', $('dock').offsetHeight + 'px');
   new ResizeObserver(dockH).observe($('dock')); window.addEventListener('orientationchange', () => setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 300));
-  $('ipg').addEventListener('click', () => { layout(); select(cur.col, cur.i); });
   $('pgear').onclick = () => { const p = $('pset'); p.hidden = !p.hidden; if (!p.hidden) popSet(); };
   $('bubb').addEventListener('click', () => { $('pop').dataset.min = ''; select(cur.col, cur.i, { scroll: false }); });
   $('nik').addEventListener('click', () => { document.querySelectorAll('.gem .ph .h').forEach(h => { h.innerHTML = document.body.classList.contains('nonik') ? noNik(h.dataset.v) : h.dataset.v; }); layout(); });
@@ -493,7 +549,10 @@
   $('pbig').onclick = () => { $('pop').classList.toggle('big'); bubble(U[cur.col][cur.i]); };
   window.addEventListener('resize', () => setTimeout(() => bubble(U[cur.col][cur.i]), 120));
   let fs = +store.get('akiva:daf:fs', 24);
-  const size = d => { fs = Math.max(15, Math.min(32, fs + d)); document.documentElement.style.setProperty('--fs', fs + 'px'); document.documentElement.style.setProperty('--cfs', Math.round(fs * .62) + 'px'); layout(); store.set('akiva:daf:fs', fs); };
+  const size = d => { fs = Math.max(12, Math.min(48, fs + d)); document.documentElement.style.setProperty('--fs', fs + 'px'); document.documentElement.style.setProperty('--cfs', Math.round(fs * .62) + 'px'); layout(); store.set('akiva:daf:fs', fs); };
+  const ZS = [75, 85, 100, 115, 130, 150, 175, 200], zs = $('zoom'); ZS.forEach(z => zs.appendChild(new Option(z + '%', z)));
+  zs.value = ZS.reduce((a, z) => Math.abs(z - fs / 24 * 100) < Math.abs(a - fs / 24 * 100) ? z : a, 100);
+  zs.onchange = () => { fs = Math.round(24 * zs.value / 100); size(0); zs.blur(); };
   size(0); $('smaller').onclick = () => size(-1); $('bigger').onclick = () => size(1);
   const th = store.get('akiva:theme', 'light'); document.documentElement.dataset.theme = th;
   $('theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('akiva:theme', t); };
