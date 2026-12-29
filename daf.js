@@ -54,16 +54,20 @@
       (s.ph || []).forEach((p, pi, arr) => phrase('g', host, { pk: want && !marked && s.k === 'MISHNAH' && noNik(p[0]).startsWith(want) ? (marked = true) : false, he: p[0], en: p[1], refs: p[2] || [], bgs: p[4] || [], blk: b, ctx: s.t, kind: s.k, first: pi === 0, last: pi === arr.length - 1 }));
     });
   }
-  function buildCom(col, data, host) {
+  function buildCom(col, data, host, from = 0, to = Infinity, split = null) {
     if (!data || !data.d || !data.d.length) { host.appendChild(mk('div', 'empty', 'No ' + NAME[col] + ' on this amud.')); return; }
     notes[col] = data.notes || {};
+    let acc = 0;
     data.d.forEach((x, b) => {
+      if (b < from || b >= to) return;
       lastM = null;
-      const blk = mk('span', 'dhblk');
+      let blk = mk('span', 'dhblk');
+      // one commentary over both sides: once half the text is placed, carry on in the left column, mid-dibbur if need be
+      const carry = t => { acc += (t || '').length; if (split && acc >= split.at) { host.appendChild(blk); host.appendChild(document.createTextNode(' ')); host = split.h2; split = null; blk = mk('span', 'dhblk'); } };
       const sum = x.s.filter(s => (!s[2] || !s[2].length) && s[1]).map(s => [s[0] || (col === 'r' ? 'Rashi' : 'Tosafos'), s[1]]);
       phrase(col, blk, { he: x.h, en: x.e, dh: true, blk: b, ctx: 'dibbur hamaschil', sum, fns: [] });
-      blk.appendChild(document.createTextNode(' – '));
-      x.s.forEach(s => (s[2] || []).forEach((p, pi) => phrase(col, blk, { he: p[0], en: p[1], fns: p[2] || [], blk: b, sum, sec: s[0] || s[1] ? [s[0], s[1]] : null, first: pi === 0, ctx: s[0] ? s[0] + (s[1] && s[1].includes(':') ? ' — ' + s[1].split(':')[0] : '') : '' })));
+      blk.appendChild(document.createTextNode(' – ')); carry(x.h);
+      x.s.forEach(s => (s[2] || []).forEach((p, pi) => (carry(p[0]), phrase(col, blk, { he: p[0], en: p[1], fns: p[2] || [], blk: b, sum, sec: s[0] || s[1] ? [s[0], s[1]] : null, first: pi === 0, ctx: s[0] ? s[0] + (s[1] && s[1].includes(':') ? ' — ' + s[1].split(':')[0] : '') : '' }))));
       host.appendChild(blk); host.appendChild(document.createTextNode(' '));
     });
   }
@@ -356,6 +360,21 @@
     $('dl').textContent = dafHe(a).split(' ')[1].replace(/[׳״]/g, '') + (a.endsWith('a') ? '.' : ':');
     $('en').innerHTML = a.toUpperCase() + ' <a class="elu" href="./#/elucidated/' + P + '/' + a + '" target="_blank" title="Full Elucidated Talmud page">Elucidated ↗</a>';
     const daf = $('daf'); daf.innerHTML = '';
+    const has = x => !!(x && x.d && x.d.length);
+    if (has(ra) !== has(to)) {
+      // Only one commentary on this amud (Tamid has no Tosafos, some amudim no Rashi): as in the print, it fills both
+      // sides around the Gemara, starting on the right and continuing on the left.
+      const c = has(ra) ? 'r' : 't', data = c === 'r' ? ra : to;
+      const len = x => (x.h || '').length + x.s.reduce((n, sct) => n + (sct[2] || []).reduce((m, p) => m + (p[0] || '').length, 0), 0);
+      const tot = data.d.reduce((n, x) => n + len(x), 0);
+      const hs = [0, 1].map(k => { const h = mk('div', 'half ' + (k === 0 ? 'r' : 'l')); h.dataset.c = c; h.tabIndex = 0;
+        h.appendChild(mk('div', 'sa')); h.appendChild(mk('div', 'sb'));
+        if (k === 0) h.appendChild(mk('h3', '', HE[c])); else h.classList.add('cont');
+        daf.appendChild(h); return h; });
+      colEl[c] = hs[0];
+      buildCom(c, data, hs[0], 0, Infinity, { h2: hs[1], at: tot / 2 });
+      const other = c === 'r' ? 't' : 'r'; colEl[other] = null;
+    } else {
     const order = a.endsWith('a') ? ['r', 't'] : ['t', 'r']; // Rashi toward the binding (right on amud a, left on amud b)
     order.forEach((c, k) => {
       const h = mk('div', 'half ' + (k === 0 ? 'r' : 'l')); h.dataset.c = c; h.tabIndex = 0;
@@ -364,6 +383,7 @@
       colEl[c] = h; daf.appendChild(h);
       buildCom(c, c === 'r' ? ra : to, h);
     });
+    }
     const g = mk('div', 'gem'); g.dataset.c = 'g'; g.tabIndex = 0; colEl.g = g; daf.appendChild(g);
     buildGem(etb, g); U.g._etb = etb;
     $('nlist').innerHTML = etb ? etb.d.map((x, b) => x.fn && etb.notes && etb.notes[x.fn] ? '<div class="nn" data-b="' + b + '"><b>' + x.fn + '.</b> ' + etb.notes[x.fn] + '</div>' : '').join('') || '<p class="muted">No notes on this amud.</p>' : '';
