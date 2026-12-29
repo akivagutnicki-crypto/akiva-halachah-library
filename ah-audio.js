@@ -35,14 +35,17 @@ const ahAudio = (() => {
     const s = SEC[sec]; if (!s) return;
     const R = (await load())[s].filter(r => r.s <= n && r.e >= n);
     if (!R.length || !host.isConnected || !enabled(sec, n)) return;
-    for (const p of host.querySelectorAll('p[data-a]')) {
-      const m = /^s(\d+)$/.exec(p.dataset.a); if (!m || p.querySelector('.mb-at')) continue;
-      const f = +m[1], list = R.filter(r => covers(r, n, f)); if (!list.length) continue;
-      const starts = list.some(r => r.s === n && r.f === f);
-      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mb-at' + (starts ? ' mb-exact' : ''); btn.dir = 'ltr';
-      btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-label', 'Arukh HaShulchan Yomi on se’if ' + f);
-      btn.textContent = '▶ ' + (starts ? 'Day ' + list.find(r => r.s === n && r.f === f).day + ' begins' : 'AH Yomi');
-      btn.addEventListener('click', () => open(sec, n, f, list));
+    // one player per episode, at the se'if where it begins (or the siman's first se'if when it began in an earlier siman)
+    const P = {}; for (const p of host.querySelectorAll('p[data-a]')) { const m = /^s(\d+)$/.exec(p.dataset.a); if (m && !P[m[1]]) P[m[1]] = p; }
+    const first = Math.min(...Object.keys(P).map(Number));
+    for (const r of R) {
+      const f = r.s === n ? r.f : first, p = P[f]; if (!p || p.querySelector(`.mb-at[data-day="${r.day}"]`)) continue;
+      const to = r.e > n ? 'end of siman' : r.g < 999 ? (r.g === f ? '' : '–' + r.g) : '–end';
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mb-at mb-exact'; btn.dir = 'ltr'; btn.dataset.day = r.day;
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.textContent = `▶ AH Yomi · Day ${r.day} · Se’if ${f}${to === 'end of siman' ? ' to end of siman' : to}`;
+      btn.setAttribute('aria-label', 'Arukh HaShulchan Yomi, Day ' + r.day + ', ' + ref(s, r));
+      btn.addEventListener('click', () => open(sec, n, f, [r]));
       p.append(btn);
     }
   }
