@@ -186,9 +186,17 @@ body.ipage .fnm{align-self:center}
 .seg3 button.on{background:#fff!important;color:var(--green)!important}
 .half:focus,.gem:focus,.half:focus-visible,.gem:focus-visible{outline:none}
 body.split main,body.tr main{max-width:none;height:calc(100vh - var(--hdr,48px));padding:8px;box-sizing:border-box}
-body.split main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+body.split main{display:grid;grid-template-columns:minmax(0,var(--pf,1fr)) 10px minmax(0,var(--tf,1fr));gap:0}
 #trcol{display:none;min-height:0}
-body.split #trcol,body.tr #trcol{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}
+#vsplit,#hsplit{display:none}
+body.split #vsplit{display:block;cursor:col-resize;position:relative}
+body.split #vsplit::after{content:"";position:absolute;top:50%;left:3px;width:4px;height:48px;margin-top:-24px;border-radius:3px;background:var(--line)}
+body.split #vsplit:hover::after,body.dragging #vsplit::after{background:var(--gold)}
+body.split #hsplit{display:block;flex:0 0 8px;cursor:row-resize;position:relative;margin:-4px 0}
+body.split #hsplit::after{content:"";position:absolute;left:50%;top:2px;width:48px;height:4px;margin-left:-24px;border-radius:3px;background:var(--line)}
+body.split #hsplit:hover::after,body.dragging #hsplit::after{background:var(--gold)}
+body.dragging,body.dragging *{user-select:none!important}body.dragging iframe{pointer-events:none}
+body.split #trcol,body.tr #trcol{display:flex;flex-direction:column;gap:4px;height:100%;min-height:0}
 body.split #trf,body.tr #trf{display:block;flex:1 1 60%;min-height:0;height:auto}
 #npane{display:none;flex:0 0 38%;min-height:0;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 body.split #npane{display:flex}body.split.nsmall #npane{flex-basis:44px}
@@ -201,14 +209,15 @@ body.split #npane{display:flex}body.split.nsmall #npane{flex-basis:44px}
 #nlist .nn.on{background:#fff176}
 [data-theme=dark] #nlist .nn.on{background:#5a5320}
 #nlist a{color:var(--link)}
-body.split #trcol{grid-column:2;grid-row:1}body.split .page{grid-column:1;grid-row:1}
-@media (max-width:900px){body.split #trcol{grid-row:2;grid-column:1}body.split .page{grid-row:1;grid-column:1}}
+body.split #trcol{grid-column:3;grid-row:1}body.split .page{grid-column:1;grid-row:1}body.split #vsplit{grid-column:2;grid-row:1}
+@media (max-width:900px){body.split #vsplit{display:none}body.split #trcol{grid-row:2;grid-column:1}body.split .page{grid-row:1;grid-column:1}}
 body.split .page{overflow:auto;height:100%;padding:12px 14px 30vh}
 body.split .body{grid-template-columns:110px minmax(0,1fr) 110px;gap:10px}
 body.split .mg{font-size:10.5px}
+body.narrowdaf .body{grid-template-columns:1fr!important}body.narrowdaf .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;order:2}
 body.tr .page{display:none}
 body.split #dock,body.tr #dock{display:none}
-@media (max-width:900px){body.split main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+@media (max-width:900px){body.split main{grid-template-columns:1fr!important;grid-template-rows:1fr 1fr}}
 @media (max-width:1250px){.body{grid-template-columns:1fr}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;order:2}}
 @media (max-height:500px) and (orientation:landscape){#popb{max-height:34vh!important}body.popopen #ce{display:none}#pe{font-size:15px}#cc{display:none}.top{margin-bottom:4px}}
 @media (max-width:900px){
@@ -251,7 +260,7 @@ body.popopen #ce{padding:2px}
   <button id="hbtn" title="Keyboard and trackpad help (?)">?</button>
   </div>
 </header>
-<main><div id="trcol"><iframe id="trf" title="Translation page" loading="lazy"></iframe><div id="npane"><div class="nph"><button id="ntog" title="Smaller / larger">⌃⌄</button><span>Notes</span><span></span></div><div id="nlist"></div></div></div><div class="page">
+<main><div id="vsplit" title="Drag to resize"></div><div id="trcol"><iframe id="trf" title="Translation page" loading="lazy"></iframe><div id="hsplit" title="Drag to resize"></div><div id="npane"><div class="nph"><button id="ntog" title="Smaller / larger">⌃⌄</button><span>Notes</span><span></span></div><div id="nlist"></div></div></div><div class="page">
   <div class="top"><span class="dl" id="dl"></span><span class="ti" id="ti"></span><span class="en" id="en"></span></div>
   <div class="body"><aside class="mg" id="mgR"></aside><div class="daf" id="daf"></div><aside class="mg" id="mgL"></aside></div>
   <div id="pop" hidden><div class="pt"><span><button id="pbig" title="Wider">⤢</button><button id="pgear" title="Choose what the pop-up shows">⚙</button><button id="psm" title="Smaller pop-up text">A−</button><button id="pbg" title="Larger pop-up text">A+</button></span><button id="pmin" title="Close (Esc)">—</button></div><div id="pset" hidden></div><div id="popb"></div></div>
@@ -277,6 +286,6 @@ body.popopen #ce{padding:2px}
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> Rashi/Tosafos in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Gemara nikkud · <kbd>D</kbd> daf · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>E</kbd> English inline · <kbd>K</kbd> Rashi/Tosafos nikkud on the daf · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="daf.js?v=27"></script>
+<script src="daf.js?v=29"></script>
 </body>
 </html>

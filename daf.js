@@ -264,6 +264,7 @@
   }
 
   function layout() {
+    const pgw = document.querySelector('.page').clientWidth; document.body.classList.toggle('narrowdaf', VIEW === 'split' && pgw < 820);
     const daf = $('daf'), g = colEl.g; if (!g) return;
     if (matchMedia('(max-width:900px)').matches || document.body.classList.contains('ipage')) { daf.style.minHeight = ''; return; }
     const W = daf.clientWidth, gw = Math.round(W * 0.47), lh = parseFloat(getComputedStyle(daf.querySelector('.half')).lineHeight) || 28;
@@ -541,6 +542,19 @@
   tog('cnik', 'cnik', 'akiva:daf:cnik', true);
   $('cnik').addEventListener('click', () => { const keep = { col: cur.col, i: cur.i }; load(amud, keep).then(() => select(keep.col, keep.i, { scroll: false })); });
   trf().addEventListener('load', trHook);
+  /* draggable dividers: daf | translation, and translation / notes */
+  const root = document.documentElement;
+  const setP = p => { p = Math.max(.2, Math.min(.8, p)); root.style.setProperty('--pf', p + 'fr'); root.style.setProperty('--tf', (1 - p) + 'fr'); return p; };
+  let SP = setP(+store.get('akiva:daf:splitp', .5));
+  const NB = +store.get('akiva:daf:notesh', 0); if (NB) $('npane').style.flexBasis = NB + 'px';
+  function drag(el, move, done) { el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); document.body.classList.add('dragging');
+    const mv = ev => move(ev), up = () => { el.removeEventListener('pointermove', mv); document.body.classList.remove('dragging'); done(); };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up, { once: true }); }); }
+  let lt = 0;
+  drag($('vsplit'), e => { const r = document.querySelector('main').getBoundingClientRect(); SP = setP((r.right - e.clientX) / r.width); if (Date.now() - lt > 120) { lt = Date.now(); layout(); } },
+    () => { store.set('akiva:daf:splitp', SP); layout(); const u = U[cur.col][cur.i]; if (u) bubble(u); });
+  drag($('hsplit'), e => { const r = $('trcol').getBoundingClientRect(); const b = Math.max(44, Math.min(r.height - 120, r.bottom - e.clientY)); $('npane').style.flexBasis = b + 'px'; document.body.classList.remove('nsmall'); },
+    () => store.set('akiva:daf:notesh', parseInt($('npane').style.flexBasis) || 0));
   if (store.get('akiva:daf:nsmall', '0') === '1') document.body.classList.add('nsmall');
   $('ntog').onclick = () => { const on = document.body.classList.toggle('nsmall'); store.set('akiva:daf:nsmall', on ? '1' : '0'); };
   document.querySelectorAll('.seg3 button').forEach(b => b.onclick = () => setView(b.dataset.view));
