@@ -228,7 +228,15 @@
       const u = U.g.filter(v => v.blk === b)[k]; if (u) { fromTr = true; $('pop').dataset.min = ''; select('g', u.i); fromTr = false; }
     });
   }
+  function noteSync(u) {
+    if (VIEW !== 'split') return;
+    const g = u.col === 'g' ? u : (rev[u.col + (u.blk + 1)] || []).map(i => U.g[i])[0];
+    document.querySelectorAll('#nlist .nn.on').forEach(x => x.classList.remove('on'));
+    const n = g && $('nlist').querySelector('.nn[data-b="' + g.blk + '"]');
+    if (n) { n.classList.add('on'); const L = $('nlist'); L.scrollTo({ top: n.offsetTop - L.offsetTop - 8, behavior: 'smooth' }); }
+  }
   async function trSync(u) {
+    noteSync(u);
     if (VIEW !== 'split' || !trWin) return;
     const d = trf().contentDocument; if (!d) return;
     const g = u.col === 'g' ? u : (rev[u.col + (u.blk + 1)] || []).map(i => U.g[i])[0]; if (!g) return;
@@ -291,6 +299,9 @@
     });
     const g = mk('div', 'gem'); g.dataset.c = 'g'; g.tabIndex = 0; colEl.g = g; daf.appendChild(g);
     buildGem(etb, g); U.g._etb = etb;
+    $('nlist').innerHTML = etb ? etb.d.map((x, b) => x.fn && etb.notes && etb.notes[x.fn] ? '<div class="nn" data-b="' + b + '"><b>' + x.fn + '.</b> ' + etb.notes[x.fn] + '</div>' : '').join('') || '<p class="muted">No notes on this amud.</p>' : '';
+    $('nlist').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
+    $('nlist').querySelectorAll('.nn').forEach(n => n.onclick = e => { if (e.target.closest('a')) return; const v = U.g.find(w => w.blk === +n.dataset.b); if (v) { $('pop').dataset.min = ''; select('g', v.i); } });
     margins(mg, a);
     layout();
     // links Gemara phrase → dibbur (and back)
@@ -530,6 +541,8 @@
   tog('cnik', 'cnik', 'akiva:daf:cnik', true);
   $('cnik').addEventListener('click', () => { const keep = { col: cur.col, i: cur.i }; load(amud, keep).then(() => select(keep.col, keep.i, { scroll: false })); });
   trf().addEventListener('load', trHook);
+  if (store.get('akiva:daf:nsmall', '0') === '1') document.body.classList.add('nsmall');
+  $('ntog').onclick = () => { const on = document.body.classList.toggle('nsmall'); store.set('akiva:daf:nsmall', on ? '1' : '0'); };
   document.querySelectorAll('.seg3 button').forEach(b => b.onclick = () => setView(b.dataset.view));
   setView(VIEW);
   $('menu').onclick = () => { const h = document.querySelector('header'); h.classList.toggle('open'); $('menu').setAttribute('aria-expanded', h.classList.contains('open')); };
