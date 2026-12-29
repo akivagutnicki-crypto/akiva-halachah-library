@@ -581,7 +581,7 @@
     else if (k === 'f' || k === 'F') $('font').click();
     else if (k === 'w' || k === 'W') $('reflow').click();
     else if (k === 'k' || k === 'K') $('cnik').click();
-    else if (k === 'b' || k === 'B') $('bubb').click();
+
     else if (k === 'n' || k === 'N') $('nik').click();
     else if (k === 'c' || k === 'C') { SHOW.com = SHOW.com ? 0 : 1; store.set('akiva:daf:popshow', JSON.stringify(SHOW)); bubble(U[cur.col][cur.i]); }
     else if (k === 'i' || k === 'I') setView(VIEW === 'tr' ? 'daf' : 'tr');
@@ -607,6 +607,7 @@
   tog('font', 'plainfont', 'akiva:daf:rashifont', false);
   tog('reflow', 'reflow', 'akiva:daf:reflow', true);
   if (store.get('akiva:daf:bubble', null) === null) store.set('akiva:daf:bubble', '1');
+  store.set('akiva:daf:bubble', '1');   // the pop-up is the only display now (the bottom bar is gone)
   tog('bubb', 'bub', 'akiva:daf:bubble', true);
   tog('nik', 'nonik', 'akiva:daf:nonik', true);
   tog('cnik', 'cnik', 'akiva:daf:cnik', true);
