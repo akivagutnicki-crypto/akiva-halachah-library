@@ -473,6 +473,53 @@ async function etbMasterShiurim(book, amud, host) {
     show('The recording list is unavailable right now.', 'Open ' + title);
   }
 }
+
+/* ---- Shiurim on a daf, laid out like the daf itself: the Gemara in the middle, Rashi on the right, Tosafos on the left.
+   The Gemara: the amud shiurim (Oraysa, Amud HaYomi) and the daf shiurim. Rashi: Rabbi Pessin (the whole daf, both amudim).
+   Tosafos: Rabbi Schwartzberg (each amud on its own) and Master Tosfos with Rabbi Kosman, dibbur by dibbur. ---- */
+const SH3_MAX = 6;
+function sh3Item(x) {
+  const play = x.au ? `<button type="button" class="shp-listen sh3-play" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}" aria-label="Play ${esc(x.title)}" title="Play here">▶</button>`
+    : `<a class="sh3-play sh3-out" href="${esc(x.link)}" target="_blank" rel="noopener" data-shp-done="1" aria-label="Open the shiur's page" title="Open the shiur's page">↗</a>`;
+  const who = String(x.teacher || '').split(';')[0].trim(), se = String(x.series || '').trim();
+  const by = [who, se && se !== who && !/^(all:|oraysa|outorah|torahanytime)/i.test(se) && !se.endsWith(who) ? se : '', x.whole ? 'the whole daf' : ''].filter(Boolean).map(esc).join(' · ');
+  return `<li class="sh3-it">${play}<div class="sh3-tx"><a href="${esc(x.link)}" target="_blank" rel="noopener" data-shp-done="1">${esc(x.title)}</a>${by ? `<div class="sh3-by">${by}</div>` : ''}</div></li>`;
+}
+function sh3List(L, empty) {
+  if (!L.length) return empty ? `<p class="sh3-empty">${empty}</p>` : '';
+  const a = L.slice(0, SH3_MAX), b = L.slice(SH3_MAX);
+  return `<ul class="sh3-list">${a.map(sh3Item).join('')}</ul>` + (b.length ? `<details class="sh3-more"><summary>${b.length} more</summary><ul class="sh3-list">${b.map(sh3Item).join('')}</ul></details>` : '');
+}
+const sh3Sub = (t, n) => `<div class="sh3-sub">${t}${n ? `<span>${n}</span>` : ''}</div>`;
+const sh3Col = (k, he, en, body) => `<section class="sh3-col sh3-${k}" aria-label="${en}"><header class="sh3-hd"><bdi class="he" dir="rtl" lang="he">${he}</bdi><span class="en">${en}</span></header>${body}</section>`;
+async function sh3Kosman(book, amud) {
+  try {
+    const [{ groups }, F] = await Promise.all([getJSON('data/tos/' + book + '-audio.json'), getJSON('data/tos/tos-' + book + '/' + amud + '.json.gz').catch(() => null)]);
+    const ns = [...new Set(groups.filter(([a, n]) => a === amud && n > 0).map(([, n]) => n))].sort((x, y) => x - y);
+    if (!ns.length) { const order = a => parseInt(a, 10) * 2 + Number(a.endsWith('b')); const nx = groups.find(([a]) => order(a) > order(amud))?.[0];
+      return `<p class="sh3-empty">No Master Tosfos recording on this amud.${nx ? ` <a class="shs-in" data-shp-done="1" href="${tosHref('tos-' + book)}/${nx}">Next: ${esc(nx)} ›</a>` : ''}</p>`; }
+    const dh = n => { const d = F && F.d && F.d[n - 1]; if (!d) return ''; const t = document.createElement('textarea'); t.innerHTML = String(d.h || '').replace(/<[^>]+>/g, ''); t.innerHTML = t.value; return t.value.split(/\s+/).slice(0, 5).join(' '); };
+    return `<ul class="sh3-list sh3-ka">${ns.map(n => `<li class="sh3-it"><a class="sh3-num shs-in" data-shp-done="1" href="${tosHref('tos-' + book)}/${amud}/${n}" title="Open this Tosfos">${n}</a><div class="sh3-tx"><a class="shs-in" data-shp-done="1" href="${tosHref('tos-' + book)}/${amud}/${n}"><bdi dir="rtl" lang="he" class="sh3-dh">${esc(dh(n)) || 'Tosfos ' + n}</bdi></a><kid-audio data-book="${book}" data-k-ref="${amud}:${n}"></kid-audio></div></li>`).join('')}</ul>`;
+  } catch (e) { return '<p class="sh3-empty">The Master Tosfos recordings could not be opened right now.</p>'; }
+}
+async function sh3Render(host, c, L, master) {
+  const isAmud = x => /amud\s*(ha)?yomi|amud shiur|oraysa|daf academy/i.test(x.series + ' ' + x.teacher + ' ' + x.title);
+  const R = L.filter(x => x.kind === 'R'), T = L.filter(x => x.kind === 'T'), G = L.filter(x => x.kind !== 'R' && x.kind !== 'T');
+  const pessin = R.filter(x => /pessin/i.test(x.teacher)), rOther = R.filter(x => !/pessin/i.test(x.teacher));
+  pessin.sort((x, y) => (/rashi only/i.test(y.title) ? 1 : 0) - (/rashi only/i.test(x.title) ? 1 : 0));
+  const want = c.a.endsWith('a') ? /amud\s*(a|aleph|alef)\b/i : /amud\s*(b|beis|bet|bais)\b/i;
+  const sb = T.filter(x => /schwartzberg/i.test(x.teacher)).sort((x, y) => (want.test(y.title) ? 1 : 0) - (want.test(x.title) ? 1 : 0) || (x.whole ? 1 : 0) - (y.whole ? 1 : 0)), tOther = T.filter(x => !/schwartzberg/i.test(x.teacher));
+  const amudL = G.filter(isAmud), dafL = G.filter(x => !isAmud(x));
+  const side = c.a.endsWith('a') ? 'Amud Aleph' : 'Amud Beis';
+  const gem = sh3Sub('Amud Yomi · Oraysa', side) + sh3List(amudL, 'No amud shiur found for this amud.') + sh3Sub('Daf shiurim', 'the whole daf') + sh3List(dafL, 'No daf shiur found right now.');
+  const rashi = sh3Sub('Rabbi Pessin', 'both amudim') + sh3List(pessin, 'No shiur by Rabbi Pessin on this daf.') + (rOther.length ? sh3Sub('More on Rashi') + sh3List(rOther) : '');
+  const tosHead = sh3Sub('Rabbi Schwartzberg', side) + sh3List(sb, 'No shiur by Rabbi Schwartzberg on this amud.');
+  const kaSlot = master ? sh3Sub('Master Tosfos · Rabbi Kosman', 'each Tosfos') + '<div class="sh3-kaslot"><p class="sh3-empty">Opening…</p></div>' : '';
+  const tos = tosHead + kaSlot + (tOther.length ? sh3Sub('More on Tosafos') + sh3List(tOther) : '');
+  host.innerHTML = `<div class="sh3">${sh3Col('tos', 'תוספות', 'Tosafos', tos)}${sh3Col('gem', 'גמרא', 'Gemara', gem)}${sh3Col('rashi', 'רש״י', 'Rashi', rashi)}</div><p class="sh3-foot">▶ plays here and keeps your place · ↗ opens the shiur’s page</p>`;
+  host.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1);
+  if (master) { const slot = host.querySelector('.sh3-kaslot'), html = await sh3Kosman(c.pk, c.a); if (slot && slot.isConnected) { slot.innerHTML = html; slot.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1); } }
+}
 async function etbShiurim() {
   const c = shlCtx(); if (!c) return;
   const pgKind = (location.hash.match(/^#\/(tosafos|rashi)\//) || [])[1] || '';
@@ -490,7 +537,9 @@ async function etbShiurim() {
     $('#noteModal .modal-card').scrollTop = 0;
     mbPanel = mbAudio.all(host,c.ahs[1]);
   }
-  if (master) {
+  const three = !!(c.pk && /^\d+[ab]$/.test(c.a || '') && !pgKind && !c.tab && !c.place);
+  $('#noteModal .modal-card').classList.toggle('shs-wide', three);
+  if (master && !three) {
     const local = document.createElement('div');
     results.before(local);
     etbMasterShiurim(c.pk, c.a, local);
@@ -545,6 +594,7 @@ async function etbShiurim() {
     if (!L.length) { results.innerHTML = ''; return; }
     only = 'additional Mishnah Berurah ';
   }
+  if (three) { await sh3Render(results, c, L, master); return; }
   results.innerHTML = L.length ? `<p class="shs-note">${c.pk ? `${L.length} ${only}shiur${L.length === 1 ? '' : 'im'} on ${c.what}: from OUTorah and TorahAnytime (any whose title names the other amud are left out), Rabbi Pessin's Rashi shiurim, and what TorahLM finds by title.` : `${only ? L.length + ' ' + only + (L.length === 1 ? 'shiur' : 'shiurim') : 'Shiurim'} whose title names ${c.what}.`} ▶ plays here; ${c.place ? 'the title opens the text where the shiur begins, ↗ the shiur’s page' : 'the title opens the shiur'}.</p><ul class="shs-list">${L.map(x => `<li><a href="${esc(x.link)}"${x.inapp ? ' class="shs-in"' : ' target="_blank" rel="noopener"'}>${esc(x.title)}</a>${x.ext ? ` <a class="shs-ext" href="${esc(x.ext)}" target="_blank" rel="noopener" title="Open the shiur's page">↗</a>` : ''}${x.au ? ` <button type="button" class="shp-listen" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}">▶ Listen</button>` : ''}<div class="shs-by">${esc(x.teacher)}${x.series && x.series !== x.teacher ? ' · ' + esc(x.series) : ''}${x.whole ? ' · the whole daf' : ''}</div></li>`).join('')}</ul>`
     : busy ? '<p>TorahLM is busy right now. Please try again in a minute.</p>' : `<p>No ${master ? 'other ' : ''}${only}shiurim naming ${c.what} were found right now.</p>`;
   results.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1);

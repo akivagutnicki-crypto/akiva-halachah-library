@@ -542,3 +542,41 @@ sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn-s::after{content:"";position
   .panel-tools{padding:6px 12px;gap:4px}.panel-tools .chip{font-size:12px;padding:3px 9px}
   .panel-body{padding:8px 14px 16px;font-size:15px;line-height:1.6;min-height:0;flex:1 1 auto}
 }
+
+/* ---- Shiurim on a daf: Tosafos | Gemara | Rashi, as on the daf ---- */
+.modal-card.shs-wide{max-width:1180px}
+.sh3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);grid-template-areas:"tos gem rashi";gap:16px;align-items:start}
+.sh3-tos{grid-area:tos}.sh3-gem{grid-area:gem}.sh3-rashi{grid-area:rashi}
+.sh3-col{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;min-width:0}
+.sh3-gem{background:var(--surface);border-color:var(--gold);box-shadow:0 1px 0 var(--gold-soft) inset}
+.sh3-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:8px;margin-bottom:2px;border-bottom:2px solid var(--gold)}
+.sh3-hd .he{font-family:var(--he);font-size:24px;font-weight:700;line-height:1;color:var(--ink)}
+.sh3-hd .en{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sh3-sub{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:14px 0 2px}
+.sh3-sub span{font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted);font-size:11.5px}
+.sh3-list{list-style:none;margin:0;padding:0}
+.sh3-it{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.sh3-list .sh3-it:first-child{border-top:0}
+.sh3-play{flex:0 0 30px;width:30px;height:30px;margin:0!important;padding:0!important;border-radius:50%!important;border:1px solid var(--gold);background:var(--gold-soft);color:var(--ink);display:grid!important;place-items:center;font-size:11px!important;line-height:1;cursor:pointer;text-decoration:none}
+.sh3-play:hover{background:var(--gold);color:#fff}
+.sh3-out{background:transparent;color:var(--gold)}
+.sh3-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:600 12px var(--sans);color:var(--ink2);text-decoration:none}
+.sh3-tx{min-width:0;flex:1}
+.sh3-tx>a{color:var(--ink);text-decoration:none;font:500 14px/1.35 var(--sans);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sh3-tx>a:hover{color:var(--link)}
+.sh3-dh{font-family:var(--he);font-size:16px;font-weight:600}
+.sh3-by{font:12px/1.35 var(--sans);color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh3-empty{font:italic 13px/1.4 var(--serif);color:var(--muted);margin:6px 0 4px}
+.sh3-empty a{font-style:normal}
+.sh3-more summary{cursor:pointer;font:600 12px var(--sans);color:var(--link);padding:6px 0;list-style:none}
+.sh3-more summary::-webkit-details-marker{display:none}.sh3-more summary::before{content:"+ "}.sh3-more[open] summary::before{content:"− "}
+.sh3-ka kid-audio{display:block;margin-top:4px}
+.sh3-ka .ka-tracks{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0;padding:0;border:0;background:none}
+.sh3-ka .ka-tracks>span{display:none}
+.sh3-ka .ka-tracks .chip{font-size:11.5px;padding:2px 9px}
+.sh3-foot{text-align:center;font:12px var(--sans);color:var(--muted);margin:12px 0 0}
+@media (max-width:1000px){.sh3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"gem gem" "tos rashi"}}
+@media (max-width:640px){.sh3{grid-template-columns:minmax(0,1fr);grid-template-areas:"gem" "rashi" "tos";gap:12px}.sh3-col{padding:12px 13px 8px}.sh3-hd .he{font-size:21px}}
+@media (max-height:500px) and (orientation:landscape){.sh3{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);grid-template-areas:"tos gem rashi";gap:10px}.sh3-col{padding:10px 11px 6px}.sh3-hd .he{font-size:19px}.sh3-tx>a{font-size:13px}}
+/* tablets and phones held sideways: the reading controls wrap inside the bar instead of pushing the page wider than the screen */
+@media (min-width:521px) and (max-width:1200px){.top-actions{flex-shrink:1;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}}
