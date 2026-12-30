@@ -321,7 +321,7 @@
     const sat = $('main').querySelector('.sat'); if (!sat) return;
     const top = mk('div', 'satop'); sat.parentNode.insertBefore(top, sat);
     const bg = BH ? (BH.notes || []).filter(x => x.seif === S.n) : [];
-    const g = mk('aside', 'bhgc', '<div class="bhgh">בְּאֵר הַגּוֹלָה</div>' + bg.map(x => '<span class="e bg"><b class="m">' + GEMT(x.n) + '</b> ' + x.he + (x.links && x.links.length ? ' ' + x.links.map(r => '<a href="' + sUrl(r) + '" data-ref="' + r.replace(/"/g, '&quot;') + '" title="' + r + '">↗</a>').join('') : '') + '</span>').join(' '));
+    const g = mk('aside', 'bhgc', bg.map(x => '<span class="e bg"><b class="m">' + GEMT(x.n) + '</b> ' + x.he + (x.links && x.links.length ? ' ' + x.links.map(r => '<a href="' + sUrl(r) + '" data-ref="' + r.replace(/"/g, '&quot;') + '" title="' + r + '">↗</a>').join('') : '') + '</span>').join(' '));
     top.appendChild(g); top.appendChild(sat);
     const em = S.em.map(b => { const d = document.createElement('div'); d.innerHTML = b; d.querySelectorAll('a').forEach(a => { if (a.dataset.r) { a.dataset.ref = a.dataset.r; a.target = '_blank'; } }); return '<span class="e">' + d.firstElementChild.innerHTML.replace(/<span class="sep"> — <\/span>/g, ' ') + '</span>'; });
     const sib = SEIFS.map(x => '<a href="#' + siman + ':' + x + '" class="' + (x === seif ? 'on' : '') + '">' + GEMT(x) + '</a>').join(' ');
@@ -606,7 +606,7 @@
     const S0 = S.find(x => x.n === seif);
     const hp = W === 'mb' || W === 'kh' ? pg : P.mb, h1 = strip(hp.blocks[0] || '').split('—');
     $('ti').textContent = hilOf(siman) + ' סִימָן ' + GEMT(siman);
-    $('dl').textContent = '';
+    $('dl').textContent = 'בְּאֵר הַגּוֹלָה';
     $('en').innerHTML = 'O.C. ' + siman + ':' + seif + ' <a class="elu" href="./#/read/' + SEC + '/' + W + '/' + siman + (W === 'mb' || W === 'kh' ? '/s' + seif : '') + '" target="_blank" title="The full interlinear page in the library">Library ↗</a>';
     if (W === 'mb') { build(S0); buildBT(S0, mbx); } else buildC(S0); margins(S0, bh);
     // the siman's title line opens its first se'if, as in the print
