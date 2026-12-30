@@ -164,7 +164,7 @@
     inner.innerHTML = ''; outer.innerHTML = '';
     if (!mg) return;
     const mark = (list, cls, fmt) => list.forEach((e, k) => { const u = U.g[e.p]; if (!u) return; const s = mk('span', 'mk ' + cls, fmt(k)); s.dataset.k = cls + k; u.el.insertBefore(s, u.el.firstChild); });
-    if (!isNiddah || !pageMap) mark(mg.em, 'em', k => GEMT(k + 1)); mark(mg.ms, 'ms', k => '(' + GEMT(k + 1) + ')');
+    if (!isNiddah || !pageMap || NMODE !== 'print') mark(mg.em, 'em', k => GEMT(k + 1)); mark(mg.ms, 'ms', k => '(' + GEMT(k + 1) + ')');
     const sec = (host, title, html) => { const d = mk('div', 'sec', '<h4>' + title + '</h4>' + html); host.appendChild(d); return d; };
     const ent = (e, k, cls, body) => '<div class="e" data-p="' + e.p + '" data-k="' + cls + k + '">' + body + '</div>';
     const link = (r, he) => r.startsWith('#/read/') ? '<a href="./' + r + '" data-ref="' + r + '" data-lbl="' + (he || heApp(r)) + '">' + (he || heApp(r)) + '</a>' : '<a href="' + sUrl(r) + '" data-ref="' + r.replace(/"/g, '&quot;') + '"' + (he ? ' data-lbl="' + he + '"' : '') + ' title="' + r.replace(/"/g, '&quot;') + '">' + (he || r) + '</a>';
@@ -434,7 +434,8 @@
         if (VIEW === 'tr') setView('daf');
         if (VIEW === 'split' && DSIDE !== 'daf') setDside('daf');
       }
-      $('pmin').click(); layout(); nMode.blur();
+      $('pmin').click(); nMode.blur();
+      if (amud) load(amud); else layout();   // the margins differ by view, so the amud is rebuilt
       document.querySelector('.page').scrollTo(0, 0); window.scrollTo(0, 0);
     };
   }
@@ -908,7 +909,7 @@
     margins(mg, a, etb);
     if (isNiddah) {
       $('nidlinks').replaceChildren();
-      if (pageMap) nidMargins(a, pageMap, art && art[a]);
+      if (pageMap && NMODE === 'print') nidMargins(a, pageMap, art && art[a]);   // the Vagshal view shows the print's own margins; Vilna and Calculated keep the linked text ones
     }
     U.g._X = X;
     try { meforshim(X); } catch (e) { console.warn('meforshim', e); }
