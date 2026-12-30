@@ -437,6 +437,13 @@
       document.querySelector('.page').scrollTo(0, 0); window.scrollTo(0, 0);
     };
   }
+  // The running title changes on the printed leaf, sometimes after the new chapter opens.
+  const nidTitles = [
+    ['2a','שמאי פרק ראשון'], ['13a','כל היד פרק שני'], ['21b','המפלת חתיכה פרק שלישי'],
+    ['32a','בנות כותים פרק רביעי'], ['40a','יוצא דופן פרק חמישי'], ['48b','בא סימן פרק ששי'],
+    ['55a','דם הנדה פרק שביעי'], ['57b','הרואה כתם פרק שמיני'],
+    ['59b','האשה שהיא עושה פרק תשיעי'], ['65a','תינוקת פרק עשירי']
+  ];
   function nidMargins(a, d, marginArt) {
     const right = $('mgR'), left = $('mgL'), isA = a.endsWith('a');
     const outer = isA ? left : right, inner = isA ? right : left;
@@ -568,7 +575,16 @@
     daf.appendChild(sheet); daf.classList.add('vl'); daf.classList.remove('layered');
     const rows = [];
     const top = j => start + j*h + (map.h != null && j>map.h ? 16 : 0);
-    const bottom = top(map.g.length) + 13;
+    // The small word under the last line points to the next amud. Keep it outside the Gemara text.
+    const cueWord = ({'2a':'כיון','49a':'רבי'})[amud];
+    if (cueWord) {
+      const cue = mk('button','catchword',cueWord);
+      cue.type='button'; cue.style.top=top(map.g.length)+'px';
+      cue.title='לעמוד הבא · '+AMUDIM[AMUDIM.indexOf(amud)+1];
+      cue.onclick=()=>turn(1);
+      sheet.appendChild(cue);
+    }
+    const bottom = top(map.g.length) + (cueWord ? 29 : 13);
     let end = bottom, tailStart = bottom + map.paired*p;
     function line(c, from, to, x0, x1, y, pitch, cls = '') {
       if (from >= to) return;
@@ -845,6 +861,12 @@
     const n = parseInt(a, 10), idxA = AMUDIM.indexOf(a), cur_pk = PEREK.filter(x => AMUDIM.indexOf(x[0]) <= idxA).pop(), pk = cur_pk ? cur_pk[1].split('—').pop().trim() : '';
     $('ti').textContent = pk + '   ' + (cur_pk ? cur_pk[1].split('—')[0].trim() : '') + '   ' + M.he;
     $('dl').textContent = dafHe(a).split(' ')[1].replace(/[׳״]/g, '') + (a.endsWith('a') ? '.' : ':');
+    if (pageMap) {
+      document.body.classList.toggle('amuda', a.endsWith('a'));
+      const heading = nidTitles.filter(([from]) => AMUDIM.indexOf(from)<=idxA).pop();
+      if (heading) $('ti').textContent = heading[1]+' נדה';
+      if (a==='2a' || a==='73a') $('dl').textContent = $('dl').textContent.replace(/\.$/, '');
+    }
     $('en').innerHTML = a.toUpperCase() + ' <a class="elu" href="./#/elucidated/' + P + '/' + a + '" target="_blank" title="Full Elucidated Talmud page">Elucidated ↗</a>';
     const daf = $('daf'); daf.innerHTML = '';
     const has = x => !!(x && x.d && x.d.length);
@@ -1083,7 +1105,7 @@
 
   // keyboard
   document.addEventListener('keydown', e => {
-    if (isNiddah && e.key!=='Escape' && e.target.closest?.('.nsource,summary,#side,#nidlinks')) return;
+    if (isNiddah && e.key!=='Escape' && e.target.closest?.('.nsource,.catchword,summary,#side,#nidlinks')) return;
     if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
     const help = $('help');
     if (help.classList.contains('on')) { if (e.key === 'Escape' || e.key === '?') help.classList.remove('on'); return; }
@@ -1126,16 +1148,28 @@
   sel.onchange = () => { load(sel.value); sel.blur(); };
   $('pp').onclick = () => move(-1); $('np').onclick = () => move(1);
   $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
-  const tog = (id, cls, k, on) => { const b = $(id), set = v => { document.body.classList.toggle(cls, on ? v : !v); b.setAttribute('aria-pressed', v); store.set(k, v ? '1' : '0'); };
-    set(store.get(k, on ? '0' : '1') === '1'); b.onclick = () => { set(b.getAttribute('aria-pressed') !== 'true'); layout(); const u = U[cur.col][cur.i]; u && u.el.scrollIntoView({ block: 'center' }); }; };
+  const tog = (id, cls, k, on, initial = !on) => { const b = $(id), set = v => { document.body.classList.toggle(cls, on ? v : !v); b.setAttribute('aria-pressed', v); store.set(k, v ? '1' : '0'); };
+    set(store.get(k, initial ? '1' : '0') === '1');
+    b.onclick = () => {
+      set(b.getAttribute('aria-pressed') !== 'true');
+      // Refresh the source before measuring and caching the new vocalization.
+      if (id === 'nik') document.querySelectorAll('.gem .ph .h[data-v]').forEach(h => {
+        h.innerHTML = document.body.classList.contains('nonik') ? noNik(h.dataset.v) : h.dataset.v;
+      });
+      layout();
+      const u = U[cur.col][cur.i];
+      if (u && id==='nik' && !$('pop').hidden) bubble(u);
+      u && u.el.scrollIntoView({ block: 'center' });
+    };
+  };
   tog('inter', 'inter', isNiddah ? KEY+':inter' : 'akiva:daf:inter', true);
-  tog('font', 'plainfont', 'akiva:daf:rashifont', false);
+  tog('font', 'plainfont', isNiddah ? KEY+':rashifont' : 'akiva:daf:rashifont', false);
   tog('reflow', 'reflow', isNiddah ? KEY+':reflow' : 'akiva:daf:reflow', true);
   if (store.get('akiva:daf:bubble', null) === null) store.set('akiva:daf:bubble', '1');
   store.set('akiva:daf:bubble', '1');   // the pop-up is the only display now (the bottom bar is gone)
   tog('bubb', 'bub', 'akiva:daf:bubble', true);
-  tog('nik', 'nonik', 'akiva:daf:nonik', true);
-  tog('cnik', 'cnik', 'akiva:daf:cnik', true);
+  tog('nik', 'nonik', isNiddah ? KEY+':nonik' : 'akiva:daf:nonik', true, isNiddah);
+  tog('cnik', 'cnik', isNiddah ? KEY+':cnik' : 'akiva:daf:cnik', true);
   $('cnik').addEventListener('click', () => { const keep = { col: cur.col, i: cur.i }; load(amud, keep).then(() => select(keep.col, keep.i, { scroll: false })); });
   { const ms = $('mas'); ms.innerHTML = ''; Object.entries(MAS).forEach(([k, v]) => ms.appendChild(new Option(v.n, k))); }
   $('mas').value = P; $('mas').onchange = () => { location.href = 'daf.html?m=' + $('mas').value; };
@@ -1182,7 +1216,6 @@
   new ResizeObserver(dockH).observe($('dock')); window.addEventListener('orientationchange', () => setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 300));
   $('pgear').onclick = () => { const p = $('pset'); p.hidden = !p.hidden; if (!p.hidden) popSet(); };
   $('bubb').addEventListener('click', () => { $('pop').dataset.min = ''; select(cur.col, cur.i, { scroll: false }); });
-  $('nik').addEventListener('click', () => { document.querySelectorAll('.gem .ph .h').forEach(h => { h.innerHTML = document.body.classList.contains('nonik') ? noNik(h.dataset.v) : h.dataset.v; }); layout(); });
   $('pmin').onclick = () => { $('pop').dataset.min = '1'; $('pop').hidden = true; document.body.classList.remove('popopen'); };
   $('pbig').onclick = () => { $('pop').classList.toggle('big'); bubble(U[cur.col][cur.i]); };
   window.addEventListener('resize', () => setTimeout(() => bubble(U[cur.col][cur.i]), 120));
