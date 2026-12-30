@@ -11,6 +11,9 @@
   const NAME = { s: 'Shulchan Aruch', m: 'Mishnah Berurah', h: 'Biur Halachah', z: "Sha'ar HaTziyun", c: WK[W].n, b: "Ba'er Heitev", t: "Sha'arei Teshuvah" };
   const HE = { s: 'שֻׁלְחָן עָרוּךְ', m: 'מִשְׁנָה בְּרוּרָה', h: 'בֵּאוּר הֲלָכָה', z: 'שַׁעַר הַצִּיּוּן', c: WK[W].he, b: 'בְּאֵר הֵיטֵב', t: 'שַׁעֲרֵי תְשׁוּבָה' };
   const KP = 'akiva:mb:' + (W === 'mb' ? '' : W + ':');
+  /* the running heading of the printed page: which hilchos each siman belongs to */
+  const HIL = [[1, "הִלְכוֹת הַנְהָגַת אָדָם בַּבֹּקֶר"], [8, "הִלְכוֹת צִיצִית"], [25, "הִלְכוֹת תְּפִלִּין"], [46, "הִלְכוֹת בִּרְכוֹת הַשַּׁחַר וּשְׁאָר בְּרָכוֹת"], [58, "הִלְכוֹת קְרִיאַת שְׁמַע"], [89, "הִלְכוֹת תְּפִלָּה"], [128, "הִלְכוֹת נְשִׂיאַת כַּפַּיִם"], [131, "הִלְכוֹת נְפִילַת אַפַּיִם"], [132, "הִלְכוֹת תְּפִלָּה"], [135, "הִלְכוֹת קְרִיאַת סֵפֶר תּוֹרָה"], [150, "הִלְכוֹת בֵּית הַכְּנֶסֶת"], [157, "הִלְכוֹת נְטִילַת יָדַיִם"], [166, "הִלְכוֹת בְּצִיעַת הַפַּת"], [169, "הִלְכוֹת דְּבָרִים הַנּוֹהֲגִים בַּסְּעוּדָה"], [181, "הִלְכוֹת מַיִם אַחֲרוֹנִים"], [182, "הִלְכוֹת בִּרְכַּת הַמָּזוֹן"], [202, "הִלְכוֹת בִּרְכַּת הַפֵּרוֹת"], [216, "הִלְכוֹת בִּרְכַּת הָרֵיחַ"], [217, "הִלְכוֹת בִּרְכַּת הַבְּשָׂמִים"], [218, "הִלְכוֹת בִּרְכַּת הַנִּסִּים"], [219, "הִלְכוֹת בִּרְכוֹת הוֹדָאוֹת"], [232, "הִלְכוֹת תְּפִלַּת הַמִּנְחָה"], [235, "הִלְכוֹת קְרִיאַת שְׁמַע וּתְפִלַּת עַרְבִית"], [240, "הִלְכוֹת צְנִיעוּת"], [242, "הִלְכוֹת שַׁבָּת"], [396, "הִלְכוֹת תְּחוּמִין"], [408, "הִלְכוֹת עֵרוּבֵי תְחוּמִין"], [417, "הִלְכוֹת רֹאשׁ חֹדֶשׁ"], [429, "הִלְכוֹת פֶּסַח"], [495, "הִלְכוֹת יוֹם טוֹב"], [530, "הִלְכוֹת חֹל הַמּוֹעֵד"], [549, "הִלְכוֹת תִּשְׁעָה בְּאָב וּשְׁאָר תַּעֲנִיּוֹת"], [551, "הִלְכוֹת תִּשְׁעָה בְּאָב"], [554, "הִלְכוֹת תִּשְׁעָה בְּאָב וּשְׁאָר תַּעֲנִיּוֹת"], [555, "הִלְכוֹת תִּשְׁעָה בְּאָב"], [562, "הִלְכוֹת תַּעֲנִית"], [581, "הִלְכוֹת רֹאשׁ הַשָּׁנָה"], [604, "הִלְכוֹת יוֹם הַכִּפּוּרִים"], [625, "הִלְכוֹת סֻכָּה"], [645, "הִלְכוֹת לוּלָב"], [670, "הִלְכוֹת חֲנֻכָּה"], [685, "הִלְכוֹת מְגִלָּה"], [689, "הִלְכוֹת מְגִלָּה וּפוּרִים"], [692, "הִלְכוֹת מְגִלָּה"], [694, "הִלְכוֹת מְגִלָּה וּפוּרִים"]];
+  const hilOf = n => { let h = HIL[0][1]; for (const [a, t] of HIL) if (n >= a) h = t; return h; };
   const $ = id => document.getElementById(id);
   const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
   let siman = 0, seif = 0, PG = null, SEIFS = [], U = { s: [], m: [], h: [], z: [], c: [], b: [], t: [] }, cur = { col: 's', i: 0 }, last = { s: 0, m: 0, h: 0, z: 0, c: 0, b: 0, t: 0 }, NOTES = {};
@@ -94,7 +97,12 @@
     for (const L of [3, 2]) { const q = q0.slice(0, L); if (q.length < Math.min(L, q0.length)) continue; for (let k = 0; k < flat.length; k++) if (q.every((w, j) => flat[k + j] && flat[k + j][0] === w)) return flat[k][1]; }
     return null;
   }
-  const addMk = (i, cls, n, txt, dc) => { const m = mk('span', 'mkr ' + cls, txt); m.dataset.k = n; if (dc) m.dataset.c = dc; const h = U.s[i].el.firstChild; h.insertBefore(m, h.firstChild); h.insertBefore(document.createTextNode(' '), m.nextSibling); };
+  const addMk = (i, cls, n, txt, dc, word) => {   // the marker goes right before the word it refers to, as in the print (else at the start of the phrase)
+    const m = mk('span', 'mkr ' + cls, txt); m.dataset.k = n; if (dc) m.dataset.c = dc; const h = U.s[i].el.firstChild;
+    if (word) { const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let t;
+      while ((t = tw.nextNode())) { if (t.parentElement.closest('.mkr')) continue; const re = /[\u05D0-\u05EA\u0591-\u05C7"׳״']+/g; let mm;
+        while ((mm = re.exec(t.nodeValue))) { const w = noNik(mm[0]).replace(/[^\u05D0-\u05EA]/g, ''); if (w && qnorm(w) === word) { const after = t.splitText(mm.index); after.parentNode.insertBefore(m, after); after.parentNode.insertBefore(document.createTextNode(' '), after); return; } } } }
+    h.insertBefore(m, h.firstChild); h.insertBefore(document.createTextNode(' '), m.nextSibling); };
 
   const cnik = () => document.body.classList.contains('cnik'), snik = () => !document.body.classList.contains('nonik');
   function phrase(col, host, u) {
@@ -108,24 +116,23 @@
 
   // When the Biur Halachah runs longer than the Mishnah Berurah beside it, its remainder continues across the full width
   // under the Mishnah Berurah (as a single commentary fills the page in the print) instead of leaving the space under the Mishnah Berurah empty.
+  /* two commentaries side by side as in the print: the shorter keeps its column, the longer runs beside it and then continues across the full width */
+  function pairFlow(Rt, Lt) {
+    if (!Rt || !Lt) return; const w = Rt.parentElement;
+    [Rt, Lt].forEach(e => { e.classList.remove('flR', 'flL', 'flow'); e.style.minHeight = ''; });
+    w.classList.remove('paired');
+    if (document.body.classList.contains('reflow')) return;
+    const ER = !Rt.querySelector('.ph'), EL = !Lt.querySelector('.ph');
+    if (ER && EL) return;
+    w.classList.add('paired');   // measure both at half width
+    const hR = Rt.offsetHeight, hL = Lt.offsetHeight; w.classList.remove('paired');
+    const short = hR <= hL ? Rt : Lt, long = short === Rt ? Lt : Rt;
+    short.classList.add(short === Rt ? 'flR' : 'flL'); long.classList.add('flow');
+    if (w.firstElementChild !== short) w.insertBefore(short, w.firstElementChild);
+  }
   function balance() {
-    const w = document.querySelector('.mbw'); if (!w) return;
-    const bhc = w.querySelector('.bhc'), mbc = w.querySelector('.mbc'); let rest = w.querySelector('.bhrest');
-    if (rest) { [...rest.children].forEach(x => { if (x.dataset.cont) { const o = bhc.lastElementChild; while (x.firstChild) o.appendChild(x.firstChild); } else bhc.appendChild(x); }); rest.remove(); }
-    if (!bhc || !mbc || document.body.classList.contains('reflow') || getComputedStyle(bhc).float === 'none') return;
-    const room = () => mbc.offsetHeight + 40;
-    if (bhc.offsetHeight <= room()) return;
-    rest = mk('div', 'bhrest cm'); rest.dataset.c = 'h'; w.appendChild(rest);
-    let guard = 0;
-    while (bhc.offsetHeight > room() && guard++ < 4000) {
-      const it = bhc.lastElementChild; if (!it || it.classList.contains('colh')) break;
-      if (bhc.children.length > 2 && bhc.offsetHeight - it.offsetHeight >= room()) { rest.prepend(it); continue; }
-      // split this item: move its trailing words into a continuation under the Mishnah Berurah
-      let c = rest.firstElementChild; if (!c || !c.dataset.cont) { c = mk('div', 'bhi'); c.dataset.cont = '1'; rest.prepend(c); }
-      if (it.childNodes.length <= 1) { rest.prepend(it); c.remove(); break; }
-      c.prepend(it.lastChild);
-    }
-    if (!rest.children.length) rest.remove();
+    const b = document.querySelector('.btw'); if (b) pairFlow(b.querySelector('.btc.b'), b.querySelector('.btc.t'));
+    const w = document.querySelector('.mbw'); if (w) pairFlow(w.querySelector('.mbc'), w.querySelector('.bhc'));
   }
   function build(S) {
     const main = $('main'); main.innerHTML = ''; U = { s: [], m: [], h: [], z: [], c: [], b: [], t: [] };
@@ -137,7 +144,7 @@
       let rema = false; const st = { n: 0 };
       for (const p of spans(S.sa.html)) {
         if (p.he == null) continue;
-        if (!sat.querySelector('.ph') && isLabel(p)) { sat.appendChild(mk('span', 'seifl', lett(S.n))); sat.appendChild(document.createTextNode(' ')); continue; }
+        if (!sat.querySelector('.ph') && isLabel(p)) { sat.appendChild(mk('span', 'seifl', GEMT(S.n))); sat.appendChild(document.createTextNode(' ')); continue; }
         if (p.en == null) p.en = '';
         if (/^הגה/.test(noNik(strip(p.he)))) rema = true;
         const { en, ns } = enOf(p.en);
@@ -221,7 +228,7 @@
         const lab = mk('span', 'skn', L); lab.dataset.bt = key; lab.dataset.n = it.n; box.appendChild(lab); box.appendChild(document.createTextNode(' '));
         const i = placeIn(it);
         hePhrases(it.he).forEach((p, k) => phrase(key, box, { he: p.he, en: k === 0 && it.en ? strip(it.en) : '', ns: [], src: 'mbx', blk: it.n, dh: !!p.dh, first: k === 0, sa: i, ctx: NAME[key] + ' · ' + L + (it.how === 'words' ? ' · placed by the words it quotes' : it.how === 'follows' ? ' · placed after the note before it' : '') }));
-        if (i != null) { U.s[i][key === 'b' ? 'bts' : 'sts'] = (U.s[i][key === 'b' ? 'bts' : 'sts'] || []).concat(it.n); addMk(i, key === 'b' ? 'bt' : 'st', it.n, L, key); }
+        if (i != null) { U.s[i][key === 'b' ? 'bts' : 'sts'] = (U.s[i][key === 'b' ? 'bts' : 'sts'] || []).concat(it.n); addMk(i, key === 'b' ? 'bt' : 'st', it.n, L, key, it.x.length ? qnorm(it.x[0]) : null); }
       });
     }
     wrap.appendChild(mk('div', 'btsrc', "Ba'er Heitev (Torat Emet) and Sha'arei Teshuvah (Maginei Eretz, Lemberg 1893) from Sefaria · Hebrew only for now"));
@@ -266,7 +273,7 @@
       let rema = false;
       for (const p of spans(S.sa.html)) {
         if (p.he == null) continue;
-        if (!sat.querySelector('.ph') && isLabel(p)) { sat.appendChild(mk('span', 'seifl', lett(S.n))); sat.appendChild(document.createTextNode(' ')); continue; }
+        if (!sat.querySelector('.ph') && isLabel(p)) { sat.appendChild(mk('span', 'seifl', GEMT(S.n))); sat.appendChild(document.createTextNode(' ')); continue; }
         if (p.en == null) p.en = '';
         if (/^הגה/.test(noNik(strip(p.he)))) rema = true;
         const { en, ns } = enOf(p.en, S.sa.src);
@@ -309,16 +316,18 @@
 
   /* ---------- margins: Be'er HaGolah and the sources of the se'if ---------- */
   function margins(S, BH) {
-    const R = $('mgR'), L = $('mgL'); R.innerHTML = ''; L.innerHTML = '';
-    const sec = (host, title, html) => host.appendChild(mk('div', 'sec', '<h4>' + title + '</h4>' + html));
+    // the Be'er HaGolah stands in a narrow column beside the Shulchan Aruch only; the edition's sources and the se'if list go at the foot of the page
+    $('mgR').innerHTML = ''; $('mgL').innerHTML = '';
+    const sat = $('main').querySelector('.sat'); if (!sat) return;
+    const top = mk('div', 'satop'); sat.parentNode.insertBefore(top, sat);
     const bg = BH ? (BH.notes || []).filter(x => x.seif === S.n) : [];
-    sec(R, 'בְּאֵר הַגּוֹלָה', bg.length ? bg.map(x => '<div class="e bg"><span class="m">' + GEMT(x.n) + '</span>' + x.he + (x.links && x.links.length ? '<br>' + x.links.map(r => '<a href="' + sUrl(r) + '" data-ref="' + r.replace(/"/g, '&quot;') + '" title="' + r + '">' + r.replace(/:\d+$/, '') + '</a>').join(' · ') : '') + '</div>').join('') : '<div class="na">—</div>');
-    const em = S.em.map(b => { const d = document.createElement('div'); d.innerHTML = b; d.querySelectorAll('a').forEach(a => { if (a.dataset.r) { a.dataset.ref = a.dataset.r; a.target = '_blank'; } }); return '<div class="e">' + d.firstElementChild.innerHTML.replace(/<span class="sep"> — <\/span>/g, ' ') + '</div>'; });
-    sec(L, 'מְקוֹרוֹת', em.length ? em.join('') : '<div class="na">—</div>');
-    const sib = SEIFS.map(x => '<a href="#' + siman + ':' + x + '" class="' + (x === seif ? 'on' : '') + '">' + lett(x) + '</a>').join(' ');
-    sec(L, 'סְעִיפִים', '<div class="e sfl">' + sib + '</div>');
+    const g = mk('aside', 'bhgc', '<div class="bhgh">בְּאֵר הַגּוֹלָה</div>' + bg.map(x => '<span class="e bg"><b class="m">' + GEMT(x.n) + '</b> ' + x.he + (x.links && x.links.length ? ' ' + x.links.map(r => '<a href="' + sUrl(r) + '" data-ref="' + r.replace(/"/g, '&quot;') + '" title="' + r + '">↗</a>').join('') : '') + '</span>').join(' '));
+    top.appendChild(g); top.appendChild(sat);
+    const em = S.em.map(b => { const d = document.createElement('div'); d.innerHTML = b; d.querySelectorAll('a').forEach(a => { if (a.dataset.r) { a.dataset.ref = a.dataset.r; a.target = '_blank'; } }); return '<span class="e">' + d.firstElementChild.innerHTML.replace(/<span class="sep"> — <\/span>/g, ' ') + '</span>'; });
+    const sib = SEIFS.map(x => '<a href="#' + siman + ':' + x + '" class="' + (x === seif ? 'on' : '') + '">' + GEMT(x) + '</a>').join(' ');
+    $('main').appendChild(mk('div', 'pgfoot', (em.length ? '<div>' + em.join(' · ') + '</div>' : '') + '<div class="sfl"><b>סְעִיפִים:</b> ' + sib + '</div>' + ($('main').querySelector('.btw .btsrc') ? '<div class="src">' + $('main').querySelector('.btw .btsrc').textContent + '</div>' : '')));
+    const bs = $('main').querySelector('.btw .btsrc'); if (bs) bs.remove();
   }
-
   /* ---------- sources open in the side panel ---------- */
   let TOC = [], PACKS = {};
   const ready = Promise.all([gz('data/toc.json'), gz('data/packs.json')]).then(([t, p]) => { TOC = t || []; PACKS = p || {}; });
@@ -596,10 +605,17 @@
     const ss = $('seif'); ss.innerHTML = ''; SEIFS.forEach(n => ss.appendChild(new Option('סעיף ' + lett(n) + ' · ' + n, n))); ss.value = seif;
     const S0 = S.find(x => x.n === seif);
     const hp = W === 'mb' || W === 'kh' ? pg : P.mb, h1 = strip(hp.blocks[0] || '').split('—');
-    $('ti').textContent = (h1[1] || '').trim() + '   ' + (h1[0] || '').trim();
-    $('dl').textContent = 'סעיף ' + lett(seif);
+    $('ti').textContent = hilOf(siman) + ' סִימָן ' + GEMT(siman);
+    $('dl').textContent = '';
     $('en').innerHTML = 'O.C. ' + siman + ':' + seif + ' <a class="elu" href="./#/read/' + SEC + '/' + W + '/' + siman + (W === 'mb' || W === 'kh' ? '/s' + seif : '') + '" target="_blank" title="The full interlinear page in the library">Library ↗</a>';
-    if (W === 'mb') { build(S0); buildBT(S0, mbx); } else buildC(S0); margins(S0, bh); setTimeout(balance, 0);
+    if (W === 'mb') { build(S0); buildBT(S0, mbx); } else buildC(S0); margins(S0, bh);
+    // the siman's title line opens its first se'if, as in the print
+    if (seif === SEIFS[0]) { const hs = [...hp.blocks[0].matchAll(/<span class="he">(.*?)<\/span>/g)].map(m => strip(m[1]).trim()).filter(t => !/^(הִלְכוֹת|הלכות|סִימָן|סימן)/.test(noNik(t)));
+      if (hs[0]) $('main').insertBefore(mk('div', 'simt', '<b>' + GEMT(siman) + '</b> ' + hs[0].replace(/,\s*(וּבוֹ|ובו)/, '. $1') + ':'), $('main').firstChild); }
+    // each commentary's first note opens with the se'if letter
+    ['.btc.b .bti', '.btc.t .bti', '.mbc .sk', '.bhc .bhi', '.cmc .ci'].forEach(q => { const e = $('main').querySelector(q); if (e) e.insertBefore(mk('b', 'sl', GEMT(seif) + ' '), e.firstChild); });
+    const z0 = $('main').querySelector('.zt .ph'); if (z0) z0.parentNode.insertBefore(mk('b', 'sl', GEMT(seif) + ' '), z0);
+    setTimeout(balance, 0); setTimeout(fit, 30);
     // notes pane: the se'if's notes in order
     const ns = []; COLS.forEach(c => U[c].forEach(u => u.ns.forEach(n => { if (!ns.includes(n)) ns.push(n); })));
     $('nlist').innerHTML = ns.map(n => NOTES[n] ? '<div class="nn" data-n="' + n + '"><b>' + nlab(n) + '.</b> ' + NOTES[n] + '</div>' : '').join('') || '<p class="muted">No notes on this se’if.</p>';
@@ -688,13 +704,13 @@
   const tog = (id, cls, k, on) => { const b = $(id), set = v => { document.body.classList.toggle(cls, on ? v : !v); b.setAttribute('aria-pressed', v); store.set(k, v ? '1' : '0'); };
     set(store.get(k, on ? '0' : '1') === '1'); b.onclick = () => { set(b.getAttribute('aria-pressed') !== 'true'); refresh(); const u = curU(); u && u.el.scrollIntoView({ block: 'center' }); }; };
   tog('inter', 'inter', 'akiva:mb:inter', true);
-  tog('font', 'plainfont', 'akiva:mb:rashifont', false);
+  if (store.get('akiva:mb:rashifont2', null) === null) store.set('akiva:mb:rashifont2', '0'); tog('font', 'plainfont', 'akiva:mb:rashifont2', false);   // square vocalized type by default, as in the Oz Vehadar
   tog('reflow', 'reflow', 'akiva:mb:reflow', true); $('reflow').addEventListener('click', fit);
   if (store.get('akiva:mb:bubble', null) === null) store.set('akiva:mb:bubble', '1');
   store.set('akiva:mb:bubble', '1');   // the pop-up is the only display now (the bottom bar is gone)
   tog('bubb', 'bub', 'akiva:mb:bubble', true);
   tog('nik', 'nonik', 'akiva:mb:nonik', true);
-  tog('cnik', 'cnik', 'akiva:mb:cnik', true);
+  if (store.get('akiva:mb:cnik2', null) === null) store.set('akiva:mb:cnik2', '1'); tog('cnik', 'cnik', 'akiva:mb:cnik2', true);
   tog('btb', 'nobt', 'akiva:mb:nobt', true); if (W !== 'mb') $('btb').hidden = true;
   trf().addEventListener('load', trHook);
   const root = document.documentElement;
@@ -741,14 +757,13 @@
   window.addEventListener('resize', () => setTimeout(() => bubble(curU()), 120));
   // A narrow screen (a phone, or a tablet held upright) keeps the page layout: lay it out at a full page width and scale it to fit; pinch to zoom in. Reflow (W) runs the text in one column instead.
   function fit() {
-    // The page keeps the printed layout at every size: below a full page width the whole page — margins included — is laid out at full width and scaled to fit (pinch to zoom in). Reflow (W) runs the text in one column instead.
+    // The page keeps the printed proportions at every size: it is laid out at one page width and scaled to fit (pinch to zoom in). Reflow (W) runs the text in one column instead.
     const bd = document.querySelector('.mbpage .body'), t = document.querySelector('.mbpage .top'); if (!bd) return;
-    bd.style.zoom = ''; bd.style.width = ''; bd.style.gridTemplateColumns = ''; bd.style.gap = ''; if (t) t.style.zoom = '';
-    const m = $('main'); if (m) { m.style.zoom = ''; m.style.width = ''; }
+    bd.style.zoom = ''; bd.style.width = ''; if (t) t.style.zoom = '';
     document.body.classList.toggle('narrowpg', document.querySelector('.page').clientWidth < 720);
     if (document.body.classList.contains('reflow') || (VIEW === 'split' && DSIDE !== 'all')) { balance(); return; }
-    const DW = 1124, avail = bd.clientWidth;
-    if (avail < DW) { bd.style.width = DW + 'px'; bd.style.gridTemplateColumns = '100px 900px 100px'; bd.style.gap = '12px'; bd.style.zoom = (avail / DW).toFixed(4); if (t) t.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
+    const DW = 1000, avail = bd.clientWidth, z = Math.min(avail / DW, 1.3);
+    bd.style.width = DW + 'px'; bd.style.zoom = z.toFixed(4); if (t) t.style.zoom = Math.max(Math.min(z, 1), 0.6).toFixed(3);
     balance();
   }
   let fz; new ResizeObserver(() => { clearTimeout(fz); fz = setTimeout(fit, 60); }).observe(document.querySelector('.page'));
