@@ -155,7 +155,7 @@ body.ipage .fnm{align-self:center}
 #pop .pt button#psm,#pop .pt button#pbg{font-size:13px;font-family:var(--sans)}
 #side{position:fixed;top:0;right:0;bottom:0;width:min(600px,94vw);z-index:30;background:var(--surface);box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(102%);transition:transform .22s ease;display:flex;flex-direction:column;direction:ltr;border-left:1px solid var(--line)}
 #side.on{transform:none}
-@media (min-width:1100px){body.sdon main,body.sdon #dock{margin-right:min(600px,44vw);transition:margin .22s}body.sdon #side{width:min(600px,44vw)}}
+@media (min-width:1100px){body.sdon #side{width:min(600px,44vw)}}
 #side .sdh{display:flex;align-items:center;padding:14px 18px 0}
 #side .sdk{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-right:auto}
 #side .sdx{background:none;border:1px solid var(--line);border-radius:8px;font-size:15px;padding:3px 9px;cursor:pointer;color:var(--ink)}
@@ -283,6 +283,9 @@ body.sbox #side .sdb .fnx,body.sbox #side .sdb .nh{font-size:calc(14px*var(--sfs
 #side .sdbk{display:none;background:none;border:0;color:var(--gold);font-size:calc(24px*var(--sfs,1));line-height:1;padding:0 8px 0 0;cursor:pointer}body.sbox #side .sdbk{display:inline-block}
 body.sbox #side .sdt{display:none}body.sbox #side .sdtt{text-align:center}
 #side .m-he .tc-en,#side .m-en .tc-he{display:none}body.sbox #side .tc-he{font-size:calc(19px*var(--sfs,1))}body.sbox #side .tc-en{font-size:calc(16px*var(--sfs,1))}body.sbox #side .tc-card{padding:10px 12px 8px}
+#phnav{position:fixed;left:calc(100vw - 58px);top:calc(50vh - 100px);transform-origin:0 0;z-index:3000;display:flex;flex-direction:column;gap:8px}#phnav #phx,#phnav #phbig{color:var(--gold,#a8813a)}
+#phnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:var(--ink,#222);font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;opacity:.92}
+#phnav button:active{transform:scale(.94)}
 </style>
 <style>
 /* Shulchan Aruch / Mishnah Berurah page — laid out like the printed Mishnah Berurah */
@@ -456,6 +459,6 @@ body:not(.plainfont) .vline.v-b,body:not(.plainfont) .vline.v-t,body:not(.plainf
 <script src="torahcloud-panel.js?v=2"></script>
 <script src="mb-audio.js?v=3"></script>
 <script src="shiurim3.js?v=9"></script>
-<script src="mb.js?v=24"></script>
+<script src="mb.js?v=25"></script>
 </body>
 </html>

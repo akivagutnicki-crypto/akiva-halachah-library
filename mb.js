@@ -1032,6 +1032,17 @@
   new ResizeObserver(dockH).observe($('dock')); window.addEventListener('orientationchange', () => setTimeout(() => bubble(curU()), 300));
   $('pgear').onclick = () => { const p = $('pset'); p.hidden = !p.hidden; if (!p.hidden) popSet(); };
   $('bubb').addEventListener('click', () => { $('pop').dataset.min = ''; select(cur.col, cur.i, { scroll: false }); });
+  /* ▲▼ on the right side, as on the Gemara Tzuras HaDaf: phrase to phrase on a touch screen, with a mouse or a trackpad; ✕ closes the pop-up, ⤢ widens it */
+  { const nav = mk('div', '', '<button id="phx" title="Close the pop-up" aria-label="Close the pop-up">✕</button><button id="phup" title="Previous phrase (→)" aria-label="Previous phrase">▲</button><button id="phbig" title="Expand the pop-up to the page" aria-label="Expand the pop-up">⤢</button><button id="phdn" title="Next phrase (←)" aria-label="Next phrase">▼</button>'); nav.id = 'phnav'; document.body.appendChild(nav);
+    $('phup').onclick = () => { $('pop').dataset.min = ''; move(-1); }; $('phdn').onclick = () => { $('pop').dataset.min = ''; move(1); };
+    $('phx').onclick = () => { $('pop').dataset.min = '1'; bubble(curU()); };
+    $('phbig').onclick = () => { const p = $('pop'); p.dataset.min = ''; p.classList.toggle('big'); $('phbig').textContent = p.classList.contains('big') ? '⤡' : '⤢'; bubble(curU()); };
+    // middle of the right side of what is on screen, the same size however far the page is zoomed
+    const place = () => { const V = window.visualViewport; if (!V) return; const k = 1 / V.scale;
+      nav.style.left = (V.offsetLeft + V.width - 58 * k) + 'px'; nav.style.top = (V.offsetTop + V.height / 2 - 100 * k) + 'px'; nav.style.transform = 'scale(' + k.toFixed(4) + ')'; };
+    place(); if (window.visualViewport) { visualViewport.addEventListener('resize', place); visualViewport.addEventListener('scroll', place); }
+    window.addEventListener('scroll', place, { passive: true });
+    let vt; if (window.visualViewport) visualViewport.addEventListener('resize', () => { clearTimeout(vt); vt = setTimeout(() => { if (!$('pop').hidden) bubble(curU()); }, 250); }); }
   $('pmin').onclick = () => { $('pop').dataset.min = '1'; $('pop').hidden = true; document.body.classList.remove('popopen'); };
   $('pbig').onclick = () => { $('pop').classList.toggle('big'); bubble(curU()); };
   window.addEventListener('resize', () => setTimeout(() => bubble(curU()), 120));
