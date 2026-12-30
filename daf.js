@@ -705,12 +705,14 @@
   const VLB = {};   // whole-masechta layout files (data/vilna/<masechta>.json.gz): Niddah's "Vilna" option
   function vilnaFetch(a) {
     const k = P + '/' + a; if (k in VLC) return Promise.resolve(VLC[k]);
-    if (isNiddah) {
-      if (!VLB[P]) VLB[P] = gz('data/vilna/' + P + '.json.gz');
-      return VLB[P].then(b => { const pg = b && b[a]; return (VLC[k] = pg && pg.blocks ? (pg._attr ? pg : Object.assign({ _attr: { local: 1 } }, pg)) : null); });
-    }
-    if (LOCAL_LAYOUT[P]) return gz('data/layout/' + P + '/' + a + '.json.gz').then(d => (VLC[k] = d && d.blocks ? Object.assign({ _attr: { local: 1 } }, d) : null)).catch(() => (VLC[k] = null));
-    return fetch('https://torahlm.org/json/daf/' + P.replace(/-/g, '_') + '/' + a).then(r => r.ok ? r.json() : null).then(j => (VLC[k] = j && j.data && j.data.blocks ? Object.assign({ _attr: j.attribution }, j.data) : null)).catch(() => (VLC[k] = null));
+    // the library's own Vilna layout for the masechta (data/vilna/<masechta>.json.gz) first; an amud it lacks comes live from TorahApp
+    if (!VLB[P]) VLB[P] = gz('data/vilna/' + P + '.json.gz');
+    return VLB[P].then(b => {
+      const pg = b && b[a];
+      if (pg && pg.blocks) return (VLC[k] = pg._attr ? pg : Object.assign({ _attr: { local: 1 } }, pg));
+      if (isNiddah) return (VLC[k] = null);
+      return fetch('https://torahlm.org/json/daf/' + P.replace(/-/g, '_') + '/' + a).then(r => r.ok ? r.json() : null).then(j => (VLC[k] = j && j.data && j.data.blocks ? Object.assign({ _attr: j.attribution }, j.data) : null)).catch(() => (VLC[k] = null));
+    });
   }
   const vilnaOk = () => !document.body.classList.contains('inter') && !document.body.classList.contains('reflow') && !document.body.classList.contains('ipage') && !(VIEW === 'split' && DSIDE !== 'daf');
   function vilnaOff(daf) {
