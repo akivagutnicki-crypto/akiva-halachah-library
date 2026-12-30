@@ -1042,7 +1042,11 @@
     $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('popb').querySelectorAll('.bk').forEach(x => x.onclick = () => select(x.dataset.c, U[x.dataset.c].find(v => v.blk === +x.dataset.b).i));
     pop.hidden = false; document.body.classList.add('popopen');
-    const page = document.querySelector('.page').getBoundingClientRect(), r = u.el.getClientRects()[0] || u.el.getBoundingClientRect();
+    const page = document.querySelector('.page').getBoundingClientRect();
+    // a phrase broken over two printed lines: the pop-up goes under (or over) all of it, never on its second part
+    const rs = (u.els || [u.el]).flatMap(e => [...e.getClientRects()]).filter(q => q.width || q.height);
+    const r0 = rs[0] || u.el.getBoundingClientRect();
+    const r = rs.length > 1 ? { left: r0.left, width: r0.width, top: Math.min(...rs.map(q => q.top)), bottom: Math.max(...rs.map(q => q.bottom)) } : r0;
     const w = SHOW.cp ? Math.min(Math.max(240, Math.min(520, (u.en || '').length * 8.5 + 60)), page.width - 24) : Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24);
     pop.style.width = w + 'px';
     let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, Math.min(page.width - w - 12, x));
