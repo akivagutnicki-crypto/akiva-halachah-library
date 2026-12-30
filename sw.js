@@ -1,5 +1,5 @@
 /* Offline: the app shell is cached on install; every page, note file and source you open is kept for offline reading. */
-const V = 'hl-v170';
+const V = 'hl-v171';
 const SHELL = ['./', 'index.html', 'style.css', 'style.css?v=90', 'app.js', 'app.js?v=tz2', 'sa-audio.js?v=2', 'ah-audio.js?v=3', 'harav-audio.js?v=1', 'hefont.js?v=1', 'src.js', 'tos.js', 'tos.js?v=gaps1', 'kiddushin-audio.js?v=gaps1', 'kiddushin-audio.css?v=gaps1', 'etb.js', 'etb.js?v=daf2', 'mb-audio.js?v=2', 'mb-audio.css?v=hr1', 'torahcloud-panel.js', 'data/tos/index.json', 'data/etb/index.json', 'data/toc.json', 'manifest.webmanifest', 'icons/icon-192.png?v=ayin', 'data/catalog.json', 'data/mafteach/index.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^hl-v\d+(?:-|$)/.test(k) && k !== V && !k.startsWith(V + '-')).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

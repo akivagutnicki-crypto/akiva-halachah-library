@@ -128,23 +128,36 @@
   function bar() {
     if (BAR) return BAR;
     BAR = document.createElement('div'); BAR.id = 'sh3bar'; BAR.hidden = true;
-    BAR.innerHTML = '<button type="button" data-a="back" aria-label="Back 15 seconds">↺15</button><button type="button" data-a="tog" class="sh3b-tog" aria-label="Play or pause">❚❚</button><button type="button" data-a="fwd" aria-label="Forward 30 seconds">30↻</button><div class="sh3b-mid"><div class="sh3b-ttl"></div><input type="range" min="0" max="1000" value="0" aria-label="Position"><div class="sh3b-t"></div></div><button type="button" data-a="x" aria-label="Close the player">✕</button>';
+    BAR.innerHTML = '<button type="button" data-a="back" aria-label="Back 15 seconds">↺15</button><button type="button" data-a="tog" class="sh3b-tog" aria-label="Play or pause">❚❚</button><button type="button" data-a="fwd" aria-label="Forward 30 seconds">30↻</button><button type="button" data-a="rate" class="sh3b-rate" aria-label="Playback speed" title="Playback speed">1×</button><div class="sh3b-mid"><div class="sh3b-ttl"></div><input type="range" min="0" max="1000" value="0" aria-label="Position"><div class="sh3b-t"></div></div><button type="button" data-a="x" aria-label="Close the player">✕</button>';
     document.body.appendChild(BAR);
     A = new Audio(); A.preload = 'metadata';
+    const RATES = [1, 1.25, 1.5, 1.75, 2], rb = BAR.querySelector('.sh3b-rate');
+    const setRate = r => { A.playbackRate = r; A.defaultPlaybackRate = r; rb.textContent = (r === 1 ? '1' : String(r)) + '×'; try { localStorage.setItem('sh3rate', r); } catch (e) {} };
+    let r0 = 1; try { r0 = +localStorage.getItem('sh3rate') || 1; } catch (e) {} setRate(RATES.includes(r0) ? r0 : 1);
+    A.addEventListener('loadeddata', () => { A.playbackRate = A.defaultPlaybackRate; });
+    rb.addEventListener('click', e => { e.stopPropagation(); setRate(RATES[(RATES.indexOf(A.playbackRate) + 1) % RATES.length] || 1); });
+    addEventListener('pagehide', () => save());
     const r = BAR.querySelector('input'), tt = BAR.querySelector('.sh3b-t'), tog = BAR.querySelector('.sh3b-tog');
-    A.addEventListener('timeupdate', () => { if (A.duration) { r.value = A.currentTime / A.duration * 1000; tt.textContent = fmt(A.currentTime) + ' / ' + fmt(A.duration); } if (Math.floor(A.currentTime) % 5 === 0) pos(CUR, A.currentTime); });
-    A.addEventListener('play', () => tog.textContent = '❚❚'); A.addEventListener('pause', () => { tog.textContent = '▶'; pos(CUR, A.currentTime); });
+    A.addEventListener('timeupdate', () => { if (A.duration) { r.value = A.currentTime / A.duration * 1000; tt.textContent = fmt(A.currentTime) + ' / ' + fmt(A.duration); } if (Math.floor(A.currentTime) % 5 === 0) save(); });
+    A.addEventListener('play', () => tog.textContent = '❚❚'); A.addEventListener('pause', () => { tog.textContent = '▶'; save(); });
     A.addEventListener('loadedmetadata', () => { const p = pos(CUR); if (p > 5 && p < A.duration - 5) A.currentTime = p; });
     r.addEventListener('input', () => { if (A.duration) A.currentTime = r.value / 1000 * A.duration; });
     BAR.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
-      if (a === 'tog') A.paused ? A.play().catch(() => {}) : A.pause(); if (a === 'back') A.currentTime = Math.max(0, A.currentTime - 15); if (a === 'fwd') A.currentTime = Math.min(A.duration || 1e9, A.currentTime + 30); if (a === 'x') { A.pause(); BAR.hidden = true; } });
+      if (a === 'tog') A.paused ? A.play().catch(() => {}) : A.pause(); if (a === 'back') A.currentTime = Math.max(0, A.currentTime - 15); if (a === 'fwd') A.currentTime = Math.min(A.duration || 1e9, A.currentTime + 30); if (a === 'x') { A.pause(); save(); BAR.hidden = true; } });
     return BAR;
   }
-  function play(src, title) {
+  // a place is saved only once the recording has really started (never a 0 from a recording still loading)
+  function save() { if (CUR && A && A.readyState >= 1 && A.currentTime > 1) pos(CUR, A.currentTime); }
+  function play(src, title, start = true) {
     const b = bar(); b.hidden = false; b.querySelector('.sh3b-ttl').textContent = title || 'Shiur';
-    if (CUR === src) { A.paused ? A.play().catch(() => {}) : A.pause(); return; }
-    CUR = src; A.src = src; A.play().catch(() => {});
+    if (CUR === src) { if (start) A.paused ? A.play().catch(() => {}) : A.pause(); return; }
+    CUR = src; A.src = src; A.playbackRate = A.defaultPlaybackRate;
+    try { localStorage.setItem('sh3last', JSON.stringify({ src, title, at: Date.now() })); } catch (e) {}
+    if (start) A.play().catch(() => {}); else b.querySelector('.sh3b-tog').textContent = '▶';
   }
+  // the shiur you were in the middle of waits in the player, paused at your place (for up to two weeks)
+  if (!inReader()) setTimeout(() => { if (inReader()) return; try { const L = JSON.parse(localStorage.getItem('sh3last') || 'null');
+    if (L && L.src && Date.now() - L.at < 14 * 864e5 && pos(L.src) > 5) play(L.src, '↺ ' + (L.title || 'Shiur') + ' · resume at ' + fmt(pos(L.src)), false); } catch (e) {} }, 1500);
   // the reader has its own player (etb.js); elsewhere the ▶ buttons use this one
   document.addEventListener('click', e => {
     if (inReader()) return; const l = e.target.closest('.shp-listen'); if (!l || !l.dataset.src) return;
