@@ -170,7 +170,7 @@ async function reader(sec, w, siman, anchor) {
   <div class="reader" id="reader"><article class="text" id="text"><div class="loading">Loading…</div></article>
     <aside class="side-col" id="sideCol"></aside></div>
   <div class="pager">${ix > 0 ? `<a href="#/read/${sec}/${pickWork(sec, keys[ix - 1], w)}/${keys[ix - 1]}">← ${esc(label(sec, keys[ix - 1]))}</a>` : '<span></span>'}${ix < keys.length - 1 ? `<a href="#/read/${sec}/${pickWork(sec, keys[ix + 1], w)}/${keys[ix + 1]}">${esc(label(sec, keys[ix + 1]))} →</a>` : '<span></span>'}</div>`;
-  $('#topCtl').innerHTML = `<select id="simSel" aria-label="Siman" title="Siman">${keys.map(n => `<option value="${n}" ${n === siman ? 'selected' : ''}>${esc(/^\d+$/.test(n) ? 'Siman ' + n : label(sec, n))}</option>`).join('')}</select><select id="anSel" aria-label="${ANL[w] || 'Se’if'}"><option value="">${ANL[w] || 'Se’if'}</option></select>`; applyLang();
+  $('#topCtl').innerHTML = `<select id="simSel" aria-label="Siman" title="Siman">${keys.map(n => { const no = secD.simanim[n] && !secD.simanim[n].w.includes(w); return `<option value="${n}" ${n === siman ? 'selected' : ''}${no ? ' style="color:#999"' : ''}>${esc(/^\d+$/.test(n) ? 'Siman ' + n : label(sec, n))}${no ? ' — not in ' + esc(WORKS[w].tab) : ''}</option>`; }).join('')}</select><select id="anSel" aria-label="${ANL[w] || 'Se’if'}"><option value="">${ANL[w] || 'Se’if'}</option></select>`; applyLang();
   $('#text').innerHTML = '<div class="loading">Loading…</div>';
   const article = $('#text');
   try {

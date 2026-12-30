@@ -292,6 +292,15 @@ body.sbox #side .sdt{display:none}body.sbox #side .sdtt{text-align:center}
 .tzsw a:not(.on):hover{background:rgba(255,255,255,.14)}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+.wtabs{display:inline-flex;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px;overflow-x:auto;max-width:100%;scrollbar-width:none;flex:0 1 auto}
+.wtabs::-webkit-scrollbar{display:none}
+.wtabs a{display:flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12.5px;color:#fff;opacity:1;white-space:nowrap;text-decoration:none;cursor:pointer}
+.wtabs a bdi{font-family:var(--he);font-size:14px;font-weight:600}
+.wtabs a.on{background:#fff;color:var(--green);cursor:default}
+.wtabs a.off{opacity:.35;cursor:not-allowed}
+.wtabs a:not(.on):not(.off):hover{background:rgba(255,255,255,.15)}
+@media (max-width:1250px){.wtabs .wten{display:none}}
+.mbempty b{font-size:1.1em}.mbe-go{display:flex;gap:10px;justify-content:center;margin:14px 0 8px}.mbe-go a{border:1px solid var(--gold);background:var(--gold-soft);color:var(--ink);border-radius:999px;padding:6px 16px;text-decoration:none;font-family:var(--sans);font-size:14px}.mbe-oth{font-family:var(--sans);font-size:13px;color:var(--muted)}.mbe-oth a{color:var(--link)}
 </style>
 <style>
 /* Shulchan Aruch / Mishnah Berurah page — laid out like the printed Mishnah Berurah */
@@ -413,8 +422,9 @@ body:not(.plainfont) .vline.v-b,body:not(.plainfont) .vline.v-t,body:not(.plainf
 <header>
   <a id="back" href="./#/read/oc/mb/1" title="Back to the library">← Library</a>
   <span class="tzsw" id="tzsw" role="group" aria-label="Page view"><a class="on" aria-current="page"><bdi dir="rtl" lang="he">צורת הדף</bdi></a><a id="tzInter" href="./">Interlinear</a></span>
+  <span class="wtabs" id="wtabs" role="tablist" aria-label="Work"></span>
   <span class="t" id="ttl">Shulchan Aruch · Mishnah Berurah</span>
-  <select id="wk" aria-label="Work under the Shulchan Aruch" title="Work under the Shulchan Aruch"><option value="mb">מ״ב · Mishnah Berurah</option><option value="kh">כה״ח · Kaf HaChaim</option><option value="ah">ערוה״ש · Aruch HaShulchan</option><option value="harav">שו״ע הרב · Shulchan Aruch HaRav</option></select>
+  <select id="wk" hidden aria-label="Work under the Shulchan Aruch" title="Work under the Shulchan Aruch"><option value="mb">מ״ב · Mishnah Berurah</option><option value="kh">כה״ח · Kaf HaChaim</option><option value="ah">ערוה״ש · Aruch HaShulchan</option><option value="harav">שו״ע הרב · Shulchan Aruch HaRav</option></select>
   <button id="menu" title="Menu" aria-expanded="false">☰</button>
   <div id="ctl">
   <button id="prev" title="Previous se'if ( [ )">‹ Prev</button>
@@ -466,6 +476,6 @@ body:not(.plainfont) .vline.v-b,body:not(.plainfont) .vline.v-t,body:not(.plainf
 <script src="torahcloud-panel.js?v=2"></script>
 <script src="mb-audio.js?v=4"></script>
 <script src="shiurim3.js?v=9"></script>
-<script src="mb.js?v=27"></script>
+<script src="mb.js?v=29"></script>
 </body>
 </html>

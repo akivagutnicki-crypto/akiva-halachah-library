@@ -853,6 +853,35 @@
     }
   }
 
+
+
+  /* the simanim each work does not have (from the library's own files), so the page can say so before you reach one */
+  const MISS_R = {"ah": "76-77,80-81,84-85,466,530,634", "harav": "53,63,132-154,157,169-173,175-176,208-211,216-242,247,249,279,283-285,291,304,322,398-401,409-428,530-581,630,632-635,652-697", "kh": "32-36,39,42"};
+  const MISS = {}; for (const [w, r] of Object.entries(MISS_R)) { const s = MISS[w] = new Set(); r.split(',').forEach(x => { const [a, b] = x.split('-').map(Number); for (let i = a; i <= (b || a); i++) s.add(i); }); }
+  const lacks = (w, si) => !!(MISS[w] && MISS[w].has(+si));
+  /* the works under the Shulchan Aruch as tabs, as in the interlinear reader: each opens at the same siman and se'if;
+     a work that does not have this siman is greyed out */
+  const WT = [['mb', 'מִשְׁנָה בְּרוּרָה', 'Mishnah Berurah'], ['kh', 'כַּף הַחַיִּים', 'Kaf HaChaim'], ['ah', 'עָרוּךְ הַשֻּׁלְחָן', 'Aruch HaShulchan'], ['harav', 'שׁוּ״ע הָרַב', 'SA HaRav']];
+  const HAS = {};
+  const has = (w, si) => w === 'mb' ? Promise.resolve(true) : (HAS[w + si] ??= fetch('data/pages/' + w + '-' + SEC + '-' + si + '.json.gz', { method: 'HEAD' }).then(r => r.ok).catch(() => true));
+  function wtabs() {
+    const host = $('wtabs'); if (!host) return;
+    const href = w => 'mb.html' + (w === 'mb' ? '' : '?w=' + w) + '#' + siman + (seif ? ':' + seif : '');
+    if (!host.firstChild) host.innerHTML = WT.map(([w, he, en]) => `<a data-w="${w}"${w === W ? ' class="on" aria-current="page"' : ''} title="${en}"><bdi dir="rtl" lang="he">${he}</bdi><span class="wten"> ${en}</span></a>`).join('');
+    const si = siman;
+    host.querySelectorAll('a').forEach(a => { const w = a.dataset.w, en = WT.find(x => x[0] === w)[2], off = w !== W && lacks(w, si); a.href = href(w); a.classList.toggle('off', off); a.title = off ? en + ' does not have siman ' + si : en + ' · siman ' + si; a.setAttribute('aria-disabled', off); });
+  }
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#wtabs a'); if (!a) return; e.preventDefault(); if (a.classList.contains('on') || a.classList.contains('off')) return; location.href = a.href; }, true);
+
+  function mbEmpty(si) {
+    const nm = W === 'mb' ? 'Mishnah Berurah' : WK[W].n;
+    let pv = si - 1; while (pv >= 1 && lacks(W, pv)) pv--; let nx = si + 1; while (nx <= LAST && lacks(W, nx)) nx++;
+    const others = WT.filter(([w]) => w !== W && !lacks(w, si));
+    return '<div class="mbempty"><b>' + nm + ' does not have siman ' + si + '.</b>' + (W === 'harav' ? '<br><small>The Shulchan Aruch HaRav covers only some simanim.</small>' : '') +
+      '<div class="mbe-go">' + (pv >= 1 ? '<a href="#' + pv + '" data-go="' + pv + '">‹ Siman ' + pv + '</a>' : '') + (nx <= LAST ? '<a href="#' + nx + '" data-go="' + nx + '">Siman ' + nx + ' ›</a>' : '') + '</div>' +
+      (others.length ? '<div class="mbe-oth">This siman in: ' + others.map(([w, he, en]) => '<a href="mb.html' + (w === 'mb' ? '' : '?w=' + w) + '#' + si + '">' + en + '</a>').join(' · ') + '</div>' : '') + '</div>';
+  }
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.mbe-go a'); if (!a) return; e.preventDefault(); load(+a.dataset.go, 0); }, true);
   /* ---------- loading a se'if ---------- */
   let CACHE = {};
   async function load(si, se, keep) {
@@ -865,7 +894,7 @@
     if (load.tok !== tok) return;
     const P = {}; need.forEach((w, k) => P[w] = got[k]); const bh = got[need.length];
     const pg = P[W === 'kh' ? 'kh' : 'mb'];
-    if (!pg || (W !== 'mb' && !P[W])) { siman = si; $('siman').value = si; $('main').innerHTML = '<div class="mbempty">' + (W === 'mb' ? 'Mishnah Berurah' : WK[W].n) + ' on siman ' + si + ' is not in the library' + (W === 'harav' ? ' (the Shulchan Aruch HaRav covers only some simanim)' : '') + '. Use ‹ › to go to the next siman.</div>'; seif = 0; SEIFS = []; return; }
+    if (!pg || (W !== 'mb' && !P[W])) { siman = si; $('siman').value = si; $('main').innerHTML = mbEmpty(si); seif = 0; SEIFS = []; wtabs(); return; }
     const mbx = await XP; if (load.tok !== tok) return;
     CACHE = { [si]: Object.assign({ bh, mbx }, P) };
     NOTES = {}; need.forEach(w => Object.entries(P[w].notes || {}).forEach(([n, h]) => NOTES[w + ':' + n] = h));
@@ -877,6 +906,7 @@
     siman = si; seif = +se; PG = pg;
     store.set(KP + 'pos', siman + ':' + seif);
     if (location.hash.slice(1) !== siman + ':' + seif) history.replaceState(null, '', location.search + '#' + siman + ':' + seif);
+    wtabs();
     $('siman').value = siman;
     const ss = $('seif'); ss.innerHTML = ''; SEIFS.forEach(n => ss.appendChild(new Option('סעיף ' + lett(n) + ' · ' + n, n))); ss.value = seif;
     const S0 = S.find(x => x.n === seif);
@@ -912,7 +942,7 @@
   async function turn(d, keep) {
     const k = SEIFS.indexOf(seif) + d;
     if (SEIFS[k] != null) return load(siman, SEIFS[k], keep);
-    const s2 = siman + d; if (s2 < 1 || s2 > LAST) return;
+    let s2 = siman + d; while (s2 >= 1 && s2 <= LAST && lacks(W, s2)) s2 += d; if (s2 < 1 || s2 > LAST) return;
     return load(s2, d > 0 ? 0 : 'last', keep);
   }
 
@@ -978,7 +1008,7 @@
   $('back').href = './#/read/' + SEC + '/' + W + '/1';
   if (W !== 'mb') { const o = { s: 'Shulchan Aruch', c: WK[W].n }; document.querySelectorAll('#help kbd').forEach(k => { if (k.textContent === '3' || k.textContent === '4') k.remove(); }); }
   const simSel = $('siman');
-  for (let n = 1; n <= LAST; n++) simSel.appendChild(new Option('סימן ' + lett(n) + ' · ' + n, n));
+  for (let n = 1; n <= LAST; n++) { const o = new Option('סימן ' + lett(n) + ' · ' + n + (lacks(W, n) ? ' — not in ' + WK[W].n : ''), n); if (lacks(W, n)) o.style.color = '#999'; simSel.appendChild(o); }
   simSel.onchange = () => { load(+simSel.value, 0); simSel.blur(); };
   $('seif').onchange = () => { load(siman, +$('seif').value); $('seif').blur(); };
   $('pp').onclick = () => move(-1); $('np').onclick = () => move(1);
