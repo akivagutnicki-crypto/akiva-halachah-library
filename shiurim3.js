@@ -84,18 +84,29 @@
   const col = (k, he, en, body, here) => `<section class="sh3-col sh3-${k}${here ? ' sh3-here' : ''}" aria-label="${en}"><div class="sh3-hd"><bdi class="he" dir="rtl" lang="he">${he}</bdi><span class="en">${en}${here ? ' · open now' : ''}</span></div>${body}</section>`;
   async function render(host, sec, n, opts = {}) {
     const work = opts.work || '';
+    const root = host;
+    host = document.createElement('div');
+    if (work === 'mb' && opts.mbOwn && typeof mbAudio !== 'undefined') {
+      const shelf = document.createElement('div');
+      shelf.className = 'sh3-mbown';
+      host.className = 'sh3-siman-extras';
+      root.replaceChildren(shelf,host);
+      shelf.addEventListener('change', e => {
+        if (e.target.matches('.mb-scope')) host.hidden = Number(e.target.value) > 0;
+      });
+      mbAudio.all(shelf, +n).catch(() => {});
+    } else root.replaceChildren(host);
     host.innerHTML = '<p class="loading sh3-load">Finding shiurim…</p>';
-    let G; try { G = await gather(sec, +n); } catch (e) { host.innerHTML = '<p class="sh3-empty">The shiurim could not be looked up right now.</p>'; return; }
+    let G; try { G = await gather(sec, +n); } catch (e) { host.innerHTML = '<p class="sh3-empty">Other shiurim could not be loaded right now.</p>'; return; }
     if (!host.isConnected) return;
     const oc = sec === 'oc';
     // one work open: only that work's shiurim — its yomi series beside its other shiurim
     const ONE = { mb: ['מִשְׁנָה בְּרוּרָה', 'Mishnah Berurah', 'Mishnah Berurah Yomi · Dirshu'], ah: ['עָרוּךְ הַשֻּׁלְחָן', 'Aruch HaShulchan', 'Arukh HaShulchan Yomi · Rabbi Bechhofer'], harav: ['שֻׁלְחָן עָרוּךְ הָרַב', 'Shulchan Aruch HaRav', ''], sa: ['שֻׁלְחָן עָרוּךְ', 'Shulchan Aruch', ''] };
     if (ONE[work]) {
-      const [he, en, yl] = ONE[work], L = G[work] || [], Y = L.filter(x => x.yomi), O = L.filter(x => !x.yomi), own = work === 'mb' && opts.mbOwn ? '<div class="sh3-mbown"></div>' : '';
-      const cols = Y.length && O.length ? [['amud', he, en + ' · ' + (yl.split(' · ')[0] || 'Yomi'), own + sub(yl, SEC[sec].name + ' ' + n) + list(Y)], ['daf', he, en + ' · more shiurim', sub('More shiurim', SEC[sec].name + ' ' + n) + list(O)]]
-        : [['amud', he, en, own + (Y.length ? sub(yl, SEC[sec].name + ' ' + n) + list(Y) : sub('Shiurim', SEC[sec].name + ' ' + n) + list(O, 'No ' + en + ' shiur naming this siman was found right now.'))]];
+      const [he, en, yl] = ONE[work], L = G[work] || [], Y = L.filter(x => x.yomi), O = L.filter(x => !x.yomi);
+      const cols = Y.length && O.length ? [['amud', he, en + ' · ' + (yl.split(' · ')[0] || 'Yomi'), sub(yl, SEC[sec].name + ' ' + n) + list(Y)], ['daf', he, en + ' · more shiurim', sub('More shiurim', SEC[sec].name + ' ' + n) + list(O)]]
+        : [['amud', he, en, (Y.length ? sub(yl, SEC[sec].name + ' ' + n) + list(Y) : sub('Shiurim', SEC[sec].name + ' ' + n) + list(O, 'No ' + en + ' shiur naming this siman was found right now.'))]];
       host.innerHTML = `<div class="sh3 sh3-one sh3-n${cols.length}">${cols.map(c => col(...c)).join('')}</div>${G.busy ? '<p class="sh3-foot">TorahLM is busy, so some shiurim may be missing. Try again in a minute.</p>' : ''}<p class="sh3-foot">▶ plays here and keeps your place · the title opens the text where the shiur begins</p>`;
-      if (own && typeof mbAudio !== 'undefined') { const h = host.querySelector('.sh3-mbown'); try { await mbAudio.all(h, +n); } catch (e) {} }
       return;
     }
     const center = col('gem', 'שֻׁלְחָן עָרוּךְ', 'Shulchan Aruch', sub('On the siman', SEC[sec].name + ' ' + n) + list(G.sa, 'No shiur on the Shulchan Aruch of this siman was found right now.'), work === 'sa');
@@ -119,54 +130,137 @@
     return m;
   }
   function open(sec, n, work) {
-    const m = modal(); m.querySelector('.sh3m-ttl').textContent = 'Shiurim on ' + SEC[sec].name + ' ' + n; m.hidden = false;
-    render(m.querySelector('.sh3m-body'), sec, +n, { work });
+    const m = modal(); m.querySelector('.sh3m-card').scrollTop = 0; m.querySelector('.sh3m-ttl').textContent = 'Shiurim on ' + SEC[sec].name + ' ' + n; m.hidden = false;
+    render(m.querySelector('.sh3m-body'), sec, +n, { work, mbOwn: sec === 'oc' && work === 'mb' && mbEnabled() });
   }
   let A = null, BAR = null, CUR = '';
   const fmt = t => !isFinite(t) ? '0:00' : Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-  const pos = (k, v) => { try { if (v == null) return +localStorage.getItem('sh3pos:' + k) || 0; localStorage.setItem('sh3pos:' + k, Math.floor(v)); } catch (e) { return 0; } };
+  // Stable keys only. A signed URL lives on the media element, never in storage.
+  const managed = src => src.startsWith('mb:');
+  const mbEnabled = () => typeof mbAudio !== 'undefined' && mbAudio.dafEnabled();
+  const outer = () => window.frameElement?.id === 'trf' && parent.Shiurim3?.play ? parent.Shiurim3 : null;
+  const isPlaying = src => src === CUR && !!A && !A.paused;
+  let request = 0, expires = 0, mbOnly = false, currentTitle = '';
+  const rates = [1, 1.25, 1.5, 1.75, 2];
+  // The Reader and the printed page share one speed, but keep their own controls.
+  function speed(value) {
+    try {
+      if (rates.includes(value)) localStorage.setItem('hl:shiurrate', value);
+      for (const key of ['hl:shiurrate','sh3rate','hl:kid.audio.rate']) {
+        const rate = Number(localStorage.getItem(key));
+        if (rates.includes(rate)) return rate;
+      }
+    } catch {}
+    return rates.includes(value) ? value : 1;
+  }
+  function pos(k, v) {
+    try {
+      const key = 'hl:shiurpos:' + k;
+      if (v == null) return Number(localStorage.getItem(key) ?? localStorage.getItem('sh3pos:' + k)) || 0;
+      localStorage.setItem(key, Math.floor(v));
+    } catch { return 0; }
+  }
   function bar() {
     if (BAR) return BAR;
     BAR = document.createElement('div'); BAR.id = 'sh3bar'; BAR.hidden = true;
     BAR.innerHTML = '<button type="button" data-a="back" aria-label="Back 15 seconds">↺15</button><button type="button" data-a="tog" class="sh3b-tog" aria-label="Play or pause">❚❚</button><button type="button" data-a="fwd" aria-label="Forward 30 seconds">30↻</button><button type="button" data-a="rate" class="sh3b-rate" aria-label="Playback speed" title="Playback speed">1×</button><div class="sh3b-mid"><div class="sh3b-ttl"></div><input type="range" min="0" max="1000" value="0" aria-label="Position"><div class="sh3b-t"></div></div><button type="button" data-a="x" aria-label="Close the player">✕</button>';
     document.body.appendChild(BAR);
     A = new Audio(); A.preload = 'metadata';
-    const RATES = [1, 1.25, 1.5, 1.75, 2], rb = BAR.querySelector('.sh3b-rate');
-    const setRate = r => { A.playbackRate = r; A.defaultPlaybackRate = r; rb.textContent = (r === 1 ? '1' : String(r)) + '×'; try { localStorage.setItem('sh3rate', r); } catch (e) {} };
-    let r0 = 1; try { r0 = +localStorage.getItem('sh3rate') || 1; } catch (e) {} setRate(RATES.includes(r0) ? r0 : 1);
+    A.setAttribute('controlslist','nodownload noremoteplayback');
+    A.addEventListener('error', () => { if (CUR && A.error) audioError(); });
+    A.addEventListener('ended', () => { if (CUR && A.ended) pos(CUR,0); });
+    BAR.querySelector('.sh3b-t').setAttribute('role','status');
+    const RATES = rates, rb = BAR.querySelector('.sh3b-rate');
+    const setRate = r => { A.playbackRate = r; A.defaultPlaybackRate = r; rb.textContent = (r === 1 ? '1' : String(r)) + '×'; speed(r); };
+    setRate(speed());
     A.addEventListener('loadeddata', () => { A.playbackRate = A.defaultPlaybackRate; });
     rb.addEventListener('click', e => { e.stopPropagation(); setRate(RATES[(RATES.indexOf(A.playbackRate) + 1) % RATES.length] || 1); });
     addEventListener('pagehide', () => save());
     const r = BAR.querySelector('input'), tt = BAR.querySelector('.sh3b-t'), tog = BAR.querySelector('.sh3b-tog');
     A.addEventListener('timeupdate', () => { if (A.duration) { r.value = A.currentTime / A.duration * 1000; tt.textContent = fmt(A.currentTime) + ' / ' + fmt(A.duration); } if (Math.floor(A.currentTime) % 5 === 0) save(); });
     A.addEventListener('play', () => tog.textContent = '❚❚'); A.addEventListener('pause', () => { tog.textContent = '▶'; save(); });
-    A.addEventListener('loadedmetadata', () => { const p = pos(CUR); if (p > 5 && p < A.duration - 5) A.currentTime = p; });
+    A.addEventListener('loadedmetadata', () => { if (!CUR) return; const p = pos(CUR); if (p > 5 && p < A.duration - 5) A.currentTime = p; });
     r.addEventListener('input', () => { if (A.duration) A.currentTime = r.value / 1000 * A.duration; });
     BAR.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
-      if (a === 'tog') A.paused ? A.play().catch(() => {}) : A.pause(); if (a === 'back') A.currentTime = Math.max(0, A.currentTime - 15); if (a === 'fwd') A.currentTime = Math.min(A.duration || 1e9, A.currentTime + 30); if (a === 'x') { A.pause(); save(); BAR.hidden = true; } });
+      if (a === 'tog') toggle(); if (a === 'back') A.currentTime = Math.max(0, A.currentTime - 15); if (a === 'fwd') A.currentTime = Math.min(A.duration || 1e9, A.currentTime + 30); if (a === 'x') stop(); });
     return BAR;
   }
-  // a place is saved only once the recording has really started (never a 0 from a recording still loading)
-  function save() { if (CUR && A && A.readyState >= 1 && A.currentTime > 1) pos(CUR, A.currentTime); }
-  function play(src, title, start = true) {
-    const b = bar(); b.hidden = false; b.querySelector('.sh3b-ttl').textContent = title || 'Shiur';
-    if (CUR === src) { if (start) A.paused ? A.play().catch(() => {}) : A.pause(); return; }
-    CUR = src; A.src = src; A.playbackRate = A.defaultPlaybackRate;
-    try { localStorage.setItem('sh3last', JSON.stringify({ src, title, at: Date.now() })); } catch (e) {}
-    if (start) A.play().catch(() => {}); else b.querySelector('.sh3b-tog').textContent = '▶';
+  function save() {
+    if (CUR && A && A.readyState >= 1 && A.currentTime > 1) pos(CUR, A.ended || A.currentTime > A.duration - 5 ? 0 : A.currentTime);
   }
-  // the shiur you were in the middle of waits in the player, paused at your place (for up to two weeks)
-  if (!inReader()) setTimeout(() => { if (inReader()) return; try { const L = JSON.parse(localStorage.getItem('sh3last') || 'null');
-    if (L && L.src && Date.now() - L.at < 14 * 864e5 && pos(L.src) > 5) play(L.src, '↺ ' + (L.title || 'Shiur') + ' · resume at ' + fmt(pos(L.src)), false); } catch (e) {} }, 1500);
-  // the reader has its own player (etb.js); elsewhere the ▶ buttons use this one
+  function stop() {
+    ++request;
+    if (A) {
+      save(); CUR = ''; expires = 0; mbOnly = false;
+      A.pause(); A.removeAttribute('src'); A.load(); BAR.hidden = true;
+    }
+  }
+  function audioError() {
+    const b = bar(); b.hidden = false;
+    b.querySelector('.sh3b-tog').textContent = '▶';
+    b.querySelector('.sh3b-t').textContent = CUR ? 'Unable to play. Tap ▶ to retry.' : 'Reopen Shiurim to retry.';
+  }
+  function toggle() {
+    if (!CUR) return;
+    if (!A.paused) { A.pause(); return; }
+    if (A.error || !A.hasAttribute('src') || (managed(CUR) && Date.now() >= expires)) {
+      play(CUR,currentTitle,true,mbOnly,true); return;
+    }
+    A.play().catch(e => { if (e.name !== 'AbortError') audioError(); });
+  }
+  async function play(src, title, start = true, onMB = false, retry = false) {
+    const ticketed = managed(src);
+    if ((ticketed || onMB) && !mbEnabled()) return;
+    if (!ticketed && !/^https?:\/\//i.test(src)) return;
+    if (!retry && CUR === src) { if (start) toggle(); return; }
+    stop();
+    if (start) window.MasterAudio?.stop();
+    const seq = request, b = bar();
+    CUR = src; currentTitle = (title || 'Shiur').replace(/^(?:↺\s*)+/, '').replace(/(?: · resume at [\d:]+)+$/i,'');
+    mbOnly = ticketed || onMB;
+    A.defaultPlaybackRate = A.playbackRate = speed();
+    b.querySelector('.sh3b-rate').textContent = A.defaultPlaybackRate + '×';
+    b.hidden = false;
+    b.querySelector('.sh3b-ttl').textContent = currentTitle;
+    b.querySelector('.sh3b-tog').textContent = '▶';
+    b.querySelector('input').value = 0;
+    b.querySelector('.sh3b-t').textContent = start ? 'Loading…' : 'Resume at ' + fmt(pos(src));
+    if (start) {
+      try { localStorage.setItem('sh3last', JSON.stringify({src,title:currentTitle,mbOnly,scope:location.pathname,at:Date.now()})); } catch {}
+    }
+    let stream = src;
+    if (ticketed) {
+      if (!start) return; // Wait for a tap before requesting a fresh ticket.
+      try { stream = await mbAudio.stream(src.slice(3)); }
+      catch { if (seq === request) audioError(); return; }
+      if (seq !== request || !mbEnabled()) return;
+      expires = Date.now() + 55 * 60000;
+      A.crossOrigin = 'anonymous';
+    } else A.removeAttribute('crossorigin');
+    A.src = stream; A.playbackRate = A.defaultPlaybackRate;
+    if (start) A.play().catch(e => { if (seq === request && e.name !== 'AbortError') audioError(); });
+  }
+  if (!inReader()) setTimeout(() => {
+    if (inReader() || request || window.MasterAudio?.busy()) return;
+    try {
+      let L = JSON.parse(localStorage.getItem('sh3last') || 'null');
+      if (L && (L.scope ? L.scope !== location.pathname : /mb\.html$/.test(location.pathname) && !managed(L.src))) L = null;
+      const reader = JSON.parse(localStorage.getItem('hl:shiurlast') || 'null');
+      if (mbEnabled() && /^#\/read\/oc\/mb\//.test(reader?.page) && reader.at > (L?.at || 0)) L = {...reader, mbOnly:true};
+      if (L?.src && Date.now() - L.at < 14 * 864e5 && pos(L.src) > 5) play(L.src,L.title,false,L.mbOnly);
+    } catch {}
+  },1500);
   document.addEventListener('click', e => {
-    if (inReader()) return; const l = e.target.closest('.shp-listen'); if (!l || !l.dataset.src) return;
-    e.preventDefault(); e.stopPropagation(); play(l.dataset.src, l.dataset.sht);
+    if (inReader()) return;
+    const l = e.target.closest('.shp-listen'); if (!l?.dataset.src) return;
+    e.preventDefault(); e.stopPropagation();
+    const own = !!l.closest('.mb-list') || mbEnabled();
+    if (l.closest('#sh3m')) l.closest('#sh3m').hidden = true;
+    play(l.dataset.src, l.dataset.sht, true, own);
   }, true);
 
   /* ---------- a daf, on the Gemara Tzuras HaDaf: Tosafos | Gemara | Rashi, as in the reader ---------- */
   const DAF_TOP = ['rosner', 'lebowitz|leibowitz', 'schwartzberg', 'stefansky|stefanski', 'bornstein'];
-  const MASTER = { kiddushin: 1, makkot: 1, gittin: 1, ketubot: 1, yevamot: 1, 'bava-metzia': 1, 'bava-kamma': 1 };
   function covers(t, a) {
     const d = parseInt(a), am = a.slice(-1), p = d * 2 + (am === 'b' ? 1 : 0);
     const re = /(^|[^#\w])(?:daf\s*)?0*(\d{1,3})\s*([ab](?![a-z]))?(?:\s*[-\u2013]\s*0*(\d{1,3})?\s*([ab](?![a-z]))?)?(?!\d)/gi; let m;
@@ -202,20 +296,42 @@
       return L;
     })().catch(e => { delete CACHE[key]; throw e; }));
   }
+  // The same per-dibbur component plays in the printed daf and in the Reader.
   async function kosman(pk, a) {
     try {
-      const [{ groups }, F] = await Promise.all([fetch('data/tos/' + pk + '-audio.json').then(r => r.json()), gz('data/tos/tos-' + pk + '/' + a + '.json.gz').catch(() => null)]);
-      const home = './#/tosafos/tos-' + pk;
-      const ns = [...new Set(groups.filter(([x, n]) => x === a && n > 0).map(([, n]) => n))].sort((x, y) => x - y);
-      if (!ns.length) return '<p class="sh3-empty">No Master Tosfos recording on this amud.</p>';
-      const secs = n => groups.filter(([x, k]) => x === a && k === n).flatMap(g => g[2]).reduce((s, c) => s + (c[4] || 0), 0);
-      const dh = n => { const d = F && F.d && F.d[n - 1]; if (!d) return ''; const t = document.createElement('textarea'); t.innerHTML = String(d.h || '').replace(/<[^>]+>/g, ''); t.innerHTML = t.value; return t.value.split(/\s+/).slice(0, 5).join(' '); };
-      return `<ul class="sh3-list sh3-ka">${ns.map(n => `<li class="sh3-it"><a class="sh3-num" href="${home}/${a}/${n}" title="Open this Tosfos in the reader">${n}</a><div class="sh3-tx"><a href="${home}/${a}/${n}"><bdi dir="rtl" lang="he" class="sh3-dh">${esc(dh(n)) || 'Tosfos ' + n}</bdi></a><div class="sh3-by"><a class="sh3-kal" href="${home}/${a}/${n}">▶ Listen in the reader</a>${secs(n) ? ' · ' + fmt(secs(n)) : ''}</div></div></li>`).join('')}</ul>`;
-    } catch (e) { return '<p class="sh3-empty">The Master Tosfos recordings could not be opened right now.</p>'; }
+      const [{rows,next}, F] = await Promise.all([MasterAudio.entries(pk, a),
+        gz('data/tos/tos-' + pk + '/' + a + '.json.gz').catch(() => null)]);
+      const home = (inReader() ? '' : './') + '#/tosafos/tos-' + pk;
+      if (!rows.length) return `<p class="sh3-empty">No Master Tosfos recording on this amud.${next ? ' <a class="shs-in" data-shp-done="1" href="' + home + '/' + next + '">Next audio · ' + esc(next) + ' ›</a>' : ''}</p>`;
+      const dh = n => {
+        const t = document.createElement('textarea');
+        t.innerHTML = String(F?.d?.[n-1]?.h || '').replace(/<[^>]+>/g, '');
+        t.innerHTML = t.value;
+        return t.value.trim().split(/\s+/).slice(0,5).join(' ');
+      };
+      return '<ul class="sh3-list sh3-ka">' + rows.map(({n,extra}) => {
+        const link = `class="shs-in" data-shp-done="1" href="${home}/${a}${n > 0 ? '/' + n : ''}"`;
+        return `<li class="sh3-it"><a class="sh3-num shs-in" data-shp-done="1" href="${home}/${a}${n > 0 ? '/' + n : ''}" title="Open this Tosfos">${n > 0 ? n : '+'}</a><div class="sh3-tx"><a ${link}><bdi dir="rtl" lang="he" class="sh3-dh">${esc(extra || dh(n)) || 'Tosfos ' + n}</bdi></a><kid-audio data-book="${pk}" data-k-ref="${a}:${n}"></kid-audio></div></li>`;
+      }).join('') + '</ul>';
+    } catch { return '<p class="sh3-empty">The Master Tosfos recordings could not be opened right now.</p>'; }
   }
   async function renderDaf(host, pk, book, a) {
-    host.innerHTML = '<p class="loading sh3-load">Finding shiurim…</p>';
-    let L; try { L = await gatherDaf(pk, book, a); } catch (e) { host.innerHTML = '<p class="sh3-empty">The shiurim could not be looked up right now.</p>'; return; }
+    const root = host;
+    host = document.createElement('div');
+    root.replaceChildren(host);
+    const available = window.MasterAudio?.has(pk);
+    const ready = available && kosman(pk,a);
+    if (available) {
+      const pending = '<p class="sh3-empty">Finding shiurim…</p>';
+      const localTos = sub('Master Tosfos · Rabbi Kosman','each Tosfos') + '<div class="sh3-kaslot"></div>';
+      host.innerHTML = '<div class="sh3 sh3-4">' + col('tos','תוספות','Tosafos',localTos)
+        + col('daf','דף יומי','Daf Yomi',pending) + col('amud','עמוד יומי','Amud Yomi · Oraysa',pending)
+        + col('rashi','רש״י','Rashi',pending) + '</div>';
+      const local = host.querySelector('.sh3-kaslot');
+      ready.then(h => { if (local.isConnected) local.innerHTML = h; });
+    }
+    if (!available) host.innerHTML = '<p class="loading sh3-load">Finding shiurim…</p>';
+    let L; try { L = await gatherDaf(pk, book, a); } catch (e) { L = []; }
     if (!host.isConnected) return;
     const A = a;
     const R = L.filter(x => x.kind === 'R'), T = L.filter(x => x.kind === 'T'), G = L.filter(x => x.kind !== 'R' && x.kind !== 'T');
@@ -231,14 +347,15 @@
     const amudL = G.filter(isAmud), dafL = G.filter(x => !isAmud(x)).sort((x, y) => dafRank(x) - dafRank(y));
     const amudC = sub('Amud Yomi · Oraysa', side) + list(amudL, 'No amud shiur found for this amud.'), dafC = sub('Daf Yomi', 'Daf ' + parseInt(a)) + list(dafL, 'No daf shiur found right now.');
     const rashi = sub('Rabbi Pessin', 'both amudim') + list(pessin, 'No shiur by Rabbi Pessin on this daf.') + (rO.length ? sub('More on Rashi') + list(rO) : '');
-    const ka = MASTER[pk] ? sub('Master Tosfos · Rabbi Kosman', 'each Tosfos') + '<div class="sh3-kaslot"><p class="sh3-empty">Opening…</p></div>' : '';
-    const tos = sub('Rabbi Schwartzberg', side) + list(sb, 'No shiur by Rabbi Schwartzberg on this amud.') + ka + (tO.length ? sub('More on Tosafos') + list(tO) : '');
+    const ka = window.MasterAudio?.has(pk) ? sub('Master Tosfos · Rabbi Kosman', 'each Tosfos') + '<div class="sh3-kaslot"><p class="sh3-empty">Opening…</p></div>' : '';
+    const tos = ka + sub('Rabbi Schwartzberg', side) + list(sb, 'No shiur by Rabbi Schwartzberg on this amud.') + (tO.length ? sub('More on Tosafos') + list(tO) : '');
     host.innerHTML = `<div class="sh3 sh3-4">${col('tos', 'תוספות', 'Tosafos', tos)}${col('daf', 'דף יומי', 'Daf Yomi', dafC)}${col('amud', 'עמוד יומי', 'Amud Yomi · Oraysa', amudC)}${col('rashi', 'רש״י', 'Rashi', rashi)}</div><p class="sh3-foot">▶ plays here and keeps your place · ↗ opens the shiur’s page</p>`;
-    if (MASTER[pk]) { const s = host.querySelector('.sh3-kaslot'), h = await kosman(pk, a); if (s && s.isConnected) s.innerHTML = h; }
+    if (available) { const s = host.querySelector('.sh3-kaslot'), h = await ready; if (s && s.isConnected) s.innerHTML = h; }
   }
   function openDaf(pk, book, a, label) {
-    const m = modal(); m.querySelector('.sh3m-ttl').textContent = 'Shiurim on ' + (label || book + ' ' + a); m.hidden = false;
+    const m = modal(); m.querySelector('.sh3m-card').scrollTop = 0; m.querySelector('.sh3m-ttl').textContent = 'Shiurim on ' + (label || book + ' ' + a); m.hidden = false;
     renderDaf(m.querySelector('.sh3m-body'), pk, book, a);
   }
-  window.Shiurim3 = { render, open, gather, openDaf, renderDaf };
+  window.Shiurim3 = { render, open, gather, openDaf, renderDaf, kosman, play, stop, isPlaying, outer, speed, rates,
+    stopMB() { if (mbOnly) stop(); }, position: k => pos(k), audioError };
 })();

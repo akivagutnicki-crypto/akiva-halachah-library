@@ -2,15 +2,26 @@
    Playback position stays local, separately for each masechta and part. */
 (() => {
   'use strict';
-  const home = book => '#/tosafos/tos-' + book;
+  // Use the same catalog, ticket service and saved positions in both shells.
+  const daf = !!document.getElementById('shiur3');
+  const names = daf ? { kiddushin:'Kiddushin', makkot:'Makkos', gittin:'Gittin', ketubot:'Kesubos',
+    yevamot:'Yevamos', 'bava-metzia':'Bava Metzia', 'bava-kamma':'Bava Kamma' } : masterTosfos;
+  const home = book => (daf ? './' : '') + '#/tosafos/tos-' + book;
+  const storage = daf ? {
+    get(k,d) { try { return JSON.parse(localStorage.getItem('hl:' + k)) ?? d; } catch { return d; } },
+    set(k,v) { try { localStorage.setItem('hl:' + k, JSON.stringify(v)); } catch {} }
+  } : store;
+  const escapeHTML = s => { const span = document.createElement('span'); span.textContent = String(s ?? ''); return span.innerHTML.replace(/"/g, '&quot;'); };
+  const outer = () => window.frameElement?.id === 'trf' && window.parent.MasterAudio;
+  const pending = new Map();
   const books = new Map();
   const order = a => parseInt(a, 10) * 2 + Number(a.endsWith('b'));
   const posKey = t => (t.book === 'kiddushin' ? '' : t.book + '.') + t.id;
   const lastKey = k => k === 'kiddushin' ? 'last' : 'last.' + k;
   const rates = [1, 1.25, 1.5, 1.75, 2];
   const prefix = 'kid.audio.';
-  const read = (k, d) => store.get(prefix + k, d);
-  const write = (k, v) => store.set(prefix + k, v);
+  const read = (k, d) => storage.get(prefix + k, d);
+  const write = (k, v) => storage.set(prefix + k, v);
   const fmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   const service = 'https://akiva-publishing-kisvei-rav-tzadok.akivagutnicki.workers.dev/tosfos-playback/';
   const loc = t => home(t.book) + '/' + t.a + (t.n > 0 ? '/' + t.n : '');
@@ -23,7 +34,8 @@
   const last = book => { const id = read(lastKey(book), ''); return books.get(book)?.queue.find(t => t.id === id); };
   // Strip obsolete private links before routing. They are never used or sent.
   function legacyLink() {
-    const book = Object.keys(masterTosfos).find(k => location.hash.startsWith(home(k) + '/listen/'));
+    if (daf) return;
+    const book = Object.keys(names).find(k => location.hash.startsWith(home(k) + '/listen/'));
     if (book) history.replaceState(null, '', location.pathname + location.search + home(book));
   }
   legacyLink();
@@ -60,20 +72,28 @@
   }
   async function init(book) {
     if (!book || books.has(book)) return;
-    const data = await getJSON('data/tos/' + book + '-audio.json');
-    if (!books.has(book)) indexLibrary(book, data);
+    if (!Object.hasOwn(names,book)) throw Error('Unknown series');
+    if (!pending.has(book)) {
+      const url = 'data/tos/' + book + '-audio.json';
+      const request = daf ? fetch(url).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }) : getJSON(url);
+      pending.set(book, request.then(data => indexLibrary(book, data)).finally(() => pending.delete(book)));
+    }
+    return pending.get(book);
   }
   function seriesNav(book) {
     return '<nav class="ka-series" aria-label="Masechtos with shiurim">' +
-      Object.entries(masterTosfos).map(([k, title]) => `<a href="${home(k)}"${k === book ? ' aria-current="page"' : ''}>${esc(title)}</a>`).join('') + '</nav>';
+      Object.entries(names).map(([k, title]) => `<a href="${home(k)}"${k === book ? ' aria-current="page"' : ''}>${escapeHTML(title)}</a>`).join('') + '</nav>';
   }
   function trackRow(tracks, note = '', cue = 0) {
-    return `<div class="ka-tracks"><span>${tracks[0].extra ? '<bdi dir="rtl" lang="he">' + esc(tracks[0].extra) + '</bdi>' : 'Rabbi Kosman'}</span>${tracks.map((t, j) => {
-      const pos = left(t), playing = active === t && media && !media.paused;
-      return `<button class="chip" ${attr(t)} ${cue ? 'data-k-cue="' + cue + '"' : ''} aria-label="${playing ? 'Pause' : 'Play'} ${esc(label(t))}${cue ? ' at ' + fmt(Math.round(cue)) : ''}" aria-pressed="${!!playing}"><span aria-hidden="true">${playing ? '❚❚' : '▶'}</span> ${tracks.length > 1 ? 'Part ' + (j + 1) : playing ? 'Pause' : cue ? 'Listen from ' + fmt(Math.round(cue)) : 'Listen'} · ${fmt(Math.round(t.secs - t.offsetTime))}${pos && !cue && !playing ? ' · Resume ' + fmt(Math.max(0, Math.round(pos - t.offsetTime))) : ''}</button>`;
-    }).join('')}${note ? '<small class="ka-alert">' + esc(note) + '</small>' : ''}</div>`;
+    return `<div class="ka-tracks"><span>${tracks[0].extra ? '<bdi dir="rtl" lang="he">' + escapeHTML(tracks[0].extra) + '</bdi>' : 'Rabbi Kosman'}</span>${tracks.map((t, j) => {
+      const pos = left(t), playing = (outer() || window.MasterAudio).isPlaying(t.book,t.id);
+      return `<button class="chip" ${attr(t)} ${cue ? 'data-k-cue="' + cue + '"' : ''} aria-label="${playing ? 'Pause' : 'Play'} ${escapeHTML(label(t))}${cue ? ' at ' + fmt(Math.round(cue)) : ''}" aria-pressed="${!!playing}"><span aria-hidden="true">${playing ? '❚❚' : '▶'}</span> ${tracks.length > 1 ? 'Part ' + (j + 1) : playing ? 'Pause' : cue ? 'Listen from ' + fmt(Math.round(cue)) : 'Listen'} · ${fmt(Math.round(t.secs - t.offsetTime))}${pos && !cue && !playing ? ' · Resume ' + fmt(Math.max(0, Math.round(pos - t.offsetTime))) : ''}</button>`;
+    }).join('')}${note ? '<small class="ka-alert">' + escapeHTML(note) + '</small>' : ''}</div>`;
   }
-  function refresh() { document.querySelectorAll('kid-audio').forEach(el => el.paint()); }
+  function refresh() {
+    document.querySelectorAll('kid-audio').forEach(el => el.paint());
+    if (daf) document.getElementById('trf')?.contentDocument?.querySelectorAll('kid-audio').forEach(el => el.paint?.());
+  }
   class KidAudio extends HTMLElement {
     connectedCallback() { this.paint(); }
     async paint() {
@@ -107,7 +127,7 @@
         const next = !tracks.length && queue.find(t => order(t.a) > order(page));
         const extra = all ? [] : tracks.filter(t => t.n <= 0 && t.p === 1);
         this.innerHTML = `<div class="ka-over"><div>${series ? '' : '<b>Rabbi Kosman · Master Tosfos</b>'}<small>${available}${all ? ' · ' + catalog.groups.length.toLocaleString() + ' shiurim' : ''}</small></div>
-         ${resume ? `<button class="chip ka-start" ${attr(resume)}>${prev === resume ? 'Resume ' + esc(label(resume)) + (left(resume) ? ' at ' + fmt(Math.max(0, Math.round(left(resume) - resume.offsetTime))) : '') : all ? 'Play from ' + resume.a : 'Play this amud'}</button>` : next ? `<a class="chip" href="${loc(next)}">Next audio · ${next.a} ›</a>` : ''}
+         ${resume ? `<button class="chip ka-start" ${attr(resume)}>${prev === resume ? 'Resume ' + escapeHTML(label(resume)) + (left(resume) ? ' at ' + fmt(Math.max(0, Math.round(left(resume) - resume.offsetTime))) : '') : all ? 'Play from ' + resume.a : 'Play this amud'}</button>` : next ? `<a class="chip" href="${loc(next)}">Next audio · ${next.a} ›</a>` : ''}
          </div>${nav}${page === 'home' ? '<p class="ka-legend">A gold line marks an amud with audio. Open the amud to listen by Tosfos.</p>' : ''}` +
          (extra.length ? '<div class="ka-extra"><b>Additional shiurim on this amud</b>' + extra.map(t => trackRow(byRef.get(t.a + ':' + t.n), t.warning)).join('') + '</div>' : '');
         return;
@@ -116,7 +136,7 @@
       const related = catalog.related?.[ref];
       if (!tracks && related) {
         const [k, a, n, detail] = related;
-        this.innerHTML = `<small class="ka-empty">No separate recording for this Tosfos. <a href="${home(k)}/${a}/${n}">Related shiur · ${esc(masterTosfos[k])} ${esc(a)} · Tosfos ${n} ↗</a> ${esc(detail)}</small>`;
+        this.innerHTML = `<small class="ka-empty">No separate recording for this Tosfos. <a href="${home(k)}/${a}/${n}">Related shiur · ${escapeHTML(names[k])} ${escapeHTML(a)} · Tosfos ${n} ↗</a> ${escapeHTML(detail)}</small>`;
         return;
       }
       const note = book === 'kiddushin' && ref === '63a:3' ? 'Part of the explanation is missing in the original recording. Playback skips the damaged audio after 1:08.' : tracks?.[0].warning;
@@ -160,7 +180,11 @@
     refresh();
   }
   function silenceOtherPlayer() {
-    if (typeof SHP !== 'undefined' && SHP.a) {
+    if (daf) window.Shiurim3?.stop();
+    if (typeof SHP !== 'undefined') {
+      ++shpRequest;
+      if (!SHP.a) return;
+      SHP.closed = true;
       SHP.a.pause();
       const panel = document.getElementById('shpBar');
       if (panel) panel.hidden = true;
@@ -191,9 +215,26 @@
       elapsed.textContent = fmt(Number(timeline.value));
     };
     media.addEventListener('contextmenu', e => e.preventDefault());
-    const rate = read('rate', 1);
-    speed.value = String(rates.includes(rate) ? rate : 1);
-    speed.onchange = () => { media.playbackRate = Number(speed.value); write('rate', media.playbackRate); };
+    if (daf) {
+      // Keep the gold control next to the skip buttons, as on the other daf player.
+      speed.hidden = true;
+      toggle.insertAdjacentHTML('beforebegin','<button data-k-skip="-15" aria-label="Back 15 seconds">↺15</button>');
+      toggle.insertAdjacentHTML('afterend','<button data-k-skip="30" aria-label="Forward 30 seconds">30↻</button><button class="sh3b-rate" aria-label="Playback speed" title="Playback speed"></button>');
+      bar.querySelector('.sh3b-rate').onclick = () => {
+        speed.value = rates[(rates.indexOf(Number(speed.value)) + 1) % rates.length];
+        speed.onchange();
+      };
+      bar.querySelectorAll('[data-k-skip]').forEach(b => b.onclick = () => {
+        if (ready) media.currentTime = Math.max(active.offsetTime, Math.min(media.duration, media.currentTime + Number(b.dataset.kSkip)));
+      });
+    }
+    speed.onchange = () => {
+      const rate = Number(speed.value);
+      media.playbackRate = media.defaultPlaybackRate = rate;
+      if (daf) bar.querySelector('.sh3b-rate').textContent = rate + '×';
+      if (window.Shiurim3?.speed) Shiurim3.speed(rate);
+      else write('rate', rate);
+    };
     media.addEventListener('timeupdate', () => {
       if (ready && active?.skip && !moving && media.currentTime >= active.skip[0] && media.currentTime < active.skip[1]) {
         moving = true; media.currentTime = active.skip[1];
@@ -203,14 +244,14 @@
     media.addEventListener('seeked', () => { moving = false; sync(); save(true); });
     media.addEventListener('pause', () => { save(true); sync(); if (ready) refresh(); });
     media.addEventListener('playing', () => { silenceOtherPlayer(); status.textContent = ''; sync(); refresh(); });
-    media.addEventListener('error', () => { if (active && media.hasAttribute('src')) { save(true); ready = false; sync(); retry(); } });
+    media.addEventListener('error', () => { if (active && media.error && media.hasAttribute('src')) { save(true); ready = false; sync(); retry(); } });
     media.addEventListener('ended', () => {
       if (!active || !media.ended) return;
       ready = false;
       write('pos.' + posKey(active), 0);
       const next = books.get(active.book).queue[active.index + 1];
       if (next) play(next, location.hash.startsWith(home(active.book) + '/'));
-      else { sync(); write(lastKey(active.book), ''); status.textContent = 'End of ' + masterTosfos[active.book]; refresh(); }
+      else { sync(); write(lastKey(active.book), ''); status.textContent = 'End of ' + names[active.book]; refresh(); }
     });
     window.addEventListener('pagehide', () => save(true));
     document.addEventListener('visibilitychange', () => { if (document.hidden) save(true); });
@@ -229,6 +270,7 @@
     return service + 'stream/' + path + '?' + ticket;
   }
   function follow(t) {
+    if (daf) return;
     if (location.hash === '#/master-tosfos') { go(loc(t)); return; }
     if (!location.hash.startsWith(home(t.book))) return;
     if (t.n > 0 && location.hash.split('/')[3] === t.a) {
@@ -245,11 +287,14 @@
     if (!t) return;
     if (!bar) createBar();
     release(); silenceOtherPlayer();
+    const rate = window.Shiurim3?.speed?.() ?? read('rate', 1);
+    speed.value = String(rates.includes(rate) ? rate : 1);
+    speed.onchange();
     const token = attempt;
     active = t; controller = new AbortController();
     bar.hidden = false; document.body.classList.add('ka-open');
     const link = bar.querySelector('a');
-    link.textContent = masterTosfos[t.book] + ' ' + label(t) + ' · Rabbi Kosman';
+    link.textContent = names[t.book] + ' ' + label(t) + ' · Rabbi Kosman';
     link.href = loc(t);
     bar.querySelectorAll('[data-k-step]').forEach(b => { b.disabled = !books.get(t.book).queue[t.index + Number(b.dataset.kStep)]; });
     sync(); status.textContent = 'Loading audio…';
@@ -276,6 +321,40 @@
       });
     } catch { if (attempt === token) retry(); }
   }
+  // The outer page owns playback while the interlinear pane is open.
+  // Resolve the stable id against its catalog, since the two pages load independently.
+  let choice = 0;
+  async function choose(book, id, cue, overview) {
+    const seq = ++choice;
+    if (!books.has(book)) {
+      try { await init(book); } catch { if (seq === choice) window.Shiurim3?.audioError(); return; }
+    }
+    if (seq !== choice) return;
+    const t = books.get(book).queue.find(x => x.id === id);
+    if (!t) { window.Shiurim3?.audioError(); return; }
+    if (active !== t || !ready || media.ended) { play(t,overview,cue); return; }
+    if (overview) follow(t);
+    if (cue && (media.paused || cue > media.currentTime)) {
+      moving = true; media.currentTime = cue;
+      if (media.paused) media.play().catch(retry);
+    } else if (media.paused) media.play().catch(retry);
+    else if (!overview) media.pause();
+  }
+  window.MasterAudio = {
+    has: book => Object.hasOwn(names,book),
+    async entries(book,a) {
+      await init(book);
+      const {byRef, catalog, queue} = books.get(book);
+      const refs = new Set([...byRef.keys(), ...Object.keys(catalog.related || {})]);
+      const rows = [...refs].filter(r => r.startsWith(a + ':')).map(ref => ({
+        n: Number(ref.split(':')[1]), extra: catalog.extras?.[ref], related: catalog.related?.[ref]
+      })).sort((x,y) => (x.n || Infinity) - (y.n || Infinity));
+      return {rows, next: queue.find(t => order(t.a) > order(a))?.a};
+    },
+    choose, stop() { ++choice; if (active) close(); },
+    isPlaying: (book,id) => active?.book === book && active.id === id && !media.paused,
+    busy: () => !!active
+  };
   document.addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -286,15 +365,16 @@
       else media.pause();
     } else if ('kPlay' in d) {
       const t = books.get(d.kBook)?.queue[Number(d.kPlay)];
-      if (t && t === active && ready && !media.ended) {
-        const overview = b.closest('[data-page]');
+      if (!t) return;
+      const note = b.closest('#noteModal, #sh3m');
+      if (note) note.hidden = true;
+      const overview = !!b.closest('[data-page]');
+      const owner = outer();
+      const cue = Number(d.kCue) || 0;
+      if (owner) {
         if (overview) follow(t);
-        if (Number(d.kCue) && (media.paused || Number(d.kCue) > media.currentTime)) {
-          moving = true; media.currentTime = Number(d.kCue);
-          if (media.paused) media.play().catch(retry);
-        } else if (media.paused) media.play().catch(() => {});
-        else if (!overview) media.pause();
-      } else play(t, !!b.closest('[data-page]'), Number(d.kCue) || 0);
+        owner.choose(t.book,t.id,cue,overview);
+      } else choose(t.book,t.id,cue,overview);
     } else if ('kStep' in d && active) play(books.get(active.book).queue[active.index + Number(d.kStep)], true);
     else if ('kRetry' in d) play(active, false);
     else if ('kClose' in d || (active && b.matches('.shp-listen,[data-shp="toggle"]'))) close();

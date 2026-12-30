@@ -8,9 +8,17 @@ const mbAudio = (() => {
   const series = ['Mishnah Berurah · By se’if', 'Rabbi Fishman', 'Rabbi Tzvi Thaler',
     'Rabbi Moshe Chaim Kahan', 'Rabbi Moshe Chaim Kahan', 'Rabbi Asher Eisenberger'];
   const service = 'https://akiva-publishing-kisvei-rav-tzadok.akivagutnicki.workers.dev/tosfos-playback/';
-  const enabled = n => shlMBPage(location.hash) && +location.hash.split('/')[4] === +n;
+  // The standalone printed page owns its own navigation, JSON loader and player.
+  // Keep one catalog and one set of placement rules for both layouts.
+  let daf = null;
+  const setDaf = config => { daf = config; };
+  const dafEnabled = () => !!daf?.active();
+  const enabled = n => daf ? dafEnabled() && daf.siman() === +n :
+    typeof shlMBPage === 'function' && shlMBPage(location.hash) && +location.hash.split('/')[4] === +n;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   async function load(n) {
-    const rows = await getJSON('data/mb-audio/' + Math.floor((n - 1) / 25) + '.json');
+    const rows = await (daf ? daf.load : getJSON)('data/mb-audio/' + Math.floor((n - 1) / 25) + '.json');
+    if (!Array.isArray(rows)) throw Error('Unavailable catalog');
     return rows.filter(r => r[0] <= n && r[2] >= n);
   }
   function covers([s,f,e,g], n, seif) {
@@ -37,6 +45,9 @@ const mbAudio = (() => {
     return place(s,f && g ? span(f,g) : f);
   }
   const hrefFor = (n,f,k) => '#/read/oc/mb/' + n + (k ? '/k' + k : f ? '/s' + f : '');
+  // The full Reader URL remains usable in a new tab. An ordinary tap is handled
+  // inside mb.js, which also needs the se’if containing an S.K. to lay out the page.
+  const link = (href,f) => daf ? `data-seif="${+f || 0}" href="./${href}"` : `href="${href}"`;
   function buttonFor(row, n, seif, sk) {
     const [s,f,,,k,,kind,caption,media,who,,,secs] = row;
     const name = kind < 0 ? who : series[kind];
@@ -47,14 +58,17 @@ const mbAudio = (() => {
     const here = seif && covers(row,n,seif);
     const href = first ? hrefFor(n, first[1], sk || first[2]) :
       here ? hrefFor(n, seif) : hrefFor(s, f, k);
-    const t = shpGet(shpKey(src),0);
-    const meta = kind < 0 ? ref + (secs > 0 ? ' · ' + shpFmt(secs) : '') : title;
-    const act = SHP.src === src && SHP.a && !SHP.a.paused ? 'Pause' : t > 5 ? 'Resume ' + shpFmt(t) : 'Listen';
+    const player = daf ? Shiurim3 : typeof window !== 'undefined' && window.Shiurim3?.outer?.();
+    const t = player ? player.position(src) : typeof window !== 'undefined' && window.Shiurim3 ? Shiurim3.position(src) : shpGet(shpKey(src),0);
+    const playing = player ? player.isPlaying(src) : SHP.src === src && SHP.a && !SHP.a.paused;
+    const fmt = daf ? v => Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart(2,'0') : shpFmt;
+    const meta = kind < 0 ? ref + (secs > 0 ? ' · ' + fmt(secs) : '') : title;
+    const act = playing ? 'Pause' : t > 5 ? 'Resume ' + fmt(t) : 'Listen';
     const anchors = k ? '' : matches.map(([m,a,x,y]) =>
-      `<a class="shs-in mb-jump" data-shp-done="1" href="${hrefFor(m,a,x)}">Se’if ${a} · S.K. ${span(x,y)}</a>`).join('');
+      `<a class="shs-in mb-jump" data-shp-done="1" ${link(hrefFor(m,a,x),a)}>Se’if ${a} · S.K. ${span(x,y)}</a>`).join('');
     const where = sk ? place(n,seif,sk) : '';
     const playerTitle = where && !k ? name + ' · ' + where + ' · ' + (caption || 'Se’if ' + seif) : name + ' · ' + title;
-    return `<li><div><b>${esc(name)}</b><a class="shs-in" data-shp-done="1" href="${href}">${esc(meta)}</a>
+    return `<li><div><b>${esc(name)}</b><a class="shs-in" data-shp-done="1" ${link(href,first ? first[1] : here ? seif : f)}>${esc(meta)}</a>
       ${kind < 0 ? '<span>' + esc(caption) + '</span>' : ''}${anchors ? '<div class="mb-links">' + anchors + '</div>' : ''}</div>
       <button type="button" class="shp-listen" data-src="${esc(src)}" data-sht="${esc(playerTitle)}" data-shu="${href}"
         aria-label="${esc(act + ' · ' + name + ' · ' + title)}">${act === 'Pause' ? 'Ⅱ' : '▶'} ${esc(act)}</button></li>`;
@@ -127,13 +141,42 @@ const mbAudio = (() => {
       else p.append(btn);
     }
   }
+  function drawDaf(host,rows,n) {
+    const f = daf.seif(), here = at(rows,n,f,0);
+    if (!here.length) return draw(host,rows,n,0,0);
+    const select = document.createElement('select'), body = document.createElement('div');
+    select.className = 'mb-scope';
+    select.setAttribute('aria-label','Mishnah Berurah recordings by location');
+    select.add(new Option('Se’if ' + f + ' (' + here.length + ')','seif'));
+    select.add(new Option('Whole siman ' + n + ' (' + rows.length + ')','siman'));
+    // Only offer S.K. filters supported by the Reader's explicit or page references.
+    const keys = new Set();
+    for (const row of here) for (const [s,a,x,y] of refs(row)) {
+      if (s === n && a === f) for (let k=x; k<=y; k++) keys.add(k);
+    }
+    for (const k of [...keys].sort((a,b) => a-b)) select.add(new Option('Se’if katan ' + k,String(k)));
+    function update() {
+      if (!enabled(n) || daf.seif() !== f) return;
+      if (select.value === 'siman') return draw(body,rows,n,0,0);
+      const k = +select.value || 0;
+      draw(body,k ? at(here,n,f,k) : here,n,f,k);
+    }
+    select.addEventListener('change',update);
+    host.replaceChildren(select,body);
+    update();
+  }
   async function all(host,n) {
     try {
+      if (!enabled(n) || !host.isConnected) return false;
       const rows = await load(n);
       if (!enabled(n) || !host.isConnected) return false;
-      draw(host,rows,n,0,0);
+      if (daf) drawDaf(host,rows,n);
+      else draw(host,rows,n,0,0);
       return true;
-    } catch { return false; }
+    } catch {
+      if (daf && enabled(n) && host?.isConnected) host.textContent = 'Mishnah Berurah recordings could not be loaded. Reopen Shiurim to retry.';
+      return false;
+    }
   }
   async function stream(id) {
     if (!/^[a-f0-9]{20}$/.test(id)) throw Error('Invalid recording');
@@ -142,5 +185,5 @@ const mbAudio = (() => {
     if (!r.ok) throw Error('Unavailable');
     return service+'stream/'+suffix+'?'+(await r.text());
   }
-  return {attach, all, stream};
+  return {attach, all, stream, setDaf, dafEnabled};
 })();

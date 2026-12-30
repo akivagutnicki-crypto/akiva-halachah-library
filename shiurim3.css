@@ -68,3 +68,19 @@
 .sh3.sh3-n2{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1000px;margin:0 auto}
 @media (max-width:640px){.sh3.sh3-n2{grid-template-columns:minmax(0,1fr)!important}}
 #sh3bar .sh3b-rate{min-width:38px;border:1px solid var(--gold)!important;border-radius:999px;font-weight:600;font-size:12px!important;color:var(--gold)!important}
+
+/* The printed pages use native, local controls for the Reader's catalog. */
+#sh3m .sh3-mbown{max-width:990px;margin:0 auto 18px}
+.sh3-ka .ka-tracks{gap:5px;margin:4px 0}
+.sh3-ka .ka-tracks>span{display:none}
+.sh3-ka .ka-tracks .chip{cursor:pointer;border:1px solid var(--gold);border-radius:18px;min-height:32px;padding:5px 9px;font:600 12px var(--sans)}
+.sh3-ka .ka-tracks .chip:not(:hover):not([aria-pressed=true]){background:var(--gold-soft);color:var(--ink)}
+.sh3-ka kid-audio,#ka-player{--ink2:var(--muted)}
+#ka-player{z-index:3900;box-shadow:0 10px 30px rgba(0,0,0,.2);border:1px solid var(--gold);border-radius:24px}
+#ka-player[hidden],#ka-player select[hidden],#mbShiurim[hidden]{display:none}
+#ka-player .ka-row [data-k-toggle]{background:var(--gold);border-radius:50%;min-width:36px;width:36px;color:#fff}
+#ka-player .ka-row [data-k-skip],#ka-player .ka-row .sh3b-rate{min-width:34px;font-size:13px;color:var(--ink);background:none;padding:4px}
+#ka-player .ka-row .sh3b-rate{min-height:26px;min-width:44px;font:600 12px var(--sans);color:var(--gold);border:1px solid var(--gold);border-radius:999px}
+#ka-player .ka-time input{accent-color:var(--gold)}
+#sh3bar{z-index:3900}
+@media(max-width:490px){#ka-player .ka-row [data-k-step]{min-width:30px}#ka-player .ka-row{flex-wrap:wrap}#ka-player .ka-time{order:-1;flex-basis:100%}}

@@ -602,6 +602,32 @@
   let DSIDE = store.get('akiva:mb:dside', 'all');
   let PANE = store.get(KP + 'pane', 'w');   // w: the work's own interlinear page in the library · sa: the Shulchan Aruch digest
   if (PANE !== 'sa') PANE = 'w';
+  const mbVisible = () => W === 'mb' && (VIEW === 'daf' || PANE === 'w' || (VIEW === 'split' && DSIDE !== 'sa'));
+  function syncMB() {
+    $('mbShiurim').hidden = !mbVisible();
+    if (W !== 'mb' || mbVisible()) return;
+    if ($('sh3m')) $('sh3m').hidden = true;
+    window.Shiurim3?.stopMB?.();
+  }
+  if (W === 'mb' && typeof mbAudio !== 'undefined') {
+    syncMB();
+    mbAudio.setDaf({active:mbVisible, siman:() => siman, seif:() => seif, load:gz});
+    // Keep the current layout and player when jumping from a recording to the text.
+    document.addEventListener('click', async e => {
+      const a = e.target.closest('#sh3m .mb-list a[data-seif]');
+      if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !mbVisible()) return;
+      const dest = /^#\/read\/oc\/mb\/(\d+)(?:\/([sk])(\d+))?$/.exec(a.hash);
+      if (!dest) return;
+      e.preventDefault();
+      $('sh3m').hidden = true;
+      const n = +dest[1], f = +a.dataset.seif, k = dest[2] === 'k' ? +dest[3] : 0;
+      if (siman !== n || seif !== (f || SEIFS[0])) await load(n, f);
+      if (siman !== n || (f && seif !== f) || !mbVisible()) return;
+      if (VIEW === 'split' && DSIDE === 'sa' && k) setDside('all');
+      const unit = k ? U.m.find(u => u.blk === k) : DSIDE === 'mb' && VIEW === 'split' ? U.m[0] : U.s[0];
+      if (unit) select(unit.col, unit.i);
+    });
+  }
   const firstAn = () => { if (W === 'mb') return 's' + seif; const u = U.c[0]; return u ? (W === 'kh' ? 'o' : 's') + u.blk : (W === 'kh' ? 's' + seif : ''); };
   const trf = () => $('trf');
   const trWant = () => PANE === 'sa' ? '#/read/' + SEC + '/sa/' + siman + '/s' + seif : '#/read/' + SEC + '/' + W + '/' + siman + (firstAn() ? '/' + firstAn() : '');
@@ -646,6 +672,7 @@
   }
   function setView(v) {
     VIEW = v; store.set('akiva:mb:view', v); setTimeout(fit, 400);
+    syncMB();
     document.body.classList.toggle('split', v === 'split'); document.body.classList.toggle('tr', v === 'tr');
     document.querySelectorAll('.seg3 button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
     document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px');
@@ -653,11 +680,12 @@
   }
   function setDside(d) {
     DSIDE = d; store.set('akiva:mb:dside', d); setTimeout(() => { renderVilna(); fit(); }, 30);
+    syncMB();
     ['sa', 'mb'].forEach(c => document.body.classList.toggle('only-' + c, d === c));
     document.querySelectorAll('#dside button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
     setTimeout(() => { if (d === 'sa' && cur.col !== 's') select('s', last.s || 0); else if (d === 'mb' && W === 'mb' && (cur.col === 's' || cur.col === 'h') && U.m.length) select('m', last.m || 0); else if (d === 'mb' && W !== 'mb' && cur.col === 's' && U.c.length) select('c', last.c || 0); else { const u = curU(); if (u) { u.el.scrollIntoView({ block: 'center' }); bubble(u); } } }, 80);
   }
-  function paneBtns() { document.querySelectorAll('#pane button').forEach(b => b.classList.toggle('on', b.dataset.p === PANE)); }
+  function paneBtns() { syncMB(); document.querySelectorAll('#pane button').forEach(b => b.classList.toggle('on', b.dataset.p === PANE)); }
 
 
   /* ---------- authentic printed Tzuras HaDaf engine (data/vilna/{mb,kh}-oc-v{N}.json.gz) ---------- */
@@ -825,6 +853,7 @@
   /* ---------- loading a se'if ---------- */
   let CACHE = {};
   async function load(si, se, keep) {
+    if (W === 'mb' && $('sh3m')) $('sh3m').hidden = true;
     si = Math.max(1, Math.min(LAST, si | 0 || 1));
     const tok = si + ':' + se; load.tok = tok;
     const XP = W === 'mb' ? (CACHE[si] && CACHE[si].mbx !== undefined ? CACHE[si].mbx : gz('data/mbx/' + SEC + '-' + si + '.json.gz')) : null;
@@ -894,14 +923,16 @@
   document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('[data-c]'); if (c && !c.classList.contains('ph') && c.dataset.c !== cur.col) toCol(c.dataset.c); });
   let wx = 0, wt = 0, lock = 0;
   window.addEventListener('wheel', e => {
+    if (e.target.closest?.('#sh3bar,#sh3m')) return;
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5) return;
     const now = Date.now(); if (now < lock) return; if (now - wt > 250) wx = 0; wt = now; wx += e.deltaX;
     if (Math.abs(wx) > 90) { turn(wx > 0 ? 1 : -1); wx = 0; lock = now + 900; }
   }, { passive: true });
   let tx = null, ty = 0;
-  window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchstart', e => { tx = e.target.closest?.('#sh3bar,#sh3m') ? null : e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
   window.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx < 0 ? 1 : -1); }, { passive: true });
   document.addEventListener('keydown', e => {
+    if (e.target.closest?.('#sh3bar,#sh3m,.sh3btn') || $('sh3m')?.hidden === false) return;
     if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
     const help = $('help');
     if (help.classList.contains('on')) { if (e.key === 'Escape' || e.key === '?') help.classList.remove('on'); return; }

@@ -243,7 +243,7 @@ function shpBar() {
 }
 function shpSave(force) {
   const a = SHP.a; if (!a || !SHP.src || (a.readyState === 0 && !a.currentTime)) return; const now = Date.now(); if (!force && now - SHP.saveT < 4000) return; SHP.saveT = now;
-  const done = a.duration && a.currentTime > a.duration - 15; shpSet(shpKey(SHP.src), done ? 0 : Math.floor(a.currentTime));
+  const done = a.ended || (a.duration && a.currentTime > a.duration - 5); shpSet(shpKey(SHP.src), done ? 0 : Math.floor(a.currentTime));
   shpSet('shiurlast', { src: SHP.src, title: SHP.title, page: SHP.page, at: now, t: Math.floor(a.currentTime), d: Math.floor(a.duration || 0) });
 }
 function shpUI() {
@@ -259,6 +259,12 @@ function shpUI() {
 let shpRequest = 0;
 async function shpLoad(src, title, page, autoplay) {
   if (!shpAllowed(page) || (src.startsWith('mb:') && !shlMBPage(page))) return;
+  const outer = window.Shiurim3?.outer?.();
+  if (outer) {
+    if (autoplay) outer.play(src, title, true, shlMBPage(page));
+    return;
+  }
+  if (autoplay) window.MasterAudio?.stop();
   const ticket = ++shpRequest, managed = src.startsWith('mb:');
   const refresh = managed && (!SHP.until || Date.now() >= SHP.until || SHP.a?.error);
   let stream = src;
@@ -280,13 +286,14 @@ async function shpLoad(src, title, page, autoplay) {
     if (managed) a.crossOrigin = 'anonymous';
     else if (a.crossOrigin) a.removeAttribute('crossorigin');
     SHP.until = managed ? Date.now() + 55 * 60000 : 0;
-    a.src = stream; const pos = shpGet(shpKey(src), 0);
-    a.playbackRate = shpGet('shiurrate', 1);
+    a.src = stream; const pos = Shiurim3.position(src);
     if (pos > 5) { const seek = () => { try { a.currentTime = pos; } catch {} a.removeEventListener('loadedmetadata', seek); }; SHP.seek = seek; a.addEventListener('loadedmetadata', seek); toast('Resuming at ' + shpFmt(pos)); } }
+  a.defaultPlaybackRate = a.playbackRate = Shiurim3.speed();
   SHP.title = title || 'Shiur'; SHP.page = page || ''; shpUI();
   if (autoplay) a.play().catch(() => shpUI());
 }
 async function shpPlay(btn) {
+  if (window.Shiurim3?.outer?.() && btn.closest('#noteModal')) $('#noteModal').hidden = true;
   if (btn.dataset.src) {
     if (btn.closest('.mb-list')) {
       $('#noteModal').hidden = true;
@@ -318,7 +325,7 @@ document.addEventListener('click', e => {
       else if (a.paused) a.play().catch(() => {}); else a.pause(); break;
     case 'back': a.currentTime = Math.max(0, a.currentTime - 15); break;
     case 'fwd': a.currentTime = Math.min(a.duration || 1e9, a.currentTime + 30); break;
-    case 'rate': { const R = [1, 1.25, 1.5, 1.75, 2, 0.75]; const r = R[(R.indexOf(a.playbackRate) + 1) % R.length]; a.playbackRate = r; shpSet('shiurrate', r); break; }
+    case 'rate': { const R = Shiurim3.rates; const r = R[(R.indexOf(a.playbackRate) + 1) % R.length]; a.defaultPlaybackRate = a.playbackRate = Shiurim3.speed(r); break; }
     case 'close': ++shpRequest; SHP.closed = true; shpSave(true); a.pause(); shpBar().hidden = true; break;
   }
 }, true);
@@ -326,13 +333,16 @@ document.addEventListener('input', e => { if (e.target.classList && e.target.cla
 document.addEventListener('change', e => { if (e.target.classList && e.target.classList.contains('shp-r')) { SHP.drag = false; shpSave(true); } });
 /* a day later: offer the shiur you were in the middle of */
 function shpRestore() {
-  if (SHP.src) return;
+  if (SHP.src || window.Shiurim3?.outer?.() || window.MasterAudio?.busy()) return;
   const L = shpGet('shiurlast', null);
   if (L && L.src && L.t > 5 && (!L.d || L.t < L.d - 15) && Date.now() - L.at < 45 * 864e5) shpLoad(L.src, L.title, L.page, false);
 }
 window.addEventListener('load', shpRestore);
 window.addEventListener('hashchange', () => {
-  if (!shlMBPage(location.hash)) ++shpRequest;
+  if (!shlMBPage(location.hash)) {
+    ++shpRequest;
+    window.Shiurim3?.outer?.()?.stopMB?.();
+  }
   // Detach the old list before a delayed search can populate it on another tab.
   if ($('#noteBody .shs-results')) { $('#noteModal').hidden = true; $('#noteBody').replaceChildren(); }
   if (shlMBPage(SHP.page)) {
@@ -452,28 +462,9 @@ function mbYomi(rows, n) {
 }
 // Keep the Reader's own recordings available while other shiurim are being looked up.
 async function etbMasterShiurim(book, amud, host) {
-  const home = tosHref('tos-' + book), title = esc(masterTosfos[book]);
-  const show = (note, label, target = '') => {
-    if (!host.isConnected) return;
-    host.innerHTML = `<div class="ka-over"><div><b>Master Tosfos · Rabbi Kosman</b><small>${esc(note)}</small></div>
-      <a class="chip shs-in" data-master-tosfos data-shp-done="1" href="${home}${target ? '/' + target : ''}">${label}</a></div>`;
-  };
-  show('Checking this amud…', 'All ' + title);
-  try {
-    const { groups } = await getJSON('data/tos/' + book + '-audio.json');
-    const count = groups.reduce((n, [a, , tracks]) => n + (a === amud ? tracks.length : 0), 0);
-    if (count) {
-      show(count + (count === 1 ? ' recording' : ' recordings') + ' on this amud', 'Open ' + title + ' ' + amud + ' ›', amud);
-      return;
-    }
-    const order = a => parseInt(a, 10) * 2 + Number(a.endsWith('b'));
-    const next = groups.find(([a]) => order(a) > order(amud))?.[0];
-    show('No Master Tosfos recording on this amud.', next ? 'Next audio · ' + next + ' ›' : 'All ' + title, next);
-  } catch {
-    show('The recording list is unavailable right now.', 'Open ' + title);
-  }
+  const html = await Shiurim3.kosman(book, amud);
+  if (host.isConnected) host.innerHTML = sh3Sub('Master Tosfos · Rabbi Kosman', amud) + html;
 }
-
 /* ---- Shiurim on a daf, laid out like the daf itself: the Gemara in the middle, Rashi on the right, Tosafos on the left.
    The Gemara: the amud shiurim (Oraysa, Amud HaYomi) and the daf shiurim. Rashi: Rabbi Pessin (the whole daf, both amudim).
    Tosafos: Rabbi Schwartzberg (each amud on its own) and Master Tosfos with Rabbi Kosman, dibbur by dibbur. ---- */
@@ -493,16 +484,6 @@ function sh3List(L, empty) {
 }
 const sh3Sub = (t, n) => `<div class="sh3-sub">${t}${n ? `<span>${n}</span>` : ''}</div>`;
 const sh3Col = (k, he, en, body) => `<section class="sh3-col sh3-${k}" aria-label="${en}"><header class="sh3-hd"><bdi class="he" dir="rtl" lang="he">${he}</bdi><span class="en">${en}</span></header>${body}</section>`;
-async function sh3Kosman(book, amud) {
-  try {
-    const [{ groups }, F] = await Promise.all([getJSON('data/tos/' + book + '-audio.json'), getJSON('data/tos/tos-' + book + '/' + amud + '.json.gz').catch(() => null)]);
-    const ns = [...new Set(groups.filter(([a, n]) => a === amud && n > 0).map(([, n]) => n))].sort((x, y) => x - y);
-    if (!ns.length) { const order = a => parseInt(a, 10) * 2 + Number(a.endsWith('b')); const nx = groups.find(([a]) => order(a) > order(amud))?.[0];
-      return `<p class="sh3-empty">No Master Tosfos recording on this amud.${nx ? ` <a class="shs-in" data-shp-done="1" href="${tosHref('tos-' + book)}/${nx}">Next: ${esc(nx)} ›</a>` : ''}</p>`; }
-    const dh = n => { const d = F && F.d && F.d[n - 1]; if (!d) return ''; const t = document.createElement('textarea'); t.innerHTML = String(d.h || '').replace(/<[^>]+>/g, ''); t.innerHTML = t.value; return t.value.split(/\s+/).slice(0, 5).join(' '); };
-    return `<ul class="sh3-list sh3-ka">${ns.map(n => `<li class="sh3-it"><a class="sh3-num shs-in" data-shp-done="1" href="${tosHref('tos-' + book)}/${amud}/${n}" title="Open this Tosfos">${n}</a><div class="sh3-tx"><a class="shs-in" data-shp-done="1" href="${tosHref('tos-' + book)}/${amud}/${n}"><bdi dir="rtl" lang="he" class="sh3-dh">${esc(dh(n)) || 'Tosfos ' + n}</bdi></a><kid-audio data-book="${book}" data-k-ref="${amud}:${n}"></kid-audio></div></li>`).join('')}</ul>`;
-  } catch (e) { return '<p class="sh3-empty">The Master Tosfos recordings could not be opened right now.</p>'; }
-}
 async function sh3Render(host, c, L, master) {
   const A = c.a;
   const R = L.filter(x => x.kind === 'R'), T = L.filter(x => x.kind === 'T'), G = L.filter(x => x.kind !== 'R' && x.kind !== 'T');
@@ -524,7 +505,7 @@ async function sh3Render(host, c, L, master) {
   const tos = tosHead + kaSlot + (tOther.length ? sh3Sub('More on Tosafos') + sh3List(tOther) : '');
   host.innerHTML = `<div class="sh3 sh3-4">${sh3Col('tos', 'תוספות', 'Tosafos', tos)}${sh3Col('daf', 'דף יומי', 'Daf Yomi', dafC)}${sh3Col('amud', 'עמוד יומי', 'Amud Yomi · Oraysa', amudC)}${sh3Col('rashi', 'רש״י', 'Rashi', rashi)}</div><p class="sh3-foot">▶ plays here and keeps your place · ↗ opens the shiur’s page</p>`;
   host.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1);
-  if (master) { const slot = host.querySelector('.sh3-kaslot'), html = await sh3Kosman(c.pk, c.a); if (slot && slot.isConnected) { slot.innerHTML = html; slot.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1); } }
+  if (master) { const slot = host.querySelector('.sh3-kaslot'), html = await Shiurim3.kosman(c.pk, c.a); if (slot && slot.isConnected) { slot.innerHTML = html; slot.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1); } }
 }
 async function etbShiurim() {
   const c = shlCtx(); if (!c) return;

@@ -31,3 +31,9 @@
 .mb-list .mb-links .mb-jump:focus-visible{outline:2px solid var(--green)}
 .text .harav-sh {margin:4px 0 14px;display:flex;flex-wrap:wrap;gap:6px}
 .text .harav-sh .mb-at {text-decoration:none;white-space:normal;margin:0}
+
+/* Printed Mishnah Berurah uses the same recording list without the Reader’s base styles. */
+#sh3m .sh3-mbown {--green2:var(--link);--ink2:var(--ink)}
+#sh3m .mb-scope,#sh3m .mb-list .shp-listen {font-family:var(--sans);background:var(--chip);color:var(--link);border:1px solid var(--line);border-radius:18px;cursor:pointer}
+#sh3m .mb-scope {max-width:100%;padding:7px 12px;margin:12px 0 8px;font-size:14px}
+#sh3m .mb-list .shp-listen:is(:hover,:focus-visible) {background:var(--green);color:var(--surface)}
