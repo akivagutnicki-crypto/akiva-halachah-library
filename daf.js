@@ -752,7 +752,8 @@
     document.querySelectorAll('.ph.sel,.ph.lk').forEach(e => e.classList.remove('sel', 'lk'));
         cur = { col: c, i }; last[c] = i;
     const u = U[c][i]; (u.els || [u.el]).forEach(e => e.classList.add('sel'));
-    // only the tapped phrase is marked: the rest of its dibbur and the text it links to stay unshaded
+    // only the tapped phrase is marked; on a Gemara phrase, the dibbur hamaschil of the Rashi / Tosafos on it lights up with it
+    if (c === 'g') for (const l of linked(u)) if (l.c !== 'g') { const dh = U[l.c].find(v => v.blk === l.b && v.dh); if (dh) (dh.els || [dh.el]).forEach(e => e.classList.add('lk')); }
     document.querySelectorAll('.mg .e.on').forEach(e => e.classList.remove('on'));
     if (c === 'g') document.querySelectorAll('.mg .e[data-p="' + i + '"]').forEach(e => e.classList.add('on'));
     show(u); trSync(u);
