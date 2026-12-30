@@ -74,6 +74,7 @@
       if (/^<p class="em"/.test(b)) { cur.em.push(b); return; }
       if (a[1] === 'k') { sk = { n: +a[2], bi, html: b, z: [] }; cur.mb.push(sk); return; }
       if (/שַׁעַר הַצִּיּוּן/.test(b.slice(0, 160))) { if (sk) sk.z.push({ bi, html: b }); return; }
+      if (/^<p><span class="en"><b>\*\s*<\/b>/.test(b)) { cur.bh.push({ bi, html: b, star: true }); return; }
       if (/^<p class="h2"/.test(b)) return;   // "Mishnah Berurah on Se'if N"
       if (!cur.sa && /^<p>/.test(b)) cur.sa = { bi, html: b };
     });
@@ -236,16 +237,35 @@
 
   /* ---------- Kaf HaChaim, Aruch HaShulchan, Shulchan Aruch HaRav under the Shulchan Aruch ---------- */
   const corrOf = (b, si) => [...b.matchAll(/Orach Chayim (\d+):(\d+)/g)].filter(m => +m[1] === si).map(m => +m[2]);
-  function parseKH(pg) {   // the Kaf HaChaim page holds the Shulchan Aruch se'if and then its osios
-    const S = []; let cur = null;
+  const KH_SPELLED = { 'אלף': 1, 'בית': 2, 'גימל': 3, 'דלת': 4, 'הא': 5, 'וו': 6, 'זין': 7, 'חית': 8, 'טית': 9, 'יוד': 10, 'כף': 20, 'למד': 30, 'מם': 40, 'נון': 50, 'סמך': 60, 'עין': 70, 'פא': 80, 'צדי': 90, 'קוף': 100 };
+  function khOsNum(b, prev) {
+    const st = noNik(strip(b.slice(0, 220))).trim();
+    const m = st.match(/^(?:אות\s+)?\(?([א-ת]{1,3})[׳״"']?\)?(?=[\s:.,(]|$)/);
+    if (m) { const tok = m[1]; if (KH_SPELLED[tok]) return KH_SPELLED[tok]; const v = gval(tok); if (v >= 1 && v <= 400) return v; }
+    return prev + 1;
+  }
+  function isKhMeta(b) {
+    const st = noNik(strip(b.slice(0, 200))).trim();
+    if (!st) return true;
+    if (/כף החיים/.test(st.slice(0, 80))) return true;
+    if (/^סימן [א-ת"׳״']+.*(חלק|סעיף)/.test(st)) return true;
+    if (/^(Kaf HaChaim|Shulchan Aruch|Volume |Siman \d+)/.test(st)) return true;
+    return false;
+  }
+  function parseKH(pg) {   // the Kaf HaChaim page holds the Shulchan Aruch se'if and then its osios (including un-anchored <p> osios)
+    const S = []; let cur = null, inKH = false, lastOs = 0;
     pg.blocks.forEach((b, bi) => {
       const a = b.match(/data-a="([a-z])(\d+)"/) || [];
       if (/^<p class="h1"/.test(b)) return;
-      if (a[1] === 's') { cur = { n: +a[2], bi, sa: null, em: [], items: [] }; S.push(cur); return; }
+      if (a[1] === 's') { cur = { n: +a[2], bi, sa: null, em: [], items: [] }; S.push(cur); inKH = false; return; }
       if (!cur) return;
       if (/^<p class="em"/.test(b)) { cur.em.push(b); return; }
-      if (a[1] === 'o') { cur.items.push({ n: +a[2], bi, html: b, src: W }); return; }
-      if (!cur.sa && /^<p>/.test(b) && !/כַּף הַחַיִּים/.test(b.slice(0, 120))) cur.sa = { bi, html: b, src: W };
+      if (a[1] === 'o') { lastOs = +a[2]; cur.items.push({ n: lastOs, bi, html: b, src: W }); inKH = true; return; }
+      if (/^<p>/.test(b)) {
+        if (/כַּף הַחַיִּים/.test(b.slice(0, 140)) || /כף החיים/.test(noNik(b.slice(0, 140)))) { inKH = true; return; }
+        if (!cur.sa && !inKH) { cur.sa = { bi, html: b, src: W }; return; }
+        if (!isKhMeta(b) && b.includes('<span class="he">')) { lastOs = khOsNum(b, lastOs); cur.items.push({ n: lastOs, bi, html: b, src: W }); }
+      }
     });
     return S;
   }
@@ -464,7 +484,8 @@
     $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('popb').querySelectorAll('.ref').forEach(x => x.onclick = () => select(x.dataset.c, +x.dataset.i));
     pop.hidden = false; document.body.classList.add('popopen');
-    const page = document.querySelector('.page').getBoundingClientRect(), r = u.el.getClientRects()[0] || u.el.getBoundingClientRect();
+    const visEl = (document.body.classList.contains('vilna-on') && document.querySelector('#vdaf .ph[data-c="' + u.col + '"][data-i="' + u.i + '"]')) || u.el;
+    const page = document.querySelector('.page').getBoundingClientRect(), r = visEl.getClientRects()[0] || visEl.getBoundingClientRect();
     const w = SHOW.cp ? Math.min(Math.max(240, Math.min(520, (u.en || '').length * 8.5 + 60)), page.width - 24) : Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24);
     pop.style.width = w + 'px';
     let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, Math.min(page.width - w - 12, x)); pop.style.left = x + 'px';
@@ -489,12 +510,13 @@
     i = Math.max(0, Math.min(U[c].length - 1, i));
     document.querySelectorAll('.ph.sel,.ph.lk').forEach(e => e.classList.remove('sel', 'lk'));
     cur = { col: c, i }; last[c] = i;
-    const u = U[c][i]; u.el.classList.add('sel');
+    const u = U[c][i]; document.querySelectorAll('.ph[data-c="' + c + '"][data-i="' + i + '"]').forEach(e => e.classList.add('sel'));
     // only the tapped phrase is marked; the rest of its note and the text it links to stay unshaded
     show(u); trSync(u); noteSync(u);
     if (o.scroll !== false) {
-      if (VIEW === 'split') { u.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => bubble(curU()), 450); }
-      else { const r = u.el.getBoundingClientRect(), dock = matchMedia('(max-width:900px)').matches ? innerHeight * .4 : document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top;
+      const scEl = (document.body.classList.contains('vilna-on') && document.querySelector('#vdaf .ph[data-c="' + c + '"][data-i="' + i + '"]')) || u.el;
+      if (VIEW === 'split') { scEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => bubble(curU()), 450); }
+      else { const r = scEl.getBoundingClientRect(), dock = matchMedia('(max-width:900px)').matches ? innerHeight * .4 : document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top;
         if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(curU()), 450); } }
     }
     return true;
@@ -572,12 +594,175 @@
     setTimeout(() => { const u = curU(); if (u) { bubble(u); trSync(u); } else if (v !== 'daf' && siman) trGo(trWant()); }, 350);
   }
   function setDside(d) {
-    DSIDE = d; store.set('akiva:mb:dside', d); setTimeout(fit, 30);
+    DSIDE = d; store.set('akiva:mb:dside', d); setTimeout(() => { renderVilna(); fit(); }, 30);
     ['sa', 'mb'].forEach(c => document.body.classList.toggle('only-' + c, d === c));
     document.querySelectorAll('#dside button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
     setTimeout(() => { if (d === 'sa' && cur.col !== 's') select('s', last.s || 0); else if (d === 'mb' && W === 'mb' && (cur.col === 's' || cur.col === 'h') && U.m.length) select('m', last.m || 0); else if (d === 'mb' && W !== 'mb' && cur.col === 's' && U.c.length) select('c', last.c || 0); else { const u = curU(); if (u) { u.el.scrollIntoView({ block: 'center' }); bubble(u); } } }, 80);
   }
   function paneBtns() { document.querySelectorAll('#pane button').forEach(b => b.classList.toggle('on', b.dataset.p === PANE)); }
+
+
+  /* ---------- authentic printed Tzuras HaDaf engine (data/vilna/{mb,kh}-oc-v{N}.json.gz) ---------- */
+  const VCACHE = {};
+  const MB_ENDS = [127, 241, 344, 428, 529, 697];
+  const KH_ENDS = [88, 156, 241, 318, 428, 494, 580, 697];
+  function vilnaVolOf(w, si) {
+    const arr = w === 'mb' ? MB_ENDS : w === 'kh' ? KH_ENDS : null;
+    if (!arr) return 0;
+    for (let i = 0; i < arr.length; i++) if (si <= arr[i]) return i + 1;
+    return arr.length;
+  }
+  async function vilnaFetch(w, si) {
+    const v = vilnaVolOf(w, si); if (!v) return null;
+    const key = w + ':' + v;
+    if (VCACHE[key] === undefined) VCACHE[key] = await gz('data/vilna/' + w + '-oc-v' + v + '.json.gz');
+    return VCACHE[key] && VCACHE[key].seifim ? VCACHE[key].seifim[si + ':' + seif] || null : null;
+  }
+  let CUR_VLAY = null;
+  function vilnaAllowed() {
+    if (!CUR_VLAY || (W !== 'mb' && W !== 'kh')) return false;
+    if (document.body.classList.contains('reflow') || document.body.classList.contains('inter')) return false;
+    if (VIEW === 'split' && DSIDE !== 'all') return false;
+    if (W === 'mb' && document.body.classList.contains('nobt') && (CUR_VLAY.L.b || CUR_VLAY.L.t)) return false;
+    return true;
+  }
+  function colDomTokens(col) {
+    const selMap = { s: '#mflow .sat', b: '#mflow .btc.b', t: '#mflow .btc.t', m: '#mflow .mbc', h: '#mflow .bhc', z: '#mflow .zt', c: '#mflow .cmc' };
+    const root = document.querySelector(selMap[col]); if (!root) return [];
+    const toks = [];
+    function walk(node, phInfo) {
+      if (node.nodeType === 3) {
+        const parts = node.nodeValue.split(/(\s+)/);
+        for (const p of parts) {
+          if (!p || /^\s+$/.test(p)) continue;
+          toks.push({ text: p, ph: phInfo });
+        }
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      if (node.classList.contains('colh') || node.classList.contains('mbempty') || node.classList.contains('gloss')) return;
+      if (node.classList.contains('mkr') || node.classList.contains('skn') || node.classList.contains('seifl') || node.classList.contains('sl') || node.classList.contains('star') || node.classList.contains('zl') || node.classList.contains('bhlab')) {
+        toks.push({ html: node.outerHTML, ph: phInfo });
+        return;
+      }
+      if (node.classList.contains('ph')) {
+        const info = { c: node.dataset.c, i: node.dataset.i, cls: node.className };
+        const h = node.firstElementChild;
+        if (h) walk(h, info);
+        return;
+      }
+      if (node.classList.contains('cite')) {
+        toks.push({ html: node.outerHTML, ph: phInfo });
+        return;
+      }
+      for (const ch of node.childNodes) walk(ch, phInfo);
+    }
+    walk(root, null);
+    return toks;
+  }
+  function renderLineToks(slice) {
+    let out = '', openKey = null;
+    const closePh = () => { if (openKey) { out += '</span></span>'; openKey = null; } };
+    for (let k = 0; k < slice.length; k++) {
+      const tk = slice[k], key = tk.ph ? tk.ph.c + ':' + tk.ph.i : null;
+      if (key !== openKey) {
+        closePh();
+        if (key) {
+          out += '<span class="' + tk.ph.cls.replace(/\b(sel|lk)\b/g, '').trim() + '" data-c="' + tk.ph.c + '" data-i="' + tk.ph.i + '"><span class="h">';
+          openKey = key;
+        }
+      }
+      if (k > 0) out += ' ';
+      out += tk.html != null ? tk.html : tk.text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    }
+    closePh();
+    return out;
+  }
+  function renderVilna() {
+    const main = $('main'); if (!main) return;
+    const oldV = $('vdaf'); if (oldV) oldV.remove();
+    const flow = $('mflow');
+    if (!vilnaAllowed()) {
+      document.body.classList.remove('vilna-on');
+      if (flow) flow.style.display = '';
+      balance();
+      return;
+    }
+    const DW = 1000, lay = CUR_VLAY;
+    const vd = mk('div', 'vdaf'); vd.id = 'vdaf';
+    vd.style.height = Math.ceil(lay.h * DW) + 'px';
+    // Be'er HaGolah in its right-hand margin box
+    const bhSrc = flow ? flow.querySelector('.bhgc') : null;
+    if (lay.bh && bhSrc) {
+      const [bx, by, bw, bh] = lay.bh;
+      const box = mk('aside', 'vbhg', bhSrc.innerHTML);
+      box.style.left = (bx * 100).toFixed(3) + '%';
+      box.style.top = (by * DW).toFixed(1) + 'px';
+      box.style.width = (bw * 100).toFixed(3) + '%';
+      vd.appendChild(box);
+    }
+    // Printed horizontal & vertical rules
+    (lay.hr || []).forEach(([ry, rx, rw]) => {
+      const r = mk('div', 'vhr');
+      r.style.top = (ry * DW).toFixed(1) + 'px';
+      r.style.left = (rx * 100).toFixed(3) + '%';
+      r.style.width = (rw * 100).toFixed(3) + '%';
+      vd.appendChild(r);
+    });
+    (lay.vr || []).forEach(([rx, ry0, ry1]) => {
+      const r = mk('div', 'vvr');
+      r.style.left = (rx * 100).toFixed(3) + '%';
+      r.style.top = (ry0 * DW).toFixed(1) + 'px';
+      r.style.height = ((ry1 - ry0) * DW).toFixed(1) + 'px';
+      vd.appendChild(r);
+    });
+    // Printed column headers
+    (lay.hd || []).forEach(([col, hx, hy, hw, hh, txt]) => {
+      const h = mk('div', 'vhdr v-' + col, txt);
+      h.style.left = (hx * 100).toFixed(3) + '%';
+      h.style.top = (hy * DW).toFixed(1) + 'px';
+      h.style.width = (hw * 100).toFixed(3) + '%';
+      h.style.height = (hh * DW).toFixed(1) + 'px';
+      vd.appendChild(h);
+    });
+    // Line-for-line placed text for each column
+    const FS_MAP = { s: 23.5, b: 15.5, t: 15.5, m: 17.8, h: 15.8, z: 14.2, c: 17.2 };
+    for (const [col, lines] of Object.entries(lay.L || {})) {
+      const toks = colDomTokens(col);
+      let pos = 0;
+      lines.forEach((ln, idx) => {
+        const [lx, ly, lw, lh, nw, just] = ln;
+        const isLast = idx === lines.length - 1;
+        const take = isLast ? toks.length - pos : Math.min(nw, toks.length - pos);
+        if (take <= 0) return;
+        const slice = toks.slice(pos, pos + take);
+        pos += take;
+        const div = mk('div', 'vline v-' + col + (just && !isLast ? ' vj' : ''), renderLineToks(slice));
+        div.dataset.c = col;
+        div.style.left = (lx * 100).toFixed(3) + '%';
+        div.style.top = (ly * DW).toFixed(1) + 'px';
+        div.style.width = (lw * 100).toFixed(3) + '%';
+        div.style.height = (lh * DW).toFixed(1) + 'px';
+        div.style.fontSize = (FS_MAP[col] || 17) + 'px';
+        div.style.lineHeight = (lh * DW).toFixed(1) + 'px';
+        vd.appendChild(div);
+      });
+    }
+    const simt = main.querySelector('.simt');
+    const foot = main.querySelector('.pgfoot');
+    if (flow) flow.style.display = 'none';
+    if (foot) main.insertBefore(vd, foot);
+    else main.appendChild(vd);
+    document.body.classList.add('vilna-on');
+    // a line our words make too long for its printed width is set a little smaller, so it never runs into the next column
+    vd.querySelectorAll('.vline').forEach(d => { if (d.scrollWidth > d.clientWidth + 1) { const f = parseFloat(d.style.fontSize); d.style.fontSize = Math.max(f * .55, f * d.clientWidth / d.scrollWidth - .2).toFixed(1) + 'px'; d.classList.remove('vj'); } });
+    // Re-apply selection highlight onto visible Vilna fragments
+    const u = curU();
+    if (u) {
+      document.querySelectorAll('.ph.sel').forEach(e => e.classList.remove('sel'));
+      document.querySelectorAll('.ph[data-c="' + u.col + '"][data-i="' + u.i + '"]').forEach(e => e.classList.add('sel'));
+    }
+  }
 
   /* ---------- loading a se'if ---------- */
   let CACHE = {};
@@ -610,13 +795,18 @@
     $('dl').textContent = 'בְּאֵר הַגּוֹלָה';
     $('en').innerHTML = 'O.C. ' + siman + ':' + seif + ' <a class="elu" href="./#/read/' + SEC + '/' + W + '/' + siman + (W === 'mb' || W === 'kh' ? '/s' + seif : '') + '" target="_blank" title="The full interlinear page in the library">Library ↗</a>';
     if (W === 'mb') { build(S0); buildBT(S0, mbx); } else buildC(S0); margins(S0, bh);
+    const mflow = mk('div', 'mflow'); mflow.id = 'mflow';
+    const footEl = $('main').querySelector('.pgfoot');
+    while ($('main').firstChild && $('main').firstChild !== footEl) mflow.appendChild($('main').firstChild);
+    $('main').insertBefore(mflow, footEl);
     // the siman's title line opens its first se'if, as in the print
     if (seif === SEIFS[0]) { const hs = [...hp.blocks[0].matchAll(/<span class="he">(.*?)<\/span>/g)].map(m => strip(m[1]).trim()).filter(t => !/^(הִלְכוֹת|הלכות|סִימָן|סימן)/.test(noNik(t)));
       if (hs[0]) $('main').insertBefore(mk('div', 'simt', '<b>' + GEMT(siman) + '</b> ' + hs[0].replace(/,\s*(וּבוֹ|ובו)/, '. $1') + ':'), $('main').firstChild); }
     // each commentary's first note opens with the se'if letter
     ['.btc.b .bti', '.btc.t .bti', '.mbc .sk', '.bhc .bhi', '.cmc .ci'].forEach(q => { const e = $('main').querySelector(q); if (e) e.insertBefore(mk('b', 'sl', GEMT(seif) + ' '), e.firstChild); });
     const z0 = $('main').querySelector('.zt .ph'); if (z0) z0.parentNode.insertBefore(mk('b', 'sl', GEMT(seif) + ' '), z0);
-    setTimeout(balance, 0); setTimeout(fit, 30);
+    CUR_VLAY = await vilnaFetch(W, siman); if (load.tok !== tok) return;
+    renderVilna(); setTimeout(fit, 30);
     // notes pane: the se'if's notes in order
     const ns = []; COLS.forEach(c => U[c].forEach(u => u.ns.forEach(n => { if (!ns.includes(n)) ns.push(n); })));
     $('nlist').innerHTML = ns.map(n => NOTES[n] ? '<div class="nn" data-n="' + n + '"><b>' + nlab(n) + '.</b> ' + NOTES[n] + '</div>' : '').join('') || '<p class="muted">No notes on this se’if.</p>';
@@ -701,7 +891,7 @@
   $('seif').onchange = () => { load(siman, +$('seif').value); $('seif').blur(); };
   $('pp').onclick = () => move(-1); $('np').onclick = () => move(1);
   $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
-  const refresh = () => { document.querySelectorAll('.ph').forEach(e => { const c = e.dataset.c, h = e.firstChild, v = h.dataset.v; h.innerHTML = c === 's' ? (snik() ? v : noNik(v)) : cites(cnik() ? v : noNik(v)); }); bubble(curU()); };
+  const refresh = () => { document.querySelectorAll('#mflow .ph').forEach(e => { const c = e.dataset.c, h = e.firstChild, v = h.dataset.v; h.innerHTML = c === 's' ? (snik() ? v : noNik(v)) : cites(cnik() ? v : noNik(v)); }); renderVilna(); fit(); bubble(curU()); };
   const tog = (id, cls, k, on) => { const b = $(id), set = v => { document.body.classList.toggle(cls, on ? v : !v); b.setAttribute('aria-pressed', v); store.set(k, v ? '1' : '0'); };
     set(store.get(k, on ? '0' : '1') === '1'); b.onclick = () => { set(b.getAttribute('aria-pressed') !== 'true'); refresh(); const u = curU(); u && u.el.scrollIntoView({ block: 'center' }); }; };
   tog('inter', 'inter', 'akiva:mb:inter', true);

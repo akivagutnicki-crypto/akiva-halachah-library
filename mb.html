@@ -365,6 +365,22 @@ body.reflow .flR,body.reflow .flL{float:none!important;width:auto!important;marg
 .skn,.bti .skn,.zt .zl,.bhi .star,.sl{color:var(--ink)!important}
 .bhc .ph .h{font-weight:400!important}.bhc .dh>.h{font-weight:800!important}
 .sat sup{color:var(--ink)!important}
+
+/* ---- Authentic line-for-line printed Tzuras HaDaf (Mishnah Berurah & Kaf HaChaim) ---- */
+.vdaf{position:relative;width:1000px;margin:0 auto;direction:rtl;color:var(--ink)}
+.vline{position:absolute;direction:rtl;white-space:nowrap;overflow:visible;text-align:right;font-family:var(--he)}
+.vline.vj{text-align:justify;text-align-last:justify}
+.vline.v-s{font-family:var(--he);font-weight:600}
+.vline.v-s .rema .h{font-size:.86em;font-weight:500}
+.vline.v-s .seifl{font-size:1.18em;font-weight:800}
+.vline.v-b,.vline.v-t,.vline.v-m,.vline.v-h,.vline.v-z,.vline.v-c{font-family:var(--he)}
+body:not(.plainfont) .vline.v-b,body:not(.plainfont) .vline.v-t,body:not(.plainfont) .vline.v-m,body:not(.plainfont) .vline.v-h,body:not(.plainfont) .vline.v-z,body:not(.plainfont) .vline.v-c{font-family:var(--rashi)}
+.vline .dh>.h,.vline .skn,.vline .sl,.vline .star,.vline .zl,.vline .bhlab{font-weight:800;font-family:var(--he)}
+.vhdr{position:absolute;font-family:var(--he);font-weight:800;font-size:19px;line-height:1.3;text-align:center;letter-spacing:.6px;color:var(--ink)}
+.vhr{position:absolute;height:0;border-top:1.5px solid var(--ink);opacity:.65}
+.vvr{position:absolute;width:0;border-left:1px solid var(--line)}
+.vbhg{position:absolute;font-family:var(--he);font-size:11.8px;line-height:1.52;text-align:right;color:var(--ink);overflow:hidden}
+.vbhg .e{display:inline}.vbhg .e .m{font-weight:700}.vbhg a{color:var(--link);text-decoration:none;font-size:.85em}
 </style>
 </head>
 <body>
@@ -419,6 +435,6 @@ body.reflow .flR,body.reflow .flL{float:none!important;width:auto!important;marg
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> commentary in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Shulchan Aruch nikkud · <kbd>K</kbd> Mishnah Berurah nikkud · <kbd>F</kbd> Rashi script · <kbd>E</kbd> English inline · <kbd>D</kbd> page · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="mb.js?v=14"></script>
+<script src="mb.js?v=17"></script>
 </body>
 </html>
