@@ -115,7 +115,7 @@
         items.map(x => `<div class="tc-row">${x.he ? `<div class="tc-he" lang="he" dir="rtl">${x.heTitle ? `<b>${clean(x.heTitle)}</b> ` : ''}${clean(x.he)}</div>` : ''}${x.en ? `<div class="tc-en" lang="en" dir="ltr">${x.enTitle ? `<b>${clean(x.enTitle)}</b> ` : ''}${clean(x.en)}</div>` : ''}</div>`).join('') + credit(loc, verses[i], items)).join('');
     return true;
   }
-  const api = { mode, locate, pageUrl, normalize, clean };
+  const api = { mode, locate, pageUrl, normalize, clean, fill, shownTitle };
   window.AkivaTorahCloud = api;
   if (mode === 'off') return;
 

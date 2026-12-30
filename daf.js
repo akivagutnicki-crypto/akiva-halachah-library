@@ -309,8 +309,21 @@
       html: '<iframe src="' + q + '" style="width:100%;height:60vh;border:0;background:#fff" referrerpolicy="no-referrer" loading="lazy"></iframe><div class="dyc">If the page stays blank, that site does not let itself be shown inside another app; “Open in the browser ↗” opens it.</div>' };
     TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
   }
+
+  /* a meforash on a pasuk that TorahCloud carries (Malbim, Ramban, Radak, Metzudos…): TorahCloud's Hebrew and English in the box, as on the interlinear side; Sefaria's copy below it */
+  async function tcPop(ref, label, anchor) {
+    const TC = window.AkivaTorahCloud; const loc = TC && TC.mode !== 'off' ? TC.locate(ref) : null; if (!loc) return false;
+    const had = TABS.find(x => x.ref === ref); if (had) { if (typeof panel === 'function' && anchor !== undefined) panel()._anc = anchor || null; showTab(had); return true; }
+    const t = { ref, kind: 'TorahCloud', title: label || TC.shownTitle(loc), short: label || loc.name, acts: '<a class="pill" href="' + TC.pageUrl(loc) + '">Open on TorahCloud ↗</a><a class="pill" href="' + sUrl(ref) + '">Sefaria ↗</a>', html: '<p class="muted">Opening ' + TC.shownTitle(loc) + '…</p>' };
+    if (anchor !== undefined) panel()._anc = anchor || null; TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
+    const host = document.createElement('div'); let ok = false; try { ok = await TC.fill(host, loc, () => true); } catch (e) { ok = false; }
+    const sef = await sefHtml(ref);
+    t.html = (ok ? host.outerHTML + (sef ? '<details class="tc-also"><summary>The same source from Sefaria</summary>' + sef + '</details>' : '') : (sef || host.outerHTML));
+    if (t.on) showTab(t); return true;
+  }
   async function srcPop(ref, anchor, label) {
     await ready;
+    if (await tcPop(ref, label, anchor)) return;
     const R = resolve(ref);
     if (!R) { const had0 = TABS.find(x => x.ref === ref); if (had0) return showTab(had0);
       const t0 = { ref, kind: 'Source · Sefaria', title: label || ref, short: label || ref, acts: '<a class="pill" href="' + sUrl(ref) + '">Sefaria ↗</a>', html: '<p class="muted">Loading…</p>' };
