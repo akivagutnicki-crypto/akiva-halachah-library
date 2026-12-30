@@ -939,4 +939,16 @@
   window.addEventListener('hashchange', () => { const a = location.hash.slice(1); if (a && a !== amud) load(a); });
 
   load(location.hash.slice(1) || store.get(KEY, AMUDIM[0]));
+
+  /* the printed page, scanned: Shas.org's Daf PDF API (HebrewBooks.org scans, all of Shas incl. Niddah), loaded live, with its credit */
+  const SHASORG = { berakhot: 'berachos', shabbat: 'shabbos', taanit: 'taanis', ketubot: 'kesubos', yevamot: 'yevamos', 'bava-batra': 'bava-basra', makkot: 'makkos', shevuot: 'shevuos', horayot: 'horayos', menachot: 'menachos', bekhorot: 'bechoros', arakhin: 'arachin', keritot: 'kereisos' };
+  function openScan() {
+    const m = /^(\d+)([ab])$/.exec(amud); if (!m) return;
+    const u = 'https://www.shas.org/daf-pdf/api/?masechta=' + (SHASORG[P] || P) + '&daf=' + m[1] + '&amud=' + m[2];
+    document.getElementById('scanfr').src = u; document.getElementById('scanout').href = u;
+    document.getElementById('scantl').textContent = 'Printed page — ' + ((MAS[P] || {}).n || P) + ' ' + amud;
+    document.getElementById('scanbox').hidden = false;
+  }
+  const closeScan = () => { document.getElementById('scanbox').hidden = true; document.getElementById('scanfr').src = 'about:blank'; };
+  document.addEventListener('click', e => { const id = e.target.id; if (id === 'scan') openScan(); else if (id === 'scanx' || id === 'scanbox') closeScan(); });
 })();
