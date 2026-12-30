@@ -613,6 +613,9 @@ document.addEventListener('change', e => {
 });
 $('#webClose').onclick = () => { $('#webModal').hidden = true; $('#webFrame').src = 'about:blank'; };
 $('#webModal').addEventListener('click', e => { if (e.target.id === 'webModal') $('#webClose').click(); });
+document.addEventListener('click', e => { const x = e.target.closest && e.target.closest('a[href]'); if (!x || x.dataset.r || x.dataset.ref || x.closest('.panel-tools')) return; let u; try { u = new URL(x.getAttribute('href'), location.href); } catch (_) { return; }
+  if (!/(^|\.)sefaria\.org$/.test(u.hostname)) return; const p = decodeURIComponent(u.pathname.slice(1)); if (!p || p.includes('/') || /^(api|sheets|texts|topics|search|static)$/.test(p)) return;
+  const s = p.split('.'), t = s[0].replace(/_/g, ' '); e.preventDefault(); e.stopPropagation(); openSource(s.length > 1 ? t + ' ' + s.slice(1).join(':') : t, { title: x.textContent.trim() || undefined }); }, true);
 $('#panelClose').onclick = closePanel; $('#panelBig').onclick = () => { const P = $('#panel'); P.classList.toggle('big'); $('#panelBig').textContent = P.classList.contains('big') ? '⤡' : '⤢'; }; $('#noteClose').onclick = () => $('#noteModal').hidden = true;
 $('#noteModal').addEventListener('click', e => { if (e.target.id === 'noteModal') $('#noteModal').hidden = true; });
 const drawerMode = () => innerWidth <= 860 || (innerWidth <= 1100 && matchMedia('(orientation: portrait)').matches);

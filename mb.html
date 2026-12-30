@@ -268,6 +268,20 @@ body.popopen #ce{padding:2px}
 .daf{flex-direction:column;gap:14px}.gem{position:static!important;width:auto!important;order:-1}.half .sa,.half .sb{display:none}.page{padding:12px}}
 #dock,#bubb{display:none!important}
 .bhrest{clear:both;columns:2;column-gap:28px;column-rule:1px solid var(--line);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.bhrest .bhi{break-inside:auto}body.reflow .bhrest{columns:1}   /* no bottom bar: the pop-up shows each phrase */
+#side .sdz{display:none;background:none;border:1px solid var(--line);border-radius:8px;font-size:15px;padding:3px 9px;cursor:pointer;color:var(--gold);margin-right:6px}
+body.sbox #side{border:2px solid var(--gold);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);transform:none!important;transition:none!important;overflow:hidden}
+body.sbox #side:not(.on){display:none}
+#side .sdbk{display:none;background:none;border:0;color:var(--gold);font-size:calc(24px*var(--sfs,1));line-height:1;padding:0 8px 0 0;cursor:pointer}body.sbox #side .sdbk{display:inline-block}
+body.sbox #side .sdt{display:none}body.sbox #side .sdtt{text-align:center}
+body.sbox #side .sdz{display:inline-block;font-size:calc(15px*var(--sfs,1));padding:1px 7px}body.sbox #side .sdx{font-size:calc(15px*var(--sfs,1));padding:1px 7px}
+body.sbox #side .sdh{padding:6px 12px 0}body.sbox #side .sdk{font-size:calc(11px*var(--sfs,1))}
+body.sbox #side .sdt{padding:4px 12px 0;gap:4px}body.sbox #side .sdt .tb{font-size:calc(12px*var(--sfs,1));padding:1px 8px}
+body.sbox #side .sdtt{font-size:calc(20px*var(--sfs,1));padding:2px 12px}
+body.sbox #side .sda{gap:5px;padding:4px 12px 8px}body.sbox #side .pill,body.sbox #side .md{font-size:calc(13px*var(--sfs,1));padding:2px 10px}
+body.sbox #side .sdb{flex:1 1 auto;min-height:0;padding:8px 14px 14px;font-size:calc(17px*var(--sfs,1))}
+body.sbox #side .sdb .fnx,body.sbox #side .sdb .nh{font-size:calc(14px*var(--sfs,1))}body.sbox #side .dyp{font-size:calc(16px*var(--sfs,1))}
+#side .sdbk{display:none;background:none;border:0;color:var(--gold);font-size:calc(24px*var(--sfs,1));line-height:1;padding:0 8px 0 0;cursor:pointer}body.sbox #side .sdbk{display:inline-block}
+body.sbox #side .sdt{display:none}body.sbox #side .sdtt{text-align:center}
 </style>
 <style>
 /* Shulchan Aruch / Mishnah Berurah page — laid out like the printed Mishnah Berurah */
@@ -435,6 +449,6 @@ body:not(.plainfont) .vline.v-b,body:not(.plainfont) .vline.v-t,body:not(.plainf
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> commentary in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Shulchan Aruch nikkud · <kbd>K</kbd> Mishnah Berurah nikkud · <kbd>F</kbd> Rashi script · <kbd>E</kbd> English inline · <kbd>D</kbd> page · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="mb.js?v=17"></script>
+<script src="mb.js?v=19"></script>
 </body>
 </html>

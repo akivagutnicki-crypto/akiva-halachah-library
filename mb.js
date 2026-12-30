@@ -378,10 +378,26 @@
   function panel() {
     let p = $('side'); if (p) return p;
     p = mk('aside', ''); p.id = 'side'; p.setAttribute('aria-label', 'Source');
-    p.innerHTML = '<div class="sdh"><div class="sdk"></div><button class="sdx" title="Close (Esc)">✕</button></div><div class="sdt"></div><div class="sdtt"></div><div class="sda"></div><div class="sdb"></div>';
-    document.body.appendChild(p); p.querySelector('.sdx').onclick = () => sideOff(); return p;
+    p.innerHTML = '<div class="sdh"><button class="sdbk" title="Back">‹</button><div class="sdk"></div><button class="sdz" title="Expand to the page">⤢</button><button class="sdx" title="Close (Esc)">✕</button></div><div class="sdt"></div><div class="sdtt"></div><div class="sda"></div><div class="sdb"></div>';
+    document.body.appendChild(p); p.querySelector('.sdx').onclick = () => sideOff(); p.querySelector('.sdbk').onclick = () => sideOff();
+    p.querySelector('.sdz').onclick = () => { p.classList.toggle('big'); p.querySelector('.sdz').textContent = p.classList.contains('big') ? '⤡' : '⤢'; placeSide(); }; return p;
   }
-  function sideOff() { const p = $('side'); if (p) p.classList.remove('on'); document.body.classList.remove('sdon'); setTimeout(() => bubble(curU()), 260); }
+  /* phone / tablet: a source opens as a box in the pop-up's place, as wide and tall as it; ⤢ fills the page */
+  function placeSide() {
+    const p = $('side'); if (!p) return; const box = innerWidth < 1100; document.body.classList.toggle('sbox', box);
+    const S = ['left', 'top', 'width', 'max-height', 'height', 'right', 'bottom'];
+    if (!box || !p.classList.contains('on')) { S.forEach(k => p.style.removeProperty(k)); return; }
+    const VV = window.visualViewport, vx = VV ? VV.offsetLeft : 0, vy = VV ? VV.offsetTop : 0, vw = VV ? VV.width : innerWidth, vh = VV ? VV.height : innerHeight;
+    p.style.setProperty('--sfs', (+store.get('akiva:daf:pfs', 1) * (vw < 600 ? .8 : .9)).toFixed(3));
+    const pop = $('pop'), pr = pop && !pop.hidden ? pop.getBoundingClientRect() : null; let L, T, W, H;
+    if (p.classList.contains('big')) { L = vx + 8; T = vy + 8; W = vw - 16; H = vh - 16; }
+    else if (pr && pr.width > 150) { W = Math.max(pr.width, Math.min(260, vw - 24)); L = Math.max(vx + 8, Math.min(pr.left - (W - pr.width) / 2, vx + vw - 8 - W)); H = Math.max(pr.height, Math.min(260, vh - 16)); T = Math.max(vy + 8, Math.min(pr.top, vy + vh - 8 - H)); }
+    else { W = Math.min(560, vw - 24, Math.max(300, vw * .6)); H = Math.min(vh * .6, Math.max(240, vh * .45)); L = vx + (vw - W) / 2; T = vy + vh * .2; }
+    p.style.setProperty('left', L + 'px', 'important'); p.style.setProperty('top', T + 'px', 'important'); p.style.setProperty('width', W + 'px', 'important');
+    p.style.setProperty('max-height', H + 'px', 'important'); p.style.setProperty('height', p.classList.contains('big') ? H + 'px' : 'auto', 'important'); p.style.setProperty('right', 'auto', 'important'); p.style.setProperty('bottom', 'auto', 'important');
+  }
+  addEventListener('resize', () => placeSide());
+  function sideOff() { const p = $('side'); if (p) p.classList.remove('on'); document.body.classList.remove('sdon'); placeSide(); setTimeout(() => bubble(curU()), 260); }
   function showTab(t) {
     const p = panel(); const was = p.classList.contains('on'); p.classList.add('on'); document.body.classList.add('sdon'); if (!was) setTimeout(() => bubble(curU()), 260);
     TABS.forEach(x => x.on = x === t);
@@ -393,13 +409,34 @@
     p.querySelector('.sda').innerHTML = t.acts + ['both|Hebrew + English', 'he|Hebrew', 'en|English'].map(x => { const [k, l] = x.split('|'); return '<button class="md' + (mode === k ? ' on' : '') + '" data-m="' + k + '">' + l + '</button>'; }).join('');
     p.querySelectorAll('.sda .md').forEach(bt => bt.onclick = () => { store.set('akiva:daf:sdmode', bt.dataset.m); showTab(t); });
     const body = p.querySelector('.sdb'); body.className = 'sdb m-' + mode; body.innerHTML = t.html; body.scrollTop = 0;
-    body.querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
+    body.querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; }); placeSide();
   }
   const fmtEn = t => '<span class="lit">' + (t || '').replace(/(\([^)]*\)|\[[^\]]*\])/g, '</span><span class="add">$1</span><span class="lit">') + '</span>';
+
+  /* every link stays in the app: a text the library lacks comes from Sefaria into the box; any other page opens in the box too */
+  async function sefHtml(ref) {
+    try { const d = await fetch('https://www.sefaria.org/api/v3/texts/' + encodeURIComponent(ref) + '?version=hebrew&version=english&return_format=text_only').then(r => r.ok ? r.json() : Promise.reject(r.status));
+      const he = (d.versions || []).find(v => v.language === 'he'), en = (d.versions || []).find(v => v.language === 'en');
+      const fl = x => Array.isArray(x) ? x.flat(Infinity) : (x ? [x] : []), H = fl(he && he.text), E = fl(en && en.text), n = Math.max(H.length, E.length);
+      if (!n) return null;
+      return Array.from({ length: n }, (_, i) => '<p class="seg">' + (H[i] ? '<span class="he blk">' + H[i] + '</span>' : '') + (E[i] ? '<span class="en blk">' + E[i] + '</span>' : '') + '</p>').join('') + '<div class="dyc">' + [he && he.versionTitle, en && en.versionTitle].filter(Boolean).join(' · ') + ' (Sefaria)</div>';
+    } catch (e) { return null; } }
+  function sefRef(u) { const p = decodeURIComponent(u.pathname.slice(1)); if (!p || /^(api|sheets|texts|topics|search|static|login|profile|collections|community|calendars|translations|updates)(\/|$)/.test(p) || p.includes('/')) return null;
+    const s = p.split('.'), t = s[0].replace(/_/g, ' '); return s.length > 1 ? t + ' ' + s.slice(1).join(':') : t; }
+  function webTab(url, label) {
+    const had = TABS.find(x => x.ref === url); if (had) return showTab(had);
+    const q = url.replace(/"/g, '%22'), host = new URL(url).hostname.replace(/^www\./, '');
+    const t = { ref: url, kind: host, title: label || host, short: label || host, original: false, acts: '<a class="pill" href="' + q + '">Open in the browser ↗</a>',
+      html: '<iframe src="' + q + '" style="width:100%;height:60vh;border:0;background:#fff" referrerpolicy="no-referrer" loading="lazy"></iframe><div class="dyc">If the page stays blank, that site does not let itself be shown inside another app; “Open in the browser ↗” opens it.</div>' };
+    TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
+  }
   async function srcPop(ref, label) {
     await ready;
     const R = resolve(ref);
-    if (!R) { window.open(sUrl(ref), '_blank', 'noopener'); return; }
+    if (!R) { const had0 = TABS.find(x => x.ref === ref); if (had0) return showTab(had0);
+      const t0 = { ref, kind: 'Source · Sefaria', title: label || ref, short: label || ref, acts: '<a class="pill" href="' + sUrl(ref) + '">Sefaria ↗</a>', html: '<p class="muted">Loading…</p>' };
+      TABS.push(t0); if (TABS.length > 6) TABS.shift(); showTab(t0);
+      t0.html = (await sefHtml(ref)) || '<p>This text could not be loaded here.</p>'; if (t0.on) showTab(t0); return; }
     const had = TABS.find(x => x.ref === ref); if (had) return showTab(had);
     const sef = '<a class="pill" href="' + sUrl(ref) + '">Sefaria ↗</a>';
     const t = { ref, kind: '', title: label || ref, short: label || ref, acts: '', html: '<p class="muted">Loading…</p>' };
@@ -425,6 +462,13 @@
     }
     if (t.on) showTab(t);
   }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.dataset.ref || a.dataset.dy || a.classList.contains('pill') || a.classList.contains('elu')) return;
+    let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
+    if (!/^https?:$/.test(u.protocol) || u.origin === location.origin) return;
+    if (/(^|\.)sefaria\.org$/.test(u.hostname)) { const ref = sefRef(u); if (ref) { e.preventDefault(); e.stopPropagation(); srcPop(ref, a.textContent.trim()); return; } }
+    e.preventDefault(); e.stopPropagation(); webTab(u.href, a.textContent.trim());
+  }, true);
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('[data-ref]'); if (!a) return;
     e.preventDefault(); e.stopPropagation(); srcPop(a.dataset.ref, a.dataset.lbl || '');

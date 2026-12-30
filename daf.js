@@ -236,9 +236,9 @@
   function panel() {
     let p = $('side'); if (p) return p;
     p = mk('aside', ''); p.id = 'side'; p.setAttribute('aria-label', 'Source');
-    p.innerHTML = '<div class="sdh"><div class="sdk"></div><button class="sdz" title="Expand to the page">⤢</button><button class="sdx" title="Close (Esc)">✕</button></div><div class="sdt"></div><div class="sdtt"></div><div class="sda"></div><div class="sdb"></div>';
+    p.innerHTML = '<div class="sdh"><button class="sdbk" title="Back to the phrase">‹</button><div class="sdk"></div><button class="sdz" title="Expand to the page">⤢</button><button class="sdx" title="Close (Esc)">✕</button></div><div class="sdt"></div><div class="sdtt"></div><div class="sda"></div><div class="sdb"></div>';
     document.body.appendChild(p);
-    p.querySelector('.sdx').onclick = () => sideOff();
+    p.querySelector('.sdx').onclick = () => sideOff(); p.querySelector('.sdbk').onclick = () => sideOff();
     p.querySelector('.sdz').onclick = () => { p.classList.toggle('big'); p.querySelector('.sdz').textContent = p.classList.contains('big') ? '⤡' : '⤢'; placeSide(); };
     return p;
   }
@@ -254,12 +254,15 @@
     p.style.setProperty('--sfs', (pf0 * (fp ? Math.max(.55, Math.min(1, pz * 1.25)) : .9)).toFixed(3));
     const pop = $('pop'), pr = pop && !pop.hidden ? pop.getBoundingClientRect() : null;
     let L, T, W, H;
+    const ar = !pr && p._anc && p._anc.isConnected ? p._anc.getBoundingClientRect() : null;
     if (p.classList.contains('big')) { L = vx + 8; T = vy + 8; W = vw - 16; H = vh - 16; }
-    else {
-      W = pr && pr.width > 150 ? Math.max(pr.width, Math.min(300, vw - 24)) : Math.min(560, vw - 24, Math.max(320, vw * .62));
-      L = pr && pr.width > 150 ? pr.left - (W - pr.width) / 2 : vx + (vw - W) / 2; L = Math.max(vx + 8, Math.min(L, vx + vw - 8 - W));
-      H = Math.min(vh * .62, Math.max(260, vh * .5));
-      T = pr ? pr.top : vy + vh * .2; T = Math.max(vy + 8, Math.min(T, vy + vh - 8 - H));
+    else if (pr && pr.width > 150) {   // like ArtScroll: the source opens in the pop-up's own place, as wide and as tall as it
+      W = Math.max(pr.width, Math.min(240, vw - 24)); L = pr.left - (W - pr.width) / 2; L = Math.max(vx + 8, Math.min(L, vx + vw - 8 - W));
+      H = Math.max(pr.height, Math.min(240, vh - 16)); T = Math.max(vy + 8, Math.min(pr.top, vy + vh - 8 - H));
+    } else {   // a link in the margin: a box under the link (or over it), sized to the screen
+      W = Math.min(560, vw - 24, Math.max(300, vw * .55)); H = Math.min(vh * .6, Math.max(240, vh * .45));
+      L = ar ? ar.left + ar.width / 2 - W / 2 : vx + (vw - W) / 2; L = Math.max(vx + 8, Math.min(L, vx + vw - 8 - W));
+      T = ar ? (ar.bottom + 10 + H <= vy + vh - 8 ? ar.bottom + 10 : ar.top - 10 - H) : vy + vh * .2; T = Math.max(vy + 8, Math.min(T, vy + vh - 8 - H));
     }
     p.style.setProperty('left', L + 'px', 'important'); p.style.setProperty('top', T + 'px', 'important'); p.style.setProperty('width', W + 'px', 'important');
     p.style.setProperty('max-height', H + 'px', 'important'); p.style.setProperty('height', p.classList.contains('big') ? H + 'px' : 'auto', 'important');
@@ -288,15 +291,36 @@
     const d = U[R.c].filter(u => u.dh).find(u => qmatch(dh, toks(blkPhrases(R.c, u.blk).map(v => v.he).join(' ')), 0) >= Math.min(2, dh.length));
     return d || null;
   }
+
+  /* every link stays in the app: a text the library lacks comes from Sefaria into the box; any other page opens in the box too */
+  async function sefHtml(ref) {
+    try { const d = await fetch('https://www.sefaria.org/api/v3/texts/' + encodeURIComponent(ref) + '?version=hebrew&version=english&return_format=text_only').then(r => r.ok ? r.json() : Promise.reject(r.status));
+      const he = (d.versions || []).find(v => v.language === 'he'), en = (d.versions || []).find(v => v.language === 'en');
+      const fl = x => Array.isArray(x) ? x.flat(Infinity) : (x ? [x] : []), H = fl(he && he.text), E = fl(en && en.text), n = Math.max(H.length, E.length);
+      if (!n) return null;
+      return Array.from({ length: n }, (_, i) => '<p class="seg">' + (H[i] ? '<span class="he blk">' + H[i] + '</span>' : '') + (E[i] ? '<span class="en blk">' + E[i] + '</span>' : '') + '</p>').join('') + '<div class="dyc">' + [he && he.versionTitle, en && en.versionTitle].filter(Boolean).join(' · ') + ' (Sefaria)</div>';
+    } catch (e) { return null; } }
+  function sefRef(u) { const p = decodeURIComponent(u.pathname.slice(1)); if (!p || /^(api|sheets|texts|topics|search|static|login|profile|collections|community|calendars|translations|updates)(\/|$)/.test(p) || p.includes('/')) return null;
+    const s = p.split('.'), t = s[0].replace(/_/g, ' '); return s.length > 1 ? t + ' ' + s.slice(1).join(':') : t; }
+  function webTab(url, label) {
+    const had = TABS.find(x => x.ref === url); if (had) return showTab(had);
+    const q = url.replace(/"/g, '%22'), host = new URL(url).hostname.replace(/^www\./, '');
+    const t = { ref: url, kind: host, title: label || host, short: label || host, original: false, acts: '<a class="pill" href="' + q + '">Open in the browser ↗</a>',
+      html: '<iframe src="' + q + '" style="width:100%;height:60vh;border:0;background:#fff" referrerpolicy="no-referrer" loading="lazy"></iframe><div class="dyc">If the page stays blank, that site does not let itself be shown inside another app; “Open in the browser ↗” opens it.</div>' };
+    TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
+  }
   async function srcPop(ref, anchor, label) {
     await ready;
     const R = resolve(ref);
-    if (!R) { window.open(sUrl(ref), '_blank', 'noopener'); return; }
+    if (!R) { const had0 = TABS.find(x => x.ref === ref); if (had0) return showTab(had0);
+      const t0 = { ref, kind: 'Source · Sefaria', title: label || ref, short: label || ref, acts: '<a class="pill" href="' + sUrl(ref) + '">Sefaria ↗</a>', html: '<p class="muted">Loading…</p>' };
+      panel()._anc = anchor || null; TABS.push(t0); if (TABS.length > 6) TABS.shift(); showTab(t0);
+      t0.html = (await sefHtml(ref)) || '<p>This text could not be loaded here.</p>'; if (t0.on) showTab(t0); return; }
     if (R.k === 'com' && R.p === P && R.a === amud) { const u = comUnit(R); if (u) { $('pop').dataset.min = ''; select(u.col, u.i); return; } }
-    const had = TABS.find(x => x.ref === ref); if (had) return showTab(had);
+    const had = TABS.find(x => x.ref === ref); if (had) { panel()._anc = anchor || null; return showTab(had); }
     const sef = '<a class="pill" href="' + sUrl(ref) + '">Sefaria ↗</a>';
     const t = { ref, kind: '', title: label || ref, short: label || ref, acts: '', html: '<p class="muted">Loading…</p>' };
-    TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
+    panel()._anc = anchor || null; TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
     const inter = (he, en) => '<span class="he">' + he + '</span>' + (en ? '<span class="sep"> — </span><span class="en">' + fmtEn(en) + '</span>' : '');
     if (R.k === 'com' || R.k === 'mef') {
       const X2 = await gz('data/x/' + R.p + '/' + R.a + '.json.gz');
@@ -347,6 +371,14 @@
     if (t.on) showTab(t);
   }
   document.addEventListener('click', e => { const d = e.target.closest && e.target.closest('[data-dy]'); if (!d) return; e.preventDefault(); e.stopPropagation(); openDy(d.dataset.dy, d.dataset.lbl); }, true);
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.dataset.ref || a.dataset.dy || a.classList.contains('pill') || a.classList.contains('elu')) return;
+    let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
+    if (!/^https?:$/.test(u.protocol) || u.origin === location.origin) return;
+    if (/(^|\.)dafyomi\.co\.il$/.test(u.hostname)) { e.preventDefault(); e.stopPropagation(); openDy(u.href, a.textContent.trim()); return; }
+    if (/(^|\.)sefaria\.org$/.test(u.hostname)) { const ref = sefRef(u); if (ref) { e.preventDefault(); e.stopPropagation(); srcPop(ref, a, a.textContent.trim()); return; } }
+    e.preventDefault(); e.stopPropagation(); webTab(u.href, a.textContent.trim());
+  }, true);
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('[data-ref]'); if (!a) return;
     e.preventDefault(); e.stopPropagation(); srcPop(a.dataset.ref, a, a.dataset.lbl || '');
@@ -1288,11 +1320,13 @@
   $('pgear').onclick = () => { const p = $('pset'); p.hidden = !p.hidden; if (!p.hidden) popSet(); };
   $('bubb').addEventListener('click', () => { $('pop').dataset.min = ''; select(cur.col, cur.i, { scroll: false }); });
   /* up / down buttons beside the page: previous and next phrase, by tap or click (the keys do the same) */
-  { const nav = mk('div', '', '<button id="phup" title="Previous phrase (→)" aria-label="Previous phrase">▲</button><button id="phdn" title="Next phrase (←)" aria-label="Next phrase">▼</button>'); nav.id = 'phnav'; document.body.appendChild(nav);
+  { const nav = mk('div', '', '<button id="phx" title="Close the pop-up" aria-label="Close the pop-up">✕</button><button id="phup" title="Previous phrase (→)" aria-label="Previous phrase">▲</button><button id="phbig" title="Expand the pop-up to the page" aria-label="Expand the pop-up">⤢</button><button id="phdn" title="Next phrase (←)" aria-label="Next phrase">▼</button>'); nav.id = 'phnav'; document.body.appendChild(nav);
     $('phup').onclick = () => { $('pop').dataset.min = ''; move(-1); }; $('phdn').onclick = () => { $('pop').dataset.min = ''; move(1); };
+    $('phx').onclick = () => { $('pop').dataset.min = '1'; bubble(U[cur.col][cur.i]); };
+    $('phbig').onclick = () => { const p = $('pop'); p.dataset.min = ''; p.classList.toggle('big'); $('phbig').textContent = p.classList.contains('big') ? '⤡' : '⤢'; bubble(U[cur.col][cur.i]); };
     // middle of the right side of what is on screen, the same size however far the page is zoomed
     const place = () => { const V = window.visualViewport; if (!V) return; const k = 1 / V.scale;
-      nav.style.left = (V.offsetLeft + V.width - 58 * k) + 'px'; nav.style.top = (V.offsetTop + V.height / 2 - 50 * k) + 'px'; nav.style.transform = 'scale(' + k.toFixed(4) + ')'; };
+      nav.style.left = (V.offsetLeft + V.width - 58 * k) + 'px'; nav.style.top = (V.offsetTop + V.height / 2 - 100 * k) + 'px'; nav.style.transform = 'scale(' + k.toFixed(4) + ')'; };
     place(); if (window.visualViewport) { visualViewport.addEventListener('resize', place); visualViewport.addEventListener('scroll', place); }
     window.addEventListener('scroll', place, { passive: true });
     let vt; if (window.visualViewport) visualViewport.addEventListener('resize', () => { clearTimeout(vt); vt = setTimeout(() => { if (!$('pop').hidden) bubble(U[cur.col][cur.i]); }, 250); }); }
