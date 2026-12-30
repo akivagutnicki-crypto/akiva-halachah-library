@@ -419,16 +419,17 @@
   // Always bind to this edition's phrase objects, including every dibbur and its notes.
   const isNiddah = P === 'niddah';
   const nidIndex = isNiddah ? gz('data/daf/niddah-vagshal-v1.json.gz') : Promise.resolve(null);
-  let pageMap = null, printed = store.get('akiva:daf:niddah:print', '1') === '1';
+  let pageMap = null, NMODE = store.get('akiva:daf:niddah:mode', store.get('akiva:daf:niddah:print', '1') === '1' ? 'print' : 'auto'), printed = NMODE === 'print';
   const nMode = $('nmode');
   if (isNiddah) {
     document.body.classList.add('nid');
     nMode.hidden = false;
-    nMode.value = printed ? 'print' : 'auto';
+    nMode.value = NMODE;
     nMode.onchange = () => {
-      printed = nMode.value === 'print';
-      store.set('akiva:daf:niddah:print', printed ? '1' : '0');
-      if (printed) {
+      NMODE = nMode.value; printed = NMODE === 'print';
+      store.set('akiva:daf:niddah:mode', NMODE); store.set('akiva:daf:niddah:print', printed ? '1' : '0');
+      if (NMODE === 'vilna') { const a0 = amud; vilnaFetch(a0).then(pg => { if (amud === a0 && pg && NMODE === 'vilna') layout(); }); }
+      if (NMODE !== 'auto') {
         ['inter', 'reflow'].forEach(id => { if ($(id).getAttribute('aria-pressed') === 'true') $(id).click(); });
         if (VIEW === 'tr') setView('daf');
         if (VIEW === 'split' && DSIDE !== 'daf') setDside('daf');
@@ -680,7 +681,7 @@
     const DW = 860, avail = daf.clientWidth;
     let W = avail;
     if (avail < DW - 20) { daf.style.width = DW + 'px'; daf.style.zoom = (avail / DW).toFixed(4); daf.classList.add('fit'); W = DW; if (topEl) topEl.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
-    if (vilnaOk() && vilna(daf, W, VLC[P + '/' + amud])) return;
+    if (vilnaOk() && (!isNiddah || NMODE === 'vilna') && vilna(daf, W, VLC[P + '/' + amud])) return;
     vilnaOff(daf);
     if (colEl.r && colEl.t && !daf.querySelector('.half.cont')) { tzLayers(daf, W); return; }
     daf.classList.remove('layered');
@@ -700,8 +701,13 @@
   const VLC = {};
   // masechtos TorahLM doesn't have: line positions read from the Vagshal (Vilna) print, with the app's own words on each line
   const LOCAL_LAYOUT = {};   // Niddah uses measureDaf with its own word offsets.
+  const VLB = {};   // whole-masechta layout files (data/vilna/<masechta>.json.gz): Niddah's "Vilna" option
   function vilnaFetch(a) {
     const k = P + '/' + a; if (k in VLC) return Promise.resolve(VLC[k]);
+    if (isNiddah) {
+      if (!VLB[P]) VLB[P] = gz('data/vilna/' + P + '.json.gz');
+      return VLB[P].then(b => { const pg = b && b[a]; return (VLC[k] = pg && pg.blocks ? (pg._attr ? pg : Object.assign({ _attr: { local: 1 } }, pg)) : null); });
+    }
     if (LOCAL_LAYOUT[P]) return gz('data/layout/' + P + '/' + a + '.json.gz').then(d => (VLC[k] = d && d.blocks ? Object.assign({ _attr: { local: 1 } }, d) : null)).catch(() => (VLC[k] = null));
     return fetch('https://torahlm.org/json/daf/' + P.replace(/-/g, '_') + '/' + a).then(r => r.ok ? r.json() : null).then(j => (VLC[k] = j && j.data && j.data.blocks ? Object.assign({ _attr: j.attribution }, j.data) : null)).catch(() => (VLC[k] = null));
   }
@@ -759,6 +765,7 @@
       L.forEach(l => {
         const d = mk('div', 'vline ' + c); d.style.cssText = 'top:' + l.y.toFixed(1) + 'px;right:' + (W - l.x1).toFixed(1) + 'px;width:' + (l.x1 - l.x0).toFixed(1) + 'px;height:' + l.pitch.toFixed(1) + 'px;line-height:' + l.pitch.toFixed(1) + 'px;font-size:' + (l.pitch * (c === 'g' ? .74 : .72)).toFixed(1) + 'px';
         const al = l.ln.textAlignment; if (al === 'center') d.classList.add('vc'); else if (al === 'left' || l.ln.status === 'catchword') d.classList.add('vleft'); else if (al === 'right') d.classList.add('vright');
+        if (l.ln.openingBox) d.classList.add('vpk');
         if (l.ln.status === 'catchword') { d.textContent = l.ln.text; d.classList.add('vcw'); box.appendChild(d); maxB = Math.max(maxB, l.y + l.pitch); return; }
         if (l.ln.status === 'other_text') { d.textContent = l.ln.text; d.classList.add('vprev'); d.title = 'Continued from the previous amud'; box.appendChild(d); maxB = Math.max(maxB, l.y + l.pitch); return; }
         let run = null;
@@ -781,7 +788,7 @@
     daf.style.minHeight = ''; daf.style.height = Math.ceil(maxB + 10) + 'px';
     { const a = page._attr || {}; const esc2 = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
       const notes = [].concat(page.superMargin || [], page.unplaced || []).map(n => '<div class="vlnote" dir="rtl">' + esc2(n.text || '') + '</div>').join('');   // text the Vilna prints outside the lines (e.g. Tosafos in Nedarim's margin): part of the page
-      const cr = mk('div', 'vlcred', notes + (a.local ? 'Line layout read from the Vilna print (Vagshal edition).' : 'Made by <a href="' + esc2(a.link || 'https://torahapp.org') + '" target="_blank" rel="noopener">TorahApp</a>. Experimental: this layout may have mistakes; please email torahapp.org@gmail.com for corrections.')); cr.style.top = Math.ceil(maxB + 6) + 'px'; box.appendChild(cr); daf.style.height = Math.ceil(maxB + 28) + 'px'; }
+      const cr = mk('div', 'vlcred', notes + (a.local ? esc2(a.credit || 'Vilna Tzuras HaDaf · Shas & Halachah Library') : 'Made by <a href="' + esc2(a.link || 'https://torahapp.org') + '" target="_blank" rel="noopener">TorahApp</a>. Experimental: this layout may have mistakes; please email torahapp.org@gmail.com for corrections.')); cr.style.top = Math.ceil(maxB + 6) + 'px'; box.appendChild(cr); daf.style.height = Math.ceil(maxB + 28) + 'px'; }
     return true;
   }
 
@@ -907,7 +914,7 @@
     try { meforshim(X); } catch (e) { console.warn('meforshim', e); }
     // footnote numbers stay off the Hebrew of the daf; the note, with its number, is in the pop-up
     ['g', 'r', 't'].forEach(c => U[c].forEach(u => { u.el0 = u.el; u.els = null; }));
-    if (!isNiddah) vilnaFetch(a).then(pg => { if (amud === a && pg) layout(); });
+    if (!isNiddah || NMODE === 'vilna') vilnaFetch(a).then(pg => { if (amud === a && pg) layout(); });
     layout();
     // links Gemara phrase → dibbur (and back)
     U.g.forEach(u => u.refs.forEach(([k, am, idx]) => { if (am !== a) return; const c = k === 0 ? 'r' : 't'; (rev[c + idx] ||= []).push(u.i); }));
