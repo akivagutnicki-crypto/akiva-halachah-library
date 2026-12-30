@@ -421,6 +421,13 @@
   const nidIndex = isNiddah ? gz('data/daf/niddah-vagshal-v1.json.gz') : Promise.resolve(null);
   let pageMap = null, NMODE = store.get('akiva:daf:niddah:mode', store.get('akiva:daf:niddah:print', '1') === '1' ? 'print' : 'auto'), printed = NMODE === 'print';
   const nMode = $('nmode');
+  // every other masechta: Vilna (the library's layouts) / TorahApp (the print's own line breaks, live) / Calculated
+  let LMODE = isNiddah ? null : store.get('akiva:daf:layout', 'vilna');
+  if (!isNiddah) {
+    nMode.innerHTML = '<option value="vilna">Vilna</option><option value="tlm">Vilna print (TorahApp)</option><option value="auto">Calculated</option>';
+    nMode.title = 'Tzuras HaDaf version'; nMode.hidden = false; nMode.value = LMODE;
+    nMode.onchange = () => { LMODE = nMode.value; store.set('akiva:daf:layout', LMODE); nMode.blur(); $('pmin').click(); if (amud) load(amud); };
+  }
   if (isNiddah) {
     document.body.classList.add('nid');
     nMode.hidden = false;
@@ -428,7 +435,7 @@
     nMode.onchange = () => {
       NMODE = nMode.value; printed = NMODE === 'print';
       store.set('akiva:daf:niddah:mode', NMODE); store.set('akiva:daf:niddah:print', printed ? '1' : '0');
-      if (NMODE === 'vilna') { const a0 = amud; vilnaFetch(a0).then(pg => { if (amud === a0 && pg && NMODE === 'vilna') layout(); }); }
+      
       if (NMODE !== 'auto') {
         ['inter', 'reflow'].forEach(id => { if ($(id).getAttribute('aria-pressed') === 'true') $(id).click(); });
         if (VIEW === 'tr') setView('daf');
@@ -682,7 +689,7 @@
     const DW = 860, avail = daf.clientWidth;
     let W = avail;
     if (avail < DW - 20) { daf.style.width = DW + 'px'; daf.style.zoom = (avail / DW).toFixed(4); daf.classList.add('fit'); W = DW; if (topEl) topEl.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
-    if (vilnaOk() && (!isNiddah || NMODE === 'vilna') && vilna(daf, W, VLC[P + '/' + amud])) return;
+    if (vilnaOk() && (isNiddah ? NMODE === 'vilna' : LMODE !== 'auto') && vilna(daf, W, VLC[P + '/' + amud + '/' + (LMODE || '')])) return;
     vilnaOff(daf);
     if (colEl.r && colEl.t && !daf.querySelector('.half.cont')) { tzLayers(daf, W); return; }
     daf.classList.remove('layered');
@@ -704,7 +711,9 @@
   const LOCAL_LAYOUT = {};   // Niddah uses measureDaf with its own word offsets.
   const VLB = {};   // whole-masechta layout files (data/vilna/<masechta>.json.gz): Niddah's "Vilna" option
   function vilnaFetch(a) {
-    const k = P + '/' + a; if (k in VLC) return Promise.resolve(VLC[k]);
+    const k = P + '/' + a + '/' + (LMODE || ''); if (k in VLC) return Promise.resolve(VLC[k]);
+    const tlm = () => fetch('https://torahlm.org/json/daf/' + P.replace(/-/g, '_') + '/' + a).then(r => r.ok ? r.json() : null).then(j => j && j.data && j.data.blocks ? Object.assign({ _attr: j.attribution }, j.data) : null).catch(() => null);
+    if (LMODE === 'tlm') return tlm().then(pg => pg || (VLB[P] ||= gz('data/vilna/' + P + '.json.gz')).then(b => b && b[a] && b[a].blocks ? Object.assign({ _attr: { local: 1 } }, b[a]) : null)).then(pg => (VLC[k] = pg));
     // the library's own Vilna layout for the masechta (data/vilna/<masechta>.json.gz) first; an amud it lacks comes live from TorahApp
     if (!VLB[P]) VLB[P] = gz('data/vilna/' + P + '.json.gz');
     return VLB[P].then(b => {
@@ -917,7 +926,7 @@
     try { meforshim(X); } catch (e) { console.warn('meforshim', e); }
     // footnote numbers stay off the Hebrew of the daf; the note, with its number, is in the pop-up
     ['g', 'r', 't'].forEach(c => U[c].forEach(u => { u.el0 = u.el; u.els = null; }));
-    if (!isNiddah || NMODE === 'vilna') vilnaFetch(a).then(pg => { if (amud === a && pg) layout(); });
+    if (isNiddah ? NMODE === 'vilna' : LMODE !== 'auto') vilnaFetch(a).then(pg => { if (amud === a && pg) layout(); });
     layout();
     // links Gemara phrase → dibbur (and back)
     U.g.forEach(u => u.refs.forEach(([k, am, idx]) => { if (am !== a) return; const c = k === 0 ? 'r' : 't'; (rev[c + idx] ||= []).push(u.i); }));
