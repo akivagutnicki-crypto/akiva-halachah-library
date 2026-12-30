@@ -444,7 +444,7 @@
      Our own phrases are poured into those lines, so every phrase stays a unit to tap, with its pop-up, English and notes. */
   const VLC = {};
   // masechtos TorahLM doesn't have: line positions read from the Vagshal (Vilna) print, with the app's own words on each line
-  const LOCAL_LAYOUT = { niddah: 1 };
+  const LOCAL_LAYOUT = {};   // Niddah's layout read from the print (data/layout/niddah) is switched off: the calculated layout is preferred
   function vilnaFetch(a) {
     const k = P + '/' + a; if (k in VLC) return Promise.resolve(VLC[k]);
     if (LOCAL_LAYOUT[P]) return gz('data/layout/' + P + '/' + a + '.json.gz').then(d => (VLC[k] = d && d.blocks ? Object.assign({ _attr: { local: 1 } }, d) : null)).catch(() => (VLC[k] = null));
