@@ -1059,11 +1059,15 @@
     const w = Math.min(SHOW.cp ? Math.min(Math.max(240, Math.min(520, (u.en || '').length * 8.5 + 60)), page.width - 24) : Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24), vw - 20);
     const fp = document.body.classList.contains('fitpage'), imp = fp ? 'important' : '';
     // on a small screen the pop-up's type is scaled to the screen too (a pinch enlarges it with the page)
-    const pf0 = +store.get('akiva:daf:pfs', 1); pop.style.setProperty('--pfs', fp ? (pf0 * Math.max(.66, Math.min(1, document.querySelector('.page').clientWidth / 980))).toFixed(3) : pf0);
-    pop.style.setProperty('width', w + 'px', imp); if (fp) { pop.style.setProperty('position', 'absolute', 'important'); pop.style.setProperty('right', 'auto', 'important'); pop.style.setProperty('bottom', 'auto', 'important'); }
+    // phone / tablet: the pop-up is part of the scaled page — its type at the page's scale, its width the column the phrase is in (⤢ widens it to the page)
+    const pz = fp ? (parseFloat(document.querySelector('.body').style.zoom) || 1) : 1;
+    const pf0 = +store.get('akiva:daf:pfs', 1); pop.style.setProperty('--pfs', fp ? (pf0 * Math.max(.5, Math.min(1, pz * 1.25))).toFixed(3) : pf0);
+    let colR = null; if (fp && !pop.classList.contains('big')) { const ce = u.el.closest('.vline') || u.el.closest('.gem,.half') || null; if (ce) colR = ce.getBoundingClientRect(); }
+    const w2 = colR ? Math.min(w, Math.max(colR.width, 170)) : w;
+    pop.style.setProperty('width', w2 + 'px', imp); if (fp) { pop.style.setProperty('position', 'absolute', 'important'); pop.style.setProperty('right', 'auto', 'important'); pop.style.setProperty('bottom', 'auto', 'important'); }
     else ['position', 'right', 'bottom', 'left', 'top', 'width'].forEach(p => pop.style.getPropertyPriority(p) && pop.style.removeProperty(p));
-    if (!fp) pop.style.width = w + 'px';
-    let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, vx - page.left + 10, Math.min(page.width - w - 12, vx + vw - page.left - w - 10, x));
+    if (!fp) pop.style.width = w2 + 'px';
+    let x = colR ? colR.left + colR.width / 2 - page.left - w2 / 2 : r.left + r.width / 2 - page.left - w2 / 2; x = Math.max(12, vx - page.left + 10, Math.min(page.width - w2 - 12, vx + vw - page.left - w2 - 10, x));
     pop.style.setProperty('left', (x + (isNiddah ? document.querySelector('.page').scrollLeft : 0)) + 'px', imp);
     const dk = $('dock').getBoundingClientRect(), floor = Math.min(vy + vh, dk.height ? dk.top : Infinity) - 14, roomB = floor - r.bottom - 14, roomA = r.top - Math.max(vy, 60) - 14;
     const up = roomB < 260 && roomA > roomB;
@@ -1252,7 +1256,7 @@
   const setFont = id => { const f = FONTS.find(x => x[0] === id) || FONTS[0]; if (!document.querySelector('link[data-f="' + f[0] + '"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.f = f[0]; l.href = 'https://fonts.googleapis.com/css2?family=' + f[3] + '&display=swap'; document.head.appendChild(l); }
     document.documentElement.style.setProperty('--he', f[2]); fsel.value = f[0]; store.set('akiva:hefont', f[0]); setTimeout(layout, 300); document.fonts && document.fonts.ready.then(() => layout()); };
   setFont(store.get('akiva:hefont', 'frank')); fsel.onchange = () => { setFont(fsel.value); fsel.blur(); };
-  let pfs = +store.get('akiva:daf:pfs', 1); const psize = d => { pfs = Math.max(.8, Math.min(1.6, Math.round((pfs + d) * 10) / 10)); $('pop').style.setProperty('--pfs', pfs); store.set('akiva:daf:pfs', pfs); };
+  let pfs = +store.get('akiva:daf:pfs', 1); const psize = d => { pfs = Math.max(.5, Math.min(1.6, Math.round((pfs + d) * 10) / 10)); $('pop').style.setProperty('--pfs', pfs); store.set('akiva:daf:pfs', pfs); };
   psize(0); $('psm').onclick = () => { psize(-.1); bubble(U[cur.col][cur.i]); }; $('pbg').onclick = () => { psize(.1); bubble(U[cur.col][cur.i]); };
   const dockH = () => document.documentElement.style.setProperty('--dockh', $('dock').offsetHeight + 'px');
   new ResizeObserver(dockH).observe($('dock')); window.addEventListener('orientationchange', () => setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 300));
