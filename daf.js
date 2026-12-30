@@ -631,8 +631,8 @@
     for (const { c, b } of items) { const dh = U[c].find(v => v.blk === b && v.dh); const bt = mk('button', 'bc', (c === 'r' ? 'רש״י' : 'תוספות') + ' ד״ה ' + noNik(dh ? dh.he : '') + ' ←'); bt.onclick = () => select(c, dh.i); cc.appendChild(bt); }
     if (u.col !== 'g') { const g = rev[u.col + (u.blk + 1)] || []; if (g.length) { const bt = mk('button', 'bc', '↩ גמ׳: ' + noNik(U.g[g[0]].he)); bt.onclick = () => select('g', g[0]); cc.appendChild(bt); } }
   }
-  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1, mf: 1, sm: 1, ks: 1, nk: 0, bk: 1, dy: 1, cp: 0 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
-  const LBL = { mf: 'Meforshim on Rashi & Tosafos', bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz', nk: 'Rashi/Tosafos with nikkud', bk: 'Sages & concepts', dy: 'Kollel Iyun Hadaf background', cp: 'Compact: English only' };
+  const SHOW = Object.assign({ cm2: 0, bg: 1, sv: 1, el: 1, com: 1, fn: 1, mf: 1, sm: 1, ks: 1, nk: 0, bk: 1, dy: 1, cp: 0 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
+  const LBL = { cm2: 'Rashi & Tosafos text in the Gemara pop-up', mf: 'Meforshim on Rashi & Tosafos', bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz', nk: 'Rashi/Tosafos with nikkud', bk: 'Sages & concepts', dy: 'Kollel Iyun Hadaf background', cp: 'Compact: English only' };
   const pn = t => SHOW.nk ? t : noNik(t);
   function popSet() {
     const p = $('pset'); p.innerHTML = Object.keys(LBL).map(k => '<label><input type="checkbox" data-k="' + k + '"' + (SHOW[k] ? ' checked' : '') + '> ' + LBL[k] + '</label>').join('');
@@ -707,7 +707,7 @@
     const noteG = S && u.last && U.g._etb.notes && U.g._etb.notes[S.fn] ? '<div class="nt">' + U.g._etb.notes[S.fn] + '</div>' : '';
     const nn = (u.fns || []).map(f => notes[u.col][f]).filter(Boolean).map(n => '<div class="nt">' + n + '</div>').join('');
     const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [];
-    const com = !SHOW.com ? '' : items.map(({ c, b }) => '<div class="bk" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + ' ←</span>' + blkPhrases(c, b).map(v => v.dh ? '<b>' + pn(v.he) + '</b> –' : cites(pn(v.he))).join(' ') + '</div>').join('');
+    const com = !SHOW.cm2 ? '' : items.map(({ c, b }) => '<div class="bk" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + ' ←</span>' + blkPhrases(c, b).map(v => v.dh ? '<b>' + pn(v.he) + '</b> –' : cites(pn(v.he))).join(' ') + '</div>').join('');
     const mfs = SHOW.mf && u.mf && u.mf.length ? '<div class="nh">MEFORSHIM · מְפָרְשִׁים</div>' + u.mf.map(x => '<div class="nt mf"><b>' + x.n + ':</b> <span class="he">' + x.h + '</span></div>').join('') : '';
     const fns = SHOW.fn && (noteG || nn) ? '<div class="nh">NOTES' + (S && u.last && S.fn ? ' · ' + S.fn : '') + '</div>' + noteG + nn : '';
     if (SHOW.cp) { $('popb').innerHTML = '<div class="cpt">' + fmtEn(u.en) + '</div>'; } else
@@ -819,7 +819,7 @@
     else if (k === 'k' || k === 'K') $('cnik').click();
 
     else if (k === 'n' || k === 'N') $('nik').click();
-    else if (k === 'c' || k === 'C') { SHOW.com = SHOW.com ? 0 : 1; store.set('akiva:daf:popshow', JSON.stringify(SHOW)); bubble(U[cur.col][cur.i]); }
+    else if (k === 'c' || k === 'C') { SHOW.cm2 = SHOW.cm2 ? 0 : 1; store.set('akiva:daf:popshow', JSON.stringify(SHOW)); bubble(U[cur.col][cur.i]); }
     else if (k === 'i' || k === 'I') setView(VIEW === 'tr' ? 'daf' : 'tr');
     else if (k === 's' || k === 'S') setView(VIEW === 'split' ? 'daf' : 'split');
     else if (k === 'd' || k === 'D') setView('daf');
