@@ -164,7 +164,7 @@
     inner.innerHTML = ''; outer.innerHTML = '';
     if (!mg) return;
     const mark = (list, cls, fmt) => list.forEach((e, k) => { const u = U.g[e.p]; if (!u) return; const s = mk('span', 'mk ' + cls, fmt(k)); s.dataset.k = cls + k; u.el.insertBefore(s, u.el.firstChild); });
-    mark(mg.em, 'em', k => GEMT(k + 1)); mark(mg.ms, 'ms', k => '(' + GEMT(k + 1) + ')');
+    if (!isNiddah || !pageMap) mark(mg.em, 'em', k => GEMT(k + 1)); mark(mg.ms, 'ms', k => '(' + GEMT(k + 1) + ')');
     const sec = (host, title, html) => { const d = mk('div', 'sec', '<h4>' + title + '</h4>' + html); host.appendChild(d); return d; };
     const ent = (e, k, cls, body) => '<div class="e" data-p="' + e.p + '" data-k="' + cls + k + '">' + body + '</div>';
     const link = (r, he) => r.startsWith('#/read/') ? '<a href="./' + r + '" data-ref="' + r + '" data-lbl="' + (he || heApp(r)) + '">' + (he || heApp(r)) + '</a>' : '<a href="' + sUrl(r) + '" data-ref="' + r.replace(/"/g, '&quot;') + '"' + (he ? ' data-lbl="' + he + '"' : '') + ' title="' + r.replace(/"/g, '&quot;') + '">' + (he || r) + '</a>';
@@ -250,7 +250,7 @@
     p.querySelector('.sdt').innerHTML = TABS.map((x, i) => '<button class="tb' + (x.on ? ' on' : '') + '" data-i="' + i + '">' + x.short + ' <span data-x="' + i + '">×</span></button>').join('');
     p.querySelectorAll('.sdt .tb').forEach(bt => bt.onclick = e => { const i = +bt.dataset.i; if (e.target.dataset.x != null) { TABS.splice(i, 1); if (!TABS.length) return sideOff(); return showTab(TABS[Math.min(i, TABS.length - 1)]); } showTab(TABS[i]); });
     const mode = store.get('akiva:daf:sdmode', 'both');
-    p.querySelector('.sda').innerHTML = t.acts + ['both|Hebrew + English', 'he|Hebrew', 'en|English'].map(x => { const [k, l] = x.split('|'); return '<button class="md' + (mode === k ? ' on' : '') + '" data-m="' + k + '">' + l + '</button>'; }).join('');
+    p.querySelector('.sda').innerHTML = t.original ? '' : t.acts + ['both|Hebrew + English', 'he|Hebrew', 'en|English'].map(x => { const [k, l] = x.split('|'); return '<button class="md' + (mode === k ? ' on' : '') + '" data-m="' + k + '">' + l + '</button>'; }).join('');
     p.querySelectorAll('.sda .md').forEach(bt => bt.onclick = () => { store.set('akiva:daf:sdmode', bt.dataset.m); showTab(t); });
     const body = p.querySelector('.sdb'); body.className = 'sdb m-' + mode; body.innerHTML = t.html; body.scrollTop = 0;
     body.querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
@@ -415,11 +415,250 @@
     setTimeout(() => { layout(); const u = U[cur.col] && U[cur.col][cur.i]; if (u) { bubble(u); trSync(u); } }, 350);
   }
 
+  // The Niddah print geometry contains word offsets and column transitions only.
+  // Always bind to this edition's phrase objects, including every dibbur and its notes.
+  const isNiddah = P === 'niddah';
+  const nidIndex = isNiddah ? gz('data/daf/niddah-vagshal-v1.json.gz') : Promise.resolve(null);
+  let pageMap = null, printed = store.get('akiva:daf:niddah:print', '1') === '1';
+  const nMode = $('nmode');
+  if (isNiddah) {
+    document.body.classList.add('nid');
+    nMode.hidden = false;
+    nMode.value = printed ? 'print' : 'auto';
+    nMode.onchange = () => {
+      printed = nMode.value === 'print';
+      store.set('akiva:daf:niddah:print', printed ? '1' : '0');
+      if (printed) {
+        ['inter', 'reflow'].forEach(id => { if ($(id).getAttribute('aria-pressed') === 'true') $(id).click(); });
+        if (VIEW === 'tr') setView('daf');
+        if (VIEW === 'split' && DSIDE !== 'daf') setDside('daf');
+      }
+      $('pmin').click(); layout(); nMode.blur();
+      document.querySelector('.page').scrollTo(0, 0); window.scrollTo(0, 0);
+    };
+  }
+  function nidMargins(a, d, marginArt) {
+    const right = $('mgR'), left = $('mgL'), isA = a.endsWith('a');
+    const outer = isA ? left : right, inner = isA ? right : left;
+    const orig = [...inner.querySelectorAll('.sec'), ...outer.querySelectorAll('.sec')];
+    const extra = $('nidlinks'); extra.replaceChildren();
+    function details(title, node) {
+      const box = mk('details', 'nextra'); const titleEl = mk('summary');
+      titleEl.textContent = title; box.append(titleEl, node); extra.appendChild(box);
+    }
+    for (const block of orig) {
+      const title = block.querySelector('h4').textContent;
+      if (block.querySelector('.na') || title.startsWith('גליון')) { block.remove(); continue; }
+      if (title.startsWith('עין')) {
+        block.querySelector('h4').remove();
+        details('קישורי הלכה · Halachah links', block);
+      } else if (title.startsWith('תוספות')) {
+        block.querySelector('h4').remove(); details('תוספות רי״ד', block);
+      } else if (title.startsWith('מסורת') && marginArt && marginArt.ms) {
+        block.querySelector('h4').remove(); details('מסורת הש״ס · קישורים', block);
+      }
+    }
+    function add(host, id, title, content, kind, cls, full = content) {
+      const sec = mk('section', 'sec nmargin ' + cls);
+      const button = mk('button', 'nsource');
+      button.type = 'button'; button.title = title + ' · ' + a;
+      button.setAttribute('aria-label', button.title);
+      if (!cls.includes('facsimile')) button.appendChild(mk('h4', '', title));
+      const text = mk('span', 'ncontent', content); button.appendChild(text);
+      sec.appendChild(button); host.appendChild(sec);
+      button.onclick = () => {
+        $('pmin').click();
+        const ref = 'niddah:' + a + ':' + id;
+        let tab = TABS.find(q => q.ref === ref);
+        if (!tab) {
+          tab = { ref, kind: kind + ' · Niddah ' + a, title, short: title + ' ' + a,
+            original: true, acts: '', html: '<div class="nread" dir="rtl">' + full + '</div>' };
+          TABS.push(tab); if (TABS.length > 6) TABS.shift();
+        }
+        showTab(tab);
+      };
+      return sec;
+    }
+    const printSection = (host, id, label) => {
+      const src = marginArt && marginArt[id];
+      if (!src) return;
+      add(host, id, label, '<img loading="eager" alt="' + label + '" src="data:image/png;base64,' + src + '">', 'וילנא · נהרדעא · וגשל', 'facsimile');
+    };
+    printSection(outer, 'em', 'עין משפט נר מצוה');
+    printSection(inner, 'ms', 'מסורת הש״ס');
+    const parts = ts => ts.map(t => '<span>' + t + '</span>').join(' ');
+    const room = (d.g.length*35.2 + (a==='2a'?394:146) + (d.paired + (d.left?.[3]||0) + (d.right?.[3]||0))*31);
+    const low = a==='2a' || (marginArt?.msH || 0) > room*.65;
+    if (d.gilyon) {
+      const notes = add(low ? extra : inner, 'gh', 'גליון הש״ס', parts(d.gilyon), 'Vilna · Sefaria', low ? 'gh nbelow' : 'gh');
+      if (low) extra.prepend(notes);
+    }
+    if (d.rosh) {
+      const blocks = parts(d.rosh), origin = 'Vilna 1883 · Sefaria';
+      const available = host => Math.max(160, room - 90 - (host===outer ? marginArt?.emH||0 : (marginArt?.msH||0)+(low || !d.gilyon ? 0 : 70+parts(d.gilyon).length)));
+      const show = (host, text, continuation) => {
+        const sec = add(host,'rosh',continuation ? 'תוספות הרא״ש · המשך' : 'תוספות הרא״ש',text,origin,'rosh',blocks);
+        sec.style.setProperty('--space', Math.max(6,Math.floor(available(host)/19.68))*19.68+'px');
+      };
+      const first = a==='2a'?inner:outer, second = first===inner?outer:inner;
+      // Carry a long commentary to the opposite margin, preferring a dibbur boundary.
+      if (blocks.length > available(first)*.87 && available(second)>360) {
+        const target = blocks.length * available(first)/(available(first)+available(second));
+        let cut = 0, distance = Infinity;
+        const boundaries = /<\/span>|\s/g;
+        let match, bold = false;
+        while ((match=boundaries.exec(blocks))) {
+          const pos = boundaries.lastIndex;
+          const score = Math.abs(pos-target)+(match[0]==='</span>'?0:blocks.length*.13);
+          if (score<distance && pos>blocks.length*.13 && pos<blocks.length*.87) { cut=pos; distance=score; }
+        }
+        if (cut) {
+          const before=blocks.slice(0,cut),after=blocks.slice(cut);
+          const open=before.lastIndexOf('<span>')>before.lastIndexOf('</span>');
+          bold=before.lastIndexOf('<b>')>before.lastIndexOf('</b>');
+          show(first, before+(bold?'</b>':'')+(open?'</span>':''),false);
+          show(second,(open?'<span>':'')+(bold?'<b>':'')+after,true);
+        } else show(first,blocks,false);
+      } else show(first,blocks,false);
+    }
+    const credit = mk('div', 'nidcredit');
+    credit.textContent = ('Niddah ' + a + ' · Nehardea / Vagshal' + (a==='49a'?' · Moznaim / HebrewBooks.org':'')) +
+      '  ·  Tosfos HaRosh and Gilyon HaShas from the Vilna editions via Sefaria';
+    extra.append(credit);
+  }
+
+  function measureDaf(map, daf) {
+    if (!map || !map.g || !U.g.length || !document.querySelector('.page').clientWidth) return false;
+    const tokens = {};
+    for (const k of COLS) {
+      tokens[k] = U[k].flatMap(u => {
+        const h = (u.el0 || u.el).querySelector('.h');
+        const words = h.textContent.trim().split(/\s+/).filter(Boolean);
+        return words.map(word => ({u, word}));
+      });
+    }
+    const right = amud.endsWith('a') ? 'r' : 't', left = right === 'r' ? 't' : 'r';
+    const sides = [[left, map.left, false, map.l], [right, map.right, true, map.r]];
+    const lastCut = q => q[q.length - 1];
+    // A future text revision can change word counts. Show the full calculated daf until remeasured.
+    if (lastCut(map.g) !== tokens.g.length || sides.some(([c,v]) => v ? lastCut(v[4]) !== tokens[c].length : tokens[c].length)) return false;
+    const screen = document.querySelector('.body'), pg = document.querySelector('.page');
+    const width = Math.max(1, pg.clientWidth - parseFloat(getComputedStyle(pg).paddingLeft) - parseFloat(getComputedStyle(pg).paddingRight));
+    const W = 1200, p = 31, h = 35.2, start = amud === '2a' ? 394 : 146;
+    const scale = width / 1576 * (fs / 24);
+    document.body.classList.add('measured');
+    screen.style.zoom = scale.toFixed(5);
+    screen.querySelectorAll('.rosh').forEach(sec => {
+      const content = sec.querySelector('.ncontent');
+      if (!content) return;
+      sec.classList.remove('nshort');
+      const isLong = content.scrollHeight > parseFloat(sec.style.getPropertyValue('--space'))+3;
+      sec.classList.toggle('nshort', isLong);
+      let more = sec.querySelector('.more');
+      if (isLong && !more) content.after(mk('span','more','לקריאה מלאה ↗'));
+      if (!isLong && more) more.remove();
+    });
+    const old = daf.querySelector('.nprint');
+    const id = [amud,document.body.classList.contains("cnik"), document.body.classList.contains('nonik'),document.body.classList.contains('plainfont'), $('hefont').value,document.fonts && document.fonts.status].join('/');
+    if (old && old.dataset.key === id && old.dataset.fonts === String(fontEpoch)) {
+      daf.style.height = old.dataset.height; return true;
+    }
+    vilnaOff(daf);
+    const sheet = mk('div','vilna nprint'); sheet.dataset.key = id; sheet.dataset.fonts = String(fontEpoch);
+    daf.appendChild(sheet); daf.classList.add('vl'); daf.classList.remove('layered');
+    const rows = [];
+    const top = j => start + j*h + (map.h != null && j>map.h ? 16 : 0);
+    const bottom = top(map.g.length) + 13;
+    let end = bottom, tailStart = bottom + map.paired*p;
+    function line(c, from, to, x0, x1, y, pitch, cls = '') {
+      if (from >= to) return;
+      const row = mk('div','vline '+c+' '+cls), ink = mk('span','ink');
+      row.style.cssText = 'left:' + (x0*W) + 'px;top:' + y + 'px;width:' + ((x1-x0)*W) + 'px;height:' + pitch + 'px;line-height:' + pitch + 'px;';
+      row.appendChild(ink); sheet.appendChild(row); end = Math.max(end, y+pitch);
+      let current = null, part;
+      for (let k = from; k < to; k++) {
+        const {u,word} = tokens[c][k];
+        if (u !== current) {
+          current = u;
+          if (k>from) ink.append(' ');
+          const e = mk('span','ph piece'+(u.dh?' dh':''));
+          e.dataset.c=c; e.dataset.i=u.i;
+          part = mk('span','h'); e.appendChild(part); ink.appendChild(e);
+          if (!u.els) {
+            u.els=[]; u.el=e;
+            u.el0.querySelectorAll(':scope > .mk,:scope > .h > .mk').forEach(m => e.insertBefore(m.cloneNode(true),part));
+          }
+          u.els.push(e);
+        }
+        part.textContent += (part.textContent ? ' ' : '')+word;
+      }
+      rows.push({row,ink,n:to-from,cls,pitch});
+    }
+    if (amud==='2a') {
+      line('g',0,1,.3,.7,132,39,'mishnah');
+      line('g',1,2,.34,.66,184,181,'opener');
+    }
+    map.g.forEach((to,j) => {
+      const x0 = j>=map.l ? 0 : .298, x1 = j>=map.r ? 1 : .702;
+      line('g',j?map.g[j-1]:(amud==='2a'?2:0),to,x0,x1,top(j),h,j===map.h?'hadran':'');
+    });
+    for (const [c,v,isRight,k] of sides) {
+      if (!v) continue;
+      const [head,n,pair,tail,cuts] = v;
+      let j=0;
+      const add = (fraction,y,pitch) => {
+        line(c,j?cuts[j-1]:0,cuts[j],isRight?1-fraction:0,isRight?1:fraction,y,pitch);
+        j++;
+      };
+      for (let z=0; z<head;z++) add(.486,z*p,p);
+      const sectionHeight = top(k)-4*p-5;
+      const step = Math.min(32,sectionHeight/Math.max(1,n));
+      for (let z=0;z<n;z++) add(.262,4*p+z*step,step);
+      for (let z=0;z<pair;z++) add(.486,bottom+z*p,p);
+      for (let z=0;z<tail;z++) { add(1,tailStart,p); tailStart+=p; }
+    }
+    // The bilingual text includes short English continuations with no Hebrew token.
+    // Keep them reachable by keyboard and by a small note marker beside the preceding phrase.
+    COLS.forEach(c=>U[c].forEach((u,i)=>{
+      if (!u.els) {
+        const prev = U[c][i-1]?.els, next = U[c][i+1]?.els;
+        const anchor = prev?.[prev.length-1] || next?.[0];
+        if (!anchor) return;
+        const note = mk('sup','ph piece fnm','⁎');
+        note.dataset.c=c; note.dataset.i=i; note.title=u.en || '';
+        if (prev) anchor.after(note); else anchor.before(note);
+        u.el=note; u.els=[note]; return;
+      }
+      const last=u.els[u.els.length-1];
+      u.el0.querySelectorAll(':scope > .fnm,:scope > .mfm').forEach(m=>last.appendChild(m.cloneNode(true)));
+      if (c!=='g') u.els.forEach(e=>{const s=e.querySelector('.h');s.innerHTML=cites(s.innerHTML);});
+      if (c===cur.col && u.i===cur.i) u.els.forEach(e=>e.classList.add('sel'));
+      if (c!=='g' && u.dh && cur.col==='g' && U.g[cur.i] && U.g[cur.i].refs.some(([x,a,b])=>a===amud && (x===0?'r':'t')===c && b===u.blk+1)) u.els.forEach(e=>e.classList.add('lk'));
+    }));
+    // Measure a single batch, justify by word gaps, and constrain each line to its own physical column.
+    rows.forEach(v=>{v.w=v.ink.getBoundingClientRect().width;v.max=v.row.getBoundingClientRect().width;});
+    for(const {row,ink,w,max,n,cls} of rows) {
+      if(!w || !max || cls==='opener' || cls==='mishnah') continue;
+      if(w>max) ink.style.transform='scaleX('+((max-.35)/w).toFixed(5)+')';
+      else if(n>1 && cls!=='hadran') ink.style.wordSpacing=Math.min(16,Math.max(0,(max-w-.75)/(n-1)/scale))+'px';
+    }
+    daf.style.minHeight=''; sheet.dataset.height=daf.style.height=Math.ceil(end+6)+'px';
+    return true;
+  }
+  let fontEpoch=0;
+  if (isNiddah && document.fonts) document.fonts.addEventListener('loadingdone',()=>{fontEpoch++; layout();});
+
   function layout() {
     const pgw = document.querySelector('.page').clientWidth; document.body.classList.toggle('narrowdaf', VIEW === 'split' && pgw < 820);
     const daf = $('daf'), g = colEl.g; if (!g) return;
     daf.style.zoom = ''; daf.style.width = ''; daf.classList.remove('fit');
     const topEl = document.querySelector('.top'); if (topEl) topEl.style.zoom = '';
+    if (isNiddah) {
+      if (printed && vilnaOk() && VIEW !== 'tr' && measureDaf(pageMap, daf)) return;
+      document.body.classList.remove('measured');
+      document.querySelector('.body').style.zoom = '';
+      if (VIEW === 'tr') return;
+    }
     if (document.body.classList.contains('reflow') || document.body.classList.contains('ipage') || (VIEW === 'split' && DSIDE !== 'daf')) { vilnaOff(daf); daf.style.minHeight = ''; daf.style.height = ''; daf.classList.remove('layered'); return; }
     // A narrow screen (a phone, or a tablet held upright) keeps the tzuras hadaf: lay the page out at a full daf width and scale it to fit; pinch to zoom in.
     const DW = 860, avail = daf.clientWidth;
@@ -444,7 +683,7 @@
      Our own phrases are poured into those lines, so every phrase stays a unit to tap, with its pop-up, English and notes. */
   const VLC = {};
   // masechtos TorahLM doesn't have: line positions read from the Vagshal (Vilna) print, with the app's own words on each line
-  const LOCAL_LAYOUT = {};   // Niddah's layout read from the print (data/layout/niddah) is switched off: the calculated layout is preferred
+  const LOCAL_LAYOUT = {};   // Niddah uses measureDaf with its own word offsets.
   function vilnaFetch(a) {
     const k = P + '/' + a; if (k in VLC) return Promise.resolve(VLC[k]);
     if (LOCAL_LAYOUT[P]) return gz('data/layout/' + P + '/' + a + '.json.gz').then(d => (VLC[k] = d && d.blocks ? Object.assign({ _attr: { local: 1 } }, d) : null)).catch(() => (VLC[k] = null));
@@ -592,13 +831,16 @@
     if (!AMUDIM.includes(a)) a = AMUDIM[0];
     amud = a; store.set(KEY, a); if (location.hash.slice(1) !== a) history.replaceState(null, '', '#' + a);
     $('amud').value = a; trAmud(a);
+    const snippets = isNiddah ? gz('data/daf/niddah-print-v1/' + Math.floor(AMUDIM.indexOf(a)/6) + '.json.gz') : null;
     let [etb, ra, to, mg, X] = await Promise.all([gz(`data/etb/${P}/${a}.json.gz`), gz(`data/tos/rashi-${P}/${a}.json.gz`), gz(`data/tos/tos-${P}/${a}.json.gz`), gz(`data/daf/${P}/${a}.json.gz`), gz(`data/x/${P}/${a}.json.gz`)]);
     // Bava Basra from 29a and Pesachim's tenth perek have the Rashbam in Rashi's place
     let rb = false; if (P === 'bava-batra' || P === 'pesachim') { const x = await gz(`data/tos/rashbam-${P}/${a}.json.gz`); if (x && x.d && x.d.length) { ra = x; rb = true; } }
     ROUTE.r = '#/rashi/' + (rb ? 'rashbam-' : 'rashi-') + P;
     NAME.r = rb ? 'Rashbam' : 'Rashi'; HE.r = rb ? 'רַשְׁבַּ״ם' : 'רַשִׁ״י';
     await ready;
+    const [index, art] = await Promise.all([nidIndex, snippets]);
     if (amud !== a) return;
+    pageMap = index && index[a];
     U = { g: [], r: [], t: [] }; rev = {};
     const n = parseInt(a, 10), idxA = AMUDIM.indexOf(a), cur_pk = PEREK.filter(x => AMUDIM.indexOf(x[0]) <= idxA).pop(), pk = cur_pk ? cur_pk[1].split('—').pop().trim() : '';
     $('ti').textContent = pk + '   ' + (cur_pk ? cur_pk[1].split('—')[0].trim() : '') + '   ' + M.he;
@@ -635,11 +877,15 @@
     $('nlist').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('nlist').querySelectorAll('.nn').forEach(n => n.onclick = e => { if (e.target.closest('a')) return; const v = U.g.find(w => w.blk === +n.dataset.b); if (v) { $('pop').dataset.min = ''; select('g', v.i); } });
     margins(mg, a, etb);
+    if (isNiddah) {
+      $('nidlinks').replaceChildren();
+      if (pageMap) nidMargins(a, pageMap, art && art[a]);
+    }
     U.g._X = X;
     try { meforshim(X); } catch (e) { console.warn('meforshim', e); }
     U.g.forEach(u => { const S = etb && etb.d[u.blk]; if (u.last && S && S.fn && etb.notes && etb.notes[S.fn]) u.el.appendChild(mk('sup', 'fnm', S.fn)); });
     ['g', 'r', 't'].forEach(c => U[c].forEach(u => { u.el0 = u.el; u.els = null; }));
-    vilnaFetch(a).then(pg => { if (amud === a && pg) layout(); });
+    if (!isNiddah) vilnaFetch(a).then(pg => { if (amud === a && pg) layout(); });
     layout();
     // links Gemara phrase → dibbur (and back)
     U.g.forEach(u => u.refs.forEach(([k, am, idx]) => { if (am !== a) return; const c = k === 0 ? 'r' : 't'; (rev[c + idx] ||= []).push(u.i); }));
@@ -647,6 +893,7 @@
     if (keep == null) $('pop').dataset.min = '1'; // no pop-up until the reader clicks, taps or uses the keys
     const startCol = keep && U[keep.col].length ? keep.col : 'g';
     select(startCol, keep === 'end' ? U.g.length - 1 : 0, { scroll: false });
+    if (isNiddah) document.querySelector('.page').scrollTo(0,0);
     window.scrollTo({ top: 0 });
   }
 
@@ -726,7 +973,7 @@
   }
   function bubble(u) {
     const pop = $('pop');
-    if (!document.body.classList.contains('bub') || pop.dataset.min === '1') { pop.hidden = true; document.body.classList.remove('popopen'); return; }
+    if (!u || !document.body.classList.contains('bub') || pop.dataset.min === '1') { pop.hidden = true; document.body.classList.remove('popopen'); return; }
     pop.classList.toggle('compact', !!SHOW.cp);
     const S = U.g._etb && u.col === 'g' ? U.g._etb.d[u.blk] : null;
     const boxKind = t => /Background/i.test(t) ? 'bg' : /Shakla/i.test(t) ? 'sv' : 'el';
@@ -758,12 +1005,12 @@
     const w = SHOW.cp ? Math.min(Math.max(240, Math.min(520, (u.en || '').length * 8.5 + 60)), page.width - 24) : Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24);
     pop.style.width = w + 'px';
     let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, Math.min(page.width - w - 12, x));
-    pop.style.left = x + 'px';
+    pop.style.left = (x + (isNiddah ? document.querySelector('.page').scrollLeft : 0)) + 'px';
     const dk = $('dock').getBoundingClientRect(), floor = (dk.height ? Math.min(innerHeight, dk.top) : innerHeight) - 14, roomB = floor - r.bottom - 14, roomA = r.top - 60 - 14;
     const up = roomB < 260 && roomA > roomB;
     $('popb').style.maxHeight = Math.max(140, Math.min(innerHeight * .56, (up ? roomA : roomB) - 60)) + 'px';
     pop.classList.toggle('up', up);
-    pop.style.top = (up ? r.top - page.top - pop.offsetHeight - 12 : r.bottom - page.top + 12) + 'px';
+    pop.style.top = ((up ? r.top - page.top - pop.offsetHeight - 12 : r.bottom - page.top + 12) + (isNiddah ? document.querySelector('.page').scrollTop : 0)) + 'px';
     pop.style.setProperty('--ax', (r.left + r.width / 2 - page.left - x) + 'px');
   }
   function show(u, preview) {
@@ -787,8 +1034,8 @@
     const u = U[c][i]; (u.els || [u.el]).forEach(e => e.classList.add('sel'));
     // only the tapped phrase is marked; on a Gemara phrase, the dibbur hamaschil of the Rashi / Tosafos on it lights up with it
     if (c === 'g') for (const l of linked(u)) if (l.c !== 'g') { const dh = U[l.c].find(v => v.blk === l.b && v.dh); if (dh) (dh.els || [dh.el]).forEach(e => e.classList.add('lk')); }
-    document.querySelectorAll('.mg .e.on').forEach(e => e.classList.remove('on'));
-    if (c === 'g') document.querySelectorAll('.mg .e[data-p="' + i + '"]').forEach(e => e.classList.add('on'));
+    document.querySelectorAll('.mg .e.on,#nidlinks .e.on').forEach(e => e.classList.remove('on'));
+    if (c === 'g') document.querySelectorAll('.e[data-p="' + i + '"]').forEach(e => e.classList.add('on'));
     show(u); trSync(u);
     if (o.scroll !== false && VIEW === 'split') { u.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } else if (o.scroll !== false) { const r = u.el.getBoundingClientRect(), dock = matchMedia('(max-width:900px)').matches ? innerHeight * .4 : document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top; if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } }
     return true;
@@ -814,21 +1061,29 @@
 
   // mouse / trackpad
   const phOf = t => t.closest && t.closest('.ph');
-  document.addEventListener('click', e => { const mkr = e.target.closest && e.target.closest('.mk'); if (mkr) { const t = document.querySelector('.mg .e[data-k="' + mkr.dataset.k + '"]'); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  document.addEventListener('click', e => { const mkr = e.target.closest && e.target.closest('.mk'); if (mkr) { const t = document.querySelector('.e[data-k="' + mkr.dataset.k + '"]'); if (t) { const d = t.closest('details'); if (d) d.open = true; t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
     const p = phOf(e.target); if (p) { $('pop').dataset.min = ''; select(p.dataset.c, +p.dataset.i, { scroll: false }); } });
   document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('.half,.gem'); if (c && c.dataset.c !== cur.col) toCol(c.dataset.c); });
+  const panDaf = e => {
+    if (!isNiddah) return false;
+    const pg = document.querySelector('.page');
+    return e.ctrlKey || (e.touches && e.touches.length > 1) || window.visualViewport?.scale > 1.02 ||
+      pg.scrollWidth > pg.clientWidth + 2 || e.target.closest?.('#side,#pop,#nidlinks,#scanbox');
+  };
   let wx = 0, wt = 0, lock = 0;
   window.addEventListener('wheel', e => {
+    if (panDaf(e)) return;
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5) return;
     const now = Date.now(); if (now < lock) return; if (now - wt > 250) wx = 0; wt = now; wx += e.deltaX;
     if (Math.abs(wx) > 90) { turn(wx > 0 ? 1 : -1); wx = 0; lock = now + 900; }
   }, { passive: true });
   let tx = null, ty = 0;
-  window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx < 0 ? 1 : -1); }, { passive: true });
+  window.addEventListener('touchstart', e => { if (panDaf(e)) { tx=null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchend', e => { if (tx == null || panDaf(e)) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx < 0 ? 1 : -1); }, { passive: true });
 
   // keyboard
   document.addEventListener('keydown', e => {
+    if (isNiddah && e.key!=='Escape' && e.target.closest?.('.nsource,summary,#side,#nidlinks')) return;
     if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
     const help = $('help');
     if (help.classList.contains('on')) { if (e.key === 'Escape' || e.key === '?') help.classList.remove('on'); return; }
@@ -873,9 +1128,9 @@
   $('prev').onclick = () => turn(-1); $('next').onclick = () => turn(1);
   const tog = (id, cls, k, on) => { const b = $(id), set = v => { document.body.classList.toggle(cls, on ? v : !v); b.setAttribute('aria-pressed', v); store.set(k, v ? '1' : '0'); };
     set(store.get(k, on ? '0' : '1') === '1'); b.onclick = () => { set(b.getAttribute('aria-pressed') !== 'true'); layout(); const u = U[cur.col][cur.i]; u && u.el.scrollIntoView({ block: 'center' }); }; };
-  tog('inter', 'inter', 'akiva:daf:inter', true);
+  tog('inter', 'inter', isNiddah ? KEY+':inter' : 'akiva:daf:inter', true);
   tog('font', 'plainfont', 'akiva:daf:rashifont', false);
-  tog('reflow', 'reflow', 'akiva:daf:reflow', true);
+  tog('reflow', 'reflow', isNiddah ? KEY+':reflow' : 'akiva:daf:reflow', true);
   if (store.get('akiva:daf:bubble', null) === null) store.set('akiva:daf:bubble', '1');
   store.set('akiva:daf:bubble', '1');   // the pop-up is the only display now (the bottom bar is gone)
   tog('bubb', 'bub', 'akiva:daf:bubble', true);

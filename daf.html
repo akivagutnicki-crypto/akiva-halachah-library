@@ -299,6 +299,53 @@ body.plainfont .vline.r,body.plainfont .vline.t{font-family:var(--he)}
 #scanbox .sbhd{display:flex;gap:14px;align-items:center;padding:8px 12px;border-bottom:1px solid #ccc}#scanbox .sbhd b{flex:1}#scanbox iframe{flex:1;border:0;width:100%}
 #scanbox .sbcr{font-size:12px;padding:6px 12px;border-top:1px solid #ccc;line-height:1.4}
 #daf .vline.vprev{color:#777}
+/* Niddah — scale the three printed columns and both margins as a unit. */
+body.measured .page{overflow:auto;min-width:0;overscroll-behavior-x:contain}
+body.measured .body{display:grid;width:1576px;grid-template-columns:170px 1200px 170px!important;gap:18px;overflow:visible;margin-inline:auto;direction:rtl}
+body.measured .body>.mg{display:block;order:0;min-width:0;font-size:16px;line-height:1.28}
+body.measured #daf{display:block!important;width:1200px;min-width:0}
+.nprint .vline{font-size:21.5px;line-height:1.2;text-align:right;text-align-last:right;overflow:clip;overflow-clip-margin:3px}
+.nprint .vline.g{font-size:28px;font-weight:500}
+.nprint .vline .ink{display:block;width:max-content;direction:rtl;text-align:right;text-align-last:right;transform-origin:right center;white-space:nowrap;line-height:inherit}
+.nprint .vline .ph{line-height:inherit}
+.nprint .vline .mk,.nprint .vline sup{line-height:0}
+.nprint .vline .ph:hover,.nid .nsource:hover,.nid .nsource:focus-visible{background-color:var(--hov)}
+.nprint .vline .ph.sel{background:var(--sel)}
+.nprint .vline.hadran,.nprint .vline.mishnah,.nprint .vline.opener{display:flex;align-items:center;justify-content:center;font-weight:700}
+.nprint .vline.hadran .ink{transform-origin:center}
+.nprint .vline.mishnah{font-size:24px}
+.nprint .vline.opener{font-size:70px;line-height:1!important;border:9px double currentColor;outline:2px solid currentColor;outline-offset:-16px}
+.nprint .opener::before,.nprint .opener::after{content:"✥";position:absolute;font-size:26px;background:var(--surface);left:50%;transform:translateX(-50%);padding:0 9px}
+.nprint .opener::before{top:-3px}.nprint .opener::after{bottom:-3px}
+.nid .nsource{display:block;border:0;background:transparent;color:inherit;font:inherit;padding:0;cursor:zoom-in;text-align:justify;direction:rtl;width:100%}
+.nid .nsource h4{margin:0 0 6px;font:700 21px/1.15 var(--he);text-align:center}
+.nid .ncontent,.nid .ncontent>span,.nid .nread>span{display:block}
+.nid .ncontent>span+span{margin-top:5px}
+.nid .nread{font:21px/1.65 var(--he);text-align:justify}
+.nid .nread>span+span{margin-top:1em}
+.nid .nsource img,.nid .nread img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+[data-theme=dark] .nid .nsource img,[data-theme=dark] .nid .nread img{filter:invert(1);mix-blend-mode:screen}
+.nid .nread img{max-width:430px;margin-inline:auto}
+.nid .rosh .ncontent{font:16px/1.23 var(--rashi)}
+.nid.plainfont .rosh .ncontent{font-family:var(--he)}
+.nid #nidlinks{margin-top:18px;direction:rtl}
+.nid .nextra{border-top:1px solid var(--line);font:18px/1.5 var(--he);padding:8px 0}
+.nid .nextra summary{cursor:pointer;font-weight:600;color:var(--link)}
+.nid .nextra .sec{column-width:260px;column-gap:25px;margin:10px 0}
+.nid .nextra .e{break-inside:avoid;cursor:pointer;padding:3px 0}
+.nid .nextra .e.on{background:var(--sel)}
+.nid .nextra .m{font-weight:700;margin-inline-end:5px}
+.nid .nextra a{color:var(--link)}
+.nid .nidcredit{color:var(--muted);font:12px/1.45 var(--sans);direction:ltr;text-align:center;padding-top:12px;border-top:1px solid var(--line)}
+.nid .nbelow{font:18px/1.5 var(--he);padding:10px 0;border-top:1px solid var(--line)}
+.nid .nbelow .ncontent{column-width:380px;column-gap:24px}
+.nid .nbelow .ncontent>span{display:inline}
+.nid .nshort .ncontent{max-height:var(--space);overflow:hidden}
+.nid .nshort .more{display:block;margin-top:8px;font:600 16px var(--he);color:var(--link);text-align:center}
+.nid:not(.measured) .nmargin .nsource img{max-width:172px;margin-inline:auto}
+.nid:not(.measured) .ncontent:not(:has(img)){max-height:450px;overflow:auto}
+.nid #nmode{font-size:14px}
+@media(max-width:650px){.nid header{gap:5px;padding:6px 8px}.nid #nmode{max-width:100px;padding-inline:3px;font-size:13px}.nid #mas{max-width:110px}.nid #ttl{display:none}.nid #back{margin-right:auto}.nid .top .ti{font-size:clamp(16px,4.7vw,24px)}.nid .top .en,.nid .top .dl{font-size:16px}.nid .top .en a{display:block;margin:0}}
 </style>
 </head>
 <body>
@@ -306,6 +353,7 @@ body.plainfont .vline.r,body.plainfont .vline.t{font-family:var(--he)}
   <a id="back" href="./#/elucidated/kiddushin" title="Back to the library">← Library</a>
   <span class="t" id="ttl">Tzuras HaDaf · phrase by phrase</span>
   <select id="mas" aria-label="Masechta"><option value="kiddushin">Kiddushin</option><option value="temurah">Temurah</option></select>
+  <select id="nmode" aria-label="Daf layout" title="Niddah layout" hidden><option value="print">Vagshal</option><option value="auto">Calculated</option></select>
   <button id="menu" title="Menu" aria-expanded="false">☰</button>
   <div id="ctl">
   <button id="prev" title="Previous amud ( [ )">‹ Prev</button>
@@ -331,6 +379,7 @@ body.plainfont .vline.r,body.plainfont .vline.t{font-family:var(--he)}
   <div id="dside" role="group" aria-label="Daf side"><button data-d="daf">צורת הדף</button><button data-d="g">גמרא</button><button data-d="r">רש״י</button><button data-d="t">תוספות</button></div>
   <div class="top"><span class="dl" id="dl"></span><span class="ti" id="ti"></span><span class="en" id="en"></span></div>
   <div class="body"><aside class="mg" id="mgR"></aside><div class="daf" id="daf"></div><aside class="mg" id="mgL"></aside></div>
+  <div id="nidlinks"></div>
   <div id="pop" hidden><div class="pt"><span><button id="pbig" title="Wider">⤢</button><button id="pgear" title="Choose what the pop-up shows">⚙</button><button id="psm" title="Smaller pop-up text">A−</button><button id="pbg" title="Larger pop-up text">A+</button></span><button id="pmin" title="Close (Esc)">—</button></div><div id="pset" hidden></div><div id="popb"></div></div>
 </div></main>
 <div id="dock">
@@ -354,7 +403,7 @@ body.plainfont .vline.r,body.plainfont .vline.t{font-family:var(--he)}
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> Rashi/Tosafos in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Gemara nikkud · <kbd>D</kbd> daf · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>E</kbd> English inline · <kbd>K</kbd> Rashi/Tosafos nikkud on the daf · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="daf.js?v=55"></script>
+<script src="daf.js?v=niddah56"></script>
 <div id="scanbox" hidden><div class="sbin"><div class="sbhd"><b id="scantl">Printed page</b><a id="scanout" target="_blank" rel="noopener">Open the PDF ↗</a><button id="scanx" aria-label="Close">✕</button></div>
 <iframe id="scanfr" title="Scanned page"></iframe>
 <div class="sbcr">Scanned Shas provided courtesy of <a href="http://shas.org/dafviewer" target="_blank" rel="noopener">shas.org</a>, <a href="https://www.hebrewbooks.org/shas" target="_blank" rel="noopener">hebrewbooks.org</a> and Moznaim (הוצאת ח. וגשל); redistributed free for non-commercial, educational use under the <a href="https://web.archive.org/web/20101028043253/http://hebrewbooks.org/media/terms.html" target="_blank" rel="noopener">HebrewBooks License</a>.</div></div></div>
