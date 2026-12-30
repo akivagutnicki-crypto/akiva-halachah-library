@@ -1,6 +1,6 @@
 /* Offline: the app shell is cached on install; every page, note file and source you open is kept for offline reading. */
-const V = 'hl-v175';
-const SHELL = ['./', 'index.html', 'style.css', 'style.css?v=97', 'app.js', 'app.js?v=tz5', 'sa-audio.js?v=2', 'ah-audio.js?v=3', 'harav-audio.js?v=1', 'hefont.js?v=1', 'src.js', 'tos.js', 'tos.js?v=gaps1', 'kiddushin-audio.js?v=inline1', 'kiddushin-audio.css?v=inline1', 'etb.js', 'etb.js?v=daf8', 'shiurim3.js?v=9', 'mb-audio.js?v=3', 'mb-audio.css?v=hr2', 'torahcloud-panel.js', 'data/tos/index.json', 'data/etb/index.json', 'data/toc.json', 'manifest.webmanifest', 'icons/icon-192.png?v=ayin', 'data/catalog.json', 'data/mafteach/index.json'];
+const V = 'hl-v176';
+const SHELL = ['./', 'index.html', 'style.css', 'style.css?v=97', 'app.js', 'app.js?v=tz5', 'sa-audio.js?v=2', 'ah-audio.js?v=3', 'harav-audio.js?v=1', 'hefont.js?v=1', 'src.js', 'tos.js', 'tos.js?v=gaps1', 'kiddushin-audio.js?v=inline1', 'kiddushin-audio.css?v=inline1', 'etb.js', 'etb.js?v=daf8', 'shiurim3.js?v=9', 'mb-audio.js?v=4', 'mb-audio.css?v=hr2', 'torahcloud-panel.js', 'data/tos/index.json', 'data/etb/index.json', 'data/toc.json', 'manifest.webmanifest', 'icons/icon-192.png?v=ayin', 'data/catalog.json', 'data/mafteach/index.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^hl-v\d+(?:-|$)/.test(k) && k !== V && !k.startsWith(V + '-')).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

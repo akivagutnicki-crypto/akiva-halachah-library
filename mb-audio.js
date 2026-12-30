@@ -2,6 +2,7 @@
    4–5 are reserved for S.K. numbers explicitly supplied by the speaker.
    Optional trailing metadata uses u for a se'if with only one S.K., or p for
    text located on the recorded amud, as [siman, se'if, first SK, last SK].
+   intro marks an introduction to the work, listed at siman 1 only in the whole-siman view.
    A page reference indicates text location, not a timestamp or a full transcript. */
 const mbAudio = (() => {
   'use strict';
@@ -52,7 +53,7 @@ const mbAudio = (() => {
     const [s,f,,,k,,kind,caption,media,who,,,secs] = row;
     const name = kind < 0 ? who : series[kind];
     const src = kind < 0 ? media : 'mb:' + media;
-    const ref = label(row), title = kind < 0 ? caption : ref + (caption ? ' · ' + caption : '');
+    const ref = label(row), title = kind < 0 || row.at(-1)?.intro ? caption : ref + (caption ? ' · ' + caption : '');
     const matches = refs(row).filter(([m,a]) => m === n && (!seif || seif === a));
     const first = matches[0];
     const here = seif && covers(row,n,seif);
@@ -76,13 +77,14 @@ const mbAudio = (() => {
   function draw(host, list, n, f, k) {
     const section = (name, rows, help) => !rows.length ? '' :
       `<h3>${esc(name)} <span>${rows.length}</span></h3>${help ? '<p class="mb-help">' + esc(help) + '</p>' : ''}<ul>${rows.map(r => buttonFor(r,n,f,k)).join('')}</ul>`;
-    const exact = [], sole = [], printed = [], own = [], range = [], general = [];
+    const intro = [], exact = [], sole = [], printed = [], own = [], range = [], general = [];
     for (const row of list) {
       const [s,a,e,b,x] = row, extra = row[row.length - 1];
-      (x ? exact : extra?.u ? sole : extra?.p ? printed : !a && !b ? general : s === e && a && a === b ? own : range).push(row);
+      (extra?.intro ? intro : x ? exact : extra?.u ? sole : extra?.p ? printed : !a && !b ? general : s === e && a && a === b ? own : range).push(row);
     }
     host.classList.add('mb-list');
-    host.innerHTML = section(k ? 'On se’if katan ' + k : 'By se’if katan',exact)
+    host.innerHTML = section('Introduction to Mishnah Berurah',intro)
+      + section(k ? 'On se’if katan ' + k : 'By se’if katan',exact)
       + section(f ? 'On se’if ' + f : 'By se’if',own)
       + section(f ? 'Se’if ' + f + ' has one se’if katan' : 'Se’ifim with one se’if katan',sole)
       + section(f ? 'Shiurim that include this se’if' : 'Covering several se’ifim',range)
@@ -148,7 +150,8 @@ const mbAudio = (() => {
     select.className = 'mb-scope';
     select.setAttribute('aria-label','Mishnah Berurah recordings by location');
     select.add(new Option('Se’if ' + f + ' (' + here.length + ')','seif'));
-    select.add(new Option('Whole siman ' + n + ' (' + rows.length + ')','siman'));
+    const scope = 'Whole siman ' + n + (rows.some(r => r.at(-1)?.intro) ? ' with Hakdamah' : '');
+    select.add(new Option(scope + ' (' + rows.length + ')','siman'));
     // Only offer S.K. filters supported by the Reader's explicit or page references.
     const keys = new Set();
     for (const row of here) for (const [s,a,x,y] of refs(row)) {
