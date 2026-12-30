@@ -391,6 +391,13 @@ async function sourceText(ref) {
       if (d) return { segs: d.s.map((s, i) => ({ he: s[0], en: s[1] || '', n: i + 1 })), hit: h0, hitEnd: h1, lic: d.l, src: 'local', notes: d.n || null, yn: pk.t === 'hal' ? [pk.p, chunk] : null };
     }
   }
+  // a commentary on the Gemara (Ramban, Rashba, Maharsha…): the library's own copy for that amud
+  const mc = ref.match(/^(.+?) on (.+?) (\d+[ab])(?::(\d+))?/);
+  if (mc && CAT.packs && CAT.packs[mc[2]]) {
+    const X = await getJSON(`data/x/${CAT.packs[mc[2]].p}/${mc[3]}.json.gz`).catch(() => null), segs = [];
+    if (X && X.c) Object.keys(X.c).map(Number).sort((x, y) => x - y).forEach(L => X.c[L].forEach(([nm, rf, t]) => { if (rf === ref || rf.startsWith(ref + ':') || (!mc[4] && rf.startsWith(ref))) (t || []).forEach(x => segs.push({ he: x, en: '' })); }));
+    if (segs.length) return { segs, hit: null, hitEnd: null, lic: 'Hebrew text (Sefaria)', src: 'local' };
+  }
   // a single line: fetch its whole section and mark the line(s), so the quote is read in its place
   let sec = ref, h0 = null, h1 = null;
   const ms = ref.match(/^(.*\d[ab]?):(\d+)(?:-(\d+))?$/);
@@ -409,6 +416,13 @@ async function sourceText(ref) {
   return { segs: Array.from({ length: n }, (_, i) => ({ he: H[i] || '', en: E[i] || '' })), hit: h0, hitEnd: h1, lic: [he && he.versionTitle, en && en.versionTitle].filter(Boolean).join(' · ') + ' (Sefaria)', src: 'sefaria' };
 }
 async function openSource(ref, opts = {}) {
+  // a Rashi / Tosafos / Rashbam that the library has in its own bilingual edition: open that dibbur, interlinear, in the app
+  const rt = ref.match(/^(Rashi|Tosafot|Rashbam) on (.+?) (\d+[ab])(?::\d+)*$/);
+  if (rt && CAT.packs && CAT.packs[rt[2]]) {
+    const ed = (rt[1] === 'Tosafot' ? 'tos-' : rt[1] === 'Rashbam' ? 'rashbam-' : 'rashi-') + CAT.packs[rt[2]].p;
+    const d = await getJSON(`data/tos/${ed}/${rt[3]}.json.gz`).catch(() => null);
+    if (d && d.d) { const i = d.d.findIndex(x => x.r === ref || (x.r || '').startsWith(ref + ':')); go(`#/${rt[1] === 'Tosafot' ? 'tosafos' : 'rashi'}/${ed}/${rt[3]}${i >= 0 ? '/' + (i + 1) : ''}`); return; }
+  }
   const P = $('#panel'); P.hidden = false; P.className = 'panel mode-' + (S.panelLang || 'both');
   $('#panelKicker').textContent = 'Source'; $('#panelTitle').textContent = ref;
   const url = 'https://www.sefaria.org/' + ref.replace(/ /g, '_').replace(/:/g, '.') + '?lang=bi&with=all';
