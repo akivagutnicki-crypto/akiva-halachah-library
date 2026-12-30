@@ -1054,18 +1054,20 @@
     const rs = (u.els || [u.el]).flatMap(e => [...e.getClientRects()]).filter(q => q.width || q.height);
     const r0 = rs[0] || u.el.getBoundingClientRect();
     const r = rs.length > 1 ? { left: r0.left, width: r0.width, top: Math.min(...rs.map(q => q.top)), bottom: Math.max(...rs.map(q => q.bottom)) } : r0;
-    const w = SHOW.cp ? Math.min(Math.max(240, Math.min(520, (u.en || '').length * 8.5 + 60)), page.width - 24) : Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24);
+    // the part of the page on screen (after a pinch-zoom it is smaller than the window): the pop-up fits in it, under the phrase
+    const VV = window.visualViewport, vx = VV ? VV.offsetLeft : 0, vy = VV ? VV.offsetTop : 0, vw = VV ? VV.width : innerWidth, vh = VV ? VV.height : innerHeight;
+    const w = Math.min(SHOW.cp ? Math.min(Math.max(240, Math.min(520, (u.en || '').length * 8.5 + 60)), page.width - 24) : Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24), vw - 20);
     const fp = document.body.classList.contains('fitpage'), imp = fp ? 'important' : '';
     // on a small screen the pop-up's type is scaled to the screen too (a pinch enlarges it with the page)
     const pf0 = +store.get('akiva:daf:pfs', 1); pop.style.setProperty('--pfs', fp ? (pf0 * Math.max(.66, Math.min(1, document.querySelector('.page').clientWidth / 980))).toFixed(3) : pf0);
     pop.style.setProperty('width', w + 'px', imp); if (fp) { pop.style.setProperty('position', 'absolute', 'important'); pop.style.setProperty('right', 'auto', 'important'); pop.style.setProperty('bottom', 'auto', 'important'); }
     else ['position', 'right', 'bottom', 'left', 'top', 'width'].forEach(p => pop.style.getPropertyPriority(p) && pop.style.removeProperty(p));
     if (!fp) pop.style.width = w + 'px';
-    let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, Math.min(page.width - w - 12, x));
+    let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, vx - page.left + 10, Math.min(page.width - w - 12, vx + vw - page.left - w - 10, x));
     pop.style.setProperty('left', (x + (isNiddah ? document.querySelector('.page').scrollLeft : 0)) + 'px', imp);
-    const dk = $('dock').getBoundingClientRect(), floor = (dk.height ? Math.min(innerHeight, dk.top) : innerHeight) - 14, roomB = floor - r.bottom - 14, roomA = r.top - 60 - 14;
+    const dk = $('dock').getBoundingClientRect(), floor = Math.min(vy + vh, dk.height ? dk.top : Infinity) - 14, roomB = floor - r.bottom - 14, roomA = r.top - Math.max(vy, 60) - 14;
     const up = roomB < 260 && roomA > roomB;
-    $('popb').style.setProperty('max-height', Math.max(140, Math.min(innerHeight * .56, (up ? roomA : roomB) - 60)) + 'px', imp);
+    $('popb').style.setProperty('max-height', Math.max(120, Math.min(vh * .56, (up ? roomA : roomB) - 60)) + 'px', imp);
     pop.classList.toggle('up', up);
     pop.style.setProperty('top', ((up ? r.top - page.top - pop.offsetHeight - 12 : r.bottom - page.top + 12) + (isNiddah ? document.querySelector('.page').scrollTop : 0)) + 'px', imp);
     pop.style.setProperty('--ax', (r.left + r.width / 2 - page.left - x) + 'px');
@@ -1094,7 +1096,12 @@
     document.querySelectorAll('.mg .e.on,#nidlinks .e.on').forEach(e => e.classList.remove('on'));
     if (c === 'g') document.querySelectorAll('.e[data-p="' + i + '"]').forEach(e => e.classList.add('on'));
     show(u); trSync(u);
-    if (o.scroll !== false && VIEW === 'split') { u.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } else if (o.scroll !== false) { const r = u.el.getBoundingClientRect(), dock = matchMedia('(max-width:900px)').matches ? innerHeight * .4 : document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top; if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } }
+    if (o.scroll !== false && VIEW === 'split') { u.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } else if (o.scroll !== false && window.visualViewport && visualViewport.scale > 1.05) { const V = visualViewport, r = u.el.getBoundingClientRect();
+      // zoomed in: bring the phrase into the zoomed view, near its top, with room for the pop-up under it
+      const dy = (r.top < V.offsetTop + 10 || r.bottom > V.offsetTop + V.height * .45) ? r.top - (V.offsetTop + V.height * .18) : 0;
+      const dx = (r.left < V.offsetLeft + 10 || r.right > V.offsetLeft + V.width - 60) ? (r.left + r.width / 2) - (V.offsetLeft + V.width / 2) : 0;
+      if (dx || dy) { u.el.scrollIntoView({ block: 'center', inline: 'center' }); setTimeout(() => bubble(U[cur.col][cur.i]), 300); } }   // scrollIntoView also pans the zoomed view
+    else if (o.scroll !== false) { const r = u.el.getBoundingClientRect(), dock = matchMedia('(max-width:900px)').matches ? innerHeight * .4 : document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top; if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } }
     return true;
   }
 
@@ -1253,7 +1260,13 @@
   $('bubb').addEventListener('click', () => { $('pop').dataset.min = ''; select(cur.col, cur.i, { scroll: false }); });
   /* up / down buttons beside the page: previous and next phrase, by tap or click (the keys do the same) */
   { const nav = mk('div', '', '<button id="phup" title="Previous phrase (→)" aria-label="Previous phrase">▲</button><button id="phdn" title="Next phrase (←)" aria-label="Next phrase">▼</button>'); nav.id = 'phnav'; document.body.appendChild(nav);
-    $('phup').onclick = () => { $('pop').dataset.min = ''; move(-1); }; $('phdn').onclick = () => { $('pop').dataset.min = ''; move(1); }; }
+    $('phup').onclick = () => { $('pop').dataset.min = ''; move(-1); }; $('phdn').onclick = () => { $('pop').dataset.min = ''; move(1); };
+    // middle of the right side of what is on screen, the same size however far the page is zoomed
+    const place = () => { const V = window.visualViewport; if (!V) return; const k = 1 / V.scale;
+      nav.style.left = (V.offsetLeft + V.width - 58 * k) + 'px'; nav.style.top = (V.offsetTop + V.height / 2 - 50 * k) + 'px'; nav.style.transform = 'scale(' + k.toFixed(4) + ')'; };
+    place(); if (window.visualViewport) { visualViewport.addEventListener('resize', place); visualViewport.addEventListener('scroll', place); }
+    window.addEventListener('scroll', place, { passive: true });
+    let vt; if (window.visualViewport) visualViewport.addEventListener('resize', () => { clearTimeout(vt); vt = setTimeout(() => { if (!$('pop').hidden) bubble(U[cur.col][cur.i]); }, 250); }); }
   $('pmin').onclick = () => { $('pop').dataset.min = '1'; $('pop').hidden = true; document.body.classList.remove('popopen'); };
   $('pbig').onclick = () => { $('pop').classList.toggle('big'); bubble(U[cur.col][cur.i]); };
   window.addEventListener('resize', () => setTimeout(() => bubble(U[cur.col][cur.i]), 120));

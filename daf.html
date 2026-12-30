@@ -361,10 +361,9 @@ body.fitpage .mg{display:block!important;order:0!important}
 body.fitpage .top{width:1320px}
 body.fitpage .page{overflow-x:hidden}
 body.fitpage #pop::before{display:block}
-#phnav{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;gap:8px}
+#phnav{position:fixed;left:calc(100vw - 58px);top:calc(50vh - 50px);transform-origin:0 0;z-index:3000;display:flex;flex-direction:column;gap:12px}
 #phnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:var(--ink,#222);font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;opacity:.92}
 #phnav button:active{transform:scale(.94)}
-body.split #phnav{right:calc(50% + 10px)}
 </style>
 </head>
 <body>
@@ -422,7 +421,7 @@ body.split #phnav{right:calc(50% + 10px)}
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> Rashi/Tosafos in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Gemara nikkud · <kbd>D</kbd> daf · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>E</kbd> English inline · <kbd>K</kbd> Rashi/Tosafos nikkud on the daf · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
-<script src="daf.js?v=niddah63"></script>
+<script src="daf.js?v=niddah65"></script>
 <div id="scanbox" hidden><div class="sbin"><div class="sbhd"><b id="scantl">Printed page</b><a id="scanout" target="_blank" rel="noopener">Open the PDF ↗</a><button id="scanx" aria-label="Close">✕</button></div>
 <iframe id="scanfr" title="Scanned page"></iframe>
 <div class="sbcr">Scanned Shas provided courtesy of <a href="http://shas.org/dafviewer" target="_blank" rel="noopener">shas.org</a>, <a href="https://www.hebrewbooks.org/shas" target="_blank" rel="noopener">hebrewbooks.org</a> and Moznaim (הוצאת ח. וגשל); redistributed free for non-commercial, educational use under the <a href="https://web.archive.org/web/20101028043253/http://hebrewbooks.org/media/terms.html" target="_blank" rel="noopener">HebrewBooks License</a>.</div></div></div>
