@@ -329,6 +329,7 @@
 
   /* ---------- the translation page (the Elucidated Talmud page itself), alone or split beside the daf ---------- */
   let VIEW = store.get('akiva:daf:view', 'daf'), trWin = null, fromTr = false;
+  if (matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) < 1100 && VIEW === 'split') VIEW = 'daf';   // a phone or tablet opens on the full daf; Split only when chosen
   let DSIDE = store.get('akiva:daf:dside', 'daf');   // the daf side in Split: the tzuras hadaf, or one text alone
   function setDside(d) {
     DSIDE = d; store.set('akiva:daf:dside', d);
@@ -678,6 +679,7 @@
     const daf = $('daf'), g = colEl.g; if (!g) return;
     daf.style.zoom = ''; daf.style.width = ''; daf.classList.remove('fit');
     const topEl = document.querySelector('.top'); if (topEl) topEl.style.zoom = '';
+    const bodyEl = document.querySelector('.body'); document.body.classList.remove('fitpage'); if (!document.body.classList.contains('measured')) bodyEl.style.zoom = '';
     if (isNiddah) {
       if (printed && vilnaOk() && VIEW !== 'tr' && measureDaf(pageMap, daf)) return;
       document.body.classList.remove('measured');
@@ -686,9 +688,14 @@
     }
     if (document.body.classList.contains('reflow') || document.body.classList.contains('ipage') || (VIEW === 'split' && DSIDE !== 'daf')) { vilnaOff(daf); daf.style.minHeight = ''; daf.style.height = ''; daf.classList.remove('layered'); return; }
     // A narrow screen (a phone, or a tablet held upright) keeps the tzuras hadaf: lay the page out at a full daf width and scale it to fit; pinch to zoom in.
+    // a phone or tablet: the whole page — the daf with its margins (Ein Mishpat, Mesoras HaShas, Tosafos Rid, Gilyon …) — at one fixed width,
+    // scaled to fit the screen upright or sideways; pinching zooms it all, the pop-up with it
+    const FW = 1320, pgEl = document.querySelector('.page'), pcs = getComputedStyle(pgEl), pav = pgEl.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight);
+    const fitOn = VIEW === 'daf' && !document.body.classList.contains('inter') && pav < FW - 10;
+    if (fitOn) { document.body.classList.add('fitpage'); const z = (pav / FW).toFixed(4); bodyEl.style.zoom = z; if (topEl) topEl.style.zoom = z; }
     const DW = 860, avail = daf.clientWidth;
     let W = avail;
-    if (avail < DW - 20) { daf.style.width = DW + 'px'; daf.style.zoom = (avail / DW).toFixed(4); daf.classList.add('fit'); W = DW; if (topEl) topEl.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
+    if (!fitOn && avail < DW - 20) { daf.style.width = DW + 'px'; daf.style.zoom = (avail / DW).toFixed(4); daf.classList.add('fit'); W = DW; if (topEl) topEl.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
     if (vilnaOk() && (isNiddah ? NMODE === 'vilna' : LMODE !== 'auto') && vilna(daf, W, VLC[P + '/' + amud + '/' + (LMODE || '')])) return;
     vilnaOff(daf);
     if (colEl.r && colEl.t && !daf.querySelector('.half.cont')) { tzLayers(daf, W); return; }
@@ -859,7 +866,7 @@
     daf.dataset.shape = shape;
     daf.style.minHeight = ''; daf.style.height = (Math.max(bot(R), bot(L), bot(G)) + 12) + 'px';
   }
-  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 80); });
+  let rz, rzW = innerWidth; window.addEventListener('resize', () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(layout, 80); });   // the address bar coming and going changes only the height: no new layout
   document.fonts && document.fonts.ready.then(() => layout());
 
   async function load(a, keep) {
@@ -1048,14 +1055,19 @@
     const r0 = rs[0] || u.el.getBoundingClientRect();
     const r = rs.length > 1 ? { left: r0.left, width: r0.width, top: Math.min(...rs.map(q => q.top)), bottom: Math.max(...rs.map(q => q.bottom)) } : r0;
     const w = SHOW.cp ? Math.min(Math.max(240, Math.min(520, (u.en || '').length * 8.5 + 60)), page.width - 24) : Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24);
-    pop.style.width = w + 'px';
+    const fp = document.body.classList.contains('fitpage'), imp = fp ? 'important' : '';
+    // on a small screen the pop-up's type is scaled to the screen too (a pinch enlarges it with the page)
+    const pf0 = +store.get('akiva:daf:pfs', 1); pop.style.setProperty('--pfs', fp ? (pf0 * Math.max(.66, Math.min(1, document.querySelector('.page').clientWidth / 980))).toFixed(3) : pf0);
+    pop.style.setProperty('width', w + 'px', imp); if (fp) { pop.style.setProperty('position', 'absolute', 'important'); pop.style.setProperty('right', 'auto', 'important'); pop.style.setProperty('bottom', 'auto', 'important'); }
+    else ['position', 'right', 'bottom', 'left', 'top', 'width'].forEach(p => pop.style.getPropertyPriority(p) && pop.style.removeProperty(p));
+    if (!fp) pop.style.width = w + 'px';
     let x = r.left + r.width / 2 - page.left - w / 2; x = Math.max(12, Math.min(page.width - w - 12, x));
-    pop.style.left = (x + (isNiddah ? document.querySelector('.page').scrollLeft : 0)) + 'px';
+    pop.style.setProperty('left', (x + (isNiddah ? document.querySelector('.page').scrollLeft : 0)) + 'px', imp);
     const dk = $('dock').getBoundingClientRect(), floor = (dk.height ? Math.min(innerHeight, dk.top) : innerHeight) - 14, roomB = floor - r.bottom - 14, roomA = r.top - 60 - 14;
     const up = roomB < 260 && roomA > roomB;
-    $('popb').style.maxHeight = Math.max(140, Math.min(innerHeight * .56, (up ? roomA : roomB) - 60)) + 'px';
+    $('popb').style.setProperty('max-height', Math.max(140, Math.min(innerHeight * .56, (up ? roomA : roomB) - 60)) + 'px', imp);
     pop.classList.toggle('up', up);
-    pop.style.top = ((up ? r.top - page.top - pop.offsetHeight - 12 : r.bottom - page.top + 12) + (isNiddah ? document.querySelector('.page').scrollTop : 0)) + 'px';
+    pop.style.setProperty('top', ((up ? r.top - page.top - pop.offsetHeight - 12 : r.bottom - page.top + 12) + (isNiddah ? document.querySelector('.page').scrollTop : 0)) + 'px', imp);
     pop.style.setProperty('--ax', (r.left + r.width / 2 - page.left - x) + 'px');
   }
   function show(u, preview) {
@@ -1239,6 +1251,9 @@
   new ResizeObserver(dockH).observe($('dock')); window.addEventListener('orientationchange', () => setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 300));
   $('pgear').onclick = () => { const p = $('pset'); p.hidden = !p.hidden; if (!p.hidden) popSet(); };
   $('bubb').addEventListener('click', () => { $('pop').dataset.min = ''; select(cur.col, cur.i, { scroll: false }); });
+  /* up / down buttons beside the page: previous and next phrase, by tap or click (the keys do the same) */
+  { const nav = mk('div', '', '<button id="phup" title="Previous phrase (→)" aria-label="Previous phrase">▲</button><button id="phdn" title="Next phrase (←)" aria-label="Next phrase">▼</button>'); nav.id = 'phnav'; document.body.appendChild(nav);
+    $('phup').onclick = () => { $('pop').dataset.min = ''; move(-1); }; $('phdn').onclick = () => { $('pop').dataset.min = ''; move(1); }; }
   $('pmin').onclick = () => { $('pop').dataset.min = '1'; $('pop').hidden = true; document.body.classList.remove('popopen'); };
   $('pbig').onclick = () => { $('pop').classList.toggle('big'); bubble(U[cur.col][cur.i]); };
   window.addEventListener('resize', () => setTimeout(() => bubble(U[cur.col][cur.i]), 120));
