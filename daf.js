@@ -54,6 +54,73 @@
       (s.ph || []).forEach((p, pi, arr) => phrase('g', host, { pk: want && !marked && s.k === 'MISHNAH' && noNik(p[0]).startsWith(want) ? (marked = true) : false, he: p[0], en: p[1], refs: p[2] || [], bgs: p[4] || [], blk: b, ctx: s.t, kind: s.k, first: pi === 0, last: pi === arr.length - 1 }));
     });
   }
+
+  /* The meforshim on Rashi and Tosafos (Maharsha, Maharam, Rashash, Pnei Yehoshua, R' Akiva Eiger …) from the amud's commentary file
+     (data/x): each comment names the dibbur it explains (בד"ה / בתוס' ד"ה / ברש"י ד"ה, בא"ד for "in the same dibbur") and quotes the words;
+     it is attached to the phrase of that Rashi or Tosafos holding those words. */
+  const MFN = { 'Maharsha': 'מהרש״א', 'Maharam': 'מהר״ם', 'Rashash': 'רש״ש', 'Penei Yehoshua': 'פני יהושע', 'Maharshal': 'מהרש״ל', "R' Akiva Eiger": 'רבי עקיבא איגר', 'Chokhmat Shlomo': 'חכמת שלמה', 'Maharsha (Aggados)': 'מהרש״א (אגדות)' };
+  const pl = t => noNik((t || '').replace(/<[^>]+>/g, ' ')).replace(/[״]/g, '"').replace(/[׳]/g, "'");
+  const toks = t => pl(t).replace(/[^\u05D0-\u05EA"' ]/g, ' ').split(/\s+/).filter(Boolean);
+  const core = w => w.replace(/["']/g, '');
+  /* does a quotation (with its abbreviations) match the words of the text starting at position j? returns how many quote words matched */
+  function qmatch(q, tw, j) {
+    let n = 0, k = j;
+    for (const w of q) {
+      if (k >= tw.length) break;
+      if (/^(כו|וכו|וכו'|כו')$/.test(w)) break;
+      const c = core(w);
+      if (/["]/.test(w) && c.length >= 2 && c.length <= 5) {   // ש"מ = שמע מינה: the initials of the next words
+        if ([...c].every((ch, i) => tw[k + i] && core(tw[k + i])[0] === ch)) { k += c.length; n++; continue; }
+        if (/^[דובלמהכש]/.test(c) && c.length >= 3 && tw[k] && core(tw[k]).startsWith(c.slice(0, 2)) && [...c.slice(2)].every((ch, i) => tw[k + 1 + i] && core(tw[k + 1 + i])[0] === ch)) { k += c.length - 1; n++; continue; }   // דר"א = דרבי אליעזר
+        if (core(tw[k]) === c) { k++; n++; continue; }
+        break;
+      }
+      const a = core(tw[k]);
+      if (a === c || (a.length > 3 && c.length > 3 && (a.startsWith(c) || c.startsWith(a))) || a.replace(/^ו/, '') === c.replace(/^ו/, '')) { k++; n++; continue; }
+      break;
+    }
+    return n;
+  }
+  function meforshim(X) {
+    if (!X || !X.c) return;
+    const dibs = c => [...new Set(U[c].map(u => u.blk))].map(b => ({ c, b, units: blkPhrases(c, b) }));
+    const D = { r: dibs('r'), t: dibs('t') };
+    const last = {};
+    const lines = Object.keys(X.c).map(Number).sort((a, b) => a - b);
+    for (const L of lines) for (const [name, ref, texts, lab] of X.c[L]) {
+      if (!MFN[name]) continue;
+      for (const t of texts) {
+        const p = pl(t).trim();
+        let m, col = null, rest = p, cont = false;
+        if ((m = p.match(/^(שם\s+)?בא"ד\s*/))) { cont = true; rest = p.slice(m[0].length); }
+        else if ((m = p.match(/^(שם\s+)?(ב?תוס(פות|')?\s*(ב?ד"ה)?|ב?תד"ה)\s*/))) { col = 't'; rest = p.slice(m[0].length); }
+        else if ((m = p.match(/^(שם\s+)?(ב?פ?רש"י|ב?פירש"י|בפרשב"ם|רשב"ם|פרשב"ם)\s*(ב?ד"ה)?\s*/))) { col = 'r'; rest = p.slice(m[0].length); }
+        else if (name === 'Maharsha' && (m = p.match(/^(שם\s+)?בד"ה\s*/))) { col = 't'; rest = p.slice(m[0].length); }
+        else continue;
+        const q = toks(rest);
+        let target = null, quote = q;
+        if (cont) { target = last[name]; }
+        else {
+          const cut = q.findIndex(w => /^(כו|וכו)'?$/.test(w)); const dh = cut > 0 ? q.slice(0, cut) : q.slice(0, 4); quote = cut > 0 ? q.slice(cut + 1) : [];
+          let best = null;
+          for (const d of D[col]) { const tw = toks(d.units.map(u => u.he).join(' ')); const n = qmatch(dh, tw, 0); if (n >= Math.min(2, dh.length) && (!best || n > best.n)) best = { d, n }; }
+          target = best && best.d;
+        }
+        if (!target) continue;
+        last[name] = target;
+        // the phrase holding the quoted words (else the dibbur's opening)
+        let u = target.units[0];
+        if (quote.length) {
+          const all = []; target.units.forEach(v => toks(v.he).forEach(w => all.push([w, v])));
+          const tw = all.map(x => x[0]);
+          for (let j = 0; j < tw.length; j++) if (qmatch(quote.slice(0, 3), tw, j) >= Math.min(2, quote.length)) { u = all[j][1]; break; }
+        }
+        (u.mf ||= []).push({ n: MFN[name], h: t });
+      }
+    }
+    for (const c of ['r', 't']) U[c].forEach(u => { if (u.mf && u.el && !u.el.querySelector('.mfm')) u.el.appendChild(mk('sup', 'mfm', '°')); });
+  }
+
   function buildCom(col, data, host, from = 0, to = Infinity, split = null) {
     if (!data || !data.d || !data.d.length) { host.appendChild(mk('div', 'empty', 'No ' + NAME[col] + ' on this amud.')); return; }
     notes[col] = data.notes || {};
@@ -328,17 +395,163 @@
     const daf = $('daf'), g = colEl.g; if (!g) return;
     daf.style.zoom = ''; daf.style.width = ''; daf.classList.remove('fit');
     const topEl = document.querySelector('.top'); if (topEl) topEl.style.zoom = '';
-    if (document.body.classList.contains('reflow') || document.body.classList.contains('ipage') || (VIEW === 'split' && DSIDE !== 'daf')) { daf.style.minHeight = ''; return; }
+    if (document.body.classList.contains('reflow') || document.body.classList.contains('ipage') || (VIEW === 'split' && DSIDE !== 'daf')) { vilnaOff(daf); daf.style.minHeight = ''; daf.style.height = ''; daf.classList.remove('layered'); return; }
     // A narrow screen (a phone, or a tablet held upright) keeps the tzuras hadaf: lay the page out at a full daf width and scale it to fit; pinch to zoom in.
     const DW = 860, avail = daf.clientWidth;
     let W = avail;
     if (avail < DW - 20) { daf.style.width = DW + 'px'; daf.style.zoom = (avail / DW).toFixed(4); daf.classList.add('fit'); W = DW; if (topEl) topEl.style.zoom = Math.max(avail / DW, 0.6).toFixed(3); }
+    if (vilnaOk() && vilna(daf, W, VLC[P + '/' + amud])) return;
+    vilnaOff(daf);
+    if (colEl.r && colEl.t && !daf.querySelector('.half.cont')) { tzLayers(daf, W); return; }
+    daf.classList.remove('layered');
     const gw = Math.round(W * 0.47), lh = parseFloat(getComputedStyle(daf.querySelector('.half')).lineHeight) || 28;
     const top = Math.round(lh * 4 + 24);
     g.style.width = gw + 'px'; g.style.left = Math.round((W - gw) / 2) + 'px'; g.style.top = top + 'px';
     const side = Math.round(gw / 2 + 2 - 14 + 16);
     daf.querySelectorAll('.half').forEach(h => { h.querySelector('.sa').style.height = top + 'px'; const sb = h.querySelector('.sb'); sb.style.width = side + 'px'; sb.style.height = (g.offsetHeight + 12) + 'px'; });
     daf.style.minHeight = (top + g.offsetHeight + 10) + 'px';
+  }
+
+
+  /* ---------- the Vilna page, line for line ----------
+     The layout of each printed amud — which column each line of the Gemara, Rashi and Tosafos stands in, and where every line breaks —
+     comes live from TorahApp's Daf Layout API (torahlm.org/daf/api; fetched when shown, never stored, credited with a link on the page).
+     Our own phrases are poured into those lines, so every phrase stays a unit to tap, with its pop-up, English and notes. */
+  const VLC = {};
+  function vilnaFetch(a) {
+    const k = P + '/' + a; if (k in VLC) return Promise.resolve(VLC[k]);
+    return fetch('https://torahlm.org/json/daf/' + P.replace(/-/g, '_') + '/' + a).then(r => r.ok ? r.json() : null).then(j => (VLC[k] = j && j.data && j.data.blocks ? Object.assign({ _attr: j.attribution }, j.data) : null)).catch(() => (VLC[k] = null));
+  }
+  const vilnaOk = () => !document.body.classList.contains('inter') && !document.body.classList.contains('reflow') && !document.body.classList.contains('ipage') && !(VIEW === 'split' && DSIDE !== 'daf');
+  function vilnaOff(daf) {
+    const v = daf.querySelector('.vilna'); if (!v) return;
+    v.remove(); daf.classList.remove('vl');
+    ['g', 'r', 't'].forEach(c => U[c].forEach(u => { if (u.el0) { u.el = u.el0; u.els = null; } }));
+  }
+  const vnorm = w => noNik(w).replace(/[^\u05D0-\u05EA"'״׳]/g, '').replace(/[״]/g, '"').replace(/[׳]/g, "'");
+  const vcore = w => w.replace(/["']/g, '');
+  function vilna(daf, W, page) {
+    if (!page) return false;
+    const colOf = b => { const src = (((b.sections[0] || {}).lines || [])[0] || {}).sourceRanges; const bk = src && src[0] && src[0][0] || '';
+      return b.role === 'gemara' ? 'g' : /^rashbam_on|^rashi_on/.test(bk) ? 'r' : /^tosafot_on/.test(bk) ? 't' : null; };
+    const blocks = (page.blocks || []).map(b => ({ b, c: colOf(b) })).filter(x => x.c && U[x.c] && U[x.c].length);
+    if (!blocks.length || !blocks.some(x => x.c === 'g')) return false;
+    vilnaOff(daf);
+    const Hf = page.heightOfWidth * W;
+    const box = mk('div', 'vilna'); daf.appendChild(box); daf.classList.add('vl'); daf.classList.remove('layered');
+    let maxB = 0;
+    for (const { b, c } of blocks) {
+      // our words, in order, each remembering its phrase
+      const T = [];
+      U[c].forEach(u => { const src = u.el0 || u.el, h = src.querySelector('.h'); const txt = (h ? h.textContent : src.textContent).replace(/\s+/g, ' ').trim();
+        txt.split(' ').filter(Boolean).forEach(w => T.push({ u, w, n: vcore(vnorm(w)) })); });
+      // the printed lines, with their words (abbreviations expanded where the page gives them)
+      const L = [];
+      b.sections.forEach(sec => { const pitch = (sec.bottom - sec.top) * Hf / Math.max(1, sec.lineCount), pl = page.placements[sec.placement] || [0, 1];
+        sec.lines.forEach((ln, i) => { const ws = (ln.text || '').split(/\s+/).filter(Boolean); const ex = {}; (ln.abbreviations || []).forEach(a => ex[a.word] = (a.expansion || '').split(/\s+/));
+          const words = []; ws.forEach((w, k) => (ex[k] ? ex[k] : [w]).forEach(x => words.push(vnorm(x))));
+          L.push({ ln, sec, words, y: sec.top * Hf + i * pitch, pitch, x0: pl[0] * W, x1: pl[1] * W }); }); });
+      // match the printed lines to our words: the last printed word of each line found among the next few of ours
+      let p = 0;
+      const eq = (a, bw) => { const x = vcore(a); if (!x || !bw) return false; return x === bw || (x.length > 3 && bw.length > 3 && (x.startsWith(bw) || bw.startsWith(x))) || x.replace(/^ו/, '') === bw.replace(/^ו/, ''); };
+      L.forEach((l, li) => {
+        l.from = p; if (l.ln.status === 'catchword') { l.to = p; return; }
+        let q = p, hit = false;
+        for (const w of l.words) {
+          if (/"/.test(w) && vcore(w).length >= 2 && vcore(w).length <= 5) {   // an abbreviation in the print: its letters open our next words
+            const c2 = vcore(w); let k = -1;
+            for (let j = q; j < Math.min(T.length, q + 6); j++) { if ([...c2].every((ch, i2) => T[j + i2] && T[j + i2].n[0] === ch)) { k = j; break; } if (eq(w, T[j].n)) { k = j; break; } }
+            if (k >= 0) { q = k + (eq(w, T[k].n) ? 1 : c2.length); hit = true; }
+            continue;
+          }
+          for (let j = q; j < Math.min(T.length, q + 7); j++) if (eq(w, T[j].n)) { q = j + 1; hit = true; break; }
+        }
+        if (!hit) q = Math.min(T.length, p + l.words.length);
+        l.to = Math.max(p, q); p = l.to;
+      });
+      const realLines = L.filter(l => l.ln.status !== 'catchword');
+      if (realLines.length && p < T.length) realLines[realLines.length - 1].to = T.length;   // anything left joins the last line
+      // draw each line, its words grouped back into their phrases
+      L.forEach(l => {
+        const d = mk('div', 'vline ' + c); d.style.cssText = 'top:' + l.y.toFixed(1) + 'px;right:' + (W - l.x1).toFixed(1) + 'px;width:' + (l.x1 - l.x0).toFixed(1) + 'px;height:' + l.pitch.toFixed(1) + 'px;line-height:' + l.pitch.toFixed(1) + 'px;font-size:' + (l.pitch * (c === 'g' ? .74 : .72)).toFixed(1) + 'px';
+        const al = l.ln.textAlignment; if (al === 'center') d.classList.add('vc'); else if (al === 'left' || l.ln.status === 'catchword') d.classList.add('vleft'); else if (al === 'right') d.classList.add('vright');
+        if (l.ln.status === 'catchword') { d.textContent = l.ln.text; d.classList.add('vcw'); box.appendChild(d); maxB = Math.max(maxB, l.y + l.pitch); return; }
+        let run = null;
+        for (let k = l.from; k < l.to; k++) {
+          const t = T[k];
+          if (!run || run.u !== t.u) { run = { u: t.u, ws: [] }; const sp = mk('span', 'ph piece' + (t.u.dh ? ' dh' : '')); sp.dataset.c = t.u.col; sp.dataset.i = t.u.i; run.el = sp; sp.appendChild(mk('span', 'h', ''));
+            (t.u.els ||= []).push(sp); if (t.u.els.length === 1) { t.u.el = sp; (t.u.el0.querySelectorAll(':scope > .mk, :scope > .h > .mk') || []).forEach(m => sp.insertBefore(m.cloneNode(true), sp.firstChild)); }
+            d.appendChild(sp); d.appendChild(document.createTextNode(' ')); }
+          run.el.firstChild.textContent += (run.el.firstChild.textContent ? ' ' : '') + t.w;
+        }
+        box.appendChild(d); maxB = Math.max(maxB, l.y + l.pitch);
+      });
+    }
+    // the end marks of each phrase (footnote numbers, meforshim) go on its last piece; Tosafos and Rashi citations stay tappable
+    ['g', 'r', 't'].forEach(c => U[c].forEach(u => { if (!u.els) { u.els = null; return; } const lastP = u.els[u.els.length - 1];
+      (u.el0.querySelectorAll(':scope > .fnm, :scope > .mfm') || []).forEach(m => lastP.appendChild(m.cloneNode(true)));
+      if (c !== 'g') u.els.forEach(e => { const h = e.querySelector('.h'); h.innerHTML = cites(h.textContent); }); }));
+    // squeeze any line our letters make too long for its column
+    box.querySelectorAll('.vline').forEach(d => { if (d.scrollWidth > d.clientWidth + 1) { const f = parseFloat(d.style.fontSize); d.style.fontSize = Math.max(f * .5, f * d.clientWidth / d.scrollWidth - .2).toFixed(1) + 'px'; } });
+    daf.style.minHeight = ''; daf.style.height = Math.ceil(maxB + 10) + 'px';
+    { const a = page._attr || {}; const cr = mk('div', 'vlcred', 'Page layout as printed in the Vilna Shas, from <a href="' + (a.link || 'https://torahapp.org') + '" target="_blank" rel="noopener">TorahApp</a> (Daf Layout API)'); cr.style.top = Math.ceil(maxB + 6) + 'px'; box.appendChild(cr); daf.style.height = Math.ceil(maxB + 28) + 'px'; }
+    return true;
+  }
+
+  /* The printed tzuras hadaf on every amud with both Rashi and Tosafos: the Gemara and the two commentaries are three layers laid over
+     one another, each shaped by invisible spacers (the method of the open-source daf-renderer, MIT, Dan Jutan & Shaun Regenbaum).
+     The spacer heights come from measuring the real text, so each amud takes the shape it has in the Vilna page:
+       double-wrap  — the Gemara is short: both commentaries wrap around it, then run side by side, and the longer finishes across the page;
+       stairs       — one commentary ends beside the Gemara: the Gemara widens into its place, the other commentary continues under it;
+       double-extend — the Gemara is long: it widens under both commentaries. */
+  function tzLayers(daf, W) {
+    daf.classList.add('layered'); daf.style.setProperty('--W', W + 'px');
+    const R = daf.querySelector('.half.r'), L = daf.querySelector('.half.l'), G = colEl.g;
+    const PH = 26, PV = 8, gw = Math.round(W * 0.47), sw = Math.round((W - gw) / 2) - PH / 2, BIG = 99999;
+    const sp = (host, cls) => { let e = host.querySelector(':scope > .' + cls); if (!e) { e = mk('div', 'tzsp ' + cls); host.insertBefore(e, host.firstChild); } return e; };
+    // spacers: each commentary — start (top band: its own half), mid (the side column beside the Gemara), end (its half under the Gemara)
+    const H = {}; [[R, 'left'], [L, 'right']].forEach(([h, opp]) => {
+      h.querySelectorAll(':scope > .sa, :scope > .sb').forEach(x => x.style.display = 'none');
+      const se = sp(h, 'tze'), sm = sp(h, 'tzm'), ss = sp(h, 'tzs');   // inserted in reverse: start, mid, end
+      Object.assign(ss.style, { float: opp, width: (W / 2 + PH / 2) + 'px', clear: 'none' });
+      Object.assign(sm.style, { float: opp, width: (W - sw) + 'px', clear: 'both', marginTop: PV + 'px' });
+      Object.assign(se.style, { float: opp, width: (W / 2 + PH / 2) + 'px', clear: 'both' });
+      H[h === R ? 'r' : 'l'] = { ss, sm, se };
+    });
+    // the Gemara: a full-width start spacer, then one side spacer beside each commentary's side column
+    const gl = sp(G, 'tzgl'), gr = sp(G, 'tzgr'), gs = sp(G, 'tzgs');
+    Object.assign(gs.style, { display: 'block', width: W + 'px', float: 'none' });
+    Object.assign(gr.style, { float: 'right', width: (sw + PH) + 'px', clear: 'none' });
+    Object.assign(gl.style, { float: 'left', width: (sw + PH) + 'px', clear: 'none' });
+    const lh = parseFloat(getComputedStyle(R).lineHeight) || 28, h3 = R.querySelector('h3');
+    const S = Math.round((h3 ? h3.offsetHeight : 0) + 4 * lh);
+    const set = (hr, hl, er, el) => {
+      H.r.ss.style.height = H.l.ss.style.height = S + 'px'; gs.style.height = (S + PV) + 'px';
+      H.r.sm.style.height = Math.max(0, hr) + 'px'; gr.style.height = Math.max(0, hr) + 'px';
+      H.l.sm.style.height = Math.max(0, hl) + 'px'; gl.style.height = Math.max(0, hl) + 'px';
+      H.r.se.style.height = Math.max(0, er) + 'px'; H.l.se.style.height = Math.max(0, el) + 'px';
+    };
+    const bot = h => { const ps = h.querySelectorAll('.ph'), p = ps[ps.length - 1]; if (!p) return 0; let y = 0, e = p; y = p.offsetTop + p.offsetHeight; return y; };
+    const top0 = S + PV;
+    // 1. each text in its narrow place: the Gemara in the middle column, each commentary in its side column
+    set(BIG, BIG, 0, 0);
+    const mainH = bot(G) - top0, side = { r: bot(R) - top0, l: bot(L) - top0 };
+    let shape;
+    if (mainH <= side.r && mainH <= side.l) {
+      // double-wrap: the commentaries beside the Gemara all the way down; then side by side until the shorter ends
+      set(mainH, mainH, BIG, BIG);
+      const after = top0 + mainH + PV, er = bot(R) - after, el = bot(L) - after, e = Math.max(0, Math.min(er, el));
+      set(mainH, mainH, e, e); shape = 'double-wrap';
+    } else {
+      const shortK = side.r <= side.l ? 'r' : 'l', longK = shortK === 'r' ? 'l' : 'r';
+      const sh = Math.max(0, side[shortK]);
+      const hs = { r: BIG, l: BIG }; hs[shortK] = sh; set(hs.r, hs.l, 0, 0);
+      const main2 = bot(G) - top0;
+      if (main2 <= side[longK]) { hs[longK] = main2; set(hs.r, hs.l, 0, 0); shape = 'stairs'; }
+      else { set(Math.max(0, side.r), Math.max(0, side.l), 0, 0); shape = 'double-extend'; }
+    }
+    daf.dataset.shape = shape;
+    daf.style.minHeight = ''; daf.style.height = (Math.max(bot(R), bot(L), bot(G)) + 12) + 'px';
   }
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 80); });
   document.fonts && document.fonts.ready.then(() => layout());
@@ -347,7 +560,7 @@
     if (!AMUDIM.includes(a)) a = AMUDIM[0];
     amud = a; store.set(KEY, a); if (location.hash.slice(1) !== a) history.replaceState(null, '', '#' + a);
     $('amud').value = a; trAmud(a);
-    let [etb, ra, to, mg] = await Promise.all([gz(`data/etb/${P}/${a}.json.gz`), gz(`data/tos/rashi-${P}/${a}.json.gz`), gz(`data/tos/tos-${P}/${a}.json.gz`), gz(`data/daf/${P}/${a}.json.gz`)]);
+    let [etb, ra, to, mg, X] = await Promise.all([gz(`data/etb/${P}/${a}.json.gz`), gz(`data/tos/rashi-${P}/${a}.json.gz`), gz(`data/tos/tos-${P}/${a}.json.gz`), gz(`data/daf/${P}/${a}.json.gz`), gz(`data/x/${P}/${a}.json.gz`)]);
     // Bava Basra from 29a and Pesachim's tenth perek have the Rashbam in Rashi's place
     let rb = false; if (P === 'bava-batra' || P === 'pesachim') { const x = await gz(`data/tos/rashbam-${P}/${a}.json.gz`); if (x && x.d && x.d.length) { ra = x; rb = true; } }
     ROUTE.r = '#/rashi/' + (rb ? 'rashbam-' : 'rashi-') + P;
@@ -390,9 +603,12 @@
     $('nlist').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('nlist').querySelectorAll('.nn').forEach(n => n.onclick = e => { if (e.target.closest('a')) return; const v = U.g.find(w => w.blk === +n.dataset.b); if (v) { $('pop').dataset.min = ''; select('g', v.i); } });
     margins(mg, a, etb);
+    try { meforshim(X); } catch (e) { console.warn('meforshim', e); }
+    U.g.forEach(u => { const S = etb && etb.d[u.blk]; if (u.last && S && S.fn && etb.notes && etb.notes[S.fn]) u.el.appendChild(mk('sup', 'fnm', S.fn)); });
+    ['g', 'r', 't'].forEach(c => U[c].forEach(u => { u.el0 = u.el; u.els = null; }));
+    vilnaFetch(a).then(pg => { if (amud === a && pg) layout(); });
     layout();
     // links Gemara phrase → dibbur (and back)
-    U.g.forEach(u => { const S = etb && etb.d[u.blk]; if (u.last && S && S.fn && etb.notes && etb.notes[S.fn]) u.el.appendChild(mk('sup', 'fnm', S.fn)); });
     U.g.forEach(u => u.refs.forEach(([k, am, idx]) => { if (am !== a) return; const c = k === 0 ? 'r' : 't'; (rev[c + idx] ||= []).push(u.i); }));
     last = { g: 0, r: 0, t: 0 };
     if (keep == null) $('pop').dataset.min = '1'; // no pop-up until the reader clicks, taps or uses the keys
@@ -415,8 +631,8 @@
     for (const { c, b } of items) { const dh = U[c].find(v => v.blk === b && v.dh); const bt = mk('button', 'bc', (c === 'r' ? 'רש״י' : 'תוספות') + ' ד״ה ' + noNik(dh ? dh.he : '') + ' ←'); bt.onclick = () => select(c, dh.i); cc.appendChild(bt); }
     if (u.col !== 'g') { const g = rev[u.col + (u.blk + 1)] || []; if (g.length) { const bt = mk('button', 'bc', '↩ גמ׳: ' + noNik(U.g[g[0]].he)); bt.onclick = () => select('g', g[0]); cc.appendChild(bt); } }
   }
-  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1, sm: 1, ks: 1, nk: 0, bk: 1, dy: 1, cp: 0 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
-  const LBL = { bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz', nk: 'Rashi/Tosafos with nikkud', bk: 'Sages & concepts', dy: 'Kollel Iyun Hadaf background', cp: 'Compact: English only' };
+  const SHOW = Object.assign({ bg: 1, sv: 1, el: 1, com: 1, fn: 1, mf: 1, sm: 1, ks: 1, nk: 0, bk: 1, dy: 1, cp: 0 }, (() => { try { return JSON.parse(localStorage.getItem('akiva:daf:popshow') || '{}'); } catch { return {}; } })());
+  const LBL = { mf: 'Meforshim on Rashi & Tosafos', bg: 'Concept Background', sv: "Shakla v'Tarya", el: 'Elucidation & Meforshim Flow', com: 'Rashi & Tosafos', fn: 'Footnotes', sm: 'Rashi/Tosafos summary', ks: 'Kasha / Teirutz', nk: 'Rashi/Tosafos with nikkud', bk: 'Sages & concepts', dy: 'Kollel Iyun Hadaf background', cp: 'Compact: English only' };
   const pn = t => SHOW.nk ? t : noNik(t);
   function popSet() {
     const p = $('pset'); p.innerHTML = Object.keys(LBL).map(k => '<label><input type="checkbox" data-k="' + k + '"' + (SHOW[k] ? ' checked' : '') + '> ' + LBL[k] + '</label>').join('');
@@ -486,12 +702,13 @@
     let before = S && u.first ? (cut < 0 ? bl : bl.slice(0, cut)).map(box).join('') : '', after = S && u.last && cut >= 0 ? bl.slice(cut + 1).map(box).join('') : '';
     if (u.col !== 'g') {
       const cbox = (t, x, cls) => '<div class="bx ' + cls + '">' + (t ? '<div class="bt">' + t + '</div>' : '') + x + '</div>';
-      before = (SHOW.sm && u.sum && u.dh ? u.sum.map(([t, x]) => cbox(t, x, 'bg')).join('') : '') + (SHOW.ks && u.sec && u.sec[1] ? cbox(u.sec[0], u.sec[1], 'sv') : '');
+      before = (SHOW.sm && u.sum && u.dh ? u.sum.map(([t, x]) => cbox(t, x, 'bg')).join('') : '') + (SHOW.ks && u.sec && u.sec[1] && u.first ? cbox(u.sec[0], u.sec[1], 'sv') : '');
     }
     const noteG = S && u.last && U.g._etb.notes && U.g._etb.notes[S.fn] ? '<div class="nt">' + U.g._etb.notes[S.fn] + '</div>' : '';
     const nn = (u.fns || []).map(f => notes[u.col][f]).filter(Boolean).map(n => '<div class="nt">' + n + '</div>').join('');
     const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [];
     const com = !SHOW.com ? '' : items.map(({ c, b }) => '<div class="bk" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + ' ←</span>' + blkPhrases(c, b).map(v => v.dh ? '<b>' + pn(v.he) + '</b> –' : cites(pn(v.he))).join(' ') + '</div>').join('');
+    const mfs = SHOW.mf && u.mf && u.mf.length ? '<div class="nh">MEFORSHIM · מְפָרְשִׁים</div>' + u.mf.map(x => '<div class="nt mf"><b>' + x.n + ':</b> <span class="he">' + x.h + '</span></div>').join('') : '';
     const fns = SHOW.fn && (noteG || nn) ? '<div class="nh">NOTES' + (S && u.last && S.fn ? ' · ' + S.fn : '') + '</div>' + noteG + nn : '';
     if (SHOW.cp) { $('popb').innerHTML = '<div class="cpt">' + fmtEn(u.en) + '</div>'; } else
     $('popb').innerHTML = before
@@ -499,7 +716,7 @@
       + bgHtml(u)
       + after
       + (com ? '<div class="cm2">' + com + '</div>' : '')
-      + fns;
+      + fns + mfs;
     fillDy(u);
     $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('popb').querySelectorAll('.bk').forEach(x => x.onclick = () => select(x.dataset.c, U[x.dataset.c].find(v => v.blk === +x.dataset.b).i));
@@ -534,9 +751,8 @@
     i = Math.max(0, Math.min(U[c].length - 1, i));
     document.querySelectorAll('.ph.sel,.ph.lk').forEach(e => e.classList.remove('sel', 'lk'));
         cur = { col: c, i }; last[c] = i;
-    const u = U[c][i]; u.el.classList.add('sel');
-    for (const l of linked(u)) (l.i != null ? [U.g[l.i]] : blkPhrases(l.c, l.b)).forEach(v => v.el.classList.add('lk'));
-    if (c !== 'g') blkPhrases(c, u.blk).forEach(v => v !== u && v.el.classList.add('lk'));
+    const u = U[c][i]; (u.els || [u.el]).forEach(e => e.classList.add('sel'));
+    // only the tapped phrase is marked: the rest of its dibbur and the text it links to stay unshaded
     document.querySelectorAll('.mg .e.on').forEach(e => e.classList.remove('on'));
     if (c === 'g') document.querySelectorAll('.mg .e[data-p="' + i + '"]').forEach(e => e.classList.add('on'));
     show(u); trSync(u);

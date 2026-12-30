@@ -527,3 +527,7 @@ sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn-s::after{content:"";position
 .dy-reader .dy-credit{margin-top:28px;font-family:var(--sans);font-size:.85rem;color:var(--mute,#777);border-top:1px solid var(--line,#ddd);padding-top:12px}
 @media (max-width:700px){.dy-reader{padding:14px 16px 32px;font-size:1rem}}
 .dy-reader .dy-he{margin:0 .35em}.dy-reader td+td{padding-left:10px}
+
+/* the dibbur hamaschil of each Rashi / Tosafos on the interlinear pages: a black underline */
+.tos-dh .he{text-decoration:underline;text-decoration-color:#111;text-decoration-thickness:1.5px;text-underline-offset:5px}
+[data-theme="dark"] .tos-dh .he{text-decoration-color:currentColor}
