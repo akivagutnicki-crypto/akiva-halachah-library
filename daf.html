@@ -379,6 +379,12 @@ body.sbox #side .sda{gap:5px;padding:4px 12px 8px}body.sbox #side .pill,body.sbo
 body.sbox #side .sdb{flex:1 1 auto;min-height:0;padding:8px 14px 14px;font-size:calc(17px*var(--sfs,1))}
 body.sbox #side .sdb .fnx,body.sbox #side .sdb .nh{font-size:calc(14px*var(--sfs,1))}body.sbox #side .dyp{font-size:calc(16px*var(--sfs,1))}
 #side .m-he .tc-en,#side .m-en .tc-he{display:none}body.sbox #side .tc-he{font-size:calc(19px*var(--sfs,1))}body.sbox #side .tc-en{font-size:calc(16px*var(--sfs,1))}body.sbox #side .tc-card{padding:10px 12px 8px}
+.tzsw{display:inline-flex;align-items:stretch;border:1px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden;flex:0 0 auto}
+.tzsw a{display:flex;align-items:center;padding:3px 11px;font-size:13px;color:#fff;opacity:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.tzsw a.on{background:#fff;color:var(--green);font-weight:600;cursor:default}
+.tzsw a:not(.on):hover{background:rgba(255,255,255,.14)}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 </style>
 <link rel="stylesheet" href="kiddushin-audio.css?v=inline1">
 <link rel="stylesheet" href="shiurim3.css?v=6">
@@ -386,6 +392,7 @@ body.sbox #side .sdb .fnx,body.sbox #side .sdb .nh{font-size:calc(14px*var(--sfs
 <body>
 <header>
   <a id="back" href="./#/elucidated/kiddushin" title="Back to the library">← Library</a>
+  <span class="tzsw" id="tzsw" role="group" aria-label="Page view"><a class="on" aria-current="page"><bdi dir="rtl" lang="he">צורת הדף</bdi></a><a id="tzInter" href="./">Interlinear</a></span>
   <span class="t" id="ttl">Tzuras HaDaf · phrase by phrase</span>
   <select id="mas" aria-label="Masechta"><option value="kiddushin">Kiddushin</option><option value="temurah">Temurah</option></select>
   <select id="nmode" aria-label="Daf layout" title="Niddah layout" hidden><option value="print">Vagshal</option><option value="vilna">Vilna</option><option value="auto">Calculated</option></select>
@@ -441,7 +448,7 @@ body.sbox #side .sdb .fnx,body.sbox #side .sdb .nh{font-size:calc(14px*var(--sfs
 <script src="kiddushin-audio.js?v=inline1"></script>
 <script src="shiurim3.js?v=9"></script>
 <script src="torahcloud-panel.js?v=2"></script>
-<script src="daf.js?v=niddah73"></script>
+<script src="daf.js?v=niddah75"></script>
 <div id="scanbox" hidden><div class="sbin"><div class="sbhd"><b id="scantl">Printed page</b><a id="scanout" target="_blank" rel="noopener">Open the PDF ↗</a><button id="scanx" aria-label="Close">✕</button></div>
 <iframe id="scanfr" title="Scanned page"></iframe>
 <div class="sbcr">Scanned Shas provided courtesy of <a href="http://shas.org/dafviewer" target="_blank" rel="noopener">shas.org</a>, <a href="https://www.hebrewbooks.org/shas" target="_blank" rel="noopener">hebrewbooks.org</a> and Moznaim (הוצאת ח. וגשל); redistributed free for non-commercial, educational use under the <a href="https://web.archive.org/web/20101028043253/http://hebrewbooks.org/media/terms.html" target="_blank" rel="noopener">HebrewBooks License</a>.</div></div></div>

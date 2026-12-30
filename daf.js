@@ -384,6 +384,9 @@
     if (t.on) showTab(t);
   }
   document.addEventListener('click', e => { const d = e.target.closest && e.target.closest('[data-dy]'); if (!d) return; e.preventDefault(); e.stopPropagation(); openDy(d.dataset.dy, d.dataset.lbl); }, true);
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#tzInter'); if (!a) return; e.preventDefault(); location.href = interD(); }, true);
+  document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('#tzInter')) $('tzInter').href = interD(); }, { passive: true });
+  function interD() { const bk = new URLSearchParams(location.search).get('back'); return './' + (bk && /^#\/(tosafos|rashi|t)\/[\w-]+$/.test(bk) ? bk : '#/elucidated/' + P) + '/' + amud; }
   document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('#shiur3') || !window.Shiurim3) return; e.preventDefault(); const bk = TOC.find(b => b.p === P) || {}; Shiurim3.openDaf(P, bk.t || P_T, amud, (bk.t || P_T) + ' ' + amud); }, true);
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.dataset.ref || a.dataset.dy || a.classList.contains('pill') || a.classList.contains('elu') || a.closest('#sh3m')) return;
@@ -964,7 +967,7 @@
       if (heading) $('ti').textContent = heading[1]+' נדה';
       if (a==='2a' || a==='73a') $('dl').textContent = $('dl').textContent.replace(/\.$/, '');
     }
-    $('en').innerHTML = a.toUpperCase() + ' <a class="elu" href="./#/elucidated/' + P + '/' + a + '" target="_blank" title="Full Elucidated Talmud page">Elucidated ↗</a>';
+    $('en').innerHTML = a.toUpperCase() + '';
     const daf = $('daf'); daf.innerHTML = '';
     const has = x => !!(x && x.d && x.d.length);
     if (has(ra) !== has(to)) {

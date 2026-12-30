@@ -597,3 +597,13 @@ sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn-s::after{content:"";position
 .sh3.sh3-n1{grid-template-columns:minmax(0,1fr)!important;max-width:760px;margin:0 auto}
 .sh3.sh3-n2{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1000px;margin:0 auto}
 @media (max-width:640px){.sh3.sh3-n2{grid-template-columns:minmax(0,1fr)!important}}
+
+/* one switch between the interlinear page and the Tzuras HaDaf (tzswitch.js) */
+.tzsw{display:inline-flex;align-items:stretch;border:1px solid var(--green);border-radius:999px;overflow:hidden;height:34px;flex:0 0 auto;background:var(--surface)}
+.tzsw a{display:flex;align-items:center;gap:2px;padding:0 13px;font:500 13px var(--sans);color:var(--green);text-decoration:none;white-space:nowrap}
+.tzsw a.on{background:var(--green);color:var(--surface);cursor:default}
+.tzsw a:not(.on):hover{background:var(--gold-soft)}
+.tzsw bdi{font-family:var(--he);font-size:15px;font-weight:600}
+@media (max-width:520px){.tzsw .tzen{display:none}}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
