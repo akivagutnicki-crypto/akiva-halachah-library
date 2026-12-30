@@ -519,7 +519,9 @@
     // squeeze any line our letters make too long for its column
     box.querySelectorAll('.vline').forEach(d => { if (d.scrollWidth > d.clientWidth + 1) { const f = parseFloat(d.style.fontSize); d.style.fontSize = Math.max(f * .5, f * d.clientWidth / d.scrollWidth - .2).toFixed(1) + 'px'; } });
     daf.style.minHeight = ''; daf.style.height = Math.ceil(maxB + 10) + 'px';
-    { const a = page._attr || {}; const cr = mk('div', 'vlcred', 'Page layout as printed in the Vilna Shas, from <a href="' + (a.link || 'https://torahapp.org') + '" target="_blank" rel="noopener">TorahApp</a> (Daf Layout API)'); cr.style.top = Math.ceil(maxB + 6) + 'px'; box.appendChild(cr); daf.style.height = Math.ceil(maxB + 28) + 'px'; }
+    { const a = page._attr || {}; const esc2 = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      const notes = [].concat(page.superMargin || [], page.unplaced || []).map(n => '<div class="vlnote" dir="rtl">' + esc2(n.text || '') + '</div>').join('');   // text the Vilna prints outside the lines (e.g. Tosafos in Nedarim's margin): part of the page
+      const cr = mk('div', 'vlcred', notes + 'Made by <a href="' + esc2(a.link || 'https://torahapp.org') + '" target="_blank" rel="noopener">TorahApp</a>. Experimental: this layout may have mistakes; please email torahapp.org@gmail.com for corrections.'); cr.style.top = Math.ceil(maxB + 6) + 'px'; box.appendChild(cr); daf.style.height = Math.ceil(maxB + 28) + 'px'; }
     return true;
   }
 
