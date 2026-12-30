@@ -384,8 +384,9 @@
     if (t.on) showTab(t);
   }
   document.addEventListener('click', e => { const d = e.target.closest && e.target.closest('[data-dy]'); if (!d) return; e.preventDefault(); e.stopPropagation(); openDy(d.dataset.dy, d.dataset.lbl); }, true);
+  document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('#shiur3') || !window.Shiurim3) return; e.preventDefault(); const bk = TOC.find(b => b.p === P) || {}; Shiurim3.openDaf(P, bk.t || P_T, amud, (bk.t || P_T) + ' ' + amud); }, true);
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.dataset.ref || a.dataset.dy || a.classList.contains('pill') || a.classList.contains('elu')) return;
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.dataset.ref || a.dataset.dy || a.classList.contains('pill') || a.classList.contains('elu') || a.closest('#sh3m')) return;
     let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
     if (!/^https?:$/.test(u.protocol) || u.origin === location.origin) return;
     if (/(^|\.)dafyomi\.co\.il$/.test(u.hostname)) { e.preventDefault(); e.stopPropagation(); openDy(u.href, a.textContent.trim()); return; }

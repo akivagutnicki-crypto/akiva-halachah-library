@@ -530,6 +530,10 @@ async function etbShiurim() {
   results.innerHTML = '<p class="loading">Finding shiurim…</p>';
   $('#noteBody').replaceChildren(results);
   $('#noteModal').hidden = false;
+  // a siman in the Mishnah Berurah, Aruch HaShulchan, Shulchan Aruch HaRav or Shulchan Aruch: laid out like the page (shiurim3.js)
+  const hal = !!(c.ahs && window.Shiurim3 && ['mb', 'ah', 'harav', 'sa'].includes(c.tab));
+  $('#noteModal .modal-card').classList.toggle('shs-wide', hal);
+  if (hal) { await Shiurim3.render(results, c.ahs[0], c.ahs[1], { work: c.tab, mbOwn: c.tab === 'mb' }); results.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1); return; }
   let mbPanel = false;
   if (c.tab === 'mb' && c.ahs?.[0] === 'oc' && typeof mbAudio !== 'undefined') {
     const host = document.createElement('div');

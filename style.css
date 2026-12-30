@@ -580,3 +580,5 @@ sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn-s::after{content:"";position
 @media (max-height:500px) and (orientation:landscape){.sh3{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);grid-template-areas:"tos gem rashi";gap:10px}.sh3-col{padding:10px 11px 6px}.sh3-hd .he{font-size:19px}.sh3-tx>a{font-size:13px}}
 /* tablets and phones held sideways: the reading controls wrap inside the bar instead of pushing the page wider than the screen */
 @media (min-width:521px) and (max-width:1200px){.top-actions{flex-shrink:1;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}}
+
+.sh3-here .sh3-hd .en{color:var(--gold)}

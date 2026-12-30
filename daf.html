@@ -380,6 +380,7 @@ body.sbox #side .sdb{flex:1 1 auto;min-height:0;padding:8px 14px 14px;font-size:
 body.sbox #side .sdb .fnx,body.sbox #side .sdb .nh{font-size:calc(14px*var(--sfs,1))}body.sbox #side .dyp{font-size:calc(16px*var(--sfs,1))}
 #side .m-he .tc-en,#side .m-en .tc-he{display:none}body.sbox #side .tc-he{font-size:calc(19px*var(--sfs,1))}body.sbox #side .tc-en{font-size:calc(16px*var(--sfs,1))}body.sbox #side .tc-card{padding:10px 12px 8px}
 </style>
+<link rel="stylesheet" href="shiurim3.css?v=2">
 </head>
 <body>
 <header>
@@ -399,7 +400,7 @@ body.sbox #side .sdb .fnx,body.sbox #side .sdb .nh{font-size:calc(14px*var(--sfs
   <button id="bubb" aria-pressed="false" title="Pop-up under the phrase (B)">Pop-up</button>
   <button id="nik" aria-pressed="false" title="Gemara without nikkud (N)">Gemara: no nikkud</button>
   <button id="cnik" aria-pressed="false" title="Rashi and Tosafos with nikkud on the daf (K)">Rashi/Tos: nikkud</button>
-  <button id="scan" title="The printed Vilna page, scanned (from Shas.org / HebrewBooks.org)">Printed page</button>
+  <button id="shiur3" title="Shiurim on this amud: Gemara, Rashi and Tosafos">🎧 Shiurim</button><button id="scan" title="The printed Vilna page, scanned (from Shas.org / HebrewBooks.org)">Printed page</button>
   <button id="reflow" aria-pressed="false" title="Reflow the text to the screen width instead of the tzuras hadaf (W)">Reflow</button>
   <button id="font" aria-pressed="true" title="Rashi script for Rashi and Tosafos (F)">כתב רש״י</button>
   <select id="hefont" aria-label="Hebrew font" title="Hebrew font"></select>
@@ -436,8 +437,9 @@ body.sbox #side .sdb .fnx,body.sbox #side .sdb .nh{font-size:calc(14px*var(--sfs
   <kbd>B</kbd> pop-up on/off · <kbd>C</kbd> Rashi/Tosafos in the pop-up · ⚙ in the pop-up picks its parts · <kbd>N</kbd> Gemara nikkud · <kbd>D</kbd> daf · <kbd>S</kbd> split with the translation page · <kbd>I</kbd> translation page · <kbd>E</kbd> English inline · <kbd>K</kbd> Rashi/Tosafos nikkud on the daf · <kbd>F</kbd> Rashi script · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>Esc</kbd> close<br><br>
   <button id="hclose">Close</button>
 </div></div>
+<script src="shiurim3.js?v=3"></script>
 <script src="torahcloud-panel.js?v=2"></script>
-<script src="daf.js?v=niddah71"></script>
+<script src="daf.js?v=niddah72"></script>
 <div id="scanbox" hidden><div class="sbin"><div class="sbhd"><b id="scantl">Printed page</b><a id="scanout" target="_blank" rel="noopener">Open the PDF ↗</a><button id="scanx" aria-label="Close">✕</button></div>
 <iframe id="scanfr" title="Scanned page"></iframe>
 <div class="sbcr">Scanned Shas provided courtesy of <a href="http://shas.org/dafviewer" target="_blank" rel="noopener">shas.org</a>, <a href="https://www.hebrewbooks.org/shas" target="_blank" rel="noopener">hebrewbooks.org</a> and Moznaim (הוצאת ח. וגשל); redistributed free for non-commercial, educational use under the <a href="https://web.archive.org/web/20101028043253/http://hebrewbooks.org/media/terms.html" target="_blank" rel="noopener">HebrewBooks License</a>.</div></div></div>

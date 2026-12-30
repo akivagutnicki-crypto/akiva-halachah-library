@@ -475,8 +475,9 @@
     }
     if (t.on) showTab(t);
   }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.sh3btn'); if (!b || !window.Shiurim3) return; e.preventDefault(); e.stopPropagation(); Shiurim3.open(SEC, siman, W); }, true);
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.dataset.ref || a.dataset.dy || a.classList.contains('pill') || a.classList.contains('elu')) return;
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.dataset.ref || a.dataset.dy || a.classList.contains('pill') || a.classList.contains('elu') || a.closest('#sh3m')) return;
     let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
     if (!/^https?:$/.test(u.protocol) || u.origin === location.origin) return;
     if (/(^|\.)sefaria\.org$/.test(u.hostname)) { const ref = sefRef(u); if (ref) { e.preventDefault(); e.stopPropagation(); srcPop(ref, a.textContent.trim()); return; } }
@@ -850,7 +851,7 @@
     const hp = W === 'mb' || W === 'kh' ? pg : P.mb, h1 = strip(hp.blocks[0] || '').split('—');
     $('ti').textContent = hilOf(siman) + ' סִימָן ' + GEMT(siman);
     $('dl').textContent = 'בְּאֵר הַגּוֹלָה';
-    $('en').innerHTML = 'O.C. ' + siman + ':' + seif + ' <a class="elu" href="./#/read/' + SEC + '/' + W + '/' + siman + (W === 'mb' || W === 'kh' ? '/s' + seif : '') + '" target="_blank" title="The full interlinear page in the library">Library ↗</a>';
+    $('en').innerHTML = 'O.C. ' + siman + ':' + seif + ' <a class="elu" href="./#/read/' + SEC + '/' + W + '/' + siman + (W === 'mb' || W === 'kh' ? '/s' + seif : '') + '" target="_blank" title="The full interlinear page in the library">Library ↗</a> <a class="elu sh3btn" href="#" role="button" title="Shiurim on this siman">🎧 Shiurim</a>';
     if (W === 'mb') { build(S0); buildBT(S0, mbx); } else buildC(S0); margins(S0, bh);
     const mflow = mk('div', 'mflow'); mflow.id = 'mflow';
     const footEl = $('main').querySelector('.pgfoot');
