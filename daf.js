@@ -236,14 +236,39 @@
   function panel() {
     let p = $('side'); if (p) return p;
     p = mk('aside', ''); p.id = 'side'; p.setAttribute('aria-label', 'Source');
-    p.innerHTML = '<div class="sdh"><div class="sdk"></div><button class="sdx" title="Close (Esc)">✕</button></div><div class="sdt"></div><div class="sdtt"></div><div class="sda"></div><div class="sdb"></div>';
+    p.innerHTML = '<div class="sdh"><div class="sdk"></div><button class="sdz" title="Expand to the page">⤢</button><button class="sdx" title="Close (Esc)">✕</button></div><div class="sdt"></div><div class="sdtt"></div><div class="sda"></div><div class="sdb"></div>';
     document.body.appendChild(p);
     p.querySelector('.sdx').onclick = () => sideOff();
+    p.querySelector('.sdz').onclick = () => { p.classList.toggle('big'); p.querySelector('.sdz').textContent = p.classList.contains('big') ? '⤡' : '⤢'; placeSide(); };
     return p;
   }
-  function sideOff() { const p = $('side'); if (p) p.classList.remove('on'); document.body.classList.remove('sdon'); setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 260); }
+  /* phone / tablet: a source opens as a box like the translation pop-up — over the pop-up, as wide as it, its type at the page's scale; ⤢ fills the page */
+  function placeSide() {
+    const p = $('side'); if (!p) return;
+    const fp = document.body.classList.contains('fitpage'), box = fp || innerWidth < 1100;
+    document.body.classList.toggle('sbox', box);
+    const S = ['left', 'top', 'width', 'max-height', 'height', 'right', 'bottom'];
+    if (!box || !p.classList.contains('on')) { S.forEach(k => p.style.removeProperty(k)); return; }
+    const VV = window.visualViewport, vx = VV ? VV.offsetLeft : 0, vy = VV ? VV.offsetTop : 0, vw = VV ? VV.width : innerWidth, vh = VV ? VV.height : innerHeight;
+    const pz = fp ? (parseFloat(document.querySelector('.body').style.zoom) || 1) : 1, pf0 = +store.get('akiva:daf:pfs', 1);
+    p.style.setProperty('--sfs', (pf0 * (fp ? Math.max(.55, Math.min(1, pz * 1.25)) : .9)).toFixed(3));
+    const pop = $('pop'), pr = pop && !pop.hidden ? pop.getBoundingClientRect() : null;
+    let L, T, W, H;
+    if (p.classList.contains('big')) { L = vx + 8; T = vy + 8; W = vw - 16; H = vh - 16; }
+    else {
+      W = pr && pr.width > 150 ? Math.max(pr.width, Math.min(300, vw - 24)) : Math.min(560, vw - 24, Math.max(320, vw * .62));
+      L = pr && pr.width > 150 ? pr.left - (W - pr.width) / 2 : vx + (vw - W) / 2; L = Math.max(vx + 8, Math.min(L, vx + vw - 8 - W));
+      H = Math.min(vh * .62, Math.max(260, vh * .5));
+      T = pr ? pr.top : vy + vh * .2; T = Math.max(vy + 8, Math.min(T, vy + vh - 8 - H));
+    }
+    p.style.setProperty('left', L + 'px', 'important'); p.style.setProperty('top', T + 'px', 'important'); p.style.setProperty('width', W + 'px', 'important');
+    p.style.setProperty('max-height', H + 'px', 'important'); p.style.setProperty('height', p.classList.contains('big') ? H + 'px' : 'auto', 'important');
+    p.style.setProperty('right', 'auto', 'important'); p.style.setProperty('bottom', 'auto', 'important');
+  }
+  addEventListener('resize', () => placeSide());
+  function sideOff() { const p = $('side'); if (p) p.classList.remove('on'); document.body.classList.remove('sdon'); placeSide(); setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 260); }
   function showTab(t) {
-    const p = panel(); const was = p.classList.contains('on'); p.classList.add('on'); document.body.classList.add('sdon'); if (!was) setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 260);
+    const p = panel(); const was = p.classList.contains('on'); p.classList.add('on'); document.body.classList.add('sdon'); if (!was && !document.body.classList.contains('sbox') && !document.body.classList.contains('fitpage') && innerWidth >= 1100) setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 260);
     TABS.forEach(x => x.on = x === t);
     p.querySelector('.sdk').textContent = t.kind;
     p.querySelector('.sdtt').innerHTML = '<span class="he">' + t.title + '</span>';
@@ -252,7 +277,7 @@
     const mode = store.get('akiva:daf:sdmode', 'both');
     p.querySelector('.sda').innerHTML = t.original ? '' : t.acts + ['both|Hebrew + English', 'he|Hebrew', 'en|English'].map(x => { const [k, l] = x.split('|'); return '<button class="md' + (mode === k ? ' on' : '') + '" data-m="' + k + '">' + l + '</button>'; }).join('');
     p.querySelectorAll('.sda .md').forEach(bt => bt.onclick = () => { store.set('akiva:daf:sdmode', bt.dataset.m); showTab(t); });
-    const body = p.querySelector('.sdb'); body.className = 'sdb m-' + mode; body.innerHTML = t.html; body.scrollTop = 0;
+    const body = p.querySelector('.sdb'); body.className = 'sdb m-' + mode; body.innerHTML = t.html; body.scrollTop = 0; placeSide();
     body.querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     body.querySelectorAll('sup.n').forEach(n => n.onclick = () => { const d = body.querySelector('.fnx[data-n="' + n.dataset.n + '"]'); if (d) d.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
   }

@@ -423,7 +423,7 @@ async function openSource(ref, opts = {}) {
     const d = await getJSON(`data/tos/${ed}/${rt[3]}.json.gz`).catch(() => null);
     if (d && d.d) { const i = d.d.findIndex(x => x.r === ref || (x.r || '').startsWith(ref + ':')); go(`#/${rt[1] === 'Tosafot' ? 'tosafos' : 'rashi'}/${ed}/${rt[3]}${i >= 0 ? '/' + (i + 1) : ''}`); return; }
   }
-  const P = $('#panel'); P.hidden = false; P.className = 'panel mode-' + (S.panelLang || 'both');
+  const P = $('#panel'); P.hidden = false; P.className = 'panel ' + (P.classList.contains('big') ? 'big ' : '') + 'mode-' + (S.panelLang || 'both');
   $('#panelKicker').textContent = 'Source'; $('#panelTitle').textContent = ref;
   const url = 'https://www.sefaria.org/' + ref.replace(/ /g, '_').replace(/:/g, '.') + '?lang=bi&with=all';
   const app = opts.app || inApp(ref);
@@ -613,7 +613,7 @@ document.addEventListener('change', e => {
 });
 $('#webClose').onclick = () => { $('#webModal').hidden = true; $('#webFrame').src = 'about:blank'; };
 $('#webModal').addEventListener('click', e => { if (e.target.id === 'webModal') $('#webClose').click(); });
-$('#panelClose').onclick = closePanel; $('#noteClose').onclick = () => $('#noteModal').hidden = true;
+$('#panelClose').onclick = closePanel; $('#panelBig').onclick = () => { const P = $('#panel'); P.classList.toggle('big'); $('#panelBig').textContent = P.classList.contains('big') ? '⤡' : '⤢'; }; $('#noteClose').onclick = () => $('#noteModal').hidden = true;
 $('#noteModal').addEventListener('click', e => { if (e.target.id === 'noteModal') $('#noteModal').hidden = true; });
 const drawerMode = () => innerWidth <= 860 || (innerWidth <= 1100 && matchMedia('(orientation: portrait)').matches);
 $('#menuBtn').onclick = () => { if (!drawerMode()) { const off = $('#app').classList.toggle('nav-off'); store.set('navOff', off); $('#menuBtn').title = off ? 'Show the side menu' : 'Hide the side menu'; } else openSidebar(); };
