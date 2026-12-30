@@ -478,6 +478,7 @@ async function etbMasterShiurim(book, amud, host) {
    The Gemara: the amud shiurim (Oraysa, Amud HaYomi) and the daf shiurim. Rashi: Rabbi Pessin (the whole daf, both amudim).
    Tosafos: Rabbi Schwartzberg (each amud on its own) and Master Tosfos with Rabbi Kosman, dibbur by dibbur. ---- */
 const SH3_MAX = 6;
+const DAF_TOP = ['rosner', 'lebowitz|leibowitz', 'schwartzberg', 'stefansky|stefanski', 'bornstein'];
 function sh3Item(x) {
   const play = x.au ? `<button type="button" class="shp-listen sh3-play" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}" aria-label="Play ${esc(x.title)}" title="Play here">▶</button>`
     : `<a class="sh3-play sh3-out" href="${esc(x.link)}" target="_blank" rel="noopener" data-shp-done="1" aria-label="Open the shiur's page" title="Open the shiur's page">↗</a>`;
@@ -503,20 +504,25 @@ async function sh3Kosman(book, amud) {
   } catch (e) { return '<p class="sh3-empty">The Master Tosfos recordings could not be opened right now.</p>'; }
 }
 async function sh3Render(host, c, L, master) {
-  const isAmud = x => /amud\s*(ha)?yomi|amud shiur|oraysa|daf academy/i.test(x.series + ' ' + x.teacher + ' ' + x.title);
+  const A = c.a;
   const R = L.filter(x => x.kind === 'R'), T = L.filter(x => x.kind === 'T'), G = L.filter(x => x.kind !== 'R' && x.kind !== 'T');
   const pessin = R.filter(x => /pessin/i.test(x.teacher)), rOther = R.filter(x => !/pessin/i.test(x.teacher));
   pessin.sort((x, y) => (/rashi only/i.test(y.title) ? 1 : 0) - (/rashi only/i.test(x.title) ? 1 : 0));
   const want = c.a.endsWith('a') ? /amud\s*(a|aleph|alef)\b/i : /amud\s*(b|beis|bet|bais)\b/i;
   const sb = T.filter(x => /schwartzberg/i.test(x.teacher)).sort((x, y) => (want.test(y.title) ? 1 : 0) - (want.test(x.title) ? 1 : 0) || (x.whole ? 1 : 0) - (y.whole ? 1 : 0)), tOther = T.filter(x => !/schwartzberg/i.test(x.teacher));
-  const amudL = G.filter(isAmud), dafL = G.filter(x => !isAmud(x));
+  const dafRank = x => { const t = String(x.teacher || '').toLowerCase(); const i = DAF_TOP.findIndex(n => new RegExp(n).test(t)); return i < 0 ? 99 : i; };
+  const amudSeries = x => /amud\s*(ha)?yomi|amud shiur|oraysa|daf academy/i.test(x.series + ' ' + x.teacher + ' ' + x.title);
+  const dafSeries = x => /daf\s*yomi|daf biyun|daf hashavua/i.test(x.series) || dafRank(x) < 99;
+  const namesAmud = x => new RegExp('(^|[^\\d])0*' + parseInt(A) + '\\s*[ab](?![a-z])|amud\\s*(a|b|aleph|alef|beis|bet|bais)\\b', 'i').test(x.title);
+  const isAmud = x => !x.whole && (amudSeries(x) || (!dafSeries(x) && namesAmud(x)));
+  const amudL = G.filter(isAmud), dafL = G.filter(x => !isAmud(x)).sort((x, y) => dafRank(x) - dafRank(y));
   const side = c.a.endsWith('a') ? 'Amud Aleph' : 'Amud Beis';
-  const gem = sh3Sub('Amud Yomi · Oraysa', side) + sh3List(amudL, 'No amud shiur found for this amud.') + sh3Sub('Daf shiurim', 'the whole daf') + sh3List(dafL, 'No daf shiur found right now.');
+  const amudC = sh3Sub('Amud Yomi · Oraysa', side) + sh3List(amudL, 'No amud shiur found for this amud.'), dafC = sh3Sub('Daf Yomi', 'Daf ' + parseInt(c.a)) + sh3List(dafL, 'No daf shiur found right now.');
   const rashi = sh3Sub('Rabbi Pessin', 'both amudim') + sh3List(pessin, 'No shiur by Rabbi Pessin on this daf.') + (rOther.length ? sh3Sub('More on Rashi') + sh3List(rOther) : '');
   const tosHead = sh3Sub('Rabbi Schwartzberg', side) + sh3List(sb, 'No shiur by Rabbi Schwartzberg on this amud.');
   const kaSlot = master ? sh3Sub('Master Tosfos · Rabbi Kosman', 'each Tosfos') + '<div class="sh3-kaslot"><p class="sh3-empty">Opening…</p></div>' : '';
   const tos = tosHead + kaSlot + (tOther.length ? sh3Sub('More on Tosafos') + sh3List(tOther) : '');
-  host.innerHTML = `<div class="sh3">${sh3Col('tos', 'תוספות', 'Tosafos', tos)}${sh3Col('gem', 'גמרא', 'Gemara', gem)}${sh3Col('rashi', 'רש״י', 'Rashi', rashi)}</div><p class="sh3-foot">▶ plays here and keeps your place · ↗ opens the shiur’s page</p>`;
+  host.innerHTML = `<div class="sh3 sh3-4">${sh3Col('tos', 'תוספות', 'Tosafos', tos)}${sh3Col('daf', 'דף יומי', 'Daf Yomi', dafC)}${sh3Col('amud', 'עמוד יומי', 'Amud Yomi · Oraysa', amudC)}${sh3Col('rashi', 'רש״י', 'Rashi', rashi)}</div><p class="sh3-foot">▶ plays here and keeps your place · ↗ opens the shiur’s page</p>`;
   host.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1);
   if (master) { const slot = host.querySelector('.sh3-kaslot'), html = await sh3Kosman(c.pk, c.a); if (slot && slot.isConnected) { slot.innerHTML = html; slot.querySelectorAll('a[href]').forEach(x => x.dataset.shpDone = 1); } }
 }

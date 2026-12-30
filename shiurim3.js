@@ -59,7 +59,7 @@
       try { AHSY = AHSY || await fetch('data/etb/ahs_yomi.json').then(r => r.json()); } catch (e) { AHSY = null; }
       if (AHSY) { const s = { oc: 'o', yd: 'y', eh: 'e', cm: 'c' }[sec], N = { o: 'OC', y: 'YD', e: 'EH', c: 'CM' }[s];
         out.ah.unshift(...AHSY.e.filter(e => e[1] === s && e[2].includes(n)).map(e => { const a = e[2][0], b = e[2][e[2].length - 1];
-          return { title: `Arukh HaShulchan Yomi, Day ${e[0]} (${N} ${a}${e[4] ? ':' + e[4] : ''}${b !== a ? '–' + b : ''})`, teacher: 'Arukh HaShulchan Yomi', series: 'AishDas', au: AHSY.base + e[3] + '.mp3', link: `#/read/${sec}/ah/${a}${e[4] ? '/s' + e[4] : ''}`, yomi: 1 }; })); }
+          return { title: `Arukh HaShulchan Yomi, Day ${e[0]} (${N} ${a}${e[4] ? ':' + e[4] : ''}${b !== a ? '–' + b : ''})`, teacher: 'Rabbi Yosef Gavriel Bechhofer', series: 'Arukh HaShulchan Yomi · AishDas', au: AHSY.base + e[3] + '.mp3', link: `#/read/${sec}/ah/${a}${e[4] ? '/s' + e[4] : ''}`, yomi: 1 }; })); }
       for (const k of ['sa', 'mb', 'ah', 'harav']) out[k].sort((x, y) => (y.yomi ? 1 : 0) - (x.yomi ? 1 : 0) || (y.au ? 1 : 0) - (x.au ? 1 : 0));
       return out;
     })().catch(e => { delete CACHE[key]; throw e; }));
@@ -88,6 +88,16 @@
     let G; try { G = await gather(sec, +n); } catch (e) { host.innerHTML = '<p class="sh3-empty">The shiurim could not be looked up right now.</p>'; return; }
     if (!host.isConnected) return;
     const oc = sec === 'oc';
+    // one work open: only that work's shiurim — its yomi series beside its other shiurim
+    const ONE = { mb: ['מִשְׁנָה בְּרוּרָה', 'Mishnah Berurah', 'Mishnah Berurah Yomi · Dirshu'], ah: ['עָרוּךְ הַשֻּׁלְחָן', 'Aruch HaShulchan', 'Arukh HaShulchan Yomi · Rabbi Bechhofer'], harav: ['שֻׁלְחָן עָרוּךְ הָרַב', 'Shulchan Aruch HaRav', ''], sa: ['שֻׁלְחָן עָרוּךְ', 'Shulchan Aruch', ''] };
+    if (ONE[work]) {
+      const [he, en, yl] = ONE[work], L = G[work] || [], Y = L.filter(x => x.yomi), O = L.filter(x => !x.yomi), own = work === 'mb' && opts.mbOwn ? '<div class="sh3-mbown"></div>' : '';
+      const cols = Y.length && O.length ? [['amud', he, en + ' · ' + (yl.split(' · ')[0] || 'Yomi'), own + sub(yl, SEC[sec].name + ' ' + n) + list(Y)], ['daf', he, en + ' · more shiurim', sub('More shiurim', SEC[sec].name + ' ' + n) + list(O)]]
+        : [['amud', he, en, own + (Y.length ? sub(yl, SEC[sec].name + ' ' + n) + list(Y) : sub('Shiurim', SEC[sec].name + ' ' + n) + list(O, 'No ' + en + ' shiur naming this siman was found right now.'))]];
+      host.innerHTML = `<div class="sh3 sh3-one sh3-n${cols.length}">${cols.map(c => col(...c)).join('')}</div>${G.busy ? '<p class="sh3-foot">TorahLM is busy, so some shiurim may be missing. Try again in a minute.</p>' : ''}<p class="sh3-foot">▶ plays here and keeps your place · the title opens the text where the shiur begins</p>`;
+      if (own && typeof mbAudio !== 'undefined') { const h = host.querySelector('.sh3-mbown'); try { await mbAudio.all(h, +n); } catch (e) {} }
+      return;
+    }
     const center = col('gem', 'שֻׁלְחָן עָרוּךְ', 'Shulchan Aruch', sub('On the siman', SEC[sec].name + ' ' + n) + list(G.sa, 'No shiur on the Shulchan Aruch of this siman was found right now.'), work === 'sa');
     const right = oc ? col('rashi', 'מִשְׁנָה בְּרוּרָה', 'Mishnah Berurah', '<div class="sh3-mbown"></div>' + sub('Mishnah Berurah Yomi · Dirshu') + list(G.mb.filter(x => x.yomi), 'No Mishnah Berurah Yomi shiur on this siman.') + (G.mb.some(x => !x.yomi) ? sub('More on the Mishnah Berurah') + list(G.mb.filter(x => !x.yomi)) : ''), work === 'mb')
       : col('rashi', 'שֻׁלְחָן עָרוּךְ הָרַב', 'Shulchan Aruch HaRav', list(G.harav, 'No shiur on the Shulchan Aruch HaRav of this siman was found right now.'), work === 'harav');
@@ -142,6 +152,7 @@
   }, true);
 
   /* ---------- a daf, on the Gemara Tzuras HaDaf: Tosafos | Gemara | Rashi, as in the reader ---------- */
+  const DAF_TOP = ['rosner', 'lebowitz|leibowitz', 'schwartzberg', 'stefansky|stefanski', 'bornstein'];
   const MASTER = { kiddushin: 1, makkot: 1, gittin: 1, ketubot: 1, yevamot: 1, 'bava-metzia': 1, 'bava-kamma': 1 };
   function covers(t, a) {
     const d = parseInt(a), am = a.slice(-1), p = d * 2 + (am === 'b' ? 1 : 0);
@@ -193,17 +204,23 @@
     host.innerHTML = '<p class="loading sh3-load">Finding shiurim…</p>';
     let L; try { L = await gatherDaf(pk, book, a); } catch (e) { host.innerHTML = '<p class="sh3-empty">The shiurim could not be looked up right now.</p>'; return; }
     if (!host.isConnected) return;
-    const isAmud = x => /amud\s*(ha)?yomi|amud shiur|oraysa|daf academy/i.test(x.series + ' ' + x.teacher + ' ' + x.title);
+    const A = a;
     const R = L.filter(x => x.kind === 'R'), T = L.filter(x => x.kind === 'T'), G = L.filter(x => x.kind !== 'R' && x.kind !== 'T');
     const pessin = R.filter(x => /pessin/i.test(x.teacher)).sort((x, y) => (/rashi only/i.test(y.title) ? 1 : 0) - (/rashi only/i.test(x.title) ? 1 : 0)), rO = R.filter(x => !/pessin/i.test(x.teacher));
     const want = a.endsWith('a') ? /amud\s*(a|aleph|alef)\b/i : /amud\s*(b|beis|bet|bais)\b/i;
     const sb = T.filter(x => /schwartzberg/i.test(x.teacher)).sort((x, y) => (want.test(y.title) ? 1 : 0) - (want.test(x.title) ? 1 : 0) || (x.whole ? 1 : 0) - (y.whole ? 1 : 0)), tO = T.filter(x => !/schwartzberg/i.test(x.teacher));
     const side = a.endsWith('a') ? 'Amud Aleph' : 'Amud Beis';
-    const gem = sub('Amud Yomi · Oraysa', side) + list(G.filter(isAmud), 'No amud shiur found for this amud.') + sub('Daf shiurim', 'the whole daf') + list(G.filter(x => !isAmud(x)), 'No daf shiur found right now.');
+    const dafRank = x => { const t = String(x.teacher || '').toLowerCase(); const i = DAF_TOP.findIndex(n => new RegExp(n).test(t)); return i < 0 ? 99 : i; };
+    const amudSeries = x => /amud\s*(ha)?yomi|amud shiur|oraysa|daf academy/i.test(x.series + ' ' + x.teacher + ' ' + x.title);
+    const dafSeries = x => /daf\s*yomi|daf biyun|daf hashavua/i.test(x.series) || dafRank(x) < 99;
+    const namesAmud = x => new RegExp('(^|[^\\d])0*' + parseInt(A) + '\\s*[ab](?![a-z])|amud\\s*(a|b|aleph|alef|beis|bet|bais)\\b', 'i').test(x.title);
+    const isAmud = x => !x.whole && (amudSeries(x) || (!dafSeries(x) && namesAmud(x)));
+    const amudL = G.filter(isAmud), dafL = G.filter(x => !isAmud(x)).sort((x, y) => dafRank(x) - dafRank(y));
+    const amudC = sub('Amud Yomi · Oraysa', side) + list(amudL, 'No amud shiur found for this amud.'), dafC = sub('Daf Yomi', 'Daf ' + parseInt(a)) + list(dafL, 'No daf shiur found right now.');
     const rashi = sub('Rabbi Pessin', 'both amudim') + list(pessin, 'No shiur by Rabbi Pessin on this daf.') + (rO.length ? sub('More on Rashi') + list(rO) : '');
     const ka = MASTER[pk] ? sub('Master Tosfos · Rabbi Kosman', 'each Tosfos') + '<div class="sh3-kaslot"><p class="sh3-empty">Opening…</p></div>' : '';
     const tos = sub('Rabbi Schwartzberg', side) + list(sb, 'No shiur by Rabbi Schwartzberg on this amud.') + ka + (tO.length ? sub('More on Tosafos') + list(tO) : '');
-    host.innerHTML = `<div class="sh3">${col('tos', 'תוספות', 'Tosafos', tos)}${col('gem', 'גמרא', 'Gemara', gem)}${col('rashi', 'רש״י', 'Rashi', rashi)}</div><p class="sh3-foot">▶ plays here and keeps your place · ↗ opens the shiur’s page</p>`;
+    host.innerHTML = `<div class="sh3 sh3-4">${col('tos', 'תוספות', 'Tosafos', tos)}${col('daf', 'דף יומי', 'Daf Yomi', dafC)}${col('amud', 'עמוד יומי', 'Amud Yomi · Oraysa', amudC)}${col('rashi', 'רש״י', 'Rashi', rashi)}</div><p class="sh3-foot">▶ plays here and keeps your place · ↗ opens the shiur’s page</p>`;
     if (MASTER[pk]) { const s = host.querySelector('.sh3-kaslot'), h = await kosman(pk, a); if (s && s.isConnected) s.innerHTML = h; }
   }
   function openDaf(pk, book, a, label) {

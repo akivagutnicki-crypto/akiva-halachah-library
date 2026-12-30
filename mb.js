@@ -851,7 +851,7 @@
     const hp = W === 'mb' || W === 'kh' ? pg : P.mb, h1 = strip(hp.blocks[0] || '').split('—');
     $('ti').textContent = hilOf(siman) + ' סִימָן ' + GEMT(siman);
     $('dl').textContent = 'בְּאֵר הַגּוֹלָה';
-    $('en').innerHTML = 'O.C. ' + siman + ':' + seif + ' <a class="elu" href="./#/read/' + SEC + '/' + W + '/' + siman + (W === 'mb' || W === 'kh' ? '/s' + seif : '') + '" target="_blank" title="The full interlinear page in the library">Library ↗</a> <a class="elu sh3btn" href="#" role="button" title="Shiurim on this siman">🎧 Shiurim</a>';
+    $('en').innerHTML = 'O.C. ' + siman + ':' + seif + ' <a class="elu" href="./#/read/' + SEC + '/' + W + '/' + siman + (W === 'mb' || W === 'kh' ? '/s' + seif : '') + '" target="_blank" title="The full interlinear page in the library">Library ↗</a> ' + (W === 'kh' ? '' : '<a class="elu sh3btn" href="#" role="button" title="Shiurim on this siman">🎧 Shiurim</a>');
     if (W === 'mb') { build(S0); buildBT(S0, mbx); } else buildC(S0); margins(S0, bh);
     const mflow = mk('div', 'mflow'); mflow.id = 'mflow';
     const footEl = $('main').querySelector('.pgfoot');

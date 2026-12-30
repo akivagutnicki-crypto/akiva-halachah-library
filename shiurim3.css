@@ -52,3 +52,18 @@
 @media (max-width:640px){.sh3{grid-template-columns:minmax(0,1fr);grid-template-areas:"gem" "rashi" "tos";gap:12px}.sh3-col{padding:12px 13px 8px}.sh3-hd .he{font-size:21px}}
 @media (max-height:500px) and (orientation:landscape){.sh3{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);grid-template-areas:"tos gem rashi";gap:10px}.sh3-col{padding:10px 11px 6px}.sh3-hd .he{font-size:19px}.sh3-tx>a{font-size:13px}}
 .sh3-kal{color:var(--link);text-decoration:none;font-weight:600}
+
+/* four columns on a daf: Tosafos | Daf Yomi | Amud Yomi · Oraysa | Rashi */
+.sh3.sh3-4{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"tos daf amud rashi"}
+.sh3-daf{grid-area:daf}.sh3-amud{grid-area:amud}
+.sh3-daf,.sh3-amud{background:var(--surface);border-color:var(--gold)}
+@media (max-width:1100px){.sh3.sh3-4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"daf amud" "tos rashi"}}
+@media (max-width:640px){.sh3.sh3-4{grid-template-columns:minmax(0,1fr);grid-template-areas:"amud" "daf" "rashi" "tos"}}
+@media (max-height:500px) and (orientation:landscape){.sh3.sh3-4{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"tos daf amud rashi";gap:8px}.sh3-4 .sh3-col{padding:9px 9px 5px}.sh3-4 .sh3-play{flex-basis:26px;width:26px;height:26px}.sh3-4 .sh3-it{gap:7px}.sh3-4 .sh3-sub span{display:none}}
+
+/* one work's shiurim (Mishnah Berurah, Aruch HaShulchan, SA HaRav or Shulchan Aruch open) */
+.sh3.sh3-one{grid-template-areas:none!important}
+.sh3-one .sh3-col{grid-area:auto!important}
+.sh3.sh3-n1{grid-template-columns:minmax(0,1fr)!important;max-width:760px;margin:0 auto}
+.sh3.sh3-n2{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1000px;margin:0 auto}
+@media (max-width:640px){.sh3.sh3-n2{grid-template-columns:minmax(0,1fr)!important}}

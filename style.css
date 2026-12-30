@@ -197,7 +197,7 @@ sup.n{font-family:var(--sans);font-size:.55em;background:var(--chip);color:var(-
 .prose{max-width:760px;font-size:16.5px;line-height:1.7;color:var(--ink2)}
 /* ---------- mobile ---------- */
 @media (max-width: 1100px){
-  .reader{grid-template-columns:1fr}
+  .reader{grid-template-columns:minmax(0,1fr)}.reader>*{min-width:0}
   .side-col{position:static;max-height:none;border-top:1px solid var(--line);padding-top:20px}
   .hero{grid-template-columns:1fr}
 }
@@ -582,3 +582,18 @@ sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn-s::after{content:"";position
 @media (min-width:521px) and (max-width:1200px){.top-actions{flex-shrink:1;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}}
 
 .sh3-here .sh3-hd .en{color:var(--gold)}
+
+/* four columns on a daf: Tosafos | Daf Yomi | Amud Yomi · Oraysa | Rashi */
+.sh3.sh3-4{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"tos daf amud rashi"}
+.sh3-daf{grid-area:daf}.sh3-amud{grid-area:amud}
+.sh3-daf,.sh3-amud{background:var(--surface);border-color:var(--gold)}
+@media (max-width:1100px){.sh3.sh3-4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"daf amud" "tos rashi"}}
+@media (max-width:640px){.sh3.sh3-4{grid-template-columns:minmax(0,1fr);grid-template-areas:"amud" "daf" "rashi" "tos"}}
+@media (max-height:500px) and (orientation:landscape){.sh3.sh3-4{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"tos daf amud rashi";gap:8px}.sh3-4 .sh3-col{padding:9px 9px 5px}.sh3-4 .sh3-play{flex-basis:26px;width:26px;height:26px}.sh3-4 .sh3-it{gap:7px}.sh3-4 .sh3-sub span{display:none}}
+
+/* one work's shiurim (Mishnah Berurah, Aruch HaShulchan, SA HaRav or Shulchan Aruch open) */
+.sh3.sh3-one{grid-template-areas:none!important}
+.sh3-one .sh3-col{grid-area:auto!important}
+.sh3.sh3-n1{grid-template-columns:minmax(0,1fr)!important;max-width:760px;margin:0 auto}
+.sh3.sh3-n2{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1000px;margin:0 auto}
+@media (max-width:640px){.sh3.sh3-n2{grid-template-columns:minmax(0,1fr)!important}}
