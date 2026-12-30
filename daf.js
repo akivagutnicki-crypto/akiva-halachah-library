@@ -640,7 +640,7 @@
         const prev = U[c][i-1]?.els, next = U[c][i+1]?.els;
         const anchor = prev?.[prev.length-1] || next?.[0];
         if (!anchor) return;
-        const note = mk('sup','ph piece fnm','⁎');
+        const note = mk('sup','ph piece fnm enonly','⁎');   // invisible: the English-only phrase stays reachable by keyboard, with no mark on the Hebrew
         note.dataset.c=c; note.dataset.i=i; note.title=u.en || '';
         if (prev) anchor.after(note); else anchor.before(note);
         u.el=note; u.els=[note]; return;
