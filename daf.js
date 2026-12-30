@@ -443,14 +443,18 @@
      comes live from TorahApp's Daf Layout API (torahlm.org/daf/api; fetched when shown, never stored, credited with a link on the page).
      Our own phrases are poured into those lines, so every phrase stays a unit to tap, with its pop-up, English and notes. */
   const VLC = {};
+  // masechtos TorahLM doesn't have: line positions read from the Vagshal (Vilna) print, with the app's own words on each line
+  const LOCAL_LAYOUT = { niddah: 1 };
   function vilnaFetch(a) {
     const k = P + '/' + a; if (k in VLC) return Promise.resolve(VLC[k]);
+    if (LOCAL_LAYOUT[P]) return gz('data/layout/' + P + '/' + a + '.json.gz').then(d => (VLC[k] = d && d.blocks ? Object.assign({ _attr: { local: 1 } }, d) : null)).catch(() => (VLC[k] = null));
     return fetch('https://torahlm.org/json/daf/' + P.replace(/-/g, '_') + '/' + a).then(r => r.ok ? r.json() : null).then(j => (VLC[k] = j && j.data && j.data.blocks ? Object.assign({ _attr: j.attribution }, j.data) : null)).catch(() => (VLC[k] = null));
   }
   const vilnaOk = () => !document.body.classList.contains('inter') && !document.body.classList.contains('reflow') && !document.body.classList.contains('ipage') && !(VIEW === 'split' && DSIDE !== 'daf');
   function vilnaOff(daf) {
+    daf.classList.remove('vl');   // also when the page was rebuilt for another amud
     const v = daf.querySelector('.vilna'); if (!v) return;
-    v.remove(); daf.classList.remove('vl');
+    v.remove();
     ['g', 'r', 't'].forEach(c => U[c].forEach(u => { if (u.el0) { u.el = u.el0; u.els = null; } }));
   }
   const vnorm = w => noNik(w).replace(/[^\u05D0-\u05EA"'״׳]/g, '').replace(/[״]/g, '"').replace(/[׳]/g, "'");
@@ -480,7 +484,7 @@
       let p = 0;
       const eq = (a, bw) => { const x = vcore(a); if (!x || !bw) return false; return x === bw || (x.length > 3 && bw.length > 3 && (x.startsWith(bw) || bw.startsWith(x))) || x.replace(/^ו/, '') === bw.replace(/^ו/, ''); };
       L.forEach((l, li) => {
-        l.from = p; if (l.ln.status === 'catchword') { l.to = p; return; }
+        l.from = p; if (l.ln.status === 'catchword' || l.ln.status === 'other_text') { l.to = p; return; }
         let q = p, hit = false;
         for (const w of l.words) {
           if (/"/.test(w) && vcore(w).length >= 2 && vcore(w).length <= 5) {   // an abbreviation in the print: its letters open our next words
@@ -494,13 +498,14 @@
         if (!hit) q = Math.min(T.length, p + l.words.length);
         l.to = Math.max(p, q); p = l.to;
       });
-      const realLines = L.filter(l => l.ln.status !== 'catchword');
-      if (realLines.length && p < T.length) realLines[realLines.length - 1].to = T.length;   // anything left joins the last line
+      const realLines = L.filter(l => l.ln.status !== 'catchword' && l.ln.status !== 'other_text');
+      if (realLines.length && p < T.length && !(page.carry && page.carry[c])) realLines[realLines.length - 1].to = T.length;   // anything left joins the last line
       // draw each line, its words grouped back into their phrases
       L.forEach(l => {
         const d = mk('div', 'vline ' + c); d.style.cssText = 'top:' + l.y.toFixed(1) + 'px;right:' + (W - l.x1).toFixed(1) + 'px;width:' + (l.x1 - l.x0).toFixed(1) + 'px;height:' + l.pitch.toFixed(1) + 'px;line-height:' + l.pitch.toFixed(1) + 'px;font-size:' + (l.pitch * (c === 'g' ? .74 : .72)).toFixed(1) + 'px';
         const al = l.ln.textAlignment; if (al === 'center') d.classList.add('vc'); else if (al === 'left' || l.ln.status === 'catchword') d.classList.add('vleft'); else if (al === 'right') d.classList.add('vright');
         if (l.ln.status === 'catchword') { d.textContent = l.ln.text; d.classList.add('vcw'); box.appendChild(d); maxB = Math.max(maxB, l.y + l.pitch); return; }
+        if (l.ln.status === 'other_text') { d.textContent = l.ln.text; d.classList.add('vprev'); d.title = 'Continued from the previous amud'; box.appendChild(d); maxB = Math.max(maxB, l.y + l.pitch); return; }
         let run = null;
         for (let k = l.from; k < l.to; k++) {
           const t = T[k];
@@ -521,7 +526,7 @@
     daf.style.minHeight = ''; daf.style.height = Math.ceil(maxB + 10) + 'px';
     { const a = page._attr || {}; const esc2 = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
       const notes = [].concat(page.superMargin || [], page.unplaced || []).map(n => '<div class="vlnote" dir="rtl">' + esc2(n.text || '') + '</div>').join('');   // text the Vilna prints outside the lines (e.g. Tosafos in Nedarim's margin): part of the page
-      const cr = mk('div', 'vlcred', notes + 'Made by <a href="' + esc2(a.link || 'https://torahapp.org') + '" target="_blank" rel="noopener">TorahApp</a>. Experimental: this layout may have mistakes; please email torahapp.org@gmail.com for corrections.'); cr.style.top = Math.ceil(maxB + 6) + 'px'; box.appendChild(cr); daf.style.height = Math.ceil(maxB + 28) + 'px'; }
+      const cr = mk('div', 'vlcred', notes + (a.local ? 'Line layout read from the Vilna print (Vagshal edition).' : 'Made by <a href="' + esc2(a.link || 'https://torahapp.org') + '" target="_blank" rel="noopener">TorahApp</a>. Experimental: this layout may have mistakes; please email torahapp.org@gmail.com for corrections.')); cr.style.top = Math.ceil(maxB + 6) + 'px'; box.appendChild(cr); daf.style.height = Math.ceil(maxB + 28) + 'px'; }
     return true;
   }
 
