@@ -155,7 +155,7 @@ body.ipage .fnm{align-self:center}
 #pop .pt button#psm,#pop .pt button#pbg{font-size:13px;font-family:var(--sans)}
 #side{position:fixed;top:0;right:0;bottom:0;width:min(600px,94vw);z-index:30;background:var(--surface);box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(102%);transition:transform .22s ease;display:flex;flex-direction:column;direction:ltr;border-left:1px solid var(--line)}
 #side.on{transform:none}
-@media (min-width:1100px){body.sdon main,body.sdon #dock{margin-right:min(600px,44vw);transition:margin .22s}body.sdon #side{width:min(600px,44vw)}}
+@media (min-width:1100px){body.sdon #side{width:min(600px,44vw)}}   /* the panel lies over the daf; the daf keeps its size */
 #side .sdh{display:flex;align-items:center;padding:14px 18px 0}
 #side .sdk{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-right:auto}
 #side .sdx{background:none;border:1px solid var(--line);border-radius:8px;font-size:15px;padding:3px 9px;cursor:pointer;color:var(--ink)}

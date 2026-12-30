@@ -764,10 +764,10 @@
         let run = null;
         for (let k = l.from; k < l.to; k++) {
           const t = T[k];
-          if (!run || run.u !== t.u) { run = { u: t.u, ws: [] }; const sp = mk('span', 'ph piece' + (t.u.dh ? ' dh' : '')); sp.dataset.c = t.u.col; sp.dataset.i = t.u.i; run.el = sp; sp.appendChild(mk('span', 'h', ''));
+          if (!run || run.u !== t.u) { run = { u: t.u, ws: [] }; const sp = mk('span', 'ph piece' + (t.u.dh ? ' dh' : '')); sp.dataset.c = t.u.col; sp.dataset.i = t.u.i; run.el = sp; run.h = mk('span', 'h', ''); sp.appendChild(run.h);
             (t.u.els ||= []).push(sp); if (t.u.els.length === 1) { t.u.el = sp; (t.u.el0.querySelectorAll(':scope > .mk, :scope > .h > .mk') || []).forEach(m => sp.insertBefore(m.cloneNode(true), sp.firstChild)); }
             d.appendChild(sp); d.appendChild(document.createTextNode(' ')); }
-          run.el.firstChild.textContent += (run.el.firstChild.textContent ? ' ' : '') + t.w;
+          run.h.textContent += (run.h.textContent ? ' ' : '') + t.w;   // the words go in the phrase's text, never inside a margin marker
         }
         box.appendChild(d); maxB = Math.max(maxB, l.y + l.pitch);
       });
@@ -905,7 +905,7 @@
     }
     U.g._X = X;
     try { meforshim(X); } catch (e) { console.warn('meforshim', e); }
-    U.g.forEach(u => { const S = etb && etb.d[u.blk]; if (u.last && S && S.fn && etb.notes && etb.notes[S.fn]) u.el.appendChild(mk('sup', 'fnm', S.fn)); });
+    // footnote numbers stay off the Hebrew of the daf; the note, with its number, is in the pop-up
     ['g', 'r', 't'].forEach(c => U[c].forEach(u => { u.el0 = u.el; u.els = null; }));
     if (!isNiddah) vilnaFetch(a).then(pg => { if (amud === a && pg) layout(); });
     layout();
@@ -1006,7 +1006,7 @@
       const cbox = (t, x, cls) => '<div class="bx ' + cls + '">' + (t ? '<div class="bt">' + t + '</div>' : '') + x + '</div>';
       before = (SHOW.sm && u.sum && u.dh ? u.sum.map(([t, x]) => cbox(t, x, 'bg')).join('') : '') + (SHOW.ks && u.sec && u.sec[1] && u.first ? cbox(u.sec[0], u.sec[1], 'sv') : '');
     }
-    const noteG = S && u.last && U.g._etb.notes && U.g._etb.notes[S.fn] ? '<div class="nt">' + U.g._etb.notes[S.fn] + '</div>' : '';
+    const noteG = S && u.last && U.g._etb.notes && U.g._etb.notes[S.fn] ? '<div class="nt"><b>' + S.fn + '.</b> ' + U.g._etb.notes[S.fn] + '</div>' : '';
     const nn = (u.fns || []).map(f => notes[u.col][f]).filter(Boolean).map(n => '<div class="nt">' + n + '</div>').join('');
     const items = u.col === 'g' ? linked(u).filter(l => l.c !== 'g') : [];
     const com = !SHOW.cm2 ? '' : items.map(({ c, b }) => '<div class="bk" data-c="' + c + '" data-b="' + b + '"><span class="bl">' + (c === 'r' ? 'רש״י' : 'תוספות') + ' ←</span>' + blkPhrases(c, b).map(v => v.dh ? '<b>' + pn(v.he) + '</b> –' : cites(pn(v.he))).join(' ') + '</div>').join('');
