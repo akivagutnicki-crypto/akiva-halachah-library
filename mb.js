@@ -446,9 +446,10 @@
   function refBox(c, b, i) {
     const list = i != null ? [U[c][i]] : blkU(c, b); if (!list.length) return '';
     const head = c === 'b' || c === 't' ? HE[c] + ' ' + (c === 'b' ? '(' + GEMT(b != null ? b : list[0].blk) + ')' : '[' + GEMT(b != null ? b : list[0].blk) + ']') : c === 'c' ? HE.c + ' · ' + (W === 'kh' ? 'אוֹת ' : '') + GEMT(b != null ? b : list[0].blk) : c === 'm' ? 'מִשְׁנָה בְּרוּרָה · ס״ק ' + GEMT(b) : c === 'h' ? 'בֵּאוּר הֲלָכָה' : c === 'z' ? 'שַׁעַר הַצִּיּוּן (' + b + ')' : 'שֻׁלְחָן עָרוּךְ';
-    const he = list.map(v => v.dh ? '<b>' + pn(strip(v.he)) + '</b>' : pn(strip(v.he))).join(' ');
-    const en = c === 'z' ? list.map(v => v.en).join(' ') : list[0].en + (list.length > 1 && c !== 's' ? ' — ' + (list[1] ? list[1].en : '') : '');
-    return '<div class="ref" data-c="' + c + '" data-i="' + list[0].i + '"><span class="bl">' + NAME[c] + ' ←</span><span class="he">' + head + ' — ' + (c === 'm' || c === 'h' || c === 'c' || c === 'b' || c === 't' ? cut(he, 45) : he) + '</span><div class="en">' + fmtEn(c === 'z' ? en : list[0].en) + '</div></div>';
+    const titleOnly = c === 'm' || c === 'h' || c === 'c' || c === 'b' || c === 't';   // from the Shulchan Aruch: only the heading of the note (its opening words)
+    const he = titleOnly ? '<b>' + pn(strip(list[0].he)) + '</b>' : list.map(v => v.dh ? '<b>' + pn(strip(v.he)) + '</b>' : pn(strip(v.he))).join(' ');
+    const en = c === 'z' ? list.map(v => v.en).join(' ') : list[0].en;
+    return '<div class="ref" data-c="' + c + '" data-i="' + list[0].i + '"><span class="bl">' + NAME[c] + ' ←</span><span class="he">' + head + ' — ' + he + '</span><div class="en">' + fmtEn(c === 'z' ? en : list[0].en) + '</div></div>';
   }
   function bubble(u) {
     const pop = $('pop');
@@ -456,7 +457,8 @@
     pop.classList.toggle('compact', !!SHOW.cp);
     const notes = SHOW.fn && u.ns.length ? '<div class="nh">NOTES</div>' + u.ns.map(n => NOTES[n] ? '<div class="nt"><b>' + nlab(n) + '.</b> ' + NOTES[n] + '</div>' : '').join('') : '';
     let refs = '';
-    for (const l of linked(u)) { if ((l.c === 'm' || l.c === 'h' || l.c === 'c') && !SHOW.com) continue; if ((l.c === 'b' || l.c === 't') && !SHOW.bt) continue; if (l.c === 'z' && !SHOW.zt) continue; if (l.c === 's' && u.col !== 'z') { refs += refBox('s', null, l.i); continue; } refs += l.i != null ? refBox(l.c, null, l.i) : refBox(l.c, l.b); }
+    const head = u.col === 's' || u.dh || (u.first && u.col !== 'm' && u.col !== 'h');   // the opening words of a note carry its link back; the phrases after them show only their translation
+    for (const l of linked(u)) { if (!head && (l.c === 's' || (u.col === 'z' && l.c === 'm') || ((u.col === 'b' || u.col === 't' || u.col === 'c') && l.c === 's'))) continue; if ((l.c === 'm' || l.c === 'h' || l.c === 'c') && !SHOW.com) continue; if ((l.c === 'b' || l.c === 't') && !SHOW.bt) continue; if (l.c === 'z' && !SHOW.zt) continue; if (l.c === 's' && u.col !== 'z') { refs += refBox('s', null, l.i); continue; } refs += l.i != null ? refBox(l.c, null, l.i) : refBox(l.c, l.b); }
     if (SHOW.cp) $('popb').innerHTML = '<div class="cpt">' + fmtEn(u.en) + '</div>';
     else $('popb').innerHTML = '<div class="bh"><div class="sct">' + u.ctx + '</div><span class="he">' + (u.col === 's' ? (snik() ? strip(u.he) : noNik(strip(u.he))) : pn(strip(u.he))) + '</span>' + (u.en ? ' — ' + fmtEn(u.en) : ' <span class="muted" style="font-size:.7em">· Hebrew only for now</span>') + '</div>' + (refs ? '<div class="cm2">' + refs + '</div>' : '') + notes;
     $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
@@ -488,8 +490,7 @@
     document.querySelectorAll('.ph.sel,.ph.lk').forEach(e => e.classList.remove('sel', 'lk'));
     cur = { col: c, i }; last[c] = i;
     const u = U[c][i]; u.el.classList.add('sel');
-    for (const l of linked(u)) (l.i != null ? (l.c === 's' ? [U.s[l.i]] : blkU(l.c, U[l.c][l.i].blk)) : blkU(l.c, l.b)).forEach(v => v.el.classList.add('lk'));
-    if (c !== 's') blkU(c, u.blk).forEach(v => v !== u && v.el.classList.add('lk'));
+    // only the tapped phrase is marked; the rest of its note and the text it links to stay unshaded
     show(u); trSync(u); noteSync(u);
     if (o.scroll !== false) {
       if (VIEW === 'split') { u.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => bubble(curU()), 450); }
