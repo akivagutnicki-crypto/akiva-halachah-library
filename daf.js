@@ -212,6 +212,8 @@
     let m;
     if ((m = r.match(/^#\/read\/(\w+)\/(\w+)\/(\d+)(?:\/([a-z])(\d+))?/))) return { k: 'app', sec: m[1], w: m[2], si: +m[3], an: m[4] ? m[4] + m[5] : '' };
     if ((m = r.match(/^Shulchan Arukh, (.+?) (\d+)(?::(\d+))?/)) && SECS[m[1]]) return { k: 'sa', sec: SECS[m[1]], si: +m[2], se: m[3] ? +m[3] : 0 };
+    if ((m = r.match(/^(Rashi|Tosafot|Rashbam) on (.+?) (\d+[ab])(?::(\d+))?(?::(\d+))?/)) && PACKS[m[2]] && PACKS[m[2]].t === 'daf') return { k: 'com', c: m[1] === 'Tosafot' ? 't' : 'r', who: m[1], t: m[2], p: PACKS[m[2]].p, a: m[3], seg: m[4] ? +m[4] : 0, ref: r };
+    if ((m = r.match(/^(.+?) on (.+?) (\d+[ab])(?::(\d+))?/)) && PACKS[m[2]] && PACKS[m[2]].t === 'daf') return { k: 'mef', who: m[1], t: m[2], p: PACKS[m[2]].p, a: m[3], seg: m[4] ? +m[4] : 0, ref: r };
     if ((m = r.match(/^(Jerusalem Talmud .+?) (\d+):(\d+)(?::(\d+)(?:-(\d+))?)?/)) && PACKS[m[1]]) return { k: 'txt', p: PACKS[m[1]].p, ch: m[2] + '-' + m[3], a: +(m[4] || 0), b: +(m[5] || m[4] || 0), t: m[1] };
     if ((m = r.match(/^(.+?) (\d+[ab])(?::(\d+)(?:-(\d+))?)?/)) && PACKS[m[1]] && PACKS[m[1]].t === 'daf') return { k: 'txt', p: PACKS[m[1]].p, ch: m[2], a: +(m[3] || 0), b: +(m[4] || m[3] || 0), t: m[1], daf: 1 };
     if ((m = r.match(/^(.+?) (\d+)(?::(\d+)(?:-(\d+))?)?$/)) && PACKS[m[1]] && PACKS[m[1]].t === 'chap') return { k: 'txt', p: PACKS[m[1]].p, ch: m[2], a: +(m[3] || 0), b: +(m[4] || m[3] || 0), t: m[1] };
@@ -254,16 +256,39 @@
     body.querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     body.querySelectorAll('sup.n').forEach(n => n.onclick = () => { const d = body.querySelector('.fnx[data-n="' + n.dataset.n + '"]'); if (d) d.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
   }
+  function comUnit(R) {
+    const X = U.g._X; let txt = '';
+    if (X && X.c) for (const L of Object.keys(X.c)) for (const [nm, rf, texts] of X.c[L]) if (!txt && (rf === R.ref || rf.startsWith(R.ref + ':'))) txt = texts[0] || '';
+    const dh = toks(txt).slice(0, 4); if (!dh.length) return null;
+    const d = U[R.c].filter(u => u.dh).find(u => qmatch(dh, toks(blkPhrases(R.c, u.blk).map(v => v.he).join(' ')), 0) >= Math.min(2, dh.length));
+    return d || null;
+  }
   async function srcPop(ref, anchor, label) {
     await ready;
     const R = resolve(ref);
     if (!R) { window.open(sUrl(ref), '_blank', 'noopener'); return; }
+    if (R.k === 'com' && R.p === P && R.a === amud) { const u = comUnit(R); if (u) { $('pop').dataset.min = ''; select(u.col, u.i); return; } }
     const had = TABS.find(x => x.ref === ref); if (had) return showTab(had);
     const sef = '<a class="pill" href="' + sUrl(ref) + '">Sefaria ↗</a>';
     const t = { ref, kind: '', title: label || ref, short: label || ref, acts: '', html: '<p class="muted">Loading…</p>' };
     TABS.push(t); if (TABS.length > 6) TABS.shift(); showTab(t);
     const inter = (he, en) => '<span class="he">' + he + '</span>' + (en ? '<span class="sep"> — </span><span class="en">' + fmtEn(en) + '</span>' : '');
-    if (R.k === 'app') {
+    if (R.k === 'com' || R.k === 'mef') {
+      const X2 = await gz('data/x/' + R.p + '/' + R.a + '.json.gz');
+      const bk = TOC.find(b => b.p === R.p) || {}, dafLbl = (bk.he || R.t) + ' ' + GEMT(parseInt(R.a)) + (R.a.endsWith('a') ? '.' : ':');
+      const items = []; if (X2 && X2.c) Object.keys(X2.c).map(Number).sort((x, y) => x - y).forEach(L => X2.c[L].forEach(([nm, rf, texts]) => { if (rf === R.ref || rf.startsWith(R.ref + ':') || (!R.seg && rf.startsWith(R.ref))) items.push([nm, rf, texts]); }));
+      const HEN = Object.assign({ Rashi: 'רש״י', Tosafos: 'תוספות', Tosafot: 'תוספות', Rashbam: 'רשב״ם', Ramban: 'רמב״ן', Rashba: 'רשב״א', Ritva: 'ריטב״א', Ran: 'ר״ן', Meiri: 'מאירי', 'Rabbeinu Chananel': 'רבינו חננאל', 'Shitah Mekubetzes': 'שיטה מקובצת', 'Tosafos Rid': 'תוספות רי״ד', 'Rabbeinu Gershom': 'רבינו גרשום', Steinsaltz: 'שטיינזלץ' }, MFN);
+      const who = items[0] ? items[0][0] : R.who;
+      t.kind = (HEN[who] ? HEN[who] + ' · ' : '') + who; t.title = label || ((HEN[who] || who) + ' — ' + dafLbl); t.short = t.title;
+      t.acts = (R.p === P ? '<a class="pill dark" href="#' + R.a + '">Open this amud ›</a>' : '<a class="pill dark" href="daf.html?m=' + R.p + '#' + R.a + '">Tzuras HaDaf of this amud ›</a>');
+      if (R.k === 'com') {   // Rashi / Tosafos on another amud: the dibbur from the edition, Hebrew and English phrase by phrase
+        const ed = await gz('data/tos/' + (R.c === 't' ? 'tos-' : R.who === 'Rashbam' ? 'rashbam-' : 'rashi-') + R.p + '/' + R.a + '.json.gz');
+        const dh = items[0] ? toks(items[0][2][0] || '').slice(0, 4) : [];
+        const d = ed && ed.d ? (ed.d.find(x => qmatch(dh, toks(x.h), 0) >= Math.min(2, dh.length)) || null) : null;
+        if (d) t.html = '<p class="ilin"><span class="he"><b>' + d.h + '</b></span><span class="sep"> — </span><span class="en">' + fmtEn(d.e) + '</span> ' + d.s.map(sc => (sc[2] || []).map(p => inter(p[0], p[1])).join(' ')).join(' ') + '</p>';
+      }
+      if (!t.html || /Loading/.test(t.html)) t.html = items.length ? items.map(([nm, rf, texts]) => '<div class="sct">' + (HEN[nm] || nm) + '</div>' + texts.map(x => '<p class="seg"><span class="he blk">' + x + '</span></p>').join('')).join('') : '<p>This commentary is not in the library for this amud yet.</p>';
+    } else if (R.k === 'app') {
       const WN = { sa: 'Shulchan Aruch digest', ah: 'Aruch HaShulchan', mb: 'Mishnah Berurah', harav: 'Shulchan Aruch HaRav', kh: 'Kaf HaChaim', heatid: 'Aruch HaShulchan HeAtid' };
       t.kind = (WN[R.w] || R.w) + ' · Akiva Publishing edition'; t.title = label || ref; t.short = t.title;
       t.acts = '<a class="pill dark" href="./' + ref + '">Open in the library ›</a>';
@@ -603,6 +628,7 @@
     $('nlist').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('nlist').querySelectorAll('.nn').forEach(n => n.onclick = e => { if (e.target.closest('a')) return; const v = U.g.find(w => w.blk === +n.dataset.b); if (v) { $('pop').dataset.min = ''; select('g', v.i); } });
     margins(mg, a, etb);
+    U.g._X = X;
     try { meforshim(X); } catch (e) { console.warn('meforshim', e); }
     U.g.forEach(u => { const S = etb && etb.d[u.blk]; if (u.last && S && S.fn && etb.notes && etb.notes[S.fn]) u.el.appendChild(mk('sup', 'fnm', S.fn)); });
     ['g', 'r', 't'].forEach(c => U[c].forEach(u => { u.el0 = u.el; u.els = null; }));
