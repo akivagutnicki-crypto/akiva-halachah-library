@@ -176,8 +176,8 @@
     if (!mg.em.length && hl.length) sec(outer, 'עין משפט<br>נר מצוה', hl.map((x, k) => '<div class="e"><span class="m">' + GEMT(k + 1) + '</span><b>' + x[0] + '</b><br>' + (x[3] || []).map(hlLink).filter(Boolean).join(' · ') + '</div>').join(''));
     else sec(outer, 'עין משפט<br>נר מצוה', mg.em.length ? mg.em.map((e, k) => ent(e, k, 'em', '<span class="m">' + GEMT(k + 1) + '</span>' + e.r.map(([kk, r]) => link(r, heRef(kk, r))).join(' · '))).join('') : '<div class="na">—</div>');
     sec(inner, 'מסורת הש״ס', mg.ms.length ? mg.ms.map((e, k) => ent(e, k, 'ms', '<span class="m">(' + GEMT(k + 1) + ')</span>' + e.r.map(([kk, r, he]) => link(r, he)).join(' · '))).join('') : '<div class="na">—</div>');
-    sec(inner, 'הגהות הב״ח', '<div class="na">not yet available digitally</div>');
-    sec(inner, 'גליון הש״ס', mg.gh.length ? mg.gh.map(t => '<div class="e">' + t + '</div>').join('') : '<div class="na">—</div>');
+    if (P !== 'tamid') sec(inner, 'הגהות הב״ח', '<div class="na">not yet available digitally</div>');
+    if (P !== 'tamid' || mg.gh.length) sec(inner, 'גליון הש״ס', mg.gh.length ? mg.gh.map(t => '<div class="e">' + t + '</div>').join('') : '<div class="na">—</div>');
     if (P === 'tamid') tamidMargins(a, inner, outer, sec);
     if (mg.rid.length) sec(inner, 'תוספות רי״ד', mg.rid.map((e, k) => ent(e, k, 'rid', '<div class="rid">' + e.t.join(' ') + '</div>')).join(''));
     for (const h of [inner, outer]) h.querySelectorAll('.e[data-p]').forEach(x => x.addEventListener('click', ev => { if (ev.target.closest('a')) return; $('pop').dataset.min = ''; select('g', +x.dataset.p); }));
@@ -187,6 +187,8 @@
   function tamidMargins(a, inner, outer, sec) {
     const rg = sec(inner, 'רבינו גרשום', '<div class="na">…</div>');
     sec(inner, 'פירוש הראב״ד', '<div class="na">not yet available digitally</div>');
+    sec(outer, 'הגהות הב״ח', '<div class="na">not yet available digitally</div>');
+    sec(outer, 'שיטה מקובצת', '<div class="na">not yet available digitally</div>');
     const ro = sec(outer, 'פירוש הרא״ש', '<div class="na">…</div>');
     const fill = (box, html) => { const b = box.querySelector('.na'); if (b) b.outerHTML = html; };
     (TMC['rg' + a] ||= fetch('https://www.sefaria.org/api/v3/texts/' + encodeURIComponent('Rabbeinu Gershom on Tamid ' + a) + '?version=hebrew&return_format=text_only').then(r => r.ok ? r.json() : null).catch(() => null))
@@ -815,9 +817,9 @@
   function vilnaFetch(a) {
     const k = P + '/' + a + '/' + (LMODE || ''); if (k in VLC) return Promise.resolve(VLC[k]);
     const tlm = () => fetch('https://torahlm.org/json/daf/' + P.replace(/-/g, '_') + '/' + a).then(r => r.ok ? r.json() : null).then(j => j && j.data && j.data.blocks ? Object.assign({ _attr: j.attribution }, j.data) : null).catch(() => null);
-    if (LMODE === 'tlm') return tlm().then(pg => pg || (VLB[P] ||= gz('data/vilna/' + P + '.json.gz')).then(b => b && b[a] && b[a].blocks ? Object.assign({ _attr: { local: 1 } }, b[a]) : null)).then(pg => (VLC[k] = pg));
+    if (LMODE === 'tlm') return tlm().then(pg => pg || (VLB[P] ||= gz('data/vilna/' + P + '.json.gz' + (P === 'tamid' ? '?v=t2' : ''))).then(b => b && b[a] && b[a].blocks ? Object.assign({ _attr: { local: 1 } }, b[a]) : null)).then(pg => (VLC[k] = pg));
     // the library's own Vilna layout for the masechta (data/vilna/<masechta>.json.gz) first; an amud it lacks comes live from TorahApp
-    if (!VLB[P]) VLB[P] = gz('data/vilna/' + P + '.json.gz');
+    if (!VLB[P]) VLB[P] = gz('data/vilna/' + P + '.json.gz' + (P === 'tamid' ? '?v=t2' : ''));
     return VLB[P].then(b => {
       const pg = b && b[a];
       if (pg && pg.blocks) return (VLC[k] = pg._attr ? pg : Object.assign({ _attr: { local: 1 } }, pg));
@@ -847,7 +849,8 @@
     const Hf = page.heightOfWidth * W;
     const box = mk('div', 'vilna'); daf.appendChild(box); daf.classList.add('vl'); daf.classList.remove('layered');
     let maxB = 0;
-    for (const { b, c } of blocks) {
+    const start = {}, lastOf = {}; blocks.forEach((x, k) => lastOf[x.c] = k);   // a text set in two blocks (TorahApp's Mefaresh on Tamid: one per side) goes on from where the first left off
+    for (const [bi, { b, c }] of blocks.entries()) {
       // our words, in order, each remembering its phrase
       const T = [];
       U[c].forEach(u => { const src = u.el0 || u.el, h = src.querySelector('.h'); const txt = (h ? h.textContent : src.textContent).replace(/\s+/g, ' ').trim();
@@ -859,7 +862,7 @@
           const words = []; ws.forEach((w, k) => (ex[k] ? ex[k] : [w]).forEach(x => words.push(vnorm(x))));
           L.push({ ln, sec, words, y: sec.top * Hf + i * pitch, pitch, x0: pl[0] * W, x1: pl[1] * W }); }); });
       // match the printed lines to our words: the last printed word of each line found among the next few of ours
-      let p = 0;
+      let p = start[c] || 0;
       const eq = (a, bw) => { const x = vcore(a); if (!x || !bw) return false; return x === bw || (x.length > 3 && bw.length > 3 && (x.startsWith(bw) || bw.startsWith(x))) || x.replace(/^ו/, '') === bw.replace(/^ו/, ''); };
       L.forEach((l, li) => {
         l.from = p; if (l.ln.status === 'catchword' || l.ln.status === 'other_text') { l.to = p; return; }
@@ -877,7 +880,8 @@
         l.to = Math.max(p, q); p = l.to;
       });
       const realLines = L.filter(l => l.ln.status !== 'catchword' && l.ln.status !== 'other_text');
-      if (realLines.length && p < T.length && !(page.carry && page.carry[c])) realLines[realLines.length - 1].to = T.length;   // anything left joins the last line
+      if (bi === lastOf[c] && realLines.length && p < T.length && !(page.carry && page.carry[c])) realLines[realLines.length - 1].to = T.length;   // anything left joins the last line
+      start[c] = p;
       // draw each line, its words grouped back into their phrases
       L.forEach(l => {
         const d = mk('div', 'vline ' + c); d.style.cssText = 'top:' + l.y.toFixed(1) + 'px;right:' + (W - l.x1).toFixed(1) + 'px;width:' + (l.x1 - l.x0).toFixed(1) + 'px;height:' + l.pitch.toFixed(1) + 'px;line-height:' + l.pitch.toFixed(1) + 'px;font-size:' + (l.pitch * (c === 'g' ? .74 : .72)).toFixed(1) + 'px';
