@@ -2,6 +2,8 @@
    Gemara from the Elucidated Talmud (data/etb/<m>), Rashi and Tosafos from the bilingual editions (data/tos/rashi-<m>, tos-<m>), margins from data/daf/<m>.
    Every phrase is its own unit: hover/click/keys select one phrase and show its English, context and notes. */
 (() => {
+  // a page brought back from the browser's back-forward memory with nothing drawn is drawn again
+  addEventListener('pageshow', e => { if (e.persisted && !document.querySelector('#daf .vline, #daf .ph, #daf p')) location.reload(); });
   const MAS = {"berakhot":{"n":"Berachos","he":"ברכות","t":"Berachos","a":["2a","64a"]},"shabbat":{"n":"Shabbos","he":"שבת","t":"Shabbos","a":["2a","157b"]},"eruvin":{"n":"Eruvin","he":"עירובין","t":"Eruvin","a":["2a","105a"]},"pesachim":{"n":"Pesachim","he":"פסחים","t":"Pesachim","a":["2a","121b"]},"rosh-hashanah":{"n":"Rosh Hashanah","he":"ראש השנה","t":"Rosh Hashanah","a":["2a","35a"]},"yoma":{"n":"Yoma","he":"יומא","t":"Yoma","a":["2a","88a"]},"sukkah":{"n":"Sukkah","he":"סוכה","t":"Sukkah","a":["2a","56b"]},"beitzah":{"n":"Beitzah","he":"ביצה","t":"Beitzah","a":["2a","40b"]},"taanit":{"n":"Taanis","he":"תענית","t":"Taanis","a":["2a","31a"]},"megillah":{"n":"Megillah","he":"מגילה","t":"Megillah","a":["2a","32a"]},"moed-katan":{"n":"Moed Katan","he":"מועד קטן","t":"Moed Katan","a":["2a","29a"]},"chagigah":{"n":"Chagigah","he":"חגיגה","t":"Chagigah","a":["2a","27a"]},"yevamot":{"n":"Yevamos","he":"יבמות","t":"Yevamos","a":["2a","122b"]},"ketubot":{"n":"Kesubos","he":"כתובות","t":"Kesubos","a":["2a","112b"]},"nedarim":{"n":"Nedarim","he":"נדרים","t":"Nedarim","a":["2a","91b"]},"nazir":{"n":"Nazir","he":"נזיר","t":"Nazir","a":["2a","66b"]},"sotah":{"n":"Sotah","he":"סוטה","t":"Sotah","a":["2a","49b"]},"gittin":{"n":"Gittin","he":"גיטין","t":"Gittin","a":["2a","90b"]},"kiddushin":{"n":"Kiddushin","he":"קִדּוּשִׁין","t":"Kiddushin","a":["2a","82b"]},"bava-kamma":{"n":"Bava Kamma","he":"בבא קמא","t":"Bava Kamma","a":["2a","119b"]},"bava-metzia":{"n":"Bava Metzia","he":"בבא מציעא","t":"Bava Metzia","a":["2a","119a"]},"bava-batra":{"n":"Bava Basra","he":"בבא בתרא","t":"Bava Basra","a":["2a","176b"]},"sanhedrin":{"n":"Sanhedrin","he":"סנהדרין","t":"Sanhedrin","a":["2a","113b"]},"makkot":{"n":"Makkos","he":"מכות","t":"Makkos","a":["2a","24b"]},"shevuot":{"n":"Shevuos","he":"שבועות","t":"Shevuos","a":["2a","49b"]},"avodah-zarah":{"n":"Avodah Zarah","he":"עבודה זרה","t":"Avodah Zarah","a":["2a","76b"]},"horayot":{"n":"Horayos","he":"הוריות","t":"Horayos","a":["2a","14a"]},"zevachim":{"n":"Zevachim","he":"זבחים","t":"Zevachim","a":["2a","120b"]},"menachot":{"n":"Menachos","he":"מנחות","t":"Menachos","a":["2a","110a"]},"chullin":{"n":"Chullin","he":"חולין","t":"Chullin","a":["2a","142a"]},"bekhorot":{"n":"Bechoros","he":"בכורות","t":"Bechoros","a":["2a","61a"]},"arakhin":{"n":"Arachin","he":"ערכין","t":"Arachin","a":["2a","34a"]},"temurah":{"n":"Temurah","he":"תְּמוּרָה","t":"Temurah","a":["2a","34a"]},"keritot":{"n":"Kerisos","he":"כריתות","t":"Kerisos","a":["2a","28b"]},"meilah":{"n":"Me'ilah","he":"מעילה","t":"Me'ilah","a":["2a","22a"]},"tamid":{"n":"Tamid","he":"תמיד","t":"Tamid","a":["25b","33b"]},"niddah":{"n":"Niddah","he":"נדה","t":"Niddah","a":["2a","73a"]}};   // every Bavli masechta in the Elucidated Talmud: first and last amud
   const qm = new URLSearchParams(location.search).get('m');
   const P = MAS[qm] ? qm : (MAS[(() => { try { return localStorage.getItem('akiva:daf:m'); } catch { return ''; } })()] ? localStorage.getItem('akiva:daf:m') : 'kiddushin');
@@ -19,9 +21,10 @@
 
   let amud = null, U = { g: [], r: [], t: [] }, colEl = {}, cur = { col: 'g', i: 0 }, last = { g: 0, r: 0, t: 0 }, rev = {}, notes = { r: {}, t: {} };
 
-  async function gz(url) {
+  async function gz(url, tries = 3) {
     try {
-      const r = await fetch(url);
+      let r;   // a dropped connection or a busy server is tried again, so a page never stays empty
+      for (let k = 0; ; k++) { try { r = await fetch(url); if (r.ok || r.status === 404 || k >= tries - 1) break; } catch (e) { if (k >= tries - 1) throw e; } await new Promise(z => setTimeout(z, 400 * (k + 1))); }
       if (!r.ok) return null;
       const buf = await r.arrayBuffer();
       const b = new Uint8Array(buf);

@@ -605,5 +605,3 @@ sup.n::after,sup.tn::after,sup.etb-fn::after,sup.yn-s::after{content:"";position
 .tzsw a:not(.on):hover{background:var(--gold-soft)}
 .tzsw bdi{font-family:var(--he);font-size:15px;font-weight:600}
 @media (max-width:520px){.tzsw .tzen{display:none}}
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}

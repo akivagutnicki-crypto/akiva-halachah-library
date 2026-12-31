@@ -3,6 +3,8 @@
    the Sha'ar HaTziyun across the bottom, the Be'er HaGolah and the sources in the margins.
    Text from the library's own pages (data/pages/mb-oc-<siman>), Be'er HaGolah from data/bh. Every phrase is its own unit. */
 (() => {
+  // a page brought back from the browser's back-forward memory with nothing drawn is drawn again
+  addEventListener('pageshow', e => { if (e.persisted && !document.querySelector('#main .vline, #main .mbempty, #main p')) location.reload(); });
   const SEC = 'oc', LAST = 697;
   /* which work sits under the Shulchan Aruch: Mishnah Berurah (default), Kaf HaChaim, Aruch HaShulchan, Shulchan Aruch HaRav */
   const WK = { mb: { n: 'Mishnah Berurah', he: 'מִשְׁנָה בְּרוּרָה', unit: 's.k.' }, kh: { n: 'Kaf HaChaim', he: 'כַּף הַחַיִּים', unit: 'os' }, ah: { n: 'Aruch HaShulchan', he: 'עָרוּךְ הַשֻּׁלְחָן', unit: 'se’if' }, harav: { n: 'Shulchan Aruch HaRav', he: 'שֻׁלְחָן עָרוּךְ הָרַב', unit: 'se’if' } };
@@ -18,9 +20,11 @@
   const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
   let siman = 0, seif = 0, PG = null, SEIFS = [], U = { s: [], m: [], h: [], z: [], c: [], b: [], t: [] }, cur = { col: 's', i: 0 }, last = { s: 0, m: 0, h: 0, z: 0, c: 0, b: 0, t: 0 }, NOTES = {};
 
-  async function gz(url) {
+  async function gz(url, tries = 3) {
     try {
-      const r = await fetch(url); if (!r.ok) return null;
+      let r;   // a dropped connection or a busy server is tried again, so a page never stays empty
+      for (let k = 0; ; k++) { try { r = await fetch(url); if (r.ok || r.status === 404 || k >= tries - 1) break; } catch (e) { if (k >= tries - 1) throw e; } await new Promise(z => setTimeout(z, 400 * (k + 1))); }
+      if (!r.ok) return null;
       const buf = await r.arrayBuffer(), b = new Uint8Array(buf);
       if (b[0] === 0x1f && b[1] === 0x8b) return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
       return JSON.parse(new TextDecoder().decode(buf));
