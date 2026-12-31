@@ -517,8 +517,8 @@
   let pageMap = null, NMODE = store.get('akiva:daf:niddah:mode', store.get('akiva:daf:niddah:print', '1') === '1' ? 'print' : 'auto'), printed = NMODE === 'print';
   const nMode = $('nmode');
   // every other masechta: Vilna (the library's layouts) / TorahApp (the print's own line breaks, live) / Calculated
-  const NOTOS = P === 'tamid', LKEY = NOTOS ? 'akiva:daf:layout:' + P : 'akiva:daf:layout';   // Tamid has only the Mefaresh (no Tosafos): the Calculated page sets it on both sides of the Gemara, as printed
-  let LMODE = isNiddah ? null : store.get(LKEY, NOTOS ? 'auto' : 'vilna');
+  const NOTOS = P === 'tamid', LKEY = NOTOS ? 'akiva:daf:layout:' + P : 'akiva:daf:layout';   // Tamid (only the Mefaresh, no Tosafos) keeps its own choice of layout
+  let LMODE = isNiddah ? null : store.get(LKEY, 'vilna');
   if (!isNiddah) {
     nMode.innerHTML = '<option value="vilna">Vilna</option><option value="tlm">Vilna print (TorahApp)</option><option value="auto">Calculated</option>';
     nMode.title = 'Tzuras HaDaf version'; nMode.hidden = false; nMode.value = LMODE;
@@ -836,8 +836,11 @@
   const vcore = w => w.replace(/["']/g, '');
   function vilna(daf, W, page) {
     if (!page) return false;
-    const colOf = b => { const src = (((b.sections[0] || {}).lines || [])[0] || {}).sourceRanges; const bk = src && src[0] && src[0][0] || '';
-      return b.role === 'gemara' ? 'g' : /^rashbam_on|^rashi_on/.test(bk) ? 'r' : /^tosafot_on/.test(bk) ? 't' : null; };
+    const bkOf = b => { const src = (((b.sections[0] || {}).lines || [])[0] || {}).sourceRanges; return src && src[0] && src[0][0] || ''; };
+    // Rashi, or the Rashbam; on a masechta without Rashi (Tamid) the Mefaresh stands in its place
+    const hasR = (page.blocks || []).some(b => /^rashbam_on|^rashi_on/.test(bkOf(b)));
+    const colOf = b => { const bk = bkOf(b);
+      return b.role === 'gemara' ? 'g' : /^rashbam_on|^rashi_on/.test(bk) ? 'r' : /^tosafot_on/.test(bk) ? 't' : !hasR && /^(mefaresh|meforash|mefaresh_on|commentary)/i.test(bk) || (!hasR && P === 'tamid' && b.role === 'commentary') ? 'r' : null; };
     const blocks = (page.blocks || []).map(b => ({ b, c: colOf(b) })).filter(x => x.c && U[x.c] && U[x.c].length);
     if (!blocks.length || !blocks.some(x => x.c === 'g')) return false;
     vilnaOff(daf);
