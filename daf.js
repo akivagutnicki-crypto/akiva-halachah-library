@@ -270,12 +270,13 @@
     document.body.classList.toggle('sbox', box);
     const S = ['left', 'top', 'width', 'max-height', 'height', 'right', 'bottom'];
     if (!box || !p.classList.contains('on')) { S.forEach(k => p.style.removeProperty(k)); return; }
-    const VV = window.visualViewport, vx = VV ? VV.offsetLeft : 0, vy = VV ? VV.offsetTop : 0, vw = VV ? VV.width : innerWidth, vh = VV ? VV.height : innerHeight;
+    const VV = window.visualViewport, ZM = !!(window.PinFix && PinFix.zoomed()), DE = document.documentElement;   // pinch-zoomed: laid out as at normal zoom; pinfix.js draws it at that size on screen
+    const vx = ZM || !VV ? 0 : VV.offsetLeft, vy = ZM || !VV ? 0 : VV.offsetTop, vw = ZM ? DE.clientWidth : VV ? VV.width : innerWidth, vh = ZM ? DE.clientHeight : VV ? VV.height : innerHeight;
     const pz = fp ? (parseFloat(document.querySelector('.body').style.zoom) || 1) : 1, pf0 = +store.get('akiva:daf:pfs', 1);
     p.style.setProperty('--sfs', (pf0 * (fp ? Math.max(.55, Math.min(1, pz * 1.25)) : .9)).toFixed(3));
-    const pop = $('pop'), pr = pop && !pop.hidden ? pop.getBoundingClientRect() : null;
+    const pop = $('pop'), pr = pop && !pop.hidden && !ZM ? pop.getBoundingClientRect() : null;
     let L, T, W, H;
-    const ar = !pr && p._anc && p._anc.isConnected ? p._anc.getBoundingClientRect() : null;
+    const ar = !ZM && !pr && p._anc && p._anc.isConnected ? p._anc.getBoundingClientRect() : null;
     if (p.classList.contains('big')) { L = vx + 8; T = vy + 8; W = vw - 16; H = vh - 16; }
     else if (pr && pr.width > 150) {   // like ArtScroll: the source opens in the pop-up's own place, as wide and as tall as it
       W = Math.max(pr.width, Math.min(240, vw - 24)); L = pr.left - (W - pr.width) / 2; L = Math.max(vx + 8, Math.min(L, vx + vw - 8 - W));
@@ -289,7 +290,7 @@
     p.style.setProperty('max-height', H + 'px', 'important'); p.style.setProperty('height', p.classList.contains('big') ? H + 'px' : 'auto', 'important');
     p.style.setProperty('right', 'auto', 'important'); p.style.setProperty('bottom', 'auto', 'important');
   }
-  addEventListener('resize', () => placeSide());
+  addEventListener('resize', () => placeSide()); if (window.visualViewport) { let zz = visualViewport.scale > 1.03; visualViewport.addEventListener('resize', () => { const z = visualViewport.scale > 1.03; if (z !== zz) { zz = z; placeSide(); } }); }
   function sideOff() { const p = $('side'); if (p) p.classList.remove('on'); document.body.classList.remove('sdon'); placeSide(); setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 260); }
   function showTab(t) {
     const p = panel(); const was = p.classList.contains('on'); p.classList.add('on'); document.body.classList.add('sdon'); if (!was && !document.body.classList.contains('sbox') && !document.body.classList.contains('fitpage') && innerWidth >= 1100) setTimeout(() => { layout(); bubble(U[cur.col][cur.i]); }, 260);
@@ -1159,6 +1160,10 @@
     // the part of the page on screen (after a pinch-zoom it is smaller than the window): the pop-up fits in it, under the phrase
     const VV = window.visualViewport, vx = VV ? VV.offsetLeft : 0, vy = VV ? VV.offsetTop : 0, vw = VV ? VV.width : innerWidth, vh = VV ? VV.height : innerHeight;
     const w = Math.min(SHOW.cp ? Math.min(Math.max(240, Math.min(520, (u.en || '').length * 8.5 + 60)), page.width - 24) : Math.min(pop.classList.contains('big') ? 820 : 560, page.width - 24), vw - 20);
+    if (window.PinFix && PinFix.zoomed()) {   // pinch-zoomed: the pop-up keeps its normal size, at the foot of what is on screen (pinfix.js), as the bar at the top does
+      ['position', 'right', 'bottom', 'left', 'top', 'width'].forEach(p => pop.style.removeProperty(p)); $('popb').style.removeProperty('max-height');
+      pop.style.setProperty('--pfs', (+store.get('akiva:daf:pfs', 1) * (innerWidth < 600 ? .85 : 1)).toFixed(3)); pop.classList.remove('up'); PinFix.apply(); return;
+    }
     const fp = document.body.classList.contains('fitpage'), imp = fp ? 'important' : '';
     // on a small screen the pop-up's type is scaled to the screen too (a pinch enlarges it with the page)
     // phone / tablet: the pop-up is part of the scaled page — its type at the page's scale, its width the column the phrase is in (⤢ widens it to the page)

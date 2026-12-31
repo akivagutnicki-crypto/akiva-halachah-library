@@ -392,16 +392,17 @@
     const p = $('side'); if (!p) return; const box = innerWidth < 1100; document.body.classList.toggle('sbox', box);
     const S = ['left', 'top', 'width', 'max-height', 'height', 'right', 'bottom'];
     if (!box || !p.classList.contains('on')) { S.forEach(k => p.style.removeProperty(k)); return; }
-    const VV = window.visualViewport, vx = VV ? VV.offsetLeft : 0, vy = VV ? VV.offsetTop : 0, vw = VV ? VV.width : innerWidth, vh = VV ? VV.height : innerHeight;
+    const VV = window.visualViewport, ZM = !!(window.PinFix && PinFix.zoomed()), DE = document.documentElement;   // pinch-zoomed: laid out as at normal zoom; pinfix.js draws it at that size on screen
+    const vx = ZM || !VV ? 0 : VV.offsetLeft, vy = ZM || !VV ? 0 : VV.offsetTop, vw = ZM ? DE.clientWidth : VV ? VV.width : innerWidth, vh = ZM ? DE.clientHeight : VV ? VV.height : innerHeight;
     p.style.setProperty('--sfs', (+store.get('akiva:daf:pfs', 1) * (vw < 600 ? .8 : .9)).toFixed(3));
-    const pop = $('pop'), pr = pop && !pop.hidden ? pop.getBoundingClientRect() : null; let L, T, W, H;
+    const pop = $('pop'), pr = pop && !pop.hidden && !ZM ? pop.getBoundingClientRect() : null; let L, T, W, H;
     if (p.classList.contains('big')) { L = vx + 8; T = vy + 8; W = vw - 16; H = vh - 16; }
     else if (pr && pr.width > 150) { W = Math.max(pr.width, Math.min(260, vw - 24)); L = Math.max(vx + 8, Math.min(pr.left - (W - pr.width) / 2, vx + vw - 8 - W)); H = Math.max(pr.height, Math.min(260, vh - 16)); T = Math.max(vy + 8, Math.min(pr.top, vy + vh - 8 - H)); }
     else { W = Math.min(560, vw - 24, Math.max(300, vw * .6)); H = Math.min(vh * .6, Math.max(240, vh * .45)); L = vx + (vw - W) / 2; T = vy + vh * .2; }
     p.style.setProperty('left', L + 'px', 'important'); p.style.setProperty('top', T + 'px', 'important'); p.style.setProperty('width', W + 'px', 'important');
     p.style.setProperty('max-height', H + 'px', 'important'); p.style.setProperty('height', p.classList.contains('big') ? H + 'px' : 'auto', 'important'); p.style.setProperty('right', 'auto', 'important'); p.style.setProperty('bottom', 'auto', 'important');
   }
-  addEventListener('resize', () => placeSide());
+  addEventListener('resize', () => placeSide()); if (window.visualViewport) { let zz = visualViewport.scale > 1.03; visualViewport.addEventListener('resize', () => { const z = visualViewport.scale > 1.03; if (z !== zz) { zz = z; placeSide(); } }); }
   function sideOff() { const p = $('side'); if (p) p.classList.remove('on'); document.body.classList.remove('sdon'); placeSide(); setTimeout(() => bubble(curU()), 260); }
   function showTab(t) {
     const p = panel(); const was = p.classList.contains('on'); p.classList.add('on'); document.body.classList.add('sdon'); if (!was) setTimeout(() => bubble(curU()), 260);
