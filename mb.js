@@ -645,6 +645,7 @@
 
   /* ---------- the translation page (the library's own interlinear page), alone or beside the page ---------- */
   let VIEW = store.get('akiva:mb:view', 'daf'), trWin = null, fromTr = false;
+  if (VIEW === 'tr') VIEW = 'daf';   // the Tzuras HaDaf always opens on the page itself; the translation-only view is not restored
   let DSIDE = store.get('akiva:mb:dside', 'all');
   let PANE = store.get(KP + 'pane', 'w');   // w: the work's own interlinear page in the library · sa: the Shulchan Aruch digest
   if (PANE !== 'sa') PANE = 'w';

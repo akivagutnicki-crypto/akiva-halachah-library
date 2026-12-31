@@ -406,6 +406,7 @@
 
   /* ---------- the translation page (the Elucidated Talmud page itself), alone or split beside the daf ---------- */
   let VIEW = store.get('akiva:daf:view', 'daf'), trWin = null, fromTr = false;
+  if (VIEW === 'tr') VIEW = 'daf';   // the Tzuras HaDaf always opens on the daf itself; the translation-only view is never restored (the Interlinear switch is the way to the interlinear page)
   if (matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) < 1100 && VIEW === 'split') VIEW = 'daf';   // a phone or tablet opens on the full daf; Split only when chosen
   let DSIDE = store.get('akiva:daf:dside', 'daf');   // the daf side in Split: the tzuras hadaf, or one text alone
   function setDside(d) {
