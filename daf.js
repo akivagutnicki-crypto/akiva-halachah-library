@@ -178,8 +178,24 @@
     sec(inner, 'מסורת הש״ס', mg.ms.length ? mg.ms.map((e, k) => ent(e, k, 'ms', '<span class="m">(' + GEMT(k + 1) + ')</span>' + e.r.map(([kk, r, he]) => link(r, he)).join(' · '))).join('') : '<div class="na">—</div>');
     sec(inner, 'הגהות הב״ח', '<div class="na">not yet available digitally</div>');
     sec(inner, 'גליון הש״ס', mg.gh.length ? mg.gh.map(t => '<div class="e">' + t + '</div>').join('') : '<div class="na">—</div>');
+    if (P === 'tamid') tamidMargins(a, inner, outer, sec);
     if (mg.rid.length) sec(inner, 'תוספות רי״ד', mg.rid.map((e, k) => ent(e, k, 'rid', '<div class="rid">' + e.t.join(' ') + '</div>')).join(''));
     for (const h of [inner, outer]) h.querySelectorAll('.e[data-p]').forEach(x => x.addEventListener('click', ev => { if (ev.target.closest('a')) return; $('pop').dataset.min = ''; select('g', +x.dataset.p); }));
+  }
+  /* Tamid: the meforshim printed in its margins — Rabbeinu Gershom (Vilna, from Sefaria), the Peirush HaRosh (the library's own edition) and the Ra'avad */
+  const TMC = {};
+  function tamidMargins(a, inner, outer, sec) {
+    const rg = sec(inner, 'רבינו גרשום', '<div class="na">…</div>');
+    sec(inner, 'פירוש הראב״ד', '<div class="na">not yet available digitally</div>');
+    const ro = sec(outer, 'פירוש הרא״ש', '<div class="na">…</div>');
+    const fill = (box, html) => { const b = box.querySelector('.na'); if (b) b.outerHTML = html; };
+    (TMC['rg' + a] ||= fetch('https://www.sefaria.org/api/v3/texts/' + encodeURIComponent('Rabbeinu Gershom on Tamid ' + a) + '?version=hebrew&return_format=text_only').then(r => r.ok ? r.json() : null).catch(() => null))
+      .then(d => { const v = d && (d.versions || []).find(x => x.language === 'he'); const t = v ? [v.text].flat(Infinity).filter(Boolean) : [];
+        fill(rg, t.length ? t.map(x => { const i = x.indexOf('.'); return '<div class="e tmc">' + (i > 0 && i < 60 ? '<b>' + x.slice(0, i + 1) + '</b>' + x.slice(i + 1) : x) + '</div>'; }).join('') + '<div class="tmsrc">Vilna · Sefaria</div>' : '<div class="na">—</div>'); });
+    (TMC['ro' + a] ||= gz('data/tos/rosh-tamid/' + a + '.json.gz'))
+      .then(F => { const D = F && F.d || [];
+        fill(ro, D.length ? D.map((d, k) => { const ph = (d.s || []).flatMap(x => Array.isArray(x[2]) ? x[2].map(p => p[0]) : []).join(' ');
+          return '<div class="e tmc"><a href="./#/tosafos/rosh-tamid/' + a + '/' + (k + 1) + '"><b>' + (d.h || '') + '</b></a>' + (ph ? ' ' + ph : '') + '</div>'; }).join('') : '<div class="na">—</div>'); });
   }
   /* ---------- sources: Shulchan Aruch digest, Rambam, Gemara, Tanach, Mishnah open in their own pop-ups ---------- */
   let TOC = [], PACKS = {}, HEM = {}, lastM = null; const P_T = M.t;
@@ -501,11 +517,12 @@
   let pageMap = null, NMODE = store.get('akiva:daf:niddah:mode', store.get('akiva:daf:niddah:print', '1') === '1' ? 'print' : 'auto'), printed = NMODE === 'print';
   const nMode = $('nmode');
   // every other masechta: Vilna (the library's layouts) / TorahApp (the print's own line breaks, live) / Calculated
-  let LMODE = isNiddah ? null : store.get('akiva:daf:layout', 'vilna');
+  const NOTOS = P === 'tamid', LKEY = NOTOS ? 'akiva:daf:layout:' + P : 'akiva:daf:layout';   // Tamid has only the Mefaresh (no Tosafos): the Calculated page sets it on both sides of the Gemara, as printed
+  let LMODE = isNiddah ? null : store.get(LKEY, NOTOS ? 'auto' : 'vilna');
   if (!isNiddah) {
     nMode.innerHTML = '<option value="vilna">Vilna</option><option value="tlm">Vilna print (TorahApp)</option><option value="auto">Calculated</option>';
     nMode.title = 'Tzuras HaDaf version'; nMode.hidden = false; nMode.value = LMODE;
-    nMode.onchange = () => { LMODE = nMode.value; store.set('akiva:daf:layout', LMODE); nMode.blur(); $('pmin').click(); if (amud) load(amud); };
+    nMode.onchange = () => { LMODE = nMode.value; store.set(LKEY, LMODE); nMode.blur(); $('pmin').click(); if (amud) load(amud); };
   }
   if (isNiddah) {
     document.body.classList.add('nid');
@@ -783,7 +800,7 @@
     g.style.width = gw + 'px'; g.style.left = Math.round((W - gw) / 2) + 'px'; g.style.top = top + 'px';
     const side = Math.round(gw / 2 + 2 - 14 + 16);
     daf.querySelectorAll('.half').forEach(h => { h.querySelector('.sa').style.height = top + 'px'; const sb = h.querySelector('.sb'); sb.style.width = side + 'px'; sb.style.height = (g.offsetHeight + 12) + 'px'; });
-    daf.style.minHeight = (top + g.offsetHeight + 10) + 'px';
+    daf.style.height = ''; daf.style.minHeight = (Math.max(top + g.offsetHeight, ...[...daf.querySelectorAll('.half')].map(h => h.offsetTop + h.offsetHeight)) + 10) + 'px';   // never keep the height of the layout shown before (it cut the page off)
   }
 
 
