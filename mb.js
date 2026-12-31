@@ -370,6 +370,7 @@
     let m;
     if ((m = r.match(/^#\/read\/(\w+)\/(\w+)\/(\d+)(?:\/([a-z])(\d+))?/))) return { k: 'app', sec: m[1], w: m[2], si: +m[3], an: m[4] ? m[4] + m[5] : '' };
     if ((m = r.match(/^Shulchan Arukh, (.+?) (\d+)(?::(\d+))?/)) && SECS[m[1]]) return { k: 'sa', sec: SECS[m[1]], si: +m[2], se: m[3] ? +m[3] : 0 };
+    if ((m = r.match(/^(Rashi|Tosafot|Tosafos|Rashbam) on (.+?) (\d+[ab])(?::\d+)*$/)) && PACKS[m[2]] && PACKS[m[2]].t === 'daf') return { k: 'com', who: m[1] === 'Tosafos' ? 'Tosafot' : m[1], p: PACKS[m[2]].p, a: m[3], t: m[2] };
     if ((m = r.match(/^(.+?) (\d+[ab])(?::(\d+)(?:-(\d+))?)?$/)) && PACKS[m[1]] && PACKS[m[1]].t === 'daf') return { k: 'txt', p: PACKS[m[1]].p, ch: m[2], a: +(m[3] || 0), b: +(m[4] || m[3] || 0), t: m[1], daf: 1 };
     if ((m = r.match(/^(.+?) (\d+)(?::(\d+)(?:-(\d+))?)?$/)) && PACKS[m[1]] && PACKS[m[1]].t === 'chap') return { k: 'txt', p: PACKS[m[1]].p, ch: m[2], a: +(m[3] || 0), b: +(m[4] || m[3] || 0), t: m[1] };
     return null;
@@ -442,6 +443,21 @@
     t.html = (ok ? host.outerHTML + (sef ? '<details class="tc-also"><summary>The same source from Sefaria</summary>' + sef + '</details>' : '') : (sef || host.outerHTML));
     if (t.on) showTab(t); return true;
   }
+
+  /* a daf of the Gemara from the Elucidated edition, phrase by phrase (the lines a source names, or the whole amud) */
+  const nwd = t => noNik((t || '').replace(/<[^>]+>/g, ' ')).replace(/[^\u05D0-\u05EA ]/g, ' ').split(' ').filter(Boolean);
+  async function gemInter(p, ch, a, b) {
+    const [E, T] = await Promise.all([gz('data/etb/' + p + '/' + ch + '.json.gz'), gz('data/texts/' + p + '/' + ch + '.json.gz')]);
+    if (!E || !E.d) return null;
+    const phr = E.d.flatMap(s => (s.ph || []).map(x => [x, s]));
+    if (!a || !T) return phr;
+    const stream = []; T.s.forEach((ln, i) => nwd(ln[0]).forEach(w => stream.push([w, i + 1])));
+    let pos = 0; const out = [];
+    for (const [x, s] of phr) { let li = null; for (const w of nwd(x[0])) for (let k = pos; k < Math.min(pos + 8, stream.length); k++) if (stream[k][0] === w) { if (li == null) li = stream[k][1]; pos = k + 1; break; }
+      if (li != null && li >= a && li <= b) out.push([x, s]); }
+    return out.length ? out : phr;
+  }
+  const inter2 = (he, en) => '<span class="he">' + he + '</span>' + (en ? '<span class="sep"> — </span><span class="en">' + fmtEn(en) + '</span>' : '');
   async function srcPop(ref, label) {
     await ready;
     if (await tcPop(ref, label)) return;
@@ -465,13 +481,22 @@
       else { const bl = pg.blocks; let i0 = 0, i1 = Math.min(bl.length, 14);
         if (an) { const j = bl.findIndex(b => b.includes('data-a="' + an + '"')); if (j >= 0) { i0 = j; const n = bl.findIndex((b, k) => k > j && /^<p class="h[12]"/.test(b)); i1 = n > 0 ? n : Math.min(bl.length, j + 14); } }
         t.html = part(pg, i0, i1); }
+    } else if (R.k === 'com') {   // Rashi / Tosafos / Rashbam: the library's own bilingual edition, phrase by phrase
+      const ed = (R.who === 'Tosafot' ? 'tos-' : R.who === 'Rashbam' ? 'rashbam-' : 'rashi-') + R.p, HEW = { Rashi: 'רש״י', Tosafot: 'תוספות', Rashbam: 'רשב״ם' }, bk = TOC.find(b => b.p === R.p) || {};
+      t.kind = (R.who === 'Tosafot' ? 'Tosafos' : R.who) + ' · Akiva Publishing edition'; if (!label) t.title = t.short = HEW[R.who] + ' · ' + (bk.he || R.t) + ' ' + R.a;
+      t.acts = '<a class="pill dark" href="./#/' + (R.who === 'Tosafot' ? 'tosafos' : 'rashi') + '/' + ed + '/' + R.a + '">Open in the reader ›</a>' + sef;
+      const F = await gz('data/tos/' + ed + '/' + R.a + '.json.gz');
+      const ds = F && F.d ? F.d.filter(d => d.r === ref || (d.r || '').startsWith(ref + ':') || (d.r && ref.startsWith(d.r + ':'))) : [];
+      t.html = ds.length ? ds.map(d => '<p class="ilin"><span class="he"><b>' + d.h + '</b></span><span class="sep"> — </span><span class="en"><b>' + fmtEn(d.e) + '</b></span> ' + (d.s || []).map(sc => (sc[2] || []).map(p => inter2(p[0], p[1])).join(' ')).join(' ') + '</p>').join('')
+        : ((await sefHtml(ref)) || '<p>This dibbur is not in the library yet.</p>');
     } else {
       const bk = TOC.find(b => b.p === R.p) || {};
       t.kind = R.daf ? 'Gemara' : /^Mishneh Torah/.test(R.t) ? 'Rambam · Mishneh Torah' : /^Mishnah/.test(R.t) ? 'Mishnah' : 'Tanach'; t.short = t.title;
       t.acts = (R.daf ? '<a class="pill dark" href="./#/t/' + R.p + '/' + R.ch + '">With meforshim ›</a>' : '<a class="pill dark" href="./#/t/' + R.p + '/' + R.ch + '">Open in the library ›</a>') + sef;
       if (R.daf && !label) t.title = t.short = (bk.he || R.t) + ' ' + R.ch;
-      const pack = await gz('data/texts/' + R.p + '/' + R.ch + '.json.gz');
-      t.html = pack ? pack.s.map((x, k) => [k + 1, x]).filter(([k]) => !R.a || (k >= R.a && k <= R.b)).map(([k, x]) => '<p class="seg"><span class="he blk">' + x[0] + '</span>' + (x[1] ? '<span class="en blk">' + x[1] + '</span>' : '') + '</p>').join('') : '<p>Not in the library yet.</p>';
+      let gi = null; if (R.daf) { const ph = await gemInter(R.p, R.ch, R.a, R.b); if (ph) { let last = null; gi = ph.map(([x, s]) => (s !== last ? (last = s, '<div class="sct">' + (s.k === 'MISHNAH' ? 'Mishnah' : 'Gemara') + ' · ' + s.t + '</div>') : '') + inter2(x[0], x[1])).join(' '); gi = '<p class="ilin">' + gi.replace(/<div class="sct">/g, '</p><div class="sct">').replace(/(<\/div>)(?=<span class="he">)/g, '$1<p class="ilin">') + '</p>'; t.kind = 'Gemara · Elucidated edition'; t.acts = '<a class="pill dark" href="./#/elucidated/' + R.p + '/' + R.ch + '">Elucidated ›</a><a class="pill" href="./#/t/' + R.p + '/' + R.ch + '">With meforshim ›</a>' + sef; } }
+      const pack = gi ? null : await gz('data/texts/' + R.p + '/' + R.ch + '.json.gz');
+      t.html = gi ? gi : pack ? pack.s.map((x, k) => [k + 1, x]).filter(([k]) => !R.a || (k >= R.a && k <= R.b)).map(([k, x]) => '<p class="seg"><span class="he blk">' + x[0] + '</span>' + (x[1] ? '<span class="en blk">' + x[1] + '</span>' : '') + '</p>').join('') : '<p>Not in the library yet.</p>';
     }
     if (t.on) showTab(t);
   }
