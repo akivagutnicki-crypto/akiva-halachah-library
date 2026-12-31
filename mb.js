@@ -154,7 +154,7 @@
         if (/^הגה/.test(noNik(strip(p.he)))) rema = true;
         const { en, ns } = enOf(p.en);
         const mh = markSA(p.he, mbL, st), mbs = [...mh.matchAll(/class="mkr m" data-k="(\d+)"/g)].map(m => +m[1]), bhs = [...mh.matchAll(/class="mkr h" data-k="(\d+)"/g)].map(m => +m[1]);
-        phrase('s', sat, { he: p.he, mh, en, ns, bi: S.sa.bi, hk: p.hk, blk: 0, rema, mbs, bhs, ctx: (rema ? 'Rema' : 'Shulchan Aruch') + ' · se’if ' + S.n });
+        phrase('s', sat, { first: !sat.querySelector('.ph') || (rema && !sat.querySelector('.ph.rema, [data-rema]') && !sat.__rm && (sat.__rm = 1)), he: p.he, mh, en, ns, bi: S.sa.bi, hk: p.hk, blk: 0, rema, mbs, bhs, ctx: (rema ? 'Rema' : 'Shulchan Aruch') + ' · se’if ' + S.n });
       }
     } else sat.appendChild(mk('div', 'mbempty', 'No Shulchan Aruch text for this se’if.'));
     main.appendChild(mk('div', 'btw'));
@@ -302,7 +302,7 @@
         if (/^הגה/.test(noNik(strip(p.he)))) rema = true;
         const { en, ns } = enOf(p.en, S.sa.src);
         const mh = S.sa.src === 'mb' ? p.he.replace(/\s?\([א-ת]{1,3}\)(?=\s|$|[,.:;])/g, '').replace(/\s?\*/g, '') : p.he;   // the Mishnah Berurah's own markers do not belong on this page
-        phrase('s', sat, { he: p.he, mh, en, ns, bi: S.sa.bi, hk: p.hk, src: S.sa.src, blk: 0, rema, mbs: [], bhs: [], cs: [], ctx: (rema ? 'Rema' : 'Shulchan Aruch') + ' · se’if ' + S.n });
+        phrase('s', sat, { first: !sat.querySelector('.ph') || (rema && !sat.querySelector('.ph.rema, [data-rema]') && !sat.__rm && (sat.__rm = 1)), he: p.he, mh, en, ns, bi: S.sa.bi, hk: p.hk, src: S.sa.src, blk: 0, rema, mbs: [], bhs: [], cs: [], ctx: (rema ? 'Rema' : 'Shulchan Aruch') + ' · se’if ' + S.n });
       }
     } else sat.appendChild(mk('div', 'mbempty', 'No Shulchan Aruch text for this se’if.'));
     const cm = mk('div', 'cm cmc'); cm.dataset.c = 'c'; cm.tabIndex = 0; main.appendChild(cm);
@@ -570,7 +570,7 @@
     const head = u.col === 's' || u.dh || (u.first && u.col !== 'm' && u.col !== 'h');   // the opening words of a note carry its link back; the phrases after them show only their translation
     for (const l of linked(u)) { if (!head && (l.c === 's' || (u.col === 'z' && l.c === 'm') || ((u.col === 'b' || u.col === 't' || u.col === 'c') && l.c === 's'))) continue; if ((l.c === 'm' || l.c === 'h' || l.c === 'c') && !SHOW.com) continue; if ((l.c === 'b' || l.c === 't') && !SHOW.bt) continue; if (l.c === 'z' && !SHOW.zt) continue; if (l.c === 's' && u.col !== 'z') { refs += refBox('s', null, l.i); continue; } refs += l.i != null ? refBox(l.c, null, l.i) : refBox(l.c, l.b); }
     if (SHOW.cp) $('popb').innerHTML = '<div class="cpt">' + fmtEn(u.en) + '</div>';
-    else $('popb').innerHTML = '<div class="bh"><div class="sct">' + u.ctx + '</div><span class="he">' + (u.col === 's' ? (snik() ? strip(u.he) : noNik(strip(u.he))) : pn(strip(u.he))) + '</span>' + (u.en ? ' — ' + fmtEn(u.en) : ' <span class="muted" style="font-size:.7em">· Hebrew only for now</span>') + '</div>' + (refs ? '<div class="cm2">' + refs + '</div>' : '') + notes;
+    else $('popb').innerHTML = '<div class="bh">' + (u.first && u.ctx ? '<div class="sct">' + u.ctx + '</div>' : '') + '<span class="he">' + (u.col === 's' ? (snik() ? strip(u.he) : noNik(strip(u.he))) : pn(strip(u.he))) + '</span>' + (u.en ? ' — ' + fmtEn(u.en) : ' <span class="muted" style="font-size:.7em">· Hebrew only for now</span>') + '</div>' + (refs ? '<div class="cm2">' + refs + '</div>' : '') + notes;
     $('popb').querySelectorAll('a').forEach(x => { x.target = '_blank'; x.rel = 'noopener'; if (x.dataset.r && resolve(x.dataset.r)) x.dataset.ref = x.dataset.r; });
     $('popb').querySelectorAll('.ref').forEach(x => x.onclick = () => select(x.dataset.c, +x.dataset.i));
     pop.hidden = false; document.body.classList.add('popopen');
