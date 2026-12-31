@@ -103,6 +103,7 @@ function home() {
     <p>Follow the halachah from the words of the Gemara and Tosafos to the poskim: every source note linked to the Gemara, Rambam and pesukim, with Ein Mishpat and Be’er HaGolah beside every se’if.</p>
     ${audio.length ? `<p><strong><a href="#/master-tosfos" style="color:inherit">▶ Master Tosfos with Rabbi Kosman</a></strong></p>
     <nav class="ka-series" aria-label="Listen to Master Tosfos">${audio.map(([book, title]) => `<a href="${tosHref('tos-' + book)}">${esc(title)}</a>`).join('')}</nav>` : ''}
+    <a class="btn ghost hero-tt" href="yomi.html">📅 Today's Learning: Daf Yomi, Amud HaYomi, Mishnah Berurah &amp; Arukh HaShulchan Yomi ›</a>
     <a class="btn ghost hero-tt" href="#/talmud/bavli">Talmud Bavli, Yerushalmi &amp; Rambam ›</a>
     <a class="btn ghost hero-tt" href="#/elucidated">Elucidated Talmud Bavli ›</a>
     <a class="btn ghost hero-tt" href="#/tosafos">Tosafos &amp; the Ran ›</a><a class="btn ghost hero-tt" href="#/rashi">Rashi ›</a>
