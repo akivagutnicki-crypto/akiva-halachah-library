@@ -282,7 +282,7 @@ async function shpLoad(src, title, page, autoplay) {
   const a = SHP.a; if (SHP.src && SHP.src !== src) shpSave(true);
   if (SHP.src !== src || refresh) {
     if (SHP.seek) a.removeEventListener('loadedmetadata',SHP.seek);
-    SHP.src = src;
+    SHP.src = src; SHP.ctx = shpCtx();
     if (managed) a.crossOrigin = 'anonymous';
     else if (a.crossOrigin) a.removeAttribute('crossorigin');
     SHP.until = managed ? Date.now() + 55 * 60000 : 0;
@@ -693,3 +693,16 @@ if (typeof openWeb === 'function') { const _openWeb = openWeb; openWeb = functio
   if (/(^|\.)dafyomi\.co\.il$/.test(h) && /\.html?$/i.test(new URL(url).pathname)) return dyReader(url, title);
   const b = document.getElementById('dyReader'); if (b) b.hidden = true; $('#webFrame').hidden = false; return _openWeb(url, title); }; }
 document.addEventListener('click', e => { if (e.target.closest('#webClose')) { const b = document.getElementById('dyReader'); if (b) { b.hidden = true; b.innerHTML = ''; } } }, true);
+
+/* a shiur belongs to its masechta or its work: another daf or siman keeps it playing; another masechta, another work
+   (Mishnah Berurah → Aruch HaShulchan) or another section closes it */
+function shpCtx(h = location.hash) {
+  const p = decodeURIComponent(h.slice(1)).split('/').filter(Boolean);
+  if (['elucidated', 't', 'rashi', 'tosafos'].includes(p[0]) && p[1]) return 'g:' + p[1].replace(/^(tos|rashi|rashbam)-/, '');
+  if (p[0] === 'read' && p[1] && p[2]) return 'h:' + p[1] + '/' + p[2];
+  return '';
+}
+addEventListener('hashchange', () => {
+  const k = shpCtx(); if (!k || !SHP.ctx || k === SHP.ctx || !SHP.a || shpBar().hidden) return;
+  ++shpRequest; SHP.closed = true; shpSave(true); SHP.a.pause(); shpBar().hidden = true;
+});

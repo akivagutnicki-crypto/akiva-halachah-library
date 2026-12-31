@@ -1166,6 +1166,19 @@
     if (!preview) card(u);
   }
 
+
+  /* zoomed in: move the view only when the phrase leaves a comfortable band, and then by just enough, so stepping
+     phrase to phrase does not nudge the page each time */
+  function zoomPan(el) {
+    const V = window.visualViewport; if (!V || !el) return false;
+    const r = el.getBoundingClientRect(), k = V.scale, hb = document.querySelector('header');
+    const top = V.offsetTop + (hb && hb.classList.contains('vvbar') ? hb.offsetHeight / k : 0) + 8, hi = V.offsetTop + V.height * .62;
+    let moved = false;
+    if (r.top < top || r.bottom > hi) { window.scrollBy(0, r.top - (top + V.height * .1)); moved = true; }
+    // sideways only when the phrase's beginning (its right edge, in Hebrew) is off screen, or the whole phrase is, and then by as little as needed
+    if (r.right > V.offsetLeft + V.width - 4 || r.right < V.offsetLeft + 24 || r.left > V.offsetLeft + V.width - 24) { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); moved = true; }
+    return moved;
+  }
   function select(c, i, o = {}) {
     if (!U[c].length) return false;
     i = Math.max(0, Math.min(U[c].length - 1, i));
@@ -1177,11 +1190,7 @@
     document.querySelectorAll('.mg .e.on,#nidlinks .e.on').forEach(e => e.classList.remove('on'));
     if (c === 'g') document.querySelectorAll('.e[data-p="' + i + '"]').forEach(e => e.classList.add('on'));
     show(u); trSync(u);
-    if (o.scroll !== false && VIEW === 'split') { u.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } else if (o.scroll !== false && window.visualViewport && visualViewport.scale > 1.05) { const V = visualViewport, r = u.el.getBoundingClientRect();
-      // zoomed in: bring the phrase into the zoomed view, near its top, with room for the pop-up under it
-      const dy = (r.top < V.offsetTop + 10 || r.bottom > V.offsetTop + V.height * .45) ? r.top - (V.offsetTop + V.height * .18) : 0;
-      const dx = (r.left < V.offsetLeft + 10 || r.right > V.offsetLeft + V.width - 60) ? (r.left + r.width / 2) - (V.offsetLeft + V.width / 2) : 0;
-      if (dx || dy) { u.el.scrollIntoView({ block: 'center', inline: 'center' }); setTimeout(() => bubble(U[cur.col][cur.i]), 300); } }   // scrollIntoView also pans the zoomed view
+    if (o.scroll !== false && VIEW === 'split') { u.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } else if (o.scroll !== false && window.visualViewport && visualViewport.scale > 1.05) { if (zoomPan(u.el)) setTimeout(() => bubble(U[cur.col][cur.i]), 120); }
     else if (o.scroll !== false) { const r = u.el.getBoundingClientRect(), dock = matchMedia('(max-width:900px)').matches ? innerHeight * .4 : document.body.classList.contains('bub') ? innerHeight * .55 : $('dock').getBoundingClientRect().top; if (r.top < 70 || r.bottom > dock - 10) { window.scrollBy({ top: r.top - (dock + 50) / 2, behavior: 'smooth' }); setTimeout(() => bubble(U[cur.col][cur.i]), 450); } }
     return true;
   }

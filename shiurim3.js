@@ -226,7 +226,7 @@
     b.querySelector('input').value = 0;
     b.querySelector('.sh3b-t').textContent = start ? 'Loading…' : 'Resume at ' + fmt(pos(src));
     if (start) {
-      try { localStorage.setItem('sh3last', JSON.stringify({src,title:currentTitle,mbOnly,scope:location.pathname,at:Date.now()})); } catch {}
+      try { localStorage.setItem('sh3last', JSON.stringify({src,title:currentTitle,mbOnly,scope:scopeNow(),at:Date.now()})); } catch {}
     }
     let stream = src;
     if (ticketed) {
@@ -240,11 +240,13 @@
     A.src = stream; A.playbackRate = A.defaultPlaybackRate;
     if (start) A.play().catch(e => { if (seq === request && e.name !== 'AbortError') audioError(); });
   }
+  // a shiur waits in the player only in its own masechta (Gemara page) or its own work (Shulchan Aruch page)
+  function scopeNow() { const q = new URLSearchParams(location.search); let m = q.get('m') || ''; if (!m && /daf\.html/.test(location.pathname)) try { m = localStorage.getItem('akiva:daf:m') || ''; } catch (e) {} return location.pathname + '|' + (/daf\.html/.test(location.pathname) ? 'g:' + m : /mb\.html/.test(location.pathname) ? 'h:' + (q.get('w') || 'mb') : ''); }
   if (!inReader()) setTimeout(() => {
     if (inReader() || request || window.MasterAudio?.busy()) return;
     try {
       let L = JSON.parse(localStorage.getItem('sh3last') || 'null');
-      if (L && (L.scope ? L.scope !== location.pathname : /mb\.html$/.test(location.pathname) && !managed(L.src))) L = null;
+      if (L && (L.scope ? L.scope !== scopeNow() : /mb\.html$/.test(location.pathname) && !managed(L.src))) L = null;
       const reader = JSON.parse(localStorage.getItem('hl:shiurlast') || 'null');
       if (mbEnabled() && /^#\/read\/oc\/mb\//.test(reader?.page) && reader.at > (L?.at || 0)) L = {...reader, mbOnly:true};
       if (L?.src && Date.now() - L.at < 14 * 864e5 && pos(L.src) > 5) play(L.src,L.title,false,L.mbOnly);
