@@ -776,6 +776,7 @@
   function layout() {
     const pgw = document.querySelector('.page').clientWidth; document.body.classList.toggle('narrowdaf', VIEW === 'split' && pgw < 820);
     const daf = $('daf'), g = colEl.g; if (!g) return;
+    if (CZ && CZ.w === innerWidth) return;   // a double-tapped column stays zoomed until the window itself changes size
     CZ = null; document.body.classList.remove('colzoom');
     daf.style.zoom = ''; daf.style.width = ''; daf.classList.remove('fit');
     const topEl = document.querySelector('.top'); if (topEl) topEl.style.zoom = '';
@@ -1266,21 +1267,22 @@
     if (!p) return;
     const bw = bodyEl.getBoundingClientRect().width, b = box(p), k = Math.min(4, (bw - 24) / b.width);
     if (k < 1.08) return;
-    CZ = { base: daf.style.zoom || '' };
+    CZ = { base: daf.style.zoom || '', w: innerWidth };
     document.body.classList.add('colzoom');   // the daf scrolls sideways inside its frame; the page keeps its width
     daf.style.zoom = ((parseFloat(CZ.base) || 1) * k).toFixed(4);
     requestAnimationFrame(() => { const r = box(p), br = bodyEl.getBoundingClientRect(); const zb = parseFloat(bodyEl.style.zoom) || 1; bodyEl.scrollBy({ left: (r.left - br.left - 12) / zb }); /* in the frame's own scale: a phone or tablet shows the page scaled down */ window.scrollBy(0, p.getBoundingClientRect().top - innerHeight * .35); });
   }
-  let tap0 = { t: 0, x: 0, y: 0 };
+  let tap0 = { t: 0, x: 0, y: 0, p: null }; const phOf0 = t => t.closest && t.closest('.ph');
   document.addEventListener('click', e => {
-    if (e.target.closest && e.target.closest('#pop,#side,#dock,header,#ctl,#phnav,#sh3m,#sh3v,#sh3bar,a,button,select')) return;
-    const now = Date.now(), p = phOf(e.target);
-    if (now - tap0.t < 380 && Math.hypot(e.clientX - tap0.x, e.clientY - tap0.y) < 40 && (p || CZ)) {
-      e.stopImmediatePropagation(); e.preventDefault(); tap0.t = 0;
+    // a second tap soon after, near the first, is a double tap — even when it lands on the translation sheet the first tap opened
+    const now = Date.now(), dbl = now - tap0.t < 500 && Math.hypot(e.clientX - tap0.x, e.clientY - tap0.y) < 40;
+    if (dbl && (tap0.p || CZ)) {
+      e.stopImmediatePropagation(); e.preventDefault(); const p = tap0.p && tap0.p.isConnected ? tap0.p : phOf0(e.target); tap0.t = 0;
       const pop = $('pop'); pop.hidden = true; document.body.classList.remove('popopen');
       colZoom(p); return;
     }
-    tap0 = { t: now, x: e.clientX, y: e.clientY };
+    if (e.target.closest && e.target.closest('#pop,#side,#dock,header,#ctl,#phnav,#sh3m,#sh3v,#sh3bar,a,button,select')) { tap0.t = 0; return; }
+    tap0 = { t: now, x: e.clientX, y: e.clientY, p: phOf0(e.target) };
   }, true);
   document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('.half,.gem'); if (c && c.dataset.c !== cur.col) toCol(c.dataset.c); });
   const panDaf = e => {

@@ -3,6 +3,7 @@
    the Sha'ar HaTziyun across the bottom, the Be'er HaGolah and the sources in the margins.
    Text from the library's own pages (data/pages/mb-oc-<siman>), Be'er HaGolah from data/bh. Every phrase is its own unit. */
 (() => {
+  let CZ = null;   // double-tap column zoom: { base } while a column is zoomed to the width of the screen
   // a page brought back from the browser's back-forward memory with nothing drawn is drawn again
   addEventListener('pageshow', e => { if (e.persisted && !document.querySelector('#main .vline, #main .mbempty, #main p')) location.reload(); });
   /* which work sits under the Shulchan Aruch: Mishnah Berurah (default), Kaf HaChaim, Aruch HaShulchan, Shulchan Aruch HaRav */
@@ -1017,15 +1018,54 @@
   });
   document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('[data-c]'); if (c && !c.classList.contains('ph') && c.dataset.c !== cur.col) toCol(c.dataset.c); });
   let wx = 0, wt = 0, lock = 0;
+  /* double-tap a word: its column (the Shulchan Aruch, or the column of the commentary it stands in) grows to the width of the screen; double-tap again: back */
+  function colZoom(p) {
+    const mn = $('main'), bodyEl = document.querySelector('.mbpage .body');
+    const box = el => {
+      const ln = el.closest('.vline');
+      if (ln) { const r0 = ln.getBoundingClientRect(), c = [...ln.classList].find(x => /^v-/.test(x)); let L = r0.left, R = r0.right;
+        if (c) document.querySelectorAll('.vline.' + c).forEach(v => { const r = v.getBoundingClientRect(); if (Math.abs(r.top - r0.top) < r0.height * 5 && r.right > r0.left && r.left < r0.right) { L = Math.min(L, r.left); R = Math.max(R, r.right); } });
+        return { left: L, width: R - L }; }
+      const ct = el.closest('.sat,.cm') || el, r = ct.getBoundingClientRect(), cs = getComputedStyle(ct), cc = parseInt(cs.columnCount) || 1;
+      if (cc < 2) return { left: r.left, width: r.width };
+      const gap = parseFloat(cs.columnGap) || 16, w = (r.width - gap * (cc - 1)) / cc, pr = el.getBoundingClientRect();
+      const i = Math.max(0, Math.min(cc - 1, Math.floor((pr.left - r.left) / (w + gap)))); return { left: r.left + i * (w + gap), width: w };
+    };
+    if (CZ) {
+      mn.style.zoom = CZ.base; document.body.classList.remove('colzoom'); CZ = null; if (bodyEl) bodyEl.scrollLeft = 0;
+      requestAnimationFrame(() => { if (p && p.isConnected) window.scrollBy(0, p.getBoundingClientRect().top - innerHeight * .35); });
+      return;
+    }
+    if (!p || !bodyEl) return;
+    const bw = bodyEl.getBoundingClientRect().width, b = box(p), k = Math.min(4, (bw - 24) / b.width);
+    if (k < 1.08) return;
+    CZ = { base: mn.style.zoom || '', w: innerWidth };
+    document.body.classList.add('colzoom');
+    mn.style.zoom = ((parseFloat(CZ.base) || 1) * k).toFixed(4);
+    const place = () => { const r = box(p), br = bodyEl.getBoundingClientRect(), zb = parseFloat(bodyEl.style.zoom) || 1; bodyEl.scrollBy({ left: (r.left - br.left - 12) / zb }); const q = p.getBoundingClientRect(); if (q.top < 60 || q.bottom > innerHeight - 60) p.scrollIntoView({ block: 'center', inline: 'nearest' }); };
+    requestAnimationFrame(place); setTimeout(place, 250); setTimeout(place, 650);   // again once the two-column commentary has settled at its new width
+  }
+  let tap0 = { t: 0, x: 0, y: 0, p: null }; const phOf0 = t => t.closest && t.closest('.ph');
+  document.addEventListener('click', e => {
+    // a second tap soon after, near the first, is a double tap — even when it lands on the translation sheet the first tap opened
+    const now = Date.now(), dbl = now - tap0.t < 500 && Math.hypot(e.clientX - tap0.x, e.clientY - tap0.y) < 40;
+    if (dbl && (tap0.p || CZ)) {
+      e.stopImmediatePropagation(); e.preventDefault(); const p = tap0.p && tap0.p.isConnected ? tap0.p : phOf0(e.target); tap0.t = 0;
+      const pop = $('pop'); pop.hidden = true; document.body.classList.remove('popopen');
+      colZoom(p); return;
+    }
+    if (e.target.closest && e.target.closest('#pop,#side,#dock,header,#ctl,#phnav,#sh3m,#sh3v,#sh3bar,#wtabs,a,button,select,.mkr')) { tap0.t = 0; return; }
+    tap0 = { t: now, x: e.clientX, y: e.clientY, p: phOf0(e.target) };
+  }, true);
   window.addEventListener('wheel', e => {
-    if (e.target.closest?.('#sh3bar,#sh3m')) return;
+    if (e.target.closest?.('#sh3bar,#sh3m') || CZ || e.ctrlKey) return;   // a zoomed column scrolls sideways; a trackpad pinch is not a swipe
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5) return;
     const now = Date.now(); if (now < lock) return; if (now - wt > 250) wx = 0; wt = now; wx += e.deltaX;
     if (Math.abs(wx) > 90) { turn(wx > 0 ? 1 : -1); wx = 0; lock = now + 900; }
   }, { passive: true });
   let tx = null, ty = 0;
   window.addEventListener('touchstart', e => { tx = e.target.closest?.('#sh3bar,#sh3m') ? null : e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx < 0 ? 1 : -1); }, { passive: true });
+  window.addEventListener('touchend', e => { if (tx == null || CZ) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx < 0 ? 1 : -1); }, { passive: true });
   document.addEventListener('keydown', e => {
     if (e.target.closest?.('#sh3bar,#sh3m,.sh3btn') || $('sh3m')?.hidden === false) return;
     if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -1145,7 +1185,9 @@
   function fit() {
     // The page keeps the printed proportions at every size: it is laid out at one page width and scaled to fit (pinch to zoom in). Reflow (W) runs the text in one column instead.
     const bd = document.querySelector('.mbpage .body'), t = document.querySelector('.mbpage .top'); if (!bd) return;
+    if (CZ && CZ.w === innerWidth) return;   // a double-tapped column stays zoomed until the window itself changes size
     bd.style.zoom = ''; bd.style.width = ''; if (t) t.style.zoom = '';
+    CZ = null; document.body.classList.remove('colzoom'); const mn0 = $('main'); if (mn0) mn0.style.zoom = '';
     document.body.classList.toggle('narrowpg', document.querySelector('.page').clientWidth < 720);
     if (document.body.classList.contains('reflow') || (VIEW === 'split' && DSIDE !== 'all')) { balance(); return; }
     const DW = 1000, avail = bd.clientWidth, z = Math.min(avail / DW, 1.3);
