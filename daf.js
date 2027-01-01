@@ -2,6 +2,7 @@
    Gemara from the Elucidated Talmud (data/etb/<m>), Rashi and Tosafos from the bilingual editions (data/tos/rashi-<m>, tos-<m>), margins from data/daf/<m>.
    Every phrase is its own unit: hover/click/keys select one phrase and show its English, context and notes. */
 (() => {
+  let CZ = null;   // double-tap column zoom: { base } while a column is zoomed to the width of the screen
   // a page brought back from the browser's back-forward memory with nothing drawn is drawn again
   addEventListener('pageshow', e => { if (e.persisted && !document.querySelector('#daf .vline, #daf .ph, #daf p')) location.reload(); });
   const MAS = {"berakhot":{"n":"Berachos","he":"ברכות","t":"Berachos","a":["2a","64a"]},"shabbat":{"n":"Shabbos","he":"שבת","t":"Shabbos","a":["2a","157b"]},"eruvin":{"n":"Eruvin","he":"עירובין","t":"Eruvin","a":["2a","105a"]},"pesachim":{"n":"Pesachim","he":"פסחים","t":"Pesachim","a":["2a","121b"]},"rosh-hashanah":{"n":"Rosh Hashanah","he":"ראש השנה","t":"Rosh Hashanah","a":["2a","35a"]},"yoma":{"n":"Yoma","he":"יומא","t":"Yoma","a":["2a","88a"]},"sukkah":{"n":"Sukkah","he":"סוכה","t":"Sukkah","a":["2a","56b"]},"beitzah":{"n":"Beitzah","he":"ביצה","t":"Beitzah","a":["2a","40b"]},"taanit":{"n":"Taanis","he":"תענית","t":"Taanis","a":["2a","31a"]},"megillah":{"n":"Megillah","he":"מגילה","t":"Megillah","a":["2a","32a"]},"moed-katan":{"n":"Moed Katan","he":"מועד קטן","t":"Moed Katan","a":["2a","29a"]},"chagigah":{"n":"Chagigah","he":"חגיגה","t":"Chagigah","a":["2a","27a"]},"yevamot":{"n":"Yevamos","he":"יבמות","t":"Yevamos","a":["2a","122b"]},"ketubot":{"n":"Kesubos","he":"כתובות","t":"Kesubos","a":["2a","112b"]},"nedarim":{"n":"Nedarim","he":"נדרים","t":"Nedarim","a":["2a","91b"]},"nazir":{"n":"Nazir","he":"נזיר","t":"Nazir","a":["2a","66b"]},"sotah":{"n":"Sotah","he":"סוטה","t":"Sotah","a":["2a","49b"]},"gittin":{"n":"Gittin","he":"גיטין","t":"Gittin","a":["2a","90b"]},"kiddushin":{"n":"Kiddushin","he":"קִדּוּשִׁין","t":"Kiddushin","a":["2a","82b"]},"bava-kamma":{"n":"Bava Kamma","he":"בבא קמא","t":"Bava Kamma","a":["2a","119b"]},"bava-metzia":{"n":"Bava Metzia","he":"בבא מציעא","t":"Bava Metzia","a":["2a","119a"]},"bava-batra":{"n":"Bava Basra","he":"בבא בתרא","t":"Bava Basra","a":["2a","176b"]},"sanhedrin":{"n":"Sanhedrin","he":"סנהדרין","t":"Sanhedrin","a":["2a","113b"]},"makkot":{"n":"Makkos","he":"מכות","t":"Makkos","a":["2a","24b"]},"shevuot":{"n":"Shevuos","he":"שבועות","t":"Shevuos","a":["2a","49b"]},"avodah-zarah":{"n":"Avodah Zarah","he":"עבודה זרה","t":"Avodah Zarah","a":["2a","76b"]},"horayot":{"n":"Horayos","he":"הוריות","t":"Horayos","a":["2a","14a"]},"zevachim":{"n":"Zevachim","he":"זבחים","t":"Zevachim","a":["2a","120b"]},"menachot":{"n":"Menachos","he":"מנחות","t":"Menachos","a":["2a","110a"]},"chullin":{"n":"Chullin","he":"חולין","t":"Chullin","a":["2a","142a"]},"bekhorot":{"n":"Bechoros","he":"בכורות","t":"Bechoros","a":["2a","61a"]},"arakhin":{"n":"Arachin","he":"ערכין","t":"Arachin","a":["2a","34a"]},"temurah":{"n":"Temurah","he":"תְּמוּרָה","t":"Temurah","a":["2a","34a"]},"keritot":{"n":"Kerisos","he":"כריתות","t":"Kerisos","a":["2a","28b"]},"meilah":{"n":"Me'ilah","he":"מעילה","t":"Me'ilah","a":["2a","22a"]},"tamid":{"n":"Tamid","he":"תמיד","t":"Tamid","a":["25b","33b"]},"niddah":{"n":"Niddah","he":"נדה","t":"Niddah","a":["2a","73a"]}};   // every Bavli masechta in the Elucidated Talmud: first and last amud
@@ -775,6 +776,7 @@
   function layout() {
     const pgw = document.querySelector('.page').clientWidth; document.body.classList.toggle('narrowdaf', VIEW === 'split' && pgw < 820);
     const daf = $('daf'), g = colEl.g; if (!g) return;
+    CZ = null; document.body.classList.remove('colzoom');
     daf.style.zoom = ''; daf.style.width = ''; daf.classList.remove('fit');
     const topEl = document.querySelector('.top'); if (topEl) topEl.style.zoom = '';
     const bodyEl = document.querySelector('.body'); document.body.classList.remove('fitpage'); if (!document.body.classList.contains('measured')) bodyEl.style.zoom = '';
@@ -1248,8 +1250,41 @@
   document.addEventListener('click', e => { const mkr = e.target.closest && e.target.closest('.mk'); if (mkr) { const t = document.querySelector('.e[data-k="' + mkr.dataset.k + '"]'); if (t) { const d = t.closest('details'); if (d) d.open = true; t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
     const p = phOf(e.target); if (p && window.PinFix && PinFix.justZoomed()) return;   // the tap that ends a pinch is not a choice of phrase
     if (p) { $('pop').dataset.min = ''; select(p.dataset.c, +p.dataset.i, { scroll: false }); } });
+  /* double-tap a word: its column (Gemara, Rashi or Tosafos) grows to the width of the screen, as in ArtScroll; double-tap again: back */
+  function colZoom(p) {
+    const daf = $('daf'), bodyEl = document.querySelector('.body');
+    // the column's width where the word stands: on the Vilna page, the widest nearby line of the same column that overlaps this one (a line beside the opening box is short)
+    const box = el => { const ln = el.closest('.vline'); if (!ln) return (el.closest('.gem,.half') || el).getBoundingClientRect();
+      const r0 = ln.getBoundingClientRect(), c = ln.classList[1]; let L = r0.left, R = r0.right;
+      daf.querySelectorAll('.vline.' + c).forEach(v => { const r = v.getBoundingClientRect(); if (Math.abs(r.top - r0.top) < r0.height * 5 && r.right > r0.left && r.left < r0.right && !v.classList.contains('vpk')) { L = Math.min(L, r.left); R = Math.max(R, r.right); } });
+      return { left: L, right: R, width: R - L, top: r0.top }; };
+    if (CZ) {
+      daf.style.zoom = CZ.base; document.body.classList.remove('colzoom'); CZ = null; bodyEl.scrollLeft = 0;
+      requestAnimationFrame(() => { if (p && p.isConnected) window.scrollBy(0, p.getBoundingClientRect().top - innerHeight * .35); });
+      return;
+    }
+    if (!p) return;
+    const bw = bodyEl.getBoundingClientRect().width, b = box(p), k = Math.min(4, (bw - 24) / b.width);
+    if (k < 1.08) return;
+    CZ = { base: daf.style.zoom || '' };
+    document.body.classList.add('colzoom');   // the daf scrolls sideways inside its frame; the page keeps its width
+    daf.style.zoom = ((parseFloat(CZ.base) || 1) * k).toFixed(4);
+    requestAnimationFrame(() => { const r = box(p), br = bodyEl.getBoundingClientRect(); const zb = parseFloat(bodyEl.style.zoom) || 1; bodyEl.scrollBy({ left: (r.left - br.left - 12) / zb }); /* in the frame's own scale: a phone or tablet shows the page scaled down */ window.scrollBy(0, p.getBoundingClientRect().top - innerHeight * .35); });
+  }
+  let tap0 = { t: 0, x: 0, y: 0 };
+  document.addEventListener('click', e => {
+    if (e.target.closest && e.target.closest('#pop,#side,#dock,header,#ctl,#phnav,#sh3m,#sh3v,#sh3bar,a,button,select')) return;
+    const now = Date.now(), p = phOf(e.target);
+    if (now - tap0.t < 380 && Math.hypot(e.clientX - tap0.x, e.clientY - tap0.y) < 40 && (p || CZ)) {
+      e.stopImmediatePropagation(); e.preventDefault(); tap0.t = 0;
+      const pop = $('pop'); pop.hidden = true; document.body.classList.remove('popopen');
+      colZoom(p); return;
+    }
+    tap0 = { t: now, x: e.clientX, y: e.clientY };
+  }, true);
   document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('.half,.gem'); if (c && c.dataset.c !== cur.col) toCol(c.dataset.c); });
   const panDaf = e => {
+    if (CZ) return true;   // a column is zoomed: a sideways swipe moves along the line, not to the next amud
     if (e.target.closest?.('#ka-player,#sh3bar,#sh3m,#shiur3') || $('sh3m')?.hidden === false) return true;
     if (!isNiddah) return false;
     const pg = document.querySelector('.page');
