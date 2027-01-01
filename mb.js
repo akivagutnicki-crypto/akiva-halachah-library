@@ -325,6 +325,7 @@
     if (!S.items.length) cm.appendChild(mk('div', 'mbempty', 'No ' + WK[W].n + ' on this se’if.'));
     S.items.forEach((it, k) => {
       const box = mk('div', 'ci'); cm.appendChild(box);
+      if (W === 'ah' && window.AhVid) AhVid.into(box, SEC, siman, it.n);   // ▶ where a video shiur of Rabbi Bechhofer begins
       box.appendChild(mk('span', 'skn', W === 'kh' ? 'אוֹת ' + lett(it.n) : lett(it.n))); box.appendChild(document.createTextNode(' '));
       let first = true, dib = '';
       for (const p of spans(it.html)) {
