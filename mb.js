@@ -1012,7 +1012,8 @@
     const m = e.target.closest && e.target.closest('.mkr');
     if (m) { e.stopPropagation(); const c = m.dataset.c || (m.classList.contains('m') ? 'm' : m.classList.contains('h') ? 'h' : 'z'); if (c === 'c' || c === 'b' || c === 't') { const v = blkU(c, +m.dataset.k)[0]; if (v) { $('pop').dataset.min = ''; select(c, v.i); } return; } const c0 = m.classList.contains('m') ? 'm' : m.classList.contains('h') ? 'h' : 'z'; const v = c === 'h' ? U.h.find(w => w.star === +m.dataset.k) : blkU(c, c === 'z' ? m.dataset.k : +m.dataset.k)[0]; if (v) { $('pop').dataset.min = ''; select(c, v.i); } return; }
     const k = e.target.closest && e.target.closest('.skn'); if (k && k.dataset.bt) { const v = blkU(k.dataset.bt, +k.dataset.n)[0]; if (v) { $('pop').dataset.min = ''; select(k.dataset.bt, v.i); } return; } if (k) { const v = blkU('m', +k.dataset.sk)[0]; if (v) { $('pop').dataset.min = ''; select('m', v.i); } return; }
-    const p = e.target.closest && e.target.closest('.ph'); if (p) { $('pop').dataset.min = ''; select(p.dataset.c, +p.dataset.i, { scroll: false }); }
+    const p = e.target.closest && e.target.closest('.ph'); if (p && window.PinFix && PinFix.justZoomed()) return;   // the tap that ends a pinch is not a choice of phrase
+    if (p) { $('pop').dataset.min = ''; select(p.dataset.c, +p.dataset.i, { scroll: false }); }
   });
   document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('[data-c]'); if (c && !c.classList.contains('ph') && c.dataset.c !== cur.col) toCol(c.dataset.c); });
   let wx = 0, wt = 0, lock = 0;

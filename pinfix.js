@@ -30,5 +30,14 @@
     q();
   };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', watch); else watch();
-  window.PinFix = { apply: q, zoomed: () => V.scale > 1.03 };
+  // a pinch (two fingers on a touch screen or trackpad, ctrl+wheel, Safari's gesture, or the zoom changing) can end in a tap where a
+  // finger lifts: a tap that comes right after one is not a choice of phrase, so the pages ignore it (justZoomed)
+  let zt = 0, zs = V.scale; const z = () => { zt = Date.now(); };
+  addEventListener('touchstart', e => { if (e.touches.length > 1) z(); }, { passive: true, capture: true });
+  addEventListener('touchmove', e => { if (e.touches.length > 1) z(); }, { passive: true, capture: true });
+  addEventListener('touchend', e => { if (e.touches.length > 0 || Date.now() - zt < 400) z(); }, { passive: true, capture: true });
+  addEventListener('wheel', e => { if (e.ctrlKey) z(); }, { passive: true, capture: true });
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => addEventListener(t, z, { passive: true, capture: true }));
+  V.addEventListener('resize', () => { if (Math.abs(V.scale - zs) > .001) { zs = V.scale; z(); } });
+  window.PinFix = { apply: q, zoomed: () => V.scale > 1.03, justZoomed: () => Date.now() - zt < 700 };
 })();

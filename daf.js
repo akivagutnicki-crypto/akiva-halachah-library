@@ -1246,7 +1246,8 @@
   // mouse / trackpad
   const phOf = t => t.closest && t.closest('.ph');
   document.addEventListener('click', e => { const mkr = e.target.closest && e.target.closest('.mk'); if (mkr) { const t = document.querySelector('.e[data-k="' + mkr.dataset.k + '"]'); if (t) { const d = t.closest('details'); if (d) d.open = true; t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
-    const p = phOf(e.target); if (p) { $('pop').dataset.min = ''; select(p.dataset.c, +p.dataset.i, { scroll: false }); } });
+    const p = phOf(e.target); if (p && window.PinFix && PinFix.justZoomed()) return;   // the tap that ends a pinch is not a choice of phrase
+    if (p) { $('pop').dataset.min = ''; select(p.dataset.c, +p.dataset.i, { scroll: false }); } });
   document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('.half,.gem'); if (c && c.dataset.c !== cur.col) toCol(c.dataset.c); });
   const panDaf = e => {
     if (e.target.closest?.('#ka-player,#sh3bar,#sh3m,#shiur3') || $('sh3m')?.hidden === false) return true;
