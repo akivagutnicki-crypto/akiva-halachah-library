@@ -1143,7 +1143,7 @@
     const fns = SHOW.fn && (noteG || nn) ? '<div class="nh">NOTES' + (S && u.last && S.fn ? ' · ' + S.fn : '') + '</div>' + noteG + nn : '';
     if (SHOW.cp) { $('popb').innerHTML = '<div class="cpt">' + fmtEn(u.en) + '</div>'; } else
     $('popb').innerHTML = before
-      + '<div class="bh">' + (S && u.first ? '<div class="sct">' + (S.k === 'MISHNAH' ? 'Mishnah' : 'Gemara') + ' · ' + S.t + '</div>' : '') + '<span class="he">' + (u.col === 'g' ? (document.body.classList.contains('nonik') ? noNik(u.he) : u.he) : pn(u.he)) + '</span> — ' + fmtEn(u.en) + '</div>'
+      + '<div class="bh">' + (S && u.first ? '<div class="sct">' + (S.k === 'MISHNAH' ? 'Mishnah' : 'Gemara') + ' · ' + S.t + '</div>' : '') + '<span class="he' + (u.dh ? ' dhu' : '') + '">' + (u.col === 'g' ? (document.body.classList.contains('nonik') ? noNik(u.he) : u.he) : pn(u.he)) + '</span> — ' + fmtEn(u.en) + '</div>'
       + bgHtml(u)
       + after
       + (com ? '<div class="cm2">' + com + '</div>' : '')
