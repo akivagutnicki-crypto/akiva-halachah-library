@@ -14,6 +14,9 @@
   }
   function target() {
     const p = parts();
+    if (p[0] === 'read' && /^(yd|eh|cm)$/.test(p[1]) && p[2] === 'ah' && /^\d+$/.test(p[3] || '')) {   // the Aruch HaShulchan in the other sections
+      const se = seifNow() || +((p[4] || '').match(/^s(\d+)/) || [])[1] || 0; return 'mb.html?w=ah&s=' + p[1] + '#' + p[3] + (se ? ':' + se : '');
+    }
     if (p[0] === 'read' && p[1] === 'oc' && TZW[p[2]] && /^\d+$/.test(p[3] || '')) {
       const w = TZW[p[2]], se = seifNow() || +((p[4] || '').match(/^s(\d+)/) || [])[1] || 0;
       const q = w === 'mb' ? (p[2] !== 'mb' ? '?r=' + p[2] : '') : '?w=' + w; return 'mb.html' + q + '#' + p[3] + (se ? ':' + se : '');

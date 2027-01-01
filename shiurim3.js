@@ -35,7 +35,7 @@
     return { w, link: `#/read/${sec}/${w}/${sim}${seif ? '/s' + seif : ''}` };
   }
   const kitzur = x => /kitzur|קיצור/i.test(x.title + ' ' + x.series);
-  let MBY = null, AHSY = null; const CACHE = {};
+  let MBY = null, AHSY = null, AHSS = null; const CACHE = {};
   async function gather(sec, n) {
     const key = sec + n; if (CACHE[key]) return CACHE[key];
     return (CACHE[key] = (async () => {
@@ -60,6 +60,11 @@
       if (AHSY) { const s = { oc: 'o', yd: 'y', eh: 'e', cm: 'c' }[sec], N = { o: 'OC', y: 'YD', e: 'EH', c: 'CM' }[s];
         out.ah.unshift(...AHSY.e.filter(e => e[1] === s && e[2].includes(n)).map(e => { const a = e[2][0], b = e[2][e[2].length - 1];
           return { title: `Arukh HaShulchan Yomi, Day ${e[0]} (${N} ${a}${e[4] ? ':' + e[4] : ''}${b !== a ? '–' + b : ''})`, teacher: 'Rabbi Yosef Gavriel Bechhofer', series: 'Arukh HaShulchan Yomi · AishDas', au: AHSY.base + e[3] + '.mp3', link: `#/read/${sec}/ah/${a}${e[4] ? '/s' + e[4] : ''}`, yomi: 1 }; })); }
+      try { AHSS = AHSS || await fetch('data/etb/ahs_supp.json').then(r => r.json()); } catch (e) { AHSS = null; }
+      if (AHSS) { const s = { yd: 'y', eh: 'e' }[sec], N = { y: 'YD', e: 'EH' }[s];   // Rabbi Bechhofer's supplemental cycle: the Aruch HaShulchan the AHS Yomi leaves out (YouTube)
+        if (s) out.ah.unshift(...AHSS.e.filter(e => e[1] === s && e[2].some(r => r[0] === n)).map(e => { const f = e[2][0], l = e[2][e[2].length - 1];
+          const rg = f[0] === l[0] ? `${f[0]}:${f[1]}${l[2] !== f[1] ? '–' + l[2] : ''}` : `${f[0]}:${f[1]}–${l[0]}:${l[2]}`;
+          return { title: `Arukh HaShulchan Yomi Supplemental, Day ${e[0]} (${N} ${rg})`, teacher: 'Rabbi Yosef Gavriel Bechhofer', series: 'Arukh HaShulchan Yomi Supplemental Cycle', yt: e[3], dur: e[4], link: `#/read/${sec}/ah/${f[0]}/s${f[1]}`, yomi: 1, supp: 1 }; })); }
       for (const k of ['sa', 'mb', 'ah', 'harav']) out[k].sort((x, y) => (y.yomi ? 1 : 0) - (x.yomi ? 1 : 0) || (y.au ? 1 : 0) - (x.au ? 1 : 0));
       return out;
     })().catch(e => { delete CACHE[key]; throw e; }));
@@ -69,7 +74,8 @@
   const MAX = 6, inReader = () => typeof shpPlay === 'function';
   function item(x) {
     const href = /^https?:/.test(x.link || '') ? x.link : inReader() ? x.link : './' + x.link;
-    const play = x.au ? `<button type="button" class="shp-listen sh3-play" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}" aria-label="Play ${esc(x.title)}" title="Play here">▶</button>`
+    const play = x.yt ? `<button type="button" class="sh3-play sh3-yt" data-yt="${esc(x.yt)}" data-ytt="${esc(x.title)}" aria-label="Play ${esc(x.title)}" title="Play the video here">▶</button>`
+      : x.au ? `<button type="button" class="shp-listen sh3-play" data-src="${esc(x.au)}" data-sht="${esc(x.title + ' — ' + x.teacher)}" data-shu="${esc(x.link)}" aria-label="Play ${esc(x.title)}" title="Play here">▶</button>`
       : `<a class="sh3-play sh3-out" href="${esc(x.ext || href)}" target="_blank" rel="noopener" data-shp-done="1" aria-label="Open the shiur's page" title="Open the shiur's page">↗</a>`;
     const who = String(x.teacher || '').split(';')[0].trim(), se = String(x.series || '').trim();
     const by = [who, se && se !== who && !/^(all:|outorah|torahanytime)/i.test(se) && !se.endsWith(who) ? se : ''].filter(Boolean).map(esc).join(' · ');
@@ -103,9 +109,10 @@
     // one work open: only that work's shiurim — its yomi series beside its other shiurim
     const ONE = { mb: ['מִשְׁנָה בְּרוּרָה', 'Mishnah Berurah', 'Mishnah Berurah Yomi · Dirshu'], ah: ['עָרוּךְ הַשֻּׁלְחָן', 'Aruch HaShulchan', 'Arukh HaShulchan Yomi · Rabbi Bechhofer'], harav: ['שֻׁלְחָן עָרוּךְ הָרַב', 'Shulchan Aruch HaRav', ''], sa: ['שֻׁלְחָן עָרוּךְ', 'Shulchan Aruch', ''] };
     if (ONE[work]) {
-      const [he, en, yl] = ONE[work], L = G[work] || [], Y = L.filter(x => x.yomi), O = L.filter(x => !x.yomi);
-      const cols = Y.length && O.length ? [['amud', he, en + ' · ' + (yl.split(' · ')[0] || 'Yomi'), sub(yl, SEC[sec].name + ' ' + n) + list(Y)], ['daf', he, en + ' · more shiurim', sub('More shiurim', SEC[sec].name + ' ' + n) + list(O)]]
-        : [['amud', he, en, (Y.length ? sub(yl, SEC[sec].name + ' ' + n) + list(Y) : sub('Shiurim', SEC[sec].name + ' ' + n) + list(O, 'No ' + en + ' shiur naming this siman was found right now.'))]];
+      const [he, en, yl] = ONE[work], L = G[work] || [], Y = L.filter(x => x.yomi && !x.supp), Sp = L.filter(x => x.supp), O = L.filter(x => !x.yomi);
+      const yc = (Y.length ? sub(yl, SEC[sec].name + ' ' + n) + list(Y) : '') + (Sp.length ? sub('Supplemental Cycle · Rabbi Bechhofer', SEC[sec].name + ' ' + n) + list(Sp) : '');
+      const cols = (Y.length || Sp.length) && O.length ? [['amud', he, en + ' · ' + (yl.split(' · ')[0] || 'Yomi'), yc], ['daf', he, en + ' · more shiurim', sub('More shiurim', SEC[sec].name + ' ' + n) + list(O)]]
+        : [['amud', he, en, (Y.length || Sp.length ? yc : sub('Shiurim', SEC[sec].name + ' ' + n) + list(O, 'No ' + en + ' shiur naming this siman was found right now.'))]];
       host.innerHTML = `<div class="sh3 sh3-one sh3-n${cols.length}">${cols.map(c => col(...c)).join('')}</div>${G.busy ? '<p class="sh3-foot">TorahLM is busy, so some shiurim may be missing. Try again in a minute.</p>' : ''}<p class="sh3-foot">▶ plays here and keeps your place · the title opens the text where the shiur begins</p>`;
       return;
     }
@@ -252,6 +259,24 @@
       if (L?.src && Date.now() - L.at < 14 * 864e5 && pos(L.src) > 5) play(L.src,L.title,false,L.mbOnly);
     } catch {}
   },1500);
+  /* a video shiur (the supplemental cycle, on YouTube) plays in a window over the page */
+  function video(id, title) {
+    let v = document.getElementById('sh3v');
+    if (!v) { v = document.createElement('div'); v.id = 'sh3v'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
+      v.innerHTML = '<div class="sh3v-card"><div class="sh3v-head"><span class="sh3v-ttl"></span><button type="button" class="sh3v-x" aria-label="Close">✕</button></div><div class="sh3v-box"><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>';
+      document.body.appendChild(v);
+      const shut = () => { v.hidden = true; v.querySelector('iframe').src = 'about:blank'; };
+      v.addEventListener('click', e => { if (e.target === v || e.target.closest('.sh3v-x')) shut(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !v.hidden) shut(); }); }
+    if (isPlaying && isPlaying()) { try { stop(); } catch (e) {} }   // one shiur at a time
+    v.querySelector('.sh3v-ttl').textContent = title || 'Shiur';
+    v.querySelector('iframe').src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
+    v.hidden = false;
+  }
+  document.addEventListener('click', e => {
+    const y = e.target.closest('.sh3-yt'); if (!y) return;
+    e.preventDefault(); e.stopPropagation(); video(y.dataset.yt, y.dataset.ytt);
+  }, true);
   document.addEventListener('click', e => {
     if (inReader()) return;
     const l = e.target.closest('.shp-listen'); if (!l?.dataset.src) return;
@@ -358,6 +383,6 @@
     const m = modal(); m.querySelector('.sh3m-card').scrollTop = 0; m.querySelector('.sh3m-ttl').textContent = 'Shiurim on ' + (label || book + ' ' + a); m.hidden = false;
     renderDaf(m.querySelector('.sh3m-body'), pk, book, a);
   }
-  window.Shiurim3 = { render, open, gather, openDaf, renderDaf, kosman, play, stop, isPlaying, outer, speed, rates,
+  window.Shiurim3 = { video, render, open, gather, openDaf, renderDaf, kosman, play, stop, isPlaying, outer, speed, rates,
     stopMB() { if (mbOnly) stop(); }, position: k => pos(k), audioError };
 })();

@@ -5,17 +5,20 @@
 (() => {
   // a page brought back from the browser's back-forward memory with nothing drawn is drawn again
   addEventListener('pageshow', e => { if (e.persisted && !document.querySelector('#main .vline, #main .mbempty, #main p')) location.reload(); });
-  const SEC = 'oc', LAST = 697;
   /* which work sits under the Shulchan Aruch: Mishnah Berurah (default), Kaf HaChaim, Aruch HaShulchan, Shulchan Aruch HaRav */
   const WK = { mb: { n: 'Mishnah Berurah', he: 'מִשְׁנָה בְּרוּרָה', unit: 's.k.' }, kh: { n: 'Kaf HaChaim', he: 'כַּף הַחַיִּים', unit: 'os' }, ah: { n: 'Aruch HaShulchan', he: 'עָרוּךְ הַשֻּׁלְחָן', unit: 'se’if' }, harav: { n: 'Shulchan Aruch HaRav', he: 'שֻׁלְחָן עָרוּךְ הָרַב', unit: 'se’if' } };
   const W = WK[new URLSearchParams(location.search).get('w')] ? new URLSearchParams(location.search).get('w') : 'mb';
+  // the Aruch HaShulchan has all four sections: ?s=yd|eh|cm opens Yoreh De'ah, Even HaEzer or Choshen Mishpat, the Shulchan Aruch of that section in the middle
+  const SEC = W === 'ah' && /^(yd|eh|cm)$/.test(new URLSearchParams(location.search).get('s') || '') ? new URLSearchParams(location.search).get('s') : 'oc';
+  const LAST = { oc: 697, yd: 403, eh: 178, cm: 427 }[SEC], OC = SEC === 'oc';
+  const SECN = { oc: 'Orach Chayim', yd: "Yoreh De(?:'|&#x27;)ah", eh: 'Even HaEzer', cm: 'Choshen Mishpat' }[SEC], SECHE = { oc: 'אוֹרַח חַיִּים', yd: 'יוֹרֶה דֵּעָה', eh: 'אֶבֶן הָעֵזֶר', cm: 'חֹשֶׁן מִשְׁפָּט' }[SEC];
   const COLS = W === 'mb' ? ['s', 'b', 't', 'm', 'h', 'z'] : ['s', 'c'];
   const NAME = { s: 'Shulchan Aruch', m: 'Mishnah Berurah', h: 'Biur Halachah', z: "Sha'ar HaTziyun", c: WK[W].n, b: "Ba'er Heitev", t: "Sha'arei Teshuvah" };
   const HE = { s: 'שֻׁלְחָן עָרוּךְ', m: 'מִשְׁנָה בְּרוּרָה', h: 'בֵּאוּר הֲלָכָה', z: 'שַׁעַר הַצִּיּוּן', c: WK[W].he, b: 'בְּאֵר הֵיטֵב', t: 'שַׁעֲרֵי תְשׁוּבָה' };
-  const KP = 'akiva:mb:' + (W === 'mb' ? '' : W + ':');
+  const KP = 'akiva:mb:' + (W === 'mb' ? '' : W + ':') + (OC ? '' : SEC + ':');
   /* the running heading of the printed page: which hilchos each siman belongs to */
   const HIL = [[1, "הִלְכוֹת הַנְהָגַת אָדָם בַּבֹּקֶר"], [8, "הִלְכוֹת צִיצִית"], [25, "הִלְכוֹת תְּפִלִּין"], [46, "הִלְכוֹת בִּרְכוֹת הַשַּׁחַר וּשְׁאָר בְּרָכוֹת"], [58, "הִלְכוֹת קְרִיאַת שְׁמַע"], [89, "הִלְכוֹת תְּפִלָּה"], [128, "הִלְכוֹת נְשִׂיאַת כַּפַּיִם"], [131, "הִלְכוֹת נְפִילַת אַפַּיִם"], [132, "הִלְכוֹת תְּפִלָּה"], [135, "הִלְכוֹת קְרִיאַת סֵפֶר תּוֹרָה"], [150, "הִלְכוֹת בֵּית הַכְּנֶסֶת"], [157, "הִלְכוֹת נְטִילַת יָדַיִם"], [166, "הִלְכוֹת בְּצִיעַת הַפַּת"], [169, "הִלְכוֹת דְּבָרִים הַנּוֹהֲגִים בַּסְּעוּדָה"], [181, "הִלְכוֹת מַיִם אַחֲרוֹנִים"], [182, "הִלְכוֹת בִּרְכַּת הַמָּזוֹן"], [202, "הִלְכוֹת בִּרְכַּת הַפֵּרוֹת"], [216, "הִלְכוֹת בִּרְכַּת הָרֵיחַ"], [217, "הִלְכוֹת בִּרְכַּת הַבְּשָׂמִים"], [218, "הִלְכוֹת בִּרְכַּת הַנִּסִּים"], [219, "הִלְכוֹת בִּרְכוֹת הוֹדָאוֹת"], [232, "הִלְכוֹת תְּפִלַּת הַמִּנְחָה"], [235, "הִלְכוֹת קְרִיאַת שְׁמַע וּתְפִלַּת עַרְבִית"], [240, "הִלְכוֹת צְנִיעוּת"], [242, "הִלְכוֹת שַׁבָּת"], [396, "הִלְכוֹת תְּחוּמִין"], [408, "הִלְכוֹת עֵרוּבֵי תְחוּמִין"], [417, "הִלְכוֹת רֹאשׁ חֹדֶשׁ"], [429, "הִלְכוֹת פֶּסַח"], [495, "הִלְכוֹת יוֹם טוֹב"], [530, "הִלְכוֹת חֹל הַמּוֹעֵד"], [549, "הִלְכוֹת תִּשְׁעָה בְּאָב וּשְׁאָר תַּעֲנִיּוֹת"], [551, "הִלְכוֹת תִּשְׁעָה בְּאָב"], [554, "הִלְכוֹת תִּשְׁעָה בְּאָב וּשְׁאָר תַּעֲנִיּוֹת"], [555, "הִלְכוֹת תִּשְׁעָה בְּאָב"], [562, "הִלְכוֹת תַּעֲנִית"], [581, "הִלְכוֹת רֹאשׁ הַשָּׁנָה"], [604, "הִלְכוֹת יוֹם הַכִּפּוּרִים"], [625, "הִלְכוֹת סֻכָּה"], [645, "הִלְכוֹת לוּלָב"], [670, "הִלְכוֹת חֲנֻכָּה"], [685, "הִלְכוֹת מְגִלָּה"], [689, "הִלְכוֹת מְגִלָּה וּפוּרִים"], [692, "הִלְכוֹת מְגִלָּה"], [694, "הִלְכוֹת מְגִלָּה וּפוּרִים"]];
-  const hilOf = n => { let h = HIL[0][1]; for (const [a, t] of HIL) if (n >= a) h = t; return h; };
+  const hilOf = n => { if (!OC) return SECHE; let h = HIL[0][1]; for (const [a, t] of HIL) if (n >= a) h = t; return h; };
   const $ = id => document.getElementById(id);
   const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
   let siman = 0, seif = 0, PG = null, SEIFS = [], U = { s: [], m: [], h: [], z: [], c: [], b: [], t: [] }, cur = { col: 's', i: 0 }, last = { s: 0, m: 0, h: 0, z: 0, c: 0, b: 0, t: 0 }, NOTES = {};
@@ -85,6 +88,18 @@
     return S;
   }
 
+  function parseSA(pg) {   // the Shulchan Aruch's own page: "Se'if N", its Ein Mishpat, a heading, then the text phrase by phrase
+    const S = []; let cur = null;
+    (pg ? pg.blocks : []).forEach((b, bi) => {
+      const a = b.match(/data-a="s(\d+)"/);
+      if (/^<p class="h1"/.test(b)) return;
+      if (a && /^<p class="h2"/.test(b)) { cur = { n: +a[1], bi, sa: null, em: [], mb: [], bh: [] }; S.push(cur); return; }
+      if (!cur) return;
+      if (/^<p class="em"/.test(b)) { cur.em.push(b); return; }
+      if (!cur.sa && /^<p>/.test(b) && b.includes('<span class="he">') && !/^<p><span class="en"><b>[IVX]+\./.test(b)) cur.sa = { bi, html: b };
+    });
+    return S;
+  }
   /* markers inside the text: (א) Mishnah Berurah in the Shulchan Aruch, * Biur Halachah, (א) Sha'ar HaTziyun in the Mishnah Berurah */
   function markSA(he, mbL, st) {
     he = he.replace(/\(([א-ת]{1,3})\)/g, (all, l) => mbL[l] ? '<span class="mkr m" data-k="' + mbL[l] + '">(' + l + ')</span>' : all);
@@ -240,7 +255,7 @@
   }
 
   /* ---------- Kaf HaChaim, Aruch HaShulchan, Shulchan Aruch HaRav under the Shulchan Aruch ---------- */
-  const corrOf = (b, si) => [...b.matchAll(/Orach Chayim (\d+):(\d+)/g)].filter(m => +m[1] === si).map(m => +m[2]);
+  const corrOf = (b, si) => [...b.matchAll(new RegExp(SECN + ' (\\d+):(\\d+)', 'g'))].filter(m => +m[1] === si).map(m => +m[2]);
   const KH_SPELLED = { 'אלף': 1, 'בית': 2, 'גימל': 3, 'דלת': 4, 'הא': 5, 'וו': 6, 'זין': 7, 'חית': 8, 'טית': 9, 'יוד': 10, 'כף': 20, 'למד': 30, 'מם': 40, 'נון': 50, 'סמך': 60, 'עין': 70, 'פא': 80, 'צדי': 90, 'קוף': 100 };
   function khOsNum(b, prev) {
     const st = noNik(strip(b.slice(0, 220))).trim();
@@ -901,7 +916,7 @@
 
 
   /* the simanim each work does not have (from the library's own files), so the page can say so before you reach one */
-  const MISS_R = {"ah": "76-77,80-81,84-85,466,530,634", "harav": "53,63,132-154,157,169-173,175-176,208-211,216-242,247,249,279,283-285,291,304,322,398-401,409-428,530-581,630,632-635,652-697", "kh": "32-36,39,42"};
+  const MISS_R = {"ah": ({ oc: "76-77,80-81,84-85,466,530,634", yd: "123-182,263,268-296,331-332", eh: "12,43,66-118,158", cm: "59,83,97-98,103,156,405" })[SEC], "harav": "53,63,132-154,157,169-173,175-176,208-211,216-242,247,249,279,283-285,291,304,322,398-401,409-428,530-581,630,632-635,652-697", "kh": "32-36,39,42"};
   const MISS = {}; for (const [w, r] of Object.entries(MISS_R)) { const s = MISS[w] = new Set(); r.split(',').forEach(x => { const [a, b] = x.split('-').map(Number); for (let i = a; i <= (b || a); i++) s.add(i); }); }
   const lacks = (w, si) => !!(MISS[w] && MISS[w].has(+si));
   /* the works under the Shulchan Aruch as tabs, as in the interlinear reader: each opens at the same siman and se'if;
@@ -911,10 +926,10 @@
   const has = (w, si) => w === 'mb' ? Promise.resolve(true) : (HAS[w + si] ??= fetch('data/pages/' + w + '-' + SEC + '-' + si + '.json.gz', { method: 'HEAD' }).then(r => r.ok).catch(() => true));
   function wtabs() {
     const host = $('wtabs'); if (!host) return;
-    const href = w => 'mb.html' + (w === 'mb' ? '' : '?w=' + w) + '#' + siman + (seif ? ':' + seif : '');
+    const href = w => 'mb.html' + (w === 'mb' ? '' : '?w=' + w) + (OC || w !== 'ah' ? '' : '&s=' + SEC) + '#' + siman + (seif ? ':' + seif : '');
     if (!host.firstChild) host.innerHTML = WT.map(([w, he, en]) => `<a data-w="${w}"${w === W ? ' class="on" aria-current="page"' : ''} title="${en}"><bdi dir="rtl" lang="he">${he}</bdi><span class="wten"> ${en}</span></a>`).join('');
     const si = siman;
-    host.querySelectorAll('a').forEach(a => { const w = a.dataset.w, en = WT.find(x => x[0] === w)[2], off = w !== W && lacks(w, si); a.href = href(w); a.classList.toggle('off', off); a.title = off ? en + ' does not have siman ' + si : en + ' · siman ' + si; a.setAttribute('aria-disabled', off); });
+    host.querySelectorAll('a').forEach(a => { const w = a.dataset.w, en = WT.find(x => x[0] === w)[2], off = w !== W && (!OC || lacks(w, si)); a.href = href(w); a.classList.toggle('off', off); a.title = off ? (OC ? en + ' does not have siman ' + si : en + ' is on Orach Chaim only') : en + ' · siman ' + si; a.setAttribute('aria-disabled', off); });
   }
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#wtabs a'); if (!a) return; e.preventDefault(); if (a.classList.contains('on') || a.classList.contains('off')) return; location.href = a.href; }, true);
 
@@ -934,16 +949,16 @@
     si = Math.max(1, Math.min(LAST, si | 0 || 1));
     const tok = si + ':' + se; load.tok = tok;
     const XP = W === 'mb' ? (CACHE[si] && CACHE[si].mbx !== undefined ? CACHE[si].mbx : gz('data/mbx/' + SEC + '-' + si + '.json.gz')) : null;
-    const need = W === 'mb' ? ['mb'] : W === 'kh' ? ['kh'] : ['mb', W];
+    const need = W === 'mb' ? ['mb'] : W === 'kh' ? ['kh'] : [OC ? 'mb' : 'sa', W];
     const got = await Promise.all([...need.map(w => CACHE[si] && CACHE[si][w] !== undefined ? CACHE[si][w] : gz('data/pages/' + w + '-' + SEC + '-' + si + '.json.gz')), CACHE[si] && CACHE[si].bh !== undefined ? CACHE[si].bh : gz('data/bh/' + SEC + '-' + si + '.json.gz')]);
     if (load.tok !== tok) return;
     const P = {}; need.forEach((w, k) => P[w] = got[k]); const bh = got[need.length];
-    const pg = P[W === 'kh' ? 'kh' : 'mb'];
+    const pg = P[W === 'kh' ? 'kh' : OC ? 'mb' : 'sa'];
     if (!pg || (W !== 'mb' && !P[W])) { siman = si; $('siman').value = si; $('main').innerHTML = mbEmpty(si); seif = 0; SEIFS = []; wtabs(); return; }
     const mbx = await XP; if (load.tok !== tok) return;
     CACHE = { [si]: Object.assign({ bh, mbx }, P) };
     NOTES = {}; need.forEach(w => Object.entries(P[w].notes || {}).forEach(([n, h]) => NOTES[w + ':' + n] = h));
-    const S = W === 'mb' ? parse(pg) : W === 'kh' ? parseKH(pg) : parseOwn(P[W], parse(pg), si);
+    const S = W === 'mb' ? parse(pg) : W === 'kh' ? parseKH(pg) : parseOwn(P[W], OC ? parse(pg) : parseSA(pg), si);
     SEIFS = S.map(x => x.n);
     if (!SEIFS.length) { $('main').innerHTML = '<div class="mbempty">No se’ifim found in siman ' + si + '.</div>'; return; }
     if (se === 'last') se = SEIFS[SEIFS.length - 1];
@@ -955,7 +970,7 @@
     $('siman').value = siman;
     const ss = $('seif'); ss.innerHTML = ''; SEIFS.forEach(n => ss.appendChild(new Option('סעיף ' + lett(n) + ' · ' + n, n))); ss.value = seif;
     const S0 = S.find(x => x.n === seif);
-    const hp = W === 'mb' || W === 'kh' ? pg : P.mb, h1 = strip(hp.blocks[0] || '').split('—');
+    const hp = W === 'mb' || W === 'kh' ? pg : OC ? P.mb : P.sa, h1 = strip(hp.blocks[0] || '').split('—');
     $('ti').textContent = hilOf(siman) + ' סִימָן ' + GEMT(siman);
     $('dl').textContent = 'בְּאֵר הַגּוֹלָה';
     $('en').innerHTML = 'O.C. ' + siman + ':' + seif + ' ' + (W === 'kh' ? '' : '<a class="elu sh3btn" href="#" role="button" title="Shiurim on this siman">🎧 Shiurim</a>');
